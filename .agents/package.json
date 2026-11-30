@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
-    "@types/bun": "1.4.4"
+    "@types/bun": "1.4.5"
   },
   "license": "Apache-2.0",
   "name": "agent-infrastructure",

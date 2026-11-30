@@ -103,6 +103,7 @@ atoms:
       - headingPath: *ref_1
     precedence: 0
     probeIds:
+      - pool-01
       - train-04
     status: active
     tags:
@@ -456,7 +457,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 2e92f2272aeeaa14bf88a4f522cdd48ad5c609800bcc0c9be21e93fc1aa380ce
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-70cd77ce72
@@ -522,7 +523,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 0b4902121c53f5c596f5db61a2274525e89305e9b24f293ce8d118f2748e8508
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-9a310b93eb
@@ -605,7 +606,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 01a42638f62b77cffc6501e291357c704d2a2520d99d03fdc65312824f62bd46
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-4ebc69c606
@@ -616,6 +617,7 @@ atoms:
           - Content quality matrix
     precedence: 0
     probeIds:
+      - pool-02
       - train-16
     status: active
     tags:
@@ -698,7 +700,7 @@ Atoms for `skills/content-writer/SKILL.md`.
 | `r-c04c8e1a78` | Content Writer > 3. Immutable Operational Rules | 2 |
 | `r-ef62369af9` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-a68c27bdaa` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-d66913f8bc` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-d66913f8bc` | Content Writer > 3. Immutable Operational Rules | 2 |
 | `r-80a3f8f6cd` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-0b3b05e012` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-e9cbcb1e4b` | Content Writer > 3. Immutable Operational Rules | 1 |
@@ -731,5 +733,5 @@ Atoms for `skills/content-writer/SKILL.md`.
 | `r-bf63878a9c` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
 | `r-ea8f8662b1` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
 | `r-01a42638f6` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
-| `r-4ebc69c606` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
+| `r-4ebc69c606` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 2 |
 | `r-3fe5732c80` | Content Writer > 7. Evaluation Anchors | 1 |

@@ -18,7 +18,7 @@
   "sources": [
     {
       "sourcePath": "skills/content-writer/SKILL.md",
-      "sha256": "ddb380af49f36ba317dd73cac2be8868595d5b5ea8876781faa6be43af125aff"
+      "sha256": "7817a2c0c95f7f463e14d9c3b9bad71a03cbf56c547bfa051e579c3d2c1253dc"
     },
     {
       "sourcePath": "evals/skills/content-writer/rubric.md",
@@ -44,7 +44,7 @@
       {
         "sourcePath": "skills/content-writer/SKILL.md",
         "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
-        "queryCount": 46,
+        "queryCount": 48,
         "queryIds": [
           "train-01",
           "train-02",
@@ -91,7 +91,9 @@
           "validation-15",
           "validation-16",
           "validation-17",
-          "validation-18"
+          "validation-18",
+          "pool-01",
+          "pool-02"
         ]
       },
       {

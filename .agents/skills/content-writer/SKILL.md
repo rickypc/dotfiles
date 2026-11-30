@@ -51,7 +51,10 @@ need research, citations, quotation preservation, or refresh verification.
   one template sentence down a list. Never use the contrast tic: drop "not X but Y", "X, not Y", and
   "X rather than Y". Example: "The lab is a hub, not a classroom" is empty if "classroom" is an
   unasserted strawman; keep it when the lab does both jobs and the distinction matters.
-  Reader-facing prose does not discuss the writing, research, or verification process.
+  Reader-facing prose does not discuss the writing, research, or verification process. The human
+  voice states each finding directly. It never narrates the work behind the finding.
+  "After checking three databases, we found the figure" is process narration and breaks this rule;
+  "The reservoir holds 4 billion litres" states the finding and fits.
 - **Use contrasts only when they carry a distinction.** In the preceding rule, a "contrast tic"
   means an empty setup: remove it when X is an unasserted strawman and Y is the supported point;
   keep it when both sides are real and the difference matters.
@@ -127,7 +130,13 @@ comes before the draft. The draft is never written before the ledger exists.
 For substantial research, keep one Markdown ledger with: question/claim, source class,
 publisher/author, publication/update date, URL, supporting evidence, uncertainty, and final
 citation. Map every material claim to an admissible source before returning the draft. If a claim
-cannot meet the standard, retain the gap and stop.
+cannot meet the standard, retain the gap and stop. **Fetch a bot-check page with a real browser.**
+When `web_fetch` or `curl` on a source returns a Cloudflare "Just a moment…" interstitial, that is a
+bot check: the page is neither empty nor evidence. Keep the citation that already supports the
+claim, then borrow the project's own browser (for example the repository's `@playwright/test` with
+the installed system Chrome, launched headful; headless builds usually stay on the interstitial) and
+poll until the challenge wording clears. Record the fetch mode and the saved extract path in the
+ledger, and leave any source that only ever returned the interstitial `unverified`.
 
 ### Refresh and research distillation
 
