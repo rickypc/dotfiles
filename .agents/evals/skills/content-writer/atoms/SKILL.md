@@ -216,18 +216,15 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-4eaf9682f2
+    id: r-402bfde4f3
     placements:
       - headingPath: *ref_4
     precedence: 0
     probeIds:
       - train-17
     status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: 4eaf9682f22f065da54f2bd6ce9c9f9ffce76ce2cccd871ee395015774e83897
+    tags: []
+    textSha256: 402bfde4f3e544a8a323992ea0670535bc9ff9e44a73df529e432a728613ca39
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -248,7 +245,7 @@ atoms:
     helpful: 0
     id: r-0e1df84362
     placements:
-      - headingPath: &ref_5
+      - headingPath:
           - Content Writer
           - 3. Immutable Operational Rules
     precedence: 0
@@ -258,6 +255,20 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 0e1df84362613a728a40d14de32b8d230b83170dfe8d271d8142f296f9b33524
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9299588217
+    placements:
+      - headingPath: &ref_5
+          - Content Writer
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds:
+      - train-finish-checks
+    status: active
+    tags: []
+    textSha256: 92995882170bb78f4e6c879f1e3bde351e6fb047c41a203939b5887018efa3be
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -423,7 +434,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: a59f23317d36a182bf2464c17b7aae2524137dcf7505d3e9eb0ac481e9923dbc
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-021bf776b3
@@ -523,7 +534,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 0b4902121c53f5c596f5db61a2274525e89305e9b24f293ce8d118f2748e8508
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-9a310b93eb
@@ -644,6 +655,35 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-683df81530
+    placements:
+      - headingPath:
+          - Content Writer
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 683df815304809465ec163117f19d5ea4b3d9ec7a2ff3721407ce8cb2d99fb06
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-4eaf9682f2
+    placements:
+      - headingPath:
+          - Content Writer
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: 4eaf9682f22f065da54f2bd6ce9c9f9ffce76ce2cccd871ee395015774e83897
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-b86d50ccc4
     placements:
       - headingPath:
@@ -708,9 +748,10 @@ Atoms for `skills/content-writer/SKILL.md`.
 | `r-94ecc8d759` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-5aabb81452` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-0ec42695ae` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-4eaf9682f2` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-402bfde4f3` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-07d42d731a` | Content Writer > 3. Immutable Operational Rules | 3 |
 | `r-0e1df84362` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-9299588217` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-a403e5978d` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-c6364c807e` | Content Writer > 3. Immutable Operational Rules | 1 |
 | `r-2b546fe228` | Content Writer > 3. Immutable Operational Rules | 1 |

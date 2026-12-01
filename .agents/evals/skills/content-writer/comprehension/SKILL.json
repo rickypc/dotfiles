@@ -163,7 +163,7 @@
       "split": "train"
     },
     {
-      "evidence": "Never split a link: keep the whole link on one line, even if that line runs past 100 characters, and never break inside the link text or between the link text and its target.",
+      "evidence": "Split prose around a link, never through it: the words before a break stay on the line they already occupy, the words after a break open a properly indented continuation line, and the link atom itself is never split (not inside its text, and not between its text and its target), so it stays byte-identical even when the line that holds it runs past 100 columns.",
       "expected": "B",
       "id": "train-17",
       "query": "While wrapping prose to 100 characters, a link's target would run past the limit if kept whole on one line. What does the skill require?\nA) Break the line inside the link text\nB) Keep the whole link unsplit, even if the line runs long\nC) Break between the link text and its target\nD) Shorten the target by removing the path",
@@ -337,6 +337,13 @@
       "id": "pool-02",
       "query": "Work stops because a required domain approval has not been granted. Which state does the handoff use, and what does it name?\nA) `needs-input`, naming the focused missing decision\nB) `blocked`, naming the focused missing decision\nC) `needs-input`, naming the approval boundary\nD) `blocked`, naming the approval boundary",
       "split": "validation"
+    },
+    {
+      "evidence": "- **Finish every content edit with the owned checks.** Run `bun <agents-root>/scripts/content-writer-finish.ts <path>...`: it drives `prose-cues.ts scan`, the reflow transform, and `sanitize-hidden.ts` over every edited path, then prints its exit code, the measured counts, and each residual class with the reason it is irreducibly exempt.",
+      "expected": "A",
+      "id": "train-finish-checks",
+      "query": "A content edit is finished and about to be returned to the user. Which set of checks does the owned finish gate drive over every edited path?\nA) `prose-cues.ts scan`, the reflow transform, and `sanitize-hidden.ts`, reporting exit code, measured counts, and residual classes\nB) Only the reflow transform, as a width and indentation audit\nC) The reflow transform and a hidden-character strip, with no count or residual report\nD) Biome and `bun run test`, as the repository quality gate",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

@@ -341,7 +341,8 @@
       "kind": "skill",
       "sourcePaths": [
         "skills/content-writer/SKILL.md",
-        "evals/skills/content-writer/rubric.md"
+        "evals/skills/content-writer/rubric.md",
+        "skills/content-writer/references/ai-writing-tells.md"
       ],
       "directory": "evals/skills/content-writer/",
       "requiredLanes": [
@@ -357,7 +358,8 @@
         "cases": "evals/skills/content-writer/cases.jsonl",
         "comprehension": [
           "evals/skills/content-writer/comprehension/SKILL.json",
-          "evals/skills/content-writer/comprehension/evals-rubric.json"
+          "evals/skills/content-writer/comprehension/evals-rubric.json",
+          "evals/skills/content-writer/comprehension/references-ai-writing-tells.json"
         ],
         "triggerQueries": "evals/skills/content-writer/trigger-queries.json",
         "receipts": [
@@ -368,7 +370,8 @@
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
         "atoms": [
           "evals/skills/content-writer/atoms/SKILL.md",
-          "evals/skills/content-writer/atoms/evals-rubric.md"
+          "evals/skills/content-writer/atoms/evals-rubric.md",
+          "evals/skills/content-writer/atoms/references-ai-writing-tells.md"
         ]
       },
       "archivedArtifacts": [

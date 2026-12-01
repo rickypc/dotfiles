@@ -339,7 +339,14 @@ export const tryConstruct = (s: string, i: number, allowQuote: boolean): number 
   }
   if (c === '"' && allowQuote) {
     const j = s.indexOf('"', i + 1);
-    return j === -1 ? i : j + 1;
+    // A quoted string is atomic only while it fits the width as one token. A
+    // quoted sentence of ordinary words that runs past 100 columns is not an
+    // unbreakable token: AGENTS.md section 7 requires rewrapping it like any
+    // other long sentence, so it tokenizes at its spaces instead.
+    if (j === -1 || cpLen(s.slice(i, j + 1)) > WIDTH) {
+      return i;
+    }
+    return j + 1;
   }
   if (c === '[') {
     return tryLink(s, i);

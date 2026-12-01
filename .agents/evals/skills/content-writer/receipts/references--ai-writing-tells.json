@@ -1,0 +1,32 @@
+{
+  "baseline": null,
+  "decision": "baseline",
+  "document": "skills/content-writer/references/ai-writing-tells.md",
+  "documentSha256": "444495b5927af1472ae7a0a1729f7c07ec5f5beb44bc8008f76599c7cc3322e6",
+  "fingerprint": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": [
+      "train-01",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07",
+      "train-08"
+    ],
+    "validationPassed": 4,
+    "validationTotal": 4
+  },
+  "reason": "",
+  "schema": 1,
+  "selfSha256": "7682d86be9fe1817361a5f66bbd52cf11f4235a3f6883c6c8d4eb2c6e5f2eabb",
+  "setPath": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
+  "setSha256": "edd239e47d90495db520129dbfdac57ae6a07ba58b1d209aef7f8cd9c1232818"
+}

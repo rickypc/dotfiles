@@ -18,11 +18,15 @@
   "sources": [
     {
       "sourcePath": "skills/content-writer/SKILL.md",
-      "sha256": "7817a2c0c95f7f463e14d9c3b9bad71a03cbf56c547bfa051e579c3d2c1253dc"
+      "sha256": "94dad137242a1483be4941c6e762e2d08bbd4f1c07bfc51cf53bcad2641734f6"
     },
     {
       "sourcePath": "evals/skills/content-writer/rubric.md",
       "sha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a"
+    },
+    {
+      "sourcePath": "skills/content-writer/references/ai-writing-tells.md",
+      "sha256": "444495b5927af1472ae7a0a1729f7c07ec5f5beb44bc8008f76599c7cc3322e6"
     }
   ],
   "archivedMatrixSources": [
@@ -44,7 +48,7 @@
       {
         "sourcePath": "skills/content-writer/SKILL.md",
         "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
-        "queryCount": 48,
+        "queryCount": 49,
         "queryIds": [
           "train-01",
           "train-02",
@@ -93,7 +97,8 @@
           "validation-17",
           "validation-18",
           "pool-01",
-          "pool-02"
+          "pool-02",
+          "train-finish-checks"
         ]
       },
       {
@@ -116,6 +121,25 @@
           "validation-04",
           "validation-05"
         ]
+      },
+      {
+        "sourcePath": "skills/content-writer/references/ai-writing-tells.md",
+        "setPath": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
+        "queryCount": 12,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04"
+        ]
       }
     ],
     "activationQueries": "evals/skills/content-writer/trigger-queries.json",
@@ -135,17 +159,18 @@
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
     "atoms": [
       "evals/skills/content-writer/atoms/SKILL.md",
-      "evals/skills/content-writer/atoms/evals-rubric.md"
+      "evals/skills/content-writer/atoms/evals-rubric.md",
+      "evals/skills/content-writer/atoms/references-ai-writing-tells.md"
     ]
   },
   "inventory": {
-    "contractCases": 4,
+    "contractCases": 8,
     "activationQueries": 62,
-    "comprehensionQueries": 60,
+    "comprehensionQueries": 75,
     "behaviorCases": 3
   },
   "fingerprints": {
-    "casesSha256": "310380027b52ae114050605c777aafcf178e147beb99c84998da125690334787",
+    "casesSha256": "1d63262e7b15111a113244cd74cb4058b5a4b2b286dfbd4cac8dfe8ff4486459",
     "activationQueriesSha256": "4f53bdd27f4b0d008c1ecffc3a131542d6f24842fcfffab737237c5bb08afcb1",
     "sourceRubricSha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a"
   }

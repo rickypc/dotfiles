@@ -3,6 +3,14 @@
     {
       "caseId": "atom:r-b86d50ccc4",
       "reason": "Update the example so it demonstrates both an empty contrast and a meaningful distinction."
+    },
+    {
+      "caseId": "atom:r-4eaf9682f2",
+      "reason": "The owner rule is split prose around the link, not never split a link; the old wording forbids the legal wrap."
+    },
+    {
+      "caseId": "atom:r-683df81530",
+      "reason": "The rule names a script path that does not exist under skills/content-writer/scripts, so the owned finish gate must point at the real <agents-root>/scripts/content-writer-finish.ts entrypoint."
     }
   ],
   "schemaVersion": 1

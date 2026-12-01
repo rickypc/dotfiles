@@ -58,7 +58,6 @@ need research, citations, quotation preservation, or refresh verification.
 - **Use contrasts only when they carry a distinction.** In the preceding rule, a "contrast tic"
   means an empty setup: remove it when X is an unasserted strawman and Y is the supported point;
   keep it when both sides are real and the difference matters.
-
 - **Run a full-draft editorial pass.** Check openings and endings, inflated importance, stock
   metaphors, vague attributions, unsupported benefits, padded lists, repeated framing, empty
   contrasts, and process narration. Treat these as cues; edit only where wording adds no sourced
@@ -75,15 +74,28 @@ need research, citations, quotation preservation, or refresh verification.
 - **Keep MDX/Markdown output render-safe**. Wrap code-like, formula-like, or otherwise
   renderer-sensitive tokens in inline code so MDX renders them literally, and keep every quotation
   block byte-identical. Wrap prose to 100 characters as a band, not a ceiling: refill prose a file
-  already wraps at 80 or narrower. Never split a link: keep the whole link on one line, even if that
-  line runs past 100 characters, and never break inside the link text or between the link text and
-  its target. Never split an inline code span, an MDX `{...}` expression, or a JSX tag with its
+  already wraps at 80 or narrower. Split prose around a link, never through it: the words before a
+  break stay on the line they already occupy, the words after a break open a properly indented
+  continuation line, and the link atom itself is never split (not inside its text, and not between
+  its text and its target), so it stays byte-identical even when the line that holds it runs past
+  100 columns. Never split an inline code span, an MDX `{...}` expression, or a JSX tag with its
   attributes; never begin a wrapped continuation line with an ordered-list marker, `>`, `#`, `[`,
   `{`, or a tag; keep footnote and citation continuation lines indent-aligned under their label; and
   when an inline JSX element starts a continuation line, keep the preceding space with `&nbsp;`.
-- Keep the research ledger separate from reader-facing prose. Surface uncertainty, do not fill gaps
-  from memory, and ask one focused question when audience, language, refresh state, or evidence
-  standard changes the result.
+- **Write for the common reader, not for a specialist.** No draft should need a rocket science
+  degree to be read: every fact the ledger proves survives, and only the register that carries it
+  changes. Lead with the everyday word, state one idea per sentence, and cut the clause that exists
+  only to display expertise. Example: "the recognition through which the aggregates are purified"
+  makes the same claim as "the insight that purifies the five aggregates"; keep the second and keep
+  every link target beside the word it glosses.
+- Keep the research ledger separate from reader-facing prose.
+- **Finish every content edit with the owned checks.** Run
+  `bun <agents-root>/scripts/content-writer-finish.ts <path>...`: it drives `prose-cues.ts scan`,
+  the reflow transform, and `sanitize-hidden.ts` over every edited path, then prints its exit code,
+  the measured counts, and each residual class with the reason it is irreducibly exempt. A draft
+  whose closeout checks did not run is not `ready`. Surface uncertainty, do not fill gaps from
+  memory, and ask one focused question when audience, language, refresh state, or evidence standard
+  changes the result.
 - SEO and GEO are one paired mode: enable both or neither. Do not lower the evidence standard to
   satisfy a format, SEO, or deadline request.
 
@@ -149,7 +161,14 @@ evidence, then assign one status:
 - `unverified`: live evidence cannot verify the claim.
 
 The verified current fact wins. Reject obsolete and unverified claims; do not preserve them as a
-chronological log.
+chronological log. ### Finish the edit
+
+Before the result is returned, run `bun <agents-root>/scripts/content-writer-finish.ts <path>...`
+over every edited path. It drives `prose-cues.ts scan`, the reflow transform in its default
+over-limit mode, and the hidden-character sanitizer as a dry-run preview, then reports the exit
+code, the measured counts, and each residual class with the reason it is irreducibly exempt. A
+repository owner-frozen against band refill keeps its corpus byte-identical, so the finish step
+never passes the band refill flag.
 
 ## 6. Output & Completion Contract
 
@@ -160,18 +179,20 @@ the audience, and the result to be exactly `ready`.
 
 ### Content quality matrix
 
-| Criterion           | Pass evidence                                                                                                                 |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Claim coverage      | every material claim maps to an admissible source                                                                             |
-| Citation accuracy   | each citation supports the claim it is attached to                                                                            |
-| Quotation fidelity  | every quotation byte-identical, continuation lines included                                                                   |
-| Information density | no section collapses below the host document's paragraph/word floor                                                           |
-| Link retention      | every pre-existing inline link is preserved                                                                                   |
-| Voice neutrality    | no repeated filler framing; no second person outside quotations                                                               |
-| Human voice         | no repeated template sentence, no "X rather than Y" tic, no process metadiscourse                                             |
-| Register fidelity   | instructional/liturgical procedure, order, and wording unchanged                                                              |
-| Source attribution  | each source line carries publisher, date, and URL                                                                             |
-| MDX safety          | renderer-sensitive tokens are inline code; prose filled to the 100-character band; no continuation line starts with structure |
+| Criterion                 | Pass evidence                                                                                                                 |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Claim coverage            | every material claim maps to an admissible source                                                                             |
+| Citation accuracy         | each citation supports the claim it is attached to                                                                            |
+| Quotation fidelity        | every quotation byte-identical, continuation lines included                                                                   |
+| Information density       | no section collapses below the host document's paragraph/word floor                                                           |
+| Link retention            | every pre-existing inline link is preserved                                                                                   |
+| Voice neutrality          | no repeated filler framing; no second person outside quotations                                                               |
+| Human voice               | no repeated template sentence, no "X rather than Y" tic, no process metadiscourse                                             |
+| Register fidelity         | instructional/liturgical procedure, order, and wording unchanged                                                              |
+| Source attribution        | each source line carries publisher, date, and URL                                                                             |
+| Common-reader readability | plain wording, one idea per sentence, no specialist register                                                                  |
+| Harmonious content        | one consistent voice across the whole edited set, not a per-file patchwork                                                    |
+| MDX safety                | renderer-sensitive tokens are inline code; prose filled to the 100-character band; no continuation line starts with structure |
 
 `needs-input` names the focused missing decision; `blocked` names the evidence, approval, or format
 boundary. Fluency, citation count, or an outline is not proof. Never conceal unsupported claims or

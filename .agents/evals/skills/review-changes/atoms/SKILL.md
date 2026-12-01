@@ -195,7 +195,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 6f750d1e1418479426066cb831f49dc6d48dd3da3c05a8622361b2f42dab5170
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-e4e290da49
@@ -292,7 +292,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 82b6e348008f67b052a44a5376bb310876ab53ec630a7580e374ab8228bff35b
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-c918cb245b
@@ -309,7 +309,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: c918cb245ba9ead130314fb23b329c4fe3cf19972c68be41d27032a882c1934e
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-14ab2f8b9d
@@ -323,7 +323,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 14ab2f8b9d4d5a47be0db06cf058cfecac4abf77e14c395dd2fb2c8abdbc9055
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-65ac52b30f
@@ -339,7 +339,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 65ac52b30f449d0b11a74feb66da10c00d5f63fa91e7262692406af90cd29177
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-fabcfe215b
@@ -353,7 +353,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: fabcfe215b4070d6d8c8845095b35dc561cc0f66a021568090a2f67d4e3e782a
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-3de9652d36
@@ -522,7 +522,7 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: d7e5a697a8721cbe46273bbfdefac7810879c9cde41bc3d27a68d1cab6c934d8
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-80087a1f81
@@ -539,7 +539,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 80087a1f81492c16a9c9b6e826a9a8e98c97ba7210a8fab25e5a746d0e8784b9
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-90e78c1c8a
@@ -553,7 +553,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 90e78c1c8af60b51668e5a70b9fdf7618f3ce855a587eebc458fb161d2727e7b
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-cf78b43ff8
@@ -567,7 +567,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: cf78b43ff84c57fa2355449343d86679f3c1402bb54b3c68935746ee6d153dd3
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-10ea1a7aea
@@ -646,7 +646,7 @@ atoms:
     id: r-9216f15fa2
     placements:
       - headingPath: *ref_13
-      - headingPath: &ref_14
+      - headingPath:
           - Review Changes
           - 6. Output & Completion Contract
     precedence: 0
@@ -675,7 +675,9 @@ atoms:
     helpful: 0
     id: r-038c00b613
     placements:
-      - headingPath: *ref_14
+      - headingPath: &ref_14
+          - Review Changes
+          - 6. Output & Completion Contract
     precedence: 0
     probeIds:
       - train-12

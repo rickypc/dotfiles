@@ -1,0 +1,96 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "id": "train-01",
+      "split": "train",
+      "evidence": "patterns 1 to 5 justify an edit on one sighting",
+      "expected": "A",
+      "query": "A draft carries one staged run-up before a routine claim. What does the reference require?\nA) One sighting of a pattern in the first group is enough to act\nB) The tell must appear three or more times before any edit is made\nC) The rule applies only to text longer than 500 words\nD) The tells are left in place because they show the writer revised the draft"
+    },
+    {
+      "id": "train-02",
+      "split": "train",
+      "evidence": "a pattern marked weak alone needs other tells in the same passage before acting",
+      "expected": "A",
+      "query": "What does a pattern marked weak alone require before it may be acted on?\nA) Other tells in the same passage\nB) A second reviewer to confirm the sighting\nC) Confirmation from the document owner before any edit\nD) The same tell to appear twice in one sentence"
+    },
+    {
+      "id": "train-03",
+      "split": "train",
+      "evidence": "These are tells wherever they appear",
+      "expected": "B",
+      "query": "How are the overused AI words treated compared with the phrases in sections twelve to eighteen?\nA) Only in clusters of three or more\nB) They are tells wherever they appear, not only in clusters\nC) Only when the sentence also contains a vague association\nD) Only in the closing paragraph of a section"
+    },
+    {
+      "id": "train-04",
+      "split": "train",
+      "evidence": "Shallow -ing phrases",
+      "expected": "C",
+      "query": "What distinguishes a shallow -ing phrase from an ordinary present participle?\nA) It always ends in -izing\nB) It appears in the first sentence of a paragraph\nC) An -ing phrase is bolted onto a simple fact to make it sound deeper\nD) It names a source explicitly instead of an unnamed one"
+    },
+    {
+      "id": "train-05",
+      "split": "train",
+      "evidence": "A risk estimate is never proof of authorship",
+      "expected": "A",
+      "query": "A detector returns a high risk score. What must the review report say?\nA) That AI-like signals are present, never that the text was written by AI\nB) That the text was written by AI and name the author\nC) That the change is rejected until the score drops\nD) Nothing at all, because detectors are never used"
+    },
+    {
+      "id": "train-06",
+      "split": "train",
+      "evidence": "Ask for a longer sample when the text is under about 80 words",
+      "expected": "D",
+      "query": "The detector is asked to judge a 40-word paragraph. What do the rules require?\nA) Report the score anyway and mark it conclusive\nB) Refuse to use the detector in any review\nC) Pad the text to 80 words before scoring it\nD) Ask for a longer sample before relying on the result"
+    },
+    {
+      "id": "train-07",
+      "split": "train",
+      "evidence": "The mixed class exists because real writing combines original, generated, and paraphrased",
+      "expected": "A",
+      "query": "Why does the classifier carry a mixed document class?\nA) Real writing combines original, generated, and paraphrased material\nB) The two production heads disagree on every sample\nC) The local analyzer returns a score between zero and one\nD) The mixed class holds every sample under 80 words"
+    },
+    {
+      "id": "train-08",
+      "split": "train",
+      "evidence": "The local analyzer and the production model are different components",
+      "expected": "B",
+      "query": "What is the relationship between the local 0-100 analyzer and the production two-level model?\nA) The local analyzer is a smaller copy of the production model\nB) They are different components whose capabilities must not be conflated\nC) The production model is the local analyzer with a threshold applied\nD) The local analyzer replaced the production model for English only"
+    },
+    {
+      "id": "validation-01",
+      "split": "validation",
+      "evidence": "Leave a watched phrase alone inside a quotation, a title, a proper name",
+      "expected": "A",
+      "query": "A quoted block in the draft contains three watched phrases. What does the reference say to do?\nA) Leave the phrases alone, because a quotation is out of scope\nB) Rewrite the quotation so no tell survives\nC) Cut the quotation from the draft entirely\nD) Replace the quotation with a paraphrase that keeps no tell"
+    },
+    {
+      "id": "validation-02",
+      "split": "validation",
+      "evidence": "Text written before November 30, 2022 is not AI-written",
+      "expected": "C",
+      "query": "A source passage is dated 2019 and contains several tells. What follows?\nA) The passage is AI-written and must be rewritten\nB) The passage is AI-written only if the score is high\nC) The passage is not AI-written, because it predates the given date\nD) The passage is AI-written only if a chatbot residue phrase appears"
+    },
+    {
+      "id": "validation-03",
+      "split": "validation",
+      "evidence": "markup, citation, comment, and edit-summary indicators",
+      "expected": "A",
+      "query": "Which Wikipedia indicators are said not to transfer to ordinary prose?\nA) Markup, citation, comment, and edit-summary indicators\nB) The undue-emphasis and vague-association content signs\nC) The AI-vocabulary density and copula-avoidance signs\nD) Every indicator on the page, without exception"
+    },
+    {
+      "id": "validation-04",
+      "split": "validation",
+      "evidence": "Sentence-level results locate sections that warrant closer attention",
+      "expected": "B",
+      "query": "What do sentence-level classifications establish?\nA) Proof of who wrote each sentence\nB) Which sections warrant closer attention\nC) The document-level verdict, overruling it when they disagree\nD) A final authorship verdict when at least half the sentences match"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "content-writer--references-ai-writing-tells",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/content-writer/references/ai-writing-tells.md"
+}

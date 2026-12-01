@@ -29,9 +29,9 @@
     ],
     "validationPassed": 13
   },
-  "decision": "rebaseline",
+  "decision": "allowed-equal",
   "document": "skills/review-changes/SKILL.md",
-  "documentSha256": "17a45ba9501b323f8141888499386f6f6d2f389c9f7010a69e4717008d585ad9",
+  "documentSha256": "cc447e951b8feae23c6938c555f9cab3e1b8618bd7ca50b7278d9e13722c4332",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -70,9 +70,9 @@
     "validationPassed": 13,
     "validationTotal": 13
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "train-22 already fails on the recorded baseline, so the AI-writing-tells edit neither regresses nor newly passes a probe",
   "schema": 1,
-  "selfSha256": "d479cb1a8b2de666d58d399777c89dea3b50072f96dc8efbab749f0d19db8729",
+  "selfSha256": "2713da1de750eeea869dcabcfa2eb4ce1e7b9304bb00339a7b55b108be389b20",
   "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
   "setSha256": "382537cdad01e753970c4e14889c701bd0c0b4e9364810089799c944f93589da"
 }
