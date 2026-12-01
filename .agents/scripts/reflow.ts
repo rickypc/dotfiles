@@ -8,6 +8,15 @@
  * takes as many atoms as fit within 100 columns, and a short line appears only
  * where an unbreakable atom forces it; a line may run past 100 only to end at
  * an unbreakable token, which closes its own line.
+ *
+ * Owner rule "DO NOT TOUCH THE LINK": an inline link is atomic. The words
+ * before the break fill the existing line as close to 100 columns as it
+ * allows, and the words after the break open a new line indented at the
+ * block's continuation indent. The link itself is never split, shortened, or
+ * retargeted, so a line whose only unbreakable atom is a link that cannot fit
+ * under its own indent is accepted past 100 columns and reported as
+ * `class=link-atom`.
+ *
  * Usage: bun <agents-root>/scripts/reflow.ts <file-or-dir>... [--band] [--write] [--report]
  * Dry run by default; `--write` applies refills; `--report` prints residuals.
  */
@@ -21,6 +30,7 @@ import { runMain } from '../utils/cli/index.js';
 import {
   classifyFile,
   DEFAULT_OPTIONS,
+  overLimitClass,
   type ReflowResult,
   reflowText,
   residualOverLimitLines,
@@ -144,7 +154,7 @@ const expandPaths = async (paths: readonly string[]): Promise<string[]> => {
 const reportOverLimit = (file: string, output: string, deps: ReflowDeps): void => {
   for (const r of classifyFile(output)) {
     if (r && cpLen(r.raw) > DEFAULT_OPTIONS.width) {
-      deps.log(`[reflow] over100 ${file}:${r.n} class=${r.kind ?? 'unknown'}`);
+      deps.log(`[reflow] over100 ${file}:${r.n} class=${overLimitClass(r, DEFAULT_OPTIONS.width)}`);
     }
   }
 };

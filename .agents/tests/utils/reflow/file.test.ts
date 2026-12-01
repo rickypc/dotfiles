@@ -1,13 +1,28 @@
 /**
- * reflow-band.test.ts - band-mode greedy max-fill goldens (s43-s74).
- * Scope: shared-suite-integration - the SUT (scripts/reflow.ts band mode) and
- * its local engine (utils/reflow/index.ts) stay real; every fixture is inline, so no
+ * reflow-band.test.ts - band-mode greedy max-fill goldens (s43-s76) plus the
+ * link-atom owner-rule goldens (s77-s79).
+ * Scope: shared-suite-integration - the SUT (utils/reflow/file.ts and its local
+ * engine utils/reflow/index.ts) stay real; every fixture is inline, so no
  * filesystem boundary is touched.
  */
 
 import { describe, expect, test } from 'bun:test';
-import { reflowText, verifyInvariants } from '../../../utils/reflow/file.js';
-import { cpLen } from '../../../utils/reflow/index.js';
+import {
+  classifyFile,
+  DEFAULT_OPTIONS,
+  type LineRec,
+  overLimitClass,
+  reflowText,
+  residualOverLimitLines,
+  verifyInvariants,
+} from '../../../utils/reflow/file.js';
+import {
+  BAND_FLOOR,
+  cpLen,
+  type ReflowOptions,
+  tokenize,
+  WIDTH,
+} from '../../../utils/reflow/index.js';
 
 const aidpGateAuthored = [
   "- **Configured Final Gate.** Verify the final-gate command string against the project's",
@@ -434,5 +449,63 @@ describe('width measure: visible columns, not raw code points', () => {
     expect(r.changed).toBe(false);
     expect(r.output).toBe(authoredLong);
     expect(verifyInvariants(authoredLong, r.output)).toEqual([]);
+  });
+});
+
+describe('owner rule: an over-limit link atom is accepted, never split', () => {
+  // Mutation map: the whitespace-only guard in linkAtomOverLimit pins s77's blank
+  // boundary; dropping the kind gate in overLimitClass, the width term, or the
+  // indent term of linkAtomOverLimit fails s78's controls; removing the
+  // link-atom reclassification in bodyKind fails s79's kind and residual
+  // assertions, because the line would stay prose, form a paragraph block with
+  // a violation, and emit an unbreakable-atom residual instead of being
+  // accepted byte-identical.
+  const overAtom = `[label](https://example.com/${'a'.repeat(110)})`;
+  const fitAtom = '[label](https://example.com/fits-under-the-limit)';
+  const indentedAtom = `    [label](https://example.com/${'b'.repeat(68)})`;
+  const linkFile = [
+    'A short intro paragraph that stays well under the limit here.',
+    '',
+    overAtom,
+    '',
+    'A closing paragraph that follows the accepted link line.',
+  ].join('\n');
+
+  test('s77: a whitespace-only prose record is never a link atom', () => {
+    const rec: LineRec = { indent: 0, kind: 'prose', n: 1, raw: '   ' };
+    expect(overLimitClass(rec, WIDTH)).toBe('prose');
+    expect(overLimitClass(rec, 1)).toBe('prose');
+  });
+
+  test('s78: an over-limit link atom is classified at its own indent and width', () => {
+    expect(tokenize(overAtom).atoms).toHaveLength(1);
+    expect(cpLen(overAtom)).toBe(139);
+    const flat: LineRec = { indent: 0, kind: 'prose', n: 1, raw: overAtom };
+    expect(overLimitClass(flat, WIDTH)).toBe('link-atom');
+    expect(overLimitClass(flat, 200)).toBe('prose');
+    const indented: LineRec = { indent: 4, kind: 'prose', n: 2, raw: indentedAtom };
+    expect(cpLen(indentedAtom) - 4).toBe(97);
+    expect(overLimitClass(indented, WIDTH)).toBe('link-atom');
+    expect(overLimitClass(indented, 102)).toBe('prose');
+    const fit: LineRec = { indent: 0, kind: 'prose', n: 3, raw: fitAtom };
+    expect(overLimitClass(fit, WIDTH)).toBe('prose');
+    const code: LineRec = { indent: 0, kind: 'code', n: 4, raw: overAtom };
+    expect(overLimitClass(code, WIDTH)).toBe('code');
+  });
+
+  test('s79: an over-limit link line is accepted byte-identical in both modes', () => {
+    const recs = classifyFile(linkFile);
+    expect(recs.find((r) => r.raw === overAtom)?.kind).toBe('link-atom');
+    expect(classifyFile(fitAtom)[0]?.kind).toBe('prose');
+    const defaultOptions: ReflowOptions = { ...DEFAULT_OPTIONS };
+    const bandOptions: ReflowOptions = { band: true, bandFloor: BAND_FLOOR, width: WIDTH };
+    for (const options of [defaultOptions, bandOptions]) {
+      const r = reflowText(linkFile, options);
+      expect(r.changed).toBe(false);
+      expect(r.output).toBe(linkFile);
+      expect(r.residuals).toEqual([]);
+      expect(residualOverLimitLines(r.output, options)).toEqual([]);
+      expect(verifyInvariants(linkFile, r.output)).toEqual([]);
+    }
   });
 });

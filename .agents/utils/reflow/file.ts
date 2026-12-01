@@ -3,6 +3,11 @@
  * over-limit reflow transform for Markdown/MDX. The tokenizer and wrap DP
  * live in utils/reflow/index.ts; this module owns the file-level structure scan.
  * Consumed by scripts/reflow.ts and its Bun suite.
+ *
+ * Owner rule "DO NOT TOUCH THE LINK": a prose line whose only unbreakable
+ * atom is an inline link that cannot fit under its own indent is classified
+ * `link-atom` and accepted past 100 columns. The link stays byte-identical;
+ * the words around it still wrap to the band. See KIND_RULES below.
  */
 
 import { fmEntries, normalizeFrontmatter, splitFrontmatter } from './frontmatter.js';
@@ -47,6 +52,7 @@ export type Kind =
   | 'import-line'
   | 'jsx-multi'
   | 'jsx-only'
+  | 'link-atom'
   | 'prose'
   | 'quote-lazy'
   | 'quote-list'
@@ -122,6 +128,29 @@ const applyInTag = (ch: string, prev: string, state: ConstructState): void => {
       state.depth--;
     }
   }
+};
+
+// Owner rule (2026-11-30, "DO NOT TOUCH THE LINK"): an inline link is atomic.
+// A prose line runs past the width limit because one of its link atoms cannot
+// fit under that line's own indent; the link is never split, shortened, or
+// retargeted to make it fit, and the over-limit line is accepted as-is. The
+// surrounding words still wrap normally: the words before the break fill the
+// existing line as close to 100 columns as it allows, and the words after the
+// break open a continuation line at the block's continuation indent.
+//
+// A prose line is link-atom over-limit when tokenizing it leaves a link atom
+// wider than the columns between its own indent and the limit. The atom then
+// cannot sit on any line of this block, so no legal wrap exists and the link
+// stays byte-identical while the line is accepted past 100 columns.
+const isLinkAtom = (atom: string): boolean => /^\[[^\]]*\]\([^)\s]*\)/.test(atom);
+
+const linkAtomOverLimit = (raw: string, width: number): boolean => {
+  const trimmed = raw.trim();
+  if (trimmed.length === 0) {
+    return false;
+  }
+  const { atoms } = tokenize(trimmed);
+  return atoms.some((atom) => isLinkAtom(atom) && cpLen(atom) + indentOf(raw) > width);
 };
 
 export const DEFAULT_OPTIONS: ReflowOptions = { band: false, bandFloor: BAND_FLOOR, width: WIDTH };
@@ -500,6 +529,15 @@ const listItemBlock = (
 const nonWhitespace = (text: string): string => text.replace(/\s+/g, '');
 
 const normalizeText = (text: string): string => text.replaceAll('&nbsp;', ' ').replace(/\s+/g, ' ');
+
+// Exported for the reflow CLI report so an owner-rule accepted over-limit line
+// names its class (link-atom) instead of the generic structural kind.
+export const overLimitClass = (r: LineRec, width: number): string => {
+  if (r.kind === 'prose' && linkAtomOverLimit(r.raw, width)) {
+    return 'link-atom';
+  }
+  return r.kind ?? 'unknown';
+};
 
 const paragraphBounds = (recs: readonly LineRec[], i: number): { first: number; last: number } => {
   const blank = (index: number): boolean => (recs[index]?.raw.trim() ?? '') === '';
@@ -964,7 +1002,11 @@ const bodyKind = (recs: readonly LineRec[], i: number, scan: BodyScan): number =
     return i + 1;
   }
   r.kind = 'prose';
-  return multiLineConstruct(recs, i);
+  const next = multiLineConstruct(recs, i);
+  if (r.kind === 'prose' && linkAtomOverLimit(r.raw, WIDTH)) {
+    r.kind = 'link-atom';
+  }
+  return next;
 };
 
 const bodyStep = (recs: readonly LineRec[], i: number, scan: BodyScan): number => {
