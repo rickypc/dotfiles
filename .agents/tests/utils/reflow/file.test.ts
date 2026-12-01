@@ -7,6 +7,7 @@
 
 import { describe, expect, test } from 'bun:test';
 import { reflowText, verifyInvariants } from '../../../utils/reflow/file.js';
+import { cpLen } from '../../../utils/reflow/index.js';
 
 const aidpGateAuthored = [
   "- **Configured Final Gate.** Verify the final-gate command string against the project's",
@@ -393,5 +394,45 @@ describe('band mode: line-leading link goldens', () => {
     expect(reflowText(r.output, { band: true }).changed).toBe(false);
     expect(verifyInvariants(ownershipHead, r.output)).toEqual([]);
     expect(reflowText(ownershipHead).changed).toBe(false);
+  });
+  test('s75: a line prefixed with a glued nbsp stays structural and byte-identical', () => {
+    const text = [
+      'A paragraph long enough to hold its own wrap while the corpus keeps the glued prefix intact '
+        + 'here.',
+      '&nbsp;<code>{phrase.transliteration.children}</code>',
+    ].join('\n');
+    const r = reflowText(text);
+    expect(r.changed).toBe(false);
+    expect(r.output).toBe(text);
+  });
+});
+
+describe('width measure: visible columns, not raw code points', () => {
+  // Mutation map: a raw [...s].length count fails both goldens, so a line the
+  // old measure called over the limit (105 code points) is refilled even though
+  // its visible width is exactly 100, or a zero-advance mark is charged a column.
+  const tibetanTitle = '\u0f56\u0fb1\u0f44\u0f0b\u0f42\u0f72\u0f0b\u0f58\u0f46\u0f7c\u0f0b\u0f54';
+  const authoredTibetan = `practice: the Tibetan title, ${tibetanTitle}, joins the rite and the offering into one, and the`;
+  const authoredLong = `${authoredTibetan} formula`;
+
+  test('the measure charges no column for a Tibetan combining mark or tsheg', () => {
+    expect([...tibetanTitle].length).toBe(12);
+    expect(cpLen(tibetanTitle)).toBe(6);
+    expect(cpLen('\u0f42\u0f0f\u0f42\u0f0b\u0f0f')).toBe(4);
+    expect(cpLen('practice:')).toBe(9);
+  });
+
+  test('s76: a line the raw count would flag keeps its authored wrap', () => {
+    const exact = reflowText(authoredTibetan);
+    expect(exact.changed).toBe(false);
+    expect(exact.output).toBe(authoredTibetan);
+    expect(exact.residuals).toEqual([]);
+
+    expect(cpLen(authoredTibetan)).toBe(86);
+    expect(cpLen(authoredLong)).toBe(94);
+    const r = reflowText(authoredLong);
+    expect(r.changed).toBe(false);
+    expect(r.output).toBe(authoredLong);
+    expect(verifyInvariants(authoredLong, r.output)).toEqual([]);
   });
 });

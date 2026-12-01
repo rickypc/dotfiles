@@ -349,12 +349,12 @@ describe('scenario matrix: atoms and links', () => {
     );
   });
 
-  test('s11: a break before an inline JSX element emits one nbsp and never duplicates it', () => {
+  test('s11: a break before an inline JSX element emits no nbsp and never duplicates one', () => {
     const r = reflowText(
-      'This introductory text is crafted to fill the width of the first line almost completely before <Tag attr="value">paired content</Tag> which begins the continuation line receiving one nbsp.',
+      'This introductory text is crafted to fill the width of the first line almost completely before <Tag attr="value">paired content</Tag> which begins the continuation line receiving no nbsp.',
     );
     expect(r.output).toBe(
-      'This introductory text is crafted to fill the width of the first line almost completely before\n&nbsp;<Tag attr="value">paired content</Tag> which begins the continuation line receiving one nbsp.',
+      'This introductory text is crafted to fill the width of the first line almost completely before\n<Tag attr="value">paired content</Tag> which begins the continuation line receiving no nbsp.',
     );
     expect(reflowText(r.output).changed).toBe(false);
     const glued = reflowText(

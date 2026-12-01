@@ -81,7 +81,24 @@ const completeLinkStart = (atom: string): boolean => {
   return after === '(' || after === '[';
 };
 
-export const cpLen = (s: string): number => [...s].length;
+// The width measure is the visible column count, not `[...s].length`: Tibetan
+// combining marks stack on their base letter and the syllable separator (tsheg)
+// carries no full-cell advance, so both cost no column and a 105-code-point
+// Tibetan line can be exactly 100 columns wide. `Bun.stringWidth` is the wrong
+// rule here: it charges two columns per CJK character and zero per Latin
+// combining mark, which disagrees with how this corpus is measured. The name
+// stays `cpLen` because the shared suites, the declaration-order packet, and the
+// reflow atom map already bind to it.
+const TIBETAN_ZERO_WIDTH = new Set<string>([
+  ...['\u0f0b', '\u0f0c'],
+  ...[...Array(0x14).keys()].map((k) => String.fromCodePoint(0x0f71 + k)),
+  ...['\u0f86', '\u0f87'],
+  ...[...Array(0x2c).keys()].map((k) => String.fromCodePoint(0x0f8d + k)),
+  '\u0fc6',
+]);
+
+export const cpLen = (s: string): number =>
+  [...s].filter((ch) => !TIBETAN_ZERO_WIDTH.has(ch)).length;
 
 const atomsFit = (plan: WrapPlan): boolean => {
   const firstAvail = plan.options.width - cpLen(plan.prefixes[0] ?? '');
@@ -148,24 +165,33 @@ const nextPending = (
 
 const renderSep = (sep: 'space' | 'nbsp'): string => (sep === 'nbsp' ? '&nbsp;' : ' ');
 
-const sepCost = (sep: 'space' | 'nbsp'): number => (sep === 'nbsp' ? 6 : 1);
-
-const startsWithOpenTag = (atom: string): boolean => /^<[A-Za-z]/.test(atom);
-
+// No `&nbsp;` is emitted at a break before an inline JSX element: the site's
+// own smart-space pipeline (`src/plugins/smart-space.ts`, `remarkSmartSpace`
+// twin for MDX) keeps that space at build time, so the source keeps a plain
+// space and the rendered text does not change.
 const joinAtoms = (plan: WrapPlan, first: boolean, idx: number, nxt: number): string => {
-  const insert = !first && startsWithOpenTag(plan.atoms[idx] ?? '') ? '&nbsp;' : '';
-  let line = (plan.prefixes[first ? 0 : 1] ?? '') + insert + (plan.atoms[idx] ?? '');
+  let line = (plan.prefixes[first ? 0 : 1] ?? '') + (plan.atoms[idx] ?? '');
   for (let k = idx; k < nxt - 1; k++) {
     line += renderSep(plan.seps[k] ?? 'space') + (plan.atoms[k + 1] ?? '');
   }
   return line;
 };
 
+const reconstruct = (plan: WrapPlan, choice: readonly number[]): string[] => {
+  const lines: string[] = [];
+  let idx = 0;
+  while (idx < plan.atoms.length) {
+    const nxt = choice[idx] ?? plan.atoms.length;
+    lines.push(joinAtoms(plan, lines.length === 0, idx, nxt));
+    idx = nxt;
+  }
+  return lines;
+};
+
+const sepCost = (sep: 'space' | 'nbsp'): number => (sep === 'nbsp' ? 6 : 1);
+
 const planWidth = (plan: WrapPlan, i: number, j: number, first: boolean): number => {
   let w = cpLen(plan.prefixes[first ? 0 : 1] ?? '');
-  if (!first && startsWithOpenTag(plan.atoms[i] ?? '')) {
-    w += 6;
-  }
   for (let k = i; k < j; k++) {
     w += plan.lens[k] ?? 0;
     if (k < j - 1) {
@@ -205,16 +231,7 @@ const lineCost = (
   return w > plan.options.bandFloor ? 0 : 1;
 };
 
-const reconstruct = (plan: WrapPlan, choice: readonly number[]): string[] => {
-  const lines: string[] = [];
-  let idx = 0;
-  while (idx < plan.atoms.length) {
-    const nxt = choice[idx] ?? plan.atoms.length;
-    lines.push(joinAtoms(plan, lines.length === 0, idx, nxt));
-    idx = nxt;
-  }
-  return lines;
-};
+const startsWithOpenTag = (atom: string): boolean => /^<[A-Za-z]/.test(atom);
 
 const suffixBalanced = (plan: WrapPlan, j: number): boolean => {
   let run = 0;
@@ -229,8 +246,9 @@ const suffixBalanced = (plan: WrapPlan, j: number): boolean => {
 
 // AGENTS.md section 7: "never let a wrapped continuation line begin with
 // structure" and a break is allowed "only with balanced tags after it"; an
-// inline JSX element beginning a continuation keeps its preceding space as
-// `&nbsp;`, and a complete inline link may lead the continuation line.
+// inline JSX element may begin a continuation line (the site's smart-space
+// plugin restores its leading space at build time), and a complete inline link
+// may lead the continuation line.
 const breakLegal = (plan: WrapPlan, j: number): boolean => {
   const atom = plan.atoms[j] ?? '';
   const openSep = (plan.seps[j - 1] ?? 'space') === 'space';
