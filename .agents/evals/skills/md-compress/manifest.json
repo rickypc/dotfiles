@@ -1,59 +1,32 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:md-compress",
-  "scope": "evals/skills/md-compress/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/md-compress/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/md-compress/SKILL.md",
-      "sha256": "d414981e82fed41a9c3b7e597dd7ab5723753eb1b03c355bb2566f2f6140582b"
-    },
-    {
-      "sourcePath": "evals/skills/md-compress/rubric.md",
-      "sha256": "1787410479065cefee80e1718ccff6e2bbee85b9a4e328d9a86e91b9ef20298b"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
       "canonicalPath": "evals/skills/md-compress/cases.jsonl",
-      "sha256": "5c2c48064d1df38326e79960e3da5ef6d167cae771731374e609acaff0c4b7e3",
       "caseIds": [
         "compress-protection",
         "compress-private",
         "md-compress-skill-contract-template",
         "md-compress-skill-contract-no-robotic-persona"
-      ]
+      ],
+      "sha256": "5c2c48064d1df38326e79960e3da5ef6d167cae771731374e609acaff0c4b7e3"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
       "canonicalPath": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl",
-      "sha256": "28a8a62f4d282751b4bf3c78bf30c2a6c50b16075479c1b0eca08bb4edf7d570",
-      "caseIds": [
-        "typed-transaction",
-        "temporary-backup",
-        "token-validation"
-      ]
+      "caseIds": ["typed-transaction", "temporary-backup", "token-validation"],
+      "sha256": "28a8a62f4d282751b4bf3c78bf30c2a6c50b16075479c1b0eca08bb4edf7d570"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/md-compress/trigger-queries.json",
+    "atoms": [
+      "evals/skills/md-compress/atoms/SKILL.md",
+      "evals/skills/md-compress/atoms/evals-rubric.md"
+    ],
     "cases": "evals/skills/md-compress/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/md-compress/SKILL.md",
-        "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
         "queryCount": 40,
         "queryIds": [
           "train-01",
@@ -96,11 +69,11 @@
           "validation-12",
           "train-27",
           "train-28"
-        ]
+        ],
+        "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
+        "sourcePath": "skills/md-compress/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/md-compress/rubric.md",
-        "setPath": "evals/skills/md-compress/comprehension/evals-rubric.json",
         "queryCount": 13,
         "queryIds": [
           "train-01",
@@ -116,38 +89,55 @@
           "train-08",
           "validation-04",
           "validation-05"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/md-compress/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/md-compress/SKILL.md",
-        "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
-        "path": "evals/skills/md-compress/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/md-compress/rubric.md",
+        ],
         "setPath": "evals/skills/md-compress/comprehension/evals-rubric.json",
-        "path": "evals/skills/md-compress/receipts/rubric.json"
+        "sourcePath": "evals/skills/md-compress/rubric.md"
       }
     ],
     "ledger": "evals/skills/md-compress/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/md-compress/atoms/SKILL.md",
-      "evals/skills/md-compress/atoms/evals-rubric.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/md-compress/receipts/SKILL.json",
+        "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
+        "sourcePath": "skills/md-compress/SKILL.md"
+      },
+      {
+        "path": "evals/skills/md-compress/receipts/rubric.json",
+        "setPath": "evals/skills/md-compress/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/md-compress/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 7,
-    "activationQueries": 62,
-    "comprehensionQueries": 51,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "f4f585db54869acba6436bb6494cf017ccba563b1f25c82bac121c0f260b2fea",
     "activationQueriesSha256": "eaed3e25fd59d1d6cf4f0124cf5115caed2760fcf75b7ca8f667cf0e507a31c1",
+    "casesSha256": "f4f585db54869acba6436bb6494cf017ccba563b1f25c82bac121c0f260b2fea",
     "sourceRubricSha256": "1787410479065cefee80e1718ccff6e2bbee85b9a4e328d9a86e91b9ef20298b"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 51,
+    "contractCases": 7
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:md-compress",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/md-compress/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/md-compress/rubric.md",
+  "sources": [
+    {
+      "sha256": "d414981e82fed41a9c3b7e597dd7ab5723753eb1b03c355bb2566f2f6140582b",
+      "sourcePath": "skills/md-compress/SKILL.md"
+    },
+    {
+      "sha256": "1787410479065cefee80e1718ccff6e2bbee85b9a4e328d9a86e91b9ef20298b",
+      "sourcePath": "evals/skills/md-compress/rubric.md"
+    }
+  ]
 }

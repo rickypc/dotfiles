@@ -76,8 +76,8 @@
       "expected": "A",
       "id": "train-08",
       "query": "A file begins with bytes 1f 8b and has no other known magic. Which kind does the detection table assign?\nA) firmware\nB) zip\nC) generic-binary\nD) pcap",
-      "split": "train",
-      "retired": "The prompt asks about gzip magic, but its evidence quotes uImage magic; retire the mismatched evidence and replace it with a source-aligned uImage probe."
+      "retired": "The prompt asks about gzip magic, but its evidence quotes uImage magic; retire the mismatched evidence and replace it with a source-aligned uImage probe.",
+      "split": "train"
     },
     {
       "evidence": "A `.jsc` produced by bytenode cannot be decompiled at all: use strings and runtime hooks.",

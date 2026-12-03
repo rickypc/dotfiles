@@ -191,17 +191,18 @@ tags:
 title: Atom map for evals/skills/md-compress/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/md-compress/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 2 |
-| `r-8fcd4d936d` | Markdown Compression Evaluation Rubric | 1 |
-| `r-267c23695b` | Markdown Compression Evaluation Rubric | 1 |
-| `r-679461f24e` | Markdown Compression Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | Markdown Compression Evaluation Rubric | 3 |
-| `r-84e0c9d9fb` | Markdown Compression Evaluation Rubric | 1 |
+| Atom           | Placements                             | Probes |
+| -------------- | -------------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                            | 1      |
+| `r-b17f9d3052` | frontmatter                            | 2      |
+| `r-c23b61a13a` | frontmatter                            | 1      |
+| `r-f74dc9a964` | frontmatter                            | 1      |
+| `r-ef9c34b4b5` | frontmatter                            | 2      |
+| `r-8fcd4d936d` | Markdown Compression Evaluation Rubric | 1      |
+| `r-267c23695b` | Markdown Compression Evaluation Rubric | 1      |
+| `r-679461f24e` | Markdown Compression Evaluation Rubric | 1      |
+| `r-3067ac1c7b` | Markdown Compression Evaluation Rubric | 3      |
+| `r-84e0c9d9fb` | Markdown Compression Evaluation Rubric | 1      |

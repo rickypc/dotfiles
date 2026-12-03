@@ -163,14 +163,15 @@ tags:
 title: Atom map for evals/skills/repo-search/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/repo-search/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-888c28c3b9` | Repo Search Evaluation Rubric | 7 |
-| `r-3f85d49571` | Repo Search Evaluation Rubric | 2 |
-| `r-a7680ee4ac` | Repo Search Evaluation Rubric | 1 |
-| `r-daa9703d26` | Repo Search Evaluation Rubric | 1 |
-| `r-806cf89966` | Repo Search Evaluation Rubric | 1 |
+| Atom           | Placements                    | Probes |
+| -------------- | ----------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                   | 1      |
+| `r-c23b61a13a` | frontmatter                   | 1      |
+| `r-888c28c3b9` | Repo Search Evaluation Rubric | 7      |
+| `r-3f85d49571` | Repo Search Evaluation Rubric | 2      |
+| `r-a7680ee4ac` | Repo Search Evaluation Rubric | 1      |
+| `r-daa9703d26` | Repo Search Evaluation Rubric | 1      |
+| `r-806cf89966` | Repo Search Evaluation Rubric | 1      |

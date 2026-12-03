@@ -279,24 +279,25 @@ tags:
 title: Atom map for evals/skills/review-changes/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/review-changes/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-4e7fbee100` | Review Evaluation Rubric | 1 |
-| `r-43cdb6425a` | Review Evaluation Rubric | 1 |
-| `r-3b4eb7430b` | Review Evaluation Rubric | 1 |
-| `r-c44636d45c` | Review Evaluation Rubric | 2 |
-| `r-1ee68c7253` | Review Evaluation Rubric | 1 |
-| `r-258e2e48ea` | Review Evaluation Rubric | 1 |
-| `r-64c0e1ffe0` | Review Evaluation Rubric | 1 |
-| `r-11acc1b1db` | Review Evaluation Rubric | 1 |
-| `r-6dba7b26da` | Review Evaluation Rubric | 1 |
-| `r-5d9883c21a` | Review Evaluation Rubric | 1 |
-| `r-82de28a48c` | Review Evaluation Rubric | 2 |
-| `r-373ea4d755` | Review Evaluation Rubric | 1 |
-| `r-c1508dbe99` | Review Evaluation Rubric | 1 |
-| `r-4adf5617bc` | Review Evaluation Rubric | 1 |
-| `r-c545d4d582` | Review Evaluation Rubric | 1 |
+| Atom           | Placements               | Probes |
+| -------------- | ------------------------ | ------ |
+| `r-8ee3ed35dd` | frontmatter              | 1      |
+| `r-ef9c34b4b5` | frontmatter              | 1      |
+| `r-4e7fbee100` | Review Evaluation Rubric | 1      |
+| `r-43cdb6425a` | Review Evaluation Rubric | 1      |
+| `r-3b4eb7430b` | Review Evaluation Rubric | 1      |
+| `r-c44636d45c` | Review Evaluation Rubric | 2      |
+| `r-1ee68c7253` | Review Evaluation Rubric | 1      |
+| `r-258e2e48ea` | Review Evaluation Rubric | 1      |
+| `r-64c0e1ffe0` | Review Evaluation Rubric | 1      |
+| `r-11acc1b1db` | Review Evaluation Rubric | 1      |
+| `r-6dba7b26da` | Review Evaluation Rubric | 1      |
+| `r-5d9883c21a` | Review Evaluation Rubric | 1      |
+| `r-82de28a48c` | Review Evaluation Rubric | 2      |
+| `r-373ea4d755` | Review Evaluation Rubric | 1      |
+| `r-c1508dbe99` | Review Evaluation Rubric | 1      |
+| `r-4adf5617bc` | Review Evaluation Rubric | 1      |
+| `r-c545d4d582` | Review Evaluation Rubric | 1      |

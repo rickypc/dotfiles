@@ -519,41 +519,42 @@ tags:
 title: Atom map for skills/biome-checker/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/biome-checker/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-d480376cab` | Biome Checker > 3. Immutable Operational Rules | 3 |
-| `r-c22355c23e` | Biome Checker > 3. Immutable Operational Rules | 1 |
-| `r-b5b9ab5763` | Biome Checker > 3. Immutable Operational Rules | 1 |
-| `r-2e070fd0b5` | Biome Checker > 3. Immutable Operational Rules | 2 |
-| `r-eb88b9f409` | Biome Checker > 3. Immutable Operational Rules | 2 |
-| `r-58e915827b` | Biome Checker > 3. Immutable Operational Rules | 1 |
-| `r-503a1fd6c5` | Biome Checker > 3. Immutable Operational Rules | 1 |
-| `r-ff81deba2f` | Biome Checker > 3. Immutable Operational Rules | 1 |
-| `r-22554581b2` | Biome Checker > 3. Immutable Operational Rules | 1 |
-| `r-905a88c258` | Biome Checker > 4. Input & Context Schema | 1 |
-| `r-8e225b6cfc` | Biome Checker > 4. Input & Context Schema | 1 |
-| `r-2251d5f0af` | Biome Checker > 4. Input & Context Schema | 1 |
-| `r-452dac1152` | Biome Checker > 5. Ordered Execution Chain | 1 |
-| `r-21bb3ca57d` | Biome Checker > 5. Ordered Execution Chain | 1 |
-| `r-fa5873059f` | Biome Checker > 5. Ordered Execution Chain | 2 |
-| `r-3f05328d0d` | Biome Checker > 5. Ordered Execution Chain | 1 |
-| `r-f0a5d94c38` | Biome Checker > 5. Ordered Execution Chain | 1 |
-| `r-002457134b` | Biome Checker > 5. Ordered Execution Chain | 1 |
-| `r-8bb05ebd00` | Biome Checker > 5. Ordered Execution Chain | 1 |
-| `r-d06969f20b` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 1 |
-| `r-bc510bb54d` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 2 |
-| `r-f9125e12a7` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 1 |
-| `r-376273a6cc` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 1 |
-| `r-76dd4ae5d7` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 2 |
-| `r-ec09ba5bca` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 2 |
-| `r-c6422091bf` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 1 |
-| `r-a70a9f2d54` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 2 |
-| `r-4c21fb0fe1` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 1 |
-| `r-12138380d4` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 3 |
-| `r-8f4120eb95` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract | 1 |
-| `r-e0488ade67` | Biome Checker > 6. Output & Completion Contract | 1 |
-| `r-6d2c3093f6` | Biome Checker > 6. Output & Completion Contract | 1 |
-| `r-2c1007f14f` | Biome Checker > 6. Output & Completion Contract | 1 |
-| `r-2ce2970592` | Biome Checker > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                                | Probes |
+| -------------- | ------------------------------------------------------------------------- | ------ |
+| `r-d480376cab` | Biome Checker > 3. Immutable Operational Rules                            | 3      |
+| `r-c22355c23e` | Biome Checker > 3. Immutable Operational Rules                            | 1      |
+| `r-b5b9ab5763` | Biome Checker > 3. Immutable Operational Rules                            | 1      |
+| `r-2e070fd0b5` | Biome Checker > 3. Immutable Operational Rules                            | 2      |
+| `r-eb88b9f409` | Biome Checker > 3. Immutable Operational Rules                            | 2      |
+| `r-58e915827b` | Biome Checker > 3. Immutable Operational Rules                            | 1      |
+| `r-503a1fd6c5` | Biome Checker > 3. Immutable Operational Rules                            | 1      |
+| `r-ff81deba2f` | Biome Checker > 3. Immutable Operational Rules                            | 1      |
+| `r-22554581b2` | Biome Checker > 3. Immutable Operational Rules                            | 1      |
+| `r-905a88c258` | Biome Checker > 4. Input & Context Schema                                 | 1      |
+| `r-8e225b6cfc` | Biome Checker > 4. Input & Context Schema                                 | 1      |
+| `r-2251d5f0af` | Biome Checker > 4. Input & Context Schema                                 | 1      |
+| `r-452dac1152` | Biome Checker > 5. Ordered Execution Chain                                | 1      |
+| `r-21bb3ca57d` | Biome Checker > 5. Ordered Execution Chain                                | 1      |
+| `r-fa5873059f` | Biome Checker > 5. Ordered Execution Chain                                | 2      |
+| `r-3f05328d0d` | Biome Checker > 5. Ordered Execution Chain                                | 1      |
+| `r-f0a5d94c38` | Biome Checker > 5. Ordered Execution Chain                                | 1      |
+| `r-002457134b` | Biome Checker > 5. Ordered Execution Chain                                | 1      |
+| `r-8bb05ebd00` | Biome Checker > 5. Ordered Execution Chain                                | 1      |
+| `r-d06969f20b` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 1      |
+| `r-bc510bb54d` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 2      |
+| `r-f9125e12a7` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 1      |
+| `r-376273a6cc` | Biome Checker > 5. Ordered Execution Chain > Commands owned by this skill | 1      |
+| `r-76dd4ae5d7` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 2      |
+| `r-ec09ba5bca` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 2      |
+| `r-c6422091bf` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 1      |
+| `r-a70a9f2d54` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 2      |
+| `r-4c21fb0fe1` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 1      |
+| `r-12138380d4` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 3      |
+| `r-8f4120eb95` | Biome Checker > 5. Ordered Execution Chain > Declaration-order contract   | 1      |
+| `r-e0488ade67` | Biome Checker > 6. Output & Completion Contract                           | 1      |
+| `r-6d2c3093f6` | Biome Checker > 6. Output & Completion Contract                           | 1      |
+| `r-2c1007f14f` | Biome Checker > 6. Output & Completion Contract                           | 1      |
+| `r-2ce2970592` | Biome Checker > 7. Evaluation Anchors                                     | 1      |

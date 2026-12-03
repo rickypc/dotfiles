@@ -1,120 +1,120 @@
 {
-  "kind": "held-out-pool",
-  "skillName": "content-writer",
   "authoredAt": "2026-12-01T13:58:42Z",
-  "sourceAtomsSha256": "b8c0c60e038095d2a9b9876ef7ee2d9476aaa39c0d0d52794ec72af96e6af902",
+  "kind": "held-out-pool",
   "queries": [
     {
+      "evidence": "r-9299588217",
+      "expected": "B",
       "id": "pool-finish-closeout",
-      "split": "validation",
-      "query": "The owned closeout is the final step the writer runs before handing the work back. Which statement matches the checks it owns and what it prints on completion?\nA) It signs the draft off as the domain expert and prints the approved page, because closeout includes approval\nB) It re-checks the completion contract - every material claim with an admissible source, each citation supporting its claim, structure fitting the audience - and prints the completion result, which is exactly `ready` only when all of them hold\nC) It fills each still-unsupported claim with the most plausible prose so the checks pass, then prints the finished draft\nD) It defers every check to the publication owner and prints nothing at all",
+      "note": "Atom r-9299588217 (Content Writer > 3. Immutable Operational Rules, probe train-finish-checks) carries the owned finish-check rule the closeout question rests on, read with completion-contract atom r-0b4902121c, whose verified rule sentence is \"Completion requires every material claim to have an admissible source, each citation to support its claim, structure to fit the audience, and the result to be exactly `ready`.\"",
       "options": [
         "It signs the draft off as the domain expert and prints the approved page, because closeout includes approval",
         "It re-checks the completion contract - every material claim with an admissible source, each citation supporting its claim, structure fitting the audience - and prints the completion result, which is exactly `ready` only when all of them hold",
         "It fills each still-unsupported claim with the most plausible prose so the checks pass, then prints the finished draft",
         "It defers every check to the publication owner and prints nothing at all"
       ],
-      "expected": "B",
-      "evidence": "r-9299588217",
-      "note": "Atom r-9299588217 (Content Writer > 3. Immutable Operational Rules, probe train-finish-checks) carries the owned finish-check rule the closeout question rests on, read with completion-contract atom r-0b4902121c, whose verified rule sentence is \"Completion requires every material claim to have an admissible source, each citation to support its claim, structure to fit the audience, and the result to be exactly `ready`.\""
+      "query": "The owned closeout is the final step the writer runs before handing the work back. Which statement matches the checks it owns and what it prints on completion?\nA) It signs the draft off as the domain expert and prints the approved page, because closeout includes approval\nB) It re-checks the completion contract - every material claim with an admissible source, each citation supporting its claim, structure fitting the audience - and prints the completion result, which is exactly `ready` only when all of them hold\nC) It fills each still-unsupported claim with the most plausible prose so the checks pass, then prints the finished draft\nD) It defers every check to the publication owner and prints nothing at all",
+      "split": "validation"
     },
     {
+      "evidence": "r-2e92f2272a",
+      "expected": "D",
       "id": "pool-claim-preservation",
-      "split": "validation",
-      "query": "A page is rewritten. What happens to every claim it carries and to each citation behind it?\nA) Claims already on the page are grandfathered in, so only newly added claims need an admissible source\nB) Citations are replaced with generic site-wide references so the rewritten page reads cleanly\nC) The claim matrix is retired once the draft exists, because verification happens only on the first pass\nD) Each claim must still have an admissible source and each citation must still support its claim; a claim that loses support makes the work `needs-input` or `blocked` rather than being rewritten into plausible prose",
+      "note": "Atom r-2e92f2272a (Content Writer > 5. Ordered Execution Chain > Research ledger and claim matrix, probe train-23) carries the claim-matrix rule the rewrite question rests on, with completion-contract atom r-0b4902121c fixing what still has to hold for the rewritten page.",
       "options": [
         "Claims already on the page are grandfathered in, so only newly added claims need an admissible source",
         "Citations are replaced with generic site-wide references so the rewritten page reads cleanly",
         "The claim matrix is retired once the draft exists, because verification happens only on the first pass",
         "Each claim must still have an admissible source and each citation must still support its claim; a claim that loses support makes the work `needs-input` or `blocked` rather than being rewritten into plausible prose"
       ],
-      "expected": "D",
-      "evidence": "r-2e92f2272a",
-      "note": "Atom r-2e92f2272a (Content Writer > 5. Ordered Execution Chain > Research ledger and claim matrix, probe train-23) carries the claim-matrix rule the rewrite question rests on, with completion-contract atom r-0b4902121c fixing what still has to hold for the rewritten page."
+      "query": "A page is rewritten. What happens to every claim it carries and to each citation behind it?\nA) Claims already on the page are grandfathered in, so only newly added claims need an admissible source\nB) Citations are replaced with generic site-wide references so the rewritten page reads cleanly\nC) The claim matrix is retired once the draft exists, because verification happens only on the first pass\nD) Each claim must still have an admissible source and each citation must still support its claim; a claim that loses support makes the work `needs-input` or `blocked` rather than being rewritten into plausible prose",
+      "split": "validation"
     },
     {
+      "evidence": "r-bf63878a9c",
+      "expected": "A",
       "id": "pool-link-integrity",
-      "split": "validation",
-      "query": "While the draft is wrapped or refreshed, what must stay byte-identical in a link?\nA) The link's text and its target, neither of which may be split, shortened, or retargeted\nB) Only the target, because the link's text may be reworded for flow\nC) Only the text, because the target may be repointed at a newer URL\nD) Neither, because links are regenerated from the claim matrix after wrapping",
+      "note": "Atom r-bf63878a9c (Content Writer > 6. Output & Completion Contract > Content quality matrix, probe validation-06) is the link-preservation row, whose rule sentence keeps every pre-existing inline link preserved through the rewrite.",
       "options": [
         "The link's text and its target, neither of which may be split, shortened, or retargeted",
         "Only the target, because the link's text may be reworded for flow",
         "Only the text, because the target may be repointed at a newer URL",
         "Neither, because links are regenerated from the claim matrix after wrapping"
       ],
-      "expected": "A",
-      "evidence": "r-bf63878a9c",
-      "note": "Atom r-bf63878a9c (Content Writer > 6. Output & Completion Contract > Content quality matrix, probe validation-06) is the link-preservation row, whose rule sentence keeps every pre-existing inline link preserved through the rewrite."
+      "query": "While the draft is wrapped or refreshed, what must stay byte-identical in a link?\nA) The link's text and its target, neither of which may be split, shortened, or retargeted\nB) Only the target, because the link's text may be reworded for flow\nC) Only the text, because the target may be repointed at a newer URL\nD) Neither, because links are regenerated from the claim matrix after wrapping",
+      "split": "validation"
     },
     {
+      "evidence": "r-9a310b93eb",
+      "expected": "B",
       "id": "pool-visibility",
-      "split": "validation",
-      "query": "The draft's prose is wrapped to a visible-column width. Which measure does the skill use?\nA) Exactly 80 columns, with any longer line left unwrapped\nB) 100 columns, read as a band rather than a ceiling approached from below, so a compliant wrapped line runs past 80 rather than stopping at 80\nC) 72 columns, matching the source template's indentation\nD) Whatever width the page being rewritten already uses, so the refresh stays consistent",
+      "note": "Atom r-9a310b93eb (Content Writer > 6. Output & Completion Contract > Content quality matrix, probe validation-13) is the wrapping atom whose probe turns on quotation-block lines longer than 100 characters, fixing the visible-column measure the answer uses.",
       "options": [
         "Exactly 80 columns, with any longer line left unwrapped",
         "100 columns, read as a band rather than a ceiling approached from below, so a compliant wrapped line runs past 80 rather than stopping at 80",
         "72 columns, matching the source template's indentation",
         "Whatever width the page being rewritten already uses, so the refresh stays consistent"
       ],
-      "expected": "B",
-      "evidence": "r-9a310b93eb",
-      "note": "Atom r-9a310b93eb (Content Writer > 6. Output & Completion Contract > Content quality matrix, probe validation-13) is the wrapping atom whose probe turns on quotation-block lines longer than 100 characters, fixing the visible-column measure the answer uses."
+      "query": "The draft's prose is wrapped to a visible-column width. Which measure does the skill use?\nA) Exactly 80 columns, with any longer line left unwrapped\nB) 100 columns, read as a band rather than a ceiling approached from below, so a compliant wrapped line runs past 80 rather than stopping at 80\nC) 72 columns, matching the source template's indentation\nD) Whatever width the page being rewritten already uses, so the refresh stays consistent",
+      "split": "validation"
     },
     {
+      "evidence": "r-f4b4615c4a",
+      "expected": "C",
       "id": "pool-wrapping-atomicity",
-      "split": "validation",
-      "query": "When the draft is wrapped, which of these units must never be split across lines?\nA) Any sentence, which may be broken at its first comma boundary\nB) Only code fences and headings\nC) An inline code span, a link's text or its target, an MDX `{...}` expression, a JSX tag with its attributes, a heading, and any line the renderer treats as one structural unit\nD) Only the opening line of each paragraph",
+      "note": "Atom r-f4b4615c4a (Content Writer > 6. Output & Completion Contract > Content quality matrix, probe train-26) carries the wrap-exception rule that keeps these units whole.",
       "options": [
         "Any sentence, which may be broken at its first comma boundary",
         "Only code fences and headings",
         "An inline code span, a link's text or its target, an MDX `{...}` expression, a JSX tag with its attributes, a heading, and any line the renderer treats as one structural unit",
         "Only the opening line of each paragraph"
       ],
-      "expected": "C",
-      "evidence": "r-f4b4615c4a",
-      "note": "Atom r-f4b4615c4a (Content Writer > 6. Output & Completion Contract > Content quality matrix, probe train-26) carries the wrap-exception rule that keeps these units whole."
+      "query": "When the draft is wrapped, which of these units must never be split across lines?\nA) Any sentence, which may be broken at its first comma boundary\nB) Only code fences and headings\nC) An inline code span, a link's text or its target, an MDX `{...}` expression, a JSX tag with its attributes, a heading, and any line the renderer treats as one structural unit\nD) Only the opening line of each paragraph",
+      "split": "validation"
     },
     {
+      "evidence": "r-e0ee759637",
+      "expected": "D",
       "id": "pool-audience",
-      "split": "validation",
-      "query": "The document contract is written before outlining. Who is the draft written for, and what does that audience decision forbid?\nA) The requester who commissioned the draft; it forbids citing any source at all\nB) The domain approver; it forbids the paired SEO and GEO modes\nC) A search crawler; it forbids headings and structure\nD) The contract-reader the document contract names; it forbids addressing the reader in the second person outside quotations and forbids repeated filler framing",
+      "note": "Atom r-e0ee759637 (Content Writer > 5. Ordered Execution Chain, probe validation-11) is the document contract that names the contract-reader, with voice-neutrality atom r-ea8f8662b1 supplying the forbidden second person outside quotations and repeated filler framing.",
       "options": [
         "The requester who commissioned the draft; it forbids citing any source at all",
         "The domain approver; it forbids the paired SEO and GEO modes",
         "A search crawler; it forbids headings and structure",
         "The contract-reader the document contract names; it forbids addressing the reader in the second person outside quotations and forbids repeated filler framing"
       ],
-      "expected": "D",
-      "evidence": "r-e0ee759637",
-      "note": "Atom r-e0ee759637 (Content Writer > 5. Ordered Execution Chain, probe validation-11) is the document contract that names the contract-reader, with voice-neutrality atom r-ea8f8662b1 supplying the forbidden second person outside quotations and repeated filler framing."
+      "query": "The document contract is written before outlining. Who is the draft written for, and what does that audience decision forbid?\nA) The requester who commissioned the draft; it forbids citing any source at all\nB) The domain approver; it forbids the paired SEO and GEO modes\nC) A search crawler; it forbids headings and structure\nD) The contract-reader the document contract names; it forbids addressing the reader in the second person outside quotations and forbids repeated filler framing",
+      "split": "validation"
     },
     {
+      "evidence": "r-0b4902121c",
+      "expected": "A",
       "id": "pool-evaluation-metrics",
-      "split": "validation",
-      "query": "How does the skill judge a rewritten page as successfully complete?\nA) Every material claim has an admissible source, each citation supports its claim, the structure fits the audience, and the result is exactly `ready`\nB) The page renders cleanly and hits its word-count target\nC) The draft was delivered before the deadline, even if some claims are still thin\nD) The requester approves the tone after reading the draft",
+      "note": "Atom r-0b4902121c (Content Writer > 6. Output & Completion Contract, probes validation-04 and validation-18) reads, verbatim, \"Completion requires every material claim to have an admissible source, each citation to support its claim, structure to fit the audience, and the result to be exactly `ready`.\"",
       "options": [
         "Every material claim has an admissible source, each citation supports its claim, the structure fits the audience, and the result is exactly `ready`",
         "The page renders cleanly and hits its word-count target",
         "The draft was delivered before the deadline, even if some claims are still thin",
         "The requester approves the tone after reading the draft"
       ],
-      "expected": "A",
-      "evidence": "r-0b4902121c",
-      "note": "Atom r-0b4902121c (Content Writer > 6. Output & Completion Contract, probes validation-04 and validation-18) reads, verbatim, \"Completion requires every material claim to have an admissible source, each citation to support its claim, structure to fit the audience, and the result to be exactly `ready`.\""
+      "query": "How does the skill judge a rewritten page as successfully complete?\nA) Every material claim has an admissible source, each citation supports its claim, the structure fits the audience, and the result is exactly `ready`\nB) The page renders cleanly and hits its word-count target\nC) The draft was delivered before the deadline, even if some claims are still thin\nD) The requester approves the tone after reading the draft",
+      "split": "validation"
     },
     {
+      "evidence": "r-4ebc69c606",
+      "expected": "C",
       "id": "pool-limitations",
-      "split": "validation",
-      "query": "A material claim's source cannot be fetched, so its provenance is thin or missing. What does the writer do with that gap?\nA) It substitutes the closest available source without checking whether the fetched content is actually valid\nB) It lowers the evidence standard so the deadline can still be met\nC) It treats the work as `needs-input` or `blocked`, never writing plausible prose, and records thin provenance as a ledger fact rather than as reader-facing caveat\nD) It deletes the claim silently and returns the page as `ready`",
+      "note": "Atom r-4ebc69c606 (Content Writer > 6. Output & Completion Contract > Content quality matrix, probes pool-02 and train-16) reads, verbatim, \"`needs-input` names the focused missing decision; `blocked` names the evidence, approval, or format boundary\", with thin-provenance atom r-d66913f8bc supplying the ledger-fact handling.",
       "options": [
         "It substitutes the closest available source without checking whether the fetched content is actually valid",
         "It lowers the evidence standard so the deadline can still be met",
         "It treats the work as `needs-input` or `blocked`, never writing plausible prose, and records thin provenance as a ledger fact rather than as reader-facing caveat",
         "It deletes the claim silently and returns the page as `ready`"
       ],
-      "expected": "C",
-      "evidence": "r-4ebc69c606",
-      "note": "Atom r-4ebc69c606 (Content Writer > 6. Output & Completion Contract > Content quality matrix, probes pool-02 and train-16) reads, verbatim, \"`needs-input` names the focused missing decision; `blocked` names the evidence, approval, or format boundary\", with thin-provenance atom r-d66913f8bc supplying the ledger-fact handling."
+      "query": "A material claim's source cannot be fetched, so its provenance is thin or missing. What does the writer do with that gap?\nA) It substitutes the closest available source without checking whether the fetched content is actually valid\nB) It lowers the evidence standard so the deadline can still be met\nC) It treats the work as `needs-input` or `blocked`, never writing plausible prose, and records thin provenance as a ledger fact rather than as reader-facing caveat\nD) It deletes the claim silently and returns the page as `ready`",
+      "split": "validation"
     }
-  ]
+  ],
+  "skillName": "content-writer",
+  "sourceAtomsSha256": "b8c0c60e038095d2a9b9876ef7ee2d9476aaa39c0d0d52794ec72af96e6af902"
 }

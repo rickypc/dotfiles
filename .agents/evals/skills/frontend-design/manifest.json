@@ -1,35 +1,8 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:frontend-design",
-  "scope": "evals/skills/frontend-design/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/frontend-design/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/frontend-design/SKILL.md",
-      "sha256": "30bf5f222562ef00c0aa00ce5f9a2d37005b4ba074bb96d47f5566653777b2e3"
-    },
-    {
-      "sourcePath": "evals/skills/frontend-design/rubric.md",
-      "sha256": "112c8b352889c0adee43390019a323ad3c93a504b022445bc15271d4f75ee7f9"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
       "canonicalPath": "evals/skills/frontend-design/cases.jsonl",
-      "sha256": "63471cbdcff3ca1f492ae402ac028d899a9d1a723c20992e30f8d6e7f1fabe25",
       "caseIds": [
         "frontend-design-contract",
         "frontend-design-discovery",
@@ -39,15 +12,19 @@
         "frontend-design-skill-contract-no-robotic-persona",
         "frontend-design-baseline-context",
         "frontend-design-iteration-routing"
-      ]
+      ],
+      "sha256": "63471cbdcff3ca1f492ae402ac028d899a9d1a723c20992e30f8d6e7f1fabe25"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/frontend-design/trigger-queries.json",
+    "atoms": [
+      "evals/skills/frontend-design/atoms/SKILL.md",
+      "evals/skills/frontend-design/atoms/evals-rubric.md"
+    ],
     "cases": "evals/skills/frontend-design/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/frontend-design/SKILL.md",
-        "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
         "queryCount": 40,
         "queryIds": [
           "train-01",
@@ -90,11 +67,11 @@
           "validation-11",
           "validation-12",
           "validation-13"
-        ]
+        ],
+        "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
+        "sourcePath": "skills/frontend-design/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/frontend-design/rubric.md",
-        "setPath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
         "queryCount": 15,
         "queryIds": [
           "train-01",
@@ -112,38 +89,55 @@
           "train-10",
           "validation-04",
           "validation-05"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/frontend-design/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/frontend-design/SKILL.md",
-        "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
-        "path": "evals/skills/frontend-design/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/frontend-design/rubric.md",
+        ],
         "setPath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
-        "path": "evals/skills/frontend-design/receipts/rubric.json"
+        "sourcePath": "evals/skills/frontend-design/rubric.md"
       }
     ],
     "ledger": "evals/skills/frontend-design/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/frontend-design/atoms/SKILL.md",
-      "evals/skills/frontend-design/atoms/evals-rubric.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/frontend-design/receipts/SKILL.json",
+        "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
+        "sourcePath": "skills/frontend-design/SKILL.md"
+      },
+      {
+        "path": "evals/skills/frontend-design/receipts/rubric.json",
+        "setPath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/frontend-design/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 8,
-    "activationQueries": 62,
-    "comprehensionQueries": 55,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "d2d5b6f0f4f7c60642bd7c5350eacdd4a4aa4d8f342f1455be288903c1100e9e",
     "activationQueriesSha256": "09f5c48cdc802a642e605e0871b1a55cb74239cde0a5cc7e3664af76048bbcf5",
+    "casesSha256": "d2d5b6f0f4f7c60642bd7c5350eacdd4a4aa4d8f342f1455be288903c1100e9e",
     "sourceRubricSha256": "112c8b352889c0adee43390019a323ad3c93a504b022445bc15271d4f75ee7f9"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 55,
+    "contractCases": 8
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:frontend-design",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/frontend-design/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/frontend-design/rubric.md",
+  "sources": [
+    {
+      "sha256": "30bf5f222562ef00c0aa00ce5f9a2d37005b4ba074bb96d47f5566653777b2e3",
+      "sourcePath": "skills/frontend-design/SKILL.md"
+    },
+    {
+      "sha256": "112c8b352889c0adee43390019a323ad3c93a504b022445bc15271d4f75ee7f9",
+      "sourcePath": "evals/skills/frontend-design/rubric.md"
+    }
+  ]
 }

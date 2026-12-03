@@ -464,36 +464,37 @@ tags:
 title: Atom map for skills/repo-search/references/engine.md
 type: atom-map
 ---
+
 Atoms for `skills/repo-search/references/engine.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-c977dbe785` | Repo Search Engine Reference > Transport probe; Repo Search Engine Reference > Search pipeline | 1 |
-| `r-73a0f96c5d` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-6bc54f13be` | Repo Search Engine Reference > Transport probe; Repo Search Engine Reference > Search pipeline | 1 |
-| `r-cba8120850` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-5e434542ac` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-9f4d41a110` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-ff4c08a5b2` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-053fbf0b73` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-a5524e63e3` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-c7de06f72c` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-2e46e33213` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-ee1d404d5f` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-67a30d34e3` | Repo Search Engine Reference > Transport probe | 1 |
-| `r-2f591ebf6d` | Repo Search Engine Reference > Response envelope | 1 |
-| `r-9c779500c6` | Repo Search Engine Reference > Response envelope | 1 |
-| `r-2f7c9ead1c` | Repo Search Engine Reference > Response envelope | 1 |
-| `r-2d169fa46d` | Repo Search Engine Reference > Backend table parsing | 1 |
-| `r-4902616f29` | Repo Search Engine Reference > Backend table parsing | 1 |
-| `r-e966032b4b` | Repo Search Engine Reference > Backend table parsing | 1 |
-| `r-68ed29451c` | Repo Search Engine Reference > Backend table parsing | 1 |
-| `r-ef8f1ddb5d` | Repo Search Engine Reference > Backend table parsing | 1 |
-| `r-403c8f8100` | Repo Search Engine Reference > Search pipeline | 1 |
-| `r-775ffecce8` | Repo Search Engine Reference > Search pipeline | 1 |
-| `r-4588874b21` | Repo Search Engine Reference > Search pipeline | 1 |
-| `r-fbf360cb47` | Repo Search Engine Reference > Read classification | 1 |
-| `r-27210b76b3` | Repo Search Engine Reference > Read classification | 1 |
-| `r-dfec6d527a` | Repo Search Engine Reference > Read classification | 1 |
-| `r-2e595f8eef` | Repo Search Engine Reference > Read classification | 1 |
-| `r-059d195f91` | Repo Search Engine Reference > Redaction | 1 |
+| Atom           | Placements                                                                                     | Probes |
+| -------------- | ---------------------------------------------------------------------------------------------- | ------ |
+| `r-c977dbe785` | Repo Search Engine Reference > Transport probe; Repo Search Engine Reference > Search pipeline | 1      |
+| `r-73a0f96c5d` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-6bc54f13be` | Repo Search Engine Reference > Transport probe; Repo Search Engine Reference > Search pipeline | 1      |
+| `r-cba8120850` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-5e434542ac` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-9f4d41a110` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-ff4c08a5b2` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-053fbf0b73` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-a5524e63e3` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-c7de06f72c` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-2e46e33213` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-ee1d404d5f` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-67a30d34e3` | Repo Search Engine Reference > Transport probe                                                 | 1      |
+| `r-2f591ebf6d` | Repo Search Engine Reference > Response envelope                                               | 1      |
+| `r-9c779500c6` | Repo Search Engine Reference > Response envelope                                               | 1      |
+| `r-2f7c9ead1c` | Repo Search Engine Reference > Response envelope                                               | 1      |
+| `r-2d169fa46d` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-4902616f29` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-e966032b4b` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-68ed29451c` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-ef8f1ddb5d` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-403c8f8100` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
+| `r-775ffecce8` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
+| `r-4588874b21` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
+| `r-fbf360cb47` | Repo Search Engine Reference > Read classification                                             | 1      |
+| `r-27210b76b3` | Repo Search Engine Reference > Read classification                                             | 1      |
+| `r-dfec6d527a` | Repo Search Engine Reference > Read classification                                             | 1      |
+| `r-2e595f8eef` | Repo Search Engine Reference > Read classification                                             | 1      |
+| `r-059d195f91` | Repo Search Engine Reference > Redaction                                                       | 1      |

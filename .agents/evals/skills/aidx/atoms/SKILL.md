@@ -841,58 +841,59 @@ tags:
 title: Atom map for skills/aidx/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/aidx/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-39350d2344` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-c977dbe785` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-957b09687e` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-6bc54f13be` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-2a0fe19ed4` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-267c23695b` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-89b0b7d90d` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-83e12e969d` | AIDX - Deterministic Execution Engine > 1. Role & Scope > Trigger and accepted input | 1 |
-| `r-8950bb493a` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules | 1 |
-| `r-e99b05c3a5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline | 1 |
-| `r-3790c59eb5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline | 1 |
-| `r-86a8c9fb55` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline | 1 |
-| `r-3be61c39aa` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-c7b0cf9dd7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-f3242606a9` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-bed1189e20` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-636df0f256` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-0f8cb79e86` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-fefdf0e8da` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-24003092f2` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-b533bf426d` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-2f042b3b98` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 2 |
-| `r-5d4577495c` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-748efa4c23` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 1 |
-| `r-d6ac57a2a7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 2 |
-| `r-4d776a64b5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 1 |
-| `r-451dd00b21` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 1 |
-| `r-a683cc134b` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-82eada12bb` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-36ba82026c` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-4dd6bf7887` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain | 1 |
-| `r-10efbc59b8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain | 1 |
-| `r-d93da1a58b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-acd340f3b2` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-1843977fc8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-4e4ce49a29` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-3306609aa0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-82504fe480` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-4f1c4361ef` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-5e700cc586` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-c3e21b4802` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-00c0742a8b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-f28723efc0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-9d04b66c47` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-51967b2482` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-dffa5d87a5` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-5cf07def54` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-222a43ede7` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-414b2e1441` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-b23a142b6c` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-98aae0f2f1` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
+| Atom           | Placements                                                                                                                 | Probes |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `r-39350d2344` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-c977dbe785` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1      |
+| `r-957b09687e` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-6bc54f13be` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1      |
+| `r-2a0fe19ed4` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-267c23695b` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1      |
+| `r-89b0b7d90d` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-83e12e969d` | AIDX - Deterministic Execution Engine > 1. Role & Scope > Trigger and accepted input                                       | 1      |
+| `r-8950bb493a` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules                                                     | 1      |
+| `r-e99b05c3a5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline                 | 1      |
+| `r-3790c59eb5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline                 | 1      |
+| `r-86a8c9fb55` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline                 | 1      |
+| `r-3be61c39aa` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-c7b0cf9dd7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-f3242606a9` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-bed1189e20` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-636df0f256` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-0f8cb79e86` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-fefdf0e8da` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-24003092f2` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-b533bf426d` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-2f042b3b98` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 2      |
+| `r-5d4577495c` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-748efa4c23` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
+| `r-d6ac57a2a7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 2      |
+| `r-4d776a64b5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
+| `r-451dd00b21` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
+| `r-a683cc134b` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-82eada12bb` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-36ba82026c` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-4dd6bf7887` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain                                                         | 1      |
+| `r-10efbc59b8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain                                                         | 1      |
+| `r-d93da1a58b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-acd340f3b2` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-1843977fc8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-4e4ce49a29` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-3306609aa0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-82504fe480` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-4f1c4361ef` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-5e700cc586` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-c3e21b4802` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-00c0742a8b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-f28723efc0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-9d04b66c47` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-51967b2482` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-dffa5d87a5` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-5cf07def54` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-222a43ede7` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-414b2e1441` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-b23a142b6c` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-98aae0f2f1` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |

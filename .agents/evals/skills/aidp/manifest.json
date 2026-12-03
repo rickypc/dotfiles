@@ -1,51 +1,22 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:aidp",
-  "scope": "evals/skills/aidp/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/aidp/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/aidp/SKILL.md",
-      "sha256": "6544eb680fb4bf7c1244686b2704bb2ddbf7c2d76f8c2f93bfc70f21c82e8d38"
-    },
-    {
-      "sourcePath": "evals/skills/aidp/rubric.md",
-      "sha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c"
-    },
-    {
-      "sourcePath": "skills/aidp/references/engineering-planning-contract.md",
-      "sha256": "206670e3a6f5865ea46af85cbe5a59a614e0a74d2198810d6cb8c2f16f2f4517"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidp/cases.jsonl",
       "canonicalPath": "evals/skills/aidp/cases.jsonl",
-      "sha256": "1b6f67a34ab39019874430120e5c4a674f46a8caa61c26b3038d6c68495a74e0",
-      "caseIds": [
-        "aidp-private-kb-search-contract",
-        "aidp-repo-search-mode-boundary"
-      ]
+      "caseIds": ["aidp-private-kb-search-contract", "aidp-repo-search-mode-boundary"],
+      "sha256": "1b6f67a34ab39019874430120e5c4a674f46a8caa61c26b3038d6c68495a74e0"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/aidp/trigger-queries.json",
+    "atoms": [
+      "evals/skills/aidp/atoms/SKILL.md",
+      "evals/skills/aidp/atoms/evals-rubric.md",
+      "evals/skills/aidp/atoms/references-engineering-planning-contract.md"
+    ],
     "cases": "evals/skills/aidp/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/aidp/SKILL.md",
-        "setPath": "evals/skills/aidp/comprehension/SKILL.json",
         "queryCount": 41,
         "queryIds": [
           "train-01",
@@ -89,11 +60,11 @@
           "validation-11",
           "validation-12",
           "validation-13"
-        ]
+        ],
+        "setPath": "evals/skills/aidp/comprehension/SKILL.json",
+        "sourcePath": "skills/aidp/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/aidp/rubric.md",
-        "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
         "queryCount": 11,
         "queryIds": [
           "train-01",
@@ -107,11 +78,11 @@
           "train-07",
           "validation-03",
           "validation-04"
-        ]
+        ],
+        "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/aidp/rubric.md"
       },
       {
-        "sourcePath": "skills/aidp/references/engineering-planning-contract.md",
-        "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
         "queryCount": 18,
         "queryIds": [
           "train-01",
@@ -132,44 +103,64 @@
           "validation-05",
           "validation-06",
           "train-12"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/aidp/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/aidp/SKILL.md",
-        "setPath": "evals/skills/aidp/comprehension/SKILL.json",
-        "path": "evals/skills/aidp/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/aidp/rubric.md",
-        "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
-        "path": "evals/skills/aidp/receipts/rubric.json"
-      },
-      {
-        "sourcePath": "skills/aidp/references/engineering-planning-contract.md",
+        ],
         "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
-        "path": "evals/skills/aidp/receipts/references--engineering-planning-contract.json"
+        "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
       }
     ],
     "ledger": "evals/skills/aidp/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/aidp/atoms/SKILL.md",
-      "evals/skills/aidp/atoms/evals-rubric.md",
-      "evals/skills/aidp/atoms/references-engineering-planning-contract.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/aidp/receipts/SKILL.json",
+        "setPath": "evals/skills/aidp/comprehension/SKILL.json",
+        "sourcePath": "skills/aidp/SKILL.md"
+      },
+      {
+        "path": "evals/skills/aidp/receipts/rubric.json",
+        "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/aidp/rubric.md"
+      },
+      {
+        "path": "evals/skills/aidp/receipts/references--engineering-planning-contract.json",
+        "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
+        "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 2,
-    "activationQueries": 62,
-    "comprehensionQueries": 69,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "ce1f69f0943ac2575443bdb14a7783118e92e0415c9824a2249b43b78f3a4431",
     "activationQueriesSha256": "e8d3d0de042d050a167174052aa9d76c9ba7764c97ddf0fd635e36b201ad6374",
+    "casesSha256": "ce1f69f0943ac2575443bdb14a7783118e92e0415c9824a2249b43b78f3a4431",
     "sourceRubricSha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 69,
+    "contractCases": 2
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:aidp",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/aidp/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/aidp/rubric.md",
+  "sources": [
+    {
+      "sha256": "6544eb680fb4bf7c1244686b2704bb2ddbf7c2d76f8c2f93bfc70f21c82e8d38",
+      "sourcePath": "skills/aidp/SKILL.md"
+    },
+    {
+      "sha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c",
+      "sourcePath": "evals/skills/aidp/rubric.md"
+    },
+    {
+      "sha256": "206670e3a6f5865ea46af85cbe5a59a614e0a74d2198810d6cb8c2f16f2f4517",
+      "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
+    }
+  ]
 }

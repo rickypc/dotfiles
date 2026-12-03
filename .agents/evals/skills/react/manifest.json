@@ -1,49 +1,23 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:react",
-  "scope": "evals/skills/react/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/react/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/react/SKILL.md",
-      "sha256": "05ac75a70db9e683626b819be748f3c4d3fe02f85e86688a8e49460dc431dbdb"
-    },
-    {
-      "sourcePath": "evals/skills/react/rubric.md",
-      "sha256": "9f67f42d364736e859d3b06fd018e31748490db43b6de26b56ac5f96d6949860"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/react/cases.jsonl",
       "canonicalPath": "evals/skills/react/cases.jsonl",
-      "sha256": "abfed7a4f920d7a4090474c1d846d94c5fc2a169ef4d99c891e82ad3a5fc7365",
       "caseIds": [
         "react-state-contract",
         "react-async-accessibility",
         "react-skill-contract-template",
         "react-skill-contract-no-robotic-persona"
-      ]
+      ],
+      "sha256": "abfed7a4f920d7a4090474c1d846d94c5fc2a169ef4d99c891e82ad3a5fc7365"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/react/trigger-queries.json",
+    "atoms": ["evals/skills/react/atoms/SKILL.md", "evals/skills/react/atoms/evals-rubric.md"],
     "cases": "evals/skills/react/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/react/SKILL.md",
-        "setPath": "evals/skills/react/comprehension/SKILL.json",
         "queryCount": 40,
         "queryIds": [
           "train-01",
@@ -86,11 +60,11 @@
           "validation-10",
           "validation-11",
           "validation-12"
-        ]
+        ],
+        "setPath": "evals/skills/react/comprehension/SKILL.json",
+        "sourcePath": "skills/react/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/react/rubric.md",
-        "setPath": "evals/skills/react/comprehension/evals-rubric.json",
         "queryCount": 13,
         "queryIds": [
           "train-01",
@@ -106,38 +80,55 @@
           "train-08",
           "validation-04",
           "validation-05"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/react/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/react/SKILL.md",
-        "setPath": "evals/skills/react/comprehension/SKILL.json",
-        "path": "evals/skills/react/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/react/rubric.md",
+        ],
         "setPath": "evals/skills/react/comprehension/evals-rubric.json",
-        "path": "evals/skills/react/receipts/rubric.json"
+        "sourcePath": "evals/skills/react/rubric.md"
       }
     ],
     "ledger": "evals/skills/react/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/react/atoms/SKILL.md",
-      "evals/skills/react/atoms/evals-rubric.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/react/receipts/SKILL.json",
+        "setPath": "evals/skills/react/comprehension/SKILL.json",
+        "sourcePath": "skills/react/SKILL.md"
+      },
+      {
+        "path": "evals/skills/react/receipts/rubric.json",
+        "setPath": "evals/skills/react/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/react/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 4,
-    "activationQueries": 62,
-    "comprehensionQueries": 53,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "df48cb343f81e640c93152f65038ac5d8d5bcd4f10399e409fad4c1a84a76a99",
     "activationQueriesSha256": "d6b8293fd40078ad129e03abd42c7a518eec8950e74862aa0ec61d55dc8443e3",
+    "casesSha256": "df48cb343f81e640c93152f65038ac5d8d5bcd4f10399e409fad4c1a84a76a99",
     "sourceRubricSha256": "9f67f42d364736e859d3b06fd018e31748490db43b6de26b56ac5f96d6949860"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 53,
+    "contractCases": 4
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:react",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/react/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/react/rubric.md",
+  "sources": [
+    {
+      "sha256": "05ac75a70db9e683626b819be748f3c4d3fe02f85e86688a8e49460dc431dbdb",
+      "sourcePath": "skills/react/SKILL.md"
+    },
+    {
+      "sha256": "9f67f42d364736e859d3b06fd018e31748490db43b6de26b56ac5f96d6949860",
+      "sourcePath": "evals/skills/react/rubric.md"
+    }
+  ]
 }

@@ -667,46 +667,47 @@ tags:
 title: Atom map for skills/md-compress/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/md-compress/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-053df53a21` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-37306f2a49` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-f71f6e59be` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-604afe7c51` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-b6ebbbfe98` | Markdown Compression > 2. Usage | 2 |
-| `r-05c54f61e8` | Markdown Compression > 2. Usage | 1 |
-| `r-af84943359` | Markdown Compression > 2. Usage | 1 |
-| `r-5a32dbe80e` | Markdown Compression > 2. Usage | 1 |
-| `r-d43e859d4f` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-37b13cc3bc` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-c6adff968d` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-98ef767b0a` | Markdown Compression > 3. Immutable Operational Rules | 2 |
-| `r-947788e948` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-d7a9147ee3` | Markdown Compression > 4. Input & Context Schema | 1 |
-| `r-e2052e5510` | Markdown Compression > 4. Input & Context Schema | 1 |
-| `r-ee55bdbeb4` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-57d7869434` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-267c23695b` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-41c30d5c12` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-37edbcda9b` | Markdown Compression > 5. Ordered Execution Chain | 6 |
-| `r-6c34f197da` | Markdown Compression > 5. Ordered Execution Chain | 3 |
-| `r-23f663630e` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-985f832679` | Markdown Compression > 5. Ordered Execution Chain | 2 |
-| `r-a09a47baf2` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-60fe6468b5` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-2468bab1cf` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 2 |
-| `r-29cd041067` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-9ed34d713f` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-f1e651c309` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-8894c38c6e` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-58c124c0d0` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-f3d8323e27` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-6c20e3bc73` | Markdown Compression > 6. Output & Completion Contract | 2 |
-| `r-d5ed2b3774` | Markdown Compression > 6. Output & Completion Contract | 1 |
-| `r-19ab7b812d` | Markdown Compression > 6. Output & Completion Contract | 2 |
-| `r-dd7a0c4155` | Markdown Compression > 6. Output & Completion Contract | 1 |
-| `r-9ea2023a02` | Markdown Compression > 7. Evaluation Anchors | 1 |
-| `r-d420970a93` | Markdown Compression > 7. Evaluation Anchors | 1 |
-| `r-2331030bff` | Markdown Compression > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                                      | Probes |
+| -------------- | ------------------------------------------------------------------------------- | ------ |
+| `r-053df53a21` | Markdown Compression > 1. Role & Scope                                          | 1      |
+| `r-37306f2a49` | Markdown Compression > 1. Role & Scope                                          | 1      |
+| `r-f71f6e59be` | Markdown Compression > 1. Role & Scope                                          | 1      |
+| `r-604afe7c51` | Markdown Compression > 1. Role & Scope                                          | 1      |
+| `r-b6ebbbfe98` | Markdown Compression > 2. Usage                                                 | 2      |
+| `r-05c54f61e8` | Markdown Compression > 2. Usage                                                 | 1      |
+| `r-af84943359` | Markdown Compression > 2. Usage                                                 | 1      |
+| `r-5a32dbe80e` | Markdown Compression > 2. Usage                                                 | 1      |
+| `r-d43e859d4f` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-37b13cc3bc` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-c6adff968d` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-98ef767b0a` | Markdown Compression > 3. Immutable Operational Rules                           | 2      |
+| `r-947788e948` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-d7a9147ee3` | Markdown Compression > 4. Input & Context Schema                                | 1      |
+| `r-e2052e5510` | Markdown Compression > 4. Input & Context Schema                                | 1      |
+| `r-ee55bdbeb4` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-57d7869434` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-267c23695b` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-41c30d5c12` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-37edbcda9b` | Markdown Compression > 5. Ordered Execution Chain                               | 6      |
+| `r-6c34f197da` | Markdown Compression > 5. Ordered Execution Chain                               | 3      |
+| `r-23f663630e` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-985f832679` | Markdown Compression > 5. Ordered Execution Chain                               | 2      |
+| `r-a09a47baf2` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-60fe6468b5` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-2468bab1cf` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 2      |
+| `r-29cd041067` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-9ed34d713f` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-f1e651c309` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-8894c38c6e` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-58c124c0d0` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-f3d8323e27` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-6c20e3bc73` | Markdown Compression > 6. Output & Completion Contract                          | 2      |
+| `r-d5ed2b3774` | Markdown Compression > 6. Output & Completion Contract                          | 1      |
+| `r-19ab7b812d` | Markdown Compression > 6. Output & Completion Contract                          | 2      |
+| `r-dd7a0c4155` | Markdown Compression > 6. Output & Completion Contract                          | 1      |
+| `r-9ea2023a02` | Markdown Compression > 7. Evaluation Anchors                                    | 1      |
+| `r-d420970a93` | Markdown Compression > 7. Evaluation Anchors                                    | 1      |
+| `r-2331030bff` | Markdown Compression > 7. Evaluation Anchors                                    | 1      |

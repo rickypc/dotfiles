@@ -619,50 +619,51 @@ tags:
 title: Atom map for skills/bun-test-generator/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/bun-test-generator/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-9966f34040` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-f0d353470f` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-b9dab870b7` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-e7e135aba8` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-811137e22e` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-d4e3c2a14f` | Bun Test Generator > 2. Usage | 1 |
-| `r-e3e2e69079` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-39aa4275cd` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-4cafa08e43` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-677b252716` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-ddd9003dd6` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-9759c28059` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-3a2a2c33c7` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-2468c09295` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-86a18af978` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-730ed0c682` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-13c55de872` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-55606708c1` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-e638c99000` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-2a4e2a114c` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-63aa8a0684` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-9bc89cf10d` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-657fa0a018` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-24e7450c8e` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-6c02e65c93` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-9b57669719` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-7dcd0cfec5` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-2dfd823599` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-4893c334eb` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-ba9ff988ca` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-89b39ae354` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1 |
-| `r-8f67f35e38` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1 |
-| `r-62885992f1` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1 |
-| `r-8d8ff9673f` | Bun Test Generator > 5. Ordered Execution Chain > Shared-suite integration | 1 |
-| `r-eda869597b` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-43d25bf081` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-338681a7d4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-1a4369c248` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-5344f2faa4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-f999611355` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-be62013907` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-9db0312823` | Bun Test Generator > 6. Output & Completion Contract | 1 |
-| `r-0e879e8273` | Bun Test Generator > 6. Output & Completion Contract | 1 |
+| Atom           | Placements                                                                                  | Probes |
+| -------------- | ------------------------------------------------------------------------------------------- | ------ |
+| `r-9966f34040` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-f0d353470f` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-b9dab870b7` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-e7e135aba8` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-811137e22e` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-d4e3c2a14f` | Bun Test Generator > 2. Usage                                                               | 1      |
+| `r-e3e2e69079` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-39aa4275cd` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-4cafa08e43` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-677b252716` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-ddd9003dd6` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-9759c28059` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-3a2a2c33c7` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-2468c09295` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-86a18af978` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-730ed0c682` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-13c55de872` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-55606708c1` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-e638c99000` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-2a4e2a114c` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-63aa8a0684` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-9bc89cf10d` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-657fa0a018` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-24e7450c8e` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-6c02e65c93` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-9b57669719` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-7dcd0cfec5` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-2dfd823599` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-4893c334eb` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-ba9ff988ca` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-89b39ae354` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1      |
+| `r-8f67f35e38` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1      |
+| `r-62885992f1` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1      |
+| `r-8d8ff9673f` | Bun Test Generator > 5. Ordered Execution Chain > Shared-suite integration                  | 1      |
+| `r-eda869597b` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-43d25bf081` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-338681a7d4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-1a4369c248` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-5344f2faa4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-f999611355` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-be62013907` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-9db0312823` | Bun Test Generator > 6. Output & Completion Contract                                        | 1      |
+| `r-0e879e8273` | Bun Test Generator > 6. Output & Completion Contract                                        | 1      |

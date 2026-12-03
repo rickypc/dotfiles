@@ -2,7 +2,6 @@
   "answerCount": 252,
   "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
   "benchmarkInput": "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
-  "currentCanonicalInput": "evals/comprehension/AGENTS.json",
   "bundleProfile": {
     "documentBytes": 39783,
     "instructionBytes": 184,
@@ -14,6 +13,7 @@
     "maxTokens": 17408,
     "tokens": 8950
   },
+  "currentCanonicalInput": "evals/comprehension/AGENTS.json",
   "environment": {
     "adapter": "Apple M4 Max, 32 GPU cores, Metal supported",
     "macOS": "26.7.3 build 25G342"
@@ -23,8 +23,8 @@
   "limitation": "One full-process timing sample; only the last query's token and total latency were reported; repeat under matching conditions before claiming an optimization.",
   "machineTiming": {
     "realMs": 55490,
-    "userMs": 49250,
-    "systemMs": 7870
+    "systemMs": 7870,
+    "userMs": 49250
   },
   "memory": {
     "maximumResidentSetBytes": 3818045440,

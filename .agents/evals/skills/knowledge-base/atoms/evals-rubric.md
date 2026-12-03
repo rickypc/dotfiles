@@ -178,15 +178,16 @@ tags:
 title: Atom map for evals/skills/knowledge-base/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/knowledge-base/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 2 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-cab64e4d49` | Knowledge Base Evaluation Rubric | 4 |
-| `r-3067ac1c7b` | Knowledge Base Evaluation Rubric | 2 |
-| `r-8ab7cca826` | Knowledge Base Evaluation Rubric | 2 |
+| Atom           | Placements                       | Probes |
+| -------------- | -------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                      | 1      |
+| `r-b17f9d3052` | frontmatter                      | 2      |
+| `r-c23b61a13a` | frontmatter                      | 2      |
+| `r-f74dc9a964` | frontmatter                      | 1      |
+| `r-ef9c34b4b5` | frontmatter                      | 1      |
+| `r-cab64e4d49` | Knowledge Base Evaluation Rubric | 4      |
+| `r-3067ac1c7b` | Knowledge Base Evaluation Rubric | 2      |
+| `r-8ab7cca826` | Knowledge Base Evaluation Rubric | 2      |

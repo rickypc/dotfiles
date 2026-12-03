@@ -154,29 +154,29 @@
       "evidence": "A `cache-private` chmod denial is the other known signature: the spawning context may not write the cache root, so run the wrapper where the root is writable or keep a standing `codebase-memory-mcp daemon start` running.",
       "expected": "B",
       "id": "train-15",
-      "split": "train",
-      "query": "The wrapper reports a `cache-private` chmod denial for the backend cache root. What does the engine reference direct?\nA) Reset the cache directory permissions to 0777 and rerun.\nB) Run the wrapper where the root is writable or keep a standing daemon running.\nC) Reinstall the backend binary.\nD) Point CBM_CACHE_DIR at a temporary directory."
+      "query": "The wrapper reports a `cache-private` chmod denial for the backend cache root. What does the engine reference direct?\nA) Reset the cache directory permissions to 0777 and rerun.\nB) Run the wrapper where the root is writable or keep a standing daemon running.\nC) Reinstall the backend binary.\nD) Point CBM_CACHE_DIR at a temporary directory.",
+      "split": "train"
     },
     {
       "evidence": "The pin keeps the backend's canonical cache root resolvable in stripped caller environments (the `cache-resolve` failure) without touching `CBM_CACHE_DIR` or `CBM_RUNTIME_DIR`, which must stay shared with every other CBM client on the account or the admission barrier rejects the child.",
       "expected": "C",
       "id": "validation-08",
-      "split": "validation",
-      "query": "A caller considers setting a private CBM_CACHE_DIR for the wrapper only. What is correct?\nA) The pinned child environment overrides CBM_CACHE_DIR safely.\nB) A private cache dir is the recommended isolation.\nC) CBM_CACHE_DIR and CBM_RUNTIME_DIR must stay shared with every other CBM client or the admission barrier rejects the child.\nD) Only CBM_RUNTIME_DIR must stay shared."
+      "query": "A caller considers setting a private CBM_CACHE_DIR for the wrapper only. What is correct?\nA) The pinned child environment overrides CBM_CACHE_DIR safely.\nB) A private cache dir is the recommended isolation.\nC) CBM_CACHE_DIR and CBM_RUNTIME_DIR must stay shared with every other CBM client or the admission barrier rejects the child.\nD) Only CBM_RUNTIME_DIR must stay shared.",
+      "split": "validation"
     },
     {
-      "id": "holdout-references-engine-01",
-      "split": "validation",
       "evidence": "A spawn failure, `initialize` handshake timeout, or backend denial is captured in `attempts[0]` as the transport-probe receipt instead of being thrown to the caller. On the default route, an MCP failure is followed by the CLI probe.",
+      "expected": "B",
+      "id": "holdout-references-engine-01",
       "query": "On the default route, the MCP stdio probe fails with an `initialize` handshake timeout. What does the engine do?\nA) Throws the timeout to the caller and stops the run.\nB) Captures it in attempts[0] as the transport-probe receipt, then follows with the CLI probe.\nC) Retries the MCP handshake three times before degrading.\nD) Records an empty result with no receipt.",
-      "expected": "B"
+      "split": "validation"
     },
     {
-      "id": "holdout-references-engine-02",
-      "split": "validation",
       "evidence": "The grant is deployment configuration for the composition's sessions and needs a fresh boot before it takes effect.",
+      "expected": "C",
+      "id": "holdout-references-engine-02",
       "query": "A sandbox-policy patch grants the backend's canonical cache directory to the session as an additional writable root. When does the grant take effect?\nA) Immediately, including for already-running sessions.\nB) After the backend daemon is restarted.\nC) It is deployment configuration for the composition's sessions and needs a fresh boot before it takes effect.\nD) After the wrapper's next transport probe completes.",
-      "expected": "C"
+      "split": "validation"
     }
   ],
   "runs_per_query": 3,

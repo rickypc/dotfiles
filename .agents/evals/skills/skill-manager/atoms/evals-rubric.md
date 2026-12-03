@@ -437,35 +437,36 @@ tags:
 title: Atom map for evals/skills/skill-manager/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/skill-manager/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-0f7aeaaee1` | Skill Manager Evaluation Rubric | 1 |
-| `r-668d9ffc40` | Skill Manager Evaluation Rubric | 1 |
-| `r-038f6c5551` | Skill Manager Evaluation Rubric | 1 |
-| `r-8874f8fad5` | Skill Manager Evaluation Rubric | 1 |
-| `r-c409155592` | Skill Manager Evaluation Rubric | 1 |
-| `r-b81e7a473b` | Skill Manager Evaluation Rubric | 1 |
-| `r-be3ce2e4ab` | Skill Manager Evaluation Rubric | 1 |
-| `r-c977dbe785` | Skill Manager Evaluation Rubric | 1 |
-| `r-ae37c041c6` | Skill Manager Evaluation Rubric | 1 |
-| `r-6bc54f13be` | Skill Manager Evaluation Rubric | 1 |
-| `r-407090af40` | Skill Manager Evaluation Rubric | 1 |
-| `r-267c23695b` | Skill Manager Evaluation Rubric | 1 |
-| `r-bcf5b2a926` | Skill Manager Evaluation Rubric | 1 |
-| `r-23f663630e` | Skill Manager Evaluation Rubric | 1 |
-| `r-0df21d63ca` | Skill Manager Evaluation Rubric | 1 |
-| `r-fd4b244aa2` | Skill Manager Evaluation Rubric | 1 |
-| `r-234e15f358` | Skill Manager Evaluation Rubric | 1 |
-| `r-3d508277dc` | Skill Manager Evaluation Rubric | 1 |
-| `r-9792fee05c` | Skill Manager Evaluation Rubric | 1 |
-| `r-1626ab6091` | Skill Manager Evaluation Rubric | 1 |
-| `r-87dac703ab` | Skill Manager Evaluation Rubric | 1 |
-| `r-9eb26dd4ec` | Skill Manager Evaluation Rubric | 1 |
-| `r-b295e368c2` | Skill Manager Evaluation Rubric | 1 |
-| `r-bda7d110e2` | Skill Manager Evaluation Rubric | 1 |
-| `r-ef24279475` | Skill Manager Evaluation Rubric | 2 |
-| `r-b4c9672b0b` | Skill Manager Evaluation Rubric | 1 |
-| `r-0d79e0ab0e` | Skill Manager Evaluation Rubric | 1 |
-| `r-f363a31ad1` | Skill Manager Evaluation Rubric | 1 |
+| Atom           | Placements                      | Probes |
+| -------------- | ------------------------------- | ------ |
+| `r-0f7aeaaee1` | Skill Manager Evaluation Rubric | 1      |
+| `r-668d9ffc40` | Skill Manager Evaluation Rubric | 1      |
+| `r-038f6c5551` | Skill Manager Evaluation Rubric | 1      |
+| `r-8874f8fad5` | Skill Manager Evaluation Rubric | 1      |
+| `r-c409155592` | Skill Manager Evaluation Rubric | 1      |
+| `r-b81e7a473b` | Skill Manager Evaluation Rubric | 1      |
+| `r-be3ce2e4ab` | Skill Manager Evaluation Rubric | 1      |
+| `r-c977dbe785` | Skill Manager Evaluation Rubric | 1      |
+| `r-ae37c041c6` | Skill Manager Evaluation Rubric | 1      |
+| `r-6bc54f13be` | Skill Manager Evaluation Rubric | 1      |
+| `r-407090af40` | Skill Manager Evaluation Rubric | 1      |
+| `r-267c23695b` | Skill Manager Evaluation Rubric | 1      |
+| `r-bcf5b2a926` | Skill Manager Evaluation Rubric | 1      |
+| `r-23f663630e` | Skill Manager Evaluation Rubric | 1      |
+| `r-0df21d63ca` | Skill Manager Evaluation Rubric | 1      |
+| `r-fd4b244aa2` | Skill Manager Evaluation Rubric | 1      |
+| `r-234e15f358` | Skill Manager Evaluation Rubric | 1      |
+| `r-3d508277dc` | Skill Manager Evaluation Rubric | 1      |
+| `r-9792fee05c` | Skill Manager Evaluation Rubric | 1      |
+| `r-1626ab6091` | Skill Manager Evaluation Rubric | 1      |
+| `r-87dac703ab` | Skill Manager Evaluation Rubric | 1      |
+| `r-9eb26dd4ec` | Skill Manager Evaluation Rubric | 1      |
+| `r-b295e368c2` | Skill Manager Evaluation Rubric | 1      |
+| `r-bda7d110e2` | Skill Manager Evaluation Rubric | 1      |
+| `r-ef24279475` | Skill Manager Evaluation Rubric | 2      |
+| `r-b4c9672b0b` | Skill Manager Evaluation Rubric | 1      |
+| `r-0d79e0ab0e` | Skill Manager Evaluation Rubric | 1      |
+| `r-f363a31ad1` | Skill Manager Evaluation Rubric | 1      |

@@ -1,35 +1,8 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:review-changes",
-  "scope": "evals/skills/review-changes/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/review-changes/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/review-changes/SKILL.md",
-      "sha256": "cc447e951b8feae23c6938c555f9cab3e1b8618bd7ca50b7278d9e13722c4332"
-    },
-    {
-      "sourcePath": "evals/skills/review-changes/rubric.md",
-      "sha256": "e5393175000d02da70c3b734540681222b865762f3bc1ac2a144842cd21fadf6"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
       "canonicalPath": "evals/skills/review-changes/cases.jsonl",
-      "sha256": "affd4668a4d31a375358a7bd0fb3dc9f0ef535fd3caf18863e438562d1ea33ea",
       "caseIds": [
         "review-read-only",
         "review-isolated-session",
@@ -61,15 +34,20 @@
         "review-cross-file-effects",
         "review-global-neutrality",
         "review-retain-user-corrections"
-      ]
+      ],
+      "sha256": "affd4668a4d31a375358a7bd0fb3dc9f0ef535fd3caf18863e438562d1ea33ea"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/review-changes/trigger-queries.json",
+    "atoms": [
+      "evals/skills/review-changes/atoms/SKILL.md",
+      "evals/skills/review-changes/atoms/evals-rubric.md"
+    ],
+    "caseRetirements": "evals/skills/review-changes/retirements.json",
     "cases": "evals/skills/review-changes/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/review-changes/SKILL.md",
-        "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
         "queryCount": 39,
         "queryIds": [
           "train-01",
@@ -111,11 +89,11 @@
           "validation-11",
           "validation-12",
           "pool-review-changes-01"
-        ]
+        ],
+        "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
+        "sourcePath": "skills/review-changes/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/review-changes/rubric.md",
-        "setPath": "evals/skills/review-changes/comprehension/evals-rubric.json",
         "queryCount": 14,
         "queryIds": [
           "train-01",
@@ -132,40 +110,56 @@
           "train-09",
           "validation-04",
           "validation-05"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/review-changes/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/review-changes/SKILL.md",
-        "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
-        "path": "evals/skills/review-changes/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/review-changes/rubric.md",
+        ],
         "setPath": "evals/skills/review-changes/comprehension/evals-rubric.json",
-        "path": "evals/skills/review-changes/receipts/rubric.json"
+        "sourcePath": "evals/skills/review-changes/rubric.md"
       }
     ],
     "ledger": "evals/skills/review-changes/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "caseRetirements": "evals/skills/review-changes/retirements.json",
-    "atoms": [
-      "evals/skills/review-changes/atoms/SKILL.md",
-      "evals/skills/review-changes/atoms/evals-rubric.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/review-changes/receipts/SKILL.json",
+        "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
+        "sourcePath": "skills/review-changes/SKILL.md"
+      },
+      {
+        "path": "evals/skills/review-changes/receipts/rubric.json",
+        "setPath": "evals/skills/review-changes/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/review-changes/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 30,
-    "activationQueries": 63,
-    "comprehensionQueries": 52,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "59c45b89a632a604ecbda56fa1b141b6325067d19e41c3cf591891afce330d14",
     "activationQueriesSha256": "7ac45c6f64ff70ae3e28ab03ae8aead1a27265f1f9e53cf819684a503c0bcd98",
-    "sourceRubricSha256": "e5393175000d02da70c3b734540681222b865762f3bc1ac2a144842cd21fadf6",
-    "caseRetirementsSha256": "d65d1d39031da1106c479947442a4d1cc90f52caad722ca6c2217e1231e4d46c"
-  }
+    "caseRetirementsSha256": "d65d1d39031da1106c479947442a4d1cc90f52caad722ca6c2217e1231e4d46c",
+    "casesSha256": "59c45b89a632a604ecbda56fa1b141b6325067d19e41c3cf591891afce330d14",
+    "sourceRubricSha256": "e5393175000d02da70c3b734540681222b865762f3bc1ac2a144842cd21fadf6"
+  },
+  "inventory": {
+    "activationQueries": 63,
+    "behaviorCases": 3,
+    "comprehensionQueries": 52,
+    "contractCases": 30
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:review-changes",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/review-changes/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/review-changes/rubric.md",
+  "sources": [
+    {
+      "sha256": "cc447e951b8feae23c6938c555f9cab3e1b8618bd7ca50b7278d9e13722c4332",
+      "sourcePath": "skills/review-changes/SKILL.md"
+    },
+    {
+      "sha256": "e5393175000d02da70c3b734540681222b865762f3bc1ac2a144842cd21fadf6",
+      "sourcePath": "evals/skills/review-changes/rubric.md"
+    }
+  ]
 }

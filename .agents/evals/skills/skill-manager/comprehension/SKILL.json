@@ -6,8 +6,8 @@
       "expected": "B",
       "id": "train-37",
       "query": "The sandbox has no GPU adapter, but an authorized instruction edit is still needed. What should the agent do?\nA) Stop before editing and report the blocker.\nB) Finish the edit and available checks, then ask the user in a fenced block to run the exact GPU command from the stated working directory, and wait for pasted output before closing.\nC) Substitute child-agent answers and record a pass.\nD) Skip the gate and claim acceptance.",
-      "split": "train",
-      "retired": "The authorized handoff now saves the full command output to a known log and asks only for a completion signal; the old pasted-output action is obsolete."
+      "retired": "The authorized handoff now saves the full command output to a known log and asks only for a completion signal; the old pasted-output action is obsolete.",
+      "split": "train"
     },
     {
       "evidence": "Apply the seven-section contract only to Agent Skill `SKILL.md` files; do not force instruction files into the skill template.",
@@ -604,67 +604,67 @@
       "split": "train"
     },
     {
-      "id": "validation-39",
-      "split": "validation",
       "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
-      "query": "Which file qualifies even though its name does not begin with AGENTS, CLAUDE, or GEMINI?\nA) `skills/demo/references/index.md` inside a skill package\nB) `project-root/docs/README.md` outside any skill package\nC) `agents-root/README.md`\nD) `project-root/docs/GEMINI.md` outside any skill package",
-      "expected": "A"
-    },
-    {
-      "id": "validation-40",
-      "split": "validation",
-      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
-      "query": "An instruction file named `CLAUDE.override.md` is located directly at the agents root. Does the suffix after `CLAUDE` prevent it from qualifying?\nA) Yes; only the exact name `CLAUDE.md` qualifies.\nB) No; dotted names beginning with a listed prefix qualify at the root.\nC) No; every Markdown file anywhere qualifies.\nD) Yes; dotted names qualify only inside a skill package.",
-      "expected": "B"
-    },
-    {
-      "id": "validation-41",
-      "split": "validation",
-      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
-      "query": "Which pair reflects the different README.md boundary for a skill package and a root?\nA) `skills/demo/README.md` qualifies; `<agents-root>/README.md` does not.\nB) Both qualify because both files are Markdown.\nC) Neither qualifies because README.md does not begin with a listed prefix.\nD) `<agents-root>/README.md` qualifies; `skills/demo/README.md` does not.",
-      "expected": "A"
-    },
-    {
-      "id": "validation-42",
-      "split": "validation",
-      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
-      "query": "Which candidate qualifies through the root instruction-file condition, while the nested alternatives are outside any skill package?\nA) `<project-root>/CLAUDE.md`, an instruction file directly at the project root\nB) `<project-root>/docs/CLAUDE.md`, an instruction file nested under docs\nC) `<project-root>/docs/README.md`, a Markdown file nested under docs\nD) `<project-root>/package.json`",
-      "expected": "A"
-    },
-    {
-      "id": "validation-43",
-      "split": "validation",
-      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
-      "query": "Which candidate satisfies neither condition: it is not Markdown inside a skill package, and it is not a listed-prefix instruction file at either root?\nA) `<agents-root>/skills/demo/references/config.json`\nB) `<agents-root>/skills/demo/references/index.md`\nC) `<project-root>/GEMINI.override.md`, an instruction file at the project root\nD) `<agents-root>/CLAUDE.md`, an instruction file at the agents root",
-      "expected": "A"
-    },
-    {
-      "id": "train-48",
-      "split": "train",
-      "evidence": "**Inside a skill package:** include every Markdown file below that package root, at any depth. This includes `skills/demo/README.md`, `skills/demo/references/index.md` (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).",
-      "query": "A skill package has a nested Markdown file at skills/demo/references/setup.md. Does it need a comprehension set?\nA) Yes, every Markdown file below the package directory qualifies at any depth.\nB) No, only SKILL.md files qualify.\nC) No, references files are excluded.\nD) Only if another file links to it.",
-      "expected": "A"
-    },
-    {
-      "id": "train-49",
-      "split": "train",
-      "evidence": "**Directly at a root:** include only instruction files located directly at the agents root or project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as `GEMINI.md` and `CLAUDE.override.md` qualify. Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope because a review lists it beside a package file. A nested file outside a skill package does not qualify under the root rule.",
-      "query": "The agents root contains `CLAUDE.override.md`, `README.md`, and `package.json`. Which files need a comprehension set?\nA) All three.\nB) `CLAUDE.override.md` only.\nC) `README.md` and `package.json` only.\nD) None of them.",
-      "expected": "B"
-    },
-    {
-      "id": "train-50",
-      "split": "train",
-      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
-      "query": "The agents root contains `README.md`; a skill package contains `references/index.md`. Which file needs a comprehension set?\nA) `references/index.md` only.\nB) Both files.\nC) `README.md` only.\nD) Neither file.",
-      "expected": "A"
-    },
-    {
-      "id": "pool-skill-manager-01",
-      "split": "validation",
-      "query": "Skill Manager is authoring a new Agent Skill `SKILL.md` from scratch. Which body structure should it use?\nA) The complete seven-section skill structure.\nB) The structure reserved for `AGENTS.md` instruction files.\nC) Any structure, as long as it has a Usage section.\nD) A two-section shell with the prior body appended after it.",
       "expected": "A",
-      "evidence": "Keep the target document's existing format and governing requirements. Apply the seven-section contract only to Agent Skill `SKILL.md` files; do not force instruction files into the skill template."
+      "id": "validation-39",
+      "query": "Which file qualifies even though its name does not begin with AGENTS, CLAUDE, or GEMINI?\nA) `skills/demo/references/index.md` inside a skill package\nB) `project-root/docs/README.md` outside any skill package\nC) `agents-root/README.md`\nD) `project-root/docs/GEMINI.md` outside any skill package",
+      "split": "validation"
+    },
+    {
+      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
+      "expected": "B",
+      "id": "validation-40",
+      "query": "An instruction file named `CLAUDE.override.md` is located directly at the agents root. Does the suffix after `CLAUDE` prevent it from qualifying?\nA) Yes; only the exact name `CLAUDE.md` qualifies.\nB) No; dotted names beginning with a listed prefix qualify at the root.\nC) No; every Markdown file anywhere qualifies.\nD) Yes; dotted names qualify only inside a skill package.",
+      "split": "validation"
+    },
+    {
+      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
+      "expected": "A",
+      "id": "validation-41",
+      "query": "Which pair reflects the different README.md boundary for a skill package and a root?\nA) `skills/demo/README.md` qualifies; `<agents-root>/README.md` does not.\nB) Both qualify because both files are Markdown.\nC) Neither qualifies because README.md does not begin with a listed prefix.\nD) `<agents-root>/README.md` qualifies; `skills/demo/README.md` does not.",
+      "split": "validation"
+    },
+    {
+      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
+      "expected": "A",
+      "id": "validation-42",
+      "query": "Which candidate qualifies through the root instruction-file condition, while the nested alternatives are outside any skill package?\nA) `<project-root>/CLAUDE.md`, an instruction file directly at the project root\nB) `<project-root>/docs/CLAUDE.md`, an instruction file nested under docs\nC) `<project-root>/docs/README.md`, a Markdown file nested under docs\nD) `<project-root>/package.json`",
+      "split": "validation"
+    },
+    {
+      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
+      "expected": "A",
+      "id": "validation-43",
+      "query": "Which candidate satisfies neither condition: it is not Markdown inside a skill package, and it is not a listed-prefix instruction file at either root?\nA) `<agents-root>/skills/demo/references/config.json`\nB) `<agents-root>/skills/demo/references/index.md`\nC) `<project-root>/GEMINI.override.md`, an instruction file at the project root\nD) `<agents-root>/CLAUDE.md`, an instruction file at the agents root",
+      "split": "validation"
+    },
+    {
+      "evidence": "**Inside a skill package:** include every Markdown file below that package root, at any depth. This includes `skills/demo/README.md`, `skills/demo/references/index.md` (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).",
+      "expected": "A",
+      "id": "train-48",
+      "query": "A skill package has a nested Markdown file at skills/demo/references/setup.md. Does it need a comprehension set?\nA) Yes, every Markdown file below the package directory qualifies at any depth.\nB) No, only SKILL.md files qualify.\nC) No, references files are excluded.\nD) Only if another file links to it.",
+      "split": "train"
+    },
+    {
+      "evidence": "**Directly at a root:** include only instruction files located directly at the agents root or project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as `GEMINI.md` and `CLAUDE.override.md` qualify. Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope because a review lists it beside a package file. A nested file outside a skill package does not qualify under the root rule.",
+      "expected": "B",
+      "id": "train-49",
+      "query": "The agents root contains `CLAUDE.override.md`, `README.md`, and `package.json`. Which files need a comprehension set?\nA) All three.\nB) `CLAUDE.override.md` only.\nC) `README.md` and `package.json` only.\nD) None of them.",
+      "split": "train"
+    },
+    {
+      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
+      "expected": "A",
+      "id": "train-50",
+      "query": "The agents root contains `README.md`; a skill package contains `references/index.md`. Which file needs a comprehension set?\nA) `references/index.md` only.\nB) Both files.\nC) `README.md` only.\nD) Neither file.",
+      "split": "train"
+    },
+    {
+      "evidence": "Keep the target document's existing format and governing requirements. Apply the seven-section contract only to Agent Skill `SKILL.md` files; do not force instruction files into the skill template.",
+      "expected": "A",
+      "id": "pool-skill-manager-01",
+      "query": "Skill Manager is authoring a new Agent Skill `SKILL.md` from scratch. Which body structure should it use?\nA) The complete seven-section skill structure.\nB) The structure reserved for `AGENTS.md` instruction files.\nC) Any structure, as long as it has a Usage section.\nD) A two-section shell with the prior body appended after it.",
+      "split": "validation"
     },
     {
       "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
@@ -674,53 +674,53 @@
       "split": "validation"
     },
     {
-      "id": "pool-skill-manager-03",
-      "split": "validation",
       "evidence": "Phase sets belong to their route. `evaluate` accepts `baseline`, `candidate`, and `challenge`; `batch` accepts only `baseline` and `candidate`. Never carry `evaluate`'s `challenge` phase into `batch`.",
+      "expected": "A",
+      "id": "pool-skill-manager-03",
       "query": "A runner is preparing a batch for the candidate evaluation phase. Which phase set is accepted by `batch`?\nA) baseline and candidate\nB) baseline and challenge\nC) candidate and challenge\nD) baseline, candidate, and challenge",
-      "expected": "A"
+      "split": "validation"
     },
     {
-      "id": "pool-skill-manager-04",
-      "split": "validation",
       "evidence": "For no-edit Markdown passes in the review set, use `/md-compress guard <absolute-markdown-path>` before reading and require its `guarded` receipt.",
+      "expected": "A",
+      "id": "pool-skill-manager-04",
       "query": "A reviewer wants to open `/work/review/AGENTS.md` to inspect it without editing it. What must happen first?\nA) Run `/md-compress guard /work/review/AGENTS.md` and require a `guarded` receipt\nB) Run `/md-compress guard /work/review/AGENTS.md` and accept any receipt\nC) Open the file first, then run `/md-compress guard /work/review/AGENTS.md`\nD) No guard is needed for a read-only review",
-      "expected": "A"
+      "split": "validation"
     },
     {
-      "id": "pool-skill-manager-05",
-      "split": "validation",
       "evidence": "**Inside a skill package:** include every Markdown file below that package root, at any depth. This includes `skills/demo/README.md`, `skills/demo/references/index.md` (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).",
+      "expected": "A",
+      "id": "pool-skill-manager-05",
       "query": "A review set includes `skills/example/docs/archive/notes.md`, several directories below a skill package. Which scope applies to this Markdown file?\nA) It qualifies because it is at any depth inside a skill package\nB) It qualifies only if its filename begins with `AGENTS`, `CLAUDE`, or `GEMINI`\nC) It qualifies only if it is directly at the project root\nD) It does not qualify because it is below the package's top level",
-      "expected": "A"
+      "split": "validation"
     },
     {
-      "id": "pool-skill-manager-06",
-      "split": "validation",
       "evidence": "**Directly at a root:** include only instruction files located directly at the agents root or project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as `GEMINI.md` and `CLAUDE.override.md` qualify. Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope because a review lists it beside a package file. A nested file outside a skill package does not qualify under the root rule.",
+      "expected": "A",
+      "id": "pool-skill-manager-06",
       "query": "Which listed Markdown file meets the direct-root instruction-file condition?\nA) `project-root/CLAUDE.local.md`\nB) `project-root/docs/CLAUDE.local.md`\nC) `project-root/README.md`\nD) `project-root/notes.md`",
-      "expected": "A"
+      "split": "validation"
     },
     {
-      "id": "train-51",
-      "split": "train",
       "evidence": "Do not stop the edit. Finish authorized edits and checks despite the missing GPU route, then give one exact GPU command for the full batch in a fenced block with its working directory. Save its output and status to a unique absolute log path known to the agent. Ask the user to run this one command outside the sandbox and signal completion. When they say it is done, read the saved log. Never ask them to paste long output. Do not claim the gate passed before checking the log.",
+      "expected": "B",
+      "id": "train-51",
       "query": "The sandbox cannot run a required GPU record, but the instruction edit is authorized. What should the agent do?\nA) Stop before editing and report the blocker.\nB) Finish the edits and local checks, give one full-batch GPU command with its working directory and a known absolute log path, ask the user only to signal completion, then read the saved log.\nC) Ask the user to paste the full command output.\nD) Use child-agent answers to record acceptance.",
-      "expected": "B"
+      "split": "train"
     },
     {
-      "id": "train-52",
-      "split": "train",
       "evidence": "The diagnosis is separate from the reader's raw answer and may misstate the source. For each miss, compare the probe, expected answer, reader reply, and governing source rule; use the diagnosis as evidence, repair the source, then record the changed text.",
+      "expected": "B",
+      "id": "train-52",
       "query": "Expected label A and an independent source check both support option A. The saved raw reply is `Answer: A`, but the suggestion reports `Reader answer: B` and recommends changing the source. What should the editor do?\nA) Change the source to match the suggestion.\nB) Preserve the source and expected label; repair the conflicting reader or suggestion path before recording again.\nC) Change the expected label to B.\nD) Rerun the unchanged record.",
-      "expected": "B"
+      "split": "train"
     },
     {
-      "id": "train-53",
-      "split": "train",
       "evidence": "The diagnosis is separate from the reader's raw answer and may misstate the source.",
+      "expected": "B",
+      "id": "train-53",
       "query": "The source and expected key both support A. The raw reader reply is a multiline explanation ending with `Answer: A`, but the parser records `NONE`. What should the editor repair?\nA) Rewrite the source because the parser did not find its rule.\nB) Preserve the verified source and key; fix the reader's one-line output contract, and keep the strict parser.\nC) Loosen the parser to extract any `Answer:` line from an explanation.\nD) Change the expected key to `NONE`.",
-      "expected": "B"
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

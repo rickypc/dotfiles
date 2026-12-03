@@ -103,22 +103,22 @@
       "evidence": "After the third round `check` stops with the budget reason instead of asking for another round.",
       "expected": "C",
       "id": "train-09",
-      "split": "train",
-      "query": "The third propose round for a document text ends without an admissible candidate. What does the reference state about further rounds?\nA) A fourth round is allowed with a written reason.\nB) The budget resets after each commit.\nC) `check` stops with the budget reason instead of asking for another round.\nD) `commit` may override the budget."
+      "query": "The third propose round for a document text ends without an admissible candidate. What does the reference state about further rounds?\nA) A fourth round is allowed with a written reason.\nB) The budget resets after each commit.\nC) `check` stops with the budget reason instead of asking for another round.\nD) `commit` may override the budget.",
+      "split": "train"
     },
     {
-      "id": "holdout-references-librarian-01",
-      "split": "validation",
       "evidence": "First inspect the whole no-admissible verdict: per-atom probe vectors, all reader diagnoses, and the measured baseline for each candidate.",
+      "expected": "B",
+      "id": "holdout-references-librarian-01",
       "query": "A check round returns a no-admissible verdict. What must the editor do first?\nA) Stop the edit and close the document as unrepairable.\nB) Read the complete verdict output, including probe vectors, diagnoses, and the measured baseline beside the candidate.\nC) Rerun the same candidates without changing anything.\nD) Ask commit to select the least-bad candidate.",
-      "expected": "B"
+      "split": "validation"
     },
     {
-      "id": "holdout-references-librarian-02",
-      "split": "validation",
       "evidence": "Keep an intent ledger of every change the edit must deliver, verify each intent item against the accepted text before closeout, and never drop an intent item because an earlier round rejected it.",
+      "expected": "D",
+      "id": "holdout-references-librarian-02",
       "query": "An earlier check round rejected one item in the edit's intent ledger. What must happen to that intent item before closeout?\nA) It must be dropped so the accepted text can pass.\nB) It must be converted into a held-out probe.\nC) It must be marked satisfied by the rejection itself.\nD) It must remain in the ledger and be verified against the accepted text.",
-      "expected": "D"
+      "split": "validation"
     },
     {
       "evidence": "A delta carries 1 to 40 ops.",
@@ -198,11 +198,11 @@
       "split": "train"
     },
     {
-      "id": "pool-references-librarian-09",
-      "split": "validation",
-      "query": "A librarian delta has a `modify` op with a 19-character reason. What does the rule require?\nA) Accept it because only `retire` needs a reason.\nB) Accept it if the atom anchor is current.\nC) Reject it because `modify` and `retire` reasons must be at least 20 characters.\nD) Replace it with a default reason during commit.",
+      "evidence": "Every `modify` and `retire` op carries a reason of at least 20 characters, and `commit` records it as an `atom:<id>` row in the owner's `retirements.json`.",
       "expected": "C",
-      "evidence": "Every `modify` and `retire` op carries a reason of at least 20 characters, and `commit` records it as an `atom:<id>` row in the owner's `retirements.json`."
+      "id": "pool-references-librarian-09",
+      "query": "A librarian delta has a `modify` op with a 19-character reason. What does the rule require?\nA) Accept it because only `retire` needs a reason.\nB) Accept it if the atom anchor is current.\nC) Reject it because `modify` and `retire` reasons must be at least 20 characters.\nD) Replace it with a default reason during commit.",
+      "split": "validation"
     }
   ],
   "runs_per_query": 3,

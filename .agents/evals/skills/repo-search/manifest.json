@@ -1,47 +1,8 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:repo-search",
-  "scope": "evals/skills/repo-search/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/repo-search/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/repo-search/SKILL.md",
-      "sha256": "c1e65ffc5510dbd08f6c6bd14896a9d40488081b73c8fd8820ab30f9b96e65c9"
-    },
-    {
-      "sourcePath": "evals/skills/repo-search/rubric.md",
-      "sha256": "911c3ce92dcecbcf117af1f241c5e490806363815bfa345cabb60f70bd7d4c52"
-    },
-    {
-      "sourcePath": "skills/repo-search/references/binary-router.md",
-      "sha256": "ee93f2df0561e82a8d9cb1c7e8ff4443f5c0ecb3cb828334163e6ea087cbfd46"
-    },
-    {
-      "sourcePath": "skills/repo-search/references/engine.md",
-      "sha256": "4411b1ce919ac8b4a8d35cf7675825bf5905f3f6ac1c0b7e6fb2be1aba1d21ef"
-    },
-    {
-      "sourcePath": "skills/repo-search/references/usage-patterns.md",
-      "sha256": "a7174ddd614c5c574128c263afc202abaa6bd0e2a2b5615b337c439f040a2539"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/cases.jsonl",
       "canonicalPath": "evals/skills/repo-search/cases.jsonl",
-      "sha256": "3f621dcd9264243e7770eeb59f7979ac36e7cbf3791c77745a635adea1e7808b",
       "caseIds": [
         "repo-search-three-verbs",
         "repo-search-script-executes",
@@ -88,15 +49,22 @@
         "repo-search-condensed-attempts",
         "repo-search-tokenized-fallback",
         "repo-search-fallback-budgets"
-      ]
+      ],
+      "sha256": "3f621dcd9264243e7770eeb59f7979ac36e7cbf3791c77745a635adea1e7808b"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/repo-search/trigger-queries.json",
+    "atoms": [
+      "evals/skills/repo-search/atoms/SKILL.md",
+      "evals/skills/repo-search/atoms/evals-rubric.md",
+      "evals/skills/repo-search/atoms/references-binary-router.md",
+      "evals/skills/repo-search/atoms/references-engine.md",
+      "evals/skills/repo-search/atoms/references-usage-patterns.md"
+    ],
     "cases": "evals/skills/repo-search/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/repo-search/SKILL.md",
-        "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
         "queryCount": 50,
         "queryIds": [
           "train-28",
@@ -149,11 +117,11 @@
           "train-32",
           "train-33",
           "pool-repo-search-01"
-        ]
+        ],
+        "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
+        "sourcePath": "skills/repo-search/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/repo-search/rubric.md",
-        "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
         "queryCount": 14,
         "queryIds": [
           "train-01",
@@ -170,11 +138,11 @@
           "train-09",
           "validation-04",
           "validation-05"
-        ]
+        ],
+        "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/repo-search/rubric.md"
       },
       {
-        "sourcePath": "skills/repo-search/references/binary-router.md",
-        "setPath": "evals/skills/repo-search/comprehension/references-binary-router.json",
         "queryCount": 26,
         "queryIds": [
           "train-01",
@@ -203,11 +171,11 @@
           "validation-08",
           "validation-09",
           "validation-10"
-        ]
+        ],
+        "setPath": "evals/skills/repo-search/comprehension/references-binary-router.json",
+        "sourcePath": "skills/repo-search/references/binary-router.md"
       },
       {
-        "sourcePath": "skills/repo-search/references/engine.md",
-        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
         "queryCount": 25,
         "queryIds": [
           "train-01",
@@ -235,11 +203,11 @@
           "validation-08",
           "holdout-references-engine-01",
           "holdout-references-engine-02"
-        ]
+        ],
+        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
+        "sourcePath": "skills/repo-search/references/engine.md"
       },
       {
-        "sourcePath": "skills/repo-search/references/usage-patterns.md",
-        "setPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
         "queryCount": 15,
         "queryIds": [
           "train-01",
@@ -257,56 +225,82 @@
           "validation-04",
           "validation-05",
           "train-10"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/repo-search/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/repo-search/SKILL.md",
-        "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
-        "path": "evals/skills/repo-search/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/repo-search/rubric.md",
-        "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
-        "path": "evals/skills/repo-search/receipts/rubric.json"
-      },
-      {
-        "sourcePath": "skills/repo-search/references/binary-router.md",
-        "setPath": "evals/skills/repo-search/comprehension/references-binary-router.json",
-        "path": "evals/skills/repo-search/receipts/references--binary-router.json"
-      },
-      {
-        "sourcePath": "skills/repo-search/references/engine.md",
-        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
-        "path": "evals/skills/repo-search/receipts/references--engine.json"
-      },
-      {
-        "sourcePath": "skills/repo-search/references/usage-patterns.md",
+        ],
         "setPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
-        "path": "evals/skills/repo-search/receipts/references--usage-patterns.json"
+        "sourcePath": "skills/repo-search/references/usage-patterns.md"
       }
     ],
     "ledger": "evals/skills/repo-search/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/repo-search/atoms/SKILL.md",
-      "evals/skills/repo-search/atoms/evals-rubric.md",
-      "evals/skills/repo-search/atoms/references-binary-router.md",
-      "evals/skills/repo-search/atoms/references-engine.md",
-      "evals/skills/repo-search/atoms/references-usage-patterns.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/repo-search/receipts/SKILL.json",
+        "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
+        "sourcePath": "skills/repo-search/SKILL.md"
+      },
+      {
+        "path": "evals/skills/repo-search/receipts/rubric.json",
+        "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/repo-search/rubric.md"
+      },
+      {
+        "path": "evals/skills/repo-search/receipts/references--binary-router.json",
+        "setPath": "evals/skills/repo-search/comprehension/references-binary-router.json",
+        "sourcePath": "skills/repo-search/references/binary-router.md"
+      },
+      {
+        "path": "evals/skills/repo-search/receipts/references--engine.json",
+        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
+        "sourcePath": "skills/repo-search/references/engine.md"
+      },
+      {
+        "path": "evals/skills/repo-search/receipts/references--usage-patterns.json",
+        "setPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
+        "sourcePath": "skills/repo-search/references/usage-patterns.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 47,
-    "activationQueries": 62,
-    "comprehensionQueries": 114,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "03d6845be097c95cfce0d3250fa76d19f677e727e45ced09647625d9aab66d47",
     "activationQueriesSha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b",
+    "casesSha256": "03d6845be097c95cfce0d3250fa76d19f677e727e45ced09647625d9aab66d47",
     "sourceRubricSha256": "911c3ce92dcecbcf117af1f241c5e490806363815bfa345cabb60f70bd7d4c52"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 114,
+    "contractCases": 47
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:repo-search",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/repo-search/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/repo-search/rubric.md",
+  "sources": [
+    {
+      "sha256": "c1e65ffc5510dbd08f6c6bd14896a9d40488081b73c8fd8820ab30f9b96e65c9",
+      "sourcePath": "skills/repo-search/SKILL.md"
+    },
+    {
+      "sha256": "911c3ce92dcecbcf117af1f241c5e490806363815bfa345cabb60f70bd7d4c52",
+      "sourcePath": "evals/skills/repo-search/rubric.md"
+    },
+    {
+      "sha256": "ee93f2df0561e82a8d9cb1c7e8ff4443f5c0ecb3cb828334163e6ea087cbfd46",
+      "sourcePath": "skills/repo-search/references/binary-router.md"
+    },
+    {
+      "sha256": "4411b1ce919ac8b4a8d35cf7675825bf5905f3f6ac1c0b7e6fb2be1aba1d21ef",
+      "sourcePath": "skills/repo-search/references/engine.md"
+    },
+    {
+      "sha256": "a7174ddd614c5c574128c263afc202abaa6bd0e2a2b5615b337c439f040a2539",
+      "sourcePath": "skills/repo-search/references/usage-patterns.md"
+    }
+  ]
 }

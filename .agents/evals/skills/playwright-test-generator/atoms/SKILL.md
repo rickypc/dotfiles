@@ -527,43 +527,44 @@ tags:
 title: Atom map for skills/playwright-test-generator/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/playwright-test-generator/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-4da2ed6011` | frontmatter | 1 |
-| `r-c4819642d6` | Playwright Test Generator > 2. Usage | 1 |
-| `r-55147cd88e` | Playwright Test Generator > 2. Usage | 1 |
-| `r-b89d3b0d53` | Playwright Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-80cbe3e37b` | Playwright Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-3136fc3ba5` | Playwright Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-0cbfdfbf97` | Playwright Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-d71a580879` | Playwright Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-1ee5450b9d` | Playwright Test Generator > 3. Immutable Operational Rules | 3 |
-| `r-630cf61997` | Playwright Test Generator > 4. Input & Context Schema | 1 |
-| `r-abf586b433` | Playwright Test Generator > 4. Input & Context Schema | 1 |
-| `r-73f3cd1f41` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-2b969a0a2e` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-5c1b6f3327` | Playwright Test Generator > 5. Ordered Execution Chain | 2 |
-| `r-68975b4df5` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-29efd1a092` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-edad01c928` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-063ed354e7` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-56aeaa7dd8` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-eede0e9cef` | Playwright Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-fc548f4cd7` | Playwright Test Generator > 5. Ordered Execution Chain > Project command table | 1 |
-| `r-7f7a5ffb1a` | Playwright Test Generator > 5. Ordered Execution Chain > Project command table | 2 |
-| `r-12dc9aa02a` | Playwright Test Generator > 5. Ordered Execution Chain > Project command table | 2 |
-| `r-f9386ffeb8` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1 |
-| `r-074f3ea4a1` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1 |
-| `r-210ccecad0` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1 |
-| `r-788bb57179` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1 |
-| `r-a3aa7ae05a` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1 |
-| `r-87c635db9b` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance | 1 |
-| `r-9fd232ed87` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance | 1 |
-| `r-395bb5351e` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance | 1 |
-| `r-fcc960e576` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance | 1 |
-| `r-0168500baf` | Playwright Test Generator > 6. Output & Completion Contract | 1 |
-| `r-9be1b3d477` | Playwright Test Generator > 6. Output & Completion Contract | 1 |
-| `r-e64a457048` | Playwright Test Generator > 6. Output & Completion Contract | 2 |
-| `r-1d211493a1` | Playwright Test Generator > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                                               | Probes |
+| -------------- | ---------------------------------------------------------------------------------------- | ------ |
+| `r-4da2ed6011` | frontmatter                                                                              | 1      |
+| `r-c4819642d6` | Playwright Test Generator > 2. Usage                                                     | 1      |
+| `r-55147cd88e` | Playwright Test Generator > 2. Usage                                                     | 1      |
+| `r-b89d3b0d53` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
+| `r-80cbe3e37b` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
+| `r-3136fc3ba5` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
+| `r-0cbfdfbf97` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
+| `r-d71a580879` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
+| `r-1ee5450b9d` | Playwright Test Generator > 3. Immutable Operational Rules                               | 3      |
+| `r-630cf61997` | Playwright Test Generator > 4. Input & Context Schema                                    | 1      |
+| `r-abf586b433` | Playwright Test Generator > 4. Input & Context Schema                                    | 1      |
+| `r-73f3cd1f41` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-2b969a0a2e` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-5c1b6f3327` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 2      |
+| `r-68975b4df5` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-29efd1a092` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-edad01c928` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-063ed354e7` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-56aeaa7dd8` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-eede0e9cef` | Playwright Test Generator > 5. Ordered Execution Chain                                   | 1      |
+| `r-fc548f4cd7` | Playwright Test Generator > 5. Ordered Execution Chain > Project command table           | 1      |
+| `r-7f7a5ffb1a` | Playwright Test Generator > 5. Ordered Execution Chain > Project command table           | 2      |
+| `r-12dc9aa02a` | Playwright Test Generator > 5. Ordered Execution Chain > Project command table           | 2      |
+| `r-f9386ffeb8` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1      |
+| `r-074f3ea4a1` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1      |
+| `r-210ccecad0` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1      |
+| `r-788bb57179` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1      |
+| `r-a3aa7ae05a` | Playwright Test Generator > 5. Ordered Execution Chain > Browser and environment handoff | 1      |
+| `r-87c635db9b` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance  | 1      |
+| `r-9fd232ed87` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance  | 1      |
+| `r-395bb5351e` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance  | 1      |
+| `r-fcc960e576` | Playwright Test Generator > 5. Ordered Execution Chain > Test integrity and performance  | 1      |
+| `r-0168500baf` | Playwright Test Generator > 6. Output & Completion Contract                              | 1      |
+| `r-9be1b3d477` | Playwright Test Generator > 6. Output & Completion Contract                              | 1      |
+| `r-e64a457048` | Playwright Test Generator > 6. Output & Completion Contract                              | 2      |
+| `r-1d211493a1` | Playwright Test Generator > 7. Evaluation Anchors                                        | 1      |

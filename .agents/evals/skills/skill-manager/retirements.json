@@ -1,5 +1,4 @@
 {
-  "schemaVersion": 1,
   "retirements": [
     {
       "caseId": "skill-manager-trigger-query-set",
@@ -365,5 +364,6 @@
       "caseId": "skill-manager-gpu-user-handoff",
       "reason": "The handoff now saves output to a known log, asks the user only for a completion signal, and has the agent read the log; the earlier paste-output contract is superseded."
     }
-  ]
+  ],
+  "schemaVersion": 1
 }

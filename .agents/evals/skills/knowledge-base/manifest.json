@@ -1,50 +1,27 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:knowledge-base",
-  "scope": "evals/skills/knowledge-base/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (6 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/knowledge-base/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/knowledge-base/SKILL.md",
-      "sha256": "5e27ce5700a4ad72915f07cf7e217f076104454fdf8da27f77cafcf95a1ca242"
-    },
-    {
-      "sourcePath": "evals/skills/knowledge-base/rubric.md",
-      "sha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
       "canonicalPath": "evals/skills/knowledge-base/cases.jsonl",
-      "sha256": "0e11f49deed176fb82c82a0273c9b1d20aa4859536f575d5cbc050eaa5bf7540",
       "caseIds": [
         "kb-private-discovery",
         "kb-scope-initialization",
         "kb-capture-cli-contract",
         "kb-reconcile-file-contract",
         "repo-search-mode-boundary"
-      ]
+      ],
+      "sha256": "0e11f49deed176fb82c82a0273c9b1d20aa4859536f575d5cbc050eaa5bf7540"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/knowledge-base/trigger-queries.json",
+    "atoms": [
+      "evals/skills/knowledge-base/atoms/SKILL.md",
+      "evals/skills/knowledge-base/atoms/evals-rubric.md"
+    ],
     "cases": "evals/skills/knowledge-base/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/knowledge-base/SKILL.md",
-        "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
         "queryCount": 41,
         "queryIds": [
           "train-01",
@@ -88,11 +65,11 @@
           "validation-12",
           "holdout-SKILL-01",
           "holdout-SKILL-02"
-        ]
+        ],
+        "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
+        "sourcePath": "skills/knowledge-base/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/knowledge-base/rubric.md",
-        "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
         "queryCount": 14,
         "queryIds": [
           "train-01",
@@ -109,38 +86,55 @@
           "train-09",
           "validation-04",
           "validation-05"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/knowledge-base/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/knowledge-base/SKILL.md",
-        "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
-        "path": "evals/skills/knowledge-base/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/knowledge-base/rubric.md",
+        ],
         "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
-        "path": "evals/skills/knowledge-base/receipts/rubric.json"
+        "sourcePath": "evals/skills/knowledge-base/rubric.md"
       }
     ],
     "ledger": "evals/skills/knowledge-base/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/knowledge-base/atoms/SKILL.md",
-      "evals/skills/knowledge-base/atoms/evals-rubric.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/knowledge-base/receipts/SKILL.json",
+        "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
+        "sourcePath": "skills/knowledge-base/SKILL.md"
+      },
+      {
+        "path": "evals/skills/knowledge-base/receipts/rubric.json",
+        "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/knowledge-base/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 5,
-    "activationQueries": 62,
-    "comprehensionQueries": 53,
-    "behaviorCases": 6
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (6 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "7b8a2e47e8a0e4b4d1615d74fbc5faac61cd481388d4ae06f78a08f3c44c8701",
     "activationQueriesSha256": "adb270b7884a8b2f76b207dfcbb403ef60d1d4b82eeabbe9c42a5a2f37d49c8f",
+    "casesSha256": "7b8a2e47e8a0e4b4d1615d74fbc5faac61cd481388d4ae06f78a08f3c44c8701",
     "sourceRubricSha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 6,
+    "comprehensionQueries": 53,
+    "contractCases": 5
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:knowledge-base",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/knowledge-base/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/knowledge-base/rubric.md",
+  "sources": [
+    {
+      "sha256": "5e27ce5700a4ad72915f07cf7e217f076104454fdf8da27f77cafcf95a1ca242",
+      "sourcePath": "skills/knowledge-base/SKILL.md"
+    },
+    {
+      "sha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c",
+      "sourcePath": "evals/skills/knowledge-base/rubric.md"
+    }
+  ]
 }

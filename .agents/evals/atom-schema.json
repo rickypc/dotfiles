@@ -1,65 +1,65 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:codex:instruction-evaluations:atom-map",
-  "title": "Instruction atom map frontmatter schema",
-  "schemaVersion": 1,
   "$comment": "Frontmatter of one OKF atom map per instruction document. The runtime parser in utils/quality-engine/atoms.ts additionally enforces unique atom ids and unique sensitivity probe ids within a map. An atom is one rule text identified by its content hash, independent of where it sits; placements lists every location (heading path) of that text in the source, so a repeated rule is one atom with several placements. Atom maps never modify the source document.",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "type",
-    "title",
-    "description",
-    "tags",
-    "schemaVersion",
-    "source",
-    "atoms"
-  ],
-  "properties": {
-    "type": {
-      "const": "atom-map"
-    },
-    "title": {
-      "$ref": "#/$defs/nonBlankString"
-    },
-    "description": {
-      "$ref": "#/$defs/nonBlankString"
-    },
-    "tags": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "$ref": "#/$defs/nonBlankString"
-      }
-    },
-    "schemaVersion": {
-      "const": 1
-    },
-    "source": {
-      "$ref": "#/$defs/nonBlankString"
-    },
-    "atoms": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/atom"
-      }
-    },
-    "sensitivity": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/sensitivity"
-      }
-    }
-  },
   "$defs": {
-    "nonBlankString": {
-      "type": "string",
-      "minLength": 1,
-      "pattern": "\\S"
-    },
     "atom": {
-      "type": "object",
       "additionalProperties": false,
+      "properties": {
+        "behavioral": {
+          "type": "boolean"
+        },
+        "harmful": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "helpful": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "$ref": "#/$defs/nonBlankString"
+        },
+        "placements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "headingPath": {
+                "items": {
+                  "$ref": "#/$defs/nonBlankString"
+                },
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": ["headingPath"],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "precedence": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "probeIds": {
+          "items": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": ["active", "retired"]
+        },
+        "tags": {
+          "items": {
+            "$ref": "#/$defs/nonBlankString"
+          },
+          "type": "array"
+        },
+        "textSha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        }
+      },
       "required": [
         "id",
         "textSha256",
@@ -72,90 +72,73 @@
         "helpful",
         "harmful"
       ],
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/nonBlankString"
-        },
-        "placements": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "headingPath"
-            ],
-            "properties": {
-              "headingPath": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/$defs/nonBlankString"
-                },
-                "minItems": 1
-              }
-            }
-          }
-        },
-        "textSha256": {
-          "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
-        },
-        "tags": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/nonBlankString"
-          }
-        },
-        "precedence": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "probeIds": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/nonBlankString"
-          }
-        },
-        "behavioral": {
-          "type": "boolean"
-        },
-        "status": {
-          "enum": [
-            "active",
-            "retired"
-          ]
-        },
-        "helpful": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "harmful": {
-          "type": "integer",
-          "minimum": 0
-        }
-      }
+      "type": "object"
+    },
+    "nonBlankString": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
     },
     "sensitivity": {
-      "type": "object",
       "additionalProperties": false,
-      "required": [
-        "probeId",
-        "mutantsTried",
-        "mutantsFlipped"
-      ],
       "properties": {
-        "probeId": {
-          "$ref": "#/$defs/nonBlankString"
+        "mutantsFlipped": {
+          "minimum": 0,
+          "type": "integer"
         },
         "mutantsTried": {
-          "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "type": "integer"
         },
-        "mutantsFlipped": {
-          "type": "integer",
-          "minimum": 0
+        "probeId": {
+          "$ref": "#/$defs/nonBlankString"
         }
-      }
+      },
+      "required": ["probeId", "mutantsTried", "mutantsFlipped"],
+      "type": "object"
     }
-  }
+  },
+  "$id": "urn:codex:instruction-evaluations:atom-map",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "atoms": {
+      "items": {
+        "$ref": "#/$defs/atom"
+      },
+      "type": "array"
+    },
+    "description": {
+      "$ref": "#/$defs/nonBlankString"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "sensitivity": {
+      "items": {
+        "$ref": "#/$defs/sensitivity"
+      },
+      "type": "array"
+    },
+    "source": {
+      "$ref": "#/$defs/nonBlankString"
+    },
+    "tags": {
+      "items": {
+        "$ref": "#/$defs/nonBlankString"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "title": {
+      "$ref": "#/$defs/nonBlankString"
+    },
+    "type": {
+      "const": "atom-map"
+    }
+  },
+  "required": ["type", "title", "description", "tags", "schemaVersion", "source", "atoms"],
+  "schemaVersion": 1,
+  "title": "Instruction atom map frontmatter schema",
+  "type": "object"
 }

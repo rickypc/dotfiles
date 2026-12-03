@@ -214,19 +214,20 @@ tags:
 title: Atom map for evals/skills/react/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/react/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-50ff6c9632` | React Evaluation Rubric | 1 |
-| `r-d80edd7fb0` | React Evaluation Rubric | 1 |
-| `r-27a771f729` | React Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | React Evaluation Rubric | 2 |
-| `r-910e768753` | React Evaluation Rubric | 1 |
-| `r-dcaf813df4` | React Evaluation Rubric | 1 |
-| `r-b5f92315f1` | React Evaluation Rubric | 1 |
+| Atom           | Placements              | Probes |
+| -------------- | ----------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter             | 1      |
+| `r-b17f9d3052` | frontmatter             | 2      |
+| `r-c23b61a13a` | frontmatter             | 1      |
+| `r-f74dc9a964` | frontmatter             | 1      |
+| `r-ef9c34b4b5` | frontmatter             | 1      |
+| `r-50ff6c9632` | React Evaluation Rubric | 1      |
+| `r-d80edd7fb0` | React Evaluation Rubric | 1      |
+| `r-27a771f729` | React Evaluation Rubric | 1      |
+| `r-3067ac1c7b` | React Evaluation Rubric | 2      |
+| `r-910e768753` | React Evaluation Rubric | 1      |
+| `r-dcaf813df4` | React Evaluation Rubric | 1      |
+| `r-b5f92315f1` | React Evaluation Rubric | 1      |

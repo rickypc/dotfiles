@@ -8,10 +8,10 @@ No provider endpoint, credential, or model identifier is configured, read, or em
 
 ## 1. What is trained and what is measured
 
-| Track      | Edited surface              | Metric owner                                      | Never-worse rule                               |
-| ---------- | --------------------------- | ------------------------------------------------- | ---------------------------------------------- |
-| Activation | `description`, routing text | `evals/skills/<skill>/trigger-queries.json`       | `train measure` gate returns `accepted`        |
-| Contract   | `SKILL.md` body, references | `evals/skills/<skill>/cases.jsonl` matrix         | `train measure --track contract` is `accepted` |
+| Track      | Edited surface              | Metric owner                                | Never-worse rule                               |
+| ---------- | --------------------------- | ------------------------------------------- | ---------------------------------------------- |
+| Activation | `description`, routing text | `evals/skills/<skill>/trigger-queries.json` | `train measure` gate returns `accepted`        |
+| Contract   | `SKILL.md` body, references | `evals/skills/<skill>/cases.jsonl` matrix   | `train measure --track contract` is `accepted` |
 
 Both tracks share the hard checks, which block any candidate: `validate` frontmatter, candidate and
 challenge matrix receipts, a balanced query set named for the skill, at most 500 lines in
@@ -332,15 +332,15 @@ appears: a rule written twice is one atom with two placements.
 - `/skill-manager audit <agents-root> [owner-id]` never writes. For each owner it lists map errors,
   including a comprehension set with no map, and these findings:
 
-  | Finding                 | Meaning                                                               |
-  | ----------------------- | --------------------------------------------------------------------- |
-  | `orphan-atom`           | No active probe covers the atom.                                      |
-  | `orphan-probe`          | No active atom links the probe.                                       |
-  | `anchor-drift`          | The recorded placements differ from the document.                     |
-  | `unrecorded-retirement` | A retired atom has no `atom:<id>` row.                                |
-  | `size-budget`           | The document is over `maxDocumentChars`.                              |
-  | `near-duplicate`        | Two atoms share most 3-word shingles (`duplicateSimilarity`).         |
-  | `duplicate-text`        | Identical text of 30 or more characters sits in several placements.   |
+  | Finding                 | Meaning                                                             |
+  | ----------------------- | ------------------------------------------------------------------- |
+  | `orphan-atom`           | No active probe covers the atom.                                    |
+  | `orphan-probe`          | No active atom links the probe.                                     |
+  | `anchor-drift`          | The recorded placements differ from the document.                   |
+  | `unrecorded-retirement` | A retired atom has no `atom:<id>` row.                              |
+  | `size-budget`           | The document is over `maxDocumentChars`.                            |
+  | `near-duplicate`        | Two atoms share most 3-word shingles (`duplicateSimilarity`).       |
+  | `duplicate-text`        | Identical text of 30 or more characters sits in several placements. |
 
   `near-duplicate` and `duplicate-text` are reports for the owner to review, not failures. The
   limits are in the root manifest `policy.atomChecks`. The audit also counts each active probe as

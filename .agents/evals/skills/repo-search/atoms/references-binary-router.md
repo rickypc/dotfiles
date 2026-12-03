@@ -406,30 +406,31 @@ tags:
 title: Atom map for skills/repo-search/references/binary-router.md
 type: atom-map
 ---
+
 Atoms for `skills/repo-search/references/binary-router.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-0317e59e3e` | Binary Router Reference > Detection order | 1 |
-| `r-4d3a041778` | Binary Router Reference > Detection order | 1 |
-| `r-f8ae0281e6` | Binary Router Reference > Detection order | 1 |
-| `r-b01464e03f` | Binary Router Reference > Check-then-install registry | 1 |
-| `r-d09a2a41b9` | Binary Router Reference > Check-then-install registry | 1 |
-| `r-1703878221` | Binary Router Reference > Check-then-install registry | 1 |
-| `r-1de49e25b5` | Binary Router Reference > Check-then-install registry | 1 |
-| `r-d79ea6ca2b` | Binary Router Reference > Check-then-install registry | 1 |
-| `r-3e93b1e406` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-14c21d2cd4` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-d2d61c0e5e` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-292616e4fa` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-78705b4961` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-385f88ca83` | Binary Router Reference > The eighteen route rows | 2 |
-| `r-7c372fd216` | Binary Router Reference > The eighteen route rows | 2 |
-| `r-9ed63294d7` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-43b74742f6` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-9d99d5763e` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-5a1c538b28` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-3fce29b045` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-2c6c956a5a` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-264f661f99` | Binary Router Reference > The eighteen route rows | 1 |
-| `r-2da4f62d14` | Binary Router Reference > Extraction rules | 1 |
+| Atom           | Placements                                            | Probes |
+| -------------- | ----------------------------------------------------- | ------ |
+| `r-0317e59e3e` | Binary Router Reference > Detection order             | 1      |
+| `r-4d3a041778` | Binary Router Reference > Detection order             | 1      |
+| `r-f8ae0281e6` | Binary Router Reference > Detection order             | 1      |
+| `r-b01464e03f` | Binary Router Reference > Check-then-install registry | 1      |
+| `r-d09a2a41b9` | Binary Router Reference > Check-then-install registry | 1      |
+| `r-1703878221` | Binary Router Reference > Check-then-install registry | 1      |
+| `r-1de49e25b5` | Binary Router Reference > Check-then-install registry | 1      |
+| `r-d79ea6ca2b` | Binary Router Reference > Check-then-install registry | 1      |
+| `r-3e93b1e406` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-14c21d2cd4` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-d2d61c0e5e` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-292616e4fa` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-78705b4961` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-385f88ca83` | Binary Router Reference > The eighteen route rows     | 2      |
+| `r-7c372fd216` | Binary Router Reference > The eighteen route rows     | 2      |
+| `r-9ed63294d7` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-43b74742f6` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-9d99d5763e` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-5a1c538b28` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-3fce29b045` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-2c6c956a5a` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-264f661f99` | Binary Router Reference > The eighteen route rows     | 1      |
+| `r-2da4f62d14` | Binary Router Reference > Extraction rules            | 1      |

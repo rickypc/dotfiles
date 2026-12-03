@@ -1,39 +1,8 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:bun-test-generator",
-  "scope": "evals/skills/bun-test-generator/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Phase 6 adds distinct owner-specific behavior coverage; the incomplete lane blocks evaluation until then."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/bun-test-generator/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/bun-test-generator/SKILL.md",
-      "sha256": "23d3f096715a9d4ae4ef94acd153ab5b251476d08a6380de733fe85678b683ed"
-    },
-    {
-      "sourcePath": "evals/skills/bun-test-generator/rubric.md",
-      "sha256": "415a71ca8791c8cd9fb8abf68cd0a58981401322878bbd0029990540358c01a9"
-    },
-    {
-      "sourcePath": "skills/bun-test-generator/references/lessons-learned.md",
-      "sha256": "a31c6daa4d28b5b6dc9b3c1dbae00ff3d650e0b45ed4ff55363151631d13bfaf"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
       "canonicalPath": "evals/skills/bun-test-generator/cases.jsonl",
-      "sha256": "23c8290bbe782c2055798281a07ab8b5536bcddf9250740a7eb1f6de825d9f5a",
       "caseIds": [
         "btg-path",
         "btg-quality",
@@ -47,15 +16,20 @@
         "btg-skill-contract-template",
         "btg-skill-contract-no-robotic-persona",
         "btg-focused-per-file-function-coverage"
-      ]
+      ],
+      "sha256": "23c8290bbe782c2055798281a07ab8b5536bcddf9250740a7eb1f6de825d9f5a"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/bun-test-generator/trigger-queries.json",
+    "atoms": [
+      "evals/skills/bun-test-generator/atoms/SKILL.md",
+      "evals/skills/bun-test-generator/atoms/evals-rubric.md",
+      "evals/skills/bun-test-generator/atoms/references-lessons-learned.md"
+    ],
     "cases": "evals/skills/bun-test-generator/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/bun-test-generator/SKILL.md",
-        "setPath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
         "queryCount": 41,
         "queryIds": [
           "train-01",
@@ -99,11 +73,11 @@
           "validation-11",
           "validation-12",
           "validation-13"
-        ]
+        ],
+        "setPath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
+        "sourcePath": "skills/bun-test-generator/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/bun-test-generator/rubric.md",
-        "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
         "queryCount": 15,
         "queryIds": [
           "train-01",
@@ -121,11 +95,11 @@
           "train-09",
           "validation-05",
           "validation-06"
-        ]
+        ],
+        "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/bun-test-generator/rubric.md"
       },
       {
-        "sourcePath": "skills/bun-test-generator/references/lessons-learned.md",
-        "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
         "queryCount": 18,
         "queryIds": [
           "train-01",
@@ -146,43 +120,63 @@
           "train-12",
           "validation-05",
           "validation-06"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/bun-test-generator/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/bun-test-generator/SKILL.md",
-        "setPath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
-        "path": "evals/skills/bun-test-generator/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/bun-test-generator/rubric.md",
-        "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
-        "path": "evals/skills/bun-test-generator/receipts/rubric.json"
-      },
-      {
-        "sourcePath": "skills/bun-test-generator/references/lessons-learned.md",
+        ],
         "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
-        "path": "evals/skills/bun-test-generator/receipts/references--lessons-learned.json"
+        "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
       }
     ],
     "ledger": "evals/skills/bun-test-generator/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/bun-test-generator/atoms/SKILL.md",
-      "evals/skills/bun-test-generator/atoms/evals-rubric.md",
-      "evals/skills/bun-test-generator/atoms/references-lessons-learned.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/bun-test-generator/receipts/SKILL.json",
+        "setPath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
+        "sourcePath": "skills/bun-test-generator/SKILL.md"
+      },
+      {
+        "path": "evals/skills/bun-test-generator/receipts/rubric.json",
+        "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/bun-test-generator/rubric.md"
+      },
+      {
+        "path": "evals/skills/bun-test-generator/receipts/references--lessons-learned.json",
+        "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
+        "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 12,
-    "activationQueries": 62,
-    "comprehensionQueries": 74
+  "deferredLanes": {
+    "behavior": "Phase 6 adds distinct owner-specific behavior coverage; the incomplete lane blocks evaluation until then."
   },
   "fingerprints": {
-    "casesSha256": "c43d39a92a49adecd96598583ffdbc3073159fe3b28fad99fad4036efd010598",
     "activationQueriesSha256": "fa84b6021a5382a2c242a8ed731c6b5a1d534c4aadc03afa955a43414c3b1827",
+    "casesSha256": "c43d39a92a49adecd96598583ffdbc3073159fe3b28fad99fad4036efd010598",
     "sourceRubricSha256": "415a71ca8791c8cd9fb8abf68cd0a58981401322878bbd0029990540358c01a9"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "comprehensionQueries": 74,
+    "contractCases": 12
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:bun-test-generator",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/bun-test-generator/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/bun-test-generator/rubric.md",
+  "sources": [
+    {
+      "sha256": "23d3f096715a9d4ae4ef94acd153ab5b251476d08a6380de733fe85678b683ed",
+      "sourcePath": "skills/bun-test-generator/SKILL.md"
+    },
+    {
+      "sha256": "415a71ca8791c8cd9fb8abf68cd0a58981401322878bbd0029990540358c01a9",
+      "sourcePath": "evals/skills/bun-test-generator/rubric.md"
+    },
+    {
+      "sha256": "a31c6daa4d28b5b6dc9b3c1dbae00ff3d650e0b45ed4ff55363151631d13bfaf",
+      "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
+    }
+  ]
 }

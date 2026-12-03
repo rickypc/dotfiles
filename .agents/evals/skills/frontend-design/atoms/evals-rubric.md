@@ -248,20 +248,21 @@ tags:
 title: Atom map for evals/skills/frontend-design/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/frontend-design/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 1 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-cab64e4d49` | Frontend Design Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | Frontend Design Evaluation Rubric | 2 |
-| `r-dcaf813df4` | Frontend Design Evaluation Rubric | 2 |
-| `r-ea27af8ece` | Frontend Design Evaluation Rubric | 2 |
-| `r-0167516474` | Frontend Design Evaluation Rubric | 2 |
-| `r-1df2bacb2f` | Frontend Design Evaluation Rubric | 1 |
-| `r-032df10dc2` | Frontend Design Evaluation Rubric | 2 |
-| `r-bd7dd37945` | Frontend Design Evaluation Rubric | 1 |
+| Atom           | Placements                        | Probes |
+| -------------- | --------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                       | 1      |
+| `r-b17f9d3052` | frontmatter                       | 1      |
+| `r-c23b61a13a` | frontmatter                       | 1      |
+| `r-f74dc9a964` | frontmatter                       | 1      |
+| `r-ef9c34b4b5` | frontmatter                       | 1      |
+| `r-cab64e4d49` | Frontend Design Evaluation Rubric | 1      |
+| `r-3067ac1c7b` | Frontend Design Evaluation Rubric | 2      |
+| `r-dcaf813df4` | Frontend Design Evaluation Rubric | 2      |
+| `r-ea27af8ece` | Frontend Design Evaluation Rubric | 2      |
+| `r-0167516474` | Frontend Design Evaluation Rubric | 2      |
+| `r-1df2bacb2f` | Frontend Design Evaluation Rubric | 1      |
+| `r-032df10dc2` | Frontend Design Evaluation Rubric | 2      |
+| `r-bd7dd37945` | Frontend Design Evaluation Rubric | 1      |

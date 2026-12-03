@@ -1,53 +1,27 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:content-writer",
-  "scope": "evals/skills/content-writer/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/content-writer/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/content-writer/SKILL.md",
-      "sha256": "94dad137242a1483be4941c6e762e2d08bbd4f1c07bfc51cf53bcad2641734f6"
-    },
-    {
-      "sourcePath": "evals/skills/content-writer/rubric.md",
-      "sha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a"
-    },
-    {
-      "sourcePath": "skills/content-writer/references/ai-writing-tells.md",
-      "sha256": "444495b5927af1472ae7a0a1729f7c07ec5f5beb44bc8008f76599c7cc3322e6"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/cases.jsonl",
       "canonicalPath": "evals/skills/content-writer/cases.jsonl",
-      "sha256": "8699fd2d291bb1e529721acad0bc55394e9d592a749643dc61bb38159ac3c10b",
       "caseIds": [
         "content-sources",
         "content-quotes",
         "content-writer-skill-contract-template",
         "content-writer-skill-contract-no-robotic-persona"
-      ]
+      ],
+      "sha256": "8699fd2d291bb1e529721acad0bc55394e9d592a749643dc61bb38159ac3c10b"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/content-writer/trigger-queries.json",
+    "atoms": [
+      "evals/skills/content-writer/atoms/SKILL.md",
+      "evals/skills/content-writer/atoms/evals-rubric.md",
+      "evals/skills/content-writer/atoms/references-ai-writing-tells.md"
+    ],
     "cases": "evals/skills/content-writer/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/content-writer/SKILL.md",
-        "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
         "queryCount": 49,
         "queryIds": [
           "train-01",
@@ -99,11 +73,11 @@
           "pool-01",
           "pool-02",
           "train-finish-checks"
-        ]
+        ],
+        "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
+        "sourcePath": "skills/content-writer/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/content-writer/rubric.md",
-        "setPath": "evals/skills/content-writer/comprehension/evals-rubric.json",
         "queryCount": 14,
         "queryIds": [
           "train-01",
@@ -120,11 +94,11 @@
           "train-09",
           "validation-04",
           "validation-05"
-        ]
+        ],
+        "setPath": "evals/skills/content-writer/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/content-writer/rubric.md"
       },
       {
-        "sourcePath": "skills/content-writer/references/ai-writing-tells.md",
-        "setPath": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
         "queryCount": 12,
         "queryIds": [
           "train-01",
@@ -139,39 +113,59 @@
           "validation-02",
           "validation-03",
           "validation-04"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/content-writer/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/content-writer/SKILL.md",
-        "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
-        "path": "evals/skills/content-writer/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/content-writer/rubric.md",
-        "setPath": "evals/skills/content-writer/comprehension/evals-rubric.json",
-        "path": "evals/skills/content-writer/receipts/rubric.json"
+        ],
+        "setPath": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
+        "sourcePath": "skills/content-writer/references/ai-writing-tells.md"
       }
     ],
     "ledger": "evals/skills/content-writer/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/content-writer/atoms/SKILL.md",
-      "evals/skills/content-writer/atoms/evals-rubric.md",
-      "evals/skills/content-writer/atoms/references-ai-writing-tells.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/content-writer/receipts/SKILL.json",
+        "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
+        "sourcePath": "skills/content-writer/SKILL.md"
+      },
+      {
+        "path": "evals/skills/content-writer/receipts/rubric.json",
+        "setPath": "evals/skills/content-writer/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/content-writer/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 8,
-    "activationQueries": 62,
-    "comprehensionQueries": 75,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "1d63262e7b15111a113244cd74cb4058b5a4b2b286dfbd4cac8dfe8ff4486459",
     "activationQueriesSha256": "4f53bdd27f4b0d008c1ecffc3a131542d6f24842fcfffab737237c5bb08afcb1",
+    "casesSha256": "1d63262e7b15111a113244cd74cb4058b5a4b2b286dfbd4cac8dfe8ff4486459",
     "sourceRubricSha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 75,
+    "contractCases": 8
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:content-writer",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/content-writer/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/content-writer/rubric.md",
+  "sources": [
+    {
+      "sha256": "94dad137242a1483be4941c6e762e2d08bbd4f1c07bfc51cf53bcad2641734f6",
+      "sourcePath": "skills/content-writer/SKILL.md"
+    },
+    {
+      "sha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a",
+      "sourcePath": "evals/skills/content-writer/rubric.md"
+    },
+    {
+      "sha256": "444495b5927af1472ae7a0a1729f7c07ec5f5beb44bc8008f76599c7cc3322e6",
+      "sourcePath": "skills/content-writer/references/ai-writing-tells.md"
+    }
+  ]
 }

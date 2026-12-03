@@ -263,23 +263,24 @@ tags:
 title: Atom map for evals/skills/content-writer/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/content-writer/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-8fcd4d936d` | Content Writer Evaluation Rubric | 1 |
-| `r-6bc54f13be` | Content Writer Evaluation Rubric | 1 |
-| `r-0a4e4c2943` | Content Writer Evaluation Rubric | 1 |
-| `r-267c23695b` | Content Writer Evaluation Rubric | 1 |
-| `r-679461f24e` | Content Writer Evaluation Rubric | 1 |
-| `r-540dd397b2` | Content Writer Evaluation Rubric | 1 |
-| `r-f2a89d20aa` | Content Writer Evaluation Rubric | 1 |
-| `r-d80edd7fb0` | Content Writer Evaluation Rubric | 1 |
-| `r-862b8d9a61` | Content Writer Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | Content Writer Evaluation Rubric | 2 |
-| `r-7d82f2d48d` | Content Writer Evaluation Rubric | 1 |
+| Atom           | Placements                       | Probes |
+| -------------- | -------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                      | 1      |
+| `r-b17f9d3052` | frontmatter                      | 2      |
+| `r-c23b61a13a` | frontmatter                      | 1      |
+| `r-f74dc9a964` | frontmatter                      | 1      |
+| `r-ef9c34b4b5` | frontmatter                      | 1      |
+| `r-8fcd4d936d` | Content Writer Evaluation Rubric | 1      |
+| `r-6bc54f13be` | Content Writer Evaluation Rubric | 1      |
+| `r-0a4e4c2943` | Content Writer Evaluation Rubric | 1      |
+| `r-267c23695b` | Content Writer Evaluation Rubric | 1      |
+| `r-679461f24e` | Content Writer Evaluation Rubric | 1      |
+| `r-540dd397b2` | Content Writer Evaluation Rubric | 1      |
+| `r-f2a89d20aa` | Content Writer Evaluation Rubric | 1      |
+| `r-d80edd7fb0` | Content Writer Evaluation Rubric | 1      |
+| `r-862b8d9a61` | Content Writer Evaluation Rubric | 1      |
+| `r-3067ac1c7b` | Content Writer Evaluation Rubric | 2      |
+| `r-7d82f2d48d` | Content Writer Evaluation Rubric | 1      |

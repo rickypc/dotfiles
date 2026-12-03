@@ -345,27 +345,28 @@ tags:
 title: Atom map for skills/skill-manager/references/skill-template.md
 type: atom-map
 ---
+
 Atoms for `skills/skill-manager/references/skill-template.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-375ee3b4b2` | Reusable Skill Contract Template | 1 |
-| `r-2dc4b7ed64` | Reusable Skill Contract Template | 1 |
-| `r-0a30605691` | Reusable Skill Contract Template > 1. Role & Scope | 1 |
-| `r-9b633556bd` | Reusable Skill Contract Template > 2. Usage | 1 |
-| `r-a33ede4a63` | Reusable Skill Contract Template > 2. Usage | 1 |
-| `r-0709667de2` | Reusable Skill Contract Template > 2. Usage | 1 |
-| `r-f65ae4729a` | Reusable Skill Contract Template > 3. Immutable Operational Rules | 1 |
-| `r-c14876cf7d` | Reusable Skill Contract Template > 3. Immutable Operational Rules | 1 |
-| `r-27621ab446` | Reusable Skill Contract Template > 4. Input & Context Schema | 1 |
-| `r-daf434d552` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-c6f8bca5b7` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-23f663630e` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-952d65b4aa` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-540dd397b2` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-4e982dd9a5` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-52ae9468d0` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-c06d714462` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1 |
-| `r-d381cab403` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1 |
-| `r-5cb4dfee03` | Reusable Skill Contract Template > 7. Evaluation Anchors | 1 |
-| `r-7c4af8dd50` | Reusable Skill Contract Template > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                         | Probes |
+| -------------- | ------------------------------------------------------------------ | ------ |
+| `r-375ee3b4b2` | Reusable Skill Contract Template                                   | 1      |
+| `r-2dc4b7ed64` | Reusable Skill Contract Template                                   | 1      |
+| `r-0a30605691` | Reusable Skill Contract Template > 1. Role & Scope                 | 1      |
+| `r-9b633556bd` | Reusable Skill Contract Template > 2. Usage                        | 1      |
+| `r-a33ede4a63` | Reusable Skill Contract Template > 2. Usage                        | 1      |
+| `r-0709667de2` | Reusable Skill Contract Template > 2. Usage                        | 1      |
+| `r-f65ae4729a` | Reusable Skill Contract Template > 3. Immutable Operational Rules  | 1      |
+| `r-c14876cf7d` | Reusable Skill Contract Template > 3. Immutable Operational Rules  | 1      |
+| `r-27621ab446` | Reusable Skill Contract Template > 4. Input & Context Schema       | 1      |
+| `r-daf434d552` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-c6f8bca5b7` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-23f663630e` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-952d65b4aa` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-540dd397b2` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-4e982dd9a5` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-52ae9468d0` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-c06d714462` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1      |
+| `r-d381cab403` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1      |
+| `r-5cb4dfee03` | Reusable Skill Contract Template > 7. Evaluation Anchors           | 1      |
+| `r-7c4af8dd50` | Reusable Skill Contract Template > 7. Evaluation Anchors           | 1      |

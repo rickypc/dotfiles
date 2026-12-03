@@ -447,35 +447,36 @@ tags:
 title: Atom map for skills/skill-manager/references/librarian.md
 type: atom-map
 ---
+
 Atoms for `skills/skill-manager/references/librarian.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-2867431096` | Librarian workflow > 1. Edits are deltas over atoms | 1 |
-| `r-5fa1186841` | Librarian workflow > 1. Edits are deltas over atoms | 1 |
-| `r-bad9ce18ee` | Librarian workflow > 1. Edits are deltas over atoms | 1 |
-| `r-1a09aa7155` | Librarian workflow > 1. Edits are deltas over atoms | 2 |
-| `r-4c0696b28b` | Librarian workflow > 1. Edits are deltas over atoms | 1 |
-| `r-b97ed788c7` | Librarian workflow > 1. Edits are deltas over atoms | 1 |
-| `r-ee1dbf9b3d` | Librarian workflow > 2. propose | 2 |
-| `r-056d353fc0` | Librarian workflow > 2. propose | 1 |
-| `r-ab6ddb0c90` | Librarian workflow > 2. propose | 1 |
-| `r-8f4dd819f0` | Librarian workflow > 2. propose | 1 |
-| `r-7dd5155058` | Librarian workflow > 2. propose | 1 |
-| `r-b1eaa15c67` | Librarian workflow > 2. propose | 1 |
-| `r-fe1c0fec46` | Librarian workflow > 2. propose | 1 |
-| `r-1c31483039` | Librarian workflow > 3. check | 1 |
-| `r-0c8056d9f6` | Librarian workflow > 3. check | 1 |
-| `r-9a73b24146` | Librarian workflow > 3. check | 1 |
-| `r-7fcad6d0bd` | Librarian workflow > 3. check | 1 |
-| `r-f1ab475c62` | Librarian workflow > 3. check | 1 |
-| `r-c640010ff2` | Librarian workflow > 3. check | 1 |
-| `r-f20c053012` | Librarian workflow > 3. check | 1 |
-| `r-f2f6fca2e5` | Librarian workflow > 3. check | 1 |
-| `r-21fc9296b7` | Librarian workflow > 3. check | 2 |
-| `r-301799f239` | Librarian workflow > 4. commit | 1 |
-| `r-d954b555fc` | Librarian workflow > 4. commit | 1 |
-| `r-db0976a40f` | Librarian workflow > 4. commit | 1 |
-| `r-a916fadf9c` | Librarian workflow > 4. commit | 1 |
-| `r-0bc3575033` | Librarian workflow > 4. commit | 1 |
-| `r-f3a4119bea` | Librarian workflow > 5. Behavior seals | 1 |
+| Atom           | Placements                                          | Probes |
+| -------------- | --------------------------------------------------- | ------ |
+| `r-2867431096` | Librarian workflow > 1. Edits are deltas over atoms | 1      |
+| `r-5fa1186841` | Librarian workflow > 1. Edits are deltas over atoms | 1      |
+| `r-bad9ce18ee` | Librarian workflow > 1. Edits are deltas over atoms | 1      |
+| `r-1a09aa7155` | Librarian workflow > 1. Edits are deltas over atoms | 2      |
+| `r-4c0696b28b` | Librarian workflow > 1. Edits are deltas over atoms | 1      |
+| `r-b97ed788c7` | Librarian workflow > 1. Edits are deltas over atoms | 1      |
+| `r-ee1dbf9b3d` | Librarian workflow > 2. propose                     | 2      |
+| `r-056d353fc0` | Librarian workflow > 2. propose                     | 1      |
+| `r-ab6ddb0c90` | Librarian workflow > 2. propose                     | 1      |
+| `r-8f4dd819f0` | Librarian workflow > 2. propose                     | 1      |
+| `r-7dd5155058` | Librarian workflow > 2. propose                     | 1      |
+| `r-b1eaa15c67` | Librarian workflow > 2. propose                     | 1      |
+| `r-fe1c0fec46` | Librarian workflow > 2. propose                     | 1      |
+| `r-1c31483039` | Librarian workflow > 3. check                       | 1      |
+| `r-0c8056d9f6` | Librarian workflow > 3. check                       | 1      |
+| `r-9a73b24146` | Librarian workflow > 3. check                       | 1      |
+| `r-7fcad6d0bd` | Librarian workflow > 3. check                       | 1      |
+| `r-f1ab475c62` | Librarian workflow > 3. check                       | 1      |
+| `r-c640010ff2` | Librarian workflow > 3. check                       | 1      |
+| `r-f20c053012` | Librarian workflow > 3. check                       | 1      |
+| `r-f2f6fca2e5` | Librarian workflow > 3. check                       | 1      |
+| `r-21fc9296b7` | Librarian workflow > 3. check                       | 2      |
+| `r-301799f239` | Librarian workflow > 4. commit                      | 1      |
+| `r-d954b555fc` | Librarian workflow > 4. commit                      | 1      |
+| `r-db0976a40f` | Librarian workflow > 4. commit                      | 1      |
+| `r-a916fadf9c` | Librarian workflow > 4. commit                      | 1      |
+| `r-0bc3575033` | Librarian workflow > 4. commit                      | 1      |
+| `r-f3a4119bea` | Librarian workflow > 5. Behavior seals              | 1      |

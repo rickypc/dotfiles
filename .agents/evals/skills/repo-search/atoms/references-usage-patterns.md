@@ -210,7 +210,7 @@ atoms:
     placements:
       - headingPath:
           - Repo Search Usage Patterns
-          - 'Staged-fallback scope, budgets, and the raw escape'
+          - "Staged-fallback scope, budgets, and the raw escape"
     precedence: 0
     probeIds:
       - train-04
@@ -255,21 +255,22 @@ tags:
 title: Atom map for skills/repo-search/references/usage-patterns.md
 type: atom-map
 ---
+
 Atoms for `skills/repo-search/references/usage-patterns.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-7b475fab98` | Repo Search Usage Patterns | 1 |
-| `r-e68e3ef2fa` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-5148e124b6` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-c125a2d36a` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-e2f654a489` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-742d3fadce` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-f5c37b42f9` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-6c196f301e` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-ed9dfef702` | Repo Search Usage Patterns > Scenario patterns | 1 |
-| `r-75fcbb7d4c` | Repo Search Usage Patterns > Scenario patterns | 2 |
-| `r-705bde7d6a` | Repo Search Usage Patterns > Reading the envelope | 1 |
-| `r-96bd0a758d` | Repo Search Usage Patterns > Reading the envelope | 1 |
-| `r-0f6af84e30` | Repo Search Usage Patterns > Reading the envelope | 1 |
-| `r-b4ae4b9174` | Repo Search Usage Patterns > Staged-fallback scope, budgets, and the raw escape | 1 |
+| Atom           | Placements                                                                      | Probes |
+| -------------- | ------------------------------------------------------------------------------- | ------ |
+| `r-7b475fab98` | Repo Search Usage Patterns                                                      | 1      |
+| `r-e68e3ef2fa` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-5148e124b6` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-c125a2d36a` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-e2f654a489` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-742d3fadce` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-f5c37b42f9` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-6c196f301e` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-ed9dfef702` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-75fcbb7d4c` | Repo Search Usage Patterns > Scenario patterns                                  | 2      |
+| `r-705bde7d6a` | Repo Search Usage Patterns > Reading the envelope                               | 1      |
+| `r-96bd0a758d` | Repo Search Usage Patterns > Reading the envelope                               | 1      |
+| `r-0f6af84e30` | Repo Search Usage Patterns > Reading the envelope                               | 1      |
+| `r-b4ae4b9174` | Repo Search Usage Patterns > Staged-fallback scope, budgets, and the raw escape | 1      |

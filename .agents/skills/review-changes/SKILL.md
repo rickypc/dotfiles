@@ -278,13 +278,14 @@ Details (same order):
 Use `[Bug]` for incorrect behavior, `[Risk]` for a supported failure or security exposure, and
 `[Maintainability]` for a material conflict with explicit project or user conventions. Each finding
 must cite a file path and changed line and state the problem, consequence, and concrete correction.
+
 - Label a prose finding `[AI-writing]` in the index and its Details entry, and state the pattern
   number, the quoted text, and the repair. Never report an authorship conclusion, never name a
   person as the writer, and never claim a detector score proves provenance; a risk estimate is not
   evidence of authorship. When a claim could rest on detector output alone, report the pattern text
   and omit the detector entirely.
-Keep ordinary findings concise; include more explanation for security or architectural findings when
-needed. Say when a lens has no findings and name any limitation that static review cannot resolve.
+  Keep ordinary findings concise; include more explanation for security or architectural findings when
+  needed. Say when a lens has no findings and name any limitation that static review cannot resolve.
 
 ## 7. Evaluation Anchors
 

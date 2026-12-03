@@ -742,54 +742,55 @@ tags:
 title: Atom map for skills/repo-search/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/repo-search/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-68917268f3` | Repo Search | 1 |
-| `r-2d21336c1a` | Repo Search > 1. Role & Scope | 1 |
-| `r-402da4359e` | Repo Search > 1. Role & Scope | 1 |
-| `r-01a4ec0a9f` | Repo Search > 2. Usage | 1 |
-| `r-45561a5eed` | Repo Search > 2. Usage | 1 |
-| `r-3bbc11fa1d` | Repo Search > 2. Usage | 1 |
-| `r-4a25ef611f` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-cba1b5510b` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-7b6f31cc98` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-6a6bf32e46` | Repo Search > 3. Immutable Operational Rules | 2 |
-| `r-f824c28936` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-b98f7d36c3` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-a99d1cb1a1` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-6385934215` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-f12a14aada` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-f640462441` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-5029d51a00` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-b29a450a99` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-704cd7490e` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-f920f46905` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-60dad20ec4` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-d88b642651` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-16e258eca6` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-90a1df3d74` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-39377d41a1` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-f813c531cb` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-eaed68213a` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-338424597a` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-ed011f9601` | Repo Search > 3. Immutable Operational Rules; Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-bbf858bf74` | Repo Search > 3. Immutable Operational Rules | 4 |
-| `r-1ea9591430` | Repo Search > 3. Immutable Operational Rules | 3 |
-| `r-fe5882ef74` | Repo Search > 3. Immutable Operational Rules | 2 |
-| `r-77b52fae58` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-1f049a21cd` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-93513f0b74` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-800ce23a34` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-373315192a` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-8929c7fb97` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-f548318a28` | Repo Search > 4. Input & Context Schema | 2 |
-| `r-a090a46bb5` | Repo Search > 4. Input & Context Schema | 1 |
-| `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain | 1 |
-| `r-e8bdcb292b` | Repo Search > 5. Ordered Execution Chain | 1 |
-| `r-66063421fd` | Repo Search > 6. Output & Completion Contract | 1 |
-| `r-9300262545` | Repo Search > 6. Output & Completion Contract | 3 |
-| `r-85bfd1be83` | Repo Search > 6. Output & Completion Contract | 2 |
-| `r-74b6aeeb1b` | Repo Search > 7. Evaluation Anchors | 1 |
-| `r-7547a94632` | Repo Search > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                                                 | Probes |
+| -------------- | ------------------------------------------------------------------------------------------ | ------ |
+| `r-68917268f3` | Repo Search                                                                                | 1      |
+| `r-2d21336c1a` | Repo Search > 1. Role & Scope                                                              | 1      |
+| `r-402da4359e` | Repo Search > 1. Role & Scope                                                              | 1      |
+| `r-01a4ec0a9f` | Repo Search > 2. Usage                                                                     | 1      |
+| `r-45561a5eed` | Repo Search > 2. Usage                                                                     | 1      |
+| `r-3bbc11fa1d` | Repo Search > 2. Usage                                                                     | 1      |
+| `r-4a25ef611f` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-cba1b5510b` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-7b6f31cc98` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-6a6bf32e46` | Repo Search > 3. Immutable Operational Rules                                               | 2      |
+| `r-f824c28936` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-b98f7d36c3` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-a99d1cb1a1` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-6385934215` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-f12a14aada` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-f640462441` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-5029d51a00` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-b29a450a99` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-704cd7490e` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-f920f46905` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-60dad20ec4` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-d88b642651` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-16e258eca6` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-90a1df3d74` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-39377d41a1` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-f813c531cb` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-eaed68213a` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-338424597a` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-ed011f9601` | Repo Search > 3. Immutable Operational Rules; Repo Search > 3. Immutable Operational Rules | 1      |
+| `r-bbf858bf74` | Repo Search > 3. Immutable Operational Rules                                               | 4      |
+| `r-1ea9591430` | Repo Search > 3. Immutable Operational Rules                                               | 3      |
+| `r-fe5882ef74` | Repo Search > 3. Immutable Operational Rules                                               | 2      |
+| `r-77b52fae58` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-1f049a21cd` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-93513f0b74` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-800ce23a34` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-373315192a` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-8929c7fb97` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
+| `r-f548318a28` | Repo Search > 4. Input & Context Schema                                                    | 2      |
+| `r-a090a46bb5` | Repo Search > 4. Input & Context Schema                                                    | 1      |
+| `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain                                                   | 1      |
+| `r-e8bdcb292b` | Repo Search > 5. Ordered Execution Chain                                                   | 1      |
+| `r-66063421fd` | Repo Search > 6. Output & Completion Contract                                              | 1      |
+| `r-9300262545` | Repo Search > 6. Output & Completion Contract                                              | 3      |
+| `r-85bfd1be83` | Repo Search > 6. Output & Completion Contract                                              | 2      |
+| `r-74b6aeeb1b` | Repo Search > 7. Evaluation Anchors                                                        | 1      |
+| `r-7547a94632` | Repo Search > 7. Evaluation Anchors                                                        | 1      |

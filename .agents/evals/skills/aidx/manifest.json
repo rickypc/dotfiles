@@ -1,43 +1,8 @@
 {
-  "manifestVersion": 1,
-  "schemaVersion": 2,
-  "ownerId": "skill:aidx",
-  "scope": "evals/skills/aidx/",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/aidx/rubric.md",
-  "sources": [
-    {
-      "sourcePath": "skills/aidx/SKILL.md",
-      "sha256": "288aaf701fd3c2274df5b2f5afca6cc188f98f4702904a0eaaebfae70b32dd3f"
-    },
-    {
-      "sourcePath": "evals/skills/aidx/rubric.md",
-      "sha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d"
-    },
-    {
-      "sourcePath": "skills/aidx/references/engineering-execution-contract.md",
-      "sha256": "98810d55bf884f40bc7e0c1faa3b051b0b60bd8a9b8c1cba560b09bd9258f976"
-    },
-    {
-      "sourcePath": "skills/aidx/references/execution-contract.md",
-      "sha256": "f59c37e9fe815c16dc3d2437d503d70681a42e784e78c2417391e1b3ce37bba3"
-    }
-  ],
   "archivedMatrixSources": [
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidx/cases.jsonl",
       "canonicalPath": "evals/skills/aidx/cases.jsonl",
-      "sha256": "cee953e18f77bf4bc32193261d89b8bc58ad26a0b80faea32c2da8335da24509",
       "caseIds": [
         "aidx-path-safety",
         "aidx-sequential",
@@ -57,15 +22,21 @@
         "aidx-work-packet-proof",
         "aidx-self-contained-migration",
         "aidx-code-review-delegation"
-      ]
+      ],
+      "sha256": "cee953e18f77bf4bc32193261d89b8bc58ad26a0b80faea32c2da8335da24509"
     }
   ],
   "artifacts": {
+    "activationQueries": "evals/skills/aidx/trigger-queries.json",
+    "atoms": [
+      "evals/skills/aidx/atoms/SKILL.md",
+      "evals/skills/aidx/atoms/evals-rubric.md",
+      "evals/skills/aidx/atoms/references-engineering-execution-contract.md",
+      "evals/skills/aidx/atoms/references-execution-contract.md"
+    ],
     "cases": "evals/skills/aidx/cases.jsonl",
     "comprehension": [
       {
-        "sourcePath": "skills/aidx/SKILL.md",
-        "setPath": "evals/skills/aidx/comprehension/SKILL.json",
         "queryCount": 45,
         "queryIds": [
           "train-01",
@@ -113,11 +84,11 @@
           "validation-15",
           "validation-16",
           "validation-17"
-        ]
+        ],
+        "setPath": "evals/skills/aidx/comprehension/SKILL.json",
+        "sourcePath": "skills/aidx/SKILL.md"
       },
       {
-        "sourcePath": "evals/skills/aidx/rubric.md",
-        "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
         "queryCount": 13,
         "queryIds": [
           "train-01",
@@ -133,11 +104,11 @@
           "train-08",
           "validation-04",
           "validation-05"
-        ]
+        ],
+        "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/aidx/rubric.md"
       },
       {
-        "sourcePath": "skills/aidx/references/engineering-execution-contract.md",
-        "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
         "queryCount": 19,
         "queryIds": [
           "train-01",
@@ -159,11 +130,11 @@
           "train-12",
           "validation-06",
           "validation-07"
-        ]
+        ],
+        "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
+        "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
       },
       {
-        "sourcePath": "skills/aidx/references/execution-contract.md",
-        "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
         "queryCount": 14,
         "queryIds": [
           "train-01",
@@ -180,50 +151,73 @@
           "train-09",
           "validation-04",
           "validation-05"
-        ]
-      }
-    ],
-    "activationQueries": "evals/skills/aidx/trigger-queries.json",
-    "receipts": [
-      {
-        "sourcePath": "skills/aidx/SKILL.md",
-        "setPath": "evals/skills/aidx/comprehension/SKILL.json",
-        "path": "evals/skills/aidx/receipts/SKILL.json"
-      },
-      {
-        "sourcePath": "evals/skills/aidx/rubric.md",
-        "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
-        "path": "evals/skills/aidx/receipts/rubric.json"
-      },
-      {
-        "sourcePath": "skills/aidx/references/engineering-execution-contract.md",
-        "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
-        "path": "evals/skills/aidx/receipts/references--engineering-execution-contract.json"
-      },
-      {
-        "sourcePath": "skills/aidx/references/execution-contract.md",
+        ],
         "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
-        "path": "evals/skills/aidx/receipts/references--execution-contract.json"
+        "sourcePath": "skills/aidx/references/execution-contract.md"
       }
     ],
     "ledger": "evals/skills/aidx/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-    "atoms": [
-      "evals/skills/aidx/atoms/SKILL.md",
-      "evals/skills/aidx/atoms/evals-rubric.md",
-      "evals/skills/aidx/atoms/references-engineering-execution-contract.md",
-      "evals/skills/aidx/atoms/references-execution-contract.md"
-    ]
+    "receipts": [
+      {
+        "path": "evals/skills/aidx/receipts/SKILL.json",
+        "setPath": "evals/skills/aidx/comprehension/SKILL.json",
+        "sourcePath": "skills/aidx/SKILL.md"
+      },
+      {
+        "path": "evals/skills/aidx/receipts/rubric.json",
+        "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/aidx/rubric.md"
+      },
+      {
+        "path": "evals/skills/aidx/receipts/references--engineering-execution-contract.json",
+        "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
+        "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
+      },
+      {
+        "path": "evals/skills/aidx/receipts/references--execution-contract.json",
+        "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
+        "sourcePath": "skills/aidx/references/execution-contract.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "inventory": {
-    "contractCases": 18,
-    "activationQueries": 62,
-    "comprehensionQueries": 87,
-    "behaviorCases": 3
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
   },
   "fingerprints": {
-    "casesSha256": "7cf7a8987d98d56ffdc2e5b1cf078ae6db09c81e4bda8d469436f2d28d4d1f81",
     "activationQueriesSha256": "823f3b216ffe9c3bda8e9025dcc910be68ca3076781599bc6066d519d133e688",
+    "casesSha256": "7cf7a8987d98d56ffdc2e5b1cf078ae6db09c81e4bda8d469436f2d28d4d1f81",
     "sourceRubricSha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d"
-  }
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 87,
+    "contractCases": 18
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:aidx",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/aidx/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/aidx/rubric.md",
+  "sources": [
+    {
+      "sha256": "288aaf701fd3c2274df5b2f5afca6cc188f98f4702904a0eaaebfae70b32dd3f",
+      "sourcePath": "skills/aidx/SKILL.md"
+    },
+    {
+      "sha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d",
+      "sourcePath": "evals/skills/aidx/rubric.md"
+    },
+    {
+      "sha256": "98810d55bf884f40bc7e0c1faa3b051b0b60bd8a9b8c1cba560b09bd9258f976",
+      "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
+    },
+    {
+      "sha256": "f59c37e9fe815c16dc3d2437d503d70681a42e784e78c2417391e1b3ce37bba3",
+      "sourcePath": "skills/aidx/references/execution-contract.md"
+    }
+  ]
 }

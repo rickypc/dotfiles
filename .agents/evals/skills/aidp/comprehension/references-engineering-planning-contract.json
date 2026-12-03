@@ -90,8 +90,8 @@
       "expected": "D",
       "id": "train-09",
       "query": "According to this contract, how many clarification questions does the planner ask at a time?\nA) All remaining questions in one batched round\nB) None, until the plan is already written\nC) Up to three, grouped by section\nD) One decision-relevant question at a time",
-      "split": "train",
-      "retired": "The probe expected one question at a time, which contradicted the AIDP skill and its batched-round owner preference; the contract now states one batched round, so the old expected answer is unsupported by the current source."
+      "retired": "The probe expected one question at a time, which contradicted the AIDP skill and its batched-round owner preference; the contract now states one batched round, so the old expected answer is unsupported by the current source.",
+      "split": "train"
     },
     {
       "evidence": "Concrete boundaries, controls, and proof; state inapplicability when evidence supports it.",

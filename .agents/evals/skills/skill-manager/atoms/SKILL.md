@@ -1213,7 +1213,7 @@ atoms:
       - headingPath: &ref_20
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
-          - 'Review scope, prose, and link integrity'
+          - "Review scope, prose, and link integrity"
     precedence: 0
     probeIds:
       - pool-skill-manager-04
@@ -1243,7 +1243,7 @@ atoms:
       - headingPath:
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
-          - 'Review scope, prose, and link integrity'
+          - "Review scope, prose, and link integrity"
     precedence: 0
     probeIds:
       - validation-12
@@ -1976,7 +1976,7 @@ atoms:
       - headingPath:
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
-          - 'Review scope, prose, and link integrity'
+          - "Review scope, prose, and link integrity"
     precedence: 0
     probeIds: []
     status: retired
@@ -2509,97 +2509,98 @@ tags:
 title: Atom map for skills/skill-manager/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/skill-manager/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-5fc366dbc2` | frontmatter | 1 |
-| `r-330d7dea41` | Skill Manager - Govern Agent Skills and Instructions > 1. Role & Scope | 1 |
-| `r-573ff20196` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 6 |
-| `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-1bc7097321` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-cb1b10a91b` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 4 |
-| `r-9a6effb250` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 4 |
-| `r-78c28c688d` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 4 |
-| `r-d5e0a50446` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-780ad391f9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-52681f7ccb` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-e4d6e0abcd` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-8d008958c8` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-c77c812790` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 2 |
-| `r-f7e48e98cf` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-d154eaf1bb` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-4905d5058c` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-9e94576786` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-0fe87eead9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-2695c7e762` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage | 1 |
-| `r-8c84c36e2f` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-2a0ffdb565` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-ec598aa87e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-4466202ab5` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-29b1db8c63` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-75443beb77` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-95bab2fec5` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-9a0bddcfd5` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-ee9c50d5fc` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-7c81c7e881` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-734f2cabca` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-6c5f2cc669` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-8031a1b7a1` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-b631ef2151` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-0666a8fe36` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-6800a88967` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-b35ce6818d` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-929389bc64` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-bdb560cdda` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-efeb0ee48c` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-150750ea31` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 3 |
-| `r-9eddcfe84e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-8219d12455` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-06b0571e17` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-c2e2405a34` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-197b83f50e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-e82fa3eb10` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 10 |
-| `r-99d7ecaecb` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 10 |
-| `r-c977dbe785` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules; Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 10 |
-| `r-ec27b91cb8` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-542ed596bd` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-6bc54f13be` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules; Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 10 |
-| `r-637b2e6124` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-b88b22204b` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-0b91b3a7ab` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-3bc2b8be33` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-11ddf98890` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 12 |
-| `r-df49866e16` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-92cc184bf9` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-cd1ad880d0` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-aa01239a70` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 2 |
-| `r-9688c2d518` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-a2dc8a3570` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-87f898df7c` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules | 1 |
-| `r-dabd2ee2a1` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema | 1 |
-| `r-617396a5df` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema | 1 |
-| `r-2e0b0953b7` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema | 1 |
-| `r-4fdf352250` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 2 |
-| `r-9c0e518687` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-addd37a082` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-59e29ed765` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-a67a3e0732` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-7d16a8b220` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-4a4aec68eb` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-ae0488a7ed` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-38cdc47f76` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-25b6d38f11` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 1 |
-| `r-f95ab0a5fc` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Review scope, prose, and link integrity | 4 |
-| `r-26dbdbf7e4` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Review scope, prose, and link integrity | 1 |
-| `r-f2fba40171` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Review scope, prose, and link integrity | 1 |
-| `r-ec9a0f328a` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract | 1 |
-| `r-22f1a7ebd8` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract | 1 |
-| `r-b33728cee0` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract | 1 |
-| `r-fae5b29620` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract | 1 |
-| `r-8454a4e5a4` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract | 1 |
-| `r-ca306b2c3e` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > In-session training loop | 1 |
-| `r-18c495942d` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > In-session training loop | 1 |
-| `r-ee177ea23e` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > In-session training loop | 1 |
-| `r-c8232e2172` | Skill Manager - Govern Agent Skills and Instructions > 6. Output & Completion Contract | 1 |
-| `r-1428029f51` | Skill Manager - Govern Agent Skills and Instructions > 6. Output & Completion Contract | 1 |
+| Atom           | Placements                                                                                                                                                               | Probes |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
+| `r-5fc366dbc2` | frontmatter                                                                                                                                                              | 1      |
+| `r-330d7dea41` | Skill Manager - Govern Agent Skills and Instructions > 1. Role & Scope                                                                                                   | 1      |
+| `r-573ff20196` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 6      |
+| `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-1bc7097321` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-cb1b10a91b` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 4      |
+| `r-9a6effb250` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 4      |
+| `r-78c28c688d` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 4      |
+| `r-d5e0a50446` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-780ad391f9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-52681f7ccb` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-e4d6e0abcd` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-8d008958c8` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-c77c812790` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 2      |
+| `r-f7e48e98cf` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-d154eaf1bb` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-4905d5058c` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-9e94576786` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-0fe87eead9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-2695c7e762` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                                                                                                          | 1      |
+| `r-8c84c36e2f` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-2a0ffdb565` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-ec598aa87e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-4466202ab5` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-29b1db8c63` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-75443beb77` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-95bab2fec5` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-9a0bddcfd5` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-ee9c50d5fc` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-7c81c7e881` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-734f2cabca` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-6c5f2cc669` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-8031a1b7a1` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-b631ef2151` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-0666a8fe36` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-6800a88967` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-b35ce6818d` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-929389bc64` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-bdb560cdda` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-efeb0ee48c` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-150750ea31` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 3      |
+| `r-9eddcfe84e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-8219d12455` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-06b0571e17` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-c2e2405a34` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-197b83f50e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-e82fa3eb10` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 10     |
+| `r-99d7ecaecb` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 10     |
+| `r-c977dbe785` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules; Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 10     |
+| `r-ec27b91cb8` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-542ed596bd` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-6bc54f13be` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules; Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain | 10     |
+| `r-637b2e6124` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-b88b22204b` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-0b91b3a7ab` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-3bc2b8be33` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-11ddf98890` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 12     |
+| `r-df49866e16` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-92cc184bf9` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-cd1ad880d0` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-aa01239a70` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 2      |
+| `r-9688c2d518` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-a2dc8a3570` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-87f898df7c` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules                                                                                    | 1      |
+| `r-dabd2ee2a1` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema                                                                                         | 1      |
+| `r-617396a5df` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema                                                                                         | 1      |
+| `r-2e0b0953b7` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema                                                                                         | 1      |
+| `r-4fdf352250` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 2      |
+| `r-9c0e518687` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-addd37a082` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-59e29ed765` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-a67a3e0732` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-7d16a8b220` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-4a4aec68eb` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-ae0488a7ed` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-38cdc47f76` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-25b6d38f11` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain                                                                                        | 1      |
+| `r-f95ab0a5fc` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Review scope, prose, and link integrity                                              | 4      |
+| `r-26dbdbf7e4` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Review scope, prose, and link integrity                                              | 1      |
+| `r-f2fba40171` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Review scope, prose, and link integrity                                              | 1      |
+| `r-ec9a0f328a` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract                                                                  | 1      |
+| `r-22f1a7ebd8` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract                                                                  | 1      |
+| `r-b33728cee0` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract                                                                  | 1      |
+| `r-fae5b29620` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract                                                                  | 1      |
+| `r-8454a4e5a4` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > Evaluation contract                                                                  | 1      |
+| `r-ca306b2c3e` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > In-session training loop                                                             | 1      |
+| `r-18c495942d` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > In-session training loop                                                             | 1      |
+| `r-ee177ea23e` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain > In-session training loop                                                             | 1      |
+| `r-c8232e2172` | Skill Manager - Govern Agent Skills and Instructions > 6. Output & Completion Contract                                                                                   | 1      |
+| `r-1428029f51` | Skill Manager - Govern Agent Skills and Instructions > 6. Output & Completion Contract                                                                                   | 1      |

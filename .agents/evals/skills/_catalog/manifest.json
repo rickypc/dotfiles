@@ -1,11 +1,73 @@
 {
+  "artifacts": {
+    "activationReceipt": "evals/skills/_catalog/receipts/activation.json",
+    "ledger": "evals/skills/_catalog/ledger.jsonl",
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
+  },
+  "inputs": {
+    "activationSets": [
+      {
+        "path": "evals/skills/aidp/trigger-queries.json",
+        "skill": "aidp"
+      },
+      {
+        "path": "evals/skills/aidx/trigger-queries.json",
+        "skill": "aidx"
+      },
+      {
+        "path": "evals/skills/biome-checker/trigger-queries.json",
+        "skill": "biome-checker"
+      },
+      {
+        "path": "evals/skills/bun-test-generator/trigger-queries.json",
+        "skill": "bun-test-generator"
+      },
+      {
+        "path": "evals/skills/content-writer/trigger-queries.json",
+        "skill": "content-writer"
+      },
+      {
+        "path": "evals/skills/frontend-design/trigger-queries.json",
+        "skill": "frontend-design"
+      },
+      {
+        "path": "evals/skills/knowledge-base/trigger-queries.json",
+        "skill": "knowledge-base"
+      },
+      {
+        "path": "evals/skills/md-compress/trigger-queries.json",
+        "skill": "md-compress"
+      },
+      {
+        "path": "evals/skills/playwright-test-generator/trigger-queries.json",
+        "skill": "playwright-test-generator"
+      },
+      {
+        "path": "evals/skills/react/trigger-queries.json",
+        "skill": "react"
+      },
+      {
+        "path": "evals/skills/repo-search/trigger-queries.json",
+        "skill": "repo-search"
+      },
+      {
+        "path": "evals/skills/review-changes/trigger-queries.json",
+        "skill": "review-changes"
+      },
+      {
+        "path": "evals/skills/skill-manager/trigger-queries.json",
+        "skill": "skill-manager"
+      }
+    ]
+  },
+  "inventory": {
+    "skills": 13
+  },
   "manifestVersion": 1,
-  "schemaVersion": 2,
   "ownerId": "skill-catalog",
+  "requiredLanes": ["activation"],
+  "schemaVersion": 2,
   "scope": "evals/skills/_catalog/",
-  "requiredLanes": [
-    "activation"
-  ],
   "sources": [
     {
       "skill": "aidp",
@@ -59,69 +121,5 @@
       "skill": "skill-manager",
       "sourcePath": "skills/skill-manager/SKILL.md"
     }
-  ],
-  "inputs": {
-    "activationSets": [
-      {
-        "skill": "aidp",
-        "path": "evals/skills/aidp/trigger-queries.json"
-      },
-      {
-        "skill": "aidx",
-        "path": "evals/skills/aidx/trigger-queries.json"
-      },
-      {
-        "skill": "biome-checker",
-        "path": "evals/skills/biome-checker/trigger-queries.json"
-      },
-      {
-        "skill": "bun-test-generator",
-        "path": "evals/skills/bun-test-generator/trigger-queries.json"
-      },
-      {
-        "skill": "content-writer",
-        "path": "evals/skills/content-writer/trigger-queries.json"
-      },
-      {
-        "skill": "frontend-design",
-        "path": "evals/skills/frontend-design/trigger-queries.json"
-      },
-      {
-        "skill": "knowledge-base",
-        "path": "evals/skills/knowledge-base/trigger-queries.json"
-      },
-      {
-        "skill": "md-compress",
-        "path": "evals/skills/md-compress/trigger-queries.json"
-      },
-      {
-        "skill": "playwright-test-generator",
-        "path": "evals/skills/playwright-test-generator/trigger-queries.json"
-      },
-      {
-        "skill": "react",
-        "path": "evals/skills/react/trigger-queries.json"
-      },
-      {
-        "skill": "repo-search",
-        "path": "evals/skills/repo-search/trigger-queries.json"
-      },
-      {
-        "skill": "review-changes",
-        "path": "evals/skills/review-changes/trigger-queries.json"
-      },
-      {
-        "skill": "skill-manager",
-        "path": "evals/skills/skill-manager/trigger-queries.json"
-      }
-    ]
-  },
-  "artifacts": {
-    "activationReceipt": "evals/skills/_catalog/receipts/activation.json",
-    "ledger": "evals/skills/_catalog/ledger.jsonl",
-    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
-  },
-  "inventory": {
-    "skills": 13
-  }
+  ]
 }

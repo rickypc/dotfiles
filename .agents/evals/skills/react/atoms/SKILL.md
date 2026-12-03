@@ -685,49 +685,50 @@ tags:
 title: Atom map for skills/react/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/react/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-ec2b2f64fd` | React > 1. Role & Scope | 1 |
-| `r-c59eaf4fb5` | React > 1. Role & Scope | 2 |
-| `r-dc211030ce` | React > 1. Role & Scope | 2 |
-| `r-869a5e0dbc` | React > 2. Usage | 1 |
-| `r-cec4641a07` | React > 2. Usage | 1 |
-| `r-59d03bbe47` | React > 3. Immutable Operational Rules | 1 |
-| `r-74a96343b7` | React > 3. Immutable Operational Rules | 1 |
-| `r-6be89d4017` | React > 3. Immutable Operational Rules | 2 |
-| `r-6eb8e18451` | React > 3. Immutable Operational Rules | 1 |
-| `r-87ac819fc5` | React > 3. Immutable Operational Rules | 2 |
-| `r-755269447b` | React > 3. Immutable Operational Rules | 1 |
-| `r-12c598c53c` | React > 3. Immutable Operational Rules | 1 |
-| `r-5c930b76f7` | React > 3. Immutable Operational Rules | 1 |
-| `r-ccb1a69dac` | React > 3. Immutable Operational Rules | 1 |
-| `r-aab8b7f8e7` | React > 3. Immutable Operational Rules | 1 |
-| `r-0308bb11a7` | React > 3. Immutable Operational Rules | 1 |
-| `r-b89922810a` | React > 3. Immutable Operational Rules | 1 |
-| `r-8dde50f842` | React > 4. Input & Context Schema | 1 |
-| `r-c7aa04d354` | React > 4. Input & Context Schema | 2 |
-| `r-20b87a7a0f` | React > 4. Input & Context Schema | 1 |
-| `r-c0476815e9` | React > 5. Ordered Execution Chain | 1 |
-| `r-bba169d0b9` | React > 5. Ordered Execution Chain | 1 |
-| `r-c2cbb8939c` | React > 5. Ordered Execution Chain | 1 |
-| `r-4827fe1a36` | React > 5. Ordered Execution Chain | 1 |
-| `r-f9f325dbc1` | React > 5. Ordered Execution Chain | 1 |
-| `r-267c23695b` | React > 5. Ordered Execution Chain | 1 |
-| `r-fd5592a1b5` | React > 5. Ordered Execution Chain | 1 |
-| `r-e8cbb89afc` | React > 5. Ordered Execution Chain | 1 |
-| `r-7cd46e55ab` | React > 5. Ordered Execution Chain | 1 |
-| `r-9847aa9d88` | React > 5. Ordered Execution Chain | 1 |
-| `r-f94e06c217` | React > 5. Ordered Execution Chain > Shared implementation rules | 1 |
-| `r-209991b691` | React > 5. Ordered Execution Chain > Shared implementation rules | 1 |
-| `r-498e35df32` | React > 5. Ordered Execution Chain > Shared implementation rules | 1 |
-| `r-3e634931b4` | React > 5. Ordered Execution Chain > Optional view transitions | 2 |
-| `r-f5ad35d7fa` | React > 5. Ordered Execution Chain > Optional view transitions | 2 |
-| `r-7ec2333952` | React > 5. Ordered Execution Chain > Testing and evidence | 2 |
-| `r-a7471b2834` | React > 5. Ordered Execution Chain > Testing and evidence | 1 |
-| `r-e236bd1520` | React > 5. Ordered Execution Chain > Testing and evidence | 1 |
-| `r-87d643ec9e` | React > 6. Output & Completion Contract | 1 |
-| `r-e545f70965` | React > 6. Output & Completion Contract | 1 |
-| `r-d7d39789ca` | React > 6. Output & Completion Contract | 1 |
-| `r-82dfcb1a12` | React > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                       | Probes |
+| -------------- | ---------------------------------------------------------------- | ------ |
+| `r-ec2b2f64fd` | React > 1. Role & Scope                                          | 1      |
+| `r-c59eaf4fb5` | React > 1. Role & Scope                                          | 2      |
+| `r-dc211030ce` | React > 1. Role & Scope                                          | 2      |
+| `r-869a5e0dbc` | React > 2. Usage                                                 | 1      |
+| `r-cec4641a07` | React > 2. Usage                                                 | 1      |
+| `r-59d03bbe47` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-74a96343b7` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-6be89d4017` | React > 3. Immutable Operational Rules                           | 2      |
+| `r-6eb8e18451` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-87ac819fc5` | React > 3. Immutable Operational Rules                           | 2      |
+| `r-755269447b` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-12c598c53c` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-5c930b76f7` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-ccb1a69dac` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-aab8b7f8e7` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-0308bb11a7` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-b89922810a` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-8dde50f842` | React > 4. Input & Context Schema                                | 1      |
+| `r-c7aa04d354` | React > 4. Input & Context Schema                                | 2      |
+| `r-20b87a7a0f` | React > 4. Input & Context Schema                                | 1      |
+| `r-c0476815e9` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-bba169d0b9` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-c2cbb8939c` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-4827fe1a36` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-f9f325dbc1` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-267c23695b` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-fd5592a1b5` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-e8cbb89afc` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-7cd46e55ab` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-9847aa9d88` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-f94e06c217` | React > 5. Ordered Execution Chain > Shared implementation rules | 1      |
+| `r-209991b691` | React > 5. Ordered Execution Chain > Shared implementation rules | 1      |
+| `r-498e35df32` | React > 5. Ordered Execution Chain > Shared implementation rules | 1      |
+| `r-3e634931b4` | React > 5. Ordered Execution Chain > Optional view transitions   | 2      |
+| `r-f5ad35d7fa` | React > 5. Ordered Execution Chain > Optional view transitions   | 2      |
+| `r-7ec2333952` | React > 5. Ordered Execution Chain > Testing and evidence        | 2      |
+| `r-a7471b2834` | React > 5. Ordered Execution Chain > Testing and evidence        | 1      |
+| `r-e236bd1520` | React > 5. Ordered Execution Chain > Testing and evidence        | 1      |
+| `r-87d643ec9e` | React > 6. Output & Completion Contract                          | 1      |
+| `r-e545f70965` | React > 6. Output & Completion Contract                          | 1      |
+| `r-d7d39789ca` | React > 6. Output & Completion Contract                          | 1      |
+| `r-82dfcb1a12` | React > 7. Evaluation Anchors                                    | 1      |
