@@ -35,8 +35,6 @@
       "train-32",
       "train-33",
       "train-34",
-      "train-35",
-      "train-36",
       "train-37",
       "train-38",
       "train-39",
@@ -80,15 +78,16 @@
       "train-77",
       "train-78",
       "train-79",
+      "train-85",
       "train-86",
       "train-87",
       "train-88"
     ],
-    "validationPassed": 47
+    "validationPassed": 48
   },
-  "decision": "rebaseline",
+  "decision": "improved",
   "document": "AGENTS.md",
-  "documentSha256": "acb003d54400f8f399d21fb976dc4b5a4608a4988585a71284af9b3de2c962bd",
+  "documentSha256": "371443e874c227cb8ca43f3363e4a05cb86a162d861a540ee91ba5380b9212bb",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -96,7 +95,7 @@
     "readerVersion": "reader-v11"
   },
   "measurement": {
-    "trainFailed": ["train-35", "train-36"],
+    "trainFailed": ["train-35"],
     "trainPassed": [
       "train-01",
       "train-02",
@@ -132,6 +131,7 @@
       "train-32",
       "train-33",
       "train-34",
+      "train-36",
       "train-37",
       "train-38",
       "train-39",
@@ -183,9 +183,9 @@
     "validationPassed": 48,
     "validationTotal": 49
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "48873232b5107f95f563e37111173684b9ae6b6b28780f5318c03f2694145e8e",
+  "selfSha256": "de79b367e0f310733807ef3836d93bbc24d5988bc8adf2bdb6f5f659fd243746",
   "setPath": "evals/comprehension/AGENTS.json",
-  "setSha256": "47f5d66def9c4797443ac2f43edda3d79108808708c90c4fde4b6d9b77c0a546"
+  "setSha256": "a5bba7f6addac0919eb5b151a50e46a27db5d2142d50b3b81e1f04a8b7463cc6"
 }

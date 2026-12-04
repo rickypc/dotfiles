@@ -13,9 +13,9 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "evals/skills/repo-search/rubric.md",
-  "documentSha256": "911c3ce92dcecbcf117af1f241c5e490806363815bfa345cabb60f70bd7d4c52",
+  "documentSha256": "b6825e2fcf480088d241a227446877099da27367622071272cbc69c5cf9ef9e7",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -38,9 +38,9 @@
     "validationPassed": 5,
     "validationTotal": 5
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "1004dd0d75a16aba1f7273069ad170357e0ff8ce36d11501e2d4dc016238a1ea",
+  "selfSha256": "06b29edbf3827296a209e47f9452c1cd3121622a5af7c4d609d3b7a2547a9178",
   "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
-  "setSha256": "aa8acf63b267a3580a1c05faebd08d543891c4d377895e3bf40558875906bfaa"
+  "setSha256": "fad90d994e46bb6b6493580991e6e8be1c128815bf93df251b9ff687bcce49b4"
 }

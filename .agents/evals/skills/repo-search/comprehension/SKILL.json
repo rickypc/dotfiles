@@ -2,7 +2,7 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "The full-mode payload differs from compact rows; preserve it in `results[].detail` and extract returned file, line range, and snippet there, even when `results[].location` is null. Report the snippet with any stale-index caveat. Do not repeat a search or read for the same returned range.",
+      "evidence": "The full-mode payload differs from compact rows; preserve it in `results[].detail` and extract returned file, line range, and snippet there, even when `results[].location` is null.",
       "expected": "B",
       "id": "train-28",
       "query": "A one-token search returns a full-mode payload with a source excerpt, but its outer result has no compact symbol location. What should the caller do?\nA) Discard the detail and run grep over the repository.\nB) Use the returned full-mode source and its file/line evidence from results[].detail; do not repeat discovery for that range.\nC) Treat it as empty and run another search with the same token.\nD) Assume the index is fresh and report the whole file.",
@@ -342,6 +342,13 @@
       "expected": "A",
       "id": "train-33",
       "query": "Per the skill, what does the backend child's pinned working directory actually fix?\nA) Cache resolution only; it does not authorize the caller's sandbox to write that cache root.\nB) Both cache resolution and the caller's sandbox write boundary.\nC) Nothing; the pin is advisory only.\nD) It authorizes writes but not reads.",
+      "split": "train"
+    },
+    {
+      "evidence": "Treat every indexed path or symbol result as a candidate from the index snapshot, not proof of current working-tree contents. When an answer depends on current file contents, verify the relevant range with a bounded working-tree read and report any index-freshness caveat.",
+      "expected": "A",
+      "id": "train-34",
+      "query": "An indexed symbol result points to a file, but the answer depends on what the file contains now. What should the agent do?\nA) Treat the result as a candidate, verify the relevant range with a bounded working-tree read, and report any index-freshness caveat.\nB) Treat the index as proof of current contents.\nC) Search the backend's private storage for a newer copy.\nD) Repeat the same indexed query until the result changes.",
       "split": "train"
     },
     {

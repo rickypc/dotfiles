@@ -1,3 +1,5 @@
+// biome-ignore-all lint/style/noExcessiveLinesPerFile: Keep this CLI entrypoint cohesive until its handler boundary is extracted.
+import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { basename, resolve } from 'node:path';
 import matter from 'gray-matter';
@@ -6,6 +8,19 @@ import { runMain } from '../utils/cli/index.js';
 import { UsageError } from '../utils/cli/usage-error.js';
 import type { DirectoryEntry, FileSystem } from '../utils/filesystem.js';
 import { nodeFileSystem, readText, writeText } from '../utils/filesystem.js';
+import {
+  type AccessEventInput,
+  accessLedgerPathFor,
+  judgeKnowledgeAdmission,
+  judgeSessionUsefulness,
+  type KnowledgeAdmissionReceipt,
+  parseAccessEvent,
+  recordAccessEvent,
+  recordAdmissionJudgment,
+  recordSearchAccess,
+  reportSessionAccess,
+  type SearchAccessHit,
+} from '../utils/knowledge-base/observability.js';
 import type { OkfMetadata } from '../utils/okf.js';
 import { parseOkfConcept, renderOkfConcept, validateOkfMetadata } from '../utils/okf.js';
 import type { CommandExecutor } from '../utils/process.js';
@@ -23,6 +38,7 @@ import { defaultMoveSourceToTrash } from './trash.js';
 type BatchSearchDependency = typeof searchKnowledgeBaseBatch;
 
 export interface CapturedConcept {
+  readonly admission?: KnowledgeAdmissionReceipt;
   readonly conceptPath: string;
   readonly rootIndexPath: string;
   readonly scopeIndexPath: string;
@@ -54,11 +70,14 @@ export interface KnowledgeBaseBatchSearchResult {
 export interface KnowledgeBaseDependencies {
   readonly batchSearch: BatchSearchDependency;
   readonly capture: CaptureDependency;
+  readonly cwd?: () => string;
   readonly discover: DiscoverDependency;
+  readonly fileSystem?: FileSystem;
   readonly importer: ImportDependency;
   readonly moveSourceToTrash: MoveSourceToTrashDependency;
   readonly reconcile: ReconcileDependency;
   readonly search: SearchDependency;
+  readonly telemetry?: KnowledgeBaseTelemetry;
 }
 
 export interface KnowledgeBaseSearchReceipt {
@@ -67,12 +86,22 @@ export interface KnowledgeBaseSearchReceipt {
   readonly kbInfo: KbInfo;
 }
 
+export interface KnowledgeBaseTelemetry {
+  readonly admission: typeof recordAdmissionJudgment;
+  readonly event: typeof recordAccessEvent;
+  readonly report: typeof reportSessionAccess;
+  readonly search: typeof recordSearchAccess;
+  readonly usefulness: typeof judgeSessionUsefulness;
+}
+
 export interface KnowledgeSearchResult {
   readonly description: string;
   readonly path: string;
   readonly title: string;
   readonly type: string;
 }
+
+const searchContentHashes = new WeakMap<KnowledgeSearchResult, string>();
 
 export interface Lesson {
   readonly cause: string;
@@ -98,6 +127,11 @@ export interface PlanImportReceipt {
   readonly repoSearchIndex: string;
   readonly sections: readonly string[];
 }
+
+type RankedKnowledgeSearchResult = KnowledgeSearchResult & {
+  readonly contentHash: string;
+  readonly weight: number;
+};
 
 type ReconcileDependency = typeof reconcileConcepts;
 
@@ -276,6 +310,51 @@ export const renderCapturedConcept = (
   return renderOkfConcept(metadata, `${body.trim()}\n\n## Evidence\n\n${evidence.trim()}`);
 };
 
+export const judgeConceptAdmission = async (
+  _fileSystem: FileSystem,
+  kbRoot: string,
+  relativePath: string,
+  metadata: OkfMetadata,
+  body: string,
+  evidence: string,
+  telemetry?: KnowledgeBaseTelemetry,
+): Promise<KnowledgeAdmissionReceipt> => {
+  if (!kbRoot.startsWith('/')) {
+    throw new Error('KB root must be an absolute path.');
+  }
+  if (!isKbConceptPath(relativePath)) {
+    throw new Error(`Invalid KB concept path: ${relativePath}`);
+  }
+  let candidateContent: string;
+  try {
+    candidateContent = renderCapturedConcept(metadata, evidence, body);
+  } catch {
+    candidateContent = JSON.stringify({ body, evidence, metadata });
+  }
+  const judgment = judgeKnowledgeAdmission(
+    {
+      body: typeof body === 'string' ? body : '',
+      evidence: typeof evidence === 'string' ? evidence : '',
+      metadata:
+        typeof metadata === 'object' && metadata !== null
+          ? (metadata as Readonly<Record<string, unknown>>)
+          : {},
+      renderedContent: candidateContent,
+    },
+    (candidate) => validateOkfMetadata(candidate as OkfMetadata),
+  );
+  if (telemetry) {
+    await telemetry.admission(kbRoot, {
+      contentHash: judgment.contentHash,
+      matrixFingerprint: judgment.matrixFingerprint,
+      path: relativePath,
+      results: judgment.results,
+      verdict: judgment.verdict,
+    });
+  }
+  return judgment;
+};
+
 const renderDeltaSection = (delta: DeltaRecord): string => {
   const classes = DEVIATION_CLASSES.map((name) => ({
     count: delta.deviations.filter((deviation) => deviation.class === name).length,
@@ -428,10 +507,39 @@ export const captureConcept = async (
   };
 };
 
+const defaultCaptureDependency: CaptureDependency = captureConcept;
+
+export const admitAndCaptureConcept = async (
+  fileSystem: FileSystem,
+  kbRoot: string,
+  relativePath: string,
+  metadata: OkfMetadata,
+  body: string,
+  evidence: string,
+  capture: CaptureDependency = defaultCaptureDependency,
+  telemetry?: KnowledgeBaseTelemetry,
+): Promise<CapturedConcept> => {
+  const judgment = await judgeConceptAdmission(
+    fileSystem,
+    kbRoot,
+    relativePath,
+    metadata,
+    body,
+    evidence,
+    telemetry,
+  );
+  if (!judgment.admitted) {
+    throw new Error(`KB admission rejected: ${JSON.stringify(judgment.results)}.`);
+  }
+  const captured = await capture(fileSystem, kbRoot, relativePath, metadata, body, evidence);
+  return { ...captured, admission: judgment };
+};
+
 export const importPlan = async (
   fileSystem: FileSystem,
   kbRoot: string,
   planPath: string,
+  telemetry?: KnowledgeBaseTelemetry,
 ): Promise<PlanImportReceipt> => {
   if (!kbRoot.startsWith('/') || !planPath.startsWith('/')) {
     throw new Error('KB plan import requires absolute KB and plan paths.');
@@ -450,7 +558,7 @@ export const importPlan = async (
     ? parseDeltaRecord(await readText(fileSystem, deltaPath))
     : undefined;
   const sourceLabel = planPath.startsWith('/') ? basename(planPath) : planPath;
-  const concept = await captureConcept(
+  const concept = await admitAndCaptureConcept(
     fileSystem,
     kbRoot,
     conceptPath,
@@ -462,6 +570,8 @@ export const importPlan = async (
     },
     importBody(document, delta),
     `Source plan: ${sourceLabel}. Verification: imported by the knowledge-base plan importer.`,
+    captureConcept,
+    telemetry,
   );
   return {
     concept,
@@ -494,11 +604,11 @@ export const searchKnowledgeBase = async (
     throw new Error('KB search query is required.');
   }
   const normalizedRoot = kbRoot.replace(/\/$/u, '');
-  const results: (KnowledgeSearchResult & { readonly weight: number })[] = [];
+  const results: RankedKnowledgeSearchResult[] = [];
   const resultForEntry = async (
     directory: string,
     entry: DirectoryEntry,
-  ): Promise<(KnowledgeSearchResult & { readonly weight: number }) | undefined> => {
+  ): Promise<RankedKnowledgeSearchResult | undefined> => {
     if (entry.name === 'index.md' || !entry.name.endsWith('.md')) {
       return undefined;
     }
@@ -518,6 +628,7 @@ export const searchKnowledgeBase = async (
     const headline = `${metadata.title}\n${metadata.description}`.toLowerCase();
     const weight = tokens.filter((token) => tokenMatches(headline, token)).length;
     return {
+      contentHash: createHash('sha256').update(content, 'utf8').digest('hex'),
       description: metadata.description,
       path: path.slice(normalizedRoot.length + 1),
       title: metadata.title,
@@ -542,7 +653,10 @@ export const searchKnowledgeBase = async (
   await walk(normalizedRoot);
   return results
     .sort((left, right) => right.weight - left.weight || left.path.localeCompare(right.path))
-    .map(({ weight: _weight, ...result }) => result);
+    .map(({ weight: _weight, contentHash, ...result }) => {
+      searchContentHashes.set(result, contentHash);
+      return result;
+    });
 };
 
 export const searchKnowledgeBaseWithFallback = async (
@@ -696,28 +810,49 @@ export const reconcileConcepts = async (
   fileSystem: FileSystem,
   kbRoot: string,
   plan: ReconciliationPlan,
+  telemetry?: KnowledgeBaseTelemetry,
 ): Promise<ReconciliationReceipt> => {
   if (!kbRoot.startsWith('/')) {
     throw new Error('KB root must be an absolute path.');
   }
   await validateReconciliationPlan(fileSystem, kbRoot, plan);
-  const concepts: CapturedConcept[] = [];
+  const admissions: KnowledgeAdmissionReceipt[] = [];
   for (const operation of plan.operations) {
-    concepts.push(
-      await captureConcept(
+    admissions.push(
+      await judgeConceptAdmission(
         fileSystem,
         kbRoot,
         operation.relativePath,
         operation.metadata,
         operation.body,
         operation.evidence,
+        telemetry,
       ),
     );
+  }
+  const rejected = admissions.flatMap((judgment, index) =>
+    judgment.admitted ? [] : [{ judgment, path: plan.operations[index]?.relativePath }],
+  );
+  if (rejected.length > 0) {
+    throw new Error(`KB reconciliation admission rejected: ${JSON.stringify(rejected)}.`);
+  }
+  const concepts: CapturedConcept[] = [];
+  for (const [index, operation] of plan.operations.entries()) {
+    concepts.push({
+      ...(await captureConcept(
+        fileSystem,
+        kbRoot,
+        operation.relativePath,
+        operation.metadata,
+        operation.body,
+        operation.evidence,
+      )),
+      admission: admissions[index],
+    });
   }
   return { concepts, links: plan.links };
 };
 
-const defaultCaptureDependency: CaptureDependency = captureConcept;
 const defaultSearchDependency: SearchDependency = searchKnowledgeBase;
 const defaultDiscoverDependency: DiscoverDependency = searchKnowledgeBaseWithFallback;
 const defaultReconcileDependency: ReconcileDependency = reconcileConcepts;
@@ -736,6 +871,17 @@ const defaultDependencies: KnowledgeBaseDependencies = {
 
 const compactJson = (data: unknown): string => JSON.stringify(data);
 
+const conceptAccessHits = (concepts: readonly KnowledgeSearchResult[]): SearchAccessHit[] =>
+  concepts.map((concept) => {
+    const contentHash = searchContentHashes.get(concept);
+    return {
+      ...(contentHash ? { contentHash } : {}),
+      resourceId: concept.path,
+      resourceType: 'knowledge' as const,
+      title: concept.title,
+    };
+  });
+
 const kbBody = <Data>(
   summary: string,
   positionals: string,
@@ -751,6 +897,23 @@ const kbBody = <Data>(
   run: (input) => run(input.positionals, input),
   summary,
 });
+
+const orderedSearchHitsForReceipt = (receipt: KnowledgeBaseSearchReceipt): SearchAccessHit[] => [
+  ...conceptAccessHits(receipt.concepts),
+  ...receipt.discovery.results.flatMap((result) => {
+    const resourceId = result.location ?? result.name;
+    if (typeof resourceId !== 'string' || resourceId.trim().length === 0) {
+      return [];
+    }
+    return [
+      {
+        resourceId,
+        resourceType: 'other' as const,
+        ...(typeof result.name === 'string' ? { title: result.name } : {}),
+      },
+    ];
+  }),
+];
 
 const parseJsonInput = (text: string, label: string): unknown => {
   try {
@@ -772,53 +935,119 @@ const queryOf = (words: readonly string[]): string => {
   return query;
 };
 
+export const readKnowledgeBaseConcept = async (
+  fileSystem: FileSystem,
+  kbRoot: string,
+  relativePath: string,
+  sessionId?: string,
+  telemetry?: KnowledgeBaseTelemetry,
+): Promise<{
+  readonly content: string;
+  readonly contentHash: string;
+  readonly metadata: OkfMetadata;
+  readonly path: string;
+  readonly resourceType: 'knowledge';
+  readonly sessionId?: string;
+}> => {
+  if (!kbRoot.startsWith('/') || !isKbConceptPath(relativePath)) {
+    throw new Error('KB read requires an absolute root and a valid concept-relative path.');
+  }
+  const path = `${kbRoot.replace(/\/$/u, '')}/${relativePath}`;
+  const content = await readText(fileSystem, path);
+  const metadata = parseOkfConcept(content);
+  const contentHash = createHash('sha256').update(content, 'utf8').digest('hex');
+  if (telemetry) {
+    await telemetry.event(kbRoot, {
+      contentHash,
+      eventType: 'read',
+      resourceId: relativePath,
+      resourceType: 'knowledge',
+      ...(sessionId ? { sessionId } : {}),
+    });
+  }
+  return {
+    content,
+    contentHash,
+    metadata,
+    path: relativePath,
+    resourceType: 'knowledge',
+    ...(sessionId ? { sessionId } : {}),
+  };
+};
+
 const searchBody = (
   dependencies: KnowledgeBaseDependencies,
   related: boolean,
-): CommandBody<unknown> =>
-  kbBody(
+): CommandBody<unknown> => {
+  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
+  return kbBody(
     related
       ? 'Return the concepts related to a query together with the KB info.'
       : 'Search the private KB, falling back to repository discovery.',
     '<kb-root> <query...>',
     [2, Number.POSITIVE_INFINITY],
     prettyJson,
-    async ([kbRoot = '', ...words]) => {
+    async ([kbRoot = '', ...words], input) => {
       const query = queryOf(words);
+      const sessionValue = input.values['session-id'];
+      const sessionId = typeof sessionValue === 'string' ? sessionValue : undefined;
       if (related) {
         const [concepts, kbInfo] = await Promise.all([
-          dependencies.search(nodeFileSystem, kbRoot, query),
-          buildKbInfo(nodeFileSystem, kbRoot),
+          dependencies.search(fileSystem, kbRoot, query),
+          buildKbInfo(fileSystem, kbRoot),
         ]);
+        await dependencies.telemetry?.search(kbRoot, {
+          orderedHits: conceptAccessHits(concepts),
+          query,
+          ...(sessionId ? { sessionId } : {}),
+        });
         return { concepts, kbInfo };
       }
-      return dependencies.discover(nodeFileSystem, bunExecutor, kbRoot, query);
+      const receipt = await dependencies.discover(fileSystem, bunExecutor, kbRoot, query);
+      await dependencies.telemetry?.search(kbRoot, {
+        orderedHits: orderedSearchHitsForReceipt(receipt),
+        query,
+        ...(sessionId ? { sessionId } : {}),
+      });
+      return receipt;
+    },
+    {
+      'session-id': {
+        description: 'Attach the harness session ID for later access and usefulness analysis.',
+        type: 'string',
+      },
     },
   );
+};
 
+// biome-ignore lint/complexity/noExcessiveLinesPerFunction: Each CLI command keeps its public arguments beside its handler.
 export const createCommand = (
   overrides: Partial<KnowledgeBaseDependencies> = {},
 ): CommandDeclaration<unknown> => {
   const dependencies = { ...defaultDependencies, ...overrides };
+  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
+  const workingDirectory = dependencies.cwd ?? (() => process.cwd());
   return {
     commands: {
       capture: kbBody(
-        'Capture one OKF concept with its evidence and refresh the indexes.',
+        'Judge and capture one OKF concept, then refresh navigation indexes.',
         '<kb-root> <relative-path> <metadata-json> <body> <evidence>',
         [5, 5],
         compactJson,
-        ([kbRoot = '', relativePath = '', metadataJson = '', body = '', evidence = '']) => {
+        async ([kbRoot = '', relativePath = '', metadataJson = '', body = '', evidence = '']) => {
           if (![kbRoot, relativePath, metadataJson, body, evidence].every(Boolean)) {
             throw new UsageError('Every capture argument must be non-empty.');
           }
           const metadata = parseJsonInput(metadataJson, 'KB capture metadata') as OkfMetadata;
-          return dependencies.capture(
-            nodeFileSystem,
+          return admitAndCaptureConcept(
+            fileSystem,
             kbRoot,
             relativePath,
             metadata,
             body,
             evidence,
+            dependencies.capture,
+            dependencies.telemetry,
           );
         },
       ),
@@ -840,11 +1069,12 @@ export const createCommand = (
         [1, 1],
         prettyJson,
         async ([planPath = ''], input) => {
-          const absolutePlanPath = resolve(process.cwd(), planPath);
+          const absolutePlanPath = resolve(workingDirectory(), planPath);
           const receipt = await dependencies.importer(
-            nodeFileSystem,
+            fileSystem,
             privateKnowledgeBaseRoot(),
             absolutePlanPath,
+            dependencies.telemetry,
           );
           const retiredTo =
             input.values['remove-source'] === true
@@ -859,6 +1089,53 @@ export const createCommand = (
           },
         },
       ),
+      'judge-usefulness': kbBody(
+        'Run the deterministic, evidence-bound usefulness judgment for one completed session.',
+        '<kb-root> <session-id>',
+        [2, 2],
+        prettyJson,
+        ([kbRoot = '', sessionId = '']) =>
+          (dependencies.telemetry?.usefulness ?? judgeSessionUsefulness)(kbRoot, sessionId),
+      ),
+      'log-event': kbBody(
+        'Append one harness-neutral access, outcome, feedback, or ablation event.',
+        '<kb-root> <absolute-event-json-path>',
+        [2, 2],
+        prettyJson,
+        async ([kbRoot = '', eventPath = '']) => {
+          if (!eventPath.startsWith('/')) {
+            throw new UsageError('The telemetry event path must be absolute.');
+          }
+          const event = parseAccessEvent(
+            parseJsonInput(await readText(fileSystem, eventPath), 'KB telemetry event'),
+          ) as AccessEventInput;
+          const eventId = await (dependencies.telemetry?.event ?? recordAccessEvent)(kbRoot, event);
+          return { eventId, ledgerPath: accessLedgerPathFor(kbRoot) };
+        },
+      ),
+      read: kbBody(
+        'Read one OKF concept and log the exact content revision accessed.',
+        '<kb-root> <concept-relative-path>',
+        [2, 2],
+        prettyJson,
+        ([kbRoot = '', relativePath = ''], input) => {
+          const sessionValue = input.values['session-id'];
+          const sessionId = typeof sessionValue === 'string' ? sessionValue : undefined;
+          return readKnowledgeBaseConcept(
+            fileSystem,
+            kbRoot,
+            relativePath,
+            sessionId,
+            dependencies.telemetry,
+          );
+        },
+        {
+          'session-id': {
+            description: 'Attach the harness session ID for later usefulness analysis.',
+            type: 'string',
+          },
+        },
+      ),
       reconcile: kbBody(
         'Reconcile a planned set of concepts from a JSON request file.',
         '<kb-root> <absolute-request-json-path>',
@@ -869,10 +1146,10 @@ export const createCommand = (
             throw new UsageError('The reconciliation request path must be absolute.');
           }
           const plan = parseJsonInput(
-            await readText(nodeFileSystem, requestPath),
+            await readText(fileSystem, requestPath),
             'KB reconciliation request',
           ) as ReconciliationPlan;
-          return dependencies.reconcile(nodeFileSystem, kbRoot, plan);
+          return dependencies.reconcile(fileSystem, kbRoot, plan, dependencies.telemetry);
         },
       ),
       related: searchBody(dependencies, true),
@@ -883,14 +1160,39 @@ export const createCommand = (
         plainText,
         ([title = '', ...items]) => renderDirectoryIndex(title, items),
       ),
+      report: kbBody(
+        'Report ordered searches and access events captured for one session.',
+        '<kb-root> <session-id>',
+        [2, 2],
+        prettyJson,
+        ([kbRoot = '', sessionId = '']) =>
+          (dependencies.telemetry?.report ?? reportSessionAccess)(kbRoot, sessionId),
+      ),
       search: searchBody(dependencies, false),
       'search-batch': kbBody(
         'Search the private KB for 1-4 unique queries in one run.',
         '<kb-root> <query...>',
         [2, Number.POSITIVE_INFINITY],
         prettyJson,
-        ([kbRoot = '', ...queries]) =>
-          dependencies.batchSearch(nodeFileSystem, bunExecutor, kbRoot, queries),
+        async ([kbRoot = '', ...queries], input) => {
+          const results = await dependencies.batchSearch(fileSystem, bunExecutor, kbRoot, queries);
+          const sessionValue = input.values['session-id'];
+          const sessionId = typeof sessionValue === 'string' ? sessionValue : undefined;
+          for (const result of results) {
+            await dependencies.telemetry?.search(kbRoot, {
+              orderedHits: orderedSearchHitsForReceipt(result.receipt),
+              query: result.query,
+              ...(sessionId ? { sessionId } : {}),
+            });
+          }
+          return results;
+        },
+        {
+          'session-id': {
+            description: 'Attach the harness session ID for later access and usefulness analysis.',
+            type: 'string',
+          },
+        },
       ),
       validate: kbBody(
         'Validate one OKF concept file.',
@@ -898,7 +1200,7 @@ export const createCommand = (
         [1, 1],
         plainText,
         async ([value = '']) => {
-          parseOkfConcept(await readText(nodeFileSystem, value));
+          parseOkfConcept(await readText(fileSystem, value));
           return 'okf: passed';
         },
       ),
@@ -908,6 +1210,14 @@ export const createCommand = (
   };
 };
 
-export const command = createCommand();
+export const command = createCommand({
+  telemetry: {
+    admission: recordAdmissionJudgment,
+    event: recordAccessEvent,
+    report: reportSessionAccess,
+    search: recordSearchAccess,
+    usefulness: judgeSessionUsefulness,
+  },
+});
 
 void runMain(command, import.meta.main);

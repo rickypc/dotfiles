@@ -39,11 +39,26 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-8eb9ca7537
+    id: r-79af21c1c8
     placements:
       - headingPath: &ref_1
           - Review Changes
           - 2. Usage
+      - headingPath:
+          - Review Changes
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds:
+      - pool-review-changes-epoch-4-01
+    status: active
+    tags: []
+    textSha256: 79af21c1c87b685372c6ae0be1b2573a07a5c819f0d9d699bf8d867e3f9b4f81
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-8eb9ca7537
+    placements:
+      - headingPath: *ref_1
     precedence: 0
     probeIds:
       - train-01
@@ -111,6 +126,7 @@ atoms:
           - 5. Ordered Execution Chain
     precedence: 0
     probeIds:
+      - pool-review-changes-epoch-4-02
       - validation-09
     status: active
     tags:
@@ -187,6 +203,7 @@ atoms:
       - headingPath: *ref_4
     precedence: 0
     probeIds:
+      - pool-review-changes-epoch-4-03
       - train-03
       - train-16
     status: active
@@ -292,6 +309,20 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 82b6e348008f67b052a44a5376bb310876ab53ec630a7580e374ab8228bff35b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-6f71c0188e
+    placements:
+      - headingPath:
+          - Review Changes
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds:
+      - pool-review-changes-epoch-4-04
+    status: active
+    tags: []
+    textSha256: 6f71c0188e76e54bceed94603b1e1fbbae62f6d0e02db554c719f9591a9bfb30
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -353,6 +384,18 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: fabcfe215b4070d6d8c8845095b35dc561cc0f66a021568090a2f67d4e3e782a
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-bffa240d24
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
+      - pool-review-changes-epoch-4-03
+    status: active
+    tags: []
+    textSha256: bffa240d244bfc01d0facbeb9baa0e000e232093d6f7f05868499ad6ca1b4f31
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -731,53 +774,55 @@ tags:
 title: Atom map for skills/review-changes/SKILL.md
 type: atom-map
 ---
-
 Atoms for `skills/review-changes/SKILL.md`.
 
-| Atom           | Placements                                                                                         | Probes |
-| -------------- | -------------------------------------------------------------------------------------------------- | ------ |
-| `r-d3d37994ee` | (preamble); Review Changes > 5. Ordered Execution Chain                                            | 1      |
-| `r-e0b721313d` | (preamble)                                                                                         | 1      |
-| `r-8eb9ca7537` | Review Changes > 2. Usage                                                                          | 1      |
-| `r-6011ac3672` | Review Changes > 2. Usage                                                                          | 1      |
-| `r-0f394a7df6` | Review Changes > 2. Usage                                                                          | 1      |
-| `r-c92234f04d` | Review Changes > 2. Usage                                                                          | 2      |
-| `r-228ef09a31` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain                             | 1      |
-| `r-4f052d4303` | Review Changes > 2. Usage                                                                          | 1      |
-| `r-aacb68ac17` | Review Changes > 2. Usage                                                                          | 1      |
-| `r-cac2e73e35` | Review Changes > 2. Usage                                                                          | 3      |
-| `r-54d619ee0f` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain                             | 1      |
-| `r-6f750d1e14` | Review Changes > 2. Usage                                                                          | 2      |
-| `r-e4e290da49` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain                             | 1      |
-| `r-f117adec45` | Review Changes > 2. Usage                                                                          | 1      |
-| `r-0c1dbe29b8` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-2b841aa863` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-797a98f419` | Review Changes > 3. Immutable Operational Rules                                                    | 3      |
-| `r-82b6e34800` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-c918cb245b` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-14ab2f8b9d` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-65ac52b30f` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-fabcfe215b` | Review Changes > 3. Immutable Operational Rules                                                    | 1      |
-| `r-3de9652d36` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-a93f587df5` | Review Changes > 5. Ordered Execution Chain                                                        | 2      |
-| `r-d4866b80e9` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-7bd6e4c5f8` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-f6695859a8` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-05bbfd5a34` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-a50aa8b9a9` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-1552cc18e6` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-6ce012fd10` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-ca56912e09` | Review Changes > 5. Ordered Execution Chain                                                        | 1      |
-| `r-d7e5a697a8` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff              | 1      |
-| `r-80087a1f81` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff              | 1      |
-| `r-90e78c1c8a` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff              | 1      |
-| `r-cf78b43ff8` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff              | 1      |
-| `r-10ea1a7aea` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff              | 1      |
-| `r-8606085b3d` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
-| `r-96df58ffcb` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
-| `r-1ea3657c68` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
-| `r-a15ac2f9de` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
-| `r-9216f15fa2` | Review Changes > 6. Output & Completion Contract; Review Changes > 6. Output & Completion Contract | 1      |
-| `r-12c5a05268` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
-| `r-038c00b613` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
-| `r-19f0005c28` | Review Changes > 6. Output & Completion Contract                                                   | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-d3d37994ee` | (preamble); Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-e0b721313d` | (preamble) | 1 |
+| `r-79af21c1c8` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-8eb9ca7537` | Review Changes > 2. Usage | 1 |
+| `r-6011ac3672` | Review Changes > 2. Usage | 1 |
+| `r-0f394a7df6` | Review Changes > 2. Usage | 1 |
+| `r-c92234f04d` | Review Changes > 2. Usage | 2 |
+| `r-228ef09a31` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 2 |
+| `r-4f052d4303` | Review Changes > 2. Usage | 1 |
+| `r-aacb68ac17` | Review Changes > 2. Usage | 1 |
+| `r-cac2e73e35` | Review Changes > 2. Usage | 3 |
+| `r-54d619ee0f` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-6f750d1e14` | Review Changes > 2. Usage | 3 |
+| `r-e4e290da49` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-f117adec45` | Review Changes > 2. Usage | 1 |
+| `r-0c1dbe29b8` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-2b841aa863` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-797a98f419` | Review Changes > 3. Immutable Operational Rules | 3 |
+| `r-82b6e34800` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-6f71c0188e` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-c918cb245b` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-14ab2f8b9d` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-65ac52b30f` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-fabcfe215b` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-bffa240d24` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-3de9652d36` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-a93f587df5` | Review Changes > 5. Ordered Execution Chain | 2 |
+| `r-d4866b80e9` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-7bd6e4c5f8` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-f6695859a8` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-05bbfd5a34` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-a50aa8b9a9` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-1552cc18e6` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-6ce012fd10` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-ca56912e09` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-d7e5a697a8` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff | 1 |
+| `r-80087a1f81` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff | 1 |
+| `r-90e78c1c8a` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff | 1 |
+| `r-cf78b43ff8` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff | 1 |
+| `r-10ea1a7aea` | Review Changes > 5. Ordered Execution Chain > Auditable coverage and complete handoff | 1 |
+| `r-8606085b3d` | Review Changes > 6. Output & Completion Contract | 1 |
+| `r-96df58ffcb` | Review Changes > 6. Output & Completion Contract | 1 |
+| `r-1ea3657c68` | Review Changes > 6. Output & Completion Contract | 1 |
+| `r-a15ac2f9de` | Review Changes > 6. Output & Completion Contract | 1 |
+| `r-9216f15fa2` | Review Changes > 6. Output & Completion Contract; Review Changes > 6. Output & Completion Contract | 1 |
+| `r-12c5a05268` | Review Changes > 6. Output & Completion Contract | 1 |
+| `r-038c00b613` | Review Changes > 6. Output & Completion Contract | 1 |
+| `r-19f0005c28` | Review Changes > 6. Output & Completion Contract | 1 |

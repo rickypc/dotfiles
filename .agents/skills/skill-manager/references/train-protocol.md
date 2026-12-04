@@ -191,7 +191,8 @@ question with one option letter in an `answer` field.
   `<failures>` is a JSON array of train misses, each with `id`, `query`, `expected`, and `given`.
   For every miss the reader quotes the sentence it relied on, says what was hard to read, and
   proposes a clearer replacement. Treat the output as a lead: check each proposal against the
-  document before editing.
+  document before editing. The deterministic validator requires these fields in this exact order:
+  `Issue`, `Rule`, `Derived answer`, `Option text`, `Reader answer`, `Repair`, `Check`.
 - `bun <agents-root>/scripts/weak-reader/index.ts batch <batch-json>` answers many bundles in one
   process, loading a fresh model for each document, so every answer matches the single-document run.
   A shared session kept the previous document's cached prefix and flipped one probe in a parity

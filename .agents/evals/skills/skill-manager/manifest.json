@@ -73,7 +73,7 @@
     "cases": "evals/skills/skill-manager/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 102,
+        "queryCount": 105,
         "queryIds": [
           "train-37",
           "train-01",
@@ -176,7 +176,10 @@
           "pool-skill-manager-06",
           "train-51",
           "train-52",
-          "train-53"
+          "train-53",
+          "train-54",
+          "train-55",
+          "train-56"
         ],
         "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
         "sourcePath": "skills/skill-manager/SKILL.md"
@@ -454,7 +457,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:skill-manager",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/skill-manager/",
   "sharedRubric": "evals/rubric.md",
@@ -489,7 +498,7 @@
       "sourcePath": "skills/skill-manager/references/skill-template.md"
     },
     {
-      "sha256": "39a0df29d23ab9efce8e2b8e26e47992a7f102e4bff8912f492efac1ea19f328",
+      "sha256": "2f264a9670b09267510fb86ee946f73588215a99411bf7440faaf6ab3db54012",
       "sourcePath": "skills/skill-manager/references/train-protocol.md"
     }
   ]

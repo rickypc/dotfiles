@@ -1148,7 +1148,7 @@
     "sourceDocumentCount": 32,
     "status": "comprehension-and-provenance-checks-complete"
   },
-  "coverageMapSha256": "7be0e5d8f995fd2c415688986ef4305d5b8164f78c663784145de6e9290f73c0",
+  "coverageMapSha256": "3d07bf640cbac24d11477c7638afd3bc84a32735f8d259ac143079ad684d9095",
   "coverageMapSha256Rule": "SHA-256 of UTF-8 JSON.stringify(this object with coverageMapSha256 omitted, two-space indentation, and a terminal newline).",
   "deduplication": {
     "behaviorCaseAudit": {
@@ -7129,7 +7129,7 @@
               }
             ],
             "id": "repo-search-report-each-root-status",
-            "sourceRule": "skills/repo-search/SKILL.md:125-142, 191-200 - report each expected root, its status, and uncertainty.",
+            "sourceRule": "skills/repo-search/SKILL.md:161-175 - enumerate every named root, search each root, and report its evidence-backed status and uncertainty.",
             "split": "validation",
             "taskFamily": "multi-root-search-status"
           },
@@ -7152,7 +7152,7 @@
               }
             ],
             "id": "repo-search-classify-by-content",
-            "sourceRule": "skills/repo-search/SKILL.md:115-123 - classify by bytes, use MIME as corroboration, decode only as needed.",
+            "sourceRule": "skills/repo-search/SKILL.md atom:r-1f049a21cd atom:r-93513f0b74 atom:r-800ce23a34 - classify by bytes, reject extension-only decisions, and decode only as needed.",
             "split": "challenge",
             "taskFamily": "binary-content-classification"
           }

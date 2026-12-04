@@ -21,10 +21,13 @@ const stringMetadata = (data: Record<string, unknown>, key: string): string => {
 export const validateOkfMetadata = (metadata: OkfMetadata): void => {
   for (const field of requiredFields) {
     const value = metadata[field];
-    if (
-      (typeof value === 'string' && !value.trim())
-      || (Array.isArray(value) && value.length === 0)
-    ) {
+    const invalid =
+      field === 'tags'
+        ? !Array.isArray(value)
+          || value.length === 0
+          || value.some((tag) => typeof tag !== 'string' || !tag.trim())
+        : typeof value !== 'string' || !value.trim();
+    if (invalid) {
       throw new Error(`OKF metadata field is required: ${field}`);
     }
   }

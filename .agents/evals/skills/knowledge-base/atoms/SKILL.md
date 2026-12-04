@@ -806,56 +806,55 @@ tags:
 title: Atom map for skills/knowledge-base/SKILL.md
 type: atom-map
 ---
-
 Atoms for `skills/knowledge-base/SKILL.md`.
 
-| Atom           | Placements                                                                           | Probes |
-| -------------- | ------------------------------------------------------------------------------------ | ------ |
-| `r-cad20e90a2` | Knowledge Base > 2. Usage                                                            | 1      |
-| `r-a77f0f0a5d` | Knowledge Base > 2. Usage                                                            | 1      |
-| `r-002fa20dda` | Knowledge Base > 2. Usage                                                            | 1      |
-| `r-c9dce4a271` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-af22d9d7c5` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-2ceb8f4d67` | Knowledge Base > 3. Immutable Operational Rules                                      | 2      |
-| `r-ec2a8a70ed` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-651b95bd46` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-0bf0835348` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-05e45e4ba8` | Knowledge Base > 3. Immutable Operational Rules                                      | 2      |
-| `r-a734608116` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-08b29fc185` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-e91915dd23` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-a7d5f8e2e5` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-6352b2a071` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-f1e0ee85b3` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
-| `r-fa611455c9` | Knowledge Base > 4. Input & Context Schema                                           | 1      |
-| `r-25fe71d493` | Knowledge Base > 4. Input & Context Schema                                           | 1      |
-| `r-d2c451bdaf` | Knowledge Base > 4. Input & Context Schema                                           | 1      |
-| `r-21487ee7b4` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
-| `r-9a8b643b01` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
-| `r-b46cb807ed` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
-| `r-b0a82140b1` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
-| `r-3209faa19a` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
-| `r-513f7f3f7f` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
-| `r-1e38f87cf7` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 2      |
-| `r-5be385836b` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
-| `r-cd6a833bdd` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
-| `r-dcb5694d39` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
-| `r-bb7575b820` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
-| `r-1f38f0e5c4` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-628525cb6f` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-4c4af956ad` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-8d641da851` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-963f3283cc` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-ddcd429379` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-56733e9501` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-e0664660ac` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-c89f34f5de` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 2      |
-| `r-7e0d1999f2` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-f3f3677a72` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
-| `r-6f5677ddf5` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval             | 1      |
-| `r-426b9aca90` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval             | 1      |
-| `r-1bdfe34023` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval             | 1      |
-| `r-85ee9540e8` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval             | 1      |
-| `r-a177824390` | Knowledge Base > 6. Output & Completion Contract                                     | 1      |
-| `r-8316102eb6` | Knowledge Base > 6. Output & Completion Contract                                     | 1      |
-| `r-d73f9e818a` | Knowledge Base > 6. Output & Completion Contract                                     | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-cad20e90a2` | Knowledge Base > 2. Usage | 1 |
+| `r-a77f0f0a5d` | Knowledge Base > 2. Usage | 1 |
+| `r-002fa20dda` | Knowledge Base > 2. Usage | 1 |
+| `r-c9dce4a271` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-af22d9d7c5` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-2ceb8f4d67` | Knowledge Base > 3. Immutable Operational Rules | 2 |
+| `r-ec2a8a70ed` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-651b95bd46` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-0bf0835348` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-05e45e4ba8` | Knowledge Base > 3. Immutable Operational Rules | 2 |
+| `r-a734608116` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-08b29fc185` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-e91915dd23` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-a7d5f8e2e5` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-6352b2a071` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-f1e0ee85b3` | Knowledge Base > 3. Immutable Operational Rules | 1 |
+| `r-fa611455c9` | Knowledge Base > 4. Input & Context Schema | 1 |
+| `r-25fe71d493` | Knowledge Base > 4. Input & Context Schema | 1 |
+| `r-d2c451bdaf` | Knowledge Base > 4. Input & Context Schema | 1 |
+| `r-21487ee7b4` | Knowledge Base > 5. Ordered Execution Chain | 1 |
+| `r-9a8b643b01` | Knowledge Base > 5. Ordered Execution Chain | 1 |
+| `r-b46cb807ed` | Knowledge Base > 5. Ordered Execution Chain | 1 |
+| `r-b0a82140b1` | Knowledge Base > 5. Ordered Execution Chain | 1 |
+| `r-3209faa19a` | Knowledge Base > 5. Ordered Execution Chain | 1 |
+| `r-513f7f3f7f` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
+| `r-1e38f87cf7` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 2 |
+| `r-5be385836b` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
+| `r-cd6a833bdd` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
+| `r-dcb5694d39` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
+| `r-bb7575b820` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
+| `r-1f38f0e5c4` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-628525cb6f` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-4c4af956ad` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-8d641da851` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-963f3283cc` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-ddcd429379` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-56733e9501` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-e0664660ac` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-c89f34f5de` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 2 |
+| `r-7e0d1999f2` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-f3f3677a72` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
+| `r-6f5677ddf5` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
+| `r-426b9aca90` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
+| `r-1bdfe34023` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
+| `r-85ee9540e8` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
+| `r-a177824390` | Knowledge Base > 6. Output & Completion Contract | 1 |
+| `r-8316102eb6` | Knowledge Base > 6. Output & Completion Contract | 1 |
+| `r-d73f9e818a` | Knowledge Base > 6. Output & Completion Contract | 1 |

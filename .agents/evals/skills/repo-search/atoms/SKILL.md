@@ -380,6 +380,30 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-93b8e8df24
+    placements:
+      - headingPath: *ref_4
+    precedence: 0
+    probeIds:
+      - train-34
+    status: active
+    tags: []
+    textSha256: 93b8e8df2405967a61a342fbc9f4432592c25fcde5acc8ceddfeb89442a16237
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-435d0f137d
+    placements:
+      - headingPath: *ref_4
+    precedence: 0
+    probeIds:
+      - train-34
+    status: active
+    tags: []
+    textSha256: 435d0f137d0bd0afdb1db4abcdfcb2cf98afbe03a04e14500c51acfc6294c7b2
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-eaed68213a
     placements:
       - headingPath: &ref_5
@@ -393,33 +417,6 @@ atoms:
       - rule_meaning
     textSha256: eaed68213a14f9bf7dddf6ca33e189b029c51f0a3784eeba0b5e3e41ead980cc
   - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-338424597a
-    placements:
-      - headingPath: *ref_5
-    precedence: 0
-    probeIds:
-      - train-28
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 338424597ae230c6989b37679cf41e1d3bc3fcbd29e1f06164f00b5c526b3f0d
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-ed011f9601
-    placements:
-      - headingPath: *ref_2
-      - headingPath: *ref_5
-    precedence: 0
-    probeIds:
-      - train-28
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: ed011f9601e1cc662ad44906346bbf7e58f3c3aa90df77c5ce5d9f86b07760b7
-  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-bbf858bf74
@@ -437,7 +434,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: bbf858bf742b26c76c1ec8dfea1485c5f82ddbcc2f727cc0e6c7a72393a94948
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-1ea9591430
@@ -453,7 +450,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 1ea95914302d1abd84d227a3037e0b1befb5cc59156ec41d184d1ce4d4d39b5b
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-fe5882ef74
@@ -468,7 +465,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: fe5882ef74aaa0c15ac3517113ca3fcb5d32114365039c69b13bc2214eee28ec
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-77b52fae58
@@ -526,7 +523,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 800ce23a34d87f017bb765e246d97760f9d1e66c80aa74c2d2606724359f3161
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-373315192a
@@ -540,7 +537,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 373315192a71d7c5bba3d41d609be3200311ae57c2fd5098c4b60e41b025b808
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-8929c7fb97
@@ -555,7 +552,7 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: 8929c7fb97bc0b4a402fd6b91d533da9eb75499d292deb5e633f4079197a09c9
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-f548318a28
@@ -587,7 +584,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: a090a46bb53bbea5c56b9650a5e7320e5df26b87aa5887b5b4c2a96e7a731dfb
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-5ed1c78561
@@ -603,7 +600,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 5ed1c7856175841df8f5d9def7b1e0f1e91df5764331e84d47fd50214248084f
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-e8bdcb292b
@@ -701,6 +698,48 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 7547a946320b9345f9d4539361987f2d3956f5239e1e15751a8143b5fe1ac7d9
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-bf46da49ee
+    placements:
+      - headingPath:
+          - Repo Search
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: bf46da49eef430fa5d5d1d2a7d4abda814860ed24b25e6df2586fb682d6bdae5
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-338424597a
+    placements:
+      - headingPath: &ref_8
+          - Repo Search
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 338424597ae230c6989b37679cf41e1d3bc3fcbd29e1f06164f00b5c526b3f0d
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ed011f9601
+    placements:
+      - headingPath:
+          - Repo Search
+          - 3. Immutable Operational Rules
+      - headingPath: *ref_8
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: ed011f9601e1cc662ad44906346bbf7e58f3c3aa90df77c5ce5d9f86b07760b7
 description: >-
   Rule atoms placed in skills/repo-search/SKILL.md; derived from comprehension
   probe evidence.
@@ -742,55 +781,54 @@ tags:
 title: Atom map for skills/repo-search/SKILL.md
 type: atom-map
 ---
-
 Atoms for `skills/repo-search/SKILL.md`.
 
-| Atom           | Placements                                                                                 | Probes |
-| -------------- | ------------------------------------------------------------------------------------------ | ------ |
-| `r-68917268f3` | Repo Search                                                                                | 1      |
-| `r-2d21336c1a` | Repo Search > 1. Role & Scope                                                              | 1      |
-| `r-402da4359e` | Repo Search > 1. Role & Scope                                                              | 1      |
-| `r-01a4ec0a9f` | Repo Search > 2. Usage                                                                     | 1      |
-| `r-45561a5eed` | Repo Search > 2. Usage                                                                     | 1      |
-| `r-3bbc11fa1d` | Repo Search > 2. Usage                                                                     | 1      |
-| `r-4a25ef611f` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-cba1b5510b` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-7b6f31cc98` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-6a6bf32e46` | Repo Search > 3. Immutable Operational Rules                                               | 2      |
-| `r-f824c28936` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-b98f7d36c3` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-a99d1cb1a1` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-6385934215` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-f12a14aada` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-f640462441` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-5029d51a00` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-b29a450a99` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-704cd7490e` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-f920f46905` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-60dad20ec4` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-d88b642651` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-16e258eca6` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-90a1df3d74` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-39377d41a1` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-f813c531cb` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-eaed68213a` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-338424597a` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-ed011f9601` | Repo Search > 3. Immutable Operational Rules; Repo Search > 3. Immutable Operational Rules | 1      |
-| `r-bbf858bf74` | Repo Search > 3. Immutable Operational Rules                                               | 4      |
-| `r-1ea9591430` | Repo Search > 3. Immutable Operational Rules                                               | 3      |
-| `r-fe5882ef74` | Repo Search > 3. Immutable Operational Rules                                               | 2      |
-| `r-77b52fae58` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-1f049a21cd` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-93513f0b74` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-800ce23a34` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-373315192a` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-8929c7fb97` | Repo Search > 3. Immutable Operational Rules                                               | 1      |
-| `r-f548318a28` | Repo Search > 4. Input & Context Schema                                                    | 2      |
-| `r-a090a46bb5` | Repo Search > 4. Input & Context Schema                                                    | 1      |
-| `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain                                                   | 1      |
-| `r-e8bdcb292b` | Repo Search > 5. Ordered Execution Chain                                                   | 1      |
-| `r-66063421fd` | Repo Search > 6. Output & Completion Contract                                              | 1      |
-| `r-9300262545` | Repo Search > 6. Output & Completion Contract                                              | 3      |
-| `r-85bfd1be83` | Repo Search > 6. Output & Completion Contract                                              | 2      |
-| `r-74b6aeeb1b` | Repo Search > 7. Evaluation Anchors                                                        | 1      |
-| `r-7547a94632` | Repo Search > 7. Evaluation Anchors                                                        | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-68917268f3` | Repo Search | 1 |
+| `r-2d21336c1a` | Repo Search > 1. Role & Scope | 1 |
+| `r-402da4359e` | Repo Search > 1. Role & Scope | 1 |
+| `r-01a4ec0a9f` | Repo Search > 2. Usage | 1 |
+| `r-45561a5eed` | Repo Search > 2. Usage | 1 |
+| `r-3bbc11fa1d` | Repo Search > 2. Usage | 1 |
+| `r-4a25ef611f` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-cba1b5510b` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-7b6f31cc98` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-6a6bf32e46` | Repo Search > 3. Immutable Operational Rules | 2 |
+| `r-f824c28936` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-b98f7d36c3` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-a99d1cb1a1` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-6385934215` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-f12a14aada` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-f640462441` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-5029d51a00` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-b29a450a99` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-704cd7490e` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-f920f46905` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-60dad20ec4` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-d88b642651` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-16e258eca6` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-90a1df3d74` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-39377d41a1` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-f813c531cb` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-93b8e8df24` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-435d0f137d` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-eaed68213a` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-bbf858bf74` | Repo Search > 3. Immutable Operational Rules | 4 |
+| `r-1ea9591430` | Repo Search > 3. Immutable Operational Rules | 3 |
+| `r-fe5882ef74` | Repo Search > 3. Immutable Operational Rules | 2 |
+| `r-77b52fae58` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-1f049a21cd` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-93513f0b74` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-800ce23a34` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-373315192a` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-8929c7fb97` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-f548318a28` | Repo Search > 4. Input & Context Schema | 2 |
+| `r-a090a46bb5` | Repo Search > 4. Input & Context Schema | 1 |
+| `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain | 1 |
+| `r-e8bdcb292b` | Repo Search > 5. Ordered Execution Chain | 1 |
+| `r-66063421fd` | Repo Search > 6. Output & Completion Contract | 1 |
+| `r-9300262545` | Repo Search > 6. Output & Completion Contract | 3 |
+| `r-85bfd1be83` | Repo Search > 6. Output & Completion Contract | 2 |
+| `r-74b6aeeb1b` | Repo Search > 7. Evaluation Anchors | 1 |
+| `r-7547a94632` | Repo Search > 7. Evaluation Anchors | 1 |

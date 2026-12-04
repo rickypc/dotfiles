@@ -127,9 +127,9 @@ bun <agents-root>/scripts/knowledge-base.ts capture "<private-kb-root>" "<kb-sco
 ### Fixed JSON request boundary
 
 For reconciliation request JSON containing backticks, dollar signs, quotes, or newlines, follow the
-four-step procedure in AGENTS.md §8 "String-only JSON boundary". The preferred source method is
-a TypeScript builder script (`bun <builder>.ts > <source>`) that avoids shell interpretation
-entirely. After the source file is ready, run this exact pipe with the literal paths:
+four-step procedure in AGENTS.md §8 "String-only JSON boundary". The preferred source method is a
+TypeScript builder script (`bun <builder>.ts > <source>`) that avoids shell interpretation entirely.
+After the source file is ready, run this exact pipe with the literal paths:
 
 ```text
 cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>
@@ -283,7 +283,37 @@ the private KB. The `discovery` envelope records the local repo-search attempt. 
 deduplicated and ordered by title/description coverage.
 
 For several independent terms use `search-batch` with the private-KB root and one to four distinct
-queries. A missing scope folder yields no local concepts.
+queries. A missing scope folder yields no local concepts. ### Admission, access, and usefulness
+judgment
+
+Admission: capture, import-plan, and reconcile run admission judgment before writing concepts. A
+rejected admission writes no concept or navigation index. Checks cover metadata, non-placeholder
+body, source evidence, and deterministic discoverability. This deterministic structure and
+provenance gate does not establish truth.
+
+OKF Markdown remains the canonical knowledge content. SQLite is an append-only telemetry ledger, not
+a content index. Admission and capture do not create or refresh a persistent content index. A
+missing scope folder yields no local concepts from search or search-batch; only a successful
+new-primary capture creates its directories and navigation indexes.
+
+search, related, search-batch, and read accept an optional --session-id and append access events.
+Ordered search hits preserve the returned rank. Read and injection events carry the exact content
+hash. Searches and reads without a session ID are unattributed. Search query text is capped and
+pattern-redacted.
+
+skill-discovered, skill-loaded, skill-invoked, and injection events carry session and resource
+identifiers. log-event accepts these harness-neutral events plus application, session-outcome,
+user-feedback, and ablation. Read, injection, skill-loaded, skill-invoked, and application events
+carry the exact content hash. Harness adapters record observed lifecycle events through log-event
+without storing raw chat or transcripts. A session-outcome event carries verifier and evidence
+hashes but no resource identity.
+
+Run judge-usefulness after selected sessions complete. Search, read, injection, skill discovery,
+load, or invocation alone do not prove usefulness. Usefulness labels require explicit feedback,
+observed application, verified outcome association, or an evidence-bound ablation. A successful
+outcome is associated with a resource only when an application event exists in the same session; it
+does not prove causality. Missing session events yield unknown; do not infer missing activity. Use
+report to inspect ordered searches and access events for a session.
 
 ## 6. Output & Completion Contract
 

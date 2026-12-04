@@ -485,7 +485,9 @@
       "evals/skills/_catalog/ledger.jsonl",
       "evals/vendor/gemma-4-e2b/ledger.jsonl"
     ],
-    "ownerRuns": ["os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"],
+    "ownerRuns": [
+      "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
+    ],
     "readerManifest": "evals/vendor/gemma-4-e2b/manifest.json",
     "rootAtoms": "evals/atoms/{source-key}.md",
     "rootCases": "evals/cases.jsonl",
@@ -1156,20 +1158,33 @@
         "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json"
       ],
       "artifacts": {
-        "atoms": ["evals/atoms/AGENTS.md"],
+        "atoms": [
+          "evals/atoms/AGENTS.md"
+        ],
         "cases": "evals/cases.jsonl",
-        "comprehension": ["evals/comprehension/AGENTS.json"],
+        "comprehension": [
+          "evals/comprehension/AGENTS.json"
+        ],
         "ledger": "evals/ledger.jsonl",
         "manifestRef": "evals/manifest.json",
-        "receipts": ["evals/receipts/AGENTS.json"],
+        "receipts": [
+          "evals/receipts/AGENTS.json"
+        ],
         "rubricRef": "evals/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
       },
       "directory": "evals/",
       "id": "root",
       "kind": "root-instruction",
-      "requiredLanes": ["contract", "behavior", "comprehension", "atoms"],
-      "sourcePaths": ["AGENTS.md"]
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "atoms"
+      ],
+      "sourcePaths": [
+        "AGENTS.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1210,7 +1225,13 @@
       "directory": "evals/skills/aidp/",
       "id": "skill:aidp",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/aidp/SKILL.md",
         "evals/skills/aidp/rubric.md",
@@ -1261,7 +1282,13 @@
       "directory": "evals/skills/aidx/",
       "id": "skill:aidx",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/aidx/SKILL.md",
         "evals/skills/aidx/rubric.md",
@@ -1303,8 +1330,17 @@
       "directory": "evals/skills/biome-checker/",
       "id": "skill:biome-checker",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/biome-checker/SKILL.md", "evals/skills/biome-checker/rubric.md"]
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
+      "sourcePaths": [
+        "skills/biome-checker/SKILL.md",
+        "evals/skills/biome-checker/rubric.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1345,7 +1381,13 @@
       "directory": "evals/skills/bun-test-generator/",
       "id": "skill:bun-test-generator",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/bun-test-generator/SKILL.md",
         "evals/skills/bun-test-generator/rubric.md",
@@ -1388,7 +1430,13 @@
       "directory": "evals/skills/content-writer/",
       "id": "skill:content-writer",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/content-writer/SKILL.md",
         "evals/skills/content-writer/rubric.md",
@@ -1429,8 +1477,17 @@
       "directory": "evals/skills/frontend-design/",
       "id": "skill:frontend-design",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/frontend-design/SKILL.md", "evals/skills/frontend-design/rubric.md"]
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
+      "sourcePaths": [
+        "skills/frontend-design/SKILL.md",
+        "evals/skills/frontend-design/rubric.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1466,8 +1523,17 @@
       "directory": "evals/skills/knowledge-base/",
       "id": "skill:knowledge-base",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/knowledge-base/SKILL.md", "evals/skills/knowledge-base/rubric.md"]
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
+      "sourcePaths": [
+        "skills/knowledge-base/SKILL.md",
+        "evals/skills/knowledge-base/rubric.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1513,7 +1579,10 @@
         "transaction-contract",
         "atoms"
       ],
-      "sourcePaths": ["skills/md-compress/SKILL.md", "evals/skills/md-compress/rubric.md"]
+      "sourcePaths": [
+        "skills/md-compress/SKILL.md",
+        "evals/skills/md-compress/rubric.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1549,7 +1618,13 @@
       "directory": "evals/skills/playwright-test-generator/",
       "id": "skill:playwright-test-generator",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/playwright-test-generator/SKILL.md",
         "evals/skills/playwright-test-generator/rubric.md"
@@ -1567,7 +1642,10 @@
         "evals/archive/phase-3-eval-retirement/activation-receipts/react.json"
       ],
       "artifacts": {
-        "atoms": ["evals/skills/react/atoms/SKILL.md", "evals/skills/react/atoms/evals-rubric.md"],
+        "atoms": [
+          "evals/skills/react/atoms/SKILL.md",
+          "evals/skills/react/atoms/evals-rubric.md"
+        ],
         "cases": "evals/skills/react/cases.jsonl",
         "comprehension": [
           "evals/skills/react/comprehension/SKILL.json",
@@ -1586,8 +1664,17 @@
       "directory": "evals/skills/react/",
       "id": "skill:react",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/react/SKILL.md", "evals/skills/react/rubric.md"]
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
+      "sourcePaths": [
+        "skills/react/SKILL.md",
+        "evals/skills/react/rubric.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1638,7 +1725,13 @@
       "directory": "evals/skills/repo-search/",
       "id": "skill:repo-search",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/repo-search/SKILL.md",
         "evals/skills/repo-search/rubric.md",
@@ -1681,8 +1774,17 @@
       "directory": "evals/skills/review-changes/",
       "id": "skill:review-changes",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/review-changes/SKILL.md", "evals/skills/review-changes/rubric.md"]
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
+      "sourcePaths": [
+        "skills/review-changes/SKILL.md",
+        "evals/skills/review-changes/rubric.md"
+      ]
     },
     {
       "archivedArtifacts": [
@@ -1746,7 +1848,13 @@
       "directory": "evals/skills/skill-manager/",
       "id": "skill:skill-manager",
       "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "requiredLanes": [
+        "contract",
+        "behavior",
+        "comprehension",
+        "activation",
+        "atoms"
+      ],
       "sourcePaths": [
         "skills/skill-manager/SKILL.md",
         "evals/skills/skill-manager/rubric.md",
@@ -1801,7 +1909,9 @@
         "skill-manager": "evals/skills/skill-manager/trigger-queries.json"
       },
       "kind": "catalog",
-      "requiredLanes": ["activation"],
+      "requiredLanes": [
+        "activation"
+      ],
       "sourcePaths": []
     },
     {
@@ -1907,8 +2017,14 @@
       "directory": "evals/vendor/gemma-4-e2b/",
       "id": "weak-reader",
       "kind": "reader-runtime",
-      "requiredLanes": ["reader-baseline", "reader-candidate", "runtime-provenance"],
-      "sourcePaths": ["scripts/weak-reader/index.ts"]
+      "requiredLanes": [
+        "reader-baseline",
+        "reader-candidate",
+        "runtime-provenance"
+      ],
+      "sourcePaths": [
+        "scripts/weak-reader/index.ts"
+      ]
     },
     {
       "artifacts": {

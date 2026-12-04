@@ -21,6 +21,7 @@ import {
   validateLesson,
   validateOkfMetadata,
 } from '../../../scripts/knowledge-base.js';
+import type { OkfMetadata } from '../../../utils/okf.js';
 
 test('validates KB concept paths and derives subject indexes', () => {
   expect(isKbConceptPath('shared/team/decision.md')).toBeTrue();
@@ -268,6 +269,25 @@ test('requires every OKF metadata field', () => {
       type: 'note',
     }),
   ).toThrow('description');
+  expect(() => validateOkfMetadata({} as unknown as OkfMetadata)).toThrow(
+    'OKF metadata field is required: type',
+  );
+  expect(() =>
+    validateOkfMetadata({
+      description: 'd',
+      tags: 'testing',
+      title: 'x',
+      type: 'note',
+    } as unknown as OkfMetadata),
+  ).toThrow('OKF metadata field is required: tags');
+  expect(() =>
+    validateOkfMetadata({
+      description: 'd',
+      tags: ['  '],
+      title: 'x',
+      type: 'note',
+    }),
+  ).toThrow('OKF metadata field is required: tags');
 });
 
 test('renders and parses OKF concepts, indexes, and observed lessons', () => {
@@ -346,7 +366,7 @@ test('preserves optional OKF metadata and reconciles linked concepts', async () 
     ),
   );
   const fileSystem = {
-    exists: async () => false,
+    exists: async (path: string) => files.has(path),
     mkdir: async () => undefined,
     readFile: async (path: string) => {
       const value = files.get(path);
@@ -375,14 +395,14 @@ test('preserves optional OKF metadata and reconciles linked concepts', async () 
       ],
       operations: [
         {
-          body: 'See [strategy](strategy.md).',
+          body: 'Playwright supports testing. See [strategy](strategy.md).',
           disposition: 'new-primary',
           evidence: 'Validated.',
           metadata,
           relativePath: 'shared/testing/playwright.md',
         },
         {
-          body: 'See [Playwright](playwright.md).',
+          body: 'Strategy organizes testing. See [Playwright](playwright.md).',
           disposition: 'update-existing',
           evidence: 'Validated.',
           metadata: {
@@ -412,14 +432,14 @@ test('preserves optional OKF metadata and reconciles linked concepts', async () 
       ],
       operations: [
         {
-          body: 'See [target](../other/target.md).',
+          body: 'Playwright testing links to [target](../other/target.md).',
           disposition: 'update-existing',
           evidence: 'Validated.',
           metadata,
           relativePath: 'shared/testing/playwright.md',
         },
         {
-          body: 'See [playwright](../testing/playwright.md).',
+          body: 'Strategy supports testing. See [playwright](../testing/playwright.md).',
           disposition: 'new-primary',
           evidence: 'Validated.',
           metadata,

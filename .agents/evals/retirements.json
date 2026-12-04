@@ -9,6 +9,18 @@
       "reason": "Probe retired before baselining: the weak reader answers this layout-presence question from plausibility rather than the document text, so the atom can no longer be probed with signal."
     },
     {
+      "caseId": "atom:r-38a726b3e9",
+      "reason": "Consolidated the duplicated final-gate fallback text while preserving the .agents-over-project precedence and the absent-finalGate case in one ordered list."
+    },
+    {
+      "caseId": "atom:r-7a5b262ccf",
+      "reason": "Merged the both-roots-defined condition into the .agents fallback rule so the precedence case remains explicit without a duplicate nested list."
+    },
+    {
+      "caseId": "atom:r-1a6ce67ed9",
+      "reason": "Reworded the finalGate entry as an explicit command-use condition while consolidating the duplicated gate list; selection order is preserved."
+    },
+    {
       "caseId": "atom:r-65cf241329",
       "reason": "Probe retired before baselining: the weak reader answers this layout-presence question from plausibility rather than the document text, so the atom can no longer be probed with signal."
     },
@@ -123,6 +135,10 @@
     {
       "caseId": "atom:r-19a731d465",
       "reason": "Retired by the committed compression delta; the rule's content survives in the replacement sentence recorded by the same commit."
+    },
+    {
+      "caseId": "atom:r-1403d0251d",
+      "reason": "State the precedence as three direct conditions without dropping the closeout rule."
     }
   ],
   "schemaVersion": 1

@@ -1,0 +1,20 @@
+{
+  "retirements": [
+    {
+      "caseId": "atom:r-888c28c3b9",
+      "reason": "The rubric's incorrect CLI-primary transport claim was corrected to the live MCP-stdio-primary contract, and its comprehension probe now tests the corrected route order."
+    },
+    {
+      "caseId": "atom:r-338424597a",
+      "reason": "The query-pipeline no-repeat clause duplicated the canonical Wrapper-only instruction, so the repeated placement was removed while the single governing rule remains."
+    },
+    {
+      "caseId": "atom:r-ed011f9601",
+      "reason": "The one-token freshness wording was superseded by the general index-snapshot rule for every indexed path or symbol, now covered by train-34."
+    },
+    {
+      "caseId": "atom:r-bf46da49ee",
+      "reason": "The freshness rule was rephrased as a direct instruction so it matches the contract assertion while retaining the same generic index-snapshot behavior."
+    }
+  ]
+}

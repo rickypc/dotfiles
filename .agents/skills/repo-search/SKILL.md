@@ -83,10 +83,10 @@ in [usage-patterns.md](references/usage-patterns.md).
   unavailability - and stays inside the envelope's transport receipt.
 - **Wrapper-only:** Never invoke the underlying engine directly, including the backend CLI or a
   hand-spawned MCP server. Do not use `find`, `rg`, `grep`, shell globs, or ad-hoc reads as a
-  caller-side substitute for the wrapper. Use snippets and ranges already returned by `search`.
-  When more context is needed, call `/repo-search read <approved-root>
-  <absolute-file[:start-end]|qualified-symbol>`. In short, never use direct file reads or globs. Do
-  not repeat a search or read for the same returned range.
+  caller-side substitute for the wrapper. Use snippets and ranges already returned by `search`. When
+  more context is needed, call
+  `/repo-search read <approved-root> <absolute-file[:start-end]|qualified-symbol>`. In short, never
+  use direct file reads or globs. Do not repeat a search or read for the same returned range.
 - **Approved root:** The approved root is explicit and never inferred, and every file target must
   stay under it.
 - **Multi-repository coverage:** When a request names or links to a bounded set of repositories,
@@ -104,22 +104,24 @@ in [usage-patterns.md](references/usage-patterns.md).
   caveat and answer with the local fallback. `read` creates an index only when no matching index
   exists. `inspect` requires a ready matching index; otherwise it returns an error receipt without
   indexing. When a symbol `read` creates an index, run `re-check status` and
-  `retry the requested read once`.
+  `retry the requested read once`. Treat every indexed path or symbol result as a candidate from the
+  index snapshot, not proof of current working-tree contents. When an answer depends on current file
+  contents, verify the relevant range with a bounded working-tree read and report any
+  index-freshness caveat.
 - **Query pipeline:** One-token queries make one `search_code` call with `mode: "full"`. The request
   is `search_code --mode full --pattern <pattern> --project <project>` (generic form:
   `search_code --mode full --pattern <query> --project <project>`), with the default 10-line
   excerpt. The full-mode payload differs from compact rows; preserve it in `results[].detail` and
   extract returned file, line range, and snippet there, even when `results[].location` is null.
-  Report the snippet with any stale-index caveat. Do not repeat a search or read for the same
-  returned range. Use `read` only for more lines or current working-tree context. Multi-token
-  queries run graph search first and accept identity fields only (`name`, `qualified_name`,
-  `file_path`, `path`). If none remain, compact code search runs and merges its results with the
-  directory cluster. Trace connections when two symbols are named. Use staged fallback only when
-  indexed discovery finds nothing. It runs whole- query literal slots (case-sensitive, then
-  insensitive), stopping at the first exact match; then unique lowercase tokens of three or more
-  characters, sub-3-character tokens only when earlier slots return zero results, then file names.
-  Tag each answered slot in `results[].slot` and receipts as `rg-token:<keyword>`; never repeat a
-  listed attempt.
+  Report the snippet with any stale-index caveat. Use `read` only for more lines or current
+  working-tree context. Multi-token queries run graph search first and accept identity fields only
+  (`name`, `qualified_name`, `file_path`, `path`). If none remain, compact code search runs and
+  merges its results with the directory cluster. Trace connections when two symbols are named. Use
+  staged fallback only when indexed discovery finds nothing. It runs whole- query literal slots
+  (case-sensitive, then insensitive), stopping at the first exact match; then unique lowercase
+  tokens of three or more characters, sub-3-character tokens only when earlier slots return zero
+  results, then file names. Tag each answered slot in `results[].slot` and receipts as
+  `rg-token:<keyword>`; never repeat a listed attempt.
 - **Fallback sweep scope and budgets:** The default staged sweep keeps `--hidden`, respects ignore
   files, and excludes `coverage/`, `dist/`, and `build/` alongside `.git/` and `node_modules/`; the
   `--raw` search flag restores the unfiltered ignore-transparent sweep when a truly unfiltered
@@ -132,7 +134,8 @@ in [usage-patterns.md](references/usage-patterns.md).
   [binary router](references/binary-router.md) owns its eighteen route rows and check-then-install
   steps for missing tools. Its extraction must work on a copy in the operating-system temporary
   directory without creating ephemeral project indexes. It also owns receipt strategies:
-  `binary-gate:classify`, `binary-tool-check`, `binary-tool-install`, and `binary-route:*`. The
+  `binary-gate:classify`, `binary-tool-check`, `binary-tool-install`, and `binary-route:*`. An
+  attempt to install a missing routed tool uses the `binary-tool-install` receipt strategy. The
   website and running-app rows fire only on an explicitly provided target. Probe backend transports;
   never hand-run the `codebase-memory-mcp` binary.
 
@@ -223,7 +226,8 @@ request -> enumerate approved root(s) when a bounded set is named
   one fragment, snippet, or binary receipt; an inspect returns one receipt per declared read.
 - **Boundary:** A guessed root, a repeated attempt, a direct backend invocation, an unredacted
   storage path, a denial read as emptiness, or an answer without the envelope is a stop, not a
-  result.
+  result. A no-transport envelope with a caveat is still a result; only an answer without an
+  envelope is a stop.
 - **Challenge:** With no matching index the search still answers from the staged fallback,
   hidden-file-aware and without an index; with no transport at all the envelope says so in
   `reliability.caveats` instead of failing silently.

@@ -601,12 +601,12 @@ test('run handles capture command', async () => {
       '/kb',
       'shared/team/test.md',
       JSON.stringify({
-        description: 'D',
+        description: 'Reusable approach for team workflows.',
         tags: ['t'],
-        title: 'T',
+        title: 'Reusable approach',
         type: 'note',
       }),
-      'body',
+      'Reusable approach notes explain team workflows.',
       'evidence',
     ],
     write,
@@ -939,10 +939,15 @@ test('reconcileConcepts validates and reconciles', async () => {
     links: [],
     operations: [
       {
-        body: 'body',
+        body: 'Reusable approach notes explain team workflows.',
         disposition: 'new-primary' as const,
         evidence: 'evidence',
-        metadata: { description: 'D', tags: ['t'], title: 'T', type: 'note' },
+        metadata: {
+          description: 'Reusable approach for team workflows.',
+          tags: ['t'],
+          title: 'Reusable approach',
+          type: 'note',
+        },
         relativePath: 'shared/team/test.md',
       },
     ],

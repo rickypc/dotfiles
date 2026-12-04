@@ -1,6 +1,7 @@
 {
   "baseline": {
     "trainPassed": [
+      "train-01",
       "train-02",
       "train-03",
       "train-04",
@@ -18,7 +19,7 @@
     ],
     "validationPassed": 9
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/repo-search/references/binary-router.md",
   "documentSha256": "ee93f2df0561e82a8d9cb1c7e8ff4443f5c0ecb3cb828334163e6ea087cbfd46",
   "fingerprint": {
@@ -49,9 +50,9 @@
     "validationPassed": 9,
     "validationTotal": 10
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "f6e5a949a73998b7f17f19801c56979235854551bf61ce895565c19d50a623e7",
+  "selfSha256": "464c214b51845f72befdf43fb14d2b73fc8f28ef545fde744fe36df361c9e0dd",
   "setPath": "evals/skills/repo-search/comprehension/references-binary-router.json",
-  "setSha256": "4c5c23de4b724a45bd0be9ff536c4bbf8ad74dd92b8959492a97a92c497bb5d0"
+  "setSha256": "aa92f0064aa0a11c983a238b3637e2f40b1afddedaa04e9280691fe9df555007"
 }

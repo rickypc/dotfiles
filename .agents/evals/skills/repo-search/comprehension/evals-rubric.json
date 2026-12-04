@@ -2,10 +2,10 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "the script-owned transport probe with the CLI transport as the default route and the MCP stdio transport opt-in via REPO_SEARCH_TRANSPORT_FORCE=mcp",
-      "expected": "B",
+      "evidence": "MCP stdio is primary (SDK, then built-in), CLI is second, and staged fallback is last",
+      "expected": "A",
       "id": "train-01",
-      "query": "According to the rubric, which transport is the default route in the script-owned transport probe?\nA) MCP stdio, with the CLI as the fallback\nB) The CLI transport, with MCP stdio opt-in via REPO_SEARCH_TRANSPORT_FORCE=mcp\nC) Whichever transport the caller prefers\nD) Only the staged local search, with no transports",
+      "query": "According to the rubric, what is the script-owned route order?\nA) MCP stdio is primary (SDK, then built-in), CLI is second, and staged fallback is last\nB) CLI is primary, MCP stdio is opt-in, and staged fallback is last\nC) The caller chooses between MCP stdio and CLI, with no staged fallback\nD) Staged fallback is primary, followed by CLI and then MCP stdio",
       "split": "train"
     },
     {

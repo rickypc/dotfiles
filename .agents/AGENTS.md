@@ -606,10 +606,10 @@ After the complete implementation batch:
 
 Pick the final gate in this order:
 
-1. The `finalGate` string in the project's `aidx.json`, when that file sets one.
-2. Otherwise the `bun run test` of `.agents` - with no `finalGate` set in `aidx.json` and both roots
-   defining `bun run test`, this `.agents` gate is the final gate.
-3. Otherwise the `bun run test` of the project root.
+1. If the project's `aidx.json` sets `finalGate`, use that command.
+2. Otherwise, if `.agents` defines `bun run test`, use that as the final gate. When both roots
+   define `bun run test` and `finalGate` is absent, the `.agents` test is final.
+3. Otherwise, use the project-root `bun run test`.
 
 A project root `bun run test` is not the gate while `.agents` defines one. All required checks in
 the selected gate must pass; a matrix score, unit subset, coverage result, intention, or partial

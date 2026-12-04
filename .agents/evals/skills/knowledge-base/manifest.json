@@ -111,7 +111,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "adb270b7884a8b2f76b207dfcbb403ef60d1d4b82eeabbe9c42a5a2f37d49c8f",
-    "casesSha256": "7b8a2e47e8a0e4b4d1615d74fbc5faac61cd481388d4ae06f78a08f3c44c8701",
+    "casesSha256": "fd30deab33391b060a6642e6ab316062945b141f19bc46486507043381bc2bb2",
     "sourceRubricSha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c"
   },
   "inventory": {
@@ -122,14 +122,20 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:knowledge-base",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/knowledge-base/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/knowledge-base/rubric.md",
   "sources": [
     {
-      "sha256": "5e27ce5700a4ad72915f07cf7e217f076104454fdf8da27f77cafcf95a1ca242",
+      "sha256": "43d7e22378f901b9f60a6d0953c8f74fbd6f6feea480deb1840f5df118c1d22f",
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {

@@ -65,7 +65,7 @@
     "cases": "evals/skills/repo-search/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 50,
+        "queryCount": 51,
         "queryIds": [
           "train-28",
           "train-29",
@@ -116,6 +116,7 @@
           "holdout-SKILL-02",
           "train-32",
           "train-33",
+          "train-34",
           "pool-repo-search-01"
         ],
         "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
@@ -265,29 +266,35 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b",
-    "casesSha256": "03d6845be097c95cfce0d3250fa76d19f677e727e45ced09647625d9aab66d47",
-    "sourceRubricSha256": "911c3ce92dcecbcf117af1f241c5e490806363815bfa345cabb60f70bd7d4c52"
+    "casesSha256": "0636d946f475611d67b170875289e7243f66f0d7112d918d8a56894baaa99799",
+    "sourceRubricSha256": "b6825e2fcf480088d241a227446877099da27367622071272cbc69c5cf9ef9e7"
   },
   "inventory": {
     "activationQueries": 62,
     "behaviorCases": 3,
-    "comprehensionQueries": 114,
-    "contractCases": 47
+    "comprehensionQueries": 115,
+    "contractCases": 50
   },
   "manifestVersion": 1,
   "ownerId": "skill:repo-search",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/repo-search/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/repo-search/rubric.md",
   "sources": [
     {
-      "sha256": "c1e65ffc5510dbd08f6c6bd14896a9d40488081b73c8fd8820ab30f9b96e65c9",
+      "sha256": "8ba602ba6d12f68ecd319f55c431ad4fb5bb2b03a927408c6f3571d0ca248a22",
       "sourcePath": "skills/repo-search/SKILL.md"
     },
     {
-      "sha256": "911c3ce92dcecbcf117af1f241c5e490806363815bfa345cabb60f70bd7d4c52",
+      "sha256": "b6825e2fcf480088d241a227446877099da27367622071272cbc69c5cf9ef9e7",
       "sourcePath": "evals/skills/repo-search/rubric.md"
     },
     {

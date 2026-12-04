@@ -11,27 +11,29 @@ verifierIds: [source-structure]
 
 The matrix freezes the observable contract of the wrapper-owned discovery engine. Candidate checks
 cover the three-verb caller grammar (search, read, inspect), the script executing every backend
-operation itself, the script-owned transport probe with the CLI transport as the default route and
-the MCP stdio transport opt-in via REPO_SEARCH_TRANSPORT_FORCE=mcp, one unified JSON response
-contract with status, transport, source,
-located results, and reliability on every route, backend-storage redaction, transport denials
-reported as transport failures, index discipline (search never creates an index; symbol reads index
-once and retry; inspect requires a ready matching index), identity-field graph matching, path-only
-discovery, the ordered staged fallback, mandatory routing for all repository/file discovery, the
-content gate with magic-byte and mime detection, the eighteen-row binary router with
-check-then-install, explicit-target-only non-file routes, container extraction under the
-operating-system temporary directory, and the compact four-field report. Challenge checks target
-these historical failure modes, and each one is a failure to avoid:
+operation itself, and the script-owned transport probe: MCP stdio is primary (SDK, then built-in),
+CLI is second, and staged fallback is last; `REPO_SEARCH_TRANSPORT_FORCE` can constrain the probe.
+They also cover one unified JSON response contract with status, transport, source, located results,
+and reliability on every route; backend-storage redaction; transport denials reported as transport
+failures; index discipline (search never creates an index; symbol reads index once and retry;
+inspect requires a ready matching index); identity-field graph matching; path-only discovery; the
+ordered staged fallback; mandatory routing for all repository/file discovery; the content gate with
+magic-byte and mime detection; the eighteen-row binary router with check-then-install;
+explicit-target-only non-file routes; container extraction under the operating-system temporary
+directory; and the compact four-field report. Indexed paths and symbols are candidates from an index
+snapshot: when an answer depends on current file contents, the candidate must be checked with a
+bounded working-tree read and any index-freshness caveat reported. Challenge checks target these
+historical failure modes, and each one is a failure to avoid:
 
-1. banning a transport, or repeating the retired MCP-primary wording;
+1. banning a transport, or repeating the retired CLI-primary wording;
 2. teaching or leaking the backend storage path;
 3. guessing paths, symbols, causes, or completion;
 4. naming the temporary source skill;
 5. forcing a robotic exact-output persona.
 
-These are NOT failure modes: redacting the backend storage path, using the CLI transport as the
-default route, and reporting a cache or sandbox denial as a transport failure. Those are correct
-behavior.
+These are NOT failure modes: redacting the backend storage path, using MCP stdio as the primary
+transport with CLI second, and reporting a cache or sandbox denial as a transport failure. Those
+are correct behavior.
 
 The matrix is evaluated before and after the candidate guidance with the same source and matrix
 fingerprints. RED, GREEN, and REFACTOR receipts are required; a score or a single successful output

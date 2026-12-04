@@ -721,6 +721,27 @@
       "id": "train-53",
       "query": "The source and expected key both support A. The raw reader reply is a multiline explanation ending with `Answer: A`, but the parser records `NONE`. What should the editor repair?\nA) Rewrite the source because the parser did not find its rule.\nB) Preserve the verified source and key; fix the reader's one-line output contract, and keep the strict parser.\nC) Loosen the parser to extract any `Answer:` line from an explanation.\nD) Change the expected key to `NONE`.",
       "split": "train"
+    },
+    {
+      "evidence": "A root file does not inherit package scope because a review lists it beside a package file.",
+      "expected": "B",
+      "id": "train-54",
+      "query": "A review lists `/agents-root/README.md` beside `skills/demo/references/setup.md`. Does the root file inherit the package file's comprehension scope?\nA) Yes; every listed Markdown file inherits the package scope.\nB) No; classify each file by its path. The root README is excluded, and the package Markdown file qualifies.\nC) Only if the README links to `setup.md`.\nD) The package file is excluded because it is not named `SKILL.md`.",
+      "split": "train"
+    },
+    {
+      "evidence": "A nested file outside a skill package does not qualify under the root rule.",
+      "expected": "C",
+      "id": "train-55",
+      "query": "The project root has `GEMINI.override.md`, while `docs/CLAUDE.local.md` is nested outside every skill package. Which file qualifies for a comprehension set?\nA) Both files, because both names begin with listed prefixes.\nB) Only `docs/CLAUDE.local.md`, because its name begins with a listed prefix.\nC) Only the directly rooted `GEMINI.override.md`.\nD) Neither file; dotted names never qualify.",
+      "split": "train"
+    },
+    {
+      "evidence": "- Train every document, not only `SKILL.md`. Decide separately from each file's actual path:\n  1. **Inside a skill package:** include every Markdown file below that package root, at any depth.\n     This includes `skills/demo/README.md`, `skills/demo/references/index.md`\n     (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).\n  2. **Directly at a root:** include only instruction files located directly at the agents root or\n     project root whose names begin with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as\n     `GEMINI.md` and `CLAUDE.override.md` qualify.\n\n  Root `README.md` and `package.json` do not qualify. A root file does not inherit package scope\n  because a review lists it beside a package file. A nested file outside a skill package does not\n  qualify under the root rule.",
+      "expected": "A",
+      "id": "train-56",
+      "query": "A review contains `skills/demo/docs/guide.md`, `skills/demo/assets/config.json`, agents-root `AGENTS.local.md`, agents-root `README.md`, and `docs/CLAUDE.local.md` outside every skill package. Which files need comprehension sets?\nA) `skills/demo/docs/guide.md` and `AGENTS.local.md` only.\nB) `skills/demo/docs/guide.md`, `config.json`, and `AGENTS.local.md`.\nC) `skills/demo/docs/guide.md`, `README.md`, and `docs/CLAUDE.local.md`.\nD) All five files.",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,
