@@ -203,6 +203,26 @@ const makeHarness = (
   return { deps, downloads, files, logs, renames, symlinks, writes };
 };
 
+const failure = {
+  expected: 'A',
+  given: 'B',
+  id: 'train-01',
+  query: 'Q?\nA) one\nB) two',
+  rawReply: 'Answer: B',
+};
+const failuresJson = JSON.stringify([failure, { ...failure, id: 'train-02' }]);
+const suggestDeps = (model: ModelHandle) => {
+  const harness = makeHarness({ model });
+  const deps = {
+    ...harness.deps,
+    readText: mock(async (target: string) =>
+      target.endsWith('failures.json') ? failuresJson : BUNDLE,
+    ),
+  };
+  return { deps, harness };
+};
+const args = ['suggest', '/in/bundle.json', '/in/failures.json', '/out/suggestions.jsonl'];
+
 describe('usage and cache root', () => {
   test('usage names both paths and every failure reason', () => {
     const text = usage();
@@ -849,26 +869,6 @@ describe('router bundles', () => {
 });
 
 describe('suggest mode', () => {
-  const failure = {
-    expected: 'A',
-    given: 'B',
-    id: 'train-01',
-    query: 'Q?\nA) one\nB) two',
-    rawReply: 'Answer: B',
-  };
-  const failuresJson = JSON.stringify([failure, { ...failure, id: 'train-02' }]);
-  const suggestDeps = (model: ModelHandle) => {
-    const harness = makeHarness({ model });
-    const deps = {
-      ...harness.deps,
-      readText: mock(async (target: string) =>
-        target.endsWith('failures.json') ? failuresJson : BUNDLE,
-      ),
-    };
-    return { deps, harness };
-  };
-  const args = ['suggest', '/in/bundle.json', '/in/failures.json', '/out/suggestions.jsonl'];
-
   test('writes valid suggestions and source-check warnings using the long token limit', async () => {
     const diagnosis = [
       'Issue: reader',
@@ -878,6 +878,7 @@ describe('suggest mode', () => {
       'Reader answer: B',
       'Repair: none',
       'Check: true',
+      'Rewrite: none',
     ].join('\n');
     const generate = mock((_messages: readonly ChatMessage[], _options: { maxNewTokens: number }) =>
       (async function* () {
@@ -907,34 +908,19 @@ describe('suggest mode', () => {
       ...fakeModel(['A']),
       generate: mock(() =>
         (async function* () {
-          yield { text: 'not a seven-field diagnosis' };
+          yield { text: 'not an eight-field diagnosis' };
         })(),
       ),
     });
     expect(await run(args, invalid.deps)).toBe(EXIT_CODES.answered);
     const rejected =
-      'Rejected weak-reader diagnosis: the diagnosis does not have seven fields. '
+      'Rejected weak-reader diagnosis: the diagnosis does not have eight fields. '
       + 'Inspect the saved question, raw reply, expected label, and source; '
       + 'do not edit from this diagnosis.';
     expect(invalid.harness.writes.get('/out/suggestions.jsonl')).toBe(
       ['train-01', 'train-02'].map((id) => JSON.stringify({ id, suggestion: rejected })).join('\n')
         + '\n',
     );
-  });
-
-  test('releases the model and writes nothing when generation fails', async () => {
-    const dispose = mock();
-    const { deps, harness } = suggestDeps({
-      ...fakeModel(['A']),
-      dispose,
-      generate: () => {
-        throw new Error('boom');
-      },
-    });
-
-    await expect(run(args, deps)).rejects.toThrow('boom');
-    expect(dispose).toHaveBeenCalledTimes(1);
-    expect(harness.writes.has('/out/suggestions.jsonl')).toBe(false);
   });
 
   test.each([
@@ -973,6 +959,23 @@ describe('suggest mode', () => {
   test('usage documents the suggest route and the document-too-long code', () => {
     expect(usage()).toContain('weak-reader/index.ts suggest');
     expect(usage()).toContain('too-long');
+  });
+});
+
+describe('suggest mode failure handling', () => {
+  test('releases the model and writes nothing when generation fails', async () => {
+    const dispose = mock();
+    const { deps, harness } = suggestDeps({
+      ...fakeModel(['A']),
+      dispose,
+      generate: () => {
+        throw new Error('boom');
+      },
+    });
+
+    await expect(run(args, deps)).rejects.toThrow('boom');
+    expect(dispose).toHaveBeenCalledTimes(1);
+    expect(harness.writes.has('/out/suggestions.jsonl')).toBe(false);
   });
 });
 

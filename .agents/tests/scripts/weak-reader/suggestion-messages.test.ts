@@ -26,6 +26,7 @@ const validDiagnosis = (changes: Partial<Record<string, string>> = {}): string =
     'Reader answer: B',
     'Repair: none',
     'Check: true',
+    'Rewrite: none',
   ]
     .map((line) => {
       const separator = line.indexOf(':');
@@ -42,7 +43,8 @@ test('document diagnostics compare the derived choice with the original reply', 
   expect(system?.content).toContain('Do not use answer-key or score fields');
   expect(system?.content).toContain('Check that the derived letter maps to the exact option text');
   expect(system?.content).toContain(
-    'Keep Issue, Rule, Derived answer, Option text, Reader answer, Repair, and Check consistent',
+    'Keep Issue, Rule, Derived answer, Option text, Reader answer, Repair, Check, '
+      + 'and Rewrite consistent',
   );
   expect(user?.content).toContain('Recorded selection: B.');
   expect(user?.content).toContain('Original reader reply: "Answer: B".');
@@ -51,7 +53,7 @@ test('document diagnostics compare the derived choice with the original reply', 
   expect(user?.content).toContain(
     'derived letter and exact option text with the original Answer line',
   );
-  expect(user?.content).toContain('Return exactly seven lines, in this order');
+  expect(user?.content).toContain('Return exactly eight lines, in this order');
   expect(user?.content).toContain('Issue: <reader|');
   expect(user?.content).toContain('|blocked>');
   expect(user?.content).toContain('Derived answer: <one option label A-F or NONE>');
@@ -89,7 +91,7 @@ test('accepts a consistent reader diagnosis and rejects label-option conflicts',
 test('rejects stale, malformed, and unsupported diagnosis evidence', () => {
   const valid = validDiagnosis();
   expect(validateDocumentSuggestion('Issue: reader', 'source rule', failure)).toMatchObject({
-    reason: 'the diagnosis does not have seven fields',
+    reason: 'the diagnosis does not have eight fields',
     status: 'rejected',
   });
   expect(
@@ -167,6 +169,7 @@ test('accepts a source-faithful wording diagnosis and rejects false reader diagn
   const wording = validDiagnosis({
     Issue: 'wording',
     Repair: 'Clarify the route-specific list.',
+    Rewrite: 'Clarify the route-specific list.',
   });
   expect(validateDocumentSuggestion(wording, 'source rule', failure)).toEqual({
     status: 'accepted',
@@ -182,6 +185,117 @@ test('accepts a source-faithful wording diagnosis and rejects false reader diagn
     reason: 'a reader diagnosis must identify a mismatch and give no source edit',
     status: 'rejected',
   });
+});
+
+test('accepts wording and placement diagnoses that carry the exact Rewrite text', () => {
+  const wording = [
+    'Issue: wording',
+    'Rule: source rule',
+    'Derived answer: A',
+    'Option text: one',
+    'Reader answer: B',
+    'Repair: Clarify the route-specific list.',
+    'Check: true',
+    'Rewrite: Clarify the route-specific list.',
+  ].join('\n');
+
+  expect(validateDocumentSuggestion(wording, 'source rule', failure)).toEqual({
+    status: 'accepted',
+    suggestion: wording,
+  });
+
+  const placement = [
+    'Issue: placement',
+    'Rule: source rule',
+    'Derived answer: A',
+    'Option text: one',
+    'Reader answer: B',
+    'Repair: Move the governing rule beside option B.',
+    'Check: true',
+    'Rewrite: Move the governing rule beside option B.',
+  ].join('\n');
+
+  expect(validateDocumentSuggestion(placement, 'source rule', failure)).toEqual({
+    status: 'accepted',
+    suggestion: placement,
+  });
+});
+
+test('rejects source-edit diagnoses without an exact Rewrite text', () => {
+  const sourceEdit = {
+    Issue: 'wording',
+    Repair: 'Clarify the route-specific list.',
+  };
+  expect(
+    validateDocumentSuggestion(
+      validDiagnosis({ ...sourceEdit, Rewrite: 'none' }),
+      'source rule',
+      failure,
+    ),
+  ).toMatchObject({
+    reason: 'a wording or placement diagnosis must give the exact Rewrite text',
+    status: 'rejected',
+  });
+  expect(
+    validateDocumentSuggestion(
+      validDiagnosis({ ...sourceEdit, Rewrite: 'None' }),
+      'source rule',
+      failure,
+    ),
+  ).toMatchObject({
+    reason: 'a wording or placement diagnosis must give the exact Rewrite text',
+    status: 'rejected',
+  });
+});
+
+test('requires Rewrite none for reader and blocked diagnoses', () => {
+  expect(
+    validateDocumentSuggestion(
+      validDiagnosis({ Rewrite: 'Rewrite the governing rule.' }),
+      'source rule',
+      failure,
+    ),
+  ).toMatchObject({
+    reason: 'a reader or blocked diagnosis must carry Rewrite none',
+    status: 'rejected',
+  });
+  const blocked = validDiagnosis({
+    Check: 'false',
+    'Derived answer': 'NONE',
+    Issue: 'blocked',
+    'Option text': 'NONE',
+    Repair: 'none',
+    Rewrite: 'Rewrite the governing rule.',
+  });
+  expect(validateDocumentSuggestion(blocked, 'source rule', failure)).toMatchObject({
+    reason: 'a reader or blocked diagnosis must carry Rewrite none',
+    status: 'rejected',
+  });
+});
+
+test('rejects a malformed Rewrite field', () => {
+  expect(
+    validateDocumentSuggestion(
+      validDiagnosis().replace('Rewrite: none', 'Rewrite none'),
+      'source rule',
+      failure,
+    ),
+  ).toMatchObject({
+    reason: 'the diagnosis fields are malformed or out of order',
+    status: 'rejected',
+  });
+});
+
+test('suggest instructions and prompt ask for the exact Rewrite text', () => {
+  const [system, user] = suggestionMessages('DOC TEXT', failure);
+
+  expect(system?.content).toContain(
+    'Rewrite gives the exact text you would write for the affected rule',
+  );
+  expect(user?.content).toContain('Return exactly eight lines, in this order');
+  expect(user?.content).toContain(
+    'Rewrite: <the exact text you would write for the affected rule; none for reader or blocked>',
+  );
 });
 
 test('blind router selection never receives the recorded route or raw reply', () => {

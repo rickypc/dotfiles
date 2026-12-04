@@ -333,7 +333,7 @@
         "sourcePath": "skills/skill-manager/references/skill-template.md"
       },
       {
-        "queryCount": 61,
+        "queryCount": 67,
         "queryIds": [
           "train-20",
           "train-01",
@@ -395,7 +395,13 @@
           "pool-train-protocol-03",
           "pool-train-protocol-04",
           "pool-train-protocol-05",
-          "pool-train-protocol-06"
+          "pool-train-protocol-06",
+          "pool-train-protocol-07",
+          "pool-train-protocol-08",
+          "pool-train-protocol-09",
+          "pool-train-protocol-10",
+          "pool-train-protocol-11",
+          "pool-train-protocol-12"
         ],
         "setPath": "evals/skills/skill-manager/comprehension/references-train-protocol.json",
         "sourcePath": "skills/skill-manager/references/train-protocol.md"
@@ -458,7 +464,7 @@
   "inventory": {
     "activationQueries": 62,
     "behaviorCases": 3,
-    "comprehensionQueries": 258,
+    "comprehensionQueries": 278,
     "contractCases": 55
   },
   "manifestVersion": 1,
@@ -504,7 +510,7 @@
       "sourcePath": "skills/skill-manager/references/skill-template.md"
     },
     {
-      "sha256": "2f264a9670b09267510fb86ee946f73588215a99411bf7440faaf6ab3db54012",
+      "sha256": "2ec1f78fd2eb49883ddb2ca7fee88bad752413ff574ac9bd0df60b8e43b57770",
       "sourcePath": "skills/skill-manager/references/train-protocol.md"
     }
   ]

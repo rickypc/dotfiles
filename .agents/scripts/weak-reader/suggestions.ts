@@ -18,10 +18,12 @@ export const SUGGEST_INSTRUCTIONS =
   + 'supported answer before comparing it with the recorded selection. Check that the derived letter '
   + 'maps to the exact option text and that the quoted rule appears verbatim in the source. Quote the '
   + 'complete relevant clause when needed; there is no word-count limit. Keep Issue, '
-  + 'Rule, Derived answer, Option text, Reader answer, Repair, and Check consistent. A reader diagnosis '
-  + 'must name the wrong recorded selection and give no source edit. If the source, option, and reply '
-  + 'cannot be reconciled, use Issue blocked, Check false, and Repair none. Do not invent facts or '
-  + 'copy the full source document.';
+  + 'Rule, Derived answer, Option text, Reader answer, Repair, Check, and Rewrite consistent. A '
+  + 'reader diagnosis must name the wrong recorded selection and give no source edit. For Issue '
+  + 'wording or placement, Rewrite gives the exact text you would write for the affected rule; for '
+  + 'Issue reader or blocked, Rewrite must be none. If the source, option, and reply cannot be '
+  + 'reconciled, use Issue blocked, Check false, and Repair none. Do not invent facts or copy the '
+  + 'full source document.';
 type ParsedDocumentSuggestion =
   | { readonly status: 'parsed'; readonly values: ReadonlyMap<string, string> }
   | { readonly reason: string; readonly status: 'rejected' };
@@ -57,10 +59,11 @@ const parseDocumentSuggestion = (reply: string): ParsedDocumentSuggestion => {
     'Reader answer',
     'Repair',
     'Check',
+    'Rewrite',
   ] as const;
   const lines = reply.trim().replace(/\r\n/gu, '\n').split('\n');
   if (lines.length !== fields.length) {
-    return { reason: 'the diagnosis does not have seven fields', status: 'rejected' };
+    return { reason: 'the diagnosis does not have eight fields', status: 'rejected' };
   }
   const values = new Map<string, string>();
   for (const [index, field] of fields.entries()) {
@@ -125,17 +128,21 @@ const rejectDocumentSuggestion = (reason: string): DocumentSuggestionValidation 
   status: 'rejected',
 });
 
-const validateBlockedSuggestion = (
-  reply: string,
-  check: string,
-  repair: string,
-): DocumentSuggestionValidation =>
-  check === 'false' && repair.toLowerCase() === 'none'
-    ? { status: 'accepted', suggestion: reply.trim() }
-    : rejectDocumentSuggestion('a blocked diagnosis must have Check false and Repair none');
+const rewriteProblemForSourceEdit = (rewrite: string): string | undefined =>
+  rewrite.toLowerCase() !== 'none'
+    ? undefined
+    : 'a wording or placement diagnosis must give the exact Rewrite text';
 
-const classificationProblemOf = (
-  reply: string,
+const rewriteProblemOf = (issue: string, rewrite: string): string | undefined => {
+  if (issue === 'reader' || issue === 'blocked') {
+    return rewrite.toLowerCase() === 'none'
+      ? undefined
+      : 'a reader or blocked diagnosis must carry Rewrite none';
+  }
+  return rewriteProblemForSourceEdit(rewrite);
+};
+
+const sourceEditProblemOf = (
   values: ReadonlyMap<string, string>,
   failure: DocumentSuggestionFailure,
 ): DocumentSuggestionValidation | undefined => {
@@ -144,9 +151,6 @@ const classificationProblemOf = (
   const reader = values.get('Reader answer') ?? '';
   const repair = values.get('Repair') ?? '';
   const check = values.get('Check') ?? '';
-  if (issue === 'blocked') {
-    return validateBlockedSuggestion(reply, check, repair);
-  }
   if (derived !== failure.expected || check !== 'true') {
     return rejectDocumentSuggestion(
       'the source-supported answer does not match the expected label',
@@ -157,7 +161,44 @@ const classificationProblemOf = (
       'a reader diagnosis must identify a mismatch and give no source edit',
     );
   }
-  return undefined;
+  const rewriteProblem = rewriteProblemOf(issue, values.get('Rewrite') ?? '');
+  return rewriteProblem ? rejectDocumentSuggestion(rewriteProblem) : undefined;
+};
+
+const validateBlockedSuggestion = (
+  reply: string,
+  check: string,
+  repair: string,
+): DocumentSuggestionValidation =>
+  check === 'false' && repair.toLowerCase() === 'none'
+    ? { status: 'accepted', suggestion: reply.trim() }
+    : rejectDocumentSuggestion('a blocked diagnosis must have Check false and Repair none');
+
+const blockedRewriteProblemOf = (
+  reply: string,
+  values: ReadonlyMap<string, string>,
+): DocumentSuggestionValidation | undefined => {
+  const blockedValidation = validateBlockedSuggestion(
+    reply,
+    values.get('Check') ?? '',
+    values.get('Repair') ?? '',
+  );
+  if (blockedValidation.status === 'rejected') {
+    return blockedValidation;
+  }
+  const rewriteProblem = rewriteProblemOf(values.get('Issue') ?? '', values.get('Rewrite') ?? '');
+  return rewriteProblem ? rejectDocumentSuggestion(rewriteProblem) : undefined;
+};
+
+const classificationProblemOf = (
+  reply: string,
+  values: ReadonlyMap<string, string>,
+  failure: DocumentSuggestionFailure,
+): DocumentSuggestionValidation | undefined => {
+  if ((values.get('Issue') ?? '') === 'blocked') {
+    return blockedRewriteProblemOf(reply, values);
+  }
+  return sourceEditProblemOf(values, failure);
 };
 
 export const validateDocumentSuggestion = (
@@ -202,7 +243,7 @@ expected answer or score. For list questions, classify each item against every s
 exclusion. For route-specific values, use only values assigned to the named route. Compare the
 derived letter and exact option text with the original Answer line and recorded selection.
 
-Return exactly seven lines, in this order:
+Return exactly eight lines, in this order:
 Issue: <reader|placement|wording|blocked>
 Rule: <the exact source excerpt needed to identify the governing rule, without surrounding quote marks>
 Derived answer: <one option label A-F or NONE>
@@ -210,10 +251,11 @@ Option text: <the exact text for that option, or NONE>
 Reader answer: <the recorded label, NONE, or UNPARSEABLE>
 Repair: <one source edit only if needed; otherwise none>
 Check: <true only when the source supports the derived answer; otherwise false>
+Rewrite: <the exact text you would write for the affected rule; none for reader or blocked>
 The label must identify the supplied option text. The Rule must occur verbatim in the document.
-For Issue reader, Derived answer must differ from Reader answer and Repair must be none. If any field
-or source check conflicts, use Issue blocked, Repair none, and Check false.
-Return no other text.`;
+For Issue reader, Derived answer must differ from Reader answer and Repair must be none. For Issue
+wording or placement, Rewrite must carry that exact text. If any field or source check conflicts,
+use Issue blocked, Repair none, Check false, and Rewrite none. Return no other text.`;
 
 export const routerSelectionMessages = (
   catalog: string,

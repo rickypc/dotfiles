@@ -898,10 +898,10 @@
     "validationTotal": 335
   },
   "reason": "Reader routing failures on correct descriptions; no description was weakened.",
-  "runId": "activation-20261204020511527-1",
-  "runReferenceSha256": "ffd39c014a5fe3015feaf08864472be38e1e214d336cf41a64c25d39e682c88d",
+  "runId": "activation-20261204083323902-1",
+  "runReferenceSha256": "83755c7fc393bc5c3a5459300d7c900974e8eaf6b6899c95dcfb545190005395",
   "schema": 1,
-  "selfSha256": "0059001efc23f1247e3c2fa4b226c5088b6c9836c59e1b5390c03a02861bed43",
+  "selfSha256": "452fd86dd7130a2dcbe5443d14b4f95fac482f16407c0181803f200e9877a549",
   "setPath": "evals/skills/*/trigger-queries.json",
   "setSha256": "9eecec2aa8b4463bdee8910c2eeec0d29b5b74ac1ae2e10dd8f3dd0667123a53"
 }

@@ -94,8 +94,11 @@ query text; it exists to catch overfitting, not to guide edits.
    its source snapshot and matrix fingerprint fixed throughout this candidate search.
 3. Make at most three candidate attempts total, numbered 1 through 3. A blocked measurement counts
    as an attempt. Before each edit, restore the snapshot named by the latest `train select` winner;
-   when there is no winner, restore the baseline. Make one bounded edit and use train failures only
-   to diagnose it. Never inspect validation query text.
+   when there is no winner, restore the baseline. When a candidate is rejected for a
+   source-edit-eligible reason, run `train suggest` on the saved misses before the next attempt. The
+   reader authors the exact text it would write in each miss's `Rewrite` field. Adopt each Rewrite
+   text as the base of the next bounded edit. The unchanged gate keeps final say. Make one bounded
+   edit and use train failures only to diagnose it. Never inspect validation query text.
 4. Bundle each candidate, collect blind answers, then run `train measure --attempt <n>`. A candidate
    is accepted only when the gate says `accepted`. Any failed hard check or hard assertion rejects
    the candidate even when other scores or axes pass. Keep the assertion and frozen matrix intact;

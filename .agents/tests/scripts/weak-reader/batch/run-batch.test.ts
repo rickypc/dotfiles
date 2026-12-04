@@ -65,6 +65,7 @@ const modelOf = (encoded = 3): ModelHandle => ({
                 'Reader answer: B',
                 'Repair: none',
                 'Check: true',
+                'Rewrite: none',
               ].join('\n')
             : 'Answer: B',
       };
@@ -137,6 +138,7 @@ test('run dispatches batch through the reader hooks and writes answers and sugge
         'Reader answer: B',
         'Repair: none',
         'Check: true',
+        'Rewrite: none',
       ].join('\n'),
     })}\n`,
   );

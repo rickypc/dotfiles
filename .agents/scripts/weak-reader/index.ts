@@ -17,6 +17,11 @@ import {
   suggestionMessages,
   validateDocumentSuggestion,
 } from './suggestions.js';
+import {
+  KV_CAPACITY_GLOBAL,
+  VENDORED_BUNDLE_PATH,
+  VENDORED_BUNDLE_SHA256,
+} from './vendor-bundle.js';
 
 export { NO_ANSWER, optionTextFor, parseAnswer } from './answer.js';
 export {
@@ -30,6 +35,11 @@ export {
   suggestionMessages,
   validateDocumentSuggestion,
 } from './suggestions.js';
+export {
+  KV_CAPACITY_GLOBAL,
+  VENDORED_BUNDLE_PATH,
+  VENDORED_BUNDLE_SHA256,
+} from './vendor-bundle.js';
 
 export interface ChatMessage {
   readonly content: string;
@@ -171,12 +181,6 @@ export const READER_VERSION = 'reader-v1';
 export const MAX_CONTEXT_TOKENS = 131072;
 export const MIN_CONTEXT_TOKENS = 8192;
 export const PLAN_FILE = 'weak-reader-plan.json';
-// sha256 of vendor/gemma-4-e2b/gemma-4-e2b.js.gz after decompression; see its README.md.
-export const VENDORED_BUNDLE_SHA256 =
-  // biome-ignore lint/security/noSecrets: a public content hash, not a secret
-  '12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a';
-export const VENDORED_BUNDLE_PATH = path.join('vendor', 'gemma-4-e2b', 'gemma-4-e2b.js.gz');
-export const KV_CAPACITY_GLOBAL = '__weakReaderKvCapacity';
 
 const HUB = 'https://huggingface.co';
 
