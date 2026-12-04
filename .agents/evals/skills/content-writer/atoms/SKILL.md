@@ -730,50 +730,49 @@ tags:
 title: Atom map for skills/content-writer/SKILL.md
 type: atom-map
 ---
-
 Atoms for `skills/content-writer/SKILL.md`.
 
-| Atom           | Placements                                                                      | Probes |
-| -------------- | ------------------------------------------------------------------------------- | ------ |
-| `r-995ba849ea` | Content Writer > 1. Role & Scope                                                | 2      |
-| `r-05e38e852e` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-f66d1f24f1` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-c04c8e1a78` | Content Writer > 3. Immutable Operational Rules                                 | 2      |
-| `r-ef62369af9` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-a68c27bdaa` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-d66913f8bc` | Content Writer > 3. Immutable Operational Rules                                 | 2      |
-| `r-80a3f8f6cd` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-0b3b05e012` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-e9cbcb1e4b` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-c6656391e2` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-94ecc8d759` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-5aabb81452` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-0ec42695ae` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-402bfde4f3` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-07d42d731a` | Content Writer > 3. Immutable Operational Rules                                 | 3      |
-| `r-0e1df84362` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-9299588217` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-a403e5978d` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-c6364c807e` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-2b546fe228` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-d05c2f7f69` | Content Writer > 4. Input & Context Schema                                      | 1      |
-| `r-cd11e7ee3b` | Content Writer > 4. Input & Context Schema                                      | 2      |
-| `r-5dde61f843` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
-| `r-a8faa1c58f` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
-| `r-5f1c182b7e` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
-| `r-2b93b5e2b7` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
-| `r-e0ee759637` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
-| `r-a59f23317d` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
-| `r-021bf776b3` | Content Writer > 5. Ordered Execution Chain                                     | 2      |
-| `r-2e92f2272a` | Content Writer > 5. Ordered Execution Chain > Research ledger and claim matrix  | 1      |
-| `r-70cd77ce72` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1      |
-| `r-2e15fdd775` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1      |
-| `r-cab96e599f` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1      |
-| `r-0b4902121c` | Content Writer > 6. Output & Completion Contract                                | 2      |
-| `r-9a310b93eb` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
-| `r-f4b4615c4a` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
-| `r-bf63878a9c` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
-| `r-ea8f8662b1` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
-| `r-01a42638f6` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
-| `r-4ebc69c606` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 2      |
-| `r-3fe5732c80` | Content Writer > 7. Evaluation Anchors                                          | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-995ba849ea` | Content Writer > 1. Role & Scope | 2 |
+| `r-05e38e852e` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-f66d1f24f1` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-c04c8e1a78` | Content Writer > 3. Immutable Operational Rules | 2 |
+| `r-ef62369af9` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-a68c27bdaa` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-d66913f8bc` | Content Writer > 3. Immutable Operational Rules | 2 |
+| `r-80a3f8f6cd` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-0b3b05e012` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-e9cbcb1e4b` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-c6656391e2` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-94ecc8d759` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-5aabb81452` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-0ec42695ae` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-402bfde4f3` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-07d42d731a` | Content Writer > 3. Immutable Operational Rules | 3 |
+| `r-0e1df84362` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-9299588217` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-a403e5978d` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-c6364c807e` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-2b546fe228` | Content Writer > 3. Immutable Operational Rules | 1 |
+| `r-d05c2f7f69` | Content Writer > 4. Input & Context Schema | 1 |
+| `r-cd11e7ee3b` | Content Writer > 4. Input & Context Schema | 2 |
+| `r-5dde61f843` | Content Writer > 5. Ordered Execution Chain | 1 |
+| `r-a8faa1c58f` | Content Writer > 5. Ordered Execution Chain | 1 |
+| `r-5f1c182b7e` | Content Writer > 5. Ordered Execution Chain | 1 |
+| `r-2b93b5e2b7` | Content Writer > 5. Ordered Execution Chain | 1 |
+| `r-e0ee759637` | Content Writer > 5. Ordered Execution Chain | 1 |
+| `r-a59f23317d` | Content Writer > 5. Ordered Execution Chain | 1 |
+| `r-021bf776b3` | Content Writer > 5. Ordered Execution Chain | 2 |
+| `r-2e92f2272a` | Content Writer > 5. Ordered Execution Chain > Research ledger and claim matrix | 1 |
+| `r-70cd77ce72` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1 |
+| `r-2e15fdd775` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1 |
+| `r-cab96e599f` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1 |
+| `r-0b4902121c` | Content Writer > 6. Output & Completion Contract | 2 |
+| `r-9a310b93eb` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
+| `r-f4b4615c4a` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
+| `r-bf63878a9c` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
+| `r-ea8f8662b1` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
+| `r-01a42638f6` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
+| `r-4ebc69c606` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 2 |
+| `r-3fe5732c80` | Content Writer > 7. Evaluation Anchors | 1 |

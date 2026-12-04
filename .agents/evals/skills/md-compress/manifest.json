@@ -14,7 +14,11 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
       "canonicalPath": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl",
-      "caseIds": ["typed-transaction", "temporary-backup", "token-validation"],
+      "caseIds": [
+        "typed-transaction",
+        "temporary-backup",
+        "token-validation"
+      ],
       "sha256": "28a8a62f4d282751b4bf3c78bf30c2a6c50b16075479c1b0eca08bb4edf7d570"
     }
   ],
@@ -125,7 +129,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:md-compress",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/md-compress/",
   "sharedRubric": "evals/rubric.md",

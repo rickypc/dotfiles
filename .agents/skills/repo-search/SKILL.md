@@ -226,8 +226,8 @@ request -> enumerate approved root(s) when a bounded set is named
   one fragment, snippet, or binary receipt; an inspect returns one receipt per declared read.
 - **Boundary:** A guessed root, a repeated attempt, a direct backend invocation, an unredacted
   storage path, a denial read as emptiness, or an answer without the envelope is a stop, not a
-  result. A no-transport envelope with a caveat is still a result; only an answer without an
-  envelope is a stop.
+  result. A no-transport answer that carries the envelope and states its cause in
+  `reliability.caveats` is a sanctioned result; only an answer without the envelope is a stop.
 - **Challenge:** With no matching index the search still answers from the staged fallback,
   hidden-file-aware and without an index; with no transport at all the envelope says so in
   `reliability.caveats` instead of failing silently.

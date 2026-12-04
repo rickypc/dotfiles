@@ -225,23 +225,22 @@ tags:
 title: Atom map for evals/skills/biome-checker/rubric.md
 type: atom-map
 ---
-
 Atoms for `evals/skills/biome-checker/rubric.md`.
 
-| Atom           | Placements                          | Probes |
-| -------------- | ----------------------------------- | ------ |
-| `r-8ee3ed35dd` | frontmatter                         | 1      |
-| `r-b17f9d3052` | frontmatter                         | 1      |
-| `r-c23b61a13a` | frontmatter                         | 1      |
-| `r-ef9c34b4b5` | frontmatter                         | 1      |
-| `r-02b9a26a4d` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-540dd397b2` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-d755d281cc` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-0a9873a713` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-cd1d815388` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-1657a9d748` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-169cb85516` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-7fce4a3c11` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-028cf97663` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-190ae7c417` | Biome TSC Checker Evaluation Rubric | 1      |
-| `r-4ac95a1ae4` | Biome TSC Checker Evaluation Rubric | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-8ee3ed35dd` | frontmatter | 1 |
+| `r-b17f9d3052` | frontmatter | 1 |
+| `r-c23b61a13a` | frontmatter | 1 |
+| `r-ef9c34b4b5` | frontmatter | 1 |
+| `r-02b9a26a4d` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-540dd397b2` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-d755d281cc` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-0a9873a713` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-cd1d815388` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-1657a9d748` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-169cb85516` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-7fce4a3c11` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-028cf97663` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-190ae7c417` | Biome TSC Checker Evaluation Rubric | 1 |
+| `r-4ac95a1ae4` | Biome TSC Checker Evaluation Rubric | 1 |

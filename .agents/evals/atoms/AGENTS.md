@@ -1561,7 +1561,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-b75fa012c2
+    id: r-c164b62c82
     placements:
       - headingPath:
           - Universal Assistant Runtime
@@ -1571,10 +1571,8 @@ atoms:
     probeIds:
       - validation-09
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: b75fa012c227898782d0f624cf0e147bb4cb9d08eb7a87eaff2b2bd2e7fafffe
+    tags: []
+    textSha256: c164b62c8287a7caeb85012c428436db9d62c358e41817abadf0e44cb3698b15
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -2345,7 +2343,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-62
-      - train-79
     status: active
     tags: []
     textSha256: cba220f37bad4becc3369a1f306bc52dc8372c0b38e44bd8a79644cf56a93397
@@ -2359,7 +2356,6 @@ atoms:
     probeIds:
       - train-40
       - train-62
-      - train-79
     status: active
     tags: []
     textSha256: 7274cd92cc301661bc026bc6c0341f1690e54e25c32f1ea98dc2fdbbbb9f271c
@@ -2375,7 +2371,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-62
-      - train-79
     status: active
     tags: []
     textSha256: 8b6135ff6cd55c027b5c0955af8b2ecf0e2f50a99ba09557a9a831e7ebd1a1ec
@@ -2389,7 +2384,6 @@ atoms:
     probeIds:
       - train-38
       - train-62
-      - train-79
     status: active
     tags: []
     textSha256: 9011e535863d33357aaf5cbd3e6d89c9346ecbe4debd9c51a297342a529feca7
@@ -2407,7 +2401,6 @@ atoms:
       - train-37
       - train-62
       - train-63
-      - train-79
     status: active
     tags:
       - boundary
@@ -2426,7 +2419,6 @@ atoms:
     probeIds:
       - train-62
       - train-63
-      - train-79
       - validation-15
     status: active
     tags:
@@ -2444,7 +2436,6 @@ atoms:
     probeIds:
       - train-62
       - train-63
-      - train-79
     status: active
     tags: []
     textSha256: 957ba5b66f005fc084e17749548045f9b94250dfc86803965154ab639bd085f5
@@ -2458,7 +2449,6 @@ atoms:
     probeIds:
       - train-62
       - train-63
-      - train-79
     status: active
     tags: []
     textSha256: 4fdb572b2931ad8d7d2416c96378b284f25bf659214ac79913f118c787915223
@@ -2473,7 +2463,6 @@ atoms:
       - train-39
       - train-62
       - train-63
-      - train-79
     status: active
     tags:
       - boundary
@@ -2900,7 +2889,6 @@ atoms:
     probeIds:
       - train-35
       - train-62
-      - train-79
     status: active
     tags: []
     textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
@@ -3037,6 +3025,22 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 2649723680b8b9db19b813bc539b6bf3f9289fe757453a5f378802d15535841f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b75fa012c2
+    placements:
+      - headingPath:
+          - Universal Assistant Runtime
+          - 7. Coding and test changes
+          - Line length
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: b75fa012c227898782d0f624cf0e147bb4cb9d08eb7a87eaff2b2bd2e7fafffe
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -3585,7 +3589,7 @@ Atoms for `AGENTS.md`.
 | `r-701463cc49` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
 | `r-225531af29` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
 | `r-4672f0bc3c` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
-| `r-b75fa012c2` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
+| `r-c164b62c82` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
 | `r-4d4cf1d85d` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
 | `r-ea4f1ba612` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
 | `r-0c5e1b2e49` | Universal Assistant Runtime > 7. Coding and test changes > Line length | 1 |
@@ -3638,15 +3642,15 @@ Atoms for `AGENTS.md`.
 | `r-50ab7c66b7` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 1 |
 | `r-83fe122374` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
 | `r-3f5d2e24b9` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 1 |
-| `r-cba220f37b` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
-| `r-7274cd92cc` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
-| `r-8b6135ff6c` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
-| `r-9011e53586` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
-| `r-65b8d1761b` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 4 |
-| `r-2e5315f907` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 4 |
-| `r-957ba5b66f` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
-| `r-4fdb572b29` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
-| `r-8d6d46f795` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 4 |
+| `r-cba220f37b` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 1 |
+| `r-7274cd92cc` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
+| `r-8b6135ff6c` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 1 |
+| `r-9011e53586` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
+| `r-65b8d1761b` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
+| `r-2e5315f907` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
+| `r-957ba5b66f` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
+| `r-4fdb572b29` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
+| `r-8d6d46f795` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 3 |
 | `r-2ca1fbccfe` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 2 |
 | `r-db30ef57b7` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 1 |
 | `r-c0ad177910` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary | 1 |
@@ -3673,7 +3677,7 @@ Atoms for `AGENTS.md`.
 | `r-427c797756` | Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 1 |
 | `r-3f5c5dee3a` | Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 1 |
 | `r-571d0b4d72` | Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 1 |
-| `r-267c23695b` | Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 7. Coding and test changes > Mechanical rewrites and formatting transforms; Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary; Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps; Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 3 |
+| `r-267c23695b` | Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 7. Coding and test changes > Mechanical rewrites and formatting transforms; Universal Assistant Runtime > 8. Command, script, and structured-data contracts > String-only JSON boundary; Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps; Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 2 |
 | `r-a75b53cd11` | Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 1 |
 | `r-65cf241329` | Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 1 |
 | `r-4fc52efec5` | Universal Assistant Runtime > 9. Validation, gates, and closeout > Atom maps | 1 |

@@ -353,28 +353,27 @@ tags:
 title: Atom map for skills/aidx/references/engineering-execution-contract.md
 type: atom-map
 ---
-
 Atoms for `skills/aidx/references/engineering-execution-contract.md`.
 
-| Atom           | Placements                                                                                                | Probes |
-| -------------- | --------------------------------------------------------------------------------------------------------- | ------ |
-| `r-3316fb137e` | Engineering execution contract > Evidence ledger and work packets                                         | 1      |
-| `r-4da17613ba` | Engineering execution contract > Evidence ledger and work packets                                         | 1      |
-| `r-48b9dbe114` | Engineering execution contract > Evidence ledger and work packets                                         | 1      |
-| `r-85b15c2762` | Engineering execution contract > Language routing                                                         | 1      |
-| `r-c2d7a9f915` | Engineering execution contract > Language routing                                                         | 1      |
-| `r-5fef8ed934` | Engineering execution contract > Language routing                                                         | 1      |
-| `r-e10b9a068f` | Engineering execution contract > Role routing during execution                                            | 1      |
-| `r-7cda464d4c` | Engineering execution contract > Role routing during execution                                            | 1      |
-| `r-dc2138c490` | Engineering execution contract > Role routing during execution                                            | 1      |
-| `r-31c8c09e88` | Engineering execution contract > Role routing during execution                                            | 1      |
-| `r-de5fc6a21b` | Engineering execution contract > Execution and proof rules                                                | 1      |
-| `r-4e3d546594` | Engineering execution contract > Execution and proof rules                                                | 1      |
-| `r-f60b037532` | Engineering execution contract > Execution and proof rules                                                | 1      |
-| `r-49b8ccd06b` | Engineering execution contract > Execution and proof rules                                                | 1      |
-| `r-676e858cd3` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1      |
-| `r-b78e89e661` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1      |
-| `r-ea289c9fc0` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1      |
-| `r-228b5917fe` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1      |
-| `r-55407e0383` | Engineering execution contract > Large multi-file fan-out                                                 | 1      |
-| `r-cc88364d3a` | Engineering execution contract > Large multi-file fan-out                                                 | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-3316fb137e` | Engineering execution contract > Evidence ledger and work packets | 1 |
+| `r-4da17613ba` | Engineering execution contract > Evidence ledger and work packets | 1 |
+| `r-48b9dbe114` | Engineering execution contract > Evidence ledger and work packets | 1 |
+| `r-85b15c2762` | Engineering execution contract > Language routing | 1 |
+| `r-c2d7a9f915` | Engineering execution contract > Language routing | 1 |
+| `r-5fef8ed934` | Engineering execution contract > Language routing | 1 |
+| `r-e10b9a068f` | Engineering execution contract > Role routing during execution | 1 |
+| `r-7cda464d4c` | Engineering execution contract > Role routing during execution | 1 |
+| `r-dc2138c490` | Engineering execution contract > Role routing during execution | 1 |
+| `r-31c8c09e88` | Engineering execution contract > Role routing during execution | 1 |
+| `r-de5fc6a21b` | Engineering execution contract > Execution and proof rules | 1 |
+| `r-4e3d546594` | Engineering execution contract > Execution and proof rules | 1 |
+| `r-f60b037532` | Engineering execution contract > Execution and proof rules | 1 |
+| `r-49b8ccd06b` | Engineering execution contract > Execution and proof rules | 1 |
+| `r-676e858cd3` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
+| `r-b78e89e661` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
+| `r-ea289c9fc0` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
+| `r-228b5917fe` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
+| `r-55407e0383` | Engineering execution contract > Large multi-file fan-out | 1 |
+| `r-cc88364d3a` | Engineering execution contract > Large multi-file fan-out | 1 |

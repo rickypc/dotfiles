@@ -120,7 +120,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:playwright-test-generator",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/playwright-test-generator/",
   "sharedRubric": "evals/rubric.md",

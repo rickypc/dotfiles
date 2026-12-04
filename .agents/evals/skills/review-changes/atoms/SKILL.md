@@ -12,6 +12,7 @@ atoms:
           - 5. Ordered Execution Chain
     precedence: 0
     probeIds:
+      - pool-review-changes-02
       - train-11
     status: active
     tags:
@@ -28,6 +29,7 @@ atoms:
       - headingPath: *ref_0
     precedence: 0
     probeIds:
+      - pool-review-changes-02
       - train-11
     status: active
     tags:
@@ -126,6 +128,7 @@ atoms:
           - 5. Ordered Execution Chain
     precedence: 0
     probeIds:
+      - pool-review-changes-03
       - pool-review-changes-epoch-4-02
       - validation-09
     status: active
@@ -203,6 +206,7 @@ atoms:
       - headingPath: *ref_4
     precedence: 0
     probeIds:
+      - pool-review-changes-04
       - pool-review-changes-epoch-4-03
       - train-03
       - train-16
@@ -246,11 +250,37 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-0c1dbe29b8
+    id: r-788e394007
     placements:
       - headingPath:
           - Review Changes
           - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds:
+      - pool-review-changes-05
+    status: active
+    tags: []
+    textSha256: 788e394007e427ab84642b9d510c494e2ee9fbc3c656bd52b13c2e99666e0987
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-cf5dd17100
+    placements:
+      - headingPath: &ref_6
+          - Review Changes
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds:
+      - pool-review-changes-06
+    status: active
+    tags: []
+    textSha256: cf5dd171008dc94e401908872b4eb9fc21ff4cdf5f74bcb0160fb1f3cc18e24f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0c1dbe29b8
+    placements:
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-04
@@ -303,6 +333,7 @@ atoms:
           - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
+      - pool-review-changes-08
       - train-08
     status: active
     tags:
@@ -328,7 +359,7 @@ atoms:
     helpful: 0
     id: r-c918cb245b
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_7
           - Review Changes
           - 3. Immutable Operational Rules
     precedence: 0
@@ -345,7 +376,7 @@ atoms:
     helpful: 0
     id: r-14ab2f8b9d
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-20
@@ -359,7 +390,7 @@ atoms:
     helpful: 0
     id: r-65ac52b30f
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_8
           - Review Changes
           - 3. Immutable Operational Rules
     precedence: 0
@@ -375,7 +406,7 @@ atoms:
     helpful: 0
     id: r-fabcfe215b
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-07
@@ -392,6 +423,7 @@ atoms:
       - headingPath: *ref_5
     precedence: 0
     probeIds:
+      - pool-review-changes-04
       - pool-review-changes-epoch-4-03
     status: active
     tags: []
@@ -418,6 +450,7 @@ atoms:
       - headingPath: *ref_5
     precedence: 0
     probeIds:
+      - pool-review-changes-07
       - train-15
       - validation-03
     status: active
@@ -429,9 +462,47 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-34fdf64177
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
+      - pool-review-changes-07
+    status: active
+    tags: []
+    textSha256: 34fdf641777e315d3754305b30cf0763d0d0adacddd92f281b69f19d910e9781
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a144064652
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
+      - pool-review-changes-07
+    status: active
+    tags: []
+    textSha256: a144064652a3440ddd09144d6622387525d447d562bb8d32f73885fa5c3d3fee
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-01cd9aeff4
+    placements:
+      - headingPath:
+          - Review Changes
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds:
+      - pool-review-changes-09
+    status: active
+    tags: []
+    textSha256: 01cd9aeff493dc278fdc756377d90487ddbb253a0dc5ff6a36e694d7b9c90267
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-d4866b80e9
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_9
           - Review Changes
           - 5. Ordered Execution Chain
     precedence: 0
@@ -446,7 +517,7 @@ atoms:
     helpful: 0
     id: r-7bd6e4c5f8
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - validation-02
@@ -460,7 +531,7 @@ atoms:
     helpful: 0
     id: r-f6695859a8
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - validation-06
@@ -491,7 +562,7 @@ atoms:
     helpful: 0
     id: r-a50aa8b9a9
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_10
           - Review Changes
           - 5. Ordered Execution Chain
     precedence: 0
@@ -508,7 +579,7 @@ atoms:
     helpful: 0
     id: r-1552cc18e6
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_10
     precedence: 0
     probeIds:
       - validation-07
@@ -523,7 +594,7 @@ atoms:
     helpful: 0
     id: r-6ce012fd10
     placements:
-      - headingPath: &ref_10
+      - headingPath: &ref_11
           - Review Changes
           - 5. Ordered Execution Chain
     precedence: 0
@@ -539,7 +610,7 @@ atoms:
     helpful: 0
     id: r-ca56912e09
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_11
     precedence: 0
     probeIds:
       - train-19
@@ -570,7 +641,7 @@ atoms:
     helpful: 0
     id: r-80087a1f81
     placements:
-      - headingPath: &ref_11
+      - headingPath: &ref_12
           - Review Changes
           - 5. Ordered Execution Chain
           - Auditable coverage and complete handoff
@@ -587,7 +658,7 @@ atoms:
     helpful: 0
     id: r-90e78c1c8a
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - validation-12
@@ -601,7 +672,7 @@ atoms:
     helpful: 0
     id: r-cf78b43ff8
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - validation-12
@@ -615,7 +686,7 @@ atoms:
     helpful: 0
     id: r-10ea1a7aea
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - train-13
@@ -628,7 +699,7 @@ atoms:
     helpful: 0
     id: r-8606085b3d
     placements:
-      - headingPath: &ref_12
+      - headingPath: &ref_13
           - Review Changes
           - 6. Output & Completion Contract
     precedence: 0
@@ -644,7 +715,7 @@ atoms:
     helpful: 0
     id: r-96df58ffcb
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_13
     precedence: 0
     probeIds:
       - train-22
@@ -658,7 +729,7 @@ atoms:
     helpful: 0
     id: r-1ea3657c68
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_13
     precedence: 0
     probeIds:
       - train-22
@@ -672,7 +743,7 @@ atoms:
     helpful: 0
     id: r-a15ac2f9de
     placements:
-      - headingPath: &ref_13
+      - headingPath: &ref_14
           - Review Changes
           - 6. Output & Completion Contract
     precedence: 0
@@ -688,7 +759,7 @@ atoms:
     helpful: 0
     id: r-9216f15fa2
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_14
       - headingPath:
           - Review Changes
           - 6. Output & Completion Contract
@@ -705,7 +776,7 @@ atoms:
     helpful: 0
     id: r-12c5a05268
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_14
     precedence: 0
     probeIds:
       - train-21
@@ -718,7 +789,7 @@ atoms:
     helpful: 0
     id: r-038c00b613
     placements:
-      - headingPath: &ref_14
+      - headingPath: &ref_15
           - Review Changes
           - 6. Output & Completion Contract
     precedence: 0
@@ -734,7 +805,7 @@ atoms:
     helpful: 0
     id: r-19f0005c28
     placements:
-      - headingPath: *ref_14
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-23
@@ -778,33 +849,38 @@ Atoms for `skills/review-changes/SKILL.md`.
 
 | Atom | Placements | Probes |
 | --- | --- | --- |
-| `r-d3d37994ee` | (preamble); Review Changes > 5. Ordered Execution Chain | 1 |
-| `r-e0b721313d` | (preamble) | 1 |
+| `r-d3d37994ee` | (preamble); Review Changes > 5. Ordered Execution Chain | 2 |
+| `r-e0b721313d` | (preamble) | 2 |
 | `r-79af21c1c8` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 1 |
 | `r-8eb9ca7537` | Review Changes > 2. Usage | 1 |
 | `r-6011ac3672` | Review Changes > 2. Usage | 1 |
 | `r-0f394a7df6` | Review Changes > 2. Usage | 1 |
 | `r-c92234f04d` | Review Changes > 2. Usage | 2 |
-| `r-228ef09a31` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 2 |
+| `r-228ef09a31` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 3 |
 | `r-4f052d4303` | Review Changes > 2. Usage | 1 |
 | `r-aacb68ac17` | Review Changes > 2. Usage | 1 |
 | `r-cac2e73e35` | Review Changes > 2. Usage | 3 |
 | `r-54d619ee0f` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 1 |
-| `r-6f750d1e14` | Review Changes > 2. Usage | 3 |
+| `r-6f750d1e14` | Review Changes > 2. Usage | 4 |
 | `r-e4e290da49` | Review Changes > 2. Usage; Review Changes > 5. Ordered Execution Chain | 1 |
 | `r-f117adec45` | Review Changes > 2. Usage | 1 |
+| `r-788e394007` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-cf5dd17100` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-0c1dbe29b8` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-2b841aa863` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-797a98f419` | Review Changes > 3. Immutable Operational Rules | 3 |
-| `r-82b6e34800` | Review Changes > 3. Immutable Operational Rules | 1 |
+| `r-82b6e34800` | Review Changes > 3. Immutable Operational Rules | 2 |
 | `r-6f71c0188e` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-c918cb245b` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-14ab2f8b9d` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-65ac52b30f` | Review Changes > 3. Immutable Operational Rules | 1 |
 | `r-fabcfe215b` | Review Changes > 3. Immutable Operational Rules | 1 |
-| `r-bffa240d24` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-bffa240d24` | Review Changes > 5. Ordered Execution Chain | 2 |
 | `r-3de9652d36` | Review Changes > 5. Ordered Execution Chain | 1 |
-| `r-a93f587df5` | Review Changes > 5. Ordered Execution Chain | 2 |
+| `r-a93f587df5` | Review Changes > 5. Ordered Execution Chain | 3 |
+| `r-34fdf64177` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-a144064652` | Review Changes > 5. Ordered Execution Chain | 1 |
+| `r-01cd9aeff4` | Review Changes > 5. Ordered Execution Chain | 1 |
 | `r-d4866b80e9` | Review Changes > 5. Ordered Execution Chain | 1 |
 | `r-7bd6e4c5f8` | Review Changes > 5. Ordered Execution Chain | 1 |
 | `r-f6695859a8` | Review Changes > 5. Ordered Execution Chain | 1 |

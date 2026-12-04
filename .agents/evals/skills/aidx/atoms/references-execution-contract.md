@@ -208,19 +208,18 @@ tags:
 title: Atom map for skills/aidx/references/execution-contract.md
 type: atom-map
 ---
-
 Atoms for `skills/aidx/references/execution-contract.md`.
 
-| Atom           | Placements              | Probes |
-| -------------- | ----------------------- | ------ |
-| `r-9e49b18f40` | AIDX execution contract | 1      |
-| `r-f256abdb3b` | AIDX execution contract | 2      |
-| `r-921533a949` | AIDX execution contract | 1      |
-| `r-fa2022d6d8` | AIDX execution contract | 1      |
-| `r-6672a0a86a` | AIDX execution contract | 2      |
-| `r-899db8b544` | AIDX execution contract | 1      |
-| `r-fec902be12` | AIDX execution contract | 1      |
-| `r-d8ac8f0f3c` | AIDX execution contract | 1      |
-| `r-1e95410ac2` | AIDX execution contract | 2      |
-| `r-b90b7a2c17` | AIDX execution contract | 1      |
-| `r-a880f12553` | AIDX execution contract | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-9e49b18f40` | AIDX execution contract | 1 |
+| `r-f256abdb3b` | AIDX execution contract | 2 |
+| `r-921533a949` | AIDX execution contract | 1 |
+| `r-fa2022d6d8` | AIDX execution contract | 1 |
+| `r-6672a0a86a` | AIDX execution contract | 2 |
+| `r-899db8b544` | AIDX execution contract | 1 |
+| `r-fec902be12` | AIDX execution contract | 1 |
+| `r-d8ac8f0f3c` | AIDX execution contract | 1 |
+| `r-1e95410ac2` | AIDX execution contract | 2 |
+| `r-b90b7a2c17` | AIDX execution contract | 1 |
+| `r-a880f12553` | AIDX execution contract | 1 |

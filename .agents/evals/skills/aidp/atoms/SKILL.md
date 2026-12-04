@@ -896,53 +896,52 @@ tags:
 title: Atom map for skills/aidp/SKILL.md
 type: atom-map
 ---
-
 Atoms for `skills/aidp/SKILL.md`.
 
-| Atom           | Placements                                                                                         | Probes |
-| -------------- | -------------------------------------------------------------------------------------------------- | ------ |
-| `r-bc0040d161` | AIDP - Architect of Execution > 1. Role & Scope > Trigger and accepted input                       | 1      |
-| `r-2c9563a86f` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Minimal-plan discipline           | 1      |
-| `r-5351e59dcb` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Minimal-plan discipline           | 1      |
-| `r-ca5378de10` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Conditional decision-quality pass | 1      |
-| `r-733cdbf156` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Conditional decision-quality pass | 1      |
-| `r-035df2c807` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Role routing                      | 1      |
-| `r-e84d7a5998` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Role routing                      | 1      |
-| `r-5c1946ca04` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-26dd78fc45` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-f082ebb73d` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-08c42e14f6` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-7a6799f765` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-332998cb9f` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-afee915d6a` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-4f00f90e6c` | AIDP - Architect of Execution > 3. Immutable Operational Rules > The only allowed fill-ins         | 1      |
-| `r-7c0544e754` | AIDP - Architect of Execution > 3. Immutable Operational Rules > The only allowed fill-ins         | 1      |
-| `r-b8599a09e6` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Mechanical enforcement            | 1      |
-| `r-6147a004c5` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Mechanical enforcement            | 1      |
-| `r-fc3e1d35d7` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Ask order                         | 1      |
-| `r-ae940dacf7` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
-| `r-922f62d964` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
-| `r-d5ebdc6aab` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
-| `r-cd48329577` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
-| `r-05fc238a6b` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
-| `r-c0953c8841` | AIDP - Architect of Execution > 4. Input & Context Schema > 1. TARGET DIRECTIVES                   | 2      |
-| `r-6210b3d8e8` | AIDP - Architect of Execution > 4. Input & Context Schema > 1. TARGET DIRECTIVES                   | 1      |
-| `r-3111019843` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
-| `r-0b6a9890db` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
-| `r-d07a7b66c2` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
-| `r-693f3ee108` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
-| `r-71dbfa11aa` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
-| `r-016163b439` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton                | 1      |
-| `r-f753647730` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton                | 1      |
-| `r-5e3fa43fd5` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules                       | 1      |
-| `r-b48e33004d` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules                       | 1      |
-| `r-f7b134022d` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules                       | 1      |
-| `r-4b27dc203b` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules                       | 1      |
-| `r-f5b7126ee0` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules                       | 1      |
-| `r-df898389d1` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Ordered clarification loop            | 1      |
-| `r-077e65035a` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Ordered clarification loop            | 1      |
-| `r-9d3f61ebd5` | AIDP - Architect of Execution > 6. Output & Completion Contract                                    | 1      |
-| `r-4210d893e5` | AIDP - Architect of Execution > 6. Output & Completion Contract                                    | 1      |
-| `r-945b070ebc` | AIDP - Architect of Execution > 6. Output & Completion Contract                                    | 1      |
-| `r-6a471ec0ba` | AIDP - Architect of Execution > 6. Output & Completion Contract                                    | 1      |
-| `r-ae557aa9c1` | AIDP - Architect of Execution > 6. Output & Completion Contract                                    | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-bc0040d161` | AIDP - Architect of Execution > 1. Role & Scope > Trigger and accepted input | 1 |
+| `r-2c9563a86f` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Minimal-plan discipline | 1 |
+| `r-5351e59dcb` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Minimal-plan discipline | 1 |
+| `r-ca5378de10` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Conditional decision-quality pass | 1 |
+| `r-733cdbf156` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Conditional decision-quality pass | 1 |
+| `r-035df2c807` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Role routing | 1 |
+| `r-e84d7a5998` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Role routing | 1 |
+| `r-5c1946ca04` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-26dd78fc45` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-f082ebb73d` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-08c42e14f6` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-7a6799f765` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-332998cb9f` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-afee915d6a` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1 |
+| `r-4f00f90e6c` | AIDP - Architect of Execution > 3. Immutable Operational Rules > The only allowed fill-ins | 1 |
+| `r-7c0544e754` | AIDP - Architect of Execution > 3. Immutable Operational Rules > The only allowed fill-ins | 1 |
+| `r-b8599a09e6` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Mechanical enforcement | 1 |
+| `r-6147a004c5` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Mechanical enforcement | 1 |
+| `r-fc3e1d35d7` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Ask order | 1 |
+| `r-ae940dacf7` | AIDP - Architect of Execution > 4. Input & Context Schema | 1 |
+| `r-922f62d964` | AIDP - Architect of Execution > 4. Input & Context Schema | 1 |
+| `r-d5ebdc6aab` | AIDP - Architect of Execution > 4. Input & Context Schema | 1 |
+| `r-cd48329577` | AIDP - Architect of Execution > 4. Input & Context Schema | 1 |
+| `r-05fc238a6b` | AIDP - Architect of Execution > 4. Input & Context Schema | 1 |
+| `r-c0953c8841` | AIDP - Architect of Execution > 4. Input & Context Schema > 1. TARGET DIRECTIVES | 2 |
+| `r-6210b3d8e8` | AIDP - Architect of Execution > 4. Input & Context Schema > 1. TARGET DIRECTIVES | 1 |
+| `r-3111019843` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW | 1 |
+| `r-0b6a9890db` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW | 1 |
+| `r-d07a7b66c2` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW | 1 |
+| `r-693f3ee108` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW | 1 |
+| `r-71dbfa11aa` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW | 1 |
+| `r-016163b439` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton | 1 |
+| `r-f753647730` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton | 1 |
+| `r-5e3fa43fd5` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules | 1 |
+| `r-b48e33004d` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules | 1 |
+| `r-f7b134022d` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules | 1 |
+| `r-4b27dc203b` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules | 1 |
+| `r-f5b7126ee0` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Hardening rules | 1 |
+| `r-df898389d1` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Ordered clarification loop | 1 |
+| `r-077e65035a` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Ordered clarification loop | 1 |
+| `r-9d3f61ebd5` | AIDP - Architect of Execution > 6. Output & Completion Contract | 1 |
+| `r-4210d893e5` | AIDP - Architect of Execution > 6. Output & Completion Contract | 1 |
+| `r-945b070ebc` | AIDP - Architect of Execution > 6. Output & Completion Contract | 1 |
+| `r-6a471ec0ba` | AIDP - Architect of Execution > 6. Output & Completion Contract | 1 |
+| `r-ae557aa9c1` | AIDP - Architect of Execution > 6. Output & Completion Contract | 1 |

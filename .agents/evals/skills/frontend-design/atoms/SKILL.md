@@ -774,55 +774,54 @@ tags:
 title: Atom map for skills/frontend-design/SKILL.md
 type: atom-map
 ---
-
 Atoms for `skills/frontend-design/SKILL.md`.
 
-| Atom           | Placements                                                             | Probes |
-| -------------- | ---------------------------------------------------------------------- | ------ |
-| `r-266b349dd8` | Frontend Design > 1. Role & Scope                                      | 1      |
-| `r-6f6a21e137` | Frontend Design > 1. Role & Scope                                      | 1      |
-| `r-aa15c34f76` | Frontend Design > 1. Role & Scope                                      | 1      |
-| `r-85fdb72a76` | Frontend Design > 1. Role & Scope                                      | 1      |
-| `r-b5ab43d06f` | Frontend Design > 2. Usage                                             | 1      |
-| `r-bd6abf7d1a` | Frontend Design > 2. Usage                                             | 1      |
-| `r-2ae236f602` | Frontend Design > 2. Usage                                             | 1      |
-| `r-6391688a39` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-b40441c306` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-a49f19332c` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-9e531800d7` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-225e1ce36c` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-d414acf856` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-18e57da4c0` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-9c0fd8a525` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-2d6216e8c4` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-bc2a717199` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-a2f74809f6` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-0e61d096ae` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-3a55e6e8ec` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-ca6df22555` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-d6bc280f39` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-37b34d812a` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-0dd402a293` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-14c417a46a` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-04a61afe1b` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-aeba73d88a` | Frontend Design > 3. Immutable Operational Rules                       | 2      |
-| `r-8db6c3e6f1` | Frontend Design > 3. Immutable Operational Rules                       | 1      |
-| `r-ed8eb4d5d0` | Frontend Design > 3. Immutable Operational Rules                       | 2      |
-| `r-4ed1e8450c` | Frontend Design > 4. Input & Context Schema                            | 1      |
-| `r-b08e049f13` | Frontend Design > 4. Input & Context Schema                            | 1      |
-| `r-4d76d09241` | Frontend Design > 4. Input & Context Schema                            | 2      |
-| `r-5ac2749711` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-290e9b5aeb` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-b855e39f91` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-1ebb1c04aa` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-9dc0ec4cc6` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-bb4392f5e3` | Frontend Design > 5. Ordered Execution Chain                           | 2      |
-| `r-0b06947b82` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-4018c98cd3` | Frontend Design > 5. Ordered Execution Chain                           | 1      |
-| `r-d29beefdf9` | Frontend Design > 5. Ordered Execution Chain > Ownership handoff table | 1      |
-| `r-98cf02c94d` | Frontend Design > 5. Ordered Execution Chain > Ownership handoff table | 1      |
-| `r-0dbe9dbc8c` | Frontend Design > 5. Ordered Execution Chain > Ownership handoff table | 1      |
-| `r-a8e3efa6c5` | Frontend Design > 6. Output & Completion Contract                      | 1      |
-| `r-88ee90dabb` | Frontend Design > 6. Output & Completion Contract                      | 1      |
-| `r-115b24f941` | Frontend Design > 6. Output & Completion Contract                      | 1      |
-| `r-c1992e47ae` | Frontend Design > 7. Evaluation Anchors                                | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-266b349dd8` | Frontend Design > 1. Role & Scope | 1 |
+| `r-6f6a21e137` | Frontend Design > 1. Role & Scope | 1 |
+| `r-aa15c34f76` | Frontend Design > 1. Role & Scope | 1 |
+| `r-85fdb72a76` | Frontend Design > 1. Role & Scope | 1 |
+| `r-b5ab43d06f` | Frontend Design > 2. Usage | 1 |
+| `r-bd6abf7d1a` | Frontend Design > 2. Usage | 1 |
+| `r-2ae236f602` | Frontend Design > 2. Usage | 1 |
+| `r-6391688a39` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-b40441c306` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-a49f19332c` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-9e531800d7` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-225e1ce36c` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-d414acf856` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-18e57da4c0` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-9c0fd8a525` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-2d6216e8c4` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-bc2a717199` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-a2f74809f6` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-0e61d096ae` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-3a55e6e8ec` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-ca6df22555` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-d6bc280f39` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-37b34d812a` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-0dd402a293` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-14c417a46a` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-04a61afe1b` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-aeba73d88a` | Frontend Design > 3. Immutable Operational Rules | 2 |
+| `r-8db6c3e6f1` | Frontend Design > 3. Immutable Operational Rules | 1 |
+| `r-ed8eb4d5d0` | Frontend Design > 3. Immutable Operational Rules | 2 |
+| `r-4ed1e8450c` | Frontend Design > 4. Input & Context Schema | 1 |
+| `r-b08e049f13` | Frontend Design > 4. Input & Context Schema | 1 |
+| `r-4d76d09241` | Frontend Design > 4. Input & Context Schema | 2 |
+| `r-5ac2749711` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-290e9b5aeb` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-b855e39f91` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-1ebb1c04aa` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-9dc0ec4cc6` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-bb4392f5e3` | Frontend Design > 5. Ordered Execution Chain | 2 |
+| `r-0b06947b82` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-4018c98cd3` | Frontend Design > 5. Ordered Execution Chain | 1 |
+| `r-d29beefdf9` | Frontend Design > 5. Ordered Execution Chain > Ownership handoff table | 1 |
+| `r-98cf02c94d` | Frontend Design > 5. Ordered Execution Chain > Ownership handoff table | 1 |
+| `r-0dbe9dbc8c` | Frontend Design > 5. Ordered Execution Chain > Ownership handoff table | 1 |
+| `r-a8e3efa6c5` | Frontend Design > 6. Output & Completion Contract | 1 |
+| `r-88ee90dabb` | Frontend Design > 6. Output & Completion Contract | 1 |
+| `r-115b24f941` | Frontend Design > 6. Output & Completion Contract | 1 |
+| `r-c1992e47ae` | Frontend Design > 7. Evaluation Anchors | 1 |

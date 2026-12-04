@@ -121,6 +121,7 @@ atoms:
           - 2. Metric definitions
     precedence: 0
     probeIds:
+      - pool-train-protocol-01
       - train-09
     status: active
     tags:
@@ -137,6 +138,7 @@ atoms:
           - 2. Metric definitions
     precedence: 0
     probeIds:
+      - pool-train-protocol-05
       - train-04
     status: active
     tags:
@@ -164,6 +166,7 @@ atoms:
           - 2. Metric definitions
     precedence: 0
     probeIds:
+      - pool-train-protocol-03
       - train-10
     status: active
     tags:
@@ -286,6 +289,7 @@ atoms:
           - 4. Blind measurement
     precedence: 0
     probeIds:
+      - pool-train-protocol-02
       - train-07
     status: active
     tags:
@@ -569,6 +573,7 @@ atoms:
           - 8. Documents and the weak reader
     precedence: 0
     probeIds:
+      - pool-train-protocol-04
       - train-23
     status: active
     tags: []
@@ -583,6 +588,7 @@ atoms:
           - 8. Documents and the weak reader
     precedence: 0
     probeIds:
+      - pool-train-protocol-06
       - train-19
     status: active
     tags:
@@ -868,10 +874,10 @@ Atoms for `skills/skill-manager/references/train-protocol.md`.
 | `r-552cc8cfa0` | In-session training protocol > 2. Metric definitions | 1 |
 | `r-e8e91408b5` | In-session training protocol > 2. Metric definitions | 1 |
 | `r-d1782b3576` | In-session training protocol > 2. Metric definitions | 1 |
-| `r-56ce772a24` | In-session training protocol > 2. Metric definitions | 1 |
-| `r-e1327abc06` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-56ce772a24` | In-session training protocol > 2. Metric definitions | 2 |
+| `r-e1327abc06` | In-session training protocol > 2. Metric definitions | 2 |
 | `r-a3741eaa40` | In-session training protocol > 2. Metric definitions | 1 |
-| `r-d45af544ab` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-d45af544ab` | In-session training protocol > 2. Metric definitions | 2 |
 | `r-cbb95a5c5c` | In-session training protocol > 3. Why this design | 1 |
 | `r-51142b9da2` | In-session training protocol > 3. Why this design | 1 |
 | `r-43d9e6d68f` | In-session training protocol > 4. Blind measurement | 1 |
@@ -879,7 +885,7 @@ Atoms for `skills/skill-manager/references/train-protocol.md`.
 | `r-631b5162e6` | In-session training protocol > 4. Blind measurement | 1 |
 | `r-60982e139d` | In-session training protocol > 4. Blind measurement | 1 |
 | `r-b7255e698f` | In-session training protocol > 4. Blind measurement | 1 |
-| `r-06b09c2043` | In-session training protocol > 4. Blind measurement | 1 |
+| `r-06b09c2043` | In-session training protocol > 4. Blind measurement | 2 |
 | `r-ddf2e75b8e` | In-session training protocol > 5. Loop for one skill | 2 |
 | `r-f340cc9b93` | In-session training protocol > 5. Loop for one skill | 1 |
 | `r-472554a80a` | In-session training protocol > 5. Loop for one skill | 1 |
@@ -898,8 +904,8 @@ Atoms for `skills/skill-manager/references/train-protocol.md`.
 | `r-e584f8fae1` | In-session training protocol > 8. Documents and the weak reader | 2 |
 | `r-c9247acab9` | In-session training protocol > 8. Documents and the weak reader | 1 |
 | `r-379768fa88` | In-session training protocol > 8. Documents and the weak reader | 1 |
-| `r-3deafff4aa` | In-session training protocol > 8. Documents and the weak reader | 1 |
-| `r-00a1ecb78d` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-3deafff4aa` | In-session training protocol > 8. Documents and the weak reader | 2 |
+| `r-00a1ecb78d` | In-session training protocol > 8. Documents and the weak reader | 2 |
 | `r-568562d496` | In-session training protocol > 8. Documents and the weak reader | 1 |
 | `r-519f4b39c4` | In-session training protocol > 8. Documents and the weak reader | 1 |
 | `r-3081526d4d` | In-session training protocol > 9. Edit cap and rejected-edit buffer | 1 |

@@ -204,21 +204,20 @@ tags:
 title: Atom map for evals/skills/bun-test-generator/rubric.md
 type: atom-map
 ---
-
 Atoms for `evals/skills/bun-test-generator/rubric.md`.
 
-| Atom           | Placements                           | Probes |
-| -------------- | ------------------------------------ | ------ |
-| `r-8ee3ed35dd` | frontmatter                          | 1      |
-| `r-c23b61a13a` | frontmatter                          | 1      |
-| `r-ef9c34b4b5` | frontmatter                          | 1      |
-| `r-82422dcc3a` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-cab64e4d49` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-3067ac1c7b` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-6e6a50e5a4` | Bun Test Generator Evaluation Rubric | 2      |
-| `r-a3339949fe` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-d37b20f3fe` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-0d881132ff` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-c1a46bfd95` | Bun Test Generator Evaluation Rubric | 3      |
-| `r-ab8139c0f2` | Bun Test Generator Evaluation Rubric | 1      |
-| `r-2945e252e9` | Bun Test Generator Evaluation Rubric | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-8ee3ed35dd` | frontmatter | 1 |
+| `r-c23b61a13a` | frontmatter | 1 |
+| `r-ef9c34b4b5` | frontmatter | 1 |
+| `r-82422dcc3a` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-cab64e4d49` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-3067ac1c7b` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-6e6a50e5a4` | Bun Test Generator Evaluation Rubric | 2 |
+| `r-a3339949fe` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-d37b20f3fe` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-0d881132ff` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-c1a46bfd95` | Bun Test Generator Evaluation Rubric | 3 |
+| `r-ab8139c0f2` | Bun Test Generator Evaluation Rubric | 1 |
+| `r-2945e252e9` | Bun Test Generator Evaluation Rubric | 1 |

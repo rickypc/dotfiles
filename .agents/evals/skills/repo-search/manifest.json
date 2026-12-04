@@ -65,7 +65,7 @@
     "cases": "evals/skills/repo-search/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 51,
+        "queryCount": 57,
         "queryIds": [
           "train-28",
           "train-29",
@@ -117,7 +117,13 @@
           "train-32",
           "train-33",
           "train-34",
-          "pool-repo-search-01"
+          "pool-repo-search-01",
+          "pool-repo-search-02",
+          "pool-repo-search-03",
+          "pool-repo-search-04",
+          "pool-repo-search-05",
+          "pool-repo-search-06",
+          "pool-repo-search-07"
         ],
         "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
         "sourcePath": "skills/repo-search/SKILL.md"
@@ -290,7 +296,7 @@
   "sourceRubric": "evals/skills/repo-search/rubric.md",
   "sources": [
     {
-      "sha256": "8ba602ba6d12f68ecd319f55c431ad4fb5bb2b03a927408c6f3571d0ca248a22",
+      "sha256": "dc4d02c1915eb0a1222ca38bb1b068cbd164d8c8cb38791f38961f30bdd15dc2",
       "sourcePath": "skills/repo-search/SKILL.md"
     },
     {

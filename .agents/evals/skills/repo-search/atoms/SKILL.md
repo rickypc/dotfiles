@@ -70,6 +70,7 @@ atoms:
       - headingPath: *ref_0
     precedence: 0
     probeIds:
+      - pool-repo-search-05
       - train-04
     status: active
     tags:
@@ -83,6 +84,7 @@ atoms:
       - headingPath: *ref_0
     precedence: 0
     probeIds:
+      - pool-repo-search-02
       - train-30
     status: active
     tags: []
@@ -124,6 +126,7 @@ atoms:
       - headingPath: *ref_1
     precedence: 0
     probeIds:
+      - pool-repo-search-03
       - train-05
     status: active
     tags:
@@ -194,6 +197,7 @@ atoms:
           - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
+      - pool-repo-search-07
       - train-07
     status: active
     tags:
@@ -252,6 +256,7 @@ atoms:
           - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
+      - pool-repo-search-04
       - train-09
     status: active
     tags:
@@ -594,6 +599,7 @@ atoms:
           - 5. Ordered Execution Chain
     precedence: 0
     probeIds:
+      - pool-repo-search-06
       - train-18
     status: active
     tags:
@@ -789,20 +795,20 @@ Atoms for `skills/repo-search/SKILL.md`.
 | `r-2d21336c1a` | Repo Search > 1. Role & Scope | 1 |
 | `r-402da4359e` | Repo Search > 1. Role & Scope | 1 |
 | `r-01a4ec0a9f` | Repo Search > 2. Usage | 1 |
-| `r-45561a5eed` | Repo Search > 2. Usage | 1 |
-| `r-3bbc11fa1d` | Repo Search > 2. Usage | 1 |
+| `r-45561a5eed` | Repo Search > 2. Usage | 2 |
+| `r-3bbc11fa1d` | Repo Search > 2. Usage | 2 |
 | `r-4a25ef611f` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-cba1b5510b` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-7b6f31cc98` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-7b6f31cc98` | Repo Search > 3. Immutable Operational Rules | 2 |
 | `r-6a6bf32e46` | Repo Search > 3. Immutable Operational Rules | 2 |
 | `r-f824c28936` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-b98f7d36c3` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-a99d1cb1a1` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-6385934215` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-6385934215` | Repo Search > 3. Immutable Operational Rules | 2 |
 | `r-f12a14aada` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-f640462441` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-5029d51a00` | Repo Search > 3. Immutable Operational Rules | 1 |
-| `r-b29a450a99` | Repo Search > 3. Immutable Operational Rules | 1 |
+| `r-b29a450a99` | Repo Search > 3. Immutable Operational Rules | 2 |
 | `r-704cd7490e` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-f920f46905` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-60dad20ec4` | Repo Search > 3. Immutable Operational Rules | 1 |
@@ -825,7 +831,7 @@ Atoms for `skills/repo-search/SKILL.md`.
 | `r-8929c7fb97` | Repo Search > 3. Immutable Operational Rules | 1 |
 | `r-f548318a28` | Repo Search > 4. Input & Context Schema | 2 |
 | `r-a090a46bb5` | Repo Search > 4. Input & Context Schema | 1 |
-| `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain | 1 |
+| `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain | 2 |
 | `r-e8bdcb292b` | Repo Search > 5. Ordered Execution Chain | 1 |
 | `r-66063421fd` | Repo Search > 6. Output & Completion Contract | 1 |
 | `r-9300262545` | Repo Search > 6. Output & Completion Contract | 3 |

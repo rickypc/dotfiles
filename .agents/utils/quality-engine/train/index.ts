@@ -3,6 +3,7 @@ import matter from 'gray-matter';
 import { errorMessage } from '../../cli/errors.js';
 import type { FileSystem } from '../../filesystem.js';
 import { readText, writeText } from '../../filesystem.js';
+import { keptSkillDirectoryNames } from '../../scan-ignore.js';
 import type { MatrixCase } from '../matrix.js';
 import { casesFor, evaluateMatrix } from '../matrix.js';
 import { fingerprint } from '../packet.js';
@@ -343,19 +344,19 @@ export const buildSkillCatalog = async (
   }
   const entries = await readdir(skillsRoot, { withFileTypes: true });
   const catalogs = await Promise.all(
-    entries
-      .filter((entry) => entry.isDirectory())
-      .map(async (entry) => {
-        const skillFile = join(skillsRoot, entry.name, 'SKILL.md');
+    keptSkillDirectoryNames(entries.filter((entry) => entry.isDirectory())).map(
+      async (directory) => {
+        const skillFile = join(skillsRoot, directory, 'SKILL.md');
         try {
           const parsed = matter(await fileSystem.readFile(skillFile, 'utf8'));
-          const name = frontmatterString(parsed, 'name') || entry.name;
+          const name = frontmatterString(parsed, 'name') || directory;
           const description = frontmatterString(parsed, 'description');
           return { description, name };
         } catch {
           return undefined;
         }
-      }),
+      },
+    ),
   );
   const catalog = catalogs.filter((entry): entry is SkillCatalogEntry => entry !== undefined);
   return catalog.sort((left, right) => left.name.localeCompare(right.name, 'en'));

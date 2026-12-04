@@ -27,11 +27,11 @@
       "train-25",
       "train-26"
     ],
-    "validationPassed": 13
+    "validationPassed": 21
   },
-  "decision": "allowed-equal",
+  "decision": "improved",
   "document": "skills/review-changes/SKILL.md",
-  "documentSha256": "cc447e951b8feae23c6938c555f9cab3e1b8618bd7ca50b7278d9e13722c4332",
+  "documentSha256": "350de41f3f44ff88c61de3adefbfbd0f88bfd1b2b60bf17d573041d7d2ded912",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -67,12 +67,12 @@
       "train-25",
       "train-26"
     ],
-    "validationPassed": 13,
-    "validationTotal": 13
+    "validationPassed": 25,
+    "validationTotal": 25
   },
-  "reason": "train-22 already fails on the recorded baseline, so the AI-writing-tells edit neither regresses nor newly passes a probe",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "2713da1de750eeea869dcabcfa2eb4ce1e7b9304bb00339a7b55b108be389b20",
+  "selfSha256": "59a0da1eabaa016869f85b9449ab61d7e62a362a309d9b5656c5d4e5286e3d19",
   "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
-  "setSha256": "382537cdad01e753970c4e14889c701bd0c0b4e9364810089799c944f93589da"
+  "setSha256": "dae40bfac4f60adc058d7bdfdde24113bffb5c1a8c217200bea3961d5ed1a4c2"
 }

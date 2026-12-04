@@ -71,3 +71,7 @@
 {"at":"2026-11-26T19:09:33.068Z","document":"skills/skill-manager/SKILL.md","kind":"rotation","poolSha256":"3fef4210171a6b66fa0a48375977b35d455ff709491f5224187c473bfc11e5f3"}
 {"at":"2026-11-26T19:10:30.822Z","document":"skills/skill-manager/SKILL.md","documentSha256":"87f14cab981d3dad3b13b79932f9e6942db31345afccc4c596857508cd1a1d44","kind":"look"}
 {"at":"2026-12-03T11:11:51.832Z","document":"skills/skill-manager/references/train-protocol.md","documentSha256":"bb69eb13bb38d03ea025946c9fbb5275f91e13addb82139a42fb4fe1ea7b086e","kind":"look"}
+{"at":"2026-12-03T16:22:03.840Z","document":"skills/skill-manager/references/train-protocol.md","documentSha256":"bb69eb13bb38d03ea025946c9fbb5275f91e13addb82139a42fb4fe1ea7b086e","kind":"look"}
+{"at":"2026-12-04T07:24:34.152Z","document":"skills/skill-manager/references/train-protocol.md","kind":"rotation","poolSha256":"09e288e1b53049d0efe4a4c70fa99c45198f0843acb65bcc06bc53a5ae6cefc3"}
+{"at":"2026-12-04T07:26:17.130Z","document":"skills/skill-manager/references/train-protocol.md","documentSha256":"bb69eb13bb38d03ea025946c9fbb5275f91e13addb82139a42fb4fe1ea7b086e","kind":"look"}
+{"at":"2026-12-04T09:44:25.939Z","document":"skills/skill-manager/references/train-protocol.md","documentSha256":"2f264a9670b09267510fb86ee946f73588215a99411bf7440faaf6ab3db54012","kind":"look"}

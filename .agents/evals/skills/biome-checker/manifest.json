@@ -127,7 +127,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:biome-checker",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/biome-checker/",
   "sharedRubric": "evals/rubric.md",

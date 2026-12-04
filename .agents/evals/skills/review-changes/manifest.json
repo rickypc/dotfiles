@@ -48,7 +48,7 @@
     "cases": "evals/skills/review-changes/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 43,
+        "queryCount": 51,
         "queryIds": [
           "train-01",
           "train-02",
@@ -92,7 +92,15 @@
           "pool-review-changes-epoch-4-01",
           "pool-review-changes-epoch-4-02",
           "pool-review-changes-epoch-4-03",
-          "pool-review-changes-epoch-4-04"
+          "pool-review-changes-epoch-4-04",
+          "pool-review-changes-02",
+          "pool-review-changes-03",
+          "pool-review-changes-04",
+          "pool-review-changes-05",
+          "pool-review-changes-06",
+          "pool-review-changes-07",
+          "pool-review-changes-08",
+          "pool-review-changes-09"
         ],
         "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
         "sourcePath": "skills/review-changes/SKILL.md"
