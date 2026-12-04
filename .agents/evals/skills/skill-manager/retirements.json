@@ -363,6 +363,10 @@
     {
       "caseId": "skill-manager-gpu-user-handoff",
       "reason": "The handoff now saves output to a known log, asks the user only for a completion signal, and has the agent read the log; the earlier paste-output contract is superseded."
+    },
+    {
+      "caseId": "atom:r-e584f8fae1",
+      "reason": "Held-out validation fell from 24 to 23 and probe train-26 fails because the seven-field order a suggest result must keep exists only in scripts/weak-reader/suggestions.ts, never in this document. Naming the order inside the rule that introduces the verb keeps the document the single source of truth for its own contract and adds no new rule."
     }
   ],
   "schemaVersion": 1

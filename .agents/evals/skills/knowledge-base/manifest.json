@@ -122,7 +122,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:knowledge-base",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/knowledge-base/",
   "sharedRubric": "evals/rubric.md",

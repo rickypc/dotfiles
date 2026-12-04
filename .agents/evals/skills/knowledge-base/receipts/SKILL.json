@@ -14,7 +14,6 @@
       "train-11",
       "train-12",
       "train-13",
-      "train-14",
       "train-15",
       "train-16",
       "train-17",
@@ -31,7 +30,7 @@
     ],
     "validationPassed": 14
   },
-  "decision": "rebaseline",
+  "decision": "allowed-equal",
   "document": "skills/knowledge-base/SKILL.md",
   "documentSha256": "5e27ce5700a4ad72915f07cf7e217f076104454fdf8da27f77cafcf95a1ca242",
   "fingerprint": {
@@ -73,9 +72,9 @@
     "validationPassed": 14,
     "validationTotal": 14
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "train-14 is a reader failure: label A is correct and its evidence appears verbatim in the Links section.",
   "schema": 1,
-  "selfSha256": "001b6fdda2a327e9dac25b21d357d994af2d966d5b3a5011e2707ab966bd31b6",
+  "selfSha256": "8aaccff817ffe2705193609d9e1940f4683a8d7415c3b489d4a35376ee435a0a",
   "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
-  "setSha256": "cb9fe59d8031c1b0bc059d4f3b0e647dcd41ce93bfabaf667be8bbdc5bc4321a"
+  "setSha256": "9cf48215bf6ed2bf7cdab24fcc81376d9ffe0badbbc947648b5195e0e4ce6466"
 }

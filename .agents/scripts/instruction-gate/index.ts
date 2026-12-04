@@ -9,6 +9,7 @@ import { errorMessage } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import type { CommandExecutor } from '../../utils/process.js';
 import { bunExecutor } from '../../utils/process.js';
+import { keptSkillDirectoryNames } from '../../utils/scan-ignore.js';
 import {
   DOCUMENT_READER_VERSION,
   isNoAdapterFailure,
@@ -452,12 +453,10 @@ const JSON_LINE_WIDTH = 100;
 export const activationSkills = async (deps: GateDependencies): Promise<readonly string[]> => {
   const skills = await deps.listDirectory(path.join(deps.agentsRoot, 'skills'));
   const named = await Promise.all(
-    skills
-      .filter((item) => item.isDirectory)
-      .map(async (item) => {
-        const entries = await deps.listDirectory(path.join(deps.agentsRoot, 'skills', item.name));
-        return entries.some((entry) => entry.name === 'SKILL.md') ? [item.name] : [];
-      }),
+    keptSkillDirectoryNames(skills.filter((item) => item.isDirectory)).map(async (name) => {
+      const entries = await deps.listDirectory(path.join(deps.agentsRoot, 'skills', name));
+      return entries.some((entry) => entry.name === 'SKILL.md') ? [name] : [];
+    }),
   );
   return named.flat().sort();
 };

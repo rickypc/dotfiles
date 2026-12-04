@@ -22,6 +22,7 @@ import { createReceipt, failedCheckNames, receiptPasses } from '../quality-engin
 import type { WorkflowState } from '../quality-engine/state.js';
 import { loadTriggerQuerySet, querySetBalanceProblems } from '../quality-engine/train/index.js';
 import { isMatrixVerifierId, runIndependentVerifier } from '../quality-engine/verifier.js';
+import { keptSkillDirectoryNames } from '../scan-ignore.js';
 import {
   agentsRootFor,
   isWithin,
@@ -671,9 +672,8 @@ export const validateAllSkills = async (
   }
   const root = resolve(skillsRoot);
   const entries = await fileSystem.readdir(root, { withFileTypes: true });
-  const skillPaths = entries
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => join(root, entry.name))
+  const skillPaths = keptSkillDirectoryNames(entries.filter((entry) => entry.isDirectory()))
+    .map((name) => join(root, name))
     .sort();
   if (skillPaths.length === 0) {
     throw new Error(`No skills found under ${root}.`);

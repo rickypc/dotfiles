@@ -268,10 +268,10 @@
       "split": "validation"
     },
     {
-      "evidence": "byte-identical; never point `--band` at an owner-frozen repository.",
+      "evidence": "run the reflow transform in its default over-limit mode only, never point `--band` at it, and leave the corpus byte-identical.",
       "expected": "C",
       "id": "validation-09",
-      "query": "A repository is owner-frozen against band refill. How must the reflow transform be run there?\nA) With `--band` to widen lines.\nB) With `--band` and then revert.\nC) In its default over-limit mode only, and never with `--band`.\nD) Not at all, but hand-edit the files.",
+      "query": "A repository's committed wrap is deliberately narrower than the required band. How must the reflow transform be run there?\nA) With `--band` to widen lines.\nB) With `--band` and then revert.\nC) In its default over-limit mode only, and never with `--band`.\nD) Not at all, but hand-edit the files.",
       "split": "validation"
     },
     {
@@ -869,6 +869,7 @@
       "expected": "A",
       "id": "train-79",
       "query": "In the four-step JSON procedure, where do the Method A and Method B write commands sit?\nA) Method A under step 3 and Method B in a separate later paragraph, each shown as fenced command blocks\nB) Both methods inline inside step 3, every command as backticked inline code\nC) In step 4\nD) In the forbidden list",
+      "retired": "Strong-reader audit (2026-12-03): presentation-coupled probe whose key contradicts the source. Option A claims Method B sits in a separate later paragraph with each command in its own fenced block, but step 3 holds both methods as indented sub-paragraphs, presents every command as backticked inline code, and contains no fenced block, so option B is the true statement. Retired rather than relabeled: a label is never edited to fit an answer.",
       "split": "train"
     },
     {

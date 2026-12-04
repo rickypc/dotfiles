@@ -164,19 +164,18 @@ tags:
 title: Atom map for skills/content-writer/references/ai-writing-tells.md
 type: atom-map
 ---
-
 Atoms for `skills/content-writer/references/ai-writing-tells.md`.
 
-| Atom           | Placements                                                                                        | Probes |
-| -------------- | ------------------------------------------------------------------------------------------------- | ------ |
-| `r-f16066c4be` | AI Writing Tells Reference                                                                        | 2      |
-| `r-6cef6721a7` | AI Writing Tells Reference > C. Inflation and borrowed authority > 12. Overused AI words          | 1      |
-| `r-997ae76bd2` | AI Writing Tells Reference > C. Inflation and borrowed authority > 15. Shallow -ing phrases       | 1      |
-| `r-ef232c8543` | AI Writing Tells Reference > When not to act                                                      | 1      |
-| `r-5a068ad77a` | AI Writing Tells Reference > When not to act                                                      | 1      |
-| `r-a6d6d586ed` | AI Writing Tells Reference > Wikipedia field-guide signs worth carrying into general prose review | 1      |
-| `r-1865a35984` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                             | 1      |
-| `r-56692fda77` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                             | 1      |
-| `r-f8cb89ae8f` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                             | 1      |
-| `r-d324a2ae0e` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                             | 1      |
-| `r-c07b260fa2` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                             | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-f16066c4be` | AI Writing Tells Reference | 2 |
+| `r-6cef6721a7` | AI Writing Tells Reference > C. Inflation and borrowed authority > 12. Overused AI words | 1 |
+| `r-997ae76bd2` | AI Writing Tells Reference > C. Inflation and borrowed authority > 15. Shallow -ing phrases | 1 |
+| `r-ef232c8543` | AI Writing Tells Reference > When not to act | 1 |
+| `r-5a068ad77a` | AI Writing Tells Reference > When not to act | 1 |
+| `r-a6d6d586ed` | AI Writing Tells Reference > Wikipedia field-guide signs worth carrying into general prose review | 1 |
+| `r-1865a35984` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
+| `r-56692fda77` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
+| `r-f8cb89ae8f` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
+| `r-d324a2ae0e` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
+| `r-c07b260fa2` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |

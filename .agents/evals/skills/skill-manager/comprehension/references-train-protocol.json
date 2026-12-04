@@ -390,6 +390,48 @@
       "id": "rotation-train-protocol-06",
       "query": "After a baseline, if a query's label is wrong, how should the query be handled?\nA) Edit its label in place.\nB) Delete it from the set.\nC) Keep it and add a `retired` field with a reason.\nD) Change its split and retain its label.",
       "split": "validation"
+    },
+    {
+      "evidence": "- **Winner:** among accepted attempts, highest validation score, then train score, then the earliest attempt.",
+      "expected": "B",
+      "id": "pool-train-protocol-01",
+      "query": "Two attempts are both accepted. How is the winner chosen?\nA) Highest train score, then validation score, then the earliest attempt.\nB) Highest validation score, then train score, then the earliest attempt.\nC) The latest attempt wins, because it carries the most repaired content.\nD) The attempt with the most changed rules wins, so the strongest edit is kept.",
+      "split": "validation"
+    },
+    {
+      "evidence": "Do not look up validation query text; it exists to catch overfitting, not to guide edits.",
+      "expected": "C",
+      "id": "pool-train-protocol-02",
+      "query": "While editing a document, what may be done with the validation query text?\nA) Read it to confirm the edit targets the hidden coverage.\nB) Read it after two failed attempts, since the retry loop then needs it.\nC) Do not look up validation query text; it exists to catch overfitting, not to guide edits.\nD) Read it only to check that the labels still match the source.",
+      "split": "validation"
+    },
+    {
+      "evidence": "A changed set blocks every attempt until it is extended and re-baselined, so a metric cannot be weakened to pass.",
+      "expected": "D",
+      "id": "pool-train-protocol-03",
+      "query": "A query set changes and no new baseline has been recorded. What happens to the pending attempts?\nA) They proceed, and the change is recorded with the next accepted attempt.\nB) They proceed only when the change adds queries and removes none.\nC) They are cancelled permanently, because the run is invalid.\nD) Every attempt is blocked until the set is extended and re-baselined.",
+      "split": "validation"
+    },
+    {
+      "evidence": "Read the DIAGNOSIS block: each failing probe, its source rule, and the weak reader's own view.",
+      "expected": "A",
+      "id": "pool-train-protocol-04",
+      "query": "A record returns a DIAGNOSIS block. What must the editor extract from it before the next edit?\nA) Each failing probe, its source rule, and the weak reader's own view.\nB) Each failing probe and the exact replacement sentence the reader wants.\nC) The source rule only, and the label the reader guessed.\nD) Each passing probe, so the edit preserves what already works.",
+      "split": "validation"
+    },
+    {
+      "evidence": "Gains are impossible, so append harder near-miss queries (neighbor skills' scopes, shared verbs, ambiguous phrasing), `ratchet` them, and record a new baseline.",
+      "expected": "C",
+      "id": "pool-train-protocol-05",
+      "query": "The routing split can gain nothing more. What is the required next action?\nA) Stop the loop and report the split as optimal.\nB) Delete the near-miss queries that already pass to widen the remaining headroom.\nC) Append harder near-miss queries covering neighbor scopes, shared verbs, and ambiguous phrasing, ratchet them, and record a new baseline.\nD) Re-run the same bundle until a gain appears.",
+      "split": "validation"
+    },
+    {
+      "evidence": "A probe the strong reader answers differently is wrong or ambiguous: fix it before the first baseline, or retire it afterwards.",
+      "expected": "B",
+      "id": "pool-train-protocol-06",
+      "query": "The strong reader answers a probe differently from the recorded label. What does the document require?\nA) Keep the label and record the probe as a known disagreement.\nB) Fix the probe before the first baseline, or retire it afterwards with a written reason.\nC) Re-word the option text so the recorded label becomes the only defensible answer.\nD) Replace the probe with one the strong reader answers as the label says.",
+      "split": "validation"
     }
   ],
   "runs_per_query": 3,

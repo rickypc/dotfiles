@@ -301,9 +301,10 @@ characters. Refill prose a file already wraps narrower, and never treat the widt
 as the rule. A document wrapped at 78 or 80 is non-compliant, not a precedent, and `<= 80` is not
 `<= 100` - widen it into the 81-100 band. The number is 100 whatever that file currently does.
 
-A repository can be owner-frozen against band refill: its committed below-band wrap stays frozen, so
-the reflow transform runs there in its default over-limit mode only and that corpus must stay
-byte-identical; never point `--band` at an owner-frozen repository.
+Some repositories must not be reflowed into the band at all: the owner committed their wrap
+deliberately narrower than the band, so treat it as a choice rather than a defect. In such a
+repository run the reflow transform in its default over-limit mode only, never point `--band` at it,
+and leave the corpus byte-identical.
 
 Keep these units atomic when wrapping; splitting any of them changes meaning or breaks the build:
 
@@ -565,6 +566,15 @@ atom map: run `/skill-manager atoms <agents-root> --write` and
 `/skill-manager audit <agents-root> --check` before closing the work. `bun run test` fails when a
 document has no atom map or a map fails its audit, and `instruction-gate record` refuses a document
 without one.
+
+Generated skill packages are the one carve-out from "no opt-out". An installed runtime plugin writes
+skills into the skills directory and treats its own central store as the source of truth, so no
+instruction lifecycle can ever give them a comprehension set or an atom map, and auditing one
+reports a failure the owner cannot repair. Every deterministic scan therefore skips a skill
+directory whose name starts with `evolve-`, the generator's namespace. One run widens its own scope
+by setting `AGENTS_SCAN_IGNORE_SKILLS` to a comma-separated list of prefixes, which replaces the
+default rather than extending it. The list lives in `utils/scan-ignore.ts` and covers
+`validate/skills.ts`, `instruction-gate verify`, and the atom-map lane of `bun run test`.
 
 Edit these documents only through `/skill-manager propose`, `check`, and `commit`; `commit` is the
 only path that writes the instruction file, and it refuses a verdict that selected no candidate or

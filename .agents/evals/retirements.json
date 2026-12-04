@@ -1,6 +1,10 @@
 {
   "retirements": [
     {
+      "caseId": "atom:r-b75fa012c2",
+      "reason": "The Line length paragraph in section 7 was rewritten to replace the AI-slop term \"owner-frozen\" with plain wording, so the earlier unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
       "caseId": "atom:r-aa70bd22ec",
       "reason": "The shared CLI base paragraph in section 8 was shortened after the longer wording regressed the final-gate probe, so the earlier unit text and hash changed; the rebuilt map holds the current unit."
     },

@@ -3,7 +3,10 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidp/cases.jsonl",
       "canonicalPath": "evals/skills/aidp/cases.jsonl",
-      "caseIds": ["aidp-private-kb-search-contract", "aidp-repo-search-mode-boundary"],
+      "caseIds": [
+        "aidp-private-kb-search-contract",
+        "aidp-repo-search-mode-boundary"
+      ],
       "sha256": "1b6f67a34ab39019874430120e5c4a674f46a8caa61c26b3038d6c68495a74e0"
     }
   ],
@@ -144,7 +147,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:aidp",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/aidp/",
   "sharedRubric": "evals/rubric.md",

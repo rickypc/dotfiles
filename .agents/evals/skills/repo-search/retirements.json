@@ -1,0 +1,9 @@
+{
+  "retirements": [
+    {
+      "caseId": "atom:r-74b6aeeb1b",
+      "reason": "Core probe train-22 fails because the Boundary bullet and the adjacent Challenge bullet are read as one passage, so the reader selects the no-transport envelope option. The rule is unchanged; the sanctioned outcome is named inside the Boundary rule itself so the two readings cannot collapse."
+    }
+  ],
+  "schemaVersion": 1
+}

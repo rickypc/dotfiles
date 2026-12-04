@@ -65,7 +65,7 @@
     "cases": "evals/skills/repo-search/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 50,
+        "queryCount": 56,
         "queryIds": [
           "train-28",
           "train-29",
@@ -116,7 +116,13 @@
           "holdout-SKILL-02",
           "train-32",
           "train-33",
-          "pool-repo-search-01"
+          "pool-repo-search-01",
+          "pool-repo-search-02",
+          "pool-repo-search-03",
+          "pool-repo-search-04",
+          "pool-repo-search-05",
+          "pool-repo-search-06",
+          "pool-repo-search-07"
         ],
         "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
         "sourcePath": "skills/repo-search/SKILL.md"
@@ -276,14 +282,20 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:repo-search",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/repo-search/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/repo-search/rubric.md",
   "sources": [
     {
-      "sha256": "c1e65ffc5510dbd08f6c6bd14896a9d40488081b73c8fd8820ab30f9b96e65c9",
+      "sha256": "ae53f847594032260ce7d3843ad69db6133d1b054a08e61ea067fc3b67e7118b",
       "sourcePath": "skills/repo-search/SKILL.md"
     },
     {

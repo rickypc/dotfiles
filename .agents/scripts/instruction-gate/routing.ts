@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { keptSkillDirectoryNames } from '../../utils/scan-ignore.js';
 import type {
   Baseline,
   Fingerprint,
@@ -102,12 +103,10 @@ export interface RoutingRuntime {
 const activationSkills = async (deps: GateDependencies): Promise<readonly string[]> => {
   const skills = await deps.listDirectory(path.join(deps.agentsRoot, 'skills'));
   const named = await Promise.all(
-    skills
-      .filter((item) => item.isDirectory)
-      .map(async (item) => {
-        const entries = await deps.listDirectory(path.join(deps.agentsRoot, 'skills', item.name));
-        return entries.some((entry) => entry.name === 'SKILL.md') ? [item.name] : [];
-      }),
+    keptSkillDirectoryNames(skills.filter((item) => item.isDirectory)).map(async (name) => {
+      const entries = await deps.listDirectory(path.join(deps.agentsRoot, 'skills', name));
+      return entries.some((entry) => entry.name === 'SKILL.md') ? [name] : [];
+    }),
   );
   return named.flat().sort();
 };

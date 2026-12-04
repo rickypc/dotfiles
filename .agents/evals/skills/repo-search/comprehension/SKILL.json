@@ -350,6 +350,48 @@
       "id": "pool-repo-search-01",
       "query": "A multi-token search has no accepted graph identity matches, and compact code search also returns no results. Which stage follows?\nA) The staged local fallback, using its defined search order.\nB) A fresh index build, regardless of the current index status.\nC) The same graph search repeated with the unchanged query.\nD) An empty answer immediately, without the remaining fallback.",
       "split": "validation"
+    },
+    {
+      "evidence": "The unified response is the `data` of the shared CLI envelope (`ok`, `command`, `data`, `diagnostics`, `exitCode`); read `status` and `results` from `data`.",
+      "expected": "B",
+      "id": "pool-repo-search-02",
+      "query": "A caller reads one wrapper response and wants the search status and the located results. Where do they live, and what is the unified response?\nA) They are top-level keys beside `data`, because the wrapper adds a second schema beside the shared envelope.\nB) The unified response is the `data` of the shared CLI envelope; read `status` and `results` from `data`.\nC) They live inside `diagnostics`, which carries the answer payload for every route.\nD) The unified response is the envelope itself; `data` only mirrors `ok` and `command`.",
+      "split": "validation"
+    },
+    {
+      "evidence": "The caller never chooses, bans, or hand-runs a transport, and never claims the backend is unavailable without the script's transport receipt.",
+      "expected": "B",
+      "id": "pool-repo-search-03",
+      "query": "A caller prefers that the CLI transport stay unused and wants to force the outcome. What does the document require?\nA) The caller may hand-run the backend CLI once the scripted probe reports no transport.\nB) The caller never chooses, bans, or hand-runs a transport, and never claims the backend is unavailable without the script's transport receipt.\nC) The caller may declare the backend unavailable as soon as one transport fails, and document the reason in the answer.\nD) The caller picks the transport order per run so the index stays warm for later searches.",
+      "split": "validation"
+    },
+    {
+      "evidence": "A parent-root search, one matching repository, or the first empty result does not establish coverage for the set.",
+      "expected": "D",
+      "id": "pool-repo-search-04",
+      "query": "A request names three repositories. The first search against the first root returns a match. What does the document require next?\nA) A parent-root search is enough, because a parent search covers every nested repository.\nB) The first match establishes coverage, so the remaining two roots may be skipped.\nC) One matching repository clears the set, so the other roots need no reported status.\nD) Run one wrapper search per repository root and return one status for every root.",
+      "split": "validation"
+    },
+    {
+      "evidence": "`inspect` request files must live under the operating-system temporary directory.",
+      "expected": "C",
+      "id": "pool-repo-search-05",
+      "query": "Where must an `inspect` request file be written before the wrapper reads it?\nA) Anywhere under the approved root, so the wrapper can resolve it against that root.\nB) In the repository's build directory, beside the other generated artifacts.\nC) Under the operating-system temporary directory.\nD) Directly in the agents root, beside the wrapper script itself.",
+      "split": "validation"
+    },
+    {
+      "evidence": "Treat missing roots as unverified; mark failed or uninspected roots and artifacts unverified.",
+      "expected": "A",
+      "id": "pool-repo-search-06",
+      "query": "One of four expected roots fails its scoped search. How must that root be reported?\nA) Mark it unverified and keep the evidence-backed status for the other roots.\nB) Drop it from the answer so the report lists only verified roots.\nC) Treat it as empty, because an empty result in one root clears another.\nD) Re-run it against the parent root until it returns something.",
+      "split": "validation"
+    },
+    {
+      "evidence": "Do not use `find`, `rg`, `grep`, shell globs, or ad-hoc reads as a caller-side substitute for the wrapper.",
+      "expected": "C",
+      "id": "pool-repo-search-07",
+      "query": "Which caller-side discovery method does the document forbid?\nA) Calling the wrapper's `read` verb for a bounded line range inside one file.\nB) Running one wrapper search per approved repository root in a multi-root question.\nC) Using `find`, `rg`, `grep`, shell globs, or ad-hoc reads as a caller-side substitute for the wrapper.\nD) Using the snippets and ranges already returned by `search` before asking for more context.",
+      "split": "validation"
     }
   ],
   "runs_per_query": 3,

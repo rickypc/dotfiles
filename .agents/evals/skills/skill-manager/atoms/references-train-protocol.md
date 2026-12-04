@@ -121,6 +121,7 @@ atoms:
           - 2. Metric definitions
     precedence: 0
     probeIds:
+      - pool-train-protocol-01
       - train-09
     status: active
     tags:
@@ -137,6 +138,7 @@ atoms:
           - 2. Metric definitions
     precedence: 0
     probeIds:
+      - pool-train-protocol-05
       - train-04
     status: active
     tags:
@@ -164,6 +166,7 @@ atoms:
           - 2. Metric definitions
     precedence: 0
     probeIds:
+      - pool-train-protocol-03
       - train-10
     status: active
     tags:
@@ -286,6 +289,7 @@ atoms:
           - 4. Blind measurement
     precedence: 0
     probeIds:
+      - pool-train-protocol-02
       - train-07
     status: active
     tags:
@@ -569,6 +573,7 @@ atoms:
           - 8. Documents and the weak reader
     precedence: 0
     probeIds:
+      - pool-train-protocol-04
       - train-23
     status: active
     tags: []
@@ -583,6 +588,7 @@ atoms:
           - 8. Documents and the weak reader
     precedence: 0
     probeIds:
+      - pool-train-protocol-06
       - train-19
     status: active
     tags:
@@ -700,7 +706,7 @@ atoms:
     placements:
       - headingPath: &ref_12
           - In-session training protocol
-          - "12. Atom maps, audit, and batch scoring"
+          - '12. Atom maps, audit, and batch scoring'
     precedence: 0
     probeIds:
       - holdout-references-train-protocol-02
@@ -738,7 +744,7 @@ atoms:
     placements:
       - headingPath:
           - In-session training protocol
-          - "12. Atom maps, audit, and batch scoring"
+          - '12. Atom maps, audit, and batch scoring'
     precedence: 0
     probeIds:
       - validation-20
@@ -752,7 +758,7 @@ atoms:
     placements:
       - headingPath: &ref_13
           - In-session training protocol
-          - "12. Atom maps, audit, and batch scoring"
+          - '12. Atom maps, audit, and batch scoring'
     precedence: 0
     probeIds:
       - holdout-references-train-protocol-01
@@ -857,64 +863,63 @@ tags:
 title: Atom map for skills/skill-manager/references/train-protocol.md
 type: atom-map
 ---
-
 Atoms for `skills/skill-manager/references/train-protocol.md`.
 
-| Atom           | Placements                                                             | Probes |
-| -------------- | ---------------------------------------------------------------------- | ------ |
-| `r-3fd6651f39` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-9d710b2d7a` | In-session training protocol > 2. Metric definitions                   | 2      |
-| `r-e7f0dc87e4` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-a1287376b8` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-552cc8cfa0` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-e8e91408b5` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-d1782b3576` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-56ce772a24` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-e1327abc06` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-a3741eaa40` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-d45af544ab` | In-session training protocol > 2. Metric definitions                   | 1      |
-| `r-cbb95a5c5c` | In-session training protocol > 3. Why this design                      | 1      |
-| `r-51142b9da2` | In-session training protocol > 3. Why this design                      | 1      |
-| `r-43d9e6d68f` | In-session training protocol > 4. Blind measurement                    | 1      |
-| `r-3a521302ee` | In-session training protocol > 4. Blind measurement                    | 1      |
-| `r-631b5162e6` | In-session training protocol > 4. Blind measurement                    | 1      |
-| `r-60982e139d` | In-session training protocol > 4. Blind measurement                    | 1      |
-| `r-b7255e698f` | In-session training protocol > 4. Blind measurement                    | 1      |
-| `r-06b09c2043` | In-session training protocol > 4. Blind measurement                    | 1      |
-| `r-ddf2e75b8e` | In-session training protocol > 5. Loop for one skill                   | 2      |
-| `r-f340cc9b93` | In-session training protocol > 5. Loop for one skill                   | 1      |
-| `r-472554a80a` | In-session training protocol > 5. Loop for one skill                   | 1      |
-| `r-9f6e300dcc` | In-session training protocol > 5. Loop for one skill                   | 1      |
-| `r-2aa805d3d4` | In-session training protocol > 6. Suite runs and noise                 | 1      |
-| `r-1e32e96846` | In-session training protocol > 6. Suite runs and noise                 | 1      |
-| `r-78b7b2a7bf` | In-session training protocol > 6. Suite runs and noise                 | 2      |
-| `r-3d7f426d72` | In-session training protocol > 7. Resuming                             | 1      |
-| `r-5ec4ca9087` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-f46ccf6526` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-c7438261ce` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-797fe5f052` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-652ef361c1` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-075f98a43a` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-6f72535c8b` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-e584f8fae1` | In-session training protocol > 8. Documents and the weak reader        | 2      |
-| `r-c9247acab9` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-379768fa88` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-3deafff4aa` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-00a1ecb78d` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-568562d496` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-519f4b39c4` | In-session training protocol > 8. Documents and the weak reader        | 1      |
-| `r-3081526d4d` | In-session training protocol > 9. Edit cap and rejected-edit buffer    | 1      |
-| `r-c73545b063` | In-session training protocol > 10. Contract track                      | 1      |
-| `r-e9691048e5` | In-session training protocol > 11. Retiring queries                    | 1      |
-| `r-9b073e2f1c` | In-session training protocol > 11. Retiring queries                    | 2      |
-| `r-d3d7bcd4f8` | In-session training protocol > 11. Retiring queries                    | 1      |
-| `r-bb6a3ba0b8` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-4ef527a2b4` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-70d8c4c22e` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-3d15665636` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-d5cc74256a` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-90f22a9e1a` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-bb3bbb1ef7` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-c690bbb4aa` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-7cfbe0b464` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
-| `r-a55c9ed78b` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-3fd6651f39` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-9d710b2d7a` | In-session training protocol > 2. Metric definitions | 2 |
+| `r-e7f0dc87e4` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-a1287376b8` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-552cc8cfa0` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-e8e91408b5` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-d1782b3576` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-56ce772a24` | In-session training protocol > 2. Metric definitions | 2 |
+| `r-e1327abc06` | In-session training protocol > 2. Metric definitions | 2 |
+| `r-a3741eaa40` | In-session training protocol > 2. Metric definitions | 1 |
+| `r-d45af544ab` | In-session training protocol > 2. Metric definitions | 2 |
+| `r-cbb95a5c5c` | In-session training protocol > 3. Why this design | 1 |
+| `r-51142b9da2` | In-session training protocol > 3. Why this design | 1 |
+| `r-43d9e6d68f` | In-session training protocol > 4. Blind measurement | 1 |
+| `r-3a521302ee` | In-session training protocol > 4. Blind measurement | 1 |
+| `r-631b5162e6` | In-session training protocol > 4. Blind measurement | 1 |
+| `r-60982e139d` | In-session training protocol > 4. Blind measurement | 1 |
+| `r-b7255e698f` | In-session training protocol > 4. Blind measurement | 1 |
+| `r-06b09c2043` | In-session training protocol > 4. Blind measurement | 2 |
+| `r-ddf2e75b8e` | In-session training protocol > 5. Loop for one skill | 2 |
+| `r-f340cc9b93` | In-session training protocol > 5. Loop for one skill | 1 |
+| `r-472554a80a` | In-session training protocol > 5. Loop for one skill | 1 |
+| `r-9f6e300dcc` | In-session training protocol > 5. Loop for one skill | 1 |
+| `r-2aa805d3d4` | In-session training protocol > 6. Suite runs and noise | 1 |
+| `r-1e32e96846` | In-session training protocol > 6. Suite runs and noise | 1 |
+| `r-78b7b2a7bf` | In-session training protocol > 6. Suite runs and noise | 2 |
+| `r-3d7f426d72` | In-session training protocol > 7. Resuming | 1 |
+| `r-5ec4ca9087` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-f46ccf6526` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-c7438261ce` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-797fe5f052` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-652ef361c1` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-075f98a43a` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-6f72535c8b` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-e584f8fae1` | In-session training protocol > 8. Documents and the weak reader | 2 |
+| `r-c9247acab9` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-379768fa88` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-3deafff4aa` | In-session training protocol > 8. Documents and the weak reader | 2 |
+| `r-00a1ecb78d` | In-session training protocol > 8. Documents and the weak reader | 2 |
+| `r-568562d496` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-519f4b39c4` | In-session training protocol > 8. Documents and the weak reader | 1 |
+| `r-3081526d4d` | In-session training protocol > 9. Edit cap and rejected-edit buffer | 1 |
+| `r-c73545b063` | In-session training protocol > 10. Contract track | 1 |
+| `r-e9691048e5` | In-session training protocol > 11. Retiring queries | 1 |
+| `r-9b073e2f1c` | In-session training protocol > 11. Retiring queries | 2 |
+| `r-d3d7bcd4f8` | In-session training protocol > 11. Retiring queries | 1 |
+| `r-bb6a3ba0b8` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-4ef527a2b4` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-70d8c4c22e` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-3d15665636` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-d5cc74256a` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-90f22a9e1a` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-bb3bbb1ef7` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-c690bbb4aa` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-7cfbe0b464` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |
+| `r-a55c9ed78b` | In-session training protocol > 12. Atom maps, audit, and batch scoring | 1 |

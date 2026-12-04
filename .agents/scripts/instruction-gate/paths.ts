@@ -1,5 +1,6 @@
 import { homedir } from 'node:os';
 import path from 'node:path';
+import { keptSkillDirectoryNames } from '../../utils/scan-ignore.js';
 
 export interface GateTarget {
   readonly document: string;
@@ -115,19 +116,17 @@ export const instructionDocuments = async (
     .map((item) => item.name);
   const skills = await deps.listDirectory(path.join(deps.agentsRoot, 'skills'));
   const skillDocuments = await Promise.all(
-    skills
-      .filter((item) => item.isDirectory)
-      .map(async (item) => {
-        const relative = path.join('skills', item.name);
-        const documents = await walk(deps, relative, central);
-        if (!central) {
-          return documents;
-        }
-        const entries = await deps.listDirectory(path.join(deps.agentsRoot, relative));
-        return entries.some((entry) => entry.name === 'SKILL.md')
-          ? [...documents, path.join('evals', 'skills', item.name, 'rubric.md')]
-          : documents;
-      }),
+    keptSkillDirectoryNames(skills.filter((item) => item.isDirectory)).map(async (name) => {
+      const relative = path.join('skills', name);
+      const documents = await walk(deps, relative, central);
+      if (!central) {
+        return documents;
+      }
+      const entries = await deps.listDirectory(path.join(deps.agentsRoot, relative));
+      return entries.some((entry) => entry.name === 'SKILL.md')
+        ? [...documents, path.join('evals', 'skills', name, 'rubric.md')]
+        : documents;
+    }),
   );
   return [...rootDocuments, ...skillDocuments.flat()].sort();
 };

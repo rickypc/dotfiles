@@ -319,26 +319,25 @@ tags:
 title: Atom map for skills/skill-manager/references/agent-skills-guidance.md
 type: atom-map
 ---
-
 Atoms for `skills/skill-manager/references/agent-skills-guidance.md`.
 
-| Atom           | Placements                                                         | Probes |
-| -------------- | ------------------------------------------------------------------ | ------ |
-| `r-c39592ead2` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
-| `r-bafdfb3b6a` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
-| `r-f386e6833d` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
-| `r-400ebc933f` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
-| `r-8bc86841e5` | Agent Skills creation guidance > Creation and description practice | 1      |
-| `r-f5f5dd7923` | Agent Skills creation guidance > Creation and description practice | 1      |
-| `r-652bd9ae44` | Agent Skills creation guidance > Creation and description practice | 1      |
-| `r-5ecc9b07bf` | Agent Skills creation guidance > Creation and description practice | 1      |
-| `r-c4706b0941` | Agent Skills creation guidance > Creation and description practice | 1      |
-| `r-aa1de81de9` | Agent Skills creation guidance > Output evaluation practice        | 1      |
-| `r-d068972145` | Agent Skills creation guidance > Output evaluation practice        | 2      |
-| `r-4ac328e43a` | Agent Skills creation guidance > Output evaluation practice        | 1      |
-| `r-6997aecc82` | Agent Skills creation guidance > Output evaluation practice        | 1      |
-| `r-bf26acdebf` | Agent Skills creation guidance > Output evaluation practice        | 1      |
-| `r-b40c4f4bf3` | Agent Skills creation guidance > Output evaluation practice        | 1      |
-| `r-acd51ec640` | Agent Skills creation guidance > Script practice                   | 1      |
-| `r-db73745c2e` | Agent Skills creation guidance > Script practice                   | 1      |
-| `r-b9340d1263` | Agent Skills creation guidance > Script practice                   | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-c39592ead2` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
+| `r-bafdfb3b6a` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
+| `r-f386e6833d` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
+| `r-400ebc933f` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
+| `r-8bc86841e5` | Agent Skills creation guidance > Creation and description practice | 1 |
+| `r-f5f5dd7923` | Agent Skills creation guidance > Creation and description practice | 1 |
+| `r-652bd9ae44` | Agent Skills creation guidance > Creation and description practice | 1 |
+| `r-5ecc9b07bf` | Agent Skills creation guidance > Creation and description practice | 1 |
+| `r-c4706b0941` | Agent Skills creation guidance > Creation and description practice | 1 |
+| `r-aa1de81de9` | Agent Skills creation guidance > Output evaluation practice | 1 |
+| `r-d068972145` | Agent Skills creation guidance > Output evaluation practice | 2 |
+| `r-4ac328e43a` | Agent Skills creation guidance > Output evaluation practice | 1 |
+| `r-6997aecc82` | Agent Skills creation guidance > Output evaluation practice | 1 |
+| `r-bf26acdebf` | Agent Skills creation guidance > Output evaluation practice | 1 |
+| `r-b40c4f4bf3` | Agent Skills creation guidance > Output evaluation practice | 1 |
+| `r-acd51ec640` | Agent Skills creation guidance > Script practice | 1 |
+| `r-db73745c2e` | Agent Skills creation guidance > Script practice | 1 |
+| `r-b9340d1263` | Agent Skills creation guidance > Script practice | 1 |

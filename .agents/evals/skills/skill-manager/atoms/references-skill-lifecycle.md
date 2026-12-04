@@ -336,27 +336,26 @@ tags:
 title: Atom map for skills/skill-manager/references/skill-lifecycle.md
 type: atom-map
 ---
-
 Atoms for `skills/skill-manager/references/skill-lifecycle.md`.
 
-| Atom           | Placements                                                              | Probes |
-| -------------- | ----------------------------------------------------------------------- | ------ |
-| `r-86301ce48c` | Skill lifecycle method > 1. Understand the request                      | 1      |
-| `r-3f5992a742` | Skill lifecycle method > 2. Inspect the package and consumers           | 1      |
-| `r-cdb868580c` | Skill lifecycle method > 3. Define the smallest reusable package        | 1      |
-| `r-6efed64dca` | Skill lifecycle method > 3. Define the smallest reusable package        | 1      |
-| `r-d60aa6250e` | Skill lifecycle method > 3. Define the smallest reusable package        | 1      |
-| `r-1d16c4297b` | Skill lifecycle method > 4. Create or update                            | 1      |
-| `r-df605d2e24` | Skill lifecycle method > 4. Create or update                            | 1      |
-| `r-c3ba84e7e5` | Skill lifecycle method > 4. Create or update                            | 1      |
-| `r-26f07de31e` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
-| `r-60df3c6ee5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
-| `r-2e01c56039` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
-| `r-2df987c9b5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
-| `r-49dc72dfb2` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
-| `r-dbb8242e53` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
-| `r-6214a9d6d6` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
-| `r-d6cd55ff85` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
-| `r-4a08e5b265` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
-| `r-f1366932e9` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
-| `r-7b47395b5f` | Skill lifecycle method > 7. Close out                                   | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-86301ce48c` | Skill lifecycle method > 1. Understand the request | 1 |
+| `r-3f5992a742` | Skill lifecycle method > 2. Inspect the package and consumers | 1 |
+| `r-cdb868580c` | Skill lifecycle method > 3. Define the smallest reusable package | 1 |
+| `r-6efed64dca` | Skill lifecycle method > 3. Define the smallest reusable package | 1 |
+| `r-d60aa6250e` | Skill lifecycle method > 3. Define the smallest reusable package | 1 |
+| `r-1d16c4297b` | Skill lifecycle method > 4. Create or update | 1 |
+| `r-df605d2e24` | Skill lifecycle method > 4. Create or update | 1 |
+| `r-c3ba84e7e5` | Skill lifecycle method > 4. Create or update | 1 |
+| `r-26f07de31e` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
+| `r-60df3c6ee5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
+| `r-2e01c56039` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
+| `r-2df987c9b5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
+| `r-49dc72dfb2` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
+| `r-dbb8242e53` | Skill lifecycle method > 6. Validate and forward-test | 1 |
+| `r-6214a9d6d6` | Skill lifecycle method > 6. Validate and forward-test | 1 |
+| `r-d6cd55ff85` | Skill lifecycle method > 6. Validate and forward-test | 1 |
+| `r-4a08e5b265` | Skill lifecycle method > 6. Validate and forward-test | 1 |
+| `r-f1366932e9` | Skill lifecycle method > 6. Validate and forward-test | 1 |
+| `r-7b47395b5f` | Skill lifecycle method > 7. Close out | 1 |

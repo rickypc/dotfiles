@@ -83,10 +83,10 @@ in [usage-patterns.md](references/usage-patterns.md).
   unavailability - and stays inside the envelope's transport receipt.
 - **Wrapper-only:** Never invoke the underlying engine directly, including the backend CLI or a
   hand-spawned MCP server. Do not use `find`, `rg`, `grep`, shell globs, or ad-hoc reads as a
-  caller-side substitute for the wrapper. Use snippets and ranges already returned by `search`.
-  When more context is needed, call `/repo-search read <approved-root>
-  <absolute-file[:start-end]|qualified-symbol>`. In short, never use direct file reads or globs. Do
-  not repeat a search or read for the same returned range.
+  caller-side substitute for the wrapper. Use snippets and ranges already returned by `search`. When
+  more context is needed, call
+  `/repo-search read <approved-root> <absolute-file[:start-end]|qualified-symbol>`. In short, never
+  use direct file reads or globs. Do not repeat a search or read for the same returned range.
 - **Approved root:** The approved root is explicit and never inferred, and every file target must
   stay under it.
 - **Multi-repository coverage:** When a request names or links to a bounded set of repositories,
@@ -223,7 +223,8 @@ request -> enumerate approved root(s) when a bounded set is named
   one fragment, snippet, or binary receipt; an inspect returns one receipt per declared read.
 - **Boundary:** A guessed root, a repeated attempt, a direct backend invocation, an unredacted
   storage path, a denial read as emptiness, or an answer without the envelope is a stop, not a
-  result.
+  result. An answer that carries the envelope and states the cause in `reliability.caveats` is the
+  sanctioned result, not a stop.
 - **Challenge:** With no matching index the search still answers from the staged fallback,
   hidden-file-aware and without an index; with no transport at all the envelope says so in
   `reliability.caveats` instead of failing silently.

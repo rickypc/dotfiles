@@ -17,7 +17,7 @@
     ],
     "validationPassed": 10
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/repo-search/references/engine.md",
   "documentSha256": "4411b1ce919ac8b4a8d35cf7675825bf5905f3f6ac1c0b7e6fb2be1aba1d21ef",
   "fingerprint": {
@@ -46,9 +46,9 @@
     "validationPassed": 10,
     "validationTotal": 10
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "8052e61516917dbb77ffb78efdda23a2d2aaa62342446293af9824e3a913b423",
+  "selfSha256": "b4086be94f02d3a2b2d34d0ef4844c045be9417d46f3b82b3053de20cf843075",
   "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
-  "setSha256": "166673612f7095d3c6ee3ee34b990d7c58727efd14f0b9932279821abe6ca57a"
+  "setSha256": "3de2c89d037484c9f456dfcf0c3acbd0478de241e59372efecef0ae1d6ed9c58"
 }

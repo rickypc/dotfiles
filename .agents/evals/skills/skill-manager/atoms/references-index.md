@@ -159,16 +159,15 @@ tags:
 title: Atom map for skills/skill-manager/references/index.md
 type: atom-map
 ---
-
 Atoms for `skills/skill-manager/references/index.md`.
 
-| Atom           | Placements                  | Probes |
-| -------------- | --------------------------- | ------ |
-| `r-48f569c576` | Skill Manager reference map | 1      |
-| `r-85ffb3df4c` | Skill Manager reference map | 1      |
-| `r-a495a47412` | Skill Manager reference map | 2      |
-| `r-42c026d5b1` | Skill Manager reference map | 2      |
-| `r-a7106faad0` | Skill Manager reference map | 1      |
-| `r-7e67473671` | Skill Manager reference map | 1      |
-| `r-540dd397b2` | Skill Manager reference map | 1      |
-| `r-bb4b755b7b` | Skill Manager reference map | 2      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-48f569c576` | Skill Manager reference map | 1 |
+| `r-85ffb3df4c` | Skill Manager reference map | 1 |
+| `r-a495a47412` | Skill Manager reference map | 2 |
+| `r-42c026d5b1` | Skill Manager reference map | 2 |
+| `r-a7106faad0` | Skill Manager reference map | 1 |
+| `r-7e67473671` | Skill Manager reference map | 1 |
+| `r-540dd397b2` | Skill Manager reference map | 1 |
+| `r-bb4b755b7b` | Skill Manager reference map | 2 |

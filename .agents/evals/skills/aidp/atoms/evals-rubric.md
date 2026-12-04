@@ -173,17 +173,16 @@ tags:
 title: Atom map for evals/skills/aidp/rubric.md
 type: atom-map
 ---
-
 Atoms for `evals/skills/aidp/rubric.md`.
 
-| Atom           | Placements             | Probes |
-| -------------- | ---------------------- | ------ |
-| `r-8ee3ed35dd` | frontmatter            | 1      |
-| `r-b17f9d3052` | frontmatter            | 1      |
-| `r-c23b61a13a` | frontmatter            | 1      |
-| `r-f74dc9a964` | frontmatter            | 1      |
-| `r-ef9c34b4b5` | frontmatter            | 1      |
-| `r-eed2b27802` | AIDP evaluation rubric | 1      |
-| `r-3e0765e4cb` | AIDP evaluation rubric | 1      |
-| `r-6bdd89877c` | AIDP evaluation rubric | 3      |
-| `r-03661dad50` | AIDP evaluation rubric | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-8ee3ed35dd` | frontmatter | 1 |
+| `r-b17f9d3052` | frontmatter | 1 |
+| `r-c23b61a13a` | frontmatter | 1 |
+| `r-f74dc9a964` | frontmatter | 1 |
+| `r-ef9c34b4b5` | frontmatter | 1 |
+| `r-eed2b27802` | AIDP evaluation rubric | 1 |
+| `r-3e0765e4cb` | AIDP evaluation rubric | 1 |
+| `r-6bdd89877c` | AIDP evaluation rubric | 3 |
+| `r-03661dad50` | AIDP evaluation rubric | 1 |

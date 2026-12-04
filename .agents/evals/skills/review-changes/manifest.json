@@ -48,7 +48,7 @@
     "cases": "evals/skills/review-changes/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 39,
+        "queryCount": 47,
         "queryIds": [
           "train-01",
           "train-02",
@@ -88,7 +88,15 @@
           "validation-10",
           "validation-11",
           "validation-12",
-          "pool-review-changes-01"
+          "pool-review-changes-01",
+          "pool-review-changes-02",
+          "pool-review-changes-03",
+          "pool-review-changes-04",
+          "pool-review-changes-05",
+          "pool-review-changes-06",
+          "pool-review-changes-07",
+          "pool-review-changes-08",
+          "pool-review-changes-09"
         ],
         "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
         "sourcePath": "skills/review-changes/SKILL.md"
@@ -147,14 +155,20 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:review-changes",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/review-changes/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/review-changes/rubric.md",
   "sources": [
     {
-      "sha256": "cc447e951b8feae23c6938c555f9cab3e1b8618bd7ca50b7278d9e13722c4332",
+      "sha256": "350de41f3f44ff88c61de3adefbfbd0f88bfd1b2b60bf17d573041d7d2ded912",
       "sourcePath": "skills/review-changes/SKILL.md"
     },
     {

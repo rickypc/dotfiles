@@ -330,7 +330,7 @@
         "sourcePath": "skills/skill-manager/references/skill-template.md"
       },
       {
-        "queryCount": 55,
+        "queryCount": 61,
         "queryIds": [
           "train-20",
           "train-01",
@@ -386,7 +386,13 @@
           "rotation-train-protocol-03",
           "rotation-train-protocol-04",
           "rotation-train-protocol-05",
-          "rotation-train-protocol-06"
+          "rotation-train-protocol-06",
+          "pool-train-protocol-01",
+          "pool-train-protocol-02",
+          "pool-train-protocol-03",
+          "pool-train-protocol-04",
+          "pool-train-protocol-05",
+          "pool-train-protocol-06"
         ],
         "setPath": "evals/skills/skill-manager/comprehension/references-train-protocol.json",
         "sourcePath": "skills/skill-manager/references/train-protocol.md"
@@ -454,7 +460,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:skill-manager",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/skill-manager/",
   "sharedRubric": "evals/rubric.md",
@@ -489,7 +501,7 @@
       "sourcePath": "skills/skill-manager/references/skill-template.md"
     },
     {
-      "sha256": "39a0df29d23ab9efce8e2b8e26e47992a7f102e4bff8912f492efac1ea19f328",
+      "sha256": "bb69eb13bb38d03ea025946c9fbb5275f91e13addb82139a42fb4fe1ea7b086e",
       "sourcePath": "skills/skill-manager/references/train-protocol.md"
     }
   ]

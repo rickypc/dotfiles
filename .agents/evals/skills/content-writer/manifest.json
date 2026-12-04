@@ -149,7 +149,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:content-writer",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/content-writer/",
   "sharedRubric": "evals/rubric.md",

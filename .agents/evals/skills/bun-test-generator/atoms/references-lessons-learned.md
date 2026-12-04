@@ -6,8 +6,8 @@ atoms:
     id: r-8ac8a1eac3
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:hanging-stdin>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:hanging-stdin>'
     precedence: 0
     probeIds:
       - train-01
@@ -20,8 +20,8 @@ atoms:
     id: r-2893f78239
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:focused-green-full-gate-red>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:focused-green-full-gate-red>'
     precedence: 0
     probeIds:
       - train-02
@@ -34,8 +34,8 @@ atoms:
     id: r-4c5a0225aa
     placements:
       - headingPath: &ref_0
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:same-process-built-in-mock>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:same-process-built-in-mock>'
     precedence: 0
     probeIds:
       - train-03
@@ -60,8 +60,8 @@ atoms:
     id: r-68e3db0e47
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:same-process-built-in-mock>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:same-process-built-in-mock>'
     precedence: 0
     probeIds:
       - validation-04
@@ -74,8 +74,8 @@ atoms:
     id: r-da5056412e
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:strict-test-doubles>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:strict-test-doubles>'
     precedence: 0
     probeIds:
       - train-04
@@ -89,8 +89,8 @@ atoms:
     id: r-e95c11daf8
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:real-timers-in-tests>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:real-timers-in-tests>'
     precedence: 0
     probeIds:
       - train-05
@@ -103,8 +103,8 @@ atoms:
     id: r-9650553d82
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:real-timers-in-tests>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:real-timers-in-tests>'
     precedence: 0
     probeIds:
       - train-09
@@ -117,8 +117,8 @@ atoms:
     id: r-dba0fcece0
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:missing-afterEach-cleanup>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:missing-afterEach-cleanup>'
     precedence: 0
     probeIds:
       - train-07
@@ -131,8 +131,8 @@ atoms:
     id: r-2896cf9a97
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:slow-test-anti-patterns>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:slow-test-anti-patterns>'
     precedence: 0
     probeIds:
       - train-10
@@ -145,8 +145,8 @@ atoms:
     id: r-123e8ec535
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:test-structure-for-speed>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:test-structure-for-speed>'
     precedence: 0
     probeIds:
       - validation-06
@@ -159,8 +159,8 @@ atoms:
     id: r-6bc54f13be
     placements:
       - headingPath: &ref_1
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:test-structure-for-speed>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:test-structure-for-speed>'
     precedence: 0
     probeIds:
       - train-08
@@ -185,8 +185,8 @@ atoms:
     id: r-2ef8f15eac
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:test-structure-for-speed>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:test-structure-for-speed>'
     precedence: 0
     probeIds:
       - validation-03
@@ -199,8 +199,8 @@ atoms:
     id: r-9fa02a4070
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:mock-module-rule>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:mock-module-rule>'
     precedence: 0
     probeIds:
       - validation-01
@@ -213,8 +213,8 @@ atoms:
     id: r-cd3ede1302
     placements:
       - headingPath:
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:mock-reset-semantics>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:mock-reset-semantics>'
     precedence: 0
     probeIds:
       - train-06
@@ -227,8 +227,8 @@ atoms:
     id: r-b14727f163
     placements:
       - headingPath: &ref_2
-          - "Lessons Learned: Avoiding Hanging/Slow Tests"
-          - "<pattern:mock-reset-semantics>"
+          - 'Lessons Learned: Avoiding Hanging/Slow Tests'
+          - '<pattern:mock-reset-semantics>'
     precedence: 0
     probeIds:
       - train-11
@@ -282,26 +282,25 @@ tags:
 title: Atom map for skills/bun-test-generator/references/lessons-learned.md
 type: atom-map
 ---
-
 Atoms for `skills/bun-test-generator/references/lessons-learned.md`.
 
-| Atom           | Placements                                                                           | Probes |
-| -------------- | ------------------------------------------------------------------------------------ | ------ |
-| `r-8ac8a1eac3` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:hanging-stdin>               | 1      |
-| `r-2893f78239` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:focused-green-full-gate-red> | 1      |
-| `r-4c5a0225aa` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:same-process-built-in-mock>  | 1      |
-| `r-2ef522f315` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:same-process-built-in-mock>  | 1      |
-| `r-68e3db0e47` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:same-process-built-in-mock>  | 1      |
-| `r-da5056412e` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:strict-test-doubles>         | 2      |
-| `r-e95c11daf8` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:real-timers-in-tests>        | 1      |
-| `r-9650553d82` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:real-timers-in-tests>        | 1      |
-| `r-dba0fcece0` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:missing-afterEach-cleanup>   | 1      |
-| `r-2896cf9a97` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:slow-test-anti-patterns>     | 1      |
-| `r-123e8ec535` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed>    | 1      |
-| `r-6bc54f13be` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed>    | 1      |
-| `r-9d5a32b1b9` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed>    | 1      |
-| `r-2ef8f15eac` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed>    | 1      |
-| `r-9fa02a4070` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-module-rule>            | 1      |
-| `r-cd3ede1302` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-reset-semantics>        | 1      |
-| `r-b14727f163` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-reset-semantics>        | 1      |
-| `r-5e3353cf83` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-reset-semantics>        | 1      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-8ac8a1eac3` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:hanging-stdin> | 1 |
+| `r-2893f78239` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:focused-green-full-gate-red> | 1 |
+| `r-4c5a0225aa` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:same-process-built-in-mock> | 1 |
+| `r-2ef522f315` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:same-process-built-in-mock> | 1 |
+| `r-68e3db0e47` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:same-process-built-in-mock> | 1 |
+| `r-da5056412e` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:strict-test-doubles> | 2 |
+| `r-e95c11daf8` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:real-timers-in-tests> | 1 |
+| `r-9650553d82` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:real-timers-in-tests> | 1 |
+| `r-dba0fcece0` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:missing-afterEach-cleanup> | 1 |
+| `r-2896cf9a97` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:slow-test-anti-patterns> | 1 |
+| `r-123e8ec535` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed> | 1 |
+| `r-6bc54f13be` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed> | 1 |
+| `r-9d5a32b1b9` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed> | 1 |
+| `r-2ef8f15eac` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:test-structure-for-speed> | 1 |
+| `r-9fa02a4070` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-module-rule> | 1 |
+| `r-cd3ede1302` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-reset-semantics> | 1 |
+| `r-b14727f163` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-reset-semantics> | 1 |
+| `r-5e3353cf83` | Lessons Learned: Avoiding Hanging/Slow Tests > <pattern:mock-reset-semantics> | 1 |

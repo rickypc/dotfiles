@@ -125,7 +125,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:frontend-design",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/frontend-design/",
   "sharedRubric": "evals/rubric.md",

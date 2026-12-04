@@ -197,7 +197,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:aidx",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/aidx/",
   "sharedRubric": "evals/rubric.md",

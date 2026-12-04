@@ -14,7 +14,10 @@
   ],
   "artifacts": {
     "activationQueries": "evals/skills/react/trigger-queries.json",
-    "atoms": ["evals/skills/react/atoms/SKILL.md", "evals/skills/react/atoms/evals-rubric.md"],
+    "atoms": [
+      "evals/skills/react/atoms/SKILL.md",
+      "evals/skills/react/atoms/evals-rubric.md"
+    ],
     "cases": "evals/skills/react/cases.jsonl",
     "comprehension": [
       {
@@ -116,7 +119,13 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:react",
-  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "requiredLanes": [
+    "contract",
+    "behavior",
+    "comprehension",
+    "activation",
+    "atoms"
+  ],
   "schemaVersion": 2,
   "scope": "evals/skills/react/",
   "sharedRubric": "evals/rubric.md",

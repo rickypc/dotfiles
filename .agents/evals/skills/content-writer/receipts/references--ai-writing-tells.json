@@ -1,6 +1,18 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": [
+      "train-01",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07",
+      "train-08"
+    ],
+    "validationPassed": 4
+  },
+  "decision": "perfect",
   "document": "skills/content-writer/references/ai-writing-tells.md",
   "documentSha256": "444495b5927af1472ae7a0a1729f7c07ec5f5beb44bc8008f76599c7cc3322e6",
   "fingerprint": {
@@ -26,7 +38,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "7682d86be9fe1817361a5f66bbd52cf11f4235a3f6883c6c8d4eb2c6e5f2eabb",
+  "selfSha256": "fa9f639bdf750d2b9ed7efb9105d6b8924c6d4a47d01e9b9fee90c7c13767d69",
   "setPath": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
-  "setSha256": "edd239e47d90495db520129dbfdac57ae6a07ba58b1d209aef7f8cd9c1232818"
+  "setSha256": "7c0489efaaaaf59fdefc01b41268c270729626bdb283c665a4084afa21106cbc"
 }

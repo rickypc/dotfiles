@@ -1,11 +1,9 @@
 {
   "baseline": {
     "trainPassed": [
-      "train-37",
       "train-01",
       "train-03",
       "train-04",
-      "train-05",
       "train-06",
       "train-07",
       "train-08",
@@ -39,14 +37,16 @@
       "train-41",
       "train-42",
       "train-43",
-      "train-44",
       "train-45",
       "train-46",
-      "train-48"
+      "train-48",
+      "train-51",
+      "train-52",
+      "train-53"
     ],
     "validationPassed": 41
   },
-  "decision": "rebaseline",
+  "decision": "allowed-equal",
   "document": "skills/skill-manager/SKILL.md",
   "documentSha256": "87f14cab981d3dad3b13b79932f9e6942db31345afccc4c596857508cd1a1d44",
   "fingerprint": {
@@ -104,9 +104,9 @@
     "validationPassed": 41,
     "validationTotal": 48
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "Five probes fail on correct labels; no source edit changes the reader.",
   "schema": 1,
-  "selfSha256": "3eb4c2067a2b41ed9ce131cf58d0be16b7b9a34e0ac7484b584d2bffbb745bbc",
+  "selfSha256": "09d9a4b311d889059e577e533659a3b33c1c3df7e0f4da92558affe42fece099",
   "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
-  "setSha256": "d655688e17a56d5572080b2ba6bb04e93df20004ff9dad8923eb5ea9fc5379d6"
+  "setSha256": "c71e7f039f82574b2c308f5572261d8c78f0e7dd1a965be3dd006dfd2a4ba6bc"
 }

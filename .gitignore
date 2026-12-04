@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 *.swp
 .actrc
+.agents/skills/evolve-*
 aidlc
 .android
 .aspnet

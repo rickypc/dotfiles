@@ -157,15 +157,14 @@ tags:
 title: Atom map for evals/skills/aidx/rubric.md
 type: atom-map
 ---
-
 Atoms for `evals/skills/aidx/rubric.md`.
 
-| Atom           | Placements             | Probes |
-| -------------- | ---------------------- | ------ |
-| `r-8ee3ed35dd` | frontmatter            | 1      |
-| `r-b17f9d3052` | frontmatter            | 5      |
-| `r-c23b61a13a` | frontmatter            | 1      |
-| `r-f74dc9a964` | frontmatter            | 1      |
-| `r-ef9c34b4b5` | frontmatter            | 1      |
-| `r-04d35080de` | AIDX evaluation rubric | 2      |
-| `r-3ed88417f8` | AIDX evaluation rubric | 2      |
+| Atom | Placements | Probes |
+| --- | --- | --- |
+| `r-8ee3ed35dd` | frontmatter | 1 |
+| `r-b17f9d3052` | frontmatter | 5 |
+| `r-c23b61a13a` | frontmatter | 1 |
+| `r-f74dc9a964` | frontmatter | 1 |
+| `r-ef9c34b4b5` | frontmatter | 1 |
+| `r-04d35080de` | AIDX evaluation rubric | 2 |
+| `r-3ed88417f8` | AIDX evaluation rubric | 2 |
