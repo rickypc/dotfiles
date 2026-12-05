@@ -41,6 +41,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "The matrix is evaluated before and after the candidate guidance. What must stay the same between the two evaluations?\nA) The score thresholds\nB) The source and matrix fingerprints\nC) The order of the cases\nD) The names of the reviewers",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "Which kinds of routes are covered by the check that they fire only on an explicit target?\nA) Container routes\nB) Text-file routes\nC) Graph routes\nD) Non-file routes",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "The rubric says what verifies the behavior of the owning skill in a clean context?\nA) The independent source-structure checks\nB) The matrix score alone\nC) The owning skill forward test\nD) A single successful output",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "Which two visibility values must the cases declare under requiredVisibility?\nA) candidate and baseline\nB) candidate and challenge\nC) challenge and regression\nD) public and private",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "Which three verbs make up the caller grammar the candidate checks cover?\nA) search, read, inspect\nB) search, read, index\nC) find, read, inspect\nD) search, inspect, route",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

@@ -140,21 +140,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-aa1de81de9
-    placements:
-      - headingPath:
-          - Agent Skills creation guidance
-          - Output evaluation practice
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: aa1de81de94939eaaf44f5fd3c7721016a242e3e3dcadc224092272b6b81c428
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-d068972145
     placements:
       - headingPath: &ref_3
@@ -206,54 +191,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-bf26acdebf
-    placements:
-      - headingPath:
-          - Agent Skills creation guidance
-          - Output evaluation practice
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - combined_pressure
-      - precedence_order
-      - rule_meaning
-    textSha256: bf26acdebf50ddf2b16a34955de38cf7eb88b048b3d58c48f559ac3639134fcf
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-b40c4f4bf3
-    placements:
-      - headingPath:
-          - Agent Skills creation guidance
-          - Output evaluation practice
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: b40c4f4bf3ae5b766dd9652cda312df92df9dd1795d00d28bc802ad1a28e2aca
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-acd51ec640
-    placements:
-      - headingPath:
-          - Agent Skills creation guidance
-          - Script practice
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: acd51ec640c762ccfd45814db2cd144b74f7a969b725fb15e146a162e59ec51b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-db73745c2e
     placements:
       - headingPath:
@@ -270,15 +207,73 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-aa1de81de9
+    placements:
+      - headingPath:
+          - Agent Skills creation guidance
+          - Output evaluation practice
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: aa1de81de94939eaaf44f5fd3c7721016a242e3e3dcadc224092272b6b81c428
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-bf26acdebf
+    placements:
+      - headingPath:
+          - Agent Skills creation guidance
+          - Output evaluation practice
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - precedence_order
+      - rule_meaning
+    textSha256: bf26acdebf50ddf2b16a34955de38cf7eb88b048b3d58c48f559ac3639134fcf
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b40c4f4bf3
+    placements:
+      - headingPath:
+          - Agent Skills creation guidance
+          - Output evaluation practice
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: b40c4f4bf3ae5b766dd9652cda312df92df9dd1795d00d28bc802ad1a28e2aca
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-acd51ec640
+    placements:
+      - headingPath:
+          - Agent Skills creation guidance
+          - Script practice
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: acd51ec640c762ccfd45814db2cd144b74f7a969b725fb15e146a162e59ec51b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-b9340d1263
     placements:
       - headingPath:
           - Agent Skills creation guidance
           - Script practice
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - exception_failure
       - precedence_order
@@ -291,8 +286,11 @@ schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
+    probeId: train-01
+  - mutantsFlipped: 0
+    mutantsTried: 1
     probeId: train-02
-  - mutantsFlipped: 3
+  - mutantsFlipped: 1
     mutantsTried: 3
     probeId: train-04
   - mutantsFlipped: 1
@@ -301,7 +299,7 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-06
-  - mutantsFlipped: 0
+  - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-07
   - mutantsFlipped: 0
@@ -310,34 +308,27 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-10
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-04
 source: skills/skill-manager/references/agent-skills-guidance.md
 tags:
   - atoms
 title: Atom map for skills/skill-manager/references/agent-skills-guidance.md
 type: atom-map
 ---
+
 Atoms for `skills/skill-manager/references/agent-skills-guidance.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-c39592ead2` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
-| `r-bafdfb3b6a` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
-| `r-f386e6833d` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
-| `r-400ebc933f` | Agent Skills creation guidance > Package and `SKILL.md` contract | 1 |
-| `r-8bc86841e5` | Agent Skills creation guidance > Creation and description practice | 1 |
-| `r-f5f5dd7923` | Agent Skills creation guidance > Creation and description practice | 1 |
-| `r-652bd9ae44` | Agent Skills creation guidance > Creation and description practice | 1 |
-| `r-5ecc9b07bf` | Agent Skills creation guidance > Creation and description practice | 1 |
-| `r-c4706b0941` | Agent Skills creation guidance > Creation and description practice | 1 |
-| `r-aa1de81de9` | Agent Skills creation guidance > Output evaluation practice | 1 |
-| `r-d068972145` | Agent Skills creation guidance > Output evaluation practice | 2 |
-| `r-4ac328e43a` | Agent Skills creation guidance > Output evaluation practice | 1 |
-| `r-6997aecc82` | Agent Skills creation guidance > Output evaluation practice | 1 |
-| `r-bf26acdebf` | Agent Skills creation guidance > Output evaluation practice | 1 |
-| `r-b40c4f4bf3` | Agent Skills creation guidance > Output evaluation practice | 1 |
-| `r-acd51ec640` | Agent Skills creation guidance > Script practice | 1 |
-| `r-db73745c2e` | Agent Skills creation guidance > Script practice | 1 |
-| `r-b9340d1263` | Agent Skills creation guidance > Script practice | 1 |
+| Atom           | Placements                                                         | Probes |
+| -------------- | ------------------------------------------------------------------ | ------ |
+| `r-c39592ead2` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
+| `r-bafdfb3b6a` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
+| `r-f386e6833d` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
+| `r-400ebc933f` | Agent Skills creation guidance > Package and `SKILL.md` contract   | 1      |
+| `r-8bc86841e5` | Agent Skills creation guidance > Creation and description practice | 1      |
+| `r-f5f5dd7923` | Agent Skills creation guidance > Creation and description practice | 1      |
+| `r-652bd9ae44` | Agent Skills creation guidance > Creation and description practice | 1      |
+| `r-5ecc9b07bf` | Agent Skills creation guidance > Creation and description practice | 1      |
+| `r-c4706b0941` | Agent Skills creation guidance > Creation and description practice | 1      |
+| `r-d068972145` | Agent Skills creation guidance > Output evaluation practice        | 2      |
+| `r-4ac328e43a` | Agent Skills creation guidance > Output evaluation practice        | 1      |
+| `r-6997aecc82` | Agent Skills creation guidance > Output evaluation practice        | 1      |
+| `r-db73745c2e` | Agent Skills creation guidance > Script practice                   | 1      |

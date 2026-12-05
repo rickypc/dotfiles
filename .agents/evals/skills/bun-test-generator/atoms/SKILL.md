@@ -5,7 +5,7 @@ atoms:
     helpful: 0
     id: r-9966f34040
     placements:
-      - headingPath: &ref_0
+      - headingPath:
           - Bun Test Generator
           - 1. Role & Scope
     precedence: 0
@@ -17,21 +17,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-f0d353470f
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags: []
-    textSha256: f0d353470fc8204978f9b6d731d864e6845e3a3e08a22709458100a35799ec5d
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-b9dab870b7
     placements:
-      - headingPath: &ref_1
+      - headingPath: &ref_0
           - Bun Test Generator
           - 1. Role & Scope
     precedence: 0
@@ -45,7 +33,7 @@ atoms:
     helpful: 0
     id: r-e7e135aba8
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-23
@@ -57,27 +45,13 @@ atoms:
     helpful: 0
     id: r-811137e22e
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-02
     status: active
     tags: []
     textSha256: 811137e22ef0abccfd0e52d2c43d61b1901d5537aaf8424bd884fdf074a60731
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-d4e3c2a14f
-    placements:
-      - headingPath:
-          - Bun Test Generator
-          - 2. Usage
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags: []
-    textSha256: d4e3c2a14fd4b38c2b0158bf2e65df9f854c18be459386830406c6d0ecf09249
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -111,7 +85,7 @@ atoms:
     helpful: 0
     id: r-4cafa08e43
     placements:
-      - headingPath: &ref_2
+      - headingPath:
           - Bun Test Generator
           - 3. Immutable Operational Rules
     precedence: 0
@@ -120,18 +94,6 @@ atoms:
     status: active
     tags: []
     textSha256: 4cafa08e432a1f0d42efeb4f7a9b36071789164fa8edaad7d1a1e68e94f90b1f
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-677b252716
-    placements:
-      - headingPath: *ref_2
-    precedence: 0
-    probeIds:
-      - validation-09
-    status: active
-    tags: []
-    textSha256: 677b2527168255349aa4d2d31cfc107214e4f5b21b46a64b87caf3b3ed74d7d4
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -165,7 +127,7 @@ atoms:
     helpful: 0
     id: r-3a2a2c33c7
     placements:
-      - headingPath: &ref_3
+      - headingPath:
           - Bun Test Generator
           - 3. Immutable Operational Rules
     precedence: 0
@@ -174,18 +136,6 @@ atoms:
     status: active
     tags: []
     textSha256: 3a2a2c33c7e11726ada44e17335e2add80c3a43e2a448f2344778637a07db35b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-2468c09295
-    placements:
-      - headingPath: *ref_3
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags: []
-    textSha256: 2468c09295b315d19a0939560b303b837f0cdc21ffcc10751851c71e242b289a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -200,20 +150,6 @@ atoms:
     status: active
     tags: []
     textSha256: 86a18af9786d0c7f29d08fa1099562f6244e03138134e06e45c192af876271db
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-730ed0c682
-    placements:
-      - headingPath:
-          - Bun Test Generator
-          - 3. Immutable Operational Rules
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags: []
-    textSha256: 730ed0c682ed0a4f66fa05ccb465cfd75504d52436545a19088d674e5eb9d2d7
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -261,7 +197,7 @@ atoms:
     helpful: 0
     id: r-2a4e2a114c
     placements:
-      - headingPath: &ref_4
+      - headingPath: &ref_1
           - Bun Test Generator
           - 4. Input & Context Schema
     precedence: 0
@@ -275,53 +211,13 @@ atoms:
     helpful: 0
     id: r-63aa8a0684
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_1
     precedence: 0
     probeIds:
       - train-17
     status: active
     tags: []
     textSha256: 63aa8a068483dca7c56d21c7cbe768039e8d00264c720ede4f28f29d5cf06657
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-9bc89cf10d
-    placements:
-      - headingPath: &ref_5
-          - Bun Test Generator
-          - 4. Input & Context Schema
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags: []
-    textSha256: 9bc89cf10d5dede9722d85f6e37d1af87f9ca6b6bf8a227e275c3f50b981d5f3
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-657fa0a018
-    placements:
-      - headingPath: *ref_5
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags: []
-    textSha256: 657fa0a018e7d5a4d86823d29a48fd0df148970b6b6489ff4d39a250dca2233b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-24e7450c8e
-    placements:
-      - headingPath:
-          - Bun Test Generator
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-10
-    status: active
-    tags: []
-    textSha256: 24e7450c8e13ca420bcf2fe2066721deda9b0bef83bd87dcaa87e4a786a12123
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -341,7 +237,7 @@ atoms:
     helpful: 0
     id: r-9b57669719
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_2
           - Bun Test Generator
           - 5. Ordered Execution Chain
     precedence: 0
@@ -355,7 +251,7 @@ atoms:
     helpful: 0
     id: r-7dcd0cfec5
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_2
     precedence: 0
     probeIds:
       - train-19
@@ -367,7 +263,7 @@ atoms:
     helpful: 0
     id: r-2dfd823599
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_2
     precedence: 0
     probeIds:
       - train-26
@@ -379,7 +275,7 @@ atoms:
     helpful: 0
     id: r-4893c334eb
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_2
     precedence: 0
     probeIds:
       - train-22
@@ -405,7 +301,7 @@ atoms:
     helpful: 0
     id: r-89b39ae354
     placements:
-      - headingPath: &ref_7
+      - headingPath:
           - Bun Test Generator
           - 5. Ordered Execution Chain
           - Shared-consumer impact and mock isolation
@@ -415,33 +311,6 @@ atoms:
     status: active
     tags: []
     textSha256: 89b39ae354e23e465f86a9bb94111bdb42e9e71e044231a6ab1312ff751652b3
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-8f67f35e38
-    placements:
-      - headingPath: *ref_7
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags: []
-    textSha256: 8f67f35e3839c8310ad55c2102dc45cd7a7b22089e02ee2a370281130cf4cd0d
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-62885992f1
-    placements:
-      - headingPath:
-          - Bun Test Generator
-          - 5. Ordered Execution Chain
-          - Shared-consumer impact and mock isolation
-    precedence: 0
-    probeIds:
-      - validation-13
-    status: active
-    tags: []
-    textSha256: 62885992f1da0d37632bb4a0b9e7935a02d3ab0b443ff96bd0f568a048d9aac9
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -460,24 +329,12 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-eda869597b
+    id: r-43d25bf081
     placements:
-      - headingPath: &ref_8
+      - headingPath:
           - Bun Test Generator
           - 5. Ordered Execution Chain
           - Command-contract preflight
-    precedence: 0
-    probeIds:
-      - validation-12
-    status: active
-    tags: []
-    textSha256: eda869597b9ea66bc7be5c90faa0ab31509928e2524d7e38904efe69ac267cb5
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-43d25bf081
-    placements:
-      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-16
@@ -517,59 +374,18 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-5344f2faa4
+    id: r-f999611355
     placements:
-      - headingPath: &ref_9
+      - headingPath:
           - Bun Test Generator
           - 5. Ordered Execution Chain
           - Command-contract preflight
-    precedence: 0
-    probeIds:
-      - validation-07
-    status: active
-    tags: []
-    textSha256: 5344f2faa408415a572038a89f44900e5550b4dbb283a4c6ef8f07022d18fdba
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-f999611355
-    placements:
-      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - train-25
     status: active
     tags: []
     textSha256: f999611355e8b4df087195a807f3a6cd8a2e3bc785b42dc3118ac3dfee81cdc8
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-be62013907
-    placements:
-      - headingPath:
-          - Bun Test Generator
-          - 5. Ordered Execution Chain
-          - Command-contract preflight
-    precedence: 0
-    probeIds:
-      - validation-07
-    status: active
-    tags: []
-    textSha256: be620139077200a5d11a01483a075f1123290bef98631fb6c0e392b50e2bb9b8
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-9db0312823
-    placements:
-      - headingPath:
-          - Bun Test Generator
-          - 6. Output & Completion Contract
-    precedence: 0
-    probeIds:
-      - validation-08
-    status: active
-    tags: []
-    textSha256: 9db0312823d94ec467ba6bae9800523338330c8ce43aeca54bc2b93be06c0df3
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -584,6 +400,191 @@ atoms:
     status: active
     tags: []
     textSha256: 0e879e8273ce4d14757f5f2b70a0f922ddc0b8119d1db27c6a784df6beef62a6
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-f0d353470f
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 1. Role & Scope
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: f0d353470fc8204978f9b6d731d864e6845e3a3e08a22709458100a35799ec5d
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-d4e3c2a14f
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: d4e3c2a14fd4b38c2b0158bf2e65df9f854c18be459386830406c6d0ecf09249
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-677b252716
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 677b2527168255349aa4d2d31cfc107214e4f5b21b46a64b87caf3b3ed74d7d4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-2468c09295
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 2468c09295b315d19a0939560b303b837f0cdc21ffcc10751851c71e242b289a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-730ed0c682
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 730ed0c682ed0a4f66fa05ccb465cfd75504d52436545a19088d674e5eb9d2d7
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9bc89cf10d
+    placements:
+      - headingPath: &ref_3
+          - Bun Test Generator
+          - 4. Input & Context Schema
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 9bc89cf10d5dede9722d85f6e37d1af87f9ca6b6bf8a227e275c3f50b981d5f3
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-657fa0a018
+    placements:
+      - headingPath: *ref_3
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 657fa0a018e7d5a4d86823d29a48fd0df148970b6b6489ff4d39a250dca2233b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-24e7450c8e
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 24e7450c8e13ca420bcf2fe2066721deda9b0bef83bd87dcaa87e4a786a12123
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8f67f35e38
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 5. Ordered Execution Chain
+          - Shared-consumer impact and mock isolation
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 8f67f35e3839c8310ad55c2102dc45cd7a7b22089e02ee2a370281130cf4cd0d
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-62885992f1
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 5. Ordered Execution Chain
+          - Shared-consumer impact and mock isolation
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 62885992f1da0d37632bb4a0b9e7935a02d3ab0b443ff96bd0f568a048d9aac9
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-eda869597b
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 5. Ordered Execution Chain
+          - Command-contract preflight
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: eda869597b9ea66bc7be5c90faa0ab31509928e2524d7e38904efe69ac267cb5
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-5344f2faa4
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 5. Ordered Execution Chain
+          - Command-contract preflight
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 5344f2faa408415a572038a89f44900e5550b4dbb283a4c6ef8f07022d18fdba
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-be62013907
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 5. Ordered Execution Chain
+          - Command-contract preflight
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: be620139077200a5d11a01483a075f1123290bef98631fb6c0e392b50e2bb9b8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9db0312823
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 6. Output & Completion Contract
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 9db0312823d94ec467ba6bae9800523338330c8ce43aeca54bc2b93be06c0df3
 description: >-
   Rule atoms placed in skills/bun-test-generator/SKILL.md; derived from
   comprehension probe evidence.
@@ -598,71 +599,58 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-09
+  - mutantsFlipped: 1
+    mutantsTried: 2
+    probeId: train-13
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-15
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-17
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-19
   - mutantsFlipped: 1
     mutantsTried: 1
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-07
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-09
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-11
+    probeId: train-23
 source: skills/bun-test-generator/SKILL.md
 tags:
   - atoms
 title: Atom map for skills/bun-test-generator/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/bun-test-generator/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-9966f34040` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-f0d353470f` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-b9dab870b7` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-e7e135aba8` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-811137e22e` | Bun Test Generator > 1. Role & Scope | 1 |
-| `r-d4e3c2a14f` | Bun Test Generator > 2. Usage | 1 |
-| `r-e3e2e69079` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-39aa4275cd` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-4cafa08e43` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-677b252716` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-ddd9003dd6` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-9759c28059` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-3a2a2c33c7` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-2468c09295` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-86a18af978` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-730ed0c682` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-13c55de872` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-55606708c1` | Bun Test Generator > 3. Immutable Operational Rules | 1 |
-| `r-e638c99000` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-2a4e2a114c` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-63aa8a0684` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-9bc89cf10d` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-657fa0a018` | Bun Test Generator > 4. Input & Context Schema | 1 |
-| `r-24e7450c8e` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-6c02e65c93` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-9b57669719` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-7dcd0cfec5` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-2dfd823599` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-4893c334eb` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-ba9ff988ca` | Bun Test Generator > 5. Ordered Execution Chain | 1 |
-| `r-89b39ae354` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1 |
-| `r-8f67f35e38` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1 |
-| `r-62885992f1` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1 |
-| `r-8d8ff9673f` | Bun Test Generator > 5. Ordered Execution Chain > Shared-suite integration | 1 |
-| `r-eda869597b` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-43d25bf081` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-338681a7d4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-1a4369c248` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-5344f2faa4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-f999611355` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-be62013907` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight | 1 |
-| `r-9db0312823` | Bun Test Generator > 6. Output & Completion Contract | 1 |
-| `r-0e879e8273` | Bun Test Generator > 6. Output & Completion Contract | 1 |
+| Atom           | Placements                                                                                  | Probes |
+| -------------- | ------------------------------------------------------------------------------------------- | ------ |
+| `r-9966f34040` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-b9dab870b7` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-e7e135aba8` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-811137e22e` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
+| `r-e3e2e69079` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-39aa4275cd` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-4cafa08e43` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-ddd9003dd6` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-9759c28059` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-3a2a2c33c7` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-86a18af978` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-13c55de872` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-55606708c1` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |
+| `r-e638c99000` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-2a4e2a114c` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-63aa8a0684` | Bun Test Generator > 4. Input & Context Schema                                              | 1      |
+| `r-6c02e65c93` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-9b57669719` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-7dcd0cfec5` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-2dfd823599` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-4893c334eb` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-ba9ff988ca` | Bun Test Generator > 5. Ordered Execution Chain                                             | 1      |
+| `r-89b39ae354` | Bun Test Generator > 5. Ordered Execution Chain > Shared-consumer impact and mock isolation | 1      |
+| `r-8d8ff9673f` | Bun Test Generator > 5. Ordered Execution Chain > Shared-suite integration                  | 1      |
+| `r-43d25bf081` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-338681a7d4` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-1a4369c248` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-f999611355` | Bun Test Generator > 5. Ordered Execution Chain > Command-contract preflight                | 1      |
+| `r-0e879e8273` | Bun Test Generator > 6. Output & Completion Contract                                        | 1      |

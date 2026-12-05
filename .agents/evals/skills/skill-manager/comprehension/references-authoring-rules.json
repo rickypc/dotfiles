@@ -1,0 +1,61 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Never edit protected `.agents` configuration files such as `.gitignore`, `biome.jsonc`, `bunfig.toml`, `LICENSE`, `NOTICE`, `package.json`, or `tsconfig.json`.",
+      "expected": "D",
+      "id": "train-01",
+      "query": "A skill review would be easier if the agent added a script entry to the `.agents` package.json. What does the rule say?\nA) Edit it with a Markdown transaction\nB) Edit it if the change is small\nC) Edit it after taking a backup\nD) Never edit protected `.agents` configuration files such as package.json",
+      "split": "train"
+    },
+    {
+      "evidence": "Never manually alter or discard its backup or lock, or start a replacement transaction for that source.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A `/md-compress finalize` call fails. What must the agent do with the backup and lock?\nA) Delete them and start a replacement transaction\nB) Preserve them and never manually alter or discard them or start a replacement transaction\nC) Edit the backup by hand to match the source\nD) Move them to the trash and retry",
+      "split": "train"
+    },
+    {
+      "evidence": "The `description` field owns activation; `argument-hint` does not control activation. Do not add a competing `trigger` field.",
+      "expected": "A",
+      "id": "train-03",
+      "query": "An author wants `argument-hint` to control when a skill activates and adds a `trigger` field as backup. What does the rule say?\nA) The `description` field owns activation; `argument-hint` does not control it and no `trigger` field may be added\nB) `argument-hint` owns activation\nC) A `trigger` field may be added if kept short\nD) Both fields share activation",
+      "split": "train"
+    },
+    {
+      "evidence": "call `/md-compress begin <absolute-markdown-path>` immediately before editing, edit only the returned source in the same session, then call the exact returned `/md-compress finalize",
+      "expected": "B",
+      "id": "train-04",
+      "query": "The agent must edit one durable Markdown source. Which order is correct?\nA) Finalize, edit, begin.\nB) Begin immediately before editing, edit the returned source in the same session, then run the exact returned finalize action and require `done`.\nC) Guard, edit, finalize.\nD) Begin, finalize, then edit.",
+      "split": "train"
+    },
+    {
+      "evidence": "When `Usage` exposes caller-supplied arguments, provide a matching hint; omit it only when the skill accepts no caller input.",
+      "expected": "A",
+      "id": "train-05",
+      "query": "A skill's Usage exposes caller-supplied arguments. What must the frontmatter `argument-hint` do?\nA) Provide a matching hint.\nB) Be omitted, because it is reserved for activation.\nC) Repeat the description text.\nD) Be added only when a `trigger` field also exists.",
+      "split": "train"
+    },
+    {
+      "evidence": "balanced, realistic positive and near-miss negative prompts",
+      "expected": "C",
+      "id": "train-06",
+      "query": "Which prompt set follows the source's instruction for testing trigger changes?\nA) Only obvious should-trigger prompts.\nB) Only broad keywords, with no negative near-misses.\nC) Balanced, realistic positive and near-miss negative prompts.\nD) Any prompt set after one pass.",
+      "split": "train"
+    },
+    {
+      "evidence": "Test trigger changes with balanced, realistic positive and near-miss negative prompts and repeated runs through the actual registered agent where available.",
+      "expected": "B",
+      "id": "train-07",
+      "query": "When the actual registered agent is available, how does the source say to run trigger-change tests?\nA) Once in the editing agent's current context.\nB) Repeated runs through the actual registered agent.\nC) Only by asking the model what it would load.\nD) No run is needed when the description is clear.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-authoring-rules",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/authoring-rules.md"
+}

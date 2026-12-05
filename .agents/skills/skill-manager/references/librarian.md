@@ -42,19 +42,19 @@ delta rewrites the description line is rejected by `propose`.
 ## 3. check
 
 First inspect the whole no-admissible verdict: per-atom probe vectors, all reader diagnoses, and the
-measured baseline for each candidate. The pinned weak reader consistently judges comprehension on
-the frozen probe set. Its score does not decide policy truth or action compliance: an independent
+measured baseline for each candidate. The pinned objective reader consistently judges comprehension
+on the frozen probe set. Its score does not decide policy truth or action compliance: an independent
 policy owner verifies probe labels against governing rules, and deterministic behavior seals plus
 the instruction gate assess actions. Use diagnoses as hypotheses, verifying each quoted rule against
 the source before editing. If the reader cannot distinguish a candidate from current text, the edit
 has no reader-visible behavior change; restate it or repair the assertion, and do not rerun
 unchanged text. Maintain the intent ledger through every round, verify each change against accepted
-text, and never drop an intent because an earlier round rejected it. The weak reader is the judge:
-when it cannot distinguish the candidate from the current text, the edit has no reader-visible
-behavior change, so restate the candidate toward reader-visible behavior or repair the wrong-shaped
-assertion; never rerun an unchanged measurement. Keep an intent ledger of every change the edit must
-deliver, verify each intent item against the accepted text before closeout, and never drop an intent
-item because an earlier round rejected it.
+text, and never drop an intent because an earlier round rejected it. The objective reader is the
+judge: when it cannot distinguish the candidate from the current text, the edit has no
+reader-visible behavior change, so restate the candidate toward reader-visible behavior or repair
+the wrong-shaped assertion; never rerun an unchanged measurement. Keep an intent ledger of every
+change the edit must deliver, verify each intent item against the accepted text before closeout, and
+never drop an intent item because an earlier round rejected it.
 
 `check` runs the structural checks first, then one batched reader run over every candidate, and then
 prints one verdict for the round. A structural failure skips the reader run and is reported with the
@@ -72,10 +72,10 @@ gains, and the later `gate record` needs the same flag.
 A candidate is admissible only when it loses no core train probe, loses no held-out validation pass,
 and either gains a train probe or proves its intents. A non-additive edit declares its gain
 instrument in the candidate: a compression (negative token delta) carries move-type intents, one per
-merged rule cluster, each an information question the weak reader answers correctly before and after
-the edit, proving the rules survived the rewording; pre-verify the set with evaluate-batch before
-spending a check round. An edit that loses no probe and proves all its intents is admissible even
-with no new passing probe, while word-shuffling that proves no information preservation is not.
+merged rule cluster, each an information question the objective reader answers correctly before and
+after the edit, proving the rules survived the rewording; pre-verify the set with evaluate-batch
+before spending a check round. An edit that loses no probe and proves all its intents is admissible
+even with no new passing probe, while word-shuffling that proves no information preservation is not.
 `check` selects the unique frontier winner, and equal vectors are ordered by fewest changed atoms,
 then smallest token delta, then candidate id.
 

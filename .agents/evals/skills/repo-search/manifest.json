@@ -59,6 +59,7 @@
       "evals/skills/repo-search/atoms/SKILL.md",
       "evals/skills/repo-search/atoms/evals-rubric.md",
       "evals/skills/repo-search/atoms/references-binary-router.md",
+      "evals/skills/repo-search/atoms/references-command-catalog.md",
       "evals/skills/repo-search/atoms/references-engine.md",
       "evals/skills/repo-search/atoms/references-usage-patterns.md"
     ],
@@ -127,6 +128,12 @@
         ],
         "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
         "sourcePath": "skills/repo-search/SKILL.md"
+      },
+      {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/repo-search/comprehension/references-command-catalog.json",
+        "sourcePath": "skills/repo-search/references/command-catalog.md"
       },
       {
         "queryCount": 14,
@@ -245,6 +252,11 @@
         "sourcePath": "skills/repo-search/SKILL.md"
       },
       {
+        "path": "evals/skills/repo-search/receipts/references--command-catalog.json",
+        "setPath": "evals/skills/repo-search/comprehension/references-command-catalog.json",
+        "sourcePath": "skills/repo-search/references/command-catalog.md"
+      },
+      {
         "path": "evals/skills/repo-search/receipts/rubric.json",
         "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/repo-search/rubric.md"
@@ -283,13 +295,7 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:repo-search",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/repo-search/",
   "sharedRubric": "evals/rubric.md",
@@ -298,6 +304,10 @@
     {
       "sha256": "dc4d02c1915eb0a1222ca38bb1b068cbd164d8c8cb38791f38961f30bdd15dc2",
       "sourcePath": "skills/repo-search/SKILL.md"
+    },
+    {
+      "sha256": "067202d3514a9d64bcb0ae3a68c2b165a8fc7dc5ee13237120c9f25479f2923c",
+      "sourcePath": "skills/repo-search/references/command-catalog.md"
     },
     {
       "sha256": "b6825e2fcf480088d241a227446877099da27367622071272cbc69c5cf9ef9e7",

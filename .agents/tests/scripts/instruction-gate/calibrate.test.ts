@@ -142,7 +142,7 @@ test('mutates the selected atoms, records which probes flip, and lists the insen
   const { calls, deps, files, written } = world();
   const report = await calibrateOwners(deps, ['skill:demo'], false);
   expect(calls.map((c) => [c.command, c.args[0], c.args[1]])).toEqual([
-    ['bun', '/tools/scripts/weak-reader/index.ts', 'batch'],
+    ['bun', '/tools/scripts/objective-reader/index.ts', 'batch'],
   ]);
   const [owner] = report.owners;
   expect(owner?.ownerId).toBe('skill:demo');
@@ -190,10 +190,10 @@ test('calibrates every listed owner in order', async () => {
 
 test('reports a failed reader with the sandbox hint only for a no-adapter envelope', async () => {
   await expect(calibrateOwners(world({}, 2).deps, ['skill:demo'], false)).rejects.toThrow(
-    'weak reader exited 1 (no GPU adapter: run this command outside the sandbox): boom',
+    'objective reader exited 1 (no GPU adapter: run this command outside the sandbox): boom',
   );
   await expect(calibrateOwners(world({}, 1).deps, ['skill:demo'], false)).rejects.toThrow(
-    'weak reader exited 1: boom',
+    'objective reader exited 1: boom',
   );
 });
 

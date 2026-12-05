@@ -185,6 +185,9 @@ afterEach(() => {
 | Real random/UUID        | Mock `crypto.randomUUID`           |
 | Real Date/clock         | Mock `Date.now` or use fixed time  |
 
+A test that uses the real clock (`Date.now`) takes the fast alternative `Mock Date.now` or use fixed
+time, never a fake timer; fake timers are only for a real `setTimeout`.
+
 ---
 
 ## <pattern:test-structure-for-speed>

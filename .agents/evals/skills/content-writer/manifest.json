@@ -17,7 +17,8 @@
     "atoms": [
       "evals/skills/content-writer/atoms/SKILL.md",
       "evals/skills/content-writer/atoms/evals-rubric.md",
-      "evals/skills/content-writer/atoms/references-ai-writing-tells.md"
+      "evals/skills/content-writer/atoms/references-ai-writing-tells.md",
+      "evals/skills/content-writer/atoms/references-formatting-and-prose.md"
     ],
     "cases": "evals/skills/content-writer/cases.jsonl",
     "comprehension": [
@@ -85,6 +86,27 @@
           "train-03",
           "train-04",
           "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14"
+        ],
+        "setPath": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json",
+        "sourcePath": "skills/content-writer/references/formatting-and-prose.md"
+      },
+      {
+        "queryCount": 14,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
           "validation-01",
           "validation-02",
           "validation-03",
@@ -126,6 +148,11 @@
         "sourcePath": "skills/content-writer/SKILL.md"
       },
       {
+        "path": "evals/skills/content-writer/receipts/references--formatting-and-prose.json",
+        "setPath": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json",
+        "sourcePath": "skills/content-writer/references/formatting-and-prose.md"
+      },
+      {
         "path": "evals/skills/content-writer/receipts/rubric.json",
         "setPath": "evals/skills/content-writer/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/content-writer/rubric.md"
@@ -149,21 +176,19 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:content-writer",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/content-writer/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/content-writer/rubric.md",
   "sources": [
     {
-      "sha256": "94dad137242a1483be4941c6e762e2d08bbd4f1c07bfc51cf53bcad2641734f6",
+      "sha256": "090b8cdab3425daea9e771b9ab3c14a7e8144d596ea38fddcd9a49f30453054b",
       "sourcePath": "skills/content-writer/SKILL.md"
+    },
+    {
+      "sha256": "71a6a6fe9b4ec1ac401086dde0d5046cef597e9caf54abb611dc5008af8fc73d",
+      "sourcePath": "skills/content-writer/references/formatting-and-prose.md"
     },
     {
       "sha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a",

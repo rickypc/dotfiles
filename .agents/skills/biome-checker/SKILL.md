@@ -42,7 +42,8 @@ for focused checks and declaration-order actions.
   TypeScript grammar. The type check follows the language, not the grammar: `.ts`, `.tsx`, `.mts`,
   and `.cts` paths run `bun check`; `.js`, `.jsx`, `.mjs`, and `.cjs` paths report the type check as
   `not-applicable`. Example: `app.jsx` uses TSX grammar, and its type check is `not-applicable`
-  because it is JavaScript.
+  because it is JavaScript. A `.jsx` file never uses TypeScript grammar. The grammar follows the
+  extension; the type check follows the language.
 - Treat imports, unrecognized or side-effecting top-level statements, duplicate providers, shadowed
   names, syntax errors, and dependency cycles as barriers. Do not cross or repair them.
 - If declaration order is noncanonical, apply only a returned whole-declaration action packet. Never
@@ -127,7 +128,9 @@ bun <agents-root>/scripts/declaration-order.ts --summary <path>
 ### Declaration-order contract
 
 Interfaces and type aliases form one contiguous alphabetical block immediately after imports.
-Runtime declarations are dependency-first and alphabetical among independent declarations. The
+Runtime declarations are dependency-first and alphabetical among independent declarations. A
+declaration that uses another comes after it; alphabetical order never overrides that. Example:
+`alpha` uses `zeta` and there is no cycle, so `zeta` comes first, then `alpha`; no barrier. The
 checker does not use comment regions as ordering metadata. The global `<agents-root>`
 `bun run test:lint` gate runs Biome, declaration-order inspection for every TypeScript source, and
 the all-skill validator as distinct checkers; a failure in any checker fails the gate and must be

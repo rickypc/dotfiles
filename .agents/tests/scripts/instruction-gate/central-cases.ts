@@ -118,7 +118,7 @@ export const readerLogFor = (
   modelRevision = fingerprint.modelRevision,
   runtimeBundleSha256 = fingerprint.bundleSha256,
 ): string =>
-  `[weak-reader] GPU ready; context 3/10 tokens; answered ${promptRows} probes from ${distinctQueries} queries; load 0.001 s, warmup 0.001 s, total 0.002 s; last query first token 0.001 s, total 0.001 s; model revision ${modelRevision}; runtime bundle ${runtimeBundleSha256}`;
+  `[objective-reader] GPU ready; context 3/10 tokens; answered ${promptRows} probes from ${distinctQueries} queries; load 0.001 s, warmup 0.001 s, total 0.002 s; last query first token 0.001 s, total 0.001 s; model revision ${modelRevision}; runtime bundle ${runtimeBundleSha256}`;
 
 export const recordFreshCatalogRun = async (
   context: CentralTestContext,
@@ -436,7 +436,7 @@ const registerNoGpuReceiptTest = (context: CentralTestContext): void => {
     const harness = makeHarness({
       agentsRoot: globalRoot,
       overrides: (spec) =>
-        spec.args.some((arg) => arg.endsWith('/weak-reader/index.ts'))
+        spec.args.some((arg) => arg.endsWith('/objective-reader/index.ts'))
           ? {
               code: 1,
               stderr: '',
@@ -457,7 +457,7 @@ const registerNoGpuReceiptTest = (context: CentralTestContext): void => {
     expect(harness.files.has(join(globalRoot, CATALOG_RECEIPT_PATH))).toBe(false);
     expect(harness.files.get(join(globalRoot, CATALOG_LEDGER_PATH))).toBe('');
     expect([...harness.files.keys()].some((file) => file.includes('/runs/'))).toBe(false);
-    expect(harness.output.join('')).toContain('weak reader exited 1');
+    expect(harness.output.join('')).toContain('objective reader exited 1');
     expect(harness.output.join('')).toContain('GPU adapter unavailable');
   });
 };
@@ -530,7 +530,7 @@ const registerRoutingRunIdAndDiagnosisTests = (context: CentralTestContext): voi
         }
         return undefined;
       },
-      readerStderr: '[weak-reader] unparseable reply for "Hello": "poem"',
+      readerStderr: '[objective-reader] unparseable reply for "Hello": "poem"',
     });
     expect(await record(['descriptions'], {}, harness.deps)).toBe(0);
 

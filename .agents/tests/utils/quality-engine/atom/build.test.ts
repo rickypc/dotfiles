@@ -2,6 +2,7 @@ import { expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
 import realMatter from 'gray-matter';
 import * as realFilesystem from '../../../../utils/filesystem.js';
+import { formatJson } from '../../../../utils/json-format.js';
 import * as realOkf from '../../../../utils/okf.js';
 import * as realAudit from '../../../../utils/quality-engine/atom/audit.js';
 import * as realAtoms from '../../../../utils/quality-engine/atom/index.js';
@@ -111,13 +112,14 @@ test('renders a map that parses back, with a table of active atoms only', () => 
   };
   const text = renderAtomMap(withRetired);
   expect(parseAtomMap(text)).toEqual(withRetired);
-  expect(text).toContain('| Atom | Placements | Probes |');
+  expect(text).toMatch(/\| Atom +\| Placements +\| Probes \|/u);
+  expect(text).toContain('---\n\nAtoms for ');
   expect(text).toContain('A/B');
   expect(text).not.toContain('`r-x`');
   expect(renderAtomMap(built.map)).not.toContain('sensitivity');
 });
 
-const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
+const json = (value: unknown): string => formatJson(value);
 
 const ownerRow = (
   id: string,
@@ -266,15 +268,15 @@ test.each([
   );
 });
 
-test('rebuild accepts and preserves canonical one-space manifest formatting', async () => {
-  const manifest = `${JSON.stringify({ artifacts: { atoms: [] } }, null, 1)}\n`;
+test('rebuild accepts and preserves canonical CRLF manifest formatting', async () => {
+  const manifest = formatJson({ artifacts: { atoms: [] } }).replaceAll('\n', '\r\n');
   const { fileSystem, files } = world({ '/r/evals/skills/demo/manifest.json': manifest });
 
   await rebuildAtomMaps(fileSystem, '/r', { ownerId: 'skill:demo', write: true });
 
   const written = files.get('/r/evals/skills/demo/manifest.json') ?? '';
-  expect(written).toBe(`${JSON.stringify(JSON.parse(written), null, 1)}\n`);
-  expect(written).toContain('\n "artifacts"');
+  expect(written).toBe(formatJson(JSON.parse(written)).replaceAll('\n', '\r\n'));
+  expect(written).toContain('\r\n  "artifacts"');
 });
 
 test('rebuild refreshes the source hashes of a skill manifest together with the map list', async () => {
@@ -382,4 +384,30 @@ test('an atom that was retired and returns to the source is one active atom, not
   });
   expect(map.atoms.filter((atom) => atom.id === idOf(first))).toHaveLength(1);
   expect(map.atoms.find((atom) => atom.id === idOf(first))?.status).toBe('active');
+});
+
+test('writes YAML strings double-quoted so the repository formatter leaves the map unchanged', () => {
+  const heading = 'Atom maps, audit, and batch scoring';
+  const map = {
+    atoms: [
+      {
+        behavioral: false,
+        harmful: 0,
+        helpful: 0,
+        id: 'r-quote',
+        placements: [{ headingPath: [heading] }],
+        precedence: 0,
+        probeIds: [],
+        status: 'active' as const,
+        tags: [],
+        textSha256: hashOf('quote'),
+      },
+    ],
+    sensitivity: [],
+    source: 'doc.md',
+  };
+  const text = renderAtomMap(map);
+  expect(text).toContain(`- "${heading}"`);
+  expect(text).not.toContain(`'${heading}'`);
+  expect(parseAtomMap(text)).toEqual(map);
 });

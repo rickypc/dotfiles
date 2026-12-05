@@ -62,6 +62,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "A design depends on how a theme component handles its `children` prop. How should the executor learn that behavior?\nA) Recall it from the public documentation\nB) Verify the installed source, such as the compiled theme under node_modules\nC) Ask a teammate to remember it\nD) Try it in production and watch",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +70,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "A verification result contradicts what the executor expected. What comes first?\nA) Form a hypothesis and rebuild repeatedly until it works\nB) Rerun the full build unchanged\nC) Loosen the expectation to match the result\nD) Instrument the real pipeline by dumping the actual tree, input, or compiled output, before hypothesizing",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +78,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "The executor finds a known regression just before closing. What does the document require?\nA) Surface it to the human owner as an open decision\nB) Ship it and write it into the limitations note\nC) Hide it until the next release\nD) Mark the plan complete and fix it later",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "When verifying a many-file fan-out, how should each changed file be compared with its baseline?\nA) With a mutating `git checkout` of the file\nB) By eye, one file at a time\nC) Through read-only `git show HEAD:<file>` on paragraph count, word count, and unique-link retention\nD) By checking only the line count",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +94,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "When should lint, type check, and focused coverage on the changed code run relative to the full final gate?\nA) Only after the final gate fails\nB) Before every full final-gate attempt, so lint residuals are not discovered by the gate\nC) Never, because the final gate covers them\nD) Once at the very end, after the gate",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +130,7 @@
       "expected": "C",
       "id": "validation-06",
       "query": "An accepted browser criterion is already proven by retained browser coverage. What does the executor do about `/playwright-test-generator`?\nA) Invoke it anyway to refresh the test\nB) Invoke `/bun-test-generator` instead\nC) Do not invoke it, because retained coverage already proves the criterion\nD) Invoke it only after the final gate",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +138,7 @@
       "expected": "B",
       "id": "validation-07",
       "query": "Which role verifies dependency order, unit completion, risks, and the recorded sequence rationale?\nA) Architect\nB) Delivery\nC) Product\nD) Quality",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

@@ -44,7 +44,7 @@
       "split": "train"
     },
     {
-      "evidence": "missing scope folder is valid for `new-primary`; `writeText` recursively creates missing concept,",
+      "evidence": "missing scope folder is valid for `new-primary` only (search never creates it); `writeText` recursively creates missing concept,",
       "expected": "C",
       "id": "train-07",
       "query": "A new-primary capture targets a scope folder that does not exist yet. What is the rule?\nA) Stop and ask the user to create the folder first\nB) Reject the capture as invalid\nC) It is valid; the writer recursively creates the missing directories\nD) Capture into the shared scope instead",
@@ -111,6 +111,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "The search command returns a receipt with concepts, discovery, and kbInfo. Which part is the answer?\nA) The discovery envelope\nB) The kbInfo block\nC) The concepts list\nD) The raw repo-search output",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +119,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "An agent wants to run search-batch with five distinct queries. What does the skill allow?\nA) Any number of queries\nB) Exactly two queries\nC) Up to ten queries if they are unique\nD) One to four distinct queries only",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +127,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "A reconciliation write fails an evidence check partway through. What does the skill say about existing knowledge?\nA) The failure preserves existing knowledge and names the error\nB) The existing concept is overwritten with the draft\nC) The existing concept is moved to trash\nD) The existing indexes are rebuilt from scratch",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +135,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "An agent wants to look up private-KB concepts quickly with rg and trust the hits. What does the skill say?\nA) That is the preferred fast path\nB) Do not use rg as a private-KB authority\nC) It is allowed only for the shared scope\nD) It is allowed if the root is given as an absolute path",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +143,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "A reconciliation request names two operations as canonical owners. What does the runtime do?\nA) It accepts the first one and ignores the second\nB) It picks the one with the better description\nC) It merges the two operations\nD) It rejects the request, since more than one canonical owner is invalid",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,10 +151,11 @@
       "expected": "A",
       "id": "validation-06",
       "query": "A search returned a matching result and the draft was written successfully. Does that prove the knowledge is correct?\nA) No; a match, draft, or successful write alone does not prove semantic correctness\nB) Yes, a successful write proves correctness\nC) Yes, if the search ranks it first\nD) Yes, if the index was updated",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
-      "evidence": "A missing scope folder yields no local concepts.",
+      "evidence": "A missing scope folder yields no local concepts; search never creates it",
       "expected": "A",
       "id": "train-16",
       "query": "An agent runs search-batch on a scope folder that does not exist yet, and no capture has been run. What does the skill say the result is for that folder?\nA) No local concepts\nB) An error, and the agent must stop\nC) The folder and its indexes are created\nD) Concepts from the shared scope are returned instead",
@@ -237,6 +243,7 @@
       "expected": "B",
       "id": "validation-07",
       "query": "The writer is given an absolute output path in the user's home folder, outside the OS temporary directory. What happens?\nA) It writes the file, because the path is absolute\nB) It rejects the path, since it must be under the actual OS temporary directory\nC) It writes the file and warns\nD) It rewrites the path to /tmp",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -244,6 +251,7 @@
       "expected": "C",
       "id": "validation-08",
       "query": "A batch request has three queries, and two of them are identical after normalization. What does the skill say?\nA) Run all three and merge the results\nB) Run the first two and drop the third\nC) The batch is invalid because duplicate normalized queries are invalid\nD) Run the unique one only and ignore the duplicates",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +259,7 @@
       "expected": "D",
       "id": "validation-09",
       "query": "Which records retain their ALWAYS/NEVER precedence?\nA) Only organization records\nB) Only shared-scope records\nC) Personal and session records\nD) Organization, team, and project records",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +267,7 @@
       "expected": "A",
       "id": "validation-10",
       "query": "After import-plan succeeds, what happens to the source plan file?\nA) The importer preserves the source and returns a receipt\nB) The importer deletes the source and returns a receipt\nC) The importer moves the source into the KB tree\nD) The importer compresses the source in place",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +275,7 @@
       "expected": "C",
       "id": "validation-11",
       "query": "How can the agent learn the KB root and all scope folders without ls-ing directories?\nA) Read the knowledge-base.ts source\nB) Run it with --help and read the usage text\nC) Run search and read kbInfo, which has resolvedRoot and availableIndexes\nD) Read the discovery envelope of a search receipt",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +283,7 @@
       "expected": "B",
       "id": "validation-12",
       "query": "A write was materialized, OKF checks passed, and link checks passed, but the index updates have not happened. Is the write complete?\nA) Yes, OKF and link checks are enough\nB) No; it is complete only after preconditions, OKF checks, link checks, index updates, and receipts all pass\nC) Yes, because index updates are optional\nD) No; it is complete only after a second search ranks the concept first",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +291,7 @@
       "expected": "B",
       "id": "holdout-SKILL-01",
       "query": "Which route matches the skill's capture/reconcile boundary?\nA) Use reconcile for one concept and capture for coordinated multi-concept changes.\nB) Use capture with separate metadata, body, and evidence arguments for one concept; use the fixed writer and reconcile for coordinated multi-concept changes.\nC) Use capture with one reconciliation JSON path for both one-concept and multi-concept writes.\nD) Use import-plan for one concept and direct Markdown edits for coordinated changes.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -286,6 +299,7 @@
       "expected": "A",
       "id": "holdout-SKILL-02",
       "query": "A reconciliation request source contains malformed JSON, although its requested output path is absolute and under the real OS temporary directory. What does the fixed writer do?\nA) It rejects the malformed JSON instead of writing it.\nB) It writes the malformed source unchanged and lets reconcile parse it.\nC) It repairs the JSON semantically and writes the repaired request.\nD) It accepts the source because the output path is valid.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

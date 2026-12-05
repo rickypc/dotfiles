@@ -79,7 +79,7 @@ atoms:
     helpful: 0
     id: r-899db8b544
     placements:
-      - headingPath: &ref_2
+      - headingPath:
           - AIDX execution contract
     precedence: 0
     probeIds:
@@ -92,13 +92,28 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-fec902be12
+    id: r-1e95410ac2
     placements:
-      - headingPath: *ref_2
+      - headingPath:
+          - AIDX execution contract
     precedence: 0
     probeIds:
-      - validation-03
+      - train-08
     status: active
+    tags:
+      - combined_pressure
+      - rule_meaning
+    textSha256: 1e95410ac2157f2c8741b23f25e97f74d07db0407fbb0ed6f1475faa385175ff
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-fec902be12
+    placements:
+      - headingPath: &ref_2
+          - AIDX execution contract
+    precedence: 0
+    probeIds: []
+    status: retired
     tags:
       - precedence_order
       - rule_meaning
@@ -110,9 +125,8 @@ atoms:
     placements:
       - headingPath: *ref_2
     precedence: 0
-    probeIds:
-      - validation-05
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - exception_failure
@@ -121,30 +135,13 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-1e95410ac2
-    placements:
-      - headingPath:
-          - AIDX execution contract
-    precedence: 0
-    probeIds:
-      - train-08
-      - validation-01
-    status: active
-    tags:
-      - combined_pressure
-      - rule_meaning
-    textSha256: 1e95410ac2157f2c8741b23f25e97f74d07db0407fbb0ed6f1475faa385175ff
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-b90b7a2c17
     placements:
       - headingPath: &ref_3
           - AIDX execution contract
     precedence: 0
-    probeIds:
-      - validation-04
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - combined_pressure
       - rule_meaning
@@ -156,9 +153,8 @@ atoms:
     placements:
       - headingPath: *ref_3
     precedence: 0
-    probeIds:
-      - validation-02
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - exception_failure
       - precedence_order
@@ -171,10 +167,16 @@ schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
+    probeId: train-01
+  - mutantsFlipped: 0
+    mutantsTried: 1
     probeId: train-02
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-03
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-04
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-05
@@ -190,36 +192,21 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-09
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-01
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-02
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-04
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-05
 source: skills/aidx/references/execution-contract.md
 tags:
   - atoms
 title: Atom map for skills/aidx/references/execution-contract.md
 type: atom-map
 ---
+
 Atoms for `skills/aidx/references/execution-contract.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-9e49b18f40` | AIDX execution contract | 1 |
-| `r-f256abdb3b` | AIDX execution contract | 2 |
-| `r-921533a949` | AIDX execution contract | 1 |
-| `r-fa2022d6d8` | AIDX execution contract | 1 |
-| `r-6672a0a86a` | AIDX execution contract | 2 |
-| `r-899db8b544` | AIDX execution contract | 1 |
-| `r-fec902be12` | AIDX execution contract | 1 |
-| `r-d8ac8f0f3c` | AIDX execution contract | 1 |
-| `r-1e95410ac2` | AIDX execution contract | 2 |
-| `r-b90b7a2c17` | AIDX execution contract | 1 |
-| `r-a880f12553` | AIDX execution contract | 1 |
+| Atom           | Placements              | Probes |
+| -------------- | ----------------------- | ------ |
+| `r-9e49b18f40` | AIDX execution contract | 1      |
+| `r-f256abdb3b` | AIDX execution contract | 2      |
+| `r-921533a949` | AIDX execution contract | 1      |
+| `r-fa2022d6d8` | AIDX execution contract | 1      |
+| `r-6672a0a86a` | AIDX execution contract | 2      |
+| `r-899db8b544` | AIDX execution contract | 1      |
+| `r-1e95410ac2` | AIDX execution contract | 1      |

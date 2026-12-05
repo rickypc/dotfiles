@@ -1,0 +1,40 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Exit codes: 0 answered, 1 failure; the failure envelope `data.reason` is `failure`, `integrity`, `missing-dependency`, `no-adapter`, or `too-long`.",
+      "expected": "A",
+      "id": "train-01",
+      "query": "Which list names every `data.reason` the weak reader failure envelope can carry?\nA) `failure`, `integrity`, `missing-dependency`, `no-adapter`, `too-long`\nB) `failure`, `no-adapter`\nC) `integrity`, `too-long`, `timeout`\nD) `failure`, `integrity`, `network`",
+      "split": "train"
+    },
+    {
+      "evidence": "When the process is sandboxed it finds no adapter and fails with reason `no-adapter`.",
+      "expected": "C",
+      "id": "train-02",
+      "query": "A sandboxed weak-reader run finds no GPU adapter. What does it report?\nA) Exit 0 with reason `failure`\nB) Exit 2 with reason `no-adapter`\nC) Exit 1 with reason `no-adapter`\nD) Exit 1 with reason `integrity`",
+      "split": "train"
+    },
+    {
+      "evidence": "For every miss the reader quotes the sentence it relied on, says what was hard to read, and proposes a clearer replacement. Treat the output as a lead: check each proposal against the document before editing.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "A document suggestion has an `Option text` that does not match its derived label, although the raw `Answer: A` and source support expected A. What should the editor conclude?\nA) The source is wrong and must be rewritten.\nB) The diagnosis failed deterministic evidence checks; preserve the source and answer key, then repair the reader or suggestion path.\nC) Change the expected label to fit the invalid field.\nD) Repeat the same suggestion call until `Check` becomes true.",
+      "split": "train"
+    },
+    {
+      "evidence": "Treat the output as a lead: check each proposal against the document before editing.",
+      "expected": "D",
+      "id": "train-04",
+      "query": "Which exact field order does the deterministic validator require from a document `train suggest` result?\nA) `Issue`, `Evidence`, `Suggestion`.\nB) `Rule`, `Application`, `Selected option`, `Answer`, `Explanation`, `Repair`, `Check`.\nC) `id`, `query`, `expected`, `given`, `rawReply`.\nD) `Issue`, `Rule`, `Derived answer`, `Option text`, `Reader answer`, `Repair`, `Check`.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-objective-reader",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/objective-reader.md"
+}

@@ -1,0 +1,23 @@
+{
+  "baseline": null,
+  "decision": "baseline",
+  "document": "skills/biome-checker/references/tool-configuration.md",
+  "documentSha256": "5c70904aed8ad6f32c0ff5d94d2722ede3aa4b1b149345d2ab7f3150a4d48e4a",
+  "fingerprint": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0,
+    "validationTotal": 0
+  },
+  "reason": "",
+  "schema": 1,
+  "selfSha256": "775bcaac71b86d2433144617bcb7adba5223eae01533c270ccf2959b6197006a",
+  "setPath": "evals/skills/biome-checker/comprehension/references-tool-configuration.json",
+  "setSha256": "7b21b6ee8eaf22ede5b32bed40849c771c50b27540043860d4f0f8542c6fcb98"
+}

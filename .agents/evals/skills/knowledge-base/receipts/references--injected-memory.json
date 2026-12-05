@@ -1,0 +1,23 @@
+{
+  "baseline": null,
+  "decision": "baseline",
+  "document": "skills/knowledge-base/references/injected-memory.md",
+  "documentSha256": "dc713c4b883aa25e7addd3e64a12444d91cabfa66ac00e47fffcdb1080935611",
+  "fingerprint": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0,
+    "validationTotal": 0
+  },
+  "reason": "",
+  "schema": 1,
+  "selfSha256": "aa768e701d971c5f82089038af7e14534f80fcbb34203a532838e61d68d4ad52",
+  "setPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
+  "setSha256": "ac1389b68d16e6e6cd764e47ef627932c69a1c0e5490877264f3a222c4f6b862"
+}

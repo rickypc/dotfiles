@@ -118,6 +118,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "A plan contains no code changes. What happens with the `/review-changes` handoff?\nA) It still runs in an isolated child session\nB) It is skipped\nC) It runs in the parent session instead\nD) It runs only after the final gate",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +126,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "A completed plan is obsolete and holds no durable verified knowledge. What is the retirement?\nA) Import it into the KB with `--remove-source` anyway\nB) Delete it with `rm`\nC) Leave it where it is\nD) Record the disposition and move the source plan to `~/.Trash/` without importing it",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +134,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "A plan's `status` frontmatter is still `pending`. May AIDX pass `--remove-source` to the importer?\nA) No, never pass `--remove-source` to a plan whose status is not `completed`\nB) Yes, because the importer checks completion itself\nC) Yes, if the plan has no unchecked items\nD) Yes, as long as the KB write succeeds",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +142,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "The importer ran, but the closeout output does not name a `retiredTo` path. How does the document describe this?\nA) An acceptable soft option\nB) A finished retirement with a small omission\nC) An unfinished retirement\nD) A reason to remove the source plan by hand",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +150,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "When should the hidden-character sanitizer run relative to the final gate?\nA) On the gate itself, as part of it\nB) Once, immediately before the final gate, after every implementation and focused check\nC) After the final gate passes\nD) Before the first implementation step",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +158,7 @@
       "expected": "C",
       "id": "validation-06",
       "query": "The final gate returns a non-blocked action packet. How does AIDX treat it?\nA) As display-only output to show the user\nB) As a user handoff to apply manually\nC) As executable repair evidence: apply it through the owner's route, verify only allowedPaths changed, and rerun the identical gate\nD) As optional advice it may ignore",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -160,6 +166,7 @@
       "expected": "A",
       "id": "validation-07",
       "query": "While implementing, the agent wants to add a factory and a new configuration surface for possible later use. What does the minimal-implementation discipline say?\nA) Do not add an unrequested abstraction, factory, configuration surface, boilerplate, or scaffolding for later\nB) Add them, since they make later changes cheaper\nC) Add them only if the plan is long\nD) Add them but keep them undocumented",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -222,7 +229,7 @@
       "evidence": "If AIDX cannot write this closeout, or the completed-plan validator fails, it must stop. Do not import the plan into the KB and do not move it to `~/.Trash/`, even when it holds verified reusable lessons. Fix the closeout first.",
       "expected": "A",
       "id": "train-25",
-      "query": "The completed-plan validator fails. The plan holds verified reusable lessons. What does AIDX do?\nA) Stop; do not distill or remove the plan\nB) Run the KB import with `--remove-source` anyway\nC) Import without `--remove-source`, then fix the closeout\nD) Move the plan to `~/.Trash/` without importing it",
+      "query": "The completed-plan validator fails. The plan holds verified reusable lessons. What does AIDX do?\nA) Stop and leave the plan where it is\nB) Run the KB import with `--remove-source` anyway\nC) Import without `--remove-source`, then fix the closeout\nD) Copy the lessons into the KB by hand, then move the plan to `~/.Trash/`",
       "split": "train"
     },
     {
@@ -251,6 +258,7 @@
       "expected": "B",
       "id": "validation-08",
       "query": "The supplied path sits under `<agents-root>/plans/<repo-search-index>/`, but it is a symlink that resolves to a file outside that tree. What does AIDX do?\nA) Accept it because the path text is inside the tree\nB) Reject it before mutation\nC) Copy the target into the tree and use the copy\nD) Read it but do not mutate anything",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +266,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "The isolated `/review-changes` run returns no findings. The plan has its own validation steps. What does AIDX do?\nA) Still runs the plan's required validation\nB) Skips the plan's validation because the review passed\nC) Runs only the validation steps that touch changed files\nD) Asks the reviewer to run the plan's validation",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +274,7 @@
       "expected": "D",
       "id": "validation-10",
       "query": "A session resumed from the last checkpoint and finished all remaining steps. What about closeout?\nA) Skipped, because a checkpoint already holds receipts\nB) Optional once every step is marked done\nC) Only the sanitizer is needed\nD) Execution still ends with the completed-plan closeout and validation",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +282,7 @@
       "expected": "C",
       "id": "validation-11",
       "query": "AIDX just ran the sanitizer with `--write` after reviewing the dry run. What comes next?\nA) Run the final gate without checking anything\nB) Run `--write` again to confirm it is stable\nC) Re-diff so any sanitized line is part of the same closeout batch\nD) Undo the write pass if it changed files",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +290,7 @@
       "expected": "B",
       "id": "validation-12",
       "query": "The final gate returned a safe non-blocked action packet. AIDX applied it through the owner's apply route and confirmed only `allowedPaths` changed. What next?\nA) Run a narrower subset of the gate\nB) Rerun the identical gate\nC) Stop and hand the packet result to the user\nD) Close out without rerunning the gate",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -286,6 +298,7 @@
       "expected": "A",
       "id": "validation-13",
       "query": "A plan's frontmatter still says `status: pending`. What proves the terminal state?\nA) The current checklist, receipts, acceptance mapping, and final gate together\nB) The frontmatter `status` field alone\nC) The `status` field plus the checklist\nD) A green final gate alone",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -293,6 +306,7 @@
       "expected": "B",
       "id": "validation-14",
       "query": "A plan's CHRONOLOGICAL WORKFLOW lists its steps as prose paragraphs with no checkbox markers. What does AIDX do?\nA) Convert the steps into checkboxes itself and proceed\nB) Reject the plan because there is no shared completion state\nC) Keep a separate private checklist and execute the prose\nD) Execute the steps and tick boxes only at closeout",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -300,6 +314,7 @@
       "expected": "D",
       "id": "validation-15",
       "query": "A turn aborted after phase 2 wrote its checkpoint, and a fresh session resumes the plan. What happens?\nA) Re-derive phases 1 and 2 from the plan to confirm them\nB) Re-run phase 2 steps to double-check the receipts\nC) Restart at phase 1 and skip steps already ticked\nD) Continue from the next action recorded in the last checkpoint",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -307,6 +322,7 @@
       "expected": "A",
       "id": "validation-16",
       "query": "After closeout, the completed-plan validator fails. What happens to the plan file?\nA) It stays in place and AIDX stops to fix the closeout\nB) It is moved to the trash as obsolete\nC) It is imported into the knowledge base, then trashed\nD) It is left pending and the pending-plan validator is used",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -314,6 +330,7 @@
       "expected": "B",
       "id": "validation-17",
       "query": "A completed plan holds verified reusable lessons and is chosen for distillation. When may its source file leave the plans directory?\nA) Immediately, before the import, to avoid duplicates\nB) Only after the KB write and receipt succeed\nC) Only after the user manually approves the trash move\nD) Never, distilled plans are kept permanently",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

@@ -55,6 +55,7 @@
       "expected": "D",
       "id": "validation-01",
       "query": "Where are the command options and arguments for building the evidence set defined?\nA) In this contract's role table\nB) In the language routing table\nC) In each plan's own TARGET DIRECTIVES\nD) In SKILL.md, while this reference supplies only planning obligations and interpretation rules",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -62,6 +63,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "A plan covers a non-functional requirement such as reliability, but the user gave no numbers. What does the contract say?\nA) Do not invent numeric targets\nB) Pick the industry standard numeric target\nC) Copy the targets from a similar project\nD) Use a high default and lower it later",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +71,7 @@
       "expected": "B",
       "id": "validation-03",
       "query": "How should the planner choose a language profile such as Go or Python?\nA) From the file extension it expects the project to use\nB) Only from profiles supported by repository evidence, never from a guessed extension\nC) From the language the user mentions in passing\nD) From the most popular language for that kind of project",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +79,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "A project reports a high test coverage number. What does the contract say about it as proof?\nA) It is enough proof of the acceptance items\nB) It replaces the acceptance-to-proof matrix\nC) It never substitutes for mapped acceptance proof\nD) It is enough only for UI work",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -112,6 +116,7 @@
       "expected": "C",
       "id": "validation-05",
       "query": "During delivery the team finds a performance problem that changes the proof strategy. What does the contract treat this as?\nA) A limitation to record at the end only\nB) A reason to raise the numeric target\nC) A re-plan trigger\nD) A reason to replace the final gate",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -119,6 +124,7 @@
       "expected": "B",
       "id": "validation-06",
       "query": "The repository evidence shows Go code. Which planning obligation does the Go profile name?\nA) Model ownership, borrowing, error variants, and unsafe scope explicitly\nB) Preserve small consumer-owned interfaces and propagate context and deadlines\nC) Treat navigation, permissions, and lifecycle as behavior\nD) Avoid blocking async paths and mutable defaults",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {

@@ -24,7 +24,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-01
-      - validation-12
     status: active
     tags:
       - boundary
@@ -49,25 +48,11 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-869a5e0dbc
-    placements:
-      - headingPath: &ref_1
-          - React
-          - 2. Usage
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 869a5e0dbcb28282acb7b9891d0c2bd11ed7c44950a78af3cb110ca03539a23b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-cec4641a07
     placements:
-      - headingPath: *ref_1
+      - headingPath:
+          - React
+          - 2. Usage
     precedence: 0
     probeIds:
       - train-02
@@ -97,7 +82,7 @@ atoms:
     helpful: 0
     id: r-74a96343b7
     placements:
-      - headingPath: &ref_2
+      - headingPath: &ref_1
           - React
           - 3. Immutable Operational Rules
     precedence: 0
@@ -112,11 +97,10 @@ atoms:
     helpful: 0
     id: r-6be89d4017
     placements:
-      - headingPath: *ref_2
+      - headingPath: *ref_1
     precedence: 0
     probeIds:
       - train-04
-      - validation-03
     status: active
     tags:
       - rule_meaning
@@ -126,7 +110,7 @@ atoms:
     helpful: 0
     id: r-6eb8e18451
     placements:
-      - headingPath: &ref_3
+      - headingPath: &ref_2
           - React
           - 3. Immutable Operational Rules
     precedence: 0
@@ -143,11 +127,10 @@ atoms:
     helpful: 0
     id: r-87ac819fc5
     placements:
-      - headingPath: *ref_3
+      - headingPath: *ref_2
     precedence: 0
     probeIds:
       - train-05
-      - validation-09
     status: active
     tags:
       - combined_pressure
@@ -159,7 +142,7 @@ atoms:
     helpful: 0
     id: r-755269447b
     placements:
-      - headingPath: &ref_4
+      - headingPath: &ref_3
           - React
           - 3. Immutable Operational Rules
     precedence: 0
@@ -175,7 +158,7 @@ atoms:
     helpful: 0
     id: r-12c598c53c
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_3
     precedence: 0
     probeIds:
       - train-06
@@ -187,54 +170,11 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-5c930b76f7
-    placements:
-      - headingPath: &ref_5
-          - React
-          - 3. Immutable Operational Rules
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 5c930b76f781896c7ded988106680132aa350b4d4a2cb38de552944a50cd6997
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-ccb1a69dac
-    placements:
-      - headingPath: *ref_5
-    precedence: 0
-    probeIds:
-      - validation-08
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: ccb1a69dac221589445c300e6e612d48d731fafefe3ece9949a1e8829b841a74
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-aab8b7f8e7
-    placements:
-      - headingPath: &ref_6
-          - React
-          - 3. Immutable Operational Rules
-    precedence: 0
-    probeIds:
-      - validation-10
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: aab8b7f8e7525d7c744fdfe87fa0502b7718b53170fa727475f82bf9b8c80d48
-  - behavioral: true
-    harmful: 0
-    helpful: 0
     id: r-0308bb11a7
     placements:
-      - headingPath: *ref_6
+      - headingPath:
+          - React
+          - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
       - train-07
@@ -281,7 +221,7 @@ atoms:
     helpful: 0
     id: r-c7aa04d354
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_4
           - React
           - 4. Input & Context Schema
     precedence: 0
@@ -300,7 +240,7 @@ atoms:
     helpful: 0
     id: r-20b87a7a0f
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_4
     precedence: 0
     probeIds:
       - train-09
@@ -312,26 +252,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-c0476815e9
-    placements:
-      - headingPath:
-          - React
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: c0476815e98186fbb6ce77bce932a0fa0898d5e308ca9f9d53ff31b8356904b9
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-bba169d0b9
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_5
           - React
           - 5. Ordered Execution Chain
     precedence: 0
@@ -346,7 +269,7 @@ atoms:
     helpful: 0
     id: r-c2cbb8939c
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-10
@@ -359,7 +282,7 @@ atoms:
     helpful: 0
     id: r-4827fe1a36
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-20
@@ -387,56 +310,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-267c23695b
-    placements:
-      - headingPath: &ref_9
-          - React
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-fd5592a1b5
-    placements:
-      - headingPath: *ref_9
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: fd5592a1b5be596487f0e49a9970f461b99dee960a5abe6d8d078d6020706f08
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-e8cbb89afc
-    placements:
-      - headingPath: *ref_9
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: e8cbb89afc68c585e6ed66430fc17a66057113b4f573aae1f72c156c96aca4a4
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-7cd46e55ab
     placements:
-      - headingPath: &ref_10
+      - headingPath: &ref_6
           - React
           - 5. Ordered Execution Chain
     precedence: 0
@@ -451,7 +327,7 @@ atoms:
     helpful: 0
     id: r-9847aa9d88
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-23
@@ -464,7 +340,7 @@ atoms:
     helpful: 0
     id: r-f94e06c217
     placements:
-      - headingPath: &ref_11
+      - headingPath: &ref_7
           - React
           - 5. Ordered Execution Chain
           - Shared implementation rules
@@ -481,7 +357,7 @@ atoms:
     helpful: 0
     id: r-209991b691
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-14
@@ -494,7 +370,7 @@ atoms:
     helpful: 0
     id: r-498e35df32
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-24
@@ -507,7 +383,7 @@ atoms:
     helpful: 0
     id: r-3e634931b4
     placements:
-      - headingPath: &ref_12
+      - headingPath: &ref_8
           - React
           - 5. Ordered Execution Chain
           - Optional view transitions
@@ -526,11 +402,10 @@ atoms:
     helpful: 0
     id: r-f5ad35d7fa
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-19
-      - validation-04
     status: active
     tags:
       - boundary
@@ -542,7 +417,7 @@ atoms:
     helpful: 0
     id: r-7ec2333952
     placements:
-      - headingPath: &ref_13
+      - headingPath: &ref_9
           - React
           - 5. Ordered Execution Chain
           - Testing and evidence
@@ -561,7 +436,7 @@ atoms:
     helpful: 0
     id: r-a7471b2834
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - train-21
@@ -575,7 +450,7 @@ atoms:
     helpful: 0
     id: r-e236bd1520
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - train-12
@@ -604,7 +479,7 @@ atoms:
     helpful: 0
     id: r-e545f70965
     placements:
-      - headingPath: &ref_14
+      - headingPath:
           - React
           - 6. Output & Completion Contract
     precedence: 0
@@ -616,16 +491,134 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: e545f70965d3ca2377a282d1470f6b7e49e40ae401eaa0c56fac2c1408f41812
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-869a5e0dbc
+    placements:
+      - headingPath:
+          - React
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 869a5e0dbcb28282acb7b9891d0c2bd11ed7c44950a78af3cb110ca03539a23b
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-5c930b76f7
+    placements:
+      - headingPath: &ref_10
+          - React
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 5c930b76f781896c7ded988106680132aa350b4d4a2cb38de552944a50cd6997
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-ccb1a69dac
+    placements:
+      - headingPath: *ref_10
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: ccb1a69dac221589445c300e6e612d48d731fafefe3ece9949a1e8829b841a74
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-aab8b7f8e7
+    placements:
+      - headingPath:
+          - React
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: aab8b7f8e7525d7c744fdfe87fa0502b7718b53170fa727475f82bf9b8c80d48
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-c0476815e9
+    placements:
+      - headingPath:
+          - React
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: c0476815e98186fbb6ce77bce932a0fa0898d5e308ca9f9d53ff31b8356904b9
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-267c23695b
+    placements:
+      - headingPath: &ref_11
+          - React
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-fd5592a1b5
+    placements:
+      - headingPath: *ref_11
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: fd5592a1b5be596487f0e49a9970f461b99dee960a5abe6d8d078d6020706f08
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-e8cbb89afc
+    placements:
+      - headingPath: *ref_11
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: e8cbb89afc68c585e6ed66430fc17a66057113b4f573aae1f72c156c96aca4a4
   - behavioral: true
     harmful: 0
     helpful: 0
     id: r-d7d39789ca
     placements:
-      - headingPath: *ref_14
+      - headingPath:
+          - React
+          - 6. Output & Completion Contract
     precedence: 0
-    probeIds:
-      - validation-01
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - rule_meaning
@@ -639,9 +632,8 @@ atoms:
           - React
           - 7. Evaluation Anchors
     precedence: 0
-    probeIds:
-      - validation-07
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - exception_failure
@@ -670,64 +662,46 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-26
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-01
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-07
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-11
 source: skills/react/SKILL.md
 tags:
   - atoms
 title: Atom map for skills/react/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/react/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-ec2b2f64fd` | React > 1. Role & Scope | 1 |
-| `r-c59eaf4fb5` | React > 1. Role & Scope | 2 |
-| `r-dc211030ce` | React > 1. Role & Scope | 2 |
-| `r-869a5e0dbc` | React > 2. Usage | 1 |
-| `r-cec4641a07` | React > 2. Usage | 1 |
-| `r-59d03bbe47` | React > 3. Immutable Operational Rules | 1 |
-| `r-74a96343b7` | React > 3. Immutable Operational Rules | 1 |
-| `r-6be89d4017` | React > 3. Immutable Operational Rules | 2 |
-| `r-6eb8e18451` | React > 3. Immutable Operational Rules | 1 |
-| `r-87ac819fc5` | React > 3. Immutable Operational Rules | 2 |
-| `r-755269447b` | React > 3. Immutable Operational Rules | 1 |
-| `r-12c598c53c` | React > 3. Immutable Operational Rules | 1 |
-| `r-5c930b76f7` | React > 3. Immutable Operational Rules | 1 |
-| `r-ccb1a69dac` | React > 3. Immutable Operational Rules | 1 |
-| `r-aab8b7f8e7` | React > 3. Immutable Operational Rules | 1 |
-| `r-0308bb11a7` | React > 3. Immutable Operational Rules | 1 |
-| `r-b89922810a` | React > 3. Immutable Operational Rules | 1 |
-| `r-8dde50f842` | React > 4. Input & Context Schema | 1 |
-| `r-c7aa04d354` | React > 4. Input & Context Schema | 2 |
-| `r-20b87a7a0f` | React > 4. Input & Context Schema | 1 |
-| `r-c0476815e9` | React > 5. Ordered Execution Chain | 1 |
-| `r-bba169d0b9` | React > 5. Ordered Execution Chain | 1 |
-| `r-c2cbb8939c` | React > 5. Ordered Execution Chain | 1 |
-| `r-4827fe1a36` | React > 5. Ordered Execution Chain | 1 |
-| `r-f9f325dbc1` | React > 5. Ordered Execution Chain | 1 |
-| `r-267c23695b` | React > 5. Ordered Execution Chain | 1 |
-| `r-fd5592a1b5` | React > 5. Ordered Execution Chain | 1 |
-| `r-e8cbb89afc` | React > 5. Ordered Execution Chain | 1 |
-| `r-7cd46e55ab` | React > 5. Ordered Execution Chain | 1 |
-| `r-9847aa9d88` | React > 5. Ordered Execution Chain | 1 |
-| `r-f94e06c217` | React > 5. Ordered Execution Chain > Shared implementation rules | 1 |
-| `r-209991b691` | React > 5. Ordered Execution Chain > Shared implementation rules | 1 |
-| `r-498e35df32` | React > 5. Ordered Execution Chain > Shared implementation rules | 1 |
-| `r-3e634931b4` | React > 5. Ordered Execution Chain > Optional view transitions | 2 |
-| `r-f5ad35d7fa` | React > 5. Ordered Execution Chain > Optional view transitions | 2 |
-| `r-7ec2333952` | React > 5. Ordered Execution Chain > Testing and evidence | 2 |
-| `r-a7471b2834` | React > 5. Ordered Execution Chain > Testing and evidence | 1 |
-| `r-e236bd1520` | React > 5. Ordered Execution Chain > Testing and evidence | 1 |
-| `r-87d643ec9e` | React > 6. Output & Completion Contract | 1 |
-| `r-e545f70965` | React > 6. Output & Completion Contract | 1 |
-| `r-d7d39789ca` | React > 6. Output & Completion Contract | 1 |
-| `r-82dfcb1a12` | React > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                       | Probes |
+| -------------- | ---------------------------------------------------------------- | ------ |
+| `r-ec2b2f64fd` | React > 1. Role & Scope                                          | 1      |
+| `r-c59eaf4fb5` | React > 1. Role & Scope                                          | 1      |
+| `r-dc211030ce` | React > 1. Role & Scope                                          | 2      |
+| `r-cec4641a07` | React > 2. Usage                                                 | 1      |
+| `r-59d03bbe47` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-74a96343b7` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-6be89d4017` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-6eb8e18451` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-87ac819fc5` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-755269447b` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-12c598c53c` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-0308bb11a7` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-b89922810a` | React > 3. Immutable Operational Rules                           | 1      |
+| `r-8dde50f842` | React > 4. Input & Context Schema                                | 1      |
+| `r-c7aa04d354` | React > 4. Input & Context Schema                                | 2      |
+| `r-20b87a7a0f` | React > 4. Input & Context Schema                                | 1      |
+| `r-bba169d0b9` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-c2cbb8939c` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-4827fe1a36` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-f9f325dbc1` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-7cd46e55ab` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-9847aa9d88` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-f94e06c217` | React > 5. Ordered Execution Chain > Shared implementation rules | 1      |
+| `r-209991b691` | React > 5. Ordered Execution Chain > Shared implementation rules | 1      |
+| `r-498e35df32` | React > 5. Ordered Execution Chain > Shared implementation rules | 1      |
+| `r-3e634931b4` | React > 5. Ordered Execution Chain > Optional view transitions   | 2      |
+| `r-f5ad35d7fa` | React > 5. Ordered Execution Chain > Optional view transitions   | 1      |
+| `r-7ec2333952` | React > 5. Ordered Execution Chain > Testing and evidence        | 2      |
+| `r-a7471b2834` | React > 5. Ordered Execution Chain > Testing and evidence        | 1      |
+| `r-e236bd1520` | React > 5. Ordered Execution Chain > Testing and evidence        | 1      |
+| `r-87d643ec9e` | React > 6. Output & Completion Contract                          | 1      |
+| `r-e545f70965` | React > 6. Output & Completion Contract                          | 1      |

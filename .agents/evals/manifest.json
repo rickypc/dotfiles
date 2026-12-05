@@ -9,6 +9,10 @@
       "targetPath": "evals/skills/aidp/comprehension/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
+      "targetPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
       "targetPath": "evals/skills/aidp/comprehension/evals-rubric.json"
     },
@@ -19,6 +23,10 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
       "targetPath": "evals/skills/aidx/comprehension/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
+      "targetPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
@@ -37,12 +45,20 @@
       "targetPath": "evals/skills/biome-checker/comprehension/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
+      "targetPath": "evals/skills/biome-checker/comprehension/references-tool-configuration.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
       "targetPath": "evals/skills/biome-checker/comprehension/evals-rubric.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
       "targetPath": "evals/skills/bun-test-generator/comprehension/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
+      "targetPath": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
@@ -55,6 +71,10 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
       "targetPath": "evals/skills/content-writer/comprehension/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
+      "targetPath": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
@@ -71,6 +91,14 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
       "targetPath": "evals/skills/knowledge-base/comprehension/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+      "targetPath": "evals/skills/knowledge-base/comprehension/references-json-boundary.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+      "targetPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
@@ -105,6 +133,10 @@
       "targetPath": "evals/skills/repo-search/comprehension/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+      "targetPath": "evals/skills/repo-search/comprehension/references-command-catalog.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
       "targetPath": "evals/skills/repo-search/comprehension/evals-rubric.json"
     },
@@ -131,6 +163,42 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
       "targetPath": "evals/skills/skill-manager/comprehension/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-training-rules.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-command-details.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-atom-maps.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
@@ -281,6 +349,10 @@
       "targetPath": "evals/skills/aidp/receipts/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
+      "targetPath": "evals/skills/aidp/receipts/references--aidx-boundary.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--evals--rubric.json",
       "targetPath": "evals/skills/aidx/receipts/rubric.json"
     },
@@ -297,12 +369,20 @@
       "targetPath": "evals/skills/aidx/receipts/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
+      "targetPath": "evals/skills/aidx/receipts/references--repair-and-recovery.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--evals--rubric.json",
       "targetPath": "evals/skills/biome-checker/receipts/rubric.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
       "targetPath": "evals/skills/biome-checker/receipts/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
+      "targetPath": "evals/skills/biome-checker/receipts/references--tool-configuration.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--evals--rubric.json",
@@ -317,12 +397,20 @@
       "targetPath": "evals/skills/bun-test-generator/receipts/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
+      "targetPath": "evals/skills/bun-test-generator/receipts/references--test-change-rules.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--evals--rubric.json",
       "targetPath": "evals/skills/content-writer/receipts/rubric.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
       "targetPath": "evals/skills/content-writer/receipts/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
+      "targetPath": "evals/skills/content-writer/receipts/references--formatting-and-prose.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--evals--rubric.json",
@@ -339,6 +427,14 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
       "targetPath": "evals/skills/knowledge-base/receipts/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
+      "targetPath": "evals/skills/knowledge-base/receipts/references--json-boundary.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
+      "targetPath": "evals/skills/knowledge-base/receipts/references--injected-memory.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--evals--rubric.json",
@@ -385,6 +481,10 @@
       "targetPath": "evals/skills/repo-search/receipts/SKILL.json"
     },
     {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
+      "targetPath": "evals/skills/repo-search/receipts/references--command-catalog.json"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--evals--rubric.json",
       "targetPath": "evals/skills/review-changes/receipts/rubric.json"
     },
@@ -419,6 +519,42 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
       "targetPath": "evals/skills/skill-manager/receipts/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--training-rules.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--script-contracts.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--runtime-discipline.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--objective-reader.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--instruction-gates.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--evaluation-contract.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--command-details.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--authoring-rules.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--atom-maps.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/aidp.json",
@@ -478,16 +614,13 @@
     "behaviorSeals": "evals/behavior-seals.jsonl",
     "caseRetirements": "evals/skills/{skill}/retirements.json",
     "catalogManifest": "evals/skills/_catalog/manifest.json",
-    "heldOutLooks": "evals/held-out-looks.jsonl",
     "ownerLedgers": [
       "evals/ledger.jsonl",
       "evals/skills/{skill}/ledger.jsonl",
       "evals/skills/_catalog/ledger.jsonl",
       "evals/vendor/gemma-4-e2b/ledger.jsonl"
     ],
-    "ownerRuns": [
-      "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
-    ],
+    "ownerRuns": ["os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"],
     "readerManifest": "evals/vendor/gemma-4-e2b/manifest.json",
     "rootAtoms": "evals/atoms/{source-key}.md",
     "rootCases": "evals/cases.jsonl",
@@ -498,7 +631,6 @@
     "skillBehaviorSeals": "evals/skills/{skill}/behavior-seals.jsonl",
     "skillCases": "evals/skills/{skill}/cases.jsonl",
     "skillComprehension": "evals/skills/{skill}/comprehension/{source-key}.json",
-    "skillHeldOutLooks": "evals/skills/{skill}/held-out-looks.jsonl",
     "skillManifest": "evals/skills/{skill}/manifest.json",
     "sourceReceipts": {
       "catalog": "evals/skills/_catalog/receipts/{source-path-key}.json",
@@ -636,6 +768,11 @@
       "path": "evals/skills/aidp/comprehension/SKILL.json"
     },
     {
+      "lane": "comprehension",
+      "ownerId": "skill:aidp",
+      "path": "evals/skills/aidp/comprehension/references-aidx-boundary.json"
+    },
+    {
       "lane": "ledger",
       "ownerId": "skill:aidp",
       "path": "evals/skills/aidp/ledger.jsonl"
@@ -681,6 +818,11 @@
       "path": "evals/skills/aidx/comprehension/SKILL.json"
     },
     {
+      "lane": "comprehension",
+      "ownerId": "skill:aidx",
+      "path": "evals/skills/aidx/comprehension/references-repair-and-recovery.json"
+    },
+    {
       "lane": "ledger",
       "ownerId": "skill:aidx",
       "path": "evals/skills/aidx/ledger.jsonl"
@@ -714,6 +856,11 @@
       "lane": "comprehension",
       "ownerId": "skill:biome-checker",
       "path": "evals/skills/biome-checker/comprehension/SKILL.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:biome-checker",
+      "path": "evals/skills/biome-checker/comprehension/references-tool-configuration.json"
     },
     {
       "lane": "ledger",
@@ -756,6 +903,11 @@
       "path": "evals/skills/bun-test-generator/comprehension/SKILL.json"
     },
     {
+      "lane": "comprehension",
+      "ownerId": "skill:bun-test-generator",
+      "path": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json"
+    },
+    {
       "lane": "ledger",
       "ownerId": "skill:bun-test-generator",
       "path": "evals/skills/bun-test-generator/ledger.jsonl"
@@ -789,6 +941,11 @@
       "lane": "comprehension",
       "ownerId": "skill:content-writer",
       "path": "evals/skills/content-writer/comprehension/SKILL.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:content-writer",
+      "path": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json"
     },
     {
       "lane": "ledger",
@@ -859,6 +1016,16 @@
       "lane": "comprehension",
       "ownerId": "skill:knowledge-base",
       "path": "evals/skills/knowledge-base/comprehension/SKILL.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:knowledge-base",
+      "path": "evals/skills/knowledge-base/comprehension/references-json-boundary.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:knowledge-base",
+      "path": "evals/skills/knowledge-base/comprehension/references-injected-memory.json"
     },
     {
       "lane": "ledger",
@@ -1021,6 +1188,11 @@
       "path": "evals/skills/repo-search/comprehension/SKILL.json"
     },
     {
+      "lane": "comprehension",
+      "ownerId": "skill:repo-search",
+      "path": "evals/skills/repo-search/comprehension/references-command-catalog.json"
+    },
+    {
       "lane": "ledger",
       "ownerId": "skill:repo-search",
       "path": "evals/skills/repo-search/ledger.jsonl"
@@ -1121,6 +1293,51 @@
       "path": "evals/skills/skill-manager/comprehension/SKILL.json"
     },
     {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-training-rules.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-script-contracts.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-objective-reader.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-command-details.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-authoring-rules.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-atom-maps.json"
+    },
+    {
       "lane": "ledger",
       "ownerId": "skill:skill-manager",
       "path": "evals/skills/skill-manager/ledger.jsonl"
@@ -1139,6 +1356,11 @@
       "lane": "activation",
       "ownerId": "skill:skill-manager",
       "path": "evals/skills/skill-manager/trigger-queries.json"
+    },
+    {
+      "lane": "token-budget",
+      "ownerId": "root",
+      "path": "evals/token-ratchet.json"
     }
   ],
   "auxiliaryLanes": [
@@ -1158,33 +1380,20 @@
         "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json"
       ],
       "artifacts": {
-        "atoms": [
-          "evals/atoms/AGENTS.md"
-        ],
+        "atoms": ["evals/atoms/AGENTS.md"],
         "cases": "evals/cases.jsonl",
-        "comprehension": [
-          "evals/comprehension/AGENTS.json"
-        ],
+        "comprehension": ["evals/comprehension/AGENTS.json"],
         "ledger": "evals/ledger.jsonl",
         "manifestRef": "evals/manifest.json",
-        "receipts": [
-          "evals/receipts/AGENTS.json"
-        ],
+        "receipts": ["evals/receipts/AGENTS.json"],
         "rubricRef": "evals/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
       },
       "directory": "evals/",
       "id": "root",
       "kind": "root-instruction",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "atoms"
-      ],
-      "sourcePaths": [
-        "AGENTS.md"
-      ]
+      "requiredLanes": ["contract", "behavior", "comprehension", "atoms"],
+      "sourcePaths": ["AGENTS.md"]
     },
     {
       "archivedArtifacts": [
@@ -1203,11 +1412,13 @@
         "atoms": [
           "evals/skills/aidp/atoms/SKILL.md",
           "evals/skills/aidp/atoms/evals-rubric.md",
+          "evals/skills/aidp/atoms/references-aidx-boundary.md",
           "evals/skills/aidp/atoms/references-engineering-planning-contract.md"
         ],
         "cases": "evals/skills/aidp/cases.jsonl",
         "comprehension": [
           "evals/skills/aidp/comprehension/SKILL.json",
+          "evals/skills/aidp/comprehension/references-aidx-boundary.json",
           "evals/skills/aidp/comprehension/evals-rubric.json",
           "evals/skills/aidp/comprehension/references-engineering-planning-contract.json"
         ],
@@ -1215,6 +1426,7 @@
         "manifest": "evals/skills/aidp/manifest.json",
         "receipts": [
           "evals/skills/aidp/receipts/SKILL.json",
+          "evals/skills/aidp/receipts/references--aidx-boundary.json",
           "evals/skills/aidp/receipts/rubric.json",
           "evals/skills/aidp/receipts/references--engineering-planning-contract.json"
         ],
@@ -1225,15 +1437,10 @@
       "directory": "evals/skills/aidp/",
       "id": "skill:aidp",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/aidp/SKILL.md",
+        "skills/aidp/references/aidx-boundary.md",
         "evals/skills/aidp/rubric.md",
         "skills/aidp/references/engineering-planning-contract.md"
       ]
@@ -1258,11 +1465,13 @@
           "evals/skills/aidx/atoms/SKILL.md",
           "evals/skills/aidx/atoms/evals-rubric.md",
           "evals/skills/aidx/atoms/references-engineering-execution-contract.md",
-          "evals/skills/aidx/atoms/references-execution-contract.md"
+          "evals/skills/aidx/atoms/references-execution-contract.md",
+          "evals/skills/aidx/atoms/references-repair-and-recovery.md"
         ],
         "cases": "evals/skills/aidx/cases.jsonl",
         "comprehension": [
           "evals/skills/aidx/comprehension/SKILL.json",
+          "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
           "evals/skills/aidx/comprehension/evals-rubric.json",
           "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
           "evals/skills/aidx/comprehension/references-execution-contract.json"
@@ -1271,6 +1480,7 @@
         "manifest": "evals/skills/aidx/manifest.json",
         "receipts": [
           "evals/skills/aidx/receipts/SKILL.json",
+          "evals/skills/aidx/receipts/references--repair-and-recovery.json",
           "evals/skills/aidx/receipts/rubric.json",
           "evals/skills/aidx/receipts/references--engineering-execution-contract.json",
           "evals/skills/aidx/receipts/references--execution-contract.json"
@@ -1282,15 +1492,10 @@
       "directory": "evals/skills/aidx/",
       "id": "skill:aidx",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/aidx/SKILL.md",
+        "skills/aidx/references/repair-and-recovery.md",
         "evals/skills/aidx/rubric.md",
         "skills/aidx/references/engineering-execution-contract.md",
         "skills/aidx/references/execution-contract.md"
@@ -1310,17 +1515,20 @@
       "artifacts": {
         "atoms": [
           "evals/skills/biome-checker/atoms/SKILL.md",
-          "evals/skills/biome-checker/atoms/evals-rubric.md"
+          "evals/skills/biome-checker/atoms/evals-rubric.md",
+          "evals/skills/biome-checker/atoms/references-tool-configuration.md"
         ],
         "cases": "evals/skills/biome-checker/cases.jsonl",
         "comprehension": [
           "evals/skills/biome-checker/comprehension/SKILL.json",
+          "evals/skills/biome-checker/comprehension/references-tool-configuration.json",
           "evals/skills/biome-checker/comprehension/evals-rubric.json"
         ],
         "ledger": "evals/skills/biome-checker/ledger.jsonl",
         "manifest": "evals/skills/biome-checker/manifest.json",
         "receipts": [
           "evals/skills/biome-checker/receipts/SKILL.json",
+          "evals/skills/biome-checker/receipts/references--tool-configuration.json",
           "evals/skills/biome-checker/receipts/rubric.json"
         ],
         "rubricRef": "evals/rubric.md",
@@ -1330,15 +1538,10 @@
       "directory": "evals/skills/biome-checker/",
       "id": "skill:biome-checker",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/biome-checker/SKILL.md",
+        "skills/biome-checker/references/tool-configuration.md",
         "evals/skills/biome-checker/rubric.md"
       ]
     },
@@ -1359,11 +1562,13 @@
         "atoms": [
           "evals/skills/bun-test-generator/atoms/SKILL.md",
           "evals/skills/bun-test-generator/atoms/evals-rubric.md",
-          "evals/skills/bun-test-generator/atoms/references-lessons-learned.md"
+          "evals/skills/bun-test-generator/atoms/references-lessons-learned.md",
+          "evals/skills/bun-test-generator/atoms/references-test-change-rules.md"
         ],
         "cases": "evals/skills/bun-test-generator/cases.jsonl",
         "comprehension": [
           "evals/skills/bun-test-generator/comprehension/SKILL.json",
+          "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json",
           "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
           "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json"
         ],
@@ -1371,6 +1576,7 @@
         "manifest": "evals/skills/bun-test-generator/manifest.json",
         "receipts": [
           "evals/skills/bun-test-generator/receipts/SKILL.json",
+          "evals/skills/bun-test-generator/receipts/references--test-change-rules.json",
           "evals/skills/bun-test-generator/receipts/rubric.json",
           "evals/skills/bun-test-generator/receipts/references--lessons-learned.json"
         ],
@@ -1381,15 +1587,10 @@
       "directory": "evals/skills/bun-test-generator/",
       "id": "skill:bun-test-generator",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/bun-test-generator/SKILL.md",
+        "skills/bun-test-generator/references/test-change-rules.md",
         "evals/skills/bun-test-generator/rubric.md",
         "skills/bun-test-generator/references/lessons-learned.md"
       ]
@@ -1409,11 +1610,13 @@
         "atoms": [
           "evals/skills/content-writer/atoms/SKILL.md",
           "evals/skills/content-writer/atoms/evals-rubric.md",
-          "evals/skills/content-writer/atoms/references-ai-writing-tells.md"
+          "evals/skills/content-writer/atoms/references-ai-writing-tells.md",
+          "evals/skills/content-writer/atoms/references-formatting-and-prose.md"
         ],
         "cases": "evals/skills/content-writer/cases.jsonl",
         "comprehension": [
           "evals/skills/content-writer/comprehension/SKILL.json",
+          "evals/skills/content-writer/comprehension/references-formatting-and-prose.json",
           "evals/skills/content-writer/comprehension/evals-rubric.json",
           "evals/skills/content-writer/comprehension/references-ai-writing-tells.json"
         ],
@@ -1421,6 +1624,7 @@
         "manifest": "evals/skills/content-writer/manifest.json",
         "receipts": [
           "evals/skills/content-writer/receipts/SKILL.json",
+          "evals/skills/content-writer/receipts/references--formatting-and-prose.json",
           "evals/skills/content-writer/receipts/rubric.json"
         ],
         "rubricRef": "evals/rubric.md",
@@ -1430,15 +1634,10 @@
       "directory": "evals/skills/content-writer/",
       "id": "skill:content-writer",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/content-writer/SKILL.md",
+        "skills/content-writer/references/formatting-and-prose.md",
         "evals/skills/content-writer/rubric.md",
         "skills/content-writer/references/ai-writing-tells.md"
       ]
@@ -1477,17 +1676,8 @@
       "directory": "evals/skills/frontend-design/",
       "id": "skill:frontend-design",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
-      "sourcePaths": [
-        "skills/frontend-design/SKILL.md",
-        "evals/skills/frontend-design/rubric.md"
-      ]
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "sourcePaths": ["skills/frontend-design/SKILL.md", "evals/skills/frontend-design/rubric.md"]
     },
     {
       "archivedArtifacts": [
@@ -1503,17 +1693,23 @@
       "artifacts": {
         "atoms": [
           "evals/skills/knowledge-base/atoms/SKILL.md",
-          "evals/skills/knowledge-base/atoms/evals-rubric.md"
+          "evals/skills/knowledge-base/atoms/evals-rubric.md",
+          "evals/skills/knowledge-base/atoms/references-injected-memory.md",
+          "evals/skills/knowledge-base/atoms/references-json-boundary.md"
         ],
         "cases": "evals/skills/knowledge-base/cases.jsonl",
         "comprehension": [
           "evals/skills/knowledge-base/comprehension/SKILL.json",
+          "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
+          "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
           "evals/skills/knowledge-base/comprehension/evals-rubric.json"
         ],
         "ledger": "evals/skills/knowledge-base/ledger.jsonl",
         "manifest": "evals/skills/knowledge-base/manifest.json",
         "receipts": [
           "evals/skills/knowledge-base/receipts/SKILL.json",
+          "evals/skills/knowledge-base/receipts/references--json-boundary.json",
+          "evals/skills/knowledge-base/receipts/references--injected-memory.json",
           "evals/skills/knowledge-base/receipts/rubric.json"
         ],
         "rubricRef": "evals/rubric.md",
@@ -1523,15 +1719,11 @@
       "directory": "evals/skills/knowledge-base/",
       "id": "skill:knowledge-base",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/knowledge-base/SKILL.md",
+        "skills/knowledge-base/references/json-boundary.md",
+        "skills/knowledge-base/references/injected-memory.md",
         "evals/skills/knowledge-base/rubric.md"
       ]
     },
@@ -1579,10 +1771,7 @@
         "transaction-contract",
         "atoms"
       ],
-      "sourcePaths": [
-        "skills/md-compress/SKILL.md",
-        "evals/skills/md-compress/rubric.md"
-      ]
+      "sourcePaths": ["skills/md-compress/SKILL.md", "evals/skills/md-compress/rubric.md"]
     },
     {
       "archivedArtifacts": [
@@ -1618,13 +1807,7 @@
       "directory": "evals/skills/playwright-test-generator/",
       "id": "skill:playwright-test-generator",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/playwright-test-generator/SKILL.md",
         "evals/skills/playwright-test-generator/rubric.md"
@@ -1642,10 +1825,7 @@
         "evals/archive/phase-3-eval-retirement/activation-receipts/react.json"
       ],
       "artifacts": {
-        "atoms": [
-          "evals/skills/react/atoms/SKILL.md",
-          "evals/skills/react/atoms/evals-rubric.md"
-        ],
+        "atoms": ["evals/skills/react/atoms/SKILL.md", "evals/skills/react/atoms/evals-rubric.md"],
         "cases": "evals/skills/react/cases.jsonl",
         "comprehension": [
           "evals/skills/react/comprehension/SKILL.json",
@@ -1664,17 +1844,8 @@
       "directory": "evals/skills/react/",
       "id": "skill:react",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
-      "sourcePaths": [
-        "skills/react/SKILL.md",
-        "evals/skills/react/rubric.md"
-      ]
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "sourcePaths": ["skills/react/SKILL.md", "evals/skills/react/rubric.md"]
     },
     {
       "archivedArtifacts": [
@@ -1698,12 +1869,14 @@
           "evals/skills/repo-search/atoms/SKILL.md",
           "evals/skills/repo-search/atoms/evals-rubric.md",
           "evals/skills/repo-search/atoms/references-binary-router.md",
+          "evals/skills/repo-search/atoms/references-command-catalog.md",
           "evals/skills/repo-search/atoms/references-engine.md",
           "evals/skills/repo-search/atoms/references-usage-patterns.md"
         ],
         "cases": "evals/skills/repo-search/cases.jsonl",
         "comprehension": [
           "evals/skills/repo-search/comprehension/SKILL.json",
+          "evals/skills/repo-search/comprehension/references-command-catalog.json",
           "evals/skills/repo-search/comprehension/evals-rubric.json",
           "evals/skills/repo-search/comprehension/references-binary-router.json",
           "evals/skills/repo-search/comprehension/references-engine.json",
@@ -1713,6 +1886,7 @@
         "manifest": "evals/skills/repo-search/manifest.json",
         "receipts": [
           "evals/skills/repo-search/receipts/SKILL.json",
+          "evals/skills/repo-search/receipts/references--command-catalog.json",
           "evals/skills/repo-search/receipts/rubric.json",
           "evals/skills/repo-search/receipts/references--binary-router.json",
           "evals/skills/repo-search/receipts/references--engine.json",
@@ -1725,15 +1899,10 @@
       "directory": "evals/skills/repo-search/",
       "id": "skill:repo-search",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/repo-search/SKILL.md",
+        "skills/repo-search/references/command-catalog.md",
         "evals/skills/repo-search/rubric.md",
         "skills/repo-search/references/binary-router.md",
         "skills/repo-search/references/engine.md",
@@ -1774,17 +1943,8 @@
       "directory": "evals/skills/review-changes/",
       "id": "skill:review-changes",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
-      "sourcePaths": [
-        "skills/review-changes/SKILL.md",
-        "evals/skills/review-changes/rubric.md"
-      ]
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "sourcePaths": ["skills/review-changes/SKILL.md", "evals/skills/review-changes/rubric.md"]
     },
     {
       "archivedArtifacts": [
@@ -1812,15 +1972,33 @@
           "evals/skills/skill-manager/atoms/SKILL.md",
           "evals/skills/skill-manager/atoms/evals-rubric.md",
           "evals/skills/skill-manager/atoms/references-agent-skills-guidance.md",
+          "evals/skills/skill-manager/atoms/references-atom-maps.md",
+          "evals/skills/skill-manager/atoms/references-authoring-rules.md",
+          "evals/skills/skill-manager/atoms/references-command-details.md",
+          "evals/skills/skill-manager/atoms/references-evaluation-contract.md",
           "evals/skills/skill-manager/atoms/references-index.md",
+          "evals/skills/skill-manager/atoms/references-instruction-gates.md",
           "evals/skills/skill-manager/atoms/references-librarian.md",
+          "evals/skills/skill-manager/atoms/references-objective-reader.md",
+          "evals/skills/skill-manager/atoms/references-runtime-discipline.md",
+          "evals/skills/skill-manager/atoms/references-script-contracts.md",
           "evals/skills/skill-manager/atoms/references-skill-lifecycle.md",
           "evals/skills/skill-manager/atoms/references-skill-template.md",
-          "evals/skills/skill-manager/atoms/references-train-protocol.md"
+          "evals/skills/skill-manager/atoms/references-train-protocol.md",
+          "evals/skills/skill-manager/atoms/references-training-rules.md"
         ],
         "cases": "evals/skills/skill-manager/cases.jsonl",
         "comprehension": [
           "evals/skills/skill-manager/comprehension/SKILL.json",
+          "evals/skills/skill-manager/comprehension/references-training-rules.json",
+          "evals/skills/skill-manager/comprehension/references-script-contracts.json",
+          "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
+          "evals/skills/skill-manager/comprehension/references-objective-reader.json",
+          "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+          "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
+          "evals/skills/skill-manager/comprehension/references-command-details.json",
+          "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
+          "evals/skills/skill-manager/comprehension/references-atom-maps.json",
           "evals/skills/skill-manager/comprehension/evals-rubric.json",
           "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
           "evals/skills/skill-manager/comprehension/references-index.json",
@@ -1833,6 +2011,15 @@
         "manifest": "evals/skills/skill-manager/manifest.json",
         "receipts": [
           "evals/skills/skill-manager/receipts/SKILL.json",
+          "evals/skills/skill-manager/receipts/references--training-rules.json",
+          "evals/skills/skill-manager/receipts/references--script-contracts.json",
+          "evals/skills/skill-manager/receipts/references--runtime-discipline.json",
+          "evals/skills/skill-manager/receipts/references--objective-reader.json",
+          "evals/skills/skill-manager/receipts/references--instruction-gates.json",
+          "evals/skills/skill-manager/receipts/references--evaluation-contract.json",
+          "evals/skills/skill-manager/receipts/references--command-details.json",
+          "evals/skills/skill-manager/receipts/references--authoring-rules.json",
+          "evals/skills/skill-manager/receipts/references--atom-maps.json",
           "evals/skills/skill-manager/receipts/rubric.json",
           "evals/skills/skill-manager/receipts/references--agent-skills-guidance.json",
           "evals/skills/skill-manager/receipts/references--index.json",
@@ -1848,15 +2035,18 @@
       "directory": "evals/skills/skill-manager/",
       "id": "skill:skill-manager",
       "kind": "skill",
-      "requiredLanes": [
-        "contract",
-        "behavior",
-        "comprehension",
-        "activation",
-        "atoms"
-      ],
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/skill-manager/SKILL.md",
+        "skills/skill-manager/references/training-rules.md",
+        "skills/skill-manager/references/script-contracts.md",
+        "skills/skill-manager/references/runtime-discipline.md",
+        "skills/skill-manager/references/objective-reader.md",
+        "skills/skill-manager/references/instruction-gates.md",
+        "skills/skill-manager/references/evaluation-contract.md",
+        "skills/skill-manager/references/command-details.md",
+        "skills/skill-manager/references/authoring-rules.md",
+        "skills/skill-manager/references/atom-maps.md",
         "evals/skills/skill-manager/rubric.md",
         "skills/skill-manager/references/agent-skills-guidance.md",
         "skills/skill-manager/references/index.md",
@@ -1909,9 +2099,7 @@
         "skill-manager": "evals/skills/skill-manager/trigger-queries.json"
       },
       "kind": "catalog",
-      "requiredLanes": [
-        "activation"
-      ],
+      "requiredLanes": ["activation"],
       "sourcePaths": []
     },
     {
@@ -1941,7 +2129,7 @@
         "answersPath": "/private/tmp/aidx-phase1-gemma-answers.jsonl",
         "answersRows": 252,
         "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
-        "attemptedCommand": "/usr/bin/time -l bun scripts/weak-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
+        "attemptedCommand": "/usr/bin/time -l bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
         "benchmarkInput": "/Users/rhuang/.agents/evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
         "bundlePath": "/private/tmp/aidx-phase1-gemma-bundle.json",
         "bundleProfile": {
@@ -1973,7 +2161,7 @@
         "peakMemoryRecorded": true,
         "runLabelsPerQuery": 3,
         "sandboxFailure": {
-          "command": "bun scripts/weak-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
+          "command": "bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
           "exitCode": 2,
           "output": "No GPU adapter is available; this process is probably sandboxed. Run this one command outside the sandbox."
         },
@@ -2017,14 +2205,8 @@
       "directory": "evals/vendor/gemma-4-e2b/",
       "id": "weak-reader",
       "kind": "reader-runtime",
-      "requiredLanes": [
-        "reader-baseline",
-        "reader-candidate",
-        "runtime-provenance"
-      ],
-      "sourcePaths": [
-        "scripts/weak-reader/index.ts"
-      ]
+      "requiredLanes": ["reader-baseline", "reader-candidate", "runtime-provenance"],
+      "sourcePaths": ["scripts/objective-reader/index.ts"]
     },
     {
       "artifacts": {
@@ -2047,7 +2229,6 @@
       "maxDocumentChars": 45000
     },
     "behaviorRunsPerCase": 3,
-    "heldOutLooksPerEpoch": 2,
     "oneOwnerPerArtifact": true,
     "oneOwnerPerSource": true,
     "pathRoots": [
@@ -2094,7 +2275,7 @@
     },
     {
       "ownerId": "weak-reader",
-      "sourcePath": "scripts/weak-reader/index.ts"
+      "sourcePath": "scripts/objective-reader/index.ts"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidp/rubric.md",
@@ -2107,6 +2288,10 @@
     {
       "ownerId": "skill:aidp",
       "sourcePath": "skills/aidp/SKILL.md"
+    },
+    {
+      "ownerId": "skill:aidp",
+      "sourcePath": "skills/aidp/references/aidx-boundary.md"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidx/rubric.md",
@@ -2125,12 +2310,20 @@
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {
+      "ownerId": "skill:aidx",
+      "sourcePath": "skills/aidx/references/repair-and-recovery.md"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/rubric.md",
       "ownerId": "skill:biome-checker"
     },
     {
       "ownerId": "skill:biome-checker",
       "sourcePath": "skills/biome-checker/SKILL.md"
+    },
+    {
+      "ownerId": "skill:biome-checker",
+      "sourcePath": "skills/biome-checker/references/tool-configuration.md"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
@@ -2145,12 +2338,20 @@
       "sourcePath": "skills/bun-test-generator/SKILL.md"
     },
     {
+      "ownerId": "skill:bun-test-generator",
+      "sourcePath": "skills/bun-test-generator/references/test-change-rules.md"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/rubric.md",
       "ownerId": "skill:content-writer"
     },
     {
       "ownerId": "skill:content-writer",
       "sourcePath": "skills/content-writer/SKILL.md"
+    },
+    {
+      "ownerId": "skill:content-writer",
+      "sourcePath": "skills/content-writer/references/formatting-and-prose.md"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/rubric.md",
@@ -2167,6 +2368,14 @@
     {
       "ownerId": "skill:knowledge-base",
       "sourcePath": "skills/knowledge-base/SKILL.md"
+    },
+    {
+      "ownerId": "skill:knowledge-base",
+      "sourcePath": "skills/knowledge-base/references/json-boundary.md"
+    },
+    {
+      "ownerId": "skill:knowledge-base",
+      "sourcePath": "skills/knowledge-base/references/injected-memory.md"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/rubric.md",
@@ -2213,6 +2422,10 @@
       "sourcePath": "skills/repo-search/SKILL.md"
     },
     {
+      "ownerId": "skill:repo-search",
+      "sourcePath": "skills/repo-search/references/command-catalog.md"
+    },
+    {
       "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/rubric.md",
       "ownerId": "skill:review-changes"
     },
@@ -2251,6 +2464,42 @@
     {
       "ownerId": "skill:skill-manager",
       "sourcePath": "skills/skill-manager/SKILL.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/training-rules.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/script-contracts.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/objective-reader.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/command-details.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/atom-maps.md"
     }
   ]
 }

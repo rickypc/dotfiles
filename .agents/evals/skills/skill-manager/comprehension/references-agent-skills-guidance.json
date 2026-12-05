@@ -42,6 +42,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "A team runs an output eval for a skill. How should each case be run?\nA) Once, with the skill only, in the current context\nB) In a clean context with the skill and without it, or against a prior version\nC) Only against the prior version\nD) Twice with the skill and never without it",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -49,6 +50,7 @@
       "expected": "C",
       "id": "validation-02",
       "query": "After grading, one assertion passed in both the with-skill and without-skill runs for every case. What should be done?\nA) Keep it because it always passes\nB) Make it stricter wording and keep it\nC) Remove it\nD) Move it to the description",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -56,6 +58,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "A script rejects a bad input. Which message best follows the guidance?\nA) Error: invalid\nB) Error: invalid input, see documentation\nC) Error code 22\nD) Says what failed, what was expected, what was received, and what to try next",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -91,6 +94,7 @@
       "expected": "A",
       "id": "validation-04",
       "query": "A task can already be solved by an existing package that is installed. What does the script guidance say to do?\nA) Use a one-off command.\nB) Bundle a new script in `scripts/` with pinned versions.\nC) Write a script and reference it by absolute path.\nD) Add a reference file that explains the package.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -98,6 +102,7 @@
       "expected": "C",
       "id": "validation-05",
       "query": "An output eval needs two checks: (1) the output file contains exactly three sections, and (2) the output looks visually polished. Which pairing follows the guidance?\nA) Human review for both checks.\nB) A deterministic script for the visual check and human review for the section count.\nC) A deterministic script for the section count and human review for the visual check.\nD) A blind comparison for the section count and a script for the visual check.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {

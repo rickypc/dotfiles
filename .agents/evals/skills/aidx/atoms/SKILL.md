@@ -152,7 +152,7 @@ atoms:
     helpful: 0
     id: r-e99b05c3a5
     placements:
-      - headingPath: &ref_3
+      - headingPath:
           - AIDX - Deterministic Execution Engine
           - 3. Immutable Operational Rules
           - Minimal-implementation discipline
@@ -165,22 +165,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: e99b05c3a5045e60e7983c020f5cc1c89529f808e6d83e16aa32ae9d6247ed0a
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-3790c59eb5
-    placements:
-      - headingPath: *ref_3
-    precedence: 0
-    probeIds:
-      - validation-07
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - precedence_order
-      - rule_meaning
-    textSha256: 3790c59eb5bbc74a7bd943f47624be03ae4f76f080543b71524bb059db5c62b1
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -202,7 +186,7 @@ atoms:
     helpful: 0
     id: r-3be61c39aa
     placements:
-      - headingPath: &ref_4
+      - headingPath: &ref_3
           - AIDX - Deterministic Execution Engine
           - 3. Immutable Operational Rules
           - Role routing during execution
@@ -218,7 +202,7 @@ atoms:
     helpful: 0
     id: r-c7b0cf9dd7
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_3
     precedence: 0
     probeIds:
       - train-19
@@ -231,7 +215,7 @@ atoms:
     helpful: 0
     id: r-f3242606a9
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_3
     precedence: 0
     probeIds:
       - train-19
@@ -244,7 +228,7 @@ atoms:
     helpful: 0
     id: r-bed1189e20
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_3
     precedence: 0
     probeIds:
       - train-08
@@ -252,39 +236,12 @@ atoms:
     tags:
       - rule_meaning
     textSha256: bed1189e207c2d10782311ec17f22bb82293ad986529e7eec8ab15c3cfc4fc2a
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-636df0f256
-    placements:
-      - headingPath: *ref_4
-    precedence: 0
-    probeIds:
-      - validation-09
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 636df0f2564467df17376706ce265d22a99774e6d987c25d3ce81490f87c59a7
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-0f8cb79e86
-    placements:
-      - headingPath: *ref_4
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 0f8cb79e86ca42f5599fb54401f19e2282429a54f76a0a9e84c9a51ed73da5f5
   - behavioral: true
     harmful: 0
     helpful: 0
     id: r-fefdf0e8da
     placements:
-      - headingPath: &ref_5
+      - headingPath:
           - AIDX - Deterministic Execution Engine
           - 3. Immutable Operational Rules
           - Role routing during execution
@@ -296,23 +253,6 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: fefdf0e8da895aada2a189fd794436e82d191f79c2230da57d0c01f6fe7aec4c
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-24003092f2
-    placements:
-      - headingPath: *ref_5
-    precedence: 0
-    probeIds:
-      - validation-08
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - exception_failure
-      - precedence_order
-      - rule_meaning
-    textSha256: 24003092f2796d99c774f15730c82eb30bbea0ea0e53cbd2f518c485b76dee99
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -336,14 +276,13 @@ atoms:
     helpful: 0
     id: r-2f042b3b98
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_4
           - AIDX - Deterministic Execution Engine
           - 3. Immutable Operational Rules
           - Role routing during execution
     precedence: 0
     probeIds:
       - train-05
-      - validation-14
     status: active
     tags:
       - boundary
@@ -354,7 +293,7 @@ atoms:
     helpful: 0
     id: r-5d4577495c
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_4
     precedence: 0
     probeIds:
       - train-06
@@ -368,7 +307,7 @@ atoms:
     helpful: 0
     id: r-748efa4c23
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_5
           - AIDX - Deterministic Execution Engine
           - 3. Immutable Operational Rules
           - Phase checkpoints and resume
@@ -385,11 +324,10 @@ atoms:
     helpful: 0
     id: r-d6ac57a2a7
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-10
-      - validation-15
     status: active
     tags:
       - boundary
@@ -402,7 +340,7 @@ atoms:
     helpful: 0
     id: r-4d776a64b5
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-11
@@ -411,19 +349,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 4d776a64b50f4d8ede72d7a072478ade999ee13fd087a9e4630394aefd227fd9
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-451dd00b21
-    placements:
-      - headingPath: *ref_7
-    precedence: 0
-    probeIds:
-      - validation-10
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 451dd00b21f60f055a371153a1e369ec1a42766321839ec2a48612b6093e0903
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -480,7 +405,7 @@ atoms:
     helpful: 0
     id: r-4dd6bf7887
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_6
           - AIDX - Deterministic Execution Engine
           - 5. Ordered Execution Chain
     precedence: 0
@@ -498,7 +423,7 @@ atoms:
     helpful: 0
     id: r-10efbc59b8
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-13
@@ -512,7 +437,7 @@ atoms:
     helpful: 0
     id: r-d93da1a58b
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_7
           - AIDX - Deterministic Execution Engine
           - 5. Ordered Execution Chain
           - Completed-plan retirement
@@ -525,22 +450,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-acd340f3b2
-    placements:
-      - headingPath: *ref_9
-    precedence: 0
-    probeIds:
-      - validation-13
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: acd340f3b2cb70ba5afdc91cc8bb060ad681cf89a6a8b1fde2664d8dfb9863ea
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-1843977fc8
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-25
@@ -555,7 +467,7 @@ atoms:
     helpful: 0
     id: r-4e4ce49a29
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-25
@@ -570,7 +482,7 @@ atoms:
     helpful: 0
     id: r-3306609aa0
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-25
@@ -583,21 +495,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-82504fe480
-    placements:
-      - headingPath: *ref_9
-    precedence: 0
-    probeIds:
-      - validation-16
-    status: active
-    tags: []
-    textSha256: 82504fe48055e5c957b80c97423bdf6496777f5c0a68d0b5805df3f31742b6d8
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-4f1c4361ef
     placements:
-      - headingPath: &ref_10
+      - headingPath: &ref_8
           - AIDX - Deterministic Execution Engine
           - 5. Ordered Execution Chain
           - Completed-plan retirement
@@ -613,7 +513,7 @@ atoms:
     helpful: 0
     id: r-5e700cc586
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-26
@@ -623,66 +523,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 5e700cc586a4a3138b1cf02244e62f385cb5ea6f1413cd6a5620ea7b116536a6
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-c3e21b4802
-    placements:
-      - headingPath:
-          - AIDX - Deterministic Execution Engine
-          - 5. Ordered Execution Chain
-          - Completed-plan retirement
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: c3e21b480294278eaef35d37c7140c4571e993cd9223c3aaf85715be9b8042e8
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-00c0742a8b
-    placements:
-      - headingPath: &ref_11
-          - AIDX - Deterministic Execution Engine
-          - 5. Ordered Execution Chain
-          - Completed-plan retirement
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 00c0742a8b9249c012c2bd49cd25166f5542bdfd2e381a9540a06f3cbe509641
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-f28723efc0
-    placements:
-      - headingPath: *ref_11
-    precedence: 0
-    probeIds:
-      - validation-17
-    status: active
-    tags: []
-    textSha256: f28723efc07599d787c396c6fd88283931fced8e24d40dfc2a34fdf52a641951
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-9d04b66c47
-    placements:
-      - headingPath: *ref_11
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - combined_pressure
-      - exception_failure
-      - rule_meaning
-    textSha256: 9d04b66c47b76954207f2626693a093ae5d7cdf17fc3c2c4e7013e781149c575
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -703,26 +543,11 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-dffa5d87a5
-    placements:
-      - headingPath: &ref_12
-          - AIDX - Deterministic Execution Engine
-          - 6. Output & Completion Contract
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: dffa5d87a5a91119c223fc66f1aaf35c63b52555392e3b79a0db63d384801896
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-5cf07def54
     placements:
-      - headingPath: *ref_12
+      - headingPath: &ref_9
+          - AIDX - Deterministic Execution Engine
+          - 6. Output & Completion Contract
     precedence: 0
     probeIds:
       - train-16
@@ -735,13 +560,205 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-222a43ede7
+    id: r-98aae0f2f1
+    placements:
+      - headingPath: *ref_9
+    precedence: 0
+    probeIds:
+      - train-24
+    status: active
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: 98aae0f2f15e10ad731d2ec651bd5c47ed6ceb109da76a3afcee47295d48784a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-3790c59eb5
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 3. Immutable Operational Rules
+          - Minimal-implementation discipline
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - precedence_order
+      - rule_meaning
+    textSha256: 3790c59eb5bbc74a7bd943f47624be03ae4f76f080543b71524bb059db5c62b1
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-636df0f256
+    placements:
+      - headingPath: &ref_10
+          - AIDX - Deterministic Execution Engine
+          - 3. Immutable Operational Rules
+          - Role routing during execution
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 636df0f2564467df17376706ce265d22a99774e6d987c25d3ce81490f87c59a7
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0f8cb79e86
+    placements:
+      - headingPath: *ref_10
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 0f8cb79e86ca42f5599fb54401f19e2282429a54f76a0a9e84c9a51ed73da5f5
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-24003092f2
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 3. Immutable Operational Rules
+          - Role routing during execution
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - exception_failure
+      - precedence_order
+      - rule_meaning
+    textSha256: 24003092f2796d99c774f15730c82eb30bbea0ea0e53cbd2f518c485b76dee99
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-451dd00b21
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 3. Immutable Operational Rules
+          - Phase checkpoints and resume
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 451dd00b21f60f055a371153a1e369ec1a42766321839ec2a48612b6093e0903
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-acd340f3b2
+    placements:
+      - headingPath: &ref_11
+          - AIDX - Deterministic Execution Engine
+          - 5. Ordered Execution Chain
+          - Completed-plan retirement
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: acd340f3b2cb70ba5afdc91cc8bb060ad681cf89a6a8b1fde2664d8dfb9863ea
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-82504fe480
+    placements:
+      - headingPath: *ref_11
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 82504fe48055e5c957b80c97423bdf6496777f5c0a68d0b5805df3f31742b6d8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-c3e21b4802
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 5. Ordered Execution Chain
+          - Completed-plan retirement
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: c3e21b480294278eaef35d37c7140c4571e993cd9223c3aaf85715be9b8042e8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-00c0742a8b
+    placements:
+      - headingPath: &ref_12
+          - AIDX - Deterministic Execution Engine
+          - 5. Ordered Execution Chain
+          - Completed-plan retirement
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 00c0742a8b9249c012c2bd49cd25166f5542bdfd2e381a9540a06f3cbe509641
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-f28723efc0
     placements:
       - headingPath: *ref_12
     precedence: 0
-    probeIds:
-      - validation-11
-    status: active
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: f28723efc07599d787c396c6fd88283931fced8e24d40dfc2a34fdf52a641951
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9d04b66c47
+    placements:
+      - headingPath: *ref_12
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - exception_failure
+      - rule_meaning
+    textSha256: 9d04b66c47b76954207f2626693a093ae5d7cdf17fc3c2c4e7013e781149c575
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-dffa5d87a5
+    placements:
+      - headingPath: &ref_13
+          - AIDX - Deterministic Execution Engine
+          - 6. Output & Completion Contract
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: dffa5d87a5a91119c223fc66f1aaf35c63b52555392e3b79a0db63d384801896
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-222a43ede7
+    placements:
+      - headingPath: *ref_13
+    precedence: 0
+    probeIds: []
+    status: retired
     tags:
       - precedence_order
       - rule_meaning
@@ -751,11 +768,10 @@ atoms:
     helpful: 0
     id: r-414b2e1441
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_13
     precedence: 0
-    probeIds:
-      - validation-12
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - combined_pressure
@@ -768,31 +784,15 @@ atoms:
     helpful: 0
     id: r-b23a142b6c
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_13
     precedence: 0
-    probeIds:
-      - validation-06
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - exception_failure
       - rule_meaning
     textSha256: b23a142b6cf68f6195d399ddf6ed477ba61f07fb21a1171cf1597e5f889d4ac0
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-98aae0f2f1
-    placements:
-      - headingPath: *ref_12
-    precedence: 0
-    probeIds:
-      - train-24
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: 98aae0f2f15e10ad731d2ec651bd5c47ed6ceb109da76a3afcee47295d48784a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -816,6 +816,12 @@ schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
+    probeId: train-01
+  - mutantsFlipped: 0
+    mutantsTried: 2
+    probeId: train-07
+  - mutantsFlipped: 0
+    mutantsTried: 1
     probeId: train-08
   - mutantsFlipped: 0
     mutantsTried: 1
@@ -829,70 +835,50 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-28
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-05
 source: skills/aidx/SKILL.md
 tags:
   - atoms
 title: Atom map for skills/aidx/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/aidx/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-39350d2344` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-c977dbe785` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-957b09687e` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-6bc54f13be` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-2a0fe19ed4` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-267c23695b` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-89b0b7d90d` | AIDX - Deterministic Execution Engine > 1. Role & Scope | 1 |
-| `r-83e12e969d` | AIDX - Deterministic Execution Engine > 1. Role & Scope > Trigger and accepted input | 1 |
-| `r-8950bb493a` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules | 1 |
-| `r-e99b05c3a5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline | 1 |
-| `r-3790c59eb5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline | 1 |
-| `r-86a8c9fb55` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline | 1 |
-| `r-3be61c39aa` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-c7b0cf9dd7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-f3242606a9` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-bed1189e20` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-636df0f256` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-0f8cb79e86` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-fefdf0e8da` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-24003092f2` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-b533bf426d` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-2f042b3b98` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 2 |
-| `r-5d4577495c` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution | 1 |
-| `r-748efa4c23` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 1 |
-| `r-d6ac57a2a7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 2 |
-| `r-4d776a64b5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 1 |
-| `r-451dd00b21` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume | 1 |
-| `r-a683cc134b` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-82eada12bb` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-36ba82026c` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1 |
-| `r-4dd6bf7887` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain | 1 |
-| `r-10efbc59b8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain | 1 |
-| `r-d93da1a58b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-acd340f3b2` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-1843977fc8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-4e4ce49a29` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-3306609aa0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-82504fe480` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-4f1c4361ef` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-5e700cc586` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-c3e21b4802` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-00c0742a8b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-f28723efc0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-9d04b66c47` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement | 1 |
-| `r-51967b2482` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-dffa5d87a5` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-5cf07def54` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-222a43ede7` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-414b2e1441` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-b23a142b6c` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
-| `r-98aae0f2f1` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract | 1 |
+| Atom           | Placements                                                                                                                 | Probes |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `r-39350d2344` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-c977dbe785` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1      |
+| `r-957b09687e` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-6bc54f13be` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1      |
+| `r-2a0fe19ed4` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-267c23695b` | AIDX - Deterministic Execution Engine > 1. Role & Scope; AIDX - Deterministic Execution Engine > 4. Input & Context Schema | 1      |
+| `r-89b0b7d90d` | AIDX - Deterministic Execution Engine > 1. Role & Scope                                                                    | 1      |
+| `r-83e12e969d` | AIDX - Deterministic Execution Engine > 1. Role & Scope > Trigger and accepted input                                       | 1      |
+| `r-8950bb493a` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules                                                     | 1      |
+| `r-e99b05c3a5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline                 | 1      |
+| `r-86a8c9fb55` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Minimal-implementation discipline                 | 1      |
+| `r-3be61c39aa` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-c7b0cf9dd7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-f3242606a9` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-bed1189e20` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-fefdf0e8da` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-b533bf426d` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-2f042b3b98` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-5d4577495c` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-748efa4c23` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
+| `r-d6ac57a2a7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
+| `r-4d776a64b5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
+| `r-a683cc134b` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-82eada12bb` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-36ba82026c` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-4dd6bf7887` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain                                                         | 1      |
+| `r-10efbc59b8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain                                                         | 1      |
+| `r-d93da1a58b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-1843977fc8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-4e4ce49a29` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-3306609aa0` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-4f1c4361ef` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-5e700cc586` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |
+| `r-51967b2482` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-5cf07def54` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |
+| `r-98aae0f2f1` | AIDX - Deterministic Execution Engine > 6. Output & Completion Contract                                                    | 1      |

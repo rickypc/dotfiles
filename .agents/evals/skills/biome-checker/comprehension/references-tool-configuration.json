@@ -1,0 +1,26 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "has no native `bunfig.toml` inheritance: use the shared `<agents-root>/bunfig.toml` directly,",
+      "expected": "A",
+      "id": "train-01",
+      "query": "A project needs Bun to use the shared bunfig settings. How is this done?\nA) Use the shared `<agents-root>/bunfig.toml` directly, preferably via a symlink, or pass it with `--config`.\nB) Rely on automatic bunfig inheritance from the parent.\nC) Copy the file into the project and edit it freely.\nD) Add an `extends` key to the project bunfig.",
+      "split": "train"
+    },
+    {
+      "evidence": "Do not create `aidx.json` merely to repeat the default `bun run test` gate. Add it only for a",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A project just uses the default `bun run test` gate. Should the agent create `aidx.json`?\nA) Yes, every project needs one.\nB) No, add it only for a different, explicitly justified project gate.\nC) Yes, but only with an empty object.\nD) Yes, and make AIDX execute it as a program.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "biome-checker--references-tool-configuration",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/biome-checker/references/tool-configuration.md"
+}

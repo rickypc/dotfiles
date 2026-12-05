@@ -24,7 +24,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-05
-      - validation-05
     status: active
     tags:
       - rule_meaning
@@ -46,20 +45,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-f74dc9a964
-    placements:
-      - headingPath:
-          - frontmatter
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: f74dc9a9649e21b5e9c7dedfbd19ada747510a47580074cbc3540bcf4f7206ba
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-ef9c34b4b5
     placements:
       - headingPath:
@@ -71,20 +56,6 @@ atoms:
     tags:
       - rule_meaning
     textSha256: ef9c34b4b5f386bd2983d871ba875d7c83c4da21e26a8958f0e5639e0170c048
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-50ff6c9632
-    placements:
-      - headingPath:
-          - React Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 50ff6c96322a28e7386c7f829cc93cc8c06c4ac61d71ceee6220e36a33eb40b4
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -135,7 +106,7 @@ atoms:
     helpful: 0
     id: r-910e768753
     placements:
-      - headingPath: &ref_1
+      - headingPath:
           - React Evaluation Rubric
     precedence: 0
     probeIds:
@@ -147,13 +118,39 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-f74dc9a964
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: f74dc9a9649e21b5e9c7dedfbd19ada747510a47580074cbc3540bcf4f7206ba
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-50ff6c9632
+    placements:
+      - headingPath:
+          - React Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 50ff6c96322a28e7386c7f829cc93cc8c06c4ac61d71ceee6220e36a33eb40b4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-dcaf813df4
     placements:
-      - headingPath: *ref_1
+      - headingPath: &ref_1
+          - React Evaluation Rubric
     precedence: 0
-    probeIds:
-      - validation-01
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - exception_failure
       - precedence_order
@@ -166,9 +163,8 @@ atoms:
     placements:
       - headingPath: *ref_1
     precedence: 0
-    probeIds:
-      - validation-02
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - combined_pressure
       - rule_meaning
@@ -202,31 +198,22 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-03
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-05
 source: evals/skills/react/rubric.md
 tags:
   - atoms
 title: Atom map for evals/skills/react/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/react/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-50ff6c9632` | React Evaluation Rubric | 1 |
-| `r-d80edd7fb0` | React Evaluation Rubric | 1 |
-| `r-27a771f729` | React Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | React Evaluation Rubric | 2 |
-| `r-910e768753` | React Evaluation Rubric | 1 |
-| `r-dcaf813df4` | React Evaluation Rubric | 1 |
-| `r-b5f92315f1` | React Evaluation Rubric | 1 |
+| Atom           | Placements              | Probes |
+| -------------- | ----------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter             | 1      |
+| `r-b17f9d3052` | frontmatter             | 1      |
+| `r-c23b61a13a` | frontmatter             | 1      |
+| `r-ef9c34b4b5` | frontmatter             | 1      |
+| `r-d80edd7fb0` | React Evaluation Rubric | 1      |
+| `r-27a771f729` | React Evaluation Rubric | 1      |
+| `r-3067ac1c7b` | React Evaluation Rubric | 2      |
+| `r-910e768753` | React Evaluation Rubric | 1      |

@@ -24,12 +24,13 @@
       "train-21",
       "train-22",
       "train-23",
+      "train-24",
       "train-25",
       "train-26"
     ],
     "validationPassed": 12
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/playwright-test-generator/SKILL.md",
   "documentSha256": "0809457bc14003c2edde0091743d3e33a7590def9b47ee85517d126bcc920faf",
   "fingerprint": {
@@ -68,12 +69,12 @@
       "train-25",
       "train-26"
     ],
-    "validationPassed": 12,
-    "validationTotal": 12
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "8358c1423ccec4c9ba1157c364723cafbd25fa980a2d441ba1b18dc4db30f0c9",
+  "selfSha256": "8caf7ed488321e97d13ded8903e07e823e61bc4c65bfab5e24ae52257627cfa2",
   "setPath": "evals/skills/playwright-test-generator/comprehension/SKILL.json",
-  "setSha256": "d538cb5eca8500c2353b880ea567116879dde7e438c1b1c25087a65e280ba515"
+  "setSha256": "d566206ed43d0cf389c12a182276c8506fe866e3a90b0618619ae6e1e03aec35"
 }

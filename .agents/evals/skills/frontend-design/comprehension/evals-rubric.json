@@ -48,6 +48,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "According to the rubric header, which visibility values must the cases cover?\nA) public and private\nB) candidate and challenge\nC) visible and hidden\nD) train and validation",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +56,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "What minimum pass rate does the rubric require?\nA) 0.5\nB) 0.75\nC) 0.9\nD) 1, meaning every case must pass",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -62,6 +64,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "What does the canonical matrix check about the shared seven-part skill contract?\nA) It checks each heading and challenges brittle exact-output or robotic-persona language\nB) It checks only the word count of each section\nC) It requires exact-output wording in every section\nD) It requires a robotic persona for the skill",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +100,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "Which verifier id does the rubric header list?\nA) independent-verifier\nB) candidate-check\nC) source-structure\nD) final-gate",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -104,6 +108,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "What schemaVersion does the rubric header declare?\nA) 0\nB) 1\nC) 2\nD) It declares none",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

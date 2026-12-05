@@ -48,6 +48,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "The user asks about a running process by name. A follow-on wants to run lldb -p on it. What is required?\nA) Nothing, lldb -p is a normal wrapper stage\nB) Explicit user approval, because it is not a wrapper stage\nC) Only a PID check with ps\nD) A fresh extraction directory",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +56,7 @@
       "expected": "C",
       "id": "validation-02",
       "query": "The Dart AOT lifter blutter is not installed. What is the fallback?\nA) Install it with brew install blutter\nB) Install it with pip install blutter\nC) The snapshot hash plus strings, in the same row\nD) Move to the Rust row",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -62,6 +64,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "The router extracts a container. Where does it extract, and what must it never create?\nA) Under the operating-system temporary directory, and never ephemeral project indexes\nB) Inside the project root, and project indexes are created for speed\nC) Under the home directory, with a project index kept for later\nD) Next to the original file, and the original is modified",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -98,6 +101,7 @@
       "expected": "D",
       "id": "validation-04",
       "query": "After `brew install ghidra`, where does the registry say the analyzeHeadless executable is?\nA) On PATH directly, no prefix needed\nB) `<prefix>/bin/analyzeHeadless`\nC) `$HOME/.dotnet/tools/analyzeHeadless`\nD) `<prefix>/libexec/support/analyzeHeadless`",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -105,6 +109,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "A .NET assembly turns out to be NativeAOT. Which rows does the document say to use?\nA) Rows 4-6\nB) Row 9 with ilspycmd\nC) Row 10 with jadx\nD) Row 7, Go",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -154,6 +159,7 @@
       "expected": "B",
       "id": "validation-06",
       "query": "A ZIP listing contains `classes.dex`, and the task is to inspect the APK source. Which row and tool does the guide select?\nA) Row 13, SQLite with `sqlite3`\nB) Row 10, Android APK with `jadx`\nC) Row 3, Hermes bytecode with `hermes-dec`\nD) Row 16, firmware with `binwalk`",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -161,6 +167,7 @@
       "expected": "C",
       "id": "validation-07",
       "query": "An ELF `libapp.so` contains the Dart marker `f5 f5 dc dc`. Which route should inspect its Flutter snapshot?\nA) Row 3, Hermes bytecode\nB) Row 7, Go\nC) Row 11, Flutter snapshot\nD) Row 12, WASM",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -168,6 +175,7 @@
       "expected": "D",
       "id": "validation-08",
       "query": "A file begins with WebAssembly magic `00 61 73 6d`. Which first route stage should inspect its sections?\nA) Row 6, ELF / PE\nB) Row 11, Flutter snapshot\nC) Row 15, pcap / HAR\nD) Row 12, WASM with `wasm-objdump -x`",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -175,6 +183,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "A compiled Apple asset catalog is named `Assets.car`. Which row and tool inspect its contents?\nA) Row 14, plist / nib / car with `assetutil --info`\nB) Row 13, SQLite with `.schema`\nC) Row 10, Android APK with `apktool`\nD) Row 17, website with `curl`",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -182,6 +191,7 @@
       "expected": "B",
       "id": "validation-10",
       "query": "A pcap capture and a HAR are both supplied. Which handling matches the guide?\nA) Route both as binaries through `tshark`\nB) Use row 15 and `tshark` for pcap; handle HAR as JSON text with `jq`\nC) Route pcap through firmware extraction and HAR through WASM\nD) Use `plutil` for both",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

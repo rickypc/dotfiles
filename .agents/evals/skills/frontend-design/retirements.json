@@ -1,0 +1,80 @@
+{
+  "retirements": [
+    {
+      "caseId": "atom:r-b5ab43d06f",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-bd6abf7d1a",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-2ae236f602",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-bc2a717199",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-3a55e6e8ec",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-b08e049f13",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-290e9b5aeb",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-b855e39f91",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-9dc0ec4cc6",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-bb4392f5e3",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-0b06947b82",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-d29beefdf9",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-a8e3efa6c5",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-115b24f941",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-c1992e47ae",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-8ee3ed35dd",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-c23b61a13a",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-f74dc9a964",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-ef9c34b4b5",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    }
+  ]
+}

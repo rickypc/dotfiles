@@ -1,0 +1,96 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "1. **Obtain the output path.** Run standalone `mktemp` alone and use exactly the absolute path it prints; the writer rejects any output path outside `os.tmpdir()` and refuses relative or guessed paths.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "The agent must write backtick-rich JSON to disk. What is step 1 of the four-step procedure?\nA) Build the JSON string in memory.\nB) Guess a `/tmp` path for the file.\nC) Run standalone `mktemp` alone and retain the absolute path it prints.\nD) Pipe the JSON to the writer directly.",
+      "split": "train"
+    },
+    {
+      "evidence": "Preserve the exact temporary path as printed by `mktemp -d`; do not rewrite `/var/...` as",
+      "expected": "D",
+      "id": "train-02",
+      "query": "`mktemp -d` printed `/var/folders/ab/T/tmp.Xk9`. Which directory path must the agent use for the builder script and output?\nA) `/private/var/folders/ab/T/tmp.Xk9`, the resolved form.\nB) `/tmp/tmp.Xk9`.\nC) A second directory from another `mktemp -d`.\nD) `/var/folders/ab/T/tmp.Xk9`, exactly as printed.",
+      "split": "train"
+    },
+    {
+      "evidence": "bun <absolute-builder-script-path> | tee <absolute-request-source-path> | wc -c",
+      "expected": "A",
+      "id": "train-03",
+      "query": "The executor rejects the builder redirect `bun <builder> > <source>` with a sandbox-denied error. What is the allowed recovery?\nA) Run `bun <absolute-builder-script-path> | tee <absolute-request-source-path> | wc -c` with the same paths.\nB) Write the JSON with a heredoc.\nC) Write the JSON with the built-in write tool.\nD) Write the JSON with `echo` and `JSON.stringify`.",
+      "split": "train"
+    },
+    {
+      "evidence": "JSON is long, use Method A.**",
+      "expected": "D",
+      "id": "train-04",
+      "query": "A 90-byte plain JSON string with no special characters is being written with Method B and `printf` fails with an error. What next?\nA) Retry `printf` with double quotes.\nB) Use `echo` instead.\nC) Use a heredoc instead.\nD) Use Method A, the TypeScript builder.",
+      "split": "train"
+    },
+    {
+      "evidence": "**Method A (preferred): TypeScript builder.** Write a small `.ts` file to `os.tmpdir()` with the editor `write` tool; the content is TypeScript source, not JSON, so the schema accepts it.",
+      "expected": "C",
+      "id": "train-05",
+      "query": "Which file may the agent create with the built-in editor `write` tool in the JSON-writing procedure?\nA) The JSON request source file.\nB) The final JSON output file.\nC) The `.ts` builder script in `os.tmpdir()`.\nD) Any JSON payload, if it is passed as a string.",
+      "split": "train"
+    },
+    {
+      "evidence": "When a tool or script accepts a string containing JSON, pass a string, never an object. The built-in write tool schema-rejects `{`-prefixed string content with `Expected string, got {...}` at `[\"content\"]` because it re-types JSON-shaped strings as objects during argument validation. Never reuse the editor for JSON payloads; always use the shared TypeScript writer.",
+      "expected": "C",
+      "id": "train-06",
+      "query": "A script argument accepts a string containing JSON. Per the policy, what do you pass and which writer handles JSON payloads?\nA) An object, because the write tool re-types JSON-shaped strings during validation.\nB) A string written with the built-in write tool directly.\nC) A string, and the shared TypeScript writer (entrypoint write-json.ts) is the only route for JSON payloads.\nD) An object serialized by JSON.stringify and written to a guessed temp path.",
+      "split": "train"
+    },
+    {
+      "evidence": "For backtick-, dollar-, quote-, or newline-rich JSON that must be written to disk, use the four-step procedure below. Step 3 has one explicit recovery for an executor-denied stdout redirect; all other unlisted workarounds remain prohibited. If both the normal path and its stated recovery fail, stop and report the exact blocker. 1. **Obtain the output path.** Run standalone `mktemp` alone and use exactly the absolute path it prints; the writer rejects any output path outside `os.tmpdir()` and refuses relative or guessed paths.",
+      "expected": "B",
+      "id": "train-07",
+      "query": "Rich JSON must be written to disk, and both the normal write path and its stated recovery failed. Where must the output path come from, and what happens after both paths fail?\nA) Guess /private/tmp since it equals os.tmpdir(); then retry the same command.\nB) Use exactly the absolute path printed by standalone mktemp; after both paths fail, stop and report the exact blocker.\nC) Reuse the previous workflow's temporary path to save a mktemp call.\nD) Switch to the built-in write tool, which accepts any temp path.",
+      "split": "train"
+    },
+    {
+      "evidence": "2. **Build the JSON string in memory.** JSON is whitespace-insensitive; keep newlines inside string bodies as literal `\\n` escapes, and encode Markdown backticks as `\\u0060` and dollar signs as `\\u0024` if they appear inside string bodies.",
+      "expected": "B",
+      "id": "train-08",
+      "query": "Inside JSON string bodies, how must newlines, Markdown backticks, and dollar signs be represented?\nA) Literally, exactly as they appear in the source text.\nB) Newlines as literal \\n escapes; backticks as \\u0060 and dollar signs as \\u0024 when they appear inside string bodies.\nC) Newlines as \\n; backticks and dollar signs never need encoding.\nD) All three must be double-escaped only when the JSON exceeds 200 bytes.",
+      "split": "train"
+    },
+    {
+      "evidence": "3. **Write the source file** by one of two methods, in priority order. **Method A (preferred): TypeScript builder.** Write a small `.ts` file to `os.tmpdir()` with the editor `write` tool; the content is TypeScript source, not JSON, so the schema accepts it. The script builds the JSON object in memory and calls `console.log(JSON.stringify(obj))`. Run `bun <absolute-builder-script-path> > <absolute-request-source-path>`; if the executor rejects that redirect with an approval-required or sandbox-denied error, use this one recovery with the same exact paths printed or derived from `mktemp -d`: `bun <absolute-builder-script-path> | tee <absolute-request-source-path> | wc -c`. Preserve the exact temporary path as printed by `mktemp -d`; do not rewrite `/var/...` as `/private/var/...` or guess another temporary path. **Method B (fallback): printf for short JSON.** Only for JSON under 200 bytes with no special characters. Pipe the literal string to a temp file with `printf '%s' '<json-string>' > <absolute-request-source-path>`. Single-quoted printf avoids shell variable, heredoc, command substitution, and backtick interpretation. **If printf fails or the JSON is long, use Method A.**",
+      "expected": "B",
+      "id": "train-09",
+      "query": "For the JSON request source file, what is Method A and what is the sanctioned response if the executor denies the builder's stdout redirect?\nA) Method A is echoing JSON.stringify output; on denial, fall back to a heredoc.\nB) Method A is a small TypeScript builder written to os.tmpdir() with the write tool and run via bun with stdout redirect; on denial, one recovery with the same exact paths: bun <builder> | tee <source> | wc -c.\nC) Method A is printf with single quotes; on denial, use Python to write the file.\nD) Method A writes JSON directly with the write tool; on denial, abort the whole workflow.",
+      "split": "train"
+    },
+    {
+      "evidence": "Preserve the exact temporary path as printed by `mktemp -d`; do not rewrite `/var/...` as `/private/var/...` or guess another temporary path. **Method B (fallback): printf for short JSON.** Only for JSON under 200 bytes with no special characters. Pipe the literal string to a temp file with `printf '%s' '<json-string>' > <absolute-request-source-path>`. Single-quoted printf avoids shell variable, heredoc, command substitution, and backtick interpretation. **If printf fails or the JSON is long, use Method A.**",
+      "expected": "B",
+      "id": "train-10",
+      "query": "When is printf Method B allowed for writing the JSON request source file?\nA) Always, because printf with single quotes is the safest writer.\nB) Only for JSON under 200 bytes with no special characters; if printf fails or the JSON is long, use Method A.\nC) Only when no TypeScript builder script is available.\nD) Only for JSON that contains backticks or dollar signs.",
+      "split": "train"
+    },
+    {
+      "evidence": "4. **Materialize, then invoke the owner.** Run `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>`; the writer reads stdin, validates JSON, pretty-prints it, and writes only inside the OS temp directory. After materialization succeeds, invoke the owning command separately with the same literal output path. Only the writer reads stdin; the owner command takes the JSON path as an argument. Never chain the owner command with the writer in one command. For the knowledge-base skill, run `bun <agents-root>/scripts/knowledge-base.ts reconcile <private-kb-root> <absolute-json-output-path>` separately after materialization succeeds; the argument order is fixed, the private-KB root first and the JSON output path second.",
+      "expected": "B",
+      "id": "train-11",
+      "query": "How is the JSON materialized and then handed to the owner, and in what order does the knowledge-base reconcile command take its arguments?\nA) Chain the writer and owner in one command; reconcile takes the JSON path first.\nB) Run the write-json.ts writer pipe (reads stdin, writes only inside the OS temp directory), then invoke the owner separately with the same literal JSON path; reconcile takes the private-KB root first and the JSON output path second.\nC) Let the owner command read stdin directly to save a step.\nD) Materialize with echo; the two reconcile arguments are interchangeable.",
+      "split": "train"
+    },
+    {
+      "evidence": "Forbidden for every KB reconciliation, AIDP capture, or other fixed JSON boundary: heredoc, shell variables, command substitution, inline writers, Python, object-valued tool calls, direct `JSON.stringify` or `echo` source writing, guessed temp paths such as `/tmp` or `/private/tmp`, and the built-in write tool for JSON payloads; `JSON.stringify(request)` is not a fallback. The only allowed source-file paths are the documented builder redirect, the short-JSON `printf` method, and the stated `tee` recovery after a denied redirect; the writer pipe and separate owner invocation remain mandatory. If an unlisted method was used, that output is INVALID: discard it and redo from step 1. The writer entrypoint remains `write-json.ts`; the owning skill determines the `request` schema and lifecycle, and the `request` itself follows that owner's contract.",
+      "expected": "A",
+      "id": "train-12",
+      "query": "Which source-file method is allowed at a fixed JSON boundary, and what happens to output written by an unlisted method?\nA) The short-JSON printf method; unlisted output is INVALID and must be discarded and redone from step 1.\nB) A heredoc; unlisted output is kept if the JSON parses.\nC) The built-in write tool; unlisted output is repaired in place.\nD) Direct JSON.stringify(request); unlisted output is kept as a documented fallback.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "knowledge-base--references-json-boundary",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/knowledge-base/references/json-boundary.md"
+}

@@ -22,6 +22,7 @@ mock.module('./instruction-gate-intent.js', () => realIntent);
 mock.module('../utils/process.js', () => realProcess);
 mock.module('../utils/quality-engine/train.js', () => realTrain);
 
+const { planCounterfactual } = await import('../../../scripts/instruction-gate/counterfactual.js');
 const { MAX_BATCH_CANDIDATES, evaluateBatch, parseBatchRequest } = await import(
   '../../../scripts/instruction-gate/batch.js'
 );
@@ -170,7 +171,7 @@ test('scores every candidate of every document in one reader session without wri
   );
 
   expect(calls.map((c) => [c.command, c.args[0], c.args[1]])).toEqual([
-    ['bun', '/tools/scripts/weak-reader/index.ts', 'batch'],
+    ['bun', '/tools/scripts/objective-reader/index.ts', 'batch'],
   ]);
   expect(result.fingerprint).toEqual({ reader: 'v1' });
   expect(result.reader).toBe('GPU ready');
@@ -245,6 +246,51 @@ test('scores intent probes on the text before and after the edit in the same rea
   expect(manifest.items.slice(2).every((item) => item.expected === undefined)).toBe(true);
 });
 
+test('preflights each candidate in the reader and reports a rejected one without measuring it', async () => {
+  const { deps, executor, files } = readerSetup();
+  const base = executor.getMockImplementation() as typeof executor;
+  executor.mockImplementation(async (spec) => {
+    const done = await base(spec);
+    return {
+      ...done,
+      stdout: JSON.stringify({
+        data: {
+          outcomes: [
+            {
+              bundlePath: '/work/0.bundle.json',
+              rejections: [{ check: 'token-budget', reason: 'too many tokens' }],
+              status: 'rejected',
+            },
+            { bundlePath: '/work/1.bundle.json', probes: 2, status: 'answered' },
+          ],
+        },
+      }),
+    };
+  });
+  const result = await evaluateBatch(
+    request([{ candidates: [{ id: 'first' }, { id: 'second' }], document: 'doc.md' }]),
+    deps,
+    hooks,
+  );
+  const manifest = JSON.parse(files.get('/work/batch.json') ?? '{}') as { items: ManifestItem[] };
+  expect(manifest.items[0]).toMatchObject({
+    group: '/work/0',
+    preflight: {
+      document: 'doc.md',
+      ratchetPath: '/root/evals/token-ratchet.json',
+      setPath: '/root/sets/doc.md.json',
+    },
+  });
+  const [first, second] = result.targets[0]?.candidates ?? [];
+  expect(first).toMatchObject({
+    failures: [],
+    id: 'first',
+    rejected: [{ check: 'token-budget', reason: 'too many tokens' }],
+  });
+  expect(second?.rejected).toBeUndefined();
+  expect(second?.measurement.trainPassed.length).toBeGreaterThan(0);
+});
+
 test('fails when the reader wrote no intent answers', async () => {
   const { deps, executor, files } = readerSetup();
   const base = executor.getMockImplementation() as typeof executor;
@@ -269,13 +315,13 @@ test('fails when the reader wrote no intent answers', async () => {
 test('reports a failed reader with the sandbox hint only for a no-adapter envelope', async () => {
   const request1 = request([{ candidates: [{ id: 'c' }], document: 'doc.md' }]);
   await expect(evaluateBatch(request1, readerSetup({}, 2).deps, hooks)).rejects.toThrow(
-    'weak reader exited 1 (no GPU adapter: run this command outside the sandbox): boom',
+    'objective reader exited 1 (no GPU adapter: run this command outside the sandbox): boom',
   );
   await expect(evaluateBatch(request1, readerSetup({}, 1).deps, hooks)).rejects.toThrow(
-    'weak reader exited 1: boom',
+    'objective reader exited 1: boom',
   );
   await expect(evaluateBatch(request1, readerSetup({}, 3).deps, hooks)).rejects.toThrow(
-    'weak reader exited 1: {"data":{"reason":"integrity"}}',
+    'objective reader exited 1: {"data":{"reason":"integrity"}}',
   );
 });
 
@@ -379,4 +425,135 @@ test('parseBatchRequest accepts candidates with and without a source', () => {
     { candidates: [{ id: 'current' }, { id: 'edit', source: 'text' }], document: 'a.md' },
   ];
   expect(parseBatchRequest(request(targets))).toEqual({ targets });
+});
+
+const FACT = 'The mode flag is set to `gamma-mode` for every run of the tool.';
+const CF_DOC = [
+  'Pool values are `alpha`, `bravo`, `charlie`, `delta`, `echo` and `foxtrot` here.',
+  FACT,
+].join('\n');
+const CF_SEED = 1234;
+const CF_SET = JSON.stringify({
+  kind: 'comprehension',
+  queries: [
+    probe('train-01', 'train', 'A', { evidence: FACT }),
+    probe('validation-01', 'validation', 'A'),
+  ],
+  runs_per_query: 3,
+  skill_name: 'demo--doc',
+  splits: { train: 't', validation: 'v' },
+  target: '../doc.md',
+});
+
+const cfSide = (key: string): 'after' | 'before' | undefined => {
+  if (key.includes('cf-before')) {
+    return 'before';
+  }
+  return key.includes('cf-after') ? 'after' : undefined;
+};
+
+const wrongLetter = (letter: string): string => (letter === 'A' ? 'B' : 'A');
+
+const writeCfAnswers = (
+  files: Map<string, string>,
+  plan: ReturnType<typeof planCounterfactual>,
+  afterCorrect: boolean,
+): void => {
+  const expected = plan.probes[0]?.expected ?? 'A';
+  const letters = { after: afterCorrect ? expected : wrongLetter(expected), before: expected };
+  for (const key of [...files.keys()].filter((file) => file.endsWith('.bundle.json'))) {
+    const side = cfSide(key);
+    if (side !== undefined) {
+      const rows = plan.probes.map((p) =>
+        JSON.stringify({ answer: letters[side], query_id: p.id, run: 1 }),
+      );
+      files.set(key.replace('.bundle.json', '.answers.jsonl'), rows.join('\n'));
+    }
+  }
+};
+
+const cfSetup = (afterCorrect: boolean) => {
+  const setup = readerSetup({ '/root/doc.md': CF_DOC, '/root/sets/doc.md.json': CF_SET });
+  const { plan } = { plan: planCounterfactual(CF_DOC, [FACT], CF_SEED) };
+  const base = setup.executor.getMockImplementation() as typeof setup.executor;
+  setup.executor.mockImplementation(async (spec) => {
+    const result = await base(spec);
+    writeCfAnswers(setup.files, plan, afterCorrect);
+    return result;
+  });
+  return { ...setup, deps: { ...setup.deps, now: () => new Date(CF_SEED) }, plan };
+};
+
+test('runs counterfactual before and after items and passes an unchanged candidate', async () => {
+  const { deps, files, plan } = cfSetup(true);
+  const result = await evaluateBatch(
+    request([
+      {
+        candidates: [{ id: 'current' }, { id: 'edit', source: `${CF_DOC}\nExtra.` }],
+        document: 'doc.md',
+      },
+    ]),
+    deps,
+    hooks,
+  );
+  const [current, edit] = result.targets[0]?.candidates ?? [];
+  expect(plan.probes).toHaveLength(1);
+  for (const row of [current, edit]) {
+    expect(row?.counterfactual).toMatchObject({
+      baselinePassed: ['cf-1'],
+      missing: [],
+      probes: 1,
+      regressed: [],
+      seed: CF_SEED,
+    });
+  }
+  const manifest = JSON.parse(files.get('/work/batch.json') ?? '{}') as { items: ManifestItem[] };
+  expect(manifest.items.filter((item) => item.bundlePath.includes('cf-before'))).toHaveLength(1);
+  expect(manifest.items.filter((item) => item.bundlePath.includes('cf-after'))).toHaveLength(2);
+});
+
+test('reports a regressed or missing counterfactual probe', async () => {
+  const wrongRun = cfSetup(false);
+  const wrong = await evaluateBatch(
+    request([{ candidates: [{ id: 'current' }], document: 'doc.md' }]),
+    wrongRun.deps,
+    hooks,
+  );
+  expect(wrong.targets[0]?.candidates[0]?.counterfactual?.regressed).toEqual(['cf-1']);
+  const missingRun = cfSetup(true);
+  const missing = await evaluateBatch(
+    request([{ candidates: [{ id: 'edit', source: 'The fact is gone.' }], document: 'doc.md' }]),
+    missingRun.deps,
+    hooks,
+  );
+  expect(missing.targets[0]?.candidates[0]?.counterfactual).toMatchObject({
+    missing: ['cf-1'],
+    regressed: ['cf-1'],
+  });
+});
+
+test('fails when the reader wrote no counterfactual answers', async () => {
+  const { deps, executor, files } = cfSetup(true);
+  const base = executor.getMockImplementation() as typeof executor;
+  executor.mockImplementation(async (spec) => {
+    const result = await base(spec);
+    for (const key of [...files.keys()].filter((file) => file.includes('cf-after.answers'))) {
+      files.delete(key);
+    }
+    return result;
+  });
+  await expect(
+    evaluateBatch(request([{ candidates: [{ id: 'current' }], document: 'doc.md' }]), deps, hooks),
+  ).rejects.toThrow('no counterfactual answers');
+});
+
+test('falls back to the wall clock for the seed when no clock is injected', async () => {
+  const { deps } = cfSetup(true);
+  const { now: _now, ...rest } = deps;
+  const result = await evaluateBatch(
+    request([{ candidates: [{ id: 'current' }], document: 'doc.md' }]),
+    rest,
+    hooks,
+  );
+  expect(result.targets).toHaveLength(1);
 });

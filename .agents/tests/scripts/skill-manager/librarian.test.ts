@@ -815,3 +815,24 @@ test('propose rejects the reserved baseline candidate id', async () => {
     'lowercase',
   );
 });
+
+test('check rejects a candidate whose counterfactual probes regressed', async () => {
+  const counterfactual = {
+    baselinePassed: ['cf-1'],
+    missing: [],
+    probes: 1,
+    regressed: ['cf-1'],
+    seed: 77,
+    skipped: { length: 0, noToken: 0, notUnique: 0, overlap: 0, poolShort: 0, valueElsewhere: 0 },
+  };
+  const rows = () => [
+    { ...row('tighten', ['t1', 't2', 't3', 't4']), counterfactual },
+    row('drop', ['t1', 't2', 't4']),
+  ];
+  const { deps, proposed } = await proposeAndCheck(rows, [tighten, drop]);
+  const report = await sut.check(deps, proposed.batchId);
+  expect(report.selected).not.toBe('tighten');
+  const verdict = report.candidates.find(({ id }) => id === 'tighten');
+  expect(verdict?.problems.join(' ')).toContain('Counterfactual probes regressed');
+  expect(verdict?.problems.join(' ')).toContain('seed 77');
+});

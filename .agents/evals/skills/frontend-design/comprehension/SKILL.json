@@ -111,6 +111,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "What proves that the design is ready for handoff?\nA) Attractive prose describing the design\nB) The approval receipt plus the recorded critique\nC) A long list of design ideas\nD) The agent's own confidence",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +119,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "While defining the UI, the agent spots a bug in the component code. May this skill edit the code?\nA) Yes, small fixes are fine\nB) Yes, but only after approval\nC) Yes, but only styling code\nD) No, this skill must not modify code",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +127,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "The purpose of the screen is missing and cannot be found in the brief. What does the skill treat this as?\nA) An explicit stop: ask the smallest question that resolves it\nB) A small gap to fill with a plausible default\nC) A reason to copy another product's purpose\nD) Something to decide after handoff",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +135,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "During intake the brief covers several independent screens. What does the skill say to do?\nA) Merge them into one definition\nB) Define only the first screen and ignore the rest\nC) Split independent screens into approved design slices\nD) Ask the user to file separate requests",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +143,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "In the ownership table, what is the handoff condition for product-meaningful UI copy owned by `/content-writer`?\nA) The copy is drafted after implementation\nB) The copy is written by the frontend designer\nC) The copy is approved by the browser tests\nD) The content contract is researched and validated before implementation handoff",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +151,7 @@
       "expected": "A",
       "id": "validation-06",
       "query": "In the critique step, how should each design decision be mapped?\nA) To an acceptance criterion and observable browser proof\nB) To the agent's personal taste\nC) To a competitor's design\nD) To a line of implementation code",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +159,7 @@
       "expected": "C",
       "id": "validation-07",
       "query": "Which inputs does the skill list as required?\nA) Only a UI brief\nB) A UI brief and a deadline\nC) UI brief, affected screens or flows, design-system constraints, and acceptance criteria\nD) Code files, test files, and a package list",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -244,6 +251,7 @@
       "expected": "B",
       "id": "validation-08",
       "query": "The definition is approved and has all states, but real content is missing. May it be handed off?\nA) Yes, because approval is enough\nB) No, because missing real content cannot be handed off\nC) Yes, if placeholder content is added\nD) No, but only until a browser test is written",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +259,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "The agent presents a small, simple screen for critique. How should it present the design?\nA) In reviewable sections scaled to its complexity\nB) In exactly five sections no matter the size\nC) In one paragraph that skips accessibility\nD) Not at all, because simple screens skip critique",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +267,7 @@
       "expected": "C",
       "id": "validation-10",
       "query": "The user wants to compare a sidebar layout and a top-navigation layout, which are genuinely different directions. What is allowed?\nA) Pick one silently and never mention the other\nB) Restart without a baseline\nC) Branch them as separate directions for comparison\nD) Branch a variant for every small correction as well",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +275,7 @@
       "expected": "D",
       "id": "validation-11",
       "query": "The brief says nothing about keyboard behavior. What must the agent do?\nA) Skip it, because the brief is silent\nB) Leave it to the implementation owner\nC) Hand it to /playwright-test-generator\nD) Still define keyboard behavior, responsive behavior, and accessibility before implementation",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +283,7 @@
       "expected": "A",
       "id": "validation-12",
       "query": "Which invocation follows the skill's argument order?\nA) /frontend-design <ui-brief> <affected-screens> <design-system> <acceptance-criteria>\nB) /frontend-design <affected-screens> <ui-brief> <design-system> <acceptance-criteria>\nC) /frontend-design <ui-brief> <design-system> <affected-screens> <acceptance-criteria>\nD) /frontend-design <ui-brief> <affected-screens> <acceptance-criteria> <design-system>",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +291,7 @@
       "expected": "C",
       "id": "validation-13",
       "query": "The agent has already chosen a direction for an existing screen and only now plans to capture the baseline. What is wrong?\nA) Nothing, the baseline is captured after approval\nB) The baseline should include the chosen direction\nC) The baseline must be captured before direction selection\nD) The baseline is optional for existing screens",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

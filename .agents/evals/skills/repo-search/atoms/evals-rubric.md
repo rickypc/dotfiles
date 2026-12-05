@@ -17,20 +17,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-c23b61a13a
-    placements:
-      - headingPath:
-          - frontmatter
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: c23b61a13a87768829432bb58436e6ec0b41cfe678a828fdd32dbab787ff11ce
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-daa0b1e4c1
     placements:
       - headingPath: &ref_0
@@ -38,7 +24,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-01
-      - validation-05
     status: active
     tags: []
     textSha256: daa0b1e4c1be95c15c796103f65c59eda5db349b4e8974c285cccd153e1997eb
@@ -54,7 +39,6 @@ atoms:
       - train-04
       - train-07
       - train-09
-      - validation-02
     status: active
     tags: []
     textSha256: e2fb3918756143b4ff1f6a2775665ac909b53ca4251b0712bf53bc99682a6843
@@ -77,25 +61,10 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-a7680ee4ac
-    placements:
-      - headingPath: &ref_1
-          - Repo Search Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - combined_pressure
-      - precedence_order
-      - rule_meaning
-    textSha256: a7680ee4acc1293f421b0a9fe79ceac10e0ef1c077fa5105134c76b441bf59cc
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-daa9703d26
     placements:
-      - headingPath: *ref_1
+      - headingPath:
+          - Repo Search Evaluation Rubric
     precedence: 0
     probeIds:
       - train-02
@@ -107,13 +76,40 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-c23b61a13a
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: c23b61a13a87768829432bb58436e6ec0b41cfe678a828fdd32dbab787ff11ce
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a7680ee4ac
+    placements:
+      - headingPath: &ref_1
+          - Repo Search Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - precedence_order
+      - rule_meaning
+    textSha256: a7680ee4acc1293f421b0a9fe79ceac10e0ef1c077fa5105134c76b441bf59cc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-806cf89966
     placements:
       - headingPath: *ref_1
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - rule_meaning
     textSha256: 806cf89966a63c82cd36d4d1acb200e236490f28ca8ec2c123dbd97007872fdd
@@ -138,6 +134,9 @@ description: >-
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-01
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-02
@@ -150,10 +149,10 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-05
-  - mutantsFlipped: 1
+  - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-06
-  - mutantsFlipped: 2
+  - mutantsFlipped: 1
     mutantsTried: 2
     probeId: train-07
   - mutantsFlipped: 1
@@ -162,36 +161,19 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-09
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-01
-  - mutantsFlipped: 1
-    mutantsTried: 2
-    probeId: validation-02
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-04
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-05
 source: evals/skills/repo-search/rubric.md
 tags:
   - atoms
 title: Atom map for evals/skills/repo-search/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/repo-search/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-daa0b1e4c1` | Repo Search Evaluation Rubric | 2 |
-| `r-e2fb391875` | Repo Search Evaluation Rubric | 5 |
-| `r-3f85d49571` | Repo Search Evaluation Rubric | 2 |
-| `r-a7680ee4ac` | Repo Search Evaluation Rubric | 1 |
-| `r-daa9703d26` | Repo Search Evaluation Rubric | 1 |
-| `r-806cf89966` | Repo Search Evaluation Rubric | 1 |
+| Atom           | Placements                    | Probes |
+| -------------- | ----------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                   | 1      |
+| `r-daa0b1e4c1` | Repo Search Evaluation Rubric | 1      |
+| `r-e2fb391875` | Repo Search Evaluation Rubric | 4      |
+| `r-3f85d49571` | Repo Search Evaluation Rubric | 2      |
+| `r-daa9703d26` | Repo Search Evaluation Rubric | 1      |

@@ -3,25 +3,11 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-053df53a21
+    id: r-37306f2a49
     placements:
       - headingPath: &ref_0
           - Markdown Compression
           - 1. Role & Scope
-    precedence: 0
-    probeIds:
-      - validation-12
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 053df53a2178395865587a4337befa8f36fb5bbe91949521a7a194e55986edf3
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-37306f2a49
-    placements:
-      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-03
@@ -44,21 +30,6 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: f71f6e59be82a9e20124eaddaa44ca8a83534d358afe717488a20aa24fdfeadf
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-604afe7c51
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-10
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: 604afe7c510197e4581f094ba9b21f2b89512bf133eae7753e6d8ec07e41cd57
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -204,38 +175,6 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-d7a9147ee3
-    placements:
-      - headingPath: &ref_4
-          - Markdown Compression
-          - 4. Input & Context Schema
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - exception_failure
-      - rule_meaning
-    textSha256: d7a9147ee3105ad1638a6166b230bd7949fe326ddf7894a00d599e6ffe167139
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-e2052e5510
-    placements:
-      - headingPath: *ref_4
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - exception_failure
-      - rule_meaning
-    textSha256: e2052e55109a6634446ddb7af1981f5985c7aa2f4beb94207869a4b2cd9dba28
-  - behavioral: true
-    harmful: 0
-    helpful: 0
     id: r-ee55bdbeb4
     placements:
       - headingPath:
@@ -269,39 +208,11 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-267c23695b
-    placements:
-      - headingPath: &ref_5
-          - Markdown Compression
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-41c30d5c12
-    placements:
-      - headingPath: *ref_5
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 41c30d5c126840121faec4c9e137d64cea99bdf6d155b489ecd8797d1301fb28
-  - behavioral: true
-    harmful: 0
-    helpful: 0
     id: r-37edbcda9b
     placements:
-      - headingPath: *ref_5
+      - headingPath: &ref_4
+          - Markdown Compression
+          - 5. Ordered Execution Chain
     precedence: 0
     probeIds:
       - train-06
@@ -309,7 +220,6 @@ atoms:
       - train-16
       - train-27
       - train-28
-      - validation-11
     status: active
     tags:
       - boundary
@@ -321,12 +231,11 @@ atoms:
     helpful: 0
     id: r-6c34f197da
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_4
     precedence: 0
     probeIds:
       - train-16
       - train-17
-      - validation-02
     status: active
     tags:
       - boundary
@@ -334,70 +243,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 6c34f197da1105e30702df68dfa9fa3a5fdab17b8686a6b92c026f71d2c0be10
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-23f663630e
-    placements:
-      - headingPath: &ref_6
-          - Markdown Compression
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: 23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-985f832679
-    placements:
-      - headingPath: *ref_6
-    precedence: 0
-    probeIds:
-      - validation-01
-      - validation-04
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: 985f8326793510f33cd9fda2544f2c606952a8b8cd6a4ae931c717fd296b17c5
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-a09a47baf2
-    placements:
-      - headingPath: *ref_6
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: a09a47baf2f941af79502cf36befa457b96406eef6e006a80cab8dfa1f2029b4
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-60fe6468b5
-    placements:
-      - headingPath:
-          - Markdown Compression
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-09
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - exception_failure
-      - rule_meaning
-    textSha256: 60fe6468b57ea261a06a5802d35490a1d34aded114c2da3f7da800d0f9371b9a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -410,7 +255,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-25
-      - validation-07
     status: active
     tags:
       - rule_meaning
@@ -453,7 +297,7 @@ atoms:
     helpful: 0
     id: r-f1e651c309
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_5
           - Markdown Compression
           - 5. Ordered Execution Chain
           - Direct transaction contract
@@ -470,7 +314,7 @@ atoms:
     helpful: 0
     id: r-8894c38c6e
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-09
@@ -518,7 +362,7 @@ atoms:
     helpful: 0
     id: r-6c20e3bc73
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_6
           - Markdown Compression
           - 6. Output & Completion Contract
     precedence: 0
@@ -537,7 +381,7 @@ atoms:
     helpful: 0
     id: r-d5ed2b3774
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-10
@@ -550,13 +394,12 @@ atoms:
     helpful: 0
     id: r-19ab7b812d
     placements:
-      - headingPath: &ref_9
+      - headingPath:
           - Markdown Compression
           - 6. Output & Completion Contract
     precedence: 0
     probeIds:
       - train-24
-      - validation-06
     status: active
     tags:
       - boundary
@@ -564,22 +407,6 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 19ab7b812dd05efe6bce6d6e6cf683acfa5ac43325e30f9e59bf13c24b0a2eb8
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-dd7a0c4155
-    placements:
-      - headingPath: *ref_9
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - exception_failure
-      - rule_meaning
-    textSha256: dd7a0c4155f46f7f7e6125dd8b9f8b22f94dc7a0d0cb1bd8f9f9bd11e9c8931b
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -597,6 +424,169 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 9ea2023a02a9d2154bbf4fa4b0ee14314e6905c39bb6e75b5965505d9442f874
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-053df53a21
+    placements:
+      - headingPath: &ref_7
+          - Markdown Compression
+          - 1. Role & Scope
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 053df53a2178395865587a4337befa8f36fb5bbe91949521a7a194e55986edf3
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-604afe7c51
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: 604afe7c510197e4581f094ba9b21f2b89512bf133eae7753e6d8ec07e41cd57
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-d7a9147ee3
+    placements:
+      - headingPath: &ref_8
+          - Markdown Compression
+          - 4. Input & Context Schema
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - exception_failure
+      - rule_meaning
+    textSha256: d7a9147ee3105ad1638a6166b230bd7949fe326ddf7894a00d599e6ffe167139
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-e2052e5510
+    placements:
+      - headingPath: *ref_8
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - exception_failure
+      - rule_meaning
+    textSha256: e2052e55109a6634446ddb7af1981f5985c7aa2f4beb94207869a4b2cd9dba28
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-267c23695b
+    placements:
+      - headingPath: &ref_9
+          - Markdown Compression
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-41c30d5c12
+    placements:
+      - headingPath: *ref_9
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 41c30d5c126840121faec4c9e137d64cea99bdf6d155b489ecd8797d1301fb28
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-23f663630e
+    placements:
+      - headingPath: &ref_10
+          - Markdown Compression
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: 23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-985f832679
+    placements:
+      - headingPath: *ref_10
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: 985f8326793510f33cd9fda2544f2c606952a8b8cd6a4ae931c717fd296b17c5
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-a09a47baf2
+    placements:
+      - headingPath: *ref_10
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: a09a47baf2f941af79502cf36befa457b96406eef6e006a80cab8dfa1f2029b4
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-60fe6468b5
+    placements:
+      - headingPath:
+          - Markdown Compression
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - exception_failure
+      - rule_meaning
+    textSha256: 60fe6468b57ea261a06a5802d35490a1d34aded114c2da3f7da800d0f9371b9a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-dd7a0c4155
+    placements:
+      - headingPath:
+          - Markdown Compression
+          - 6. Output & Completion Contract
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - exception_failure
+      - rule_meaning
+    textSha256: dd7a0c4155f46f7f7e6125dd8b9f8b22f94dc7a0d0cb1bd8f9f9bd11e9c8931b
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -606,9 +596,8 @@ atoms:
           - Markdown Compression
           - 7. Evaluation Anchors
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - combined_pressure
       - exception_failure
@@ -623,9 +612,8 @@ atoms:
           - Markdown Compression
           - 7. Evaluation Anchors
     precedence: 0
-    probeIds:
-      - validation-08
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - rule_meaning
     textSha256: 2331030bffb8dc740a787e8ecf18cdd1600ef6f51f0ca86b348ef08fadccd1e3
@@ -649,64 +637,40 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-15
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-04
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-06
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-10
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-11
 source: skills/md-compress/SKILL.md
 tags:
   - atoms
 title: Atom map for skills/md-compress/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/md-compress/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-053df53a21` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-37306f2a49` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-f71f6e59be` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-604afe7c51` | Markdown Compression > 1. Role & Scope | 1 |
-| `r-b6ebbbfe98` | Markdown Compression > 2. Usage | 2 |
-| `r-05c54f61e8` | Markdown Compression > 2. Usage | 1 |
-| `r-af84943359` | Markdown Compression > 2. Usage | 1 |
-| `r-5a32dbe80e` | Markdown Compression > 2. Usage | 1 |
-| `r-d43e859d4f` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-37b13cc3bc` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-c6adff968d` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-98ef767b0a` | Markdown Compression > 3. Immutable Operational Rules | 2 |
-| `r-947788e948` | Markdown Compression > 3. Immutable Operational Rules | 1 |
-| `r-d7a9147ee3` | Markdown Compression > 4. Input & Context Schema | 1 |
-| `r-e2052e5510` | Markdown Compression > 4. Input & Context Schema | 1 |
-| `r-ee55bdbeb4` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-57d7869434` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-267c23695b` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-41c30d5c12` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-37edbcda9b` | Markdown Compression > 5. Ordered Execution Chain | 6 |
-| `r-6c34f197da` | Markdown Compression > 5. Ordered Execution Chain | 3 |
-| `r-23f663630e` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-985f832679` | Markdown Compression > 5. Ordered Execution Chain | 2 |
-| `r-a09a47baf2` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-60fe6468b5` | Markdown Compression > 5. Ordered Execution Chain | 1 |
-| `r-2468bab1cf` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 2 |
-| `r-29cd041067` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-9ed34d713f` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-f1e651c309` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-8894c38c6e` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-58c124c0d0` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-f3d8323e27` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1 |
-| `r-6c20e3bc73` | Markdown Compression > 6. Output & Completion Contract | 2 |
-| `r-d5ed2b3774` | Markdown Compression > 6. Output & Completion Contract | 1 |
-| `r-19ab7b812d` | Markdown Compression > 6. Output & Completion Contract | 2 |
-| `r-dd7a0c4155` | Markdown Compression > 6. Output & Completion Contract | 1 |
-| `r-9ea2023a02` | Markdown Compression > 7. Evaluation Anchors | 1 |
-| `r-d420970a93` | Markdown Compression > 7. Evaluation Anchors | 1 |
-| `r-2331030bff` | Markdown Compression > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                                      | Probes |
+| -------------- | ------------------------------------------------------------------------------- | ------ |
+| `r-37306f2a49` | Markdown Compression > 1. Role & Scope                                          | 1      |
+| `r-f71f6e59be` | Markdown Compression > 1. Role & Scope                                          | 1      |
+| `r-b6ebbbfe98` | Markdown Compression > 2. Usage                                                 | 2      |
+| `r-05c54f61e8` | Markdown Compression > 2. Usage                                                 | 1      |
+| `r-af84943359` | Markdown Compression > 2. Usage                                                 | 1      |
+| `r-5a32dbe80e` | Markdown Compression > 2. Usage                                                 | 1      |
+| `r-d43e859d4f` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-37b13cc3bc` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-c6adff968d` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-98ef767b0a` | Markdown Compression > 3. Immutable Operational Rules                           | 2      |
+| `r-947788e948` | Markdown Compression > 3. Immutable Operational Rules                           | 1      |
+| `r-ee55bdbeb4` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-57d7869434` | Markdown Compression > 5. Ordered Execution Chain                               | 1      |
+| `r-37edbcda9b` | Markdown Compression > 5. Ordered Execution Chain                               | 5      |
+| `r-6c34f197da` | Markdown Compression > 5. Ordered Execution Chain                               | 2      |
+| `r-2468bab1cf` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-29cd041067` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-9ed34d713f` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-f1e651c309` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-8894c38c6e` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-58c124c0d0` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-f3d8323e27` | Markdown Compression > 5. Ordered Execution Chain > Direct transaction contract | 1      |
+| `r-6c20e3bc73` | Markdown Compression > 6. Output & Completion Contract                          | 2      |
+| `r-d5ed2b3774` | Markdown Compression > 6. Output & Completion Contract                          | 1      |
+| `r-19ab7b812d` | Markdown Compression > 6. Output & Completion Contract                          | 1      |
+| `r-9ea2023a02` | Markdown Compression > 7. Evaluation Anchors                                    | 1      |

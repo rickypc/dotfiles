@@ -77,6 +77,7 @@
       "expected": "A",
       "id": "validation-01",
       "query": "The status `applied` is being recorded for a skill. What must be true?\nA) No hard failure, zero regressions against the baseline, and it equals an accepted attempt's snapshot\nB) Only that the validation score is above the baseline\nC) Only that it has no hard failure\nD) That it was measured with a changed query set",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -92,6 +93,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "`train select` reports `unrecorded`. What does that mean and what next?\nA) The ledger is empty; re-baseline now\nB) The attempt was accepted; apply it\nC) The baseline was lost; delete the ledger\nD) The live file matches no ledger entry; measure it as an attempt or restore the baseline snapshot",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -107,6 +109,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "No attempt was accepted, so there is no winner. What does the protocol say to record?\nA) Restore the baseline snapshot and record `--status rollback`\nB) Record `--status applied` with the last attempt\nC) Keep the last attempt and record `post-change`\nD) Re-baseline to hide the loss",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -150,6 +153,7 @@
       "expected": "A",
       "id": "validation-07",
       "query": "What does the child router prompt tell the child about files and commands?\nA) Read the bundle only, read no other file, and run no command.\nB) Read the bundle and the skill's SKILL.md for context, run no command.\nC) Read the bundle and run `train measure` to check answers.\nD) Read the bundle and the ledger, run no command.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -199,6 +203,7 @@
       "expected": "A",
       "id": "validation-08",
       "query": "A child answers a probe from a document comprehension set. Which field holds its choice?\nA) An `answer` field holding one option letter.\nB) A `skill_name` field holding the option text.\nC) An `answer` field holding the full option text.\nD) A `letter` field holding the query id.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -206,6 +211,7 @@
       "expected": "B",
       "id": "validation-09",
       "query": "A weak reader answers every probe correctly on 2 of 3 runs, and on the third run it misses one probe. Is the document clear?\nA) Yes, because almost every answer is correct.\nB) No, because the weak reader must answer every probe correctly on every run.\nC) Yes, because a majority of runs are fully correct.\nD) No, because a stronger reader must be used first.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -213,6 +219,7 @@
       "expected": "D",
       "id": "validation-10",
       "query": "A probe fails because one rule mixes two conditions. Which fix does the protocol prefer?\nA) One long sentence joining both conditions with and.\nB) A longer paragraph that explains both conditions.\nC) A footnote that lists both conditions.\nD) Short sentences with one rule each, plus an example that mixes the two conditions.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -220,6 +227,7 @@
       "expected": "B",
       "id": "validation-11",
       "query": "Why does the protocol refuse to average mixed repeated-run answers into a pass?\nA) A majority vote is enough, so averaging is optional.\nB) Answers are noisy; a mixed result is unstable and must be fixed rather than averaged away.\nC) Only validation queries use repeated runs.\nD) Averaging reduces the number of required probes.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -227,6 +235,7 @@
       "expected": "B",
       "id": "validation-12",
       "query": "A neighboring description edit leaves a skill blocked after its first post-change measurement. What does the protocol require?\nA) Remeasure repeatedly until the skill passes.\nB) Treat it as a real regression; repair from its train failure and remeasure post-change, or restore the neighbor edit.\nC) Re-baseline the blocked skill.\nD) Ignore the result because that skill's own source did not change.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -234,6 +243,7 @@
       "expected": "A",
       "id": "validation-13",
       "query": "A routing query runs five times. Four runs name the skill under test and one run names another skill. How is the query scored?\nA) Unstable: never a pass, and the reply lists it for the author\nB) Pass, because most runs agree with the label\nC) Regression against the baseline\nD) Gain, because four of five runs were correct",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -241,6 +251,7 @@
       "expected": "B",
       "id": "validation-14",
       "query": "A skill's baseline passes every query in its set. What should the agent do next?\nA) Report the skill as optimal and stop\nB) Append harder near-miss queries, ratchet them, and record a new baseline\nC) Delete the easiest queries to rebalance the set\nD) Edit the description anyway to force a gain",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -248,6 +259,7 @@
       "expected": "D",
       "id": "validation-15",
       "query": "Candidate attempt 1 was measured and came back blocked. How many of the three allowed attempts remain?\nA) Three, because a blocked run is not recorded\nB) Three, but the baseline is restored first\nC) None, because a blocked run ends the search\nD) Two, because the blocked run used one attempt",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -255,6 +267,7 @@
       "expected": "A",
       "id": "validation-16",
       "query": "An editor wants one attempt to rewrite the description and also a body paragraph. What does the edit-cap rule say?\nA) Not allowed: one attempt changes only the description or only the body\nB) Allowed if the total change stays under 40 lines\nC) Allowed if the description change stays under 25 percent\nD) Allowed once per generation",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -262,6 +275,7 @@
       "expected": "B",
       "id": "validation-17",
       "query": "A trainer finds a mislabeled query before any baseline has been recorded. What is allowed?\nA) Add a retired reason and keep the old line\nB) Correct the label in place\nC) Delete the query and re-record the set\nD) Leave it and extend the set instead",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -269,6 +283,7 @@
       "expected": "C",
       "id": "validation-18",
       "query": "On the contract track, `validate` passes but one case assertion fails. How is that failure classed?\nA) A hard failure that rejects the candidate\nB) A hard failure that blocks the ledger write\nC) A measured failure, not a hard failure\nD) Ignored until the challenge cases run",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -276,6 +291,7 @@
       "expected": "D",
       "id": "validation-19",
       "query": "Why does batch mode load a fresh model for each document?\nA) To save GPU memory between documents\nB) To avoid downloading the weights again\nC) To let humans review each answer\nD) A shared session kept the earlier document's cached prefix and flipped a probe",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -283,6 +299,7 @@
       "expected": "A",
       "id": "validation-20",
       "query": "A document edit gains two train probes but loses one held-out validation pass. What does the acceptance policy do?\nA) Rejects it, since held-out validation may never lose a pass\nB) Accepts it as a swap because it gains more than it loses\nC) Accepts it if the lost probe was not in the core\nD) Accepts it with an allow-swap reason",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -290,6 +307,7 @@
       "expected": "B",
       "id": "validation-21",
       "query": "The sandbox shows no GPU adapter, so the reader cannot run. May child-agent answers stand in so the gate can pass?\nA) Yes, if three child agents agree\nB) No; give the user the exact command and wait for the output\nC) Yes, but only for held-out probes\nD) No; restore the baseline and close the work",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -297,6 +315,7 @@
       "expected": "A",
       "id": "train-21",
       "query": "Which list names every `data.reason` the weak reader failure envelope can carry?\nA) `failure`, `integrity`, `missing-dependency`, `no-adapter`, `too-long`\nB) `failure`, `no-adapter`\nC) `integrity`, `too-long`, `timeout`\nD) `failure`, `integrity`, `network`",
+      "retired": "Moved with its rule to skills/skill-manager/references/objective-reader.md; the destination set carries the probe.",
       "split": "train"
     },
     {
@@ -304,6 +323,7 @@
       "expected": "A",
       "id": "train-22",
       "query": "A sandboxed weak-reader run finds no GPU adapter. What does it report?\nA) Exit 1 with reason `no-adapter`\nB) Exit 2 with reason `no-adapter`\nC) Exit 0 with reason `failure`\nD) Exit 1 with reason `integrity`",
+      "retired": "Moved with its rule to skills/skill-manager/references/objective-reader.md; the destination set carries the probe.",
       "split": "train"
     },
     {
@@ -311,6 +331,7 @@
       "expected": "B",
       "id": "train-23",
       "query": "An instruction-gate record rejection arrives. What does the protocol say to read first?\nA) The held-out probe texts for the document.\nB) The DIAGNOSIS block: each failing probe, its source rule, and the weak reader's own view.\nC) The document's full git history.\nD) The reader's benchmark profile.",
+      "retired": "The rule it tests was rewritten or removed when the objective reader, counterfactual check, and token budget replaced held-out looks, pool rotation, and the round loop.",
       "split": "train"
     },
     {
@@ -326,6 +347,7 @@
       "expected": "B",
       "id": "train-25",
       "query": "A document suggestion has an `Option text` that does not match its derived label, although the raw `Answer: A` and source support expected A. What should the editor conclude?\nA) The source is wrong and must be rewritten.\nB) The diagnosis failed deterministic evidence checks; preserve the source and answer key, then repair the reader or suggestion path.\nC) Change the expected label to fit the invalid field.\nD) Repeat the same suggestion call until `Check` becomes true.",
+      "retired": "Moved with its rule to skills/skill-manager/references/objective-reader.md; the destination set carries the probe.",
       "split": "train"
     },
     {
@@ -333,6 +355,7 @@
       "expected": "A",
       "id": "train-26",
       "query": "Which exact field order does the deterministic validator require from a document `train suggest` result?\nA) `Issue`, `Rule`, `Derived answer`, `Option text`, `Reader answer`, `Repair`, `Check`.\nB) `Rule`, `Application`, `Selected option`, `Answer`, `Explanation`, `Repair`, `Check`.\nC) `id`, `query`, `expected`, `given`, `rawReply`.\nD) `Issue`, `Evidence`, `Suggestion`.",
+      "retired": "Moved with its rule to skills/skill-manager/references/objective-reader.md; the destination set carries the probe.",
       "split": "train"
     },
     {
@@ -340,6 +363,7 @@
       "expected": "C",
       "id": "holdout-references-train-protocol-01",
       "query": "A fresh session with the atoms but no candidate diff needs to score another distinct text after the held-out look limit. What procedure does the protocol specify?\nA) Rescore the same text to reset the epoch, then run record normally.\nB) Use --allow-equal to bypass the look limit and keep the old pool.\nC) Author a new held-out pool, run record --rotate-pool <pool-file>, then add the pool's probes to the set and ratchet.\nD) Read the existing held-out probes and revise them before recording the candidate.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -347,6 +371,7 @@
       "expected": "D",
       "id": "holdout-references-train-protocol-02",
       "query": "Which intent result is proven under the evaluate-batch contract?\nA) An add intent that the reader answers correctly on both current and candidate texts.\nB) A move intent missed on the current text but answered correctly on the candidate.\nC) A retire intent missed on the current text and answered correctly on the candidate.\nD) A modify intent missed on the current text and answered correctly on the candidate.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -354,6 +379,7 @@
       "expected": "B",
       "id": "rotation-train-protocol-01",
       "query": "When does a should-trigger query pass?\nA) At least one run names the skill under test.\nB) Every run names the skill under test.\nC) The majority of runs name the skill under test.\nD) Every run avoids naming the skill under test.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -361,6 +387,7 @@
       "expected": "B",
       "id": "rotation-train-protocol-02",
       "query": "How does a blocked measurement affect the candidate-attempt limit?\nA) It does not count as an attempt.\nB) It counts as an attempt.\nC) It counts only if the candidate was accepted.\nD) It can be repeated without using an attempt.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -368,6 +395,7 @@
       "expected": "B",
       "id": "rotation-train-protocol-03",
       "query": "Before an edit, if `train select` has no winner, which snapshot should be restored?\nA) The most recently rejected snapshot.\nB) The baseline snapshot.\nC) The live file as it is.\nD) The candidate with the highest train score, even if rejected.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -375,6 +403,7 @@
       "expected": "C",
       "id": "rotation-train-protocol-04",
       "query": "After the final description edit anywhere in the suite, including a repair, what should happen?\nA) Remeasure only the skill whose description changed last.\nB) Restore every skill to its baseline.\nC) Repeat step 3 for every skill in the suite against the final catalog.\nD) Run only the train split for the changed skill.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -382,6 +411,7 @@
       "expected": "B",
       "id": "rotation-train-protocol-05",
       "query": "Which reader is the pinned local reader for document bundles?\nA) A fresh child agent for each probe.\nB) The built-in local Gemma reader.\nC) A provider-hosted model selected for the run.\nD) A human reviewer answering each question.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -389,6 +419,7 @@
       "expected": "C",
       "id": "rotation-train-protocol-06",
       "query": "After a baseline, if a query's label is wrong, how should the query be handled?\nA) Edit its label in place.\nB) Delete it from the set.\nC) Keep it and add a `retired` field with a reason.\nD) Change its split and retain its label.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -396,6 +427,7 @@
       "expected": "B",
       "id": "pool-train-protocol-01",
       "query": "Two attempts are both accepted. How is the winner chosen?\nA) Highest train score, then validation score, then the earliest attempt.\nB) Highest validation score, then train score, then the earliest attempt.\nC) The latest attempt wins, because it carries the most repaired content.\nD) The attempt with the most changed rules wins, so the strongest edit is kept.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -403,6 +435,7 @@
       "expected": "C",
       "id": "pool-train-protocol-02",
       "query": "While editing a document, what may be done with the validation query text?\nA) Read it to confirm the edit targets the hidden coverage.\nB) Read it after two failed attempts, since the retry loop then needs it.\nC) Do not look up validation query text; it exists to catch overfitting, not to guide edits.\nD) Read it only to check that the labels still match the source.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -410,6 +443,7 @@
       "expected": "D",
       "id": "pool-train-protocol-03",
       "query": "A query set changes and no new baseline has been recorded. What happens to the pending attempts?\nA) They proceed, and the change is recorded with the next accepted attempt.\nB) They proceed only when the change adds queries and removes none.\nC) They are cancelled permanently, because the run is invalid.\nD) Every attempt is blocked until the set is extended and re-baselined.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -417,6 +451,7 @@
       "expected": "A",
       "id": "pool-train-protocol-04",
       "query": "A record returns a DIAGNOSIS block. What must the editor extract from it before the next edit?\nA) Each failing probe, its source rule, and the weak reader's own view.\nB) Each failing probe and the exact replacement sentence the reader wants.\nC) The source rule only, and the label the reader guessed.\nD) Each passing probe, so the edit preserves what already works.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -424,6 +459,7 @@
       "expected": "C",
       "id": "pool-train-protocol-05",
       "query": "The routing split can gain nothing more. What is the required next action?\nA) Stop the loop and report the split as optimal.\nB) Delete the near-miss queries that already pass to widen the remaining headroom.\nC) Append harder near-miss queries covering neighbor scopes, shared verbs, and ambiguous phrasing, ratchet them, and record a new baseline.\nD) Re-run the same bundle until a gain appears.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -431,6 +467,7 @@
       "expected": "B",
       "id": "pool-train-protocol-06",
       "query": "The strong reader answers a probe differently from the recorded label. What does the document require?\nA) Keep the label and record the probe as a known disagreement.\nB) Fix the probe before the first baseline, or retire it afterwards with a written reason.\nC) Re-word the option text so the recorded label becomes the only defensible answer.\nD) Replace the probe with one the strong reader answers as the label says.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -438,6 +475,7 @@
       "expected": "C",
       "id": "pool-train-protocol-07",
       "query": "Five blind runs answer one near-miss routing query: three runs answer NO_SKILL and two runs name the skill under test. Under the metric definitions, how is this mixed result classified and handled?\nA) It passes, because a majority of the runs agreed with the label.\nB) It is a gain, because some runs stopped naming the skill.\nC) It is unstable: never a pass, and the reply lists it so the author can fix the description, the document, or the query.\nD) It is blocked, and every attempt must stop until the query set is extended.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -445,6 +483,7 @@
       "expected": "A",
       "id": "pool-train-protocol-08",
       "query": "A routing query passed at baseline. After a candidate description is measured, that same query no longer passes. Per the metric definitions, the query is now:\nA) A regression: any query that passed at baseline and does not pass now, in either split.\nB) A near-miss, because it stopped naming the skill.\nC) A retired query, so it is skipped by scoring.\nD) Unstable, and its result is averaged across the repeated runs.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -452,6 +491,7 @@
       "expected": "D",
       "id": "pool-train-protocol-09",
       "query": "While preparing a training measurement, the editing agent is handed one of the router prompts it just wrote. What does the blind-measurement rule require?\nA) It answers the prompt itself, since it already knows the intended answer.\nB) It answers only prompts from the train split and skips validation prompts.\nC) It writes its own answer into the answers file so the run can be reused later.\nD) It must not answer router prompts; each run gets one fresh child agent that reads only the bundle.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -459,6 +499,7 @@
       "expected": "B",
       "id": "pool-train-protocol-10",
       "query": "During a suite run you find that one near-miss query's label is wrong under the ownership rules. What does the document direct you to do?\nA) Edit the query's wording until the intended owner wins the runs.\nB) Extend the set rather than editing the query, because a mislabeled query trains the wrong boundary.\nC) Remeasure the same catalog once more to confirm the label before editing.\nD) Report the query as unstable and leave it in the set unchanged.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -466,6 +507,7 @@
       "expected": "A",
       "id": "pool-train-protocol-11",
       "query": "Which of the following is a documented reason to retire a query?\nA) Its label is wrong, two skills could both own it, or the document rule it tested was deliberately replaced.\nB) It produced a gain at baseline, so training it can no longer improve the score.\nC) It was answered NO_SKILL by every blind run in the latest bundle.\nD) The skill's description changed, which invalidates the recorded answers.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -473,6 +515,7 @@
       "expected": "D",
       "id": "pool-train-protocol-12",
       "query": "You are about to make the next bounded edit in the candidate loop, and a previous attempt was accepted but not selected as the winner. Which source do you restore first?\nA) The most recent measured attempt's snapshot, accepted or not.\nB) Always the baseline snapshot, whatever the ledger says.\nC) The live file as it stands, since it already holds the best text.\nD) The snapshot named by the latest train select winner; when there is no winner, the baseline.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

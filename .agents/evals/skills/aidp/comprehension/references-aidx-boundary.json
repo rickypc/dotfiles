@@ -1,0 +1,26 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "`## 4. TOOL STRATEGY & FALLBACKS`, `## 5. SYSTEMATIC VERIFICATION CHECKLIST`, and",
+      "expected": "A",
+      "id": "train-01",
+      "query": "Which H2 title is section 5 of a six-section AIDP plan?\nA) `## 5. SYSTEMATIC VERIFICATION CHECKLIST`\nB) `## 5. RIGID OUTPUT SCHEMA`\nC) `## 5. CHRONOLOGICAL WORKFLOW`\nD) `## 5. VARIABLE DEFINITION MATRIX`",
+      "split": "train"
+    },
+    {
+      "evidence": "AIDX writes a checkpoint at each phase boundary and resumes from the latest one.",
+      "expected": "C",
+      "id": "train-02",
+      "query": "For a long plan decomposed into Phase blocks, what does AIDX do at each phase boundary?\nA) Re-plans from scratch.\nB) Discards the prior state.\nC) Writes a checkpoint and resumes from the latest one.\nD) Asks AIDP to reparse the plan.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "aidp--references-aidx-boundary",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/aidp/references/aidx-boundary.md"
+}

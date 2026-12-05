@@ -1,0 +1,23 @@
+{
+  "baseline": null,
+  "decision": "baseline",
+  "document": "skills/repo-search/references/command-catalog.md",
+  "documentSha256": "067202d3514a9d64bcb0ae3a68c2b165a8fc7dc5ee13237120c9f25479f2923c",
+  "fingerprint": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0,
+    "validationTotal": 0
+  },
+  "reason": "",
+  "schema": 1,
+  "selfSha256": "377eb75818ee81cf4e401bc4b1d168adadfc035401e4a47dd0c96feb55c8a078",
+  "setPath": "evals/skills/repo-search/comprehension/references-command-catalog.json",
+  "setSha256": "7b7099f1b716e80225c5a48822ab88999757302879da37ae3959ef4b1ba7b64a"
+}

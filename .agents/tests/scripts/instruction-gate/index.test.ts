@@ -21,9 +21,10 @@ interface Harness {
   readonly readPaths: string[];
 }
 
+const counterfactualCases = await import('./counterfactual-cases.js');
 const realProcess = await import('../../../utils/process.js');
 const realAgentsRoot = await import('../../../utils/agents-root.js');
-const realWeakReader = await import('../../../scripts/weak-reader/index.js');
+const realObjectiveReader = await import('../../../scripts/objective-reader/index.js');
 const realInstructionGateBatch = await import('../../../scripts/instruction-gate/batch.js');
 const realInstructionGateCalibrate = await import('../../../scripts/instruction-gate/calibrate.js');
 const realInstructionGatePolicy = await import('../../../scripts/instruction-gate/policy.js');
@@ -49,6 +50,15 @@ mock.module('node:os', () => ({ ...realOs, homedir: osHome, tmpdir: mock(() => '
 mock.module('node:path', () => ({ default: path }));
 mock.module('node:crypto', () => realCrypto);
 mock.module('node:url', () => realUrl);
+mock.module('@huggingface/tokenizers', () => ({
+  Tokenizer: class {
+    readonly encode: (text: string) => { ids: string[] };
+
+    constructor() {
+      this.encode = (text) => ({ ids: text.split(' ') });
+    }
+  },
+}));
 mock.module('../utils/agents-root.js', () => realAgentsRoot);
 mock.module('../utils/process.js', () => realProcess);
 mock.module('./instruction-gate-batch.js', () => realInstructionGateBatch);
@@ -56,7 +66,7 @@ mock.module('./instruction-gate-calibrate.js', () => realInstructionGateCalibrat
 mock.module('./instruction-gate-paths.js', () => realInstructionGatePaths);
 mock.module('./instruction-gate-policy.js', () => realInstructionGatePolicy);
 mock.module('./instruction-gate-routing.js', () => realInstructionGateRouting);
-mock.module('./weak-reader.js', () => realWeakReader);
+mock.module('./objective-reader.js', () => realObjectiveReader);
 const centralPathCases = await import('./central-cases.js');
 const catalogGenerationCases = await import('./routing-generation-cases.js');
 const catalogGenerationRejectionCases = await import('./routing-generation-rejection-cases.js');
@@ -255,7 +265,7 @@ const writeRawReplies = (
   }
 };
 
-const weakReaderCommandResult = (
+const objectiveReaderCommandResult = (
   spec: CommandSpec,
   files: Map<string, string>,
   readerStderr: string,
@@ -265,7 +275,7 @@ const weakReaderCommandResult = (
     readonly log?: string;
   },
 ): CommandResult | undefined => {
-  if (!spec.args.some((arg) => arg.endsWith('/weak-reader/index.ts'))) {
+  if (!spec.args.some((arg) => arg.endsWith('/objective-reader/index.ts'))) {
     return undefined;
   }
   const bundlePath = spec.args.at(-2) ?? '';
@@ -291,7 +301,7 @@ const weakReaderCommandResult = (
   const fingerprint = currentFingerprint(true);
   const log =
     readerOptions.log
-    ?? `[weak-reader] GPU ready; context 3/10 tokens; answered ${prompts.length} probes from ${new Set(prompts.map((prompt) => prompt.query)).size} queries; load 0.001 s, warmup 0.001 s, total 0.002 s; last query first token 0.001 s, total 0.001 s; model revision ${fingerprint.modelRevision}; runtime bundle ${fingerprint.bundleSha256}`;
+    ?? `[objective-reader] GPU ready; context 3/10 tokens; answered ${prompts.length} probes from ${new Set(prompts.map((prompt) => prompt.query)).size} queries; load 0.001 s, warmup 0.001 s, total 0.002 s; last query first token 0.001 s, total 0.001 s; model revision ${fingerprint.modelRevision}; runtime bundle ${fingerprint.bundleSha256}`;
   return { ...OK, stderr: [log, readerStderr].filter(Boolean).join('\n') };
 };
 
@@ -309,7 +319,7 @@ const scriptedResult = (
   bundleCommandResult(spec, readerOptions.bundle)
   ?? measureCommandResult(spec, measure)
   ?? suggestionCommandResult(spec, files)
-  ?? weakReaderCommandResult(spec, files, readerStderr, readerOptions)
+  ?? objectiveReaderCommandResult(spec, files, readerStderr, readerOptions)
   ?? fallbackCommandResult(files, readerStderr);
 
 const makeHarness = (
@@ -340,7 +350,7 @@ const makeHarness = (
   let tempDirCalls = 0;
   const executor = mock(async (spec: CommandSpec): Promise<CommandResult> => {
     const isReader =
-      spec.args.some((arg) => arg.endsWith('/weak-reader/index.ts'))
+      spec.args.some((arg) => arg.endsWith('/objective-reader/index.ts'))
       && !spec.args.includes('suggest');
     const readerIndex = readerCalls;
     if (isReader) {
@@ -417,6 +427,7 @@ const centralTestContext = {
 centralPathCases.registerCentralPathTests(centralTestContext);
 catalogGenerationCases.registerCatalogGenerationTests(centralTestContext);
 catalogGenerationRejectionCases.registerCatalogGenerationRejectionTests(centralTestContext);
+counterfactualCases.registerCounterfactualTests(centralTestContext);
 
 const sealed = (overrides: Partial<Omit<Receipt, 'selfSha256'>> = {}): Receipt =>
   sealReceipt(
@@ -709,6 +720,56 @@ describe('instructionDocuments and verify', () => {
     expect(text).toContain('record');
   });
 
+  test('verify merges Gemma token budget problems into the failing document checks', async () => {
+    const harness = makeHarness({ tree });
+    const deps = { ...harness.deps, tokenCounter: async () => () => 9999 };
+
+    expect(await verify(deps)).toBe(1);
+    const text = harness.output.join('');
+    expect(text).toContain('instruction-gate: AGENTS.md');
+    expect(text).toContain('The instruction document is missing.');
+    expect(text).toContain('AGENTS.md is 9999 Gemma tokens; the limit is 5000');
+    expect(text).not.toContain('instruction-gate: token-budget');
+  });
+
+  test('verify reports a tokenizer that cannot load as its own check', async () => {
+    const harness = makeHarness({ tree });
+    const deps = { ...harness.deps, tokenCounter: async () => 'tokenizer missing' };
+
+    expect(await verify(deps)).toBe(1);
+    expect(harness.output.join('')).toContain(
+      'instruction-gate: token-budget\n  - tokenizer missing',
+    );
+    expect(harness.output.join('')).toContain('failed - 6 of 6 checks');
+  });
+
+  test('run routes package-check to the token and atom package gate', async () => {
+    const harness = makeHarness({ tree });
+    const deps = { ...harness.deps, tokenCounter: async () => 'tokenizer missing' };
+
+    expect(await run(['package-check', 'AGENTS.md'], deps)).toBe(1);
+    expect(harness.output.join('')).toBe('instruction-gate package-check: tokenizer missing\n');
+  });
+
+  test('package-check lists the instruction documents to find the changed ones', async () => {
+    const harness = makeHarness({
+      overrides: (spec) =>
+        spec.command === 'git'
+          ? spec.args[0] === 'diff'
+            ? { code: 0, stderr: '', stdout: 'AGENTS.md\n' }
+            : { code: 128, stderr: 'missing', stdout: '' }
+          : undefined,
+      tree,
+    });
+    harness.files.set(path.join(ROOT, 'AGENTS.md'), 'one two');
+    const deps = { ...harness.deps, tokenCounter: async () => (text: string) => text.length };
+
+    expect(await run(['package-check'], deps)).toBe(1);
+    expect(JSON.parse(harness.output.join('')).documents).toEqual([
+      { after: 7, document: 'AGENTS.md' },
+    ]);
+  });
+
   test('verify passes when every document has a current receipt', async () => {
     const harness = makeHarness({
       tree: {
@@ -733,6 +794,18 @@ describe('record', () => {
     [path.join(ROOT, 'skills', 'aidp')]: [{ isDirectory: false, name: 'SKILL.md' }],
   };
 
+  test('shows the reader preflight rejection verbatim and records nothing', async () => {
+    const reject = (spec: CommandSpec) =>
+      spec.args.includes('--preflight-document')
+        ? { code: 1, stderr: '[objective-reader] REJECTED by line-limit: 501 lines', stdout: '{}' }
+        : undefined;
+    const harness = makeHarness({ overrides: reject, tree: rootTree });
+
+    expect(await record([DOCUMENT], {}, harness.deps)).toBe(1);
+    expect(harness.output.join('')).toContain('REJECTED by line-limit: 501 lines\n');
+    expect(harness.files.has(path.join(ROOT, RECEIPT))).toBe(false);
+  });
+
   test('measures through bundle, reader, and measure, then seals an accepted receipt', async () => {
     const harness = makeHarness({ tree: rootTree });
 
@@ -743,7 +816,9 @@ describe('record', () => {
     );
     expect(commands[0]).toContain(`train bundle ${path.join(ROOT, SET)}`);
     expect(commands[1]).toBe(
-      `${path.join(ROOT, 'scripts', 'weak-reader', 'index.ts')} --raw-replies /work/raw-replies.jsonl `
+      `${path.join(ROOT, 'scripts', 'objective-reader', 'index.ts')} --raw-replies /work/raw-replies.jsonl `
+        + `--preflight-document ${DOCUMENT} --preflight-set ${path.join(ROOT, SET)} `
+        + `--preflight-ratchet ${path.join(ROOT, 'evals', 'token-ratchet.json')} `
         + '/work/bundle.json /work/answers.jsonl',
     );
     expect(commands[2]).toContain('--measure-only --ledger-root /work/ledger');
@@ -770,7 +845,7 @@ describe('record', () => {
     const harness = makeHarness({ tree: rootTree });
 
     expect(await record([], {}, harness.deps)).toBe(0);
-    expect(harness.executor).toHaveBeenCalledTimes(8);
+    expect(harness.executor).toHaveBeenCalledTimes(9);
   });
 
   test('a regression is rejected, named, and leaves the old receipt untouched', async () => {
@@ -864,12 +939,12 @@ describe('record diagnosis', () => {
   test('replies the reader could not parse are shown with the diagnosis, at most five', async () => {
     const lines = Array.from(
       { length: 7 },
-      (_value, index) => `[weak-reader] unparseable reply for "q${index}": "odd"`,
+      (_value, index) => `[objective-reader] unparseable reply for "q${index}": "odd"`,
     );
     const harness = withRichSet(
       makeHarness({
         measure: measureStdout(['t2'], ['t1']),
-        readerStderr: ['[weak-reader] load 1 s', ...lines].join('\n'),
+        readerStderr: ['[objective-reader] load 1 s', ...lines].join('\n'),
       }),
     );
 
@@ -911,7 +986,7 @@ describe('record diagnosis', () => {
 
     expect(await record([DOCUMENT], {}, harness.deps)).toBe(0);
     expect(harness.output.join('')).not.toContain('DIAGNOSIS');
-    expect(harness.executor).toHaveBeenCalledTimes(3);
+    expect(harness.executor).toHaveBeenCalledTimes(4);
   });
 
   test('a probe missing from the set or the answers still produces an entry', async () => {
@@ -922,7 +997,7 @@ describe('record diagnosis', () => {
       executor: mock(async (spec: CommandSpec) => {
         const result = await harness.executor(spec);
         if (
-          spec.args.some((arg) => arg.endsWith('weak-reader/index.ts'))
+          spec.args.some((arg) => arg.endsWith('objective-reader/index.ts'))
           && !spec.args.includes('suggest')
         ) {
           harness.files.set('/work/answers.jsonl', '');
@@ -969,7 +1044,7 @@ describe('record diagnosis evidence', () => {
     expect(harness.files.get('/work/raw-replies.jsonl')).toContain('raw-t1');
     const readerCall = harness.executor.mock.calls
       .map(([spec]) => (spec as CommandSpec).args)
-      .find((args) => args.some((arg) => arg.endsWith('/weak-reader/index.ts')));
+      .find((args) => args.some((arg) => arg.endsWith('/objective-reader/index.ts')));
     expect(readerCall).toContain('--raw-replies');
     expect(JSON.parse(harness.files.get('/work/failures.json') ?? '[]')).toEqual([
       {
@@ -1008,6 +1083,32 @@ describe('defaultDependencies', () => {
     await deps.writeText('/out/dir/file.json', 'data');
     expect(fsMkdir).toHaveBeenCalledWith('/out/dir', { recursive: true });
     expect(fsWriteFile).toHaveBeenCalledWith('/out/dir/file.json', 'data', 'utf8');
+  });
+
+  test('loads the pinned Gemma tokenizer from the Hugging Face cache', async () => {
+    const reads: string[] = [];
+    fsReadFile.mockImplementation(async (file: string) => {
+      reads.push(file);
+      if (file.includes('missing-cache')) {
+        throw new Error('ENOENT');
+      }
+      return '{}';
+    });
+    try {
+      const counter = await defaultDependencies().tokenCounter?.();
+
+      expect(typeof counter).toBe('function');
+      expect((counter as (text: string) => number)('a b c')).toBe(3);
+      expect(reads.every((file) => file.startsWith('/test-home/.cache/huggingface/hub/'))).toBe(
+        true,
+      );
+      expect(reads.every((file) => file.includes(realObjectiveReader.MODEL_REVISION))).toBe(true);
+      process.env.HF_HOME = '/missing-cache';
+      expect(await defaultDependencies().tokenCounter?.()).toContain('tokenizer files are missing');
+    } finally {
+      delete process.env.HF_HOME;
+      fsReadFile.mockImplementation(async (file: string) => `content of ${file}`);
+    }
   });
 
   test('writes output to standard out and defaults the root next to the scripts', () => {

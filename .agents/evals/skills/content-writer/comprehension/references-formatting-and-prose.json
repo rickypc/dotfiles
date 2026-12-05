@@ -1,0 +1,110 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "characters. Refill prose a file already wraps narrower, and never treat the width you find in a file",
+      "expected": "C",
+      "id": "train-01",
+      "query": "A Markdown file's prose is currently wrapped at 80 characters, and the task is to follow the line-length policy. What is correct?\nA) Keep 80, since the file already does it.\nB) Narrow it to 78 for safety.\nC) Widen it into the 81-100 band; the width found in a file is not the rule.\nD) Leave it and treat 80 as a precedent.",
+      "split": "train"
+    },
+    {
+      "evidence": "A continuation line starting with `N.` silently becomes a new ordered-list item,",
+      "expected": "D",
+      "id": "train-02",
+      "query": "While wrapping prose, a continuation line would start with `3.` as a number. What goes wrong, and what should be done?\nA) Nothing goes wrong; leave it.\nB) It becomes a heading; add a `#`.\nC) It becomes a code block; indent it.\nD) It silently becomes a new ordered-list item; rewrap so the line does not start with it.",
+      "split": "train"
+    },
+    {
+      "evidence": "Wrap Markdown and MDX prose at 100 characters or fewer. TypeScript and JSON already use the shared",
+      "expected": "D",
+      "id": "train-03",
+      "query": "Which 130-character line must be rewrapped to 100 characters or fewer?\nA) A `<em>Source: ...</em>` citation line.\nB) A line that is one unbreakable URL token.\nC) An `import` line.\nD) A paragraph sentence made of ordinary words.",
+      "split": "train"
+    },
+    {
+      "evidence": "One start is allowed: a complete inline link, a bracketed label followed by a parenthesized target. Its label is followed by a target, never `:`, so it cannot parse as a reference or footnote definition. It may lead a continuation line.",
+      "expected": "A",
+      "id": "train-04",
+      "query": "While wrapping prose, which continuation line start is allowed?\nA) `[the guide](./guide.md) explains the rest`\nB) `3. then the remaining words`\nC) `> the remaining words`\nD) `# the remaining words`",
+      "split": "train"
+    },
+    {
+      "evidence": "Revert the whole batch when an invariant fails instead of patching individual files.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "A mechanical rewrite across 200 files passes everywhere except 3 files, where an invariant fails. What does the policy require?\nA) Patch the 3 files by hand.\nB) Revert the whole batch.\nC) Keep the 197 good files and revert only the 3.\nD) Keep all files and note the 3 failures.",
+      "split": "train"
+    },
+    {
+      "evidence": "version, not just its count. Equal counts hide a silently rewritten target.",
+      "expected": "C",
+      "id": "train-06",
+      "query": "After a formatting-only change, the committed and new versions both have 14 links. What is the next required proof?\nA) Done: the counts match.\nB) Skip to the rendered spot-check.\nC) Compare the actual target set against the committed version.\nD) Rerun the hidden-character sanitizer.",
+      "split": "train"
+    },
+    {
+      "evidence": "Tables, fenced code blocks, YAML frontmatter, headings, `import`/`export` lines, recitation and verse blockquotes, single unbreakable tokens (a long URL or code span), and `<em>Source: ...</em>` citation lines are exempt because wrapping them would break their meaning or the rendered structure. Any other line over 100 characters, such as a sentence made of ordinary words, must be rewrapped to 100 or fewer.",
+      "expected": "A",
+      "id": "train-07",
+      "query": "Which line types are exempt from the 100-character prose wrap, and what happens to any other line over 100 characters?\nA) Tables, fenced code blocks, YAML frontmatter, headings, `import`/`export` lines, recitation and verse blockquotes, single unbreakable tokens (a long URL or code span), and `<em>Source: ...</em>` citation lines are exempt; any other over-100 line must be rewrapped to 100 or fewer.\nB) Nothing is exempt; every line must be hard-wrapped at exactly 100.\nC) Only tables and fenced code blocks are exempt; other long lines are left as written.\nD) Prose is exempt; code must be wrapped.",
+      "split": "train"
+    },
+    {
+      "evidence": "A document wrapped at 78 or 80 is non-compliant, not a precedent, and `<= 80` is not `<= 100` - widen it into the 81-100 band. The number is 100 whatever that file currently does.",
+      "expected": "B",
+      "id": "train-08",
+      "query": "A repository's Markdown is consistently wrapped at 78 columns. Is that compliant?\nA) Yes; the wrap width found in the file is the rule.\nB) No: 100 is the band (81-100), and a compliant wrapped line runs past 80; a 78- or 80-column document is non-compliant, not a precedent - refill it into the band, because the number is 100 whatever the file currently does.\nC) Yes, as long as the file has always been wrapped that way.\nD) No; it must be rewrapped to exactly 80 columns.",
+      "split": "train"
+    },
+    {
+      "evidence": "Keep these units atomic when wrapping; splitting any of them changes meaning or breaks the build: - an inline code span, a link's text or its target, an MDX `{...}` expression, and a JSX tag with its attributes. - a heading, and any line the renderer treats as one structural unit. - an `<em>...</em>` element: breaking inside it fails the build with `Expected a closing tag for <em>`.",
+      "expected": "B",
+      "id": "train-09",
+      "query": "Which units must stay atomic when wrapping Markdown prose?\nA) Only fenced code blocks.\nB) An inline code span, a link's text or target, an MDX `{...}` expression, a JSX tag with its attributes, a heading, any line the renderer treats as one structural unit, and an `<em>...</em>` element (breaking inside fails the build).\nC) Any sentence longer than 100 characters.\nD) Table rows only.",
+      "split": "train"
+    },
+    {
+      "evidence": "Never let a wrapped continuation line begin with structure. These starts are forbidden: an ordered-list marker (`N.` or `N)`), `>`, `#`, `{`, a bare `[`, or a JSX tag. A continuation line starting with `N.` silently becomes a new ordered-list item, and one starting with a tag turns an inline element into a flow element. A bare `[` is a reference-definition hazard.",
+      "expected": "B",
+      "id": "train-10",
+      "query": "A wrapped continuation line begins with `> quoted`. What does the policy say?\nA) Allowed when the indentation matches the paragraph.\nB) Forbidden: a wrapped continuation line must not begin with structure - ordered-list markers (`N.`/`N)`), `>`, `#`, `{`, a bare `[` (a reference-definition hazard), or a JSX tag; a `N.` start silently becomes a new ordered-list item, a tag start turns an inline element into a flow element, and lines starting `2. next item`, `> quoted`, or `# heading` are forbidden.\nC) Allowed; only `#` headings are forbidden.\nD) Required for blockquotes.",
+      "split": "train"
+    },
+    {
+      "evidence": "One start is allowed: a complete inline link, a bracketed label followed by a parenthesized target. Its label is followed by a target, never `:`, so it cannot parse as a reference or footnote definition. It may lead a continuation line. Example: a continuation line that starts with `[the docs](./docs.md) cover the rest` is allowed. Continuation lines that start with `2. next item`, `> quoted`, or `# heading` are forbidden. When an inline JSX element must begin a continuation line, keep the preceding space with `&nbsp;` so the rendered text does not lose it.",
+      "expected": "B",
+      "id": "train-11",
+      "query": "Which continuation-line starts does the policy allow, and which are forbidden?\nA) Any start is allowed if the line stays under 100 characters.\nB) A complete inline link - a bracketed label followed by a parenthesized target, never `:` - may lead a continuation line, as in `[the docs](./docs.md) cover the rest`, and an inline JSX element may begin one when the preceding space is kept with `&nbsp;`; but lines starting `2. next item`, `> quoted`, or `# heading` are forbidden.\nC) Ordered-list markers are allowed.\nD) Only bare `[` labels are allowed.",
+      "split": "train"
+    },
+    {
+      "evidence": "Citation, footnote, and source blocks carry their own alignment. A footnote definition's continuation lines are indented to align under the label text, so a wider `[^N]:` marker shifts every continuation line right by the same number of characters; each language or reference chunk keeps its own line. Preserve that indentation and those breaks exactly - joining or re-indenting them breaks rendering and the source line alike.",
+      "expected": "B",
+      "id": "train-12",
+      "query": "How must footnote-definition continuation lines be treated when rewrapping?\nA) Re-indented to the document margin for consistency.\nB) Their indentation under the label text is preserved exactly - a wider `[^N]:` marker shifts every continuation line right, each language or reference chunk keeps its own line, and joining or re-indenting breaks rendering and the source line alike.\nC) Joined into a single line.\nD) Re-wrapped at 80 columns regardless of the marker.",
+      "split": "train"
+    },
+    {
+      "evidence": "Before a durable Markdown write, scan the complete proposed text with",
+      "expected": "C",
+      "id": "train-13",
+      "query": "A writer has an unsaved, substantive `AGENTS.md` draft. The scanner reports one cue inside a necessary command example. What should the writer do?\nA) Scan only the changed paragraph and remove every hit.\nB) Treat the hit as proof of AI authorship and delete the command.\nC) Send the full draft to `scan -`, review the cue in context, keep the exact command if it is needed, and let the existing gates decide acceptance.\nD) Skip scanning because the draft is unsaved.",
+      "split": "train"
+    },
+    {
+      "evidence": "For a\n`/md-compress` edit, finish this review before `begin`, then make the reviewed edit and run the\nreturned `finalize` immediately.",
+      "expected": "A",
+      "id": "train-14",
+      "query": "A complete Markdown candidate is unsaved and will be written with `/md-compress begin`, one edit, and immediate `finalize`. When should the cue scan run?\nA) Scan the full candidate with `scan -` before `begin`, then edit and finalize immediately.\nB) Begin, edit, scan the changed paragraph, then finalize.\nC) Finalize first, then scan the saved file.\nD) Skip scanning because the guard checks protected tokens.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "content-writer--references-formatting-and-prose",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/content-writer/references/formatting-and-prose.md"
+}

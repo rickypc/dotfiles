@@ -616,31 +616,6 @@ export const queryRatchetViolations = (
   return violations;
 };
 
-export const querySetBalanceProblems = (querySet: TriggerQuerySet): readonly string[] => {
-  const problems: string[] = [];
-  const seen = new Set<string>();
-  const active = activeQueriesOf(querySet);
-  for (const { id, query } of active) {
-    const key = normalizedQuery(query);
-    if (seen.has(key)) {
-      problems.push(`Query ${id} duplicates the text of an earlier query.`);
-    }
-    seen.add(key);
-  }
-  for (const split of ['train', 'validation'] as const) {
-    const inSplit = active.filter((query) => query.split === split);
-    if (querySet.kind === 'comprehension') {
-      problems.push(
-        ...(inSplit.length < 2 ? [`Split ${split} needs at least two probes.`] : []),
-        ...letterSpreadProblems(inSplit, split),
-      );
-    } else {
-      problems.push(...polarityProblems(inSplit, split));
-    }
-  }
-  return problems;
-};
-
 const rateFor = (hits: number, runs: number): number => (runs === 0 ? 0 : hits / runs);
 
 export const readBaselineSnapshot = async (
@@ -678,7 +653,7 @@ export const rejectedEditFor = (
 
 const scoreOf = (values: readonly PerQueryRate[]): SplitScore => ({
   passedQueries: values.filter(({ passed }) => passed).length,
-  score: values.filter(({ passed }) => passed).length / values.length,
+  score: values.length === 0 ? 0 : values.filter(({ passed }) => passed).length / values.length,
   totalQueries: values.length,
 });
 
@@ -725,8 +700,13 @@ export const measurementFromRecords = (
   }
   const splitQueries = perQuery.filter(({ split }) => split === 'train');
   const validationQueries = perQuery.filter(({ split }) => split === 'validation');
-  if (splitQueries.length === 0 || validationQueries.length === 0) {
-    throw new MeasurementError('A trigger query set requires train and validation queries.');
+  const needsValidation = querySet.kind !== 'comprehension';
+  if (splitQueries.length === 0 || (needsValidation && validationQueries.length === 0)) {
+    throw new MeasurementError(
+      needsValidation
+        ? 'A trigger query set requires train and validation queries.'
+        : 'A comprehension set requires train queries.',
+    );
   }
   return {
     boundary,
@@ -736,6 +716,41 @@ export const measurementFromRecords = (
     train: scoreOf(splitQueries),
     validation: scoreOf(validationQueries),
   };
+};
+
+// A comprehension set may retire its whole validation split; a routing set may not.
+const splitBalanceProblems = (
+  kind: TriggerQuerySet['kind'],
+  split: QuerySplit,
+  active: readonly TriggerQuery[],
+): readonly string[] => {
+  const inSplit = active.filter((query) => query.split === split);
+  if (kind !== 'comprehension') {
+    return polarityProblems(inSplit, split);
+  }
+  return split === 'validation' && inSplit.length === 0
+    ? []
+    : [
+        ...(inSplit.length < 2 ? [`Split ${split} needs at least two probes.`] : []),
+        ...letterSpreadProblems(inSplit, split),
+      ];
+};
+
+export const querySetBalanceProblems = (querySet: TriggerQuerySet): readonly string[] => {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  const active = activeQueriesOf(querySet);
+  for (const { id, query } of active) {
+    const key = normalizedQuery(query);
+    if (seen.has(key)) {
+      problems.push(`Query ${id} duplicates the text of an earlier query.`);
+    }
+    seen.add(key);
+  }
+  for (const split of ['train', 'validation'] as const) {
+    problems.push(...splitBalanceProblems(querySet.kind, split, active));
+  }
+  return problems;
 };
 
 const CONTRACT_BOUNDARY = 'deterministic-matrix';

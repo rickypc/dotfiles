@@ -17,7 +17,6 @@
       "train-14",
       "train-15",
       "train-16",
-      "train-17",
       "train-18",
       "train-19",
       "train-20",
@@ -26,14 +25,17 @@
       "train-23",
       "train-24",
       "train-25",
-      "train-26",
       "train-27"
     ],
-    "validationPassed": 17
+    "validationPassed": 0
   },
-  "decision": "rebaseline",
+  "counterfactual": {
+    "probes": 3,
+    "seed": 1148952905
+  },
+  "decision": "improved",
   "document": "skills/biome-checker/SKILL.md",
-  "documentSha256": "d3ec90703e73d6d9ba38ab83f230fdbcd931f90be1ed9c8061ee4c4a31dcda71",
+  "documentSha256": "57fbd4ef3ac96627150015279586018dc4c5a89635aef24c37c139dfe4047ab3",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -41,7 +43,7 @@
     "readerVersion": "reader-v11"
   },
   "measurement": {
-    "trainFailed": ["train-17", "train-26"],
+    "trainFailed": ["train-17"],
     "trainPassed": [
       "train-01",
       "train-02",
@@ -67,14 +69,15 @@
       "train-23",
       "train-24",
       "train-25",
+      "train-26",
       "train-27"
     ],
-    "validationPassed": 17,
-    "validationTotal": 17
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "99d086c9edc8d1747742dafc815ccda485dc8e5070c073383b21a5b74e40f187",
+  "selfSha256": "1e8c4f53699799ef50c385a7940ef9a55b2f3caf10527cddbfa34deeb9ff0e5d",
   "setPath": "evals/skills/biome-checker/comprehension/SKILL.json",
-  "setSha256": "c5dc1b345adbeb0c277113e1056aea5ae150f24422734186bb76ed84acd687ca"
+  "setSha256": "65523f06354a77ab77ed140a6445e2f6290a35945e547fd8af59cb957fbeb949"
 }

@@ -125,20 +125,14 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:frontend-design",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/frontend-design/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/frontend-design/rubric.md",
   "sources": [
     {
-      "sha256": "30bf5f222562ef00c0aa00ce5f9a2d37005b4ba074bb96d47f5566653777b2e3",
+      "sha256": "fe0959aa775490696dc7b3a99690cfc05527cf48573c894be552e549bb94bb6d",
       "sourcePath": "skills/frontend-design/SKILL.md"
     },
     {

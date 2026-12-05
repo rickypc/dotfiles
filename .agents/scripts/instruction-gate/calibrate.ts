@@ -26,7 +26,7 @@ import {
   parseTriggerQuerySet,
   type TriggerQuerySet,
 } from '../../utils/quality-engine/train/index.js';
-import { isNoAdapterFailure } from '../weak-reader/index.js';
+import { isNoAdapterFailure } from '../objective-reader/index.js';
 import type { BatchDeps } from './batch.js';
 
 export interface CalibrationReport {
@@ -121,7 +121,11 @@ const runReader = async (
   const manifestPath = path.join(work, 'batch.json');
   await deps.writeText(manifestPath, JSON.stringify({ items }));
   const read = await deps.executor({
-    args: [path.join(deps.toolsRoot, 'scripts', 'weak-reader', 'index.ts'), 'batch', manifestPath],
+    args: [
+      path.join(deps.toolsRoot, 'scripts', 'objective-reader', 'index.ts'),
+      'batch',
+      manifestPath,
+    ],
     command: 'bun',
     timeoutMs: 120 * 60 * 1000,
   });
@@ -129,7 +133,9 @@ const runReader = async (
     const hint = isNoAdapterFailure(read.stdout)
       ? ' (no GPU adapter: run this command outside the sandbox)'
       : '';
-    throw new Error(`weak reader exited ${read.code}${hint}: ${read.stderr.trim().slice(-300)}`);
+    throw new Error(
+      `objective reader exited ${read.code}${hint}: ${read.stderr.trim().slice(-300)}`,
+    );
   }
 };
 

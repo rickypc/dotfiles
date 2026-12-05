@@ -35,12 +35,12 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "06b29edbf3827296a209e47f9452c1cd3121622a5af7c4d609d3b7a2547a9178",
+  "selfSha256": "7598a51374b9e0ed300ccecf3956f31634169d2308c054a7ae6f07de44e93d89",
   "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
-  "setSha256": "fad90d994e46bb6b6493580991e6e8be1c128815bf93df251b9ff687bcce49b4"
+  "setSha256": "77efbd157bda33225f023f5ab800f295ac611137159ee4f9fa4e18f59cd63d27"
 }

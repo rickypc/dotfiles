@@ -1,0 +1,26 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "two-argument form is an alias for `search`. The script executes every backend operation itself -",
+      "expected": "A",
+      "id": "train-01",
+      "query": "The agent runs `bun <agents-root>/scripts/repo-search.ts \"<approved-root>\" \"<query>\"` with only two arguments and no verb. Which verb does that act as?\nA) `search`\nB) `read`\nC) `inspect`\nD) It is rejected as invalid.",
+      "split": "train"
+    },
+    {
+      "evidence": "denial is a transport failure, never an empty result.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A repo-search call returns a cache-private or sandbox denial. How should the agent interpret it?\nA) As an empty result: nothing was found.\nB) As a transport failure, never an empty result.\nC) As proof the file does not exist.\nD) As a cue to access the backend storage directly.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "repo-search--references-command-catalog",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/repo-search/references/command-catalog.md"
+}

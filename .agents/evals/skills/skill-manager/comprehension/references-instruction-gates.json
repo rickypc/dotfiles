@@ -1,0 +1,26 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Use the active harness's in-session LLM for behavioral target, grader, and reflection roles across Codex, Claude, Antigravity, and other harnesses. Do not call a separate provider or model API for these roles.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "A behavioral evaluation is running in Claude. Which process follows the shared runtime policy?\nA) Call a separate provider API to compare answers.\nB) Use the active harness's in-session LLM in fresh isolated roles; capture native metadata when available and mark omitted optional fields unavailable.\nC) Let the target report its own model and session identifiers.\nD) Reuse the parent conversation for target, grader, and reflection.",
+      "split": "train"
+    },
+    {
+      "evidence": "Any later edit or reflow makes the receipt stale and requires a new record.",
+      "expected": "A",
+      "id": "train-02",
+      "query": "An instruction document is edited after its receipt was recorded. What follows?\nA) The receipt is stale and a new record is required.\nB) The receipt stays valid.\nC) Only the manifest hash needs refreshing.\nD) The edit is reverted automatically.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-instruction-gates",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/instruction-gates.md"
+}

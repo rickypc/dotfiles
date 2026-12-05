@@ -41,6 +41,7 @@
       "expected": "A",
       "id": "validation-01",
       "query": "What does the canonical matrix do with brittle exact-output or robotic-persona language, according to the rubric?\nA) It challenges that language\nB) It requires that language in every heading\nC) It ignores that language\nD) It rewrites that language automatically",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "The shared contract must stay compatible with which boundaries of this skill?\nA) Speed, cost, and length\nB) Layout, color, and font\nC) Language, region, and date\nD) Uncertainty, ownership, and proof boundary",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "The rubric says the package conforms to a shared skill contract. How many parts does that contract have?\nA) Five\nB) Six\nC) Seven\nD) Eight",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "In the shared seven-part skill contract, which part is sixth?\nA) Evaluation anchors\nB) Output and completion contract\nC) Ordered execution chain\nD) Input and context schema",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "In the shared seven-part skill contract, which part is second?\nA) Role and scope\nB) Immutable operational rules\nC) Input and context schema\nD) Usage",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

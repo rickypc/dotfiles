@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { AGENTS_ROOT_FLAG, agentsRootOf, splitAgentsRoot } from '../../utils/agents-root.js';
@@ -11,6 +11,7 @@ import type { CommandExecutor } from '../../utils/process.js';
 import { bunExecutor } from '../../utils/process.js';
 import { keptSkillDirectoryNames } from '../../utils/scan-ignore.js';
 import {
+  cacheRootOf,
   DOCUMENT_READER_VERSION,
   isNoAdapterFailure,
   MAX_NEW_TOKENS,
@@ -19,7 +20,7 @@ import {
   ROUTER_MAX_NEW_TOKENS,
   ROUTER_VERSION,
   VENDORED_BUNDLE_SHA256,
-} from '../weak-reader/index.js';
+} from '../objective-reader/index.js';
 import { evaluateBatch } from './batch.js';
 import { calibrateOwners } from './calibrate.js';
 import { buildCommand } from './command.js';
@@ -39,11 +40,20 @@ import {
   setPathFor,
 } from './paths.js';
 import { policyContext, policyProblems } from './policy.js';
+import { assertNotRejected, orRejected, preflightFlags } from './preflight.js';
+import { recordCounterfactual } from './record-check.js';
 import type { RoutingRuntime } from './routing.js';
 import {
   recordRouting as recordRoutingImpl,
   verifyRouting as verifyRoutingImpl,
 } from './routing.js';
+import {
+  loadTokenCounter,
+  mergeChecks,
+  packageCheck,
+  type TokenCounterResult,
+  tokenChecks,
+} from './tokens.js';
 
 export type { GateTarget };
 export {
@@ -104,6 +114,8 @@ export interface GateDependencies {
   readonly now: () => Date;
   readonly readText: (file: string) => Promise<string | undefined>;
   readonly sha256: (text: string) => string;
+  // Counts Gemma tokens; a harness without a tokenizer leaves it out, which skips the token gate.
+  readonly tokenCounter?: () => Promise<TokenCounterResult>;
   // The package root: executable helpers (`scripts/<name>`) always resolve from it.
   readonly toolsRoot: string;
   readonly write: (message: string) => void;
@@ -152,6 +164,7 @@ interface ProbeSet {
 export interface Receipt {
   readonly baseline: Baseline | null;
   readonly catalogManifestSha256?: string;
+  readonly counterfactual?: { readonly probes: number; readonly seed: number };
   readonly decision: Decision;
   readonly document: string;
   readonly documentSha256: string;
@@ -169,7 +182,6 @@ export interface Receipt {
 export interface RecordOptions {
   readonly allowEqualReason?: string;
   readonly rebaselineReason?: string;
-  readonly rotatePoolPath?: string;
   readonly swapReason?: string;
 }
 
@@ -219,6 +231,19 @@ export const defaultDependencies = (agentsRoot = PACKAGE_ROOT): GateDependencies
     }
   },
   sha256: (text) => createHash('sha256').update(text).digest('hex'),
+  tokenCounter: () =>
+    loadTokenCounter({
+      cacheRoot: cacheRootOf(process.env, homedir()),
+      importLibrary: () => import('@huggingface/tokenizers'),
+      readText: async (file) => {
+        try {
+          return await readFile(file, 'utf8');
+        } catch {
+          return undefined;
+        }
+      },
+      revision: MODEL_REVISION,
+    }),
   toolsRoot: PACKAGE_ROOT,
   write: (message) => process.stdout.write(message),
   writeText: async (file, content) => {
@@ -317,16 +342,24 @@ const measureDocument = async (target: GateTarget, deps: GateDependencies): Prom
   }
   await deps.writeText(bundle, built.stdout);
   const read = await deps.executor({
-    args: [script('weak-reader/index.ts'), '--raw-replies', rawReplies, bundle, answers],
+    args: [
+      script('objective-reader/index.ts'),
+      '--raw-replies',
+      rawReplies,
+      ...preflightFlags(target, deps.agentsRoot),
+      bundle,
+      answers,
+    ],
     command: 'bun',
     timeoutMs: 20 * 60 * 1000,
   });
+  assertNotRejected(read.code, read.stderr);
   if (read.code !== 0) {
     const hint = isNoAdapterFailure(read.stdout)
       ? ' (no GPU adapter: run this command outside the sandbox)'
       : '';
     const details = readerFailureDetails(read.stdout, read.stderr);
-    throw new Error(`weak reader exited ${read.code}${hint}: ${details}`);
+    throw new Error(`objective reader exited ${read.code}${hint}: ${details}`);
   }
   const measured = await deps.executor({
     args: [
@@ -390,7 +423,7 @@ const worseProblems = (
     : baseline.trainPassed
         .filter((id) => candidate.trainFailed.includes(id))
         .map((id) => `Train probe ${id} passed at baseline and now fails.`);
-  if (candidate.validationPassed < baseline.validationPassed) {
+  if (candidate.validationTotal > 0 && candidate.validationPassed < baseline.validationPassed) {
     problems.push(
       `Held-out validation fell from ${baseline.validationPassed} to ${candidate.validationPassed} passing probes.`,
     );
@@ -490,6 +523,11 @@ export const catalogSha = async (
   }
 };
 
+const counterfactualField = (
+  result: { readonly probes: number; readonly seed: number } | undefined,
+): Pick<Receipt, 'counterfactual'> =>
+  result === undefined ? {} : { counterfactual: { probes: result.probes, seed: result.seed } };
+
 const formatArray = (
   value: readonly unknown[],
   indent: number,
@@ -586,7 +624,7 @@ const failureEntries = async (
   });
 };
 
-// Everything the next rewrite needs, in one block: each failing probe with the weak reader's own view.
+// Everything the next rewrite needs, in one block: each failing probe with the objective reader's own view.
 const diagnose = async (
   target: GateTarget,
   measured: Measured,
@@ -603,7 +641,7 @@ const diagnose = async (
   await deps.writeText(failuresPath, JSON.stringify(failures));
   const suggested = await deps.executor({
     args: [
-      path.join(deps.toolsRoot, 'scripts', 'weak-reader', 'index.ts'),
+      path.join(deps.toolsRoot, 'scripts', 'objective-reader', 'index.ts'),
       'suggest',
       measured.bundle,
       failuresPath,
@@ -665,76 +703,6 @@ export const sealReceipt = (
   sha256: (text: string) => string,
 ): Receipt => canonicalize({ ...receipt, selfSha256: sha256(sealedFields(receipt)) }) as Receipt;
 
-const recordTarget = async (
-  target: GateTarget,
-  options: RecordOptions,
-  deps: GateDependencies,
-): Promise<boolean> => {
-  const [documentText, setText, previousText] = await Promise.all([
-    deps.readText(path.join(deps.agentsRoot, target.document)),
-    deps.readText(path.join(deps.agentsRoot, target.setPath)),
-    deps.readText(path.join(deps.agentsRoot, target.receiptPath)),
-  ]);
-  const missing = missingInput(target, documentText, setText);
-  if (missing !== undefined || documentText === undefined || setText === undefined) {
-    deps.write(`${missing}\n`);
-    return false;
-  }
-  const policy = await policyContext(
-    deps,
-    target,
-    documentText,
-    options,
-    isGlobalAgentsRoot(deps.agentsRoot),
-  );
-  if (policy.blocked !== undefined) {
-    deps.write(`${policy.blocked}\n`);
-    return false;
-  }
-  const previous = previousText === undefined ? undefined : parseReceipt(previousText);
-  const measured = await measureDocument(target, deps);
-  const { measurement } = measured;
-  const baseline = baselineOf(previous);
-  const verdict = decide(measurement, baseline, {
-    ...options,
-    core: policy.core,
-    fingerprintChanged:
-      previous !== undefined && !fingerprintMatches(previous.fingerprint, currentFingerprint()),
-  });
-  await policy.commit();
-  const baselineRegression = verdict.problems.some((problem) =>
-    problem.includes('passed at baseline and now fails'),
-  );
-  const score = `train ${measurement.trainPassed.length}/${measurement.trainPassed.length + measurement.trainFailed.length}, validation ${measurement.validationPassed}/${measurement.validationTotal}`;
-  if (!verdict.accepted || verdict.decision === undefined) {
-    deps.write(
-      `REJECTED ${target.document} (${score})\n${verdict.problems.map((p) => `  - ${p}`).join('\n')}\n`,
-    );
-    deps.write(await diagnose(target, measured, setText, deps, baselineRegression));
-    return false;
-  }
-  const reason = options.rebaselineReason ?? options.allowEqualReason ?? options.swapReason ?? '';
-  const receipt = sealReceipt(
-    {
-      baseline: baselineOf(previous),
-      decision: verdict.decision,
-      document: target.document,
-      documentSha256: deps.sha256(documentText),
-      fingerprint: currentFingerprint(),
-      measurement,
-      reason: ['allowed-equal', 'rebaseline', 'swap'].includes(verdict.decision) ? reason : '',
-      schema: 1,
-      setPath: target.setPath,
-      setSha256: deps.sha256(setText),
-    },
-    deps.sha256,
-  );
-  await deps.writeText(path.join(deps.agentsRoot, target.receiptPath), formatReceipt(receipt));
-  deps.write(`ACCEPTED ${target.document} (${score}) as ${verdict.decision}\n`);
-  deps.write(await diagnose(target, measured, setText, deps));
-  return true;
-};
-
 const staleProblems = (receipt: Receipt, inputs: Inputs, deps: GateDependencies): string[] => {
   const stale: string[] = [];
   if (receipt.documentSha256 !== deps.sha256(inputs.documentText)) {
@@ -755,28 +723,15 @@ export const targetOf = (document: string, deps: GateDependencies): GateTarget =
   };
 };
 
-const recordSafely = async (
-  token: string,
-  options: RecordOptions,
-  deps: GateDependencies,
-): Promise<boolean> => {
-  try {
-    return token === ROUTING_TOKEN
-      ? await recordRouting(options, deps)
-      : await recordTarget(targetOf(token, deps), options, deps);
-  } catch (error) {
-    deps.write(`FAILED ${token}: ${errorMessage(error)}\n`);
-    return false;
-  }
-};
-
 export const usage = (): string =>
   'Usage: bun <agents-root>/scripts/instruction-gate/index.ts verify [--agents-root <absolute-path>]; '
   + 'bun <agents-root>/scripts/instruction-gate/index.ts record [--agents-root <absolute-path>] '
   + '[--allow-equal <reason>] [--rebaseline <reason>] [--allow-swap <reason>] '
-  + '[--rotate-pool <pool-file>] [<instruction-path> | descriptions]...; '
+  + '[<instruction-path> | descriptions]...; '
   + 'bun <agents-root>/scripts/instruction-gate/index.ts evaluate-batch <absolute-request-json> [<absolute-output-json>] '
   + '(score up to 3 candidate sources per document in one reader run; writes no receipt); '
+  + 'bun <agents-root>/scripts/instruction-gate/index.ts package-check [<instruction-path>]... '
+  + '(compare the changed instruction documents with HEAD: no net Gemma token growth and no lost atom); '
   + 'bun <agents-root>/scripts/instruction-gate/index.ts calibrate <owner-id>... [--write] '
   + '(mutate selected atoms, record which probes flip, and with --write store it in the atom maps) '
   + '--agents-root selects the content root (documents, skills, sets, receipts) for a '
@@ -790,7 +745,6 @@ export const parseRecordArguments = (
   const options: RecordOptions = {
     allowEqualReason: optionValue(args, '--allow-equal'),
     rebaselineReason: optionValue(args, '--rebaseline'),
-    rotatePoolPath: optionValue(args, '--rotate-pool'),
     swapReason: optionValue(args, '--allow-swap'),
   };
   for (const flag of ['--allow-equal', '--rebaseline', '--allow-swap']) {
@@ -798,15 +752,7 @@ export const parseRecordArguments = (
       throw new Error(`${flag} needs a written reason. ${usage()}`);
     }
   }
-  if (args.includes('--rotate-pool') && !options.rotatePoolPath?.trim()) {
-    throw new Error(`--rotate-pool needs a sealed pool file path. ${usage()}`);
-  }
-  const values = new Set([
-    options.allowEqualReason,
-    options.rebaselineReason,
-    options.rotatePoolPath,
-    options.swapReason,
-  ]);
+  const values = new Set([options.allowEqualReason, options.rebaselineReason, options.swapReason]);
   const documents = args.filter((arg) => !arg.startsWith('--') && !values.has(arg));
   return { documents, options };
 };
@@ -845,6 +791,99 @@ const recordedProblems = (
     ...comparisonProblems(receipt, expected.routing),
     ...reasonProblems(receipt),
   ];
+};
+
+const withProblems = (verdict: Verdict, problems: readonly string[]): Verdict =>
+  problems.length === 0
+    ? verdict
+    : { accepted: false, problems: [...verdict.problems, ...problems] };
+
+const recordTarget = async (
+  target: GateTarget,
+  options: RecordOptions,
+  deps: GateDependencies,
+): Promise<boolean> => {
+  const [documentText, setText, previousText] = await Promise.all([
+    deps.readText(path.join(deps.agentsRoot, target.document)),
+    deps.readText(path.join(deps.agentsRoot, target.setPath)),
+    deps.readText(path.join(deps.agentsRoot, target.receiptPath)),
+  ]);
+  const missing = missingInput(target, documentText, setText);
+  if (missing !== undefined || documentText === undefined || setText === undefined) {
+    deps.write(`${missing}\n`);
+    return false;
+  }
+  const policy = await policyContext(deps, target, isGlobalAgentsRoot(deps.agentsRoot));
+  if (policy.blocked !== undefined) {
+    deps.write(`${policy.blocked}\n`);
+    return false;
+  }
+  const previous = previousText === undefined ? undefined : parseReceipt(previousText);
+  const measured = await orRejected(() => measureDocument(target, deps));
+  if ('rejected' in measured) {
+    deps.write(`${measured.rejected}\n`);
+    return false;
+  }
+  const { measurement } = measured;
+  const baseline = baselineOf(previous);
+  const checked = await recordCounterfactual(
+    { document: target.document, documentText, setText, work: measured.work },
+    deps,
+  );
+  const decided = decide(measurement, baseline, {
+    ...options,
+    core: policy.core,
+    fingerprintChanged:
+      previous !== undefined && !fingerprintMatches(previous.fingerprint, currentFingerprint()),
+  });
+  const verdict = withProblems(decided, checked.problems);
+  const baselineRegression = verdict.problems.some((problem) =>
+    problem.includes('passed at baseline and now fails'),
+  );
+  const score = `train ${measurement.trainPassed.length}/${measurement.trainPassed.length + measurement.trainFailed.length}, validation ${measurement.validationPassed}/${measurement.validationTotal}`;
+  if (!verdict.accepted || verdict.decision === undefined) {
+    deps.write(
+      `REJECTED ${target.document} (${score})\n${verdict.problems.map((p) => `  - ${p}`).join('\n')}\n`,
+    );
+    deps.write(await diagnose(target, measured, setText, deps, baselineRegression));
+    return false;
+  }
+  const reason = options.rebaselineReason ?? options.allowEqualReason ?? options.swapReason ?? '';
+  const receipt = sealReceipt(
+    {
+      baseline: baselineOf(previous),
+      ...counterfactualField(checked.result),
+      decision: verdict.decision,
+      document: target.document,
+      documentSha256: deps.sha256(documentText),
+      fingerprint: currentFingerprint(),
+      measurement,
+      reason: ['allowed-equal', 'rebaseline', 'swap'].includes(verdict.decision) ? reason : '',
+      schema: 1,
+      setPath: target.setPath,
+      setSha256: deps.sha256(setText),
+    },
+    deps.sha256,
+  );
+  await deps.writeText(path.join(deps.agentsRoot, target.receiptPath), formatReceipt(receipt));
+  deps.write(`ACCEPTED ${target.document} (${score}) as ${verdict.decision}\n`);
+  deps.write(await diagnose(target, measured, setText, deps));
+  return true;
+};
+
+const recordSafely = async (
+  token: string,
+  options: RecordOptions,
+  deps: GateDependencies,
+): Promise<boolean> => {
+  try {
+    return token === ROUTING_TOKEN
+      ? await recordRouting(options, deps)
+      : await recordTarget(targetOf(token, deps), options, deps);
+  } catch (error) {
+    deps.write(`FAILED ${token}: ${errorMessage(error)}\n`);
+    return false;
+  }
 };
 
 const routingRuntime: RoutingRuntime = {
@@ -988,13 +1027,14 @@ export const verify = async (deps: GateDependencies): Promise<number> => {
   if (!isCustomRoot(deps)) {
     checks.push([ROUTING_TOKEN, await verifyRouting(deps)]);
   }
-  const failing = checks.filter(([, problems]) => problems.length > 0);
+  const merged = mergeChecks(checks, await tokenChecks(documents, deps));
+  const failing = merged.filter(([, problems]) => problems.length > 0);
   for (const [name, problems] of failing) {
     deps.write(`instruction-gate: ${name}\n${problems.map((p) => `  - ${p}`).join('\n')}\n`);
   }
   if (failing.length > 0) {
     deps.write(
-      `instruction-gate: failed - ${failing.length} of ${checks.length} checks need a receipt. `
+      `instruction-gate: failed - ${failing.length} of ${merged.length} checks need a receipt. `
         + 'Run `bun scripts/instruction-gate/index.ts record` where a GPU adapter exists.\n',
     );
     return 1;
@@ -1017,6 +1057,9 @@ export const run = async (args: readonly string[], base: GateDependencies): Prom
   }
   if (command === 'calibrate') {
     return calibrateCommand(rest, deps);
+  }
+  if (command === 'package-check') {
+    return packageCheck(rest, { ...deps, listDocuments: () => instructionDocuments(deps) });
   }
   if (command === 'record') {
     const parsed = parseRecordArguments(rest);

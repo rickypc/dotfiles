@@ -62,6 +62,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "Two admissible candidates each pass a probe the other fails. What does check select?\nA) The one with fewer changed atoms.\nB) None, and it reports a trade-off.\nC) The one with the lower candidate id.\nD) Both candidates.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +70,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "No candidate is admissible after the third round. What does check do?\nA) It asks for a fourth round.\nB) It selects the best partial candidate.\nC) It resets the round count.\nD) It stops with the budget reason.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +78,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "A selected candidate edits a behavioral atom and no behavior verdict exists. What does commit do?\nA) It refuses to write.\nB) It writes with a warning.\nC) It skips only that atom.\nD) It asks the reader to decide.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "After commit, some probe evidence no longer resolves in the new text. Who updates those probes?\nA) Commit rewrites the evidence itself.\nB) The reader.\nC) The editor, in the comprehension set.\nD) The audit deletes them.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +94,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "What state is the receipt in right after commit writes the document?\nA) Current.\nB) Stale; run instruction-gate record on the document.\nC) Deleted.\nD) Rebaselined by commit.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +102,7 @@
       "expected": "D",
       "id": "validation-06",
       "query": "Two candidates have identical probe vectors. What orders them first?\nA) Smallest token delta.\nB) Candidate id.\nC) Most added atoms.\nD) Fewest changed atoms.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -111,6 +117,7 @@
       "expected": "B",
       "id": "holdout-references-librarian-01",
       "query": "A check round returns a no-admissible verdict. What must the editor do first?\nA) Stop the edit and close the document as unrepairable.\nB) Read the complete verdict output, including probe vectors, diagnoses, and the measured baseline beside the candidate.\nC) Rerun the same candidates without changing anything.\nD) Ask commit to select the least-bad candidate.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +125,7 @@
       "expected": "D",
       "id": "holdout-references-librarian-02",
       "query": "An earlier check round rejected one item in the edit's intent ledger. What must happen to that intent item before closeout?\nA) It must be dropped so the accepted text can pass.\nB) It must be converted into a held-out probe.\nC) It must be marked satisfied by the rejection itself.\nD) It must remain in the ledger and be verified against the accepted text.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +133,7 @@
       "expected": "B",
       "id": "pool-01",
       "query": "How many ops may one librarian delta carry?\nA) 1 to 3 ops.\nB) 1 to 40 ops.\nC) At most 20 ops.\nD) Any number of ops.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +141,7 @@
       "expected": "C",
       "id": "pool-02",
       "query": "A rule atom appears at two placements in the document. A delta op names that atom at one placement. Which placement does the op edit?\nA) Both placements, because the atom id is the same.\nB) Neither placement; atoms at two placements are locked.\nC) Only the placement the delta names.\nD) The first placement in document order.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +149,7 @@
       "expected": "D",
       "id": "pool-03",
       "query": "What does propose write for a proposal with candidate deltas?\nA) One snapshot per candidate directly into the repository's evals directory.\nB) One snapshot for the whole proposal into the repository.\nC) Nothing; snapshots are written only by commit.\nD) Snapshots go to the OS-temp store, one per candidate, and it writes no repository file.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +157,7 @@
       "expected": "A",
       "id": "pool-04",
       "query": "A check batch carries only two candidates. Against what is a gain counted?\nA) Against a measured baseline of the current text, which the batch measures because it has fewer than three candidates.\nB) Against the last receipt.\nC) Against the proposal file's declared intents.\nD) Against the strongest candidate in the same batch.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +165,7 @@
       "expected": "B",
       "id": "pool-05",
       "query": "A candidate loses no core train probe and no held-out validation pass, but gains no train probe and proves none of its declared intents. What does the document conclude?\nA) It is admissible, because it loses no probe.\nB) It is not admissible, because it must either gain a train probe or prove its intents.\nC) It is admissible when its token delta is negative.\nD) It is admissible after check re-measures the baseline.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -160,6 +173,7 @@
       "expected": "C",
       "id": "pool-06",
       "query": "What does `check --allow-swap <reason>` admit, and what does the later `gate record` need?\nA) Any train loss at all, and gate record needs no extra flag.\nB) A core train loss matched by at least as many gains, and gate record needs a fresh receipt.\nC) A non-core train loss matched by at least as many gains as losses, and the later gate record needs the same flag.\nD) A held-out validation loss matched by gains, and gate record needs the candidate id.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -167,6 +181,7 @@
       "expected": "D",
       "id": "pool-07",
       "query": "Which verdict does commit refuse?\nA) A verdict that selected the candidate with the fewest changed atoms.\nB) A verdict produced in a round run with the --allow-swap flag.\nC) A verdict from a round whose batch carried only two candidates.\nD) A verdict that is bound to a different candidate than the write targets.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -174,6 +189,7 @@
       "expected": "A",
       "id": "pool-08",
       "query": "How does `seal` score a target run?\nA) It scores one fresh target run against the case's literal hard assertions over the captured output, trace, and diff, so no model grades it.\nB) A weak reader model grades the captured output against the case.\nC) It reuses the check round's reader diagnosis for the case.\nD) It compares the diff against the atom map's text hashes.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -202,6 +218,7 @@
       "expected": "C",
       "id": "pool-references-librarian-09",
       "query": "A librarian delta has a `modify` op with a 19-character reason. What does the rule require?\nA) Accept it because only `retire` needs a reason.\nB) Accept it if the atom anchor is current.\nC) Reject it because `modify` and `retire` reasons must be at least 20 characters.\nD) Replace it with a default reason during commit.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

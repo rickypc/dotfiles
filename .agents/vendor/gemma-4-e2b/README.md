@@ -1,8 +1,8 @@
 # Gemma 4 E2B WebGPU runtime bundle
 
-`gemma-4-e2b.js.gz` is the gzip-compressed browser runtime that `scripts/weak-reader.ts` runs on the
-local GPU. It is a single minified module that exports `Gemma4Mobile`. The model weights are not
-here: the reader downloads only those into the Hugging Face cache.
+`gemma-4-e2b.js.gz` is the gzip-compressed browser runtime that `scripts/objective-reader.ts` runs
+on the local GPU. It is a single minified module that exports `Gemma4Mobile`. The model weights are
+not here: the reader downloads only those into the Hugging Face cache.
 
 ## Origin
 
@@ -34,7 +34,7 @@ downloads them from there and does not store them in this repository.
 
 Two anchored text edits were applied to the original; nothing else changed.
 
-1. `var Us=8192,` became `var Us=globalThis.__weakReaderKvCapacity??8192,`. The reader sets the
+1. `var Us=8192,` became `var Us=globalThis.__objectiveReaderKvCapacity??8192,`. The reader sets the
    global from the document size before importing, so a long document gets a larger KV cache, up to
    the model limit of 131072 tokens.
 2. `o!==this.#u.length&&(this.#c(),o=0);` became
@@ -51,5 +51,5 @@ check the vendored sha256, and gzip the result.
 The file is 550 KB of minified code with shader sources and generated names. A faithful rewrite
 would be a new inference engine, so it is kept byte-for-byte apart from the two edits. Compression
 keeps the repository's linters, declaration-order check, and hidden-character sanitizer from
-touching third-party minified code. `tests/scripts/weak-reader-vendor.test.ts` pins the hash and the
-two edits.
+touching third-party minified code. `tests/scripts/objective-reader-vendor.test.ts` pins the hash
+and the two edits.

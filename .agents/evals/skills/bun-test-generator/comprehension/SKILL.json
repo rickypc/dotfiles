@@ -118,6 +118,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "What inputs does the skill require from the caller?\nA) Only a SUT path\nB) One SUT path and one test scope\nC) A Jest test and a coverage target\nD) A package.json and a project test command",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +126,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "The project exposes test:lint, test:unit, and test:type. How must the full gate be run?\nA) As one aggregate command with one receipt\nB) Only test:unit, since it has the tests\nC) Only test:lint and test:type\nD) Separately, retaining one receipt for each lane",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +134,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "The user wants retained browser flow acceptance tests. Which skill owns that work?\nA) /playwright-test-generator\nB) /bun-test-generator\nC) /biome-checker\nD) /repo-search",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +142,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "A top-level mock of a built-in module such as node:os is being considered. What does the skill prefer?\nA) A top-level mock that replaces all exports\nB) A mock registered once and restored by mock.restore()\nC) An injected boundary or the real platform value\nD) A focused-file pass as the only proof",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +150,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "For a globally owned browser-runtime SUT named widget, where may the canonical test live?\nA) <owner-root>/tests/runtime/widget.test.ts\nB) <project-root>/tests/widget.test.ts\nC) Next to the SUT as widget.test.ts\nD) <owner-root>/widget/tests/index.test.ts",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +158,7 @@
       "expected": "D",
       "id": "validation-06",
       "query": "In a globally owned browser-runtime test, which Bun API must the author never use?\nA) mock imported from bun:test\nB) typed test.each\nC) mock.module\nD) spyOn",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -160,6 +166,7 @@
       "expected": "C",
       "id": "validation-07",
       "query": "Before writing the body of each test, what does the test-integrity contract require?\nA) Writing the expected output text\nB) Running the full project gate\nC) Naming the production change that should make the test fail\nD) Mocking the SUT",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +258,7 @@
       "expected": "C",
       "id": "validation-08",
       "query": "Which two receipts both appear in a successful return?\nA) One aggregate lint-unit-type report, and a coverage percent\nB) A rewritten SUT, and a boundary-validation receipt\nC) A boundary-validation receipt and a static-check receipt\nD) A single full-gate receipt, and a static-check receipt",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +266,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "Which pair of fields does every behavior matrix row include?\nA) Failure mode and repair boundary\nB) Failure mode and rollback owner\nC) Mutation score and repair boundary\nD) Retry count and failure mode",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +274,7 @@
       "expected": "D",
       "id": "validation-10",
       "query": "Where must the expected values in the matrix come from?\nA) Copied from the SUT output when the test first runs\nB) Taken from constants in the SUT source\nC) Taken from an existing snapshot of the SUT\nD) Frozen independently of the SUT",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +282,7 @@
       "expected": "B",
       "id": "validation-11",
       "query": "A module mock was registered in one test file and another file runs next in the same process. What may the agent assume?\nA) The mock is gone because test-file boundaries reset module mocks\nB) Nothing: it must not assume test-file boundaries or mock.restore() remove the mock\nC) The mock is gone if mock.restore() was called\nD) The mock is gone if the next file is in a different directory",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +290,7 @@
       "expected": "A",
       "id": "validation-12",
       "query": "Before invoking a delegated checker, which items must be verified?\nA) Argument count, positional meanings, source-versus-path transport, exact SUT module specifier, and JSON schema\nB) Argument count, flag aliases, environment variables, exact SUT module specifier, and exit codes\nC) Positional meanings, path-only transport, test file names, and JSON schema\nD) Argument count, help text, exit codes, and the coverage percent",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -286,6 +298,7 @@
       "expected": "D",
       "id": "validation-13",
       "query": "Which skill owns the repository-memory contract for the impact map?\nA) /aidx\nB) /knowledge-base\nC) /bun-test-generator itself\nD) /repo-search",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

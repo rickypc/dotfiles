@@ -7,14 +7,14 @@ import type { GateDependencies, Receipt } from '../../../../scripts/instruction-
 import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js';
 
 const realProcess = await import('../../../../utils/process.js');
-const realWeakReader = await import('../../../../scripts/weak-reader/index.js');
+const realObjectiveReader = await import('../../../../scripts/objective-reader/index.js');
 
 mock.module('node:fs/promises', () => realFsPromises);
 mock.module('node:os', () => realOs);
 mock.module('node:path', () => ({ default: path }));
 mock.module('node:crypto', () => realCrypto);
 mock.module('../utils/process.js', () => realProcess);
-mock.module('./weak-reader.js', () => realWeakReader);
+mock.module('./objective-reader.js', () => realObjectiveReader);
 
 const {
   ROUTING_BATCH,

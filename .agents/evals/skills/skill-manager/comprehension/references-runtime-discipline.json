@@ -1,0 +1,33 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Every tool call must carry a non-empty `description` per its schema; omission is a contract violation.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "What must every tool call carry according to the tool-call discipline?\nA) A timeout value.\nB) A retry count.\nC) A non-empty description.\nD) A sandbox override flag.",
+      "split": "train"
+    },
+    {
+      "evidence": "On a schema rejection, re-read the tool schema once, then retry with the corrected shape - never resubmit the same malformed call.",
+      "expected": "A",
+      "id": "train-02",
+      "query": "A tool call is rejected by its schema. What is the correct next step?\nA) Re-read the tool schema once, then retry with the corrected shape.\nB) Resubmit the same call unchanged.\nC) Abandon the tool permanently.\nD) Ask the user to fix the schema.",
+      "split": "train"
+    },
+    {
+      "evidence": "The session state is persisted, so no work is lost.",
+      "expected": "D",
+      "id": "train-03",
+      "query": "After the 'Not Found' non-retryable model error, what does the document say about work already done?\nA) All work is lost.\nB) Only the last step is lost.\nC) Work must be redone from the plan.\nD) The session state is persisted, so no work is lost.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-runtime-discipline",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/runtime-discipline.md"
+}

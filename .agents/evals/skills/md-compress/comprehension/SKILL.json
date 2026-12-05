@@ -104,6 +104,7 @@
       "expected": "D",
       "id": "validation-01",
       "query": "In the Verify step, what must the agent require before treating the work as done?\nA) A shorter token count\nB) A clean git diff\nC) A passing unit test\nD) The `done` receipt, and the source still eligible and lossless",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -111,6 +112,7 @@
       "expected": "B",
       "id": "validation-02",
       "query": "A removal manifest declares a token that the edit did not actually remove. What does the guard do?\nA) Accepts it as extra safety\nB) Rejects stale or unrelated declarations\nC) Deletes the declaration silently\nD) Removes the token from the file",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +120,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "Finalization failed. The agent is tempted to clean up manually and start a second transaction. What does the Challenge anchor say?\nA) Do not trigger manual cleanup or a second transaction; repair the source from the backup\nB) Clean up and start over\nC) Start a second transaction but keep the first lock\nD) Delete the source and restore it from git",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +128,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "A compression receipt shows done. What does it prove?\nA) That the prose quality is high\nB) That all unrelated reviews passed\nC) Preservation, not the quality of an unrelated prose review\nD) That the file is shorter than before",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +136,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "The given path is missing or was changed outside the session. What should the agent do?\nA) Guess the closest matching file and continue\nB) Create an empty file at that path\nC) Search the repo for a similar file\nD) Stop, since such paths are explicit stops and the source is never guessed",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +144,7 @@
       "expected": "A",
       "id": "validation-06",
       "query": "Finalization failed, but the backup and lock are still needed for repair. May the agent say the work is complete?\nA) No, do not claim completion while the backup/lock remains required for repair\nB) Yes, if the source was edited\nC) Yes, if the file is smaller\nD) Yes, after renaming the lock file",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -230,6 +236,7 @@
       "expected": "C",
       "id": "validation-07",
       "query": "Which is the exact direct command to begin the guard?\nA) bun <agents-root>/scripts/md-compress.ts \"<absolute-markdown-path>\" begin\nB) bun <agents-root>/scripts/md-compress.ts guard \"<absolute-markdown-path>\"\nC) bun <agents-root>/scripts/md-compress.ts begin \"<absolute-markdown-path>\"\nD) bun <agents-root>/scripts/md-compress.ts finalize \"<absolute-markdown-path>\"",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -237,6 +244,7 @@
       "expected": "A",
       "id": "validation-08",
       "query": "Which set of checks does the Independent verifier anchor name?\nA) Protected-token comparison, finalization receipt, and eligibility checks\nB) File size comparison, prose review, and link count\nC) Unit tests, lint, and a git diff\nD) Backup timestamp, lock age, and user approval",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -244,6 +252,7 @@
       "expected": "D",
       "id": "validation-09",
       "query": "Finalization failed on a.md. While recovering, the agent notices a typo in b.md, another Markdown file. What may it repair?\nA) Both a.md and b.md\nB) Only b.md, since a.md is locked\nC) Neither, until a new transaction starts\nD) Only the selected source, a.md",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +260,7 @@
       "expected": "B",
       "id": "validation-10",
       "query": "The agent wants to remove a code fence that is an obvious duplicate. What must it do?\nA) Remove it, since duplicates need no declaration\nB) Pass finalize a manifest recording the exact token, a basis, and a justification\nC) Remove it and leave a comment in the file\nD) Remove it and run guard instead of finalize",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +268,7 @@
       "expected": "C",
       "id": "validation-11",
       "query": "Protected tokens will be intentionally removed. At which step is the JSON manifest provided?\nA) Intake, together with begin\nB) Edit, passed to the edit step\nC) Finalize, together with the returned finalize action\nD) Verify, after the done receipt",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +276,7 @@
       "expected": "D",
       "id": "validation-12",
       "query": "Which request fits the md-compress skill?\nA) Trim a Markdown file that holds raw private configuration with API tokens\nB) Compress a Markdown file owned by another session\nC) Shrink a JSON policy file\nD) Losslessly trim a durable Markdown instruction file at an absolute path owned by this session",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {

@@ -7,6 +7,82 @@
     {
       "caseId": "atom:r-426b9aca90",
       "reason": "The search receipt paragraph was re-split when it named the shared CLI envelope data, so this unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-002fa20dda",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-fa611455c9",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-25fe71d493",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-9a8b643b01",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-b46cb807ed",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-1e38f87cf7",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-628525cb6f",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-56733e9501",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-e0664660ac",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-6f5677ddf5",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-1bdfe34023",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-a177824390",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-8316102eb6",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-d73f9e818a",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-f74dc9a964",
+      "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-85ee9540e8",
+      "reason": "The sentence was extended with a clarifying clause so the reader answers its probe correctly; its meaning is unchanged and the probe keeps its evidence."
+    },
+    {
+      "caseId": "atom:r-249b79feb6",
+      "reason": "Reworded to make the rule unambiguous for the objective reader; the probe evidence follows the new sentence."
+    },
+    {
+      "caseId": "atom:r-08b29fc185",
+      "reason": "Reworded to make the rule unambiguous for the objective reader; the probe evidence follows the new sentence."
+    },
+    {
+      "caseId": "atom:r-b42c29e246",
+      "reason": "The admission paragraph sentence about a missing scope folder was reworded so only a new-primary capture creates folders; the rebuilt map holds the new sentence and the probe evidence is unchanged."
     }
   ],
   "schemaVersion": 1

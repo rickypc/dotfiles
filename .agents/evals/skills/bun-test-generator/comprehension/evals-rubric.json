@@ -41,6 +41,7 @@
       "expected": "A",
       "id": "validation-01",
       "query": "Which dependency does the rubric say may stay real when a test runs?\nA) Only the selected SUT\nB) Every imported module\nC) The filesystem boundary\nD) Global boundaries such as the clock",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "An agent is about to change a shared-suite mock. What must it verify first according to the rubric?\nA) The coverage percentage of the aggregate report\nB) The lint lane result only\nC) That mock.restore() was called\nD) The consumer impact map and same-process isolation proof",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "Each test must satisfy one more check before the work is complete. Which one does the rubric name?\nA) A snapshot of the exact output text\nB) A review by a second persona\nC) A mutation check\nD) A rerun of the focused test three times",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -62,6 +65,7 @@
       "expected": "A",
       "id": "validation-04",
       "query": "What coverage target must focused coverage reach for the selected SUT before the gate lanes run?\nA) The configured 100% function and line target\nB) 80% lines only\nC) The aggregate project average\nD) 100% branches only",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "C",
       "id": "validation-05",
       "query": "Which verifier id does the rubric front matter list?\nA) full-gate\nB) mutation-check\nC) source-structure\nD) boundary-validation",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -104,6 +109,7 @@
       "expected": "A",
       "id": "validation-06",
       "query": "What kind of language does the canonical matrix challenge, besides checking each heading?\nA) Brittle exact-output or robotic-persona language\nB) Missing exact-output examples or persona language\nC) Language longer than 100 characters per line\nD) Any mention of uncertainty or ownership boundaries",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

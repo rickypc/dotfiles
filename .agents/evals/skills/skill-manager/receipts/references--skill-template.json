@@ -15,7 +15,7 @@
     ],
     "validationPassed": 6
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/skill-manager/references/skill-template.md",
   "documentSha256": "4b947a56af34923de40441c33d803b4af0c90f58a799435fd9dcd0530af94e13",
   "fingerprint": {
@@ -39,12 +39,12 @@
       "train-10",
       "train-11"
     ],
-    "validationPassed": 6,
-    "validationTotal": 6
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "f08611db39f49d1faef16b9de7c7a25dd2c95b16009ffef80406ed1cd5c7c2d0",
+  "selfSha256": "503053fcd334421946ad72e6054e7d67f8e6ce0f42d1c7a4d0a6cedb92cfa557",
   "setPath": "evals/skills/skill-manager/comprehension/references-skill-template.json",
-  "setSha256": "e16f8e0c1e35c83b831d48e2ddec867d5eea26fa6fd49b68f2863ee6344da73f"
+  "setSha256": "b907d4879a29efea5abe69e75351fe212422f912f526bf9fb7697d2486b4e65d"
 }

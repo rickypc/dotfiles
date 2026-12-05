@@ -66,6 +66,7 @@ import { atomGateDeps, atomGateProblems } from './atom-gate.js';
 import { buildCommand, type SkillManagerOverrides } from './command.js';
 import { runSkillManagerEvaluation, runSkillManagerRatchet } from './evaluation.js';
 import { defaultLibrarianDeps, runLibrarian } from './librarian.js';
+import { runBalance, runRegister } from './maintain.js';
 import { defaultSealDeps, runSeal } from './seal.js';
 
 interface ContractSubject {
@@ -119,6 +120,8 @@ export const usage = (): string =>
     'Usage:',
     '  bun <agents-root>/scripts/skill-manager/index.ts audit <absolute-agents-root> [owner-id | --check]',
     '  bun <agents-root>/scripts/skill-manager/index.ts atoms <absolute-agents-root> [owner-id] [--write]',
+    '  bun <agents-root>/scripts/skill-manager/index.ts balance <absolute-agents-root> [--write]',
+    '  bun <agents-root>/scripts/skill-manager/index.ts register <absolute-agents-root> <skills/<skill>/references/<name>.md>... [--write]',
     '  bun <agents-root>/scripts/skill-manager/index.ts propose <absolute-agents-root> <absolute-proposal-json>',
     '  bun <agents-root>/scripts/skill-manager/index.ts check <absolute-agents-root> <batch-id> [--allow-swap <reason>]',
     '  bun <agents-root>/scripts/skill-manager/index.ts commit <absolute-agents-root> <batch-id>',
@@ -1008,6 +1011,7 @@ const runTrain = async (
 const ROUTES: Readonly<Record<string, Route>> = {
   atoms: (args, _read, write, fileSystem) => runAtoms(args, write, fileSystem),
   audit: (args, _read, write, fileSystem) => runAudit(args, write, fileSystem),
+  balance: (args, _read, write, fileSystem) => runBalance(args, write, fileSystem, usage),
   batch: (args, read, write) => runBatch(args, read, write),
   check: librarian,
   commit: librarian,
@@ -1015,6 +1019,7 @@ const ROUTES: Readonly<Record<string, Route>> = {
   init: (args, _read, write, fileSystem) => runInit(args, write, fileSystem),
   propose: librarian,
   ratchet: (args, read, write) => runSkillManagerRatchet(args, read, write, usage),
+  register: (args, _read, write, fileSystem) => runRegister(args, write, fileSystem, usage),
   review: (args, _read, write, fileSystem) => runReview(args, write, fileSystem),
   seal: (args, _read, write) => runSeal(args, write, defaultSealDeps()),
   train: (args, _read, write, fileSystem) => runTrain(args, write, fileSystem),

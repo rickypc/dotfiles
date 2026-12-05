@@ -11,7 +11,7 @@ const gateText = (data: unknown): string =>
     ? String(data.output).trimEnd()
     : JSON.stringify(data, null, 2);
 
-const RECORD_FLAGS = ['allow-equal', 'rebaseline', 'allow-swap', 'rotate-pool'] as const;
+const RECORD_FLAGS = ['allow-equal', 'rebaseline', 'allow-swap'] as const;
 
 const gateBody = (
   name: string,
@@ -60,6 +60,14 @@ export const buildCommand = (
       'evaluate-batch',
       'Score up to 3 candidate sources per document in one reader run; writes no receipt.',
       ['<absolute-request-json> [<absolute-output-json>]', 1, 2],
+      (input) => input.positionals,
+      runGate,
+      makeDeps,
+    ),
+    'package-check': gateBody(
+      'package-check',
+      'Compare changed instruction documents with HEAD for net token growth and lost atoms.',
+      ['[<instruction-path>]...', 0, Number.POSITIVE_INFINITY],
       (input) => input.positionals,
       runGate,
       makeDeps,

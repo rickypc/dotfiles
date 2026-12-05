@@ -5,7 +5,7 @@ atoms:
     helpful: 0
     id: r-375ee3b4b2
     placements:
-      - headingPath: &ref_0
+      - headingPath:
           - Reusable Skill Contract Template
     precedence: 0
     probeIds:
@@ -19,38 +19,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-2dc4b7ed64
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 2dc4b7ed64c0c82243f82d91c20be93108120dd32e8158d5d5883104253db0f4
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-0a30605691
-    placements:
-      - headingPath:
-          - Reusable Skill Contract Template
-          - 1. Role & Scope
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 0a3060569155261710c8ff3c6e64e94435fc9d2493aabdf7a313de7ede710a97
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-9b633556bd
     placements:
-      - headingPath: &ref_1
+      - headingPath: &ref_0
           - Reusable Skill Contract Template
           - 2. Usage
     precedence: 0
@@ -65,7 +36,7 @@ atoms:
     helpful: 0
     id: r-a33ede4a63
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-09
@@ -144,7 +115,7 @@ atoms:
     helpful: 0
     id: r-daf434d552
     placements:
-      - headingPath: &ref_2
+      - headingPath:
           - Reusable Skill Contract Template
           - 5. Ordered Execution Chain
     precedence: 0
@@ -155,79 +126,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: daf434d552fd3d7675237839ba7b5ad816d2d4042a020fbe27ddee178d6bee13
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-c6f8bca5b7
-    placements:
-      - headingPath: *ref_2
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: c6f8bca5b7c42e6ca841f23fc69f8e52e7378be2b450d2443b7b83d5f89e0862
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-23f663630e
-    placements:
-      - headingPath: &ref_3
-          - Reusable Skill Contract Template
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-952d65b4aa
-    placements:
-      - headingPath: *ref_3
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 952d65b4aa4375317c9c335ca6f14b6cb13267cf6d4f9c399f378a886bf0165f
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-540dd397b2
-    placements:
-      - headingPath: &ref_4
-          - Reusable Skill Contract Template
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 540dd397b2d380dcc3f59796c4facc43379929f1a3b5e6cc9a218274391b635b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-4e982dd9a5
-    placements:
-      - headingPath: *ref_4
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 4e982dd9a52c6258840f3faa4be6be5ed5294f516db4573e844c65dc12a41af8
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -265,15 +163,127 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-7c4af8dd50
+    placements:
+      - headingPath:
+          - Reusable Skill Contract Template
+          - 7. Evaluation Anchors
+    precedence: 0
+    probeIds:
+      - train-11
+    status: active
+    tags:
+      - rule_meaning
+    textSha256: 7c4af8dd50ee1591dbfef35c381311d502dbbbd7759663f43ea211d2c50cade1
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-2dc4b7ed64
+    placements:
+      - headingPath:
+          - Reusable Skill Contract Template
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 2dc4b7ed64c0c82243f82d91c20be93108120dd32e8158d5d5883104253db0f4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0a30605691
+    placements:
+      - headingPath:
+          - Reusable Skill Contract Template
+          - 1. Role & Scope
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 0a3060569155261710c8ff3c6e64e94435fc9d2493aabdf7a313de7ede710a97
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-c6f8bca5b7
+    placements:
+      - headingPath:
+          - Reusable Skill Contract Template
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: c6f8bca5b7c42e6ca841f23fc69f8e52e7378be2b450d2443b7b83d5f89e0862
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-23f663630e
+    placements:
+      - headingPath: &ref_1
+          - Reusable Skill Contract Template
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 23f663630e2f28250c09d7a0c370f55eebf635772f9ce27e46797ab8ef297f4b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-952d65b4aa
+    placements:
+      - headingPath: *ref_1
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 952d65b4aa4375317c9c335ca6f14b6cb13267cf6d4f9c399f378a886bf0165f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-540dd397b2
+    placements:
+      - headingPath: &ref_2
+          - Reusable Skill Contract Template
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 540dd397b2d380dcc3f59796c4facc43379929f1a3b5e6cc9a218274391b635b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-4e982dd9a5
+    placements:
+      - headingPath: *ref_2
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 4e982dd9a52c6258840f3faa4be6be5ed5294f516db4573e844c65dc12a41af8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-d381cab403
     placements:
       - headingPath:
           - Reusable Skill Contract Template
           - 6. Output & Completion Contract
     precedence: 0
-    probeIds:
-      - validation-02
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - rule_meaning
@@ -287,29 +297,13 @@ atoms:
           - Reusable Skill Contract Template
           - 7. Evaluation Anchors
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - combined_pressure
       - rule_meaning
     textSha256: 5cb4dfee0339f97ef2c159aa982564c2f713129756e479ea1fc40226aac85ad0
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-7c4af8dd50
-    placements:
-      - headingPath:
-          - Reusable Skill Contract Template
-          - 7. Evaluation Anchors
-    precedence: 0
-    probeIds:
-      - train-11
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 7c4af8dd50ee1591dbfef35c381311d502dbbbd7759663f43ea211d2c50cade1
 description: >-
   Rule atoms placed in skills/skill-manager/references/skill-template.md;
   derived from comprehension probe evidence.
@@ -317,7 +311,13 @@ schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 2
+    probeId: train-01
+  - mutantsFlipped: 0
+    mutantsTried: 2
     probeId: train-02
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-03
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-06
@@ -328,44 +328,30 @@ sensitivity:
     mutantsTried: 1
     probeId: train-09
   - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-10
+  - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-11
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-01
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-05
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-06
 source: skills/skill-manager/references/skill-template.md
 tags:
   - atoms
 title: Atom map for skills/skill-manager/references/skill-template.md
 type: atom-map
 ---
+
 Atoms for `skills/skill-manager/references/skill-template.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-375ee3b4b2` | Reusable Skill Contract Template | 1 |
-| `r-2dc4b7ed64` | Reusable Skill Contract Template | 1 |
-| `r-0a30605691` | Reusable Skill Contract Template > 1. Role & Scope | 1 |
-| `r-9b633556bd` | Reusable Skill Contract Template > 2. Usage | 1 |
-| `r-a33ede4a63` | Reusable Skill Contract Template > 2. Usage | 1 |
-| `r-0709667de2` | Reusable Skill Contract Template > 2. Usage | 1 |
-| `r-f65ae4729a` | Reusable Skill Contract Template > 3. Immutable Operational Rules | 1 |
-| `r-c14876cf7d` | Reusable Skill Contract Template > 3. Immutable Operational Rules | 1 |
-| `r-27621ab446` | Reusable Skill Contract Template > 4. Input & Context Schema | 1 |
-| `r-daf434d552` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-c6f8bca5b7` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-23f663630e` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-952d65b4aa` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-540dd397b2` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-4e982dd9a5` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-52ae9468d0` | Reusable Skill Contract Template > 5. Ordered Execution Chain | 1 |
-| `r-c06d714462` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1 |
-| `r-d381cab403` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1 |
-| `r-5cb4dfee03` | Reusable Skill Contract Template > 7. Evaluation Anchors | 1 |
-| `r-7c4af8dd50` | Reusable Skill Contract Template > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                         | Probes |
+| -------------- | ------------------------------------------------------------------ | ------ |
+| `r-375ee3b4b2` | Reusable Skill Contract Template                                   | 1      |
+| `r-9b633556bd` | Reusable Skill Contract Template > 2. Usage                        | 1      |
+| `r-a33ede4a63` | Reusable Skill Contract Template > 2. Usage                        | 1      |
+| `r-0709667de2` | Reusable Skill Contract Template > 2. Usage                        | 1      |
+| `r-f65ae4729a` | Reusable Skill Contract Template > 3. Immutable Operational Rules  | 1      |
+| `r-c14876cf7d` | Reusable Skill Contract Template > 3. Immutable Operational Rules  | 1      |
+| `r-27621ab446` | Reusable Skill Contract Template > 4. Input & Context Schema       | 1      |
+| `r-daf434d552` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-52ae9468d0` | Reusable Skill Contract Template > 5. Ordered Execution Chain      | 1      |
+| `r-c06d714462` | Reusable Skill Contract Template > 6. Output & Completion Contract | 1      |
+| `r-7c4af8dd50` | Reusable Skill Contract Template > 7. Evaluation Anchors           | 1      |

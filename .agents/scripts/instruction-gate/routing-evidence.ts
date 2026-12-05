@@ -178,7 +178,7 @@ const gpuLogIdentity = (
     return `Catalog run needs exactly one successful GPU-ready log line for ${skill}.`;
   }
   const logMatch =
-    /^(?:\[weak-reader\]\s*)?GPU ready; .*?answered (\d+) probes from (\d+) queries; .*?model revision ([a-f0-9]+); runtime bundle ([a-f0-9]+)$/u.exec(
+    /^(?:\[objective-reader\]\s*)?GPU ready; .*?answered (\d+) probes from (\d+) queries; .*?model revision ([a-f0-9]+); runtime bundle ([a-f0-9]+)$/u.exec(
       gpuLines[0] ?? '',
     );
   if (

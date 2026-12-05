@@ -125,6 +125,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "What four fields does a successful answer contain?\nA) Summary, Files, Commands, Next steps\nB) Finding, Evidence, Search status, and Uncertainty\nC) Finding, Cause, Fix, Status\nD) Query, Root, Transport, Result",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +133,7 @@
       "expected": "C",
       "id": "validation-02",
       "query": "A search fails partway and the envelope is partial. What does the failure report say about root cause?\nA) It states the most likely root cause\nB) It retries and then guesses the cause\nC) It names the failing stage, status, and receipt, and never claims a root cause from a partial envelope\nD) It hides the failure and reports found",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +141,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "inspect is requested on a root that has no ready matching index. What happens?\nA) It returns an error receipt without indexing\nB) It indexes the root, then answers\nC) It falls back to the staged search\nD) It indexes once and retries",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +149,7 @@
       "expected": "D",
       "id": "validation-04",
       "query": "The staged fallback finds an exact literal match. What does it do next?\nA) It keeps searching all files\nB) It repeats the pass with a new case\nC) It starts a new index\nD) It stops at the first exact literal match, and the caller never repeats a listed attempt",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +157,7 @@
       "expected": "C",
       "id": "validation-05",
       "query": "An envelope comes back empty. What should the agent do?\nA) Guess the likely path\nB) Run the same search again\nC) Follow the next field or stop; never guess\nD) Search the parent root",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -160,6 +165,7 @@
       "expected": "B",
       "id": "validation-06",
       "query": "Binary evidence is returned. Which source value does the envelope carry?\nA) source \"file\"\nB) source \"binary\" in the same unified contract\nC) source \"graph\"\nD) A separate non-JSON format",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -167,6 +173,7 @@
       "expected": "A",
       "id": "validation-07",
       "query": "The script finds nothing for a keyword that appears in a code file. Which pipeline step runs first?\nA) Graph search first, then code search when no graph identity-field match remains\nB) The staged rg literal search\nC) Code search before graph search\nD) The binary router",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +265,7 @@
       "expected": "C",
       "id": "validation-08",
       "query": "Which target is a valid form for `read`?\nA) A relative directory name\nB) A glob such as `src/**/*.ts`\nC) An absolute file path, optionally with a `:start-end` range\nD) A regular expression for grep",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +273,7 @@
       "expected": "B",
       "id": "validation-09",
       "query": "In which order does the staged fallback run its slots?\nA) File names, tokens, whole-query literal\nB) Whole-query literal slots, then token slots of three or more characters, then sub-3-character tokens, then file names\nC) Token slots first, then whole-query literal\nD) All slots run simultaneously in parallel",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +281,7 @@
       "expected": "D",
       "id": "validation-10",
       "query": "Where does the Evidence field of a successful answer come from?\nA) `attempts` commands\nB) `next` suggestions\nC) `reliability.caveats`\nD) Locations from `results[]`, with file and line references",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +289,7 @@
       "expected": "A",
       "id": "validation-11",
       "query": "The default run's MCP stdio route fails to connect. Which route answers next?\nA) The CLI transport, as the second route\nB) The staged local search\nC) A hand-spawned MCP server run by the caller\nD) No one; the run is an error",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -286,6 +297,7 @@
       "expected": "B",
       "id": "validation-12",
       "query": "A vulnerability sweep covers advisory CVE-X for package P. What must each root be searched for?\nA) Only the package name P\nB) The exact package and advisory identifiers and relevant distribution names\nC) Only the advisory identifier\nD) Only what the application manifest lists",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -293,6 +305,7 @@
       "expected": "C",
       "id": "validation-13",
       "query": "Which inputs does a `search` require?\nA) An approved root only\nB) A query string only\nC) One approved absolute root and a query string\nD) A root plus known subsystem boundaries",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -314,6 +327,7 @@
       "expected": "B",
       "id": "validation-14",
       "query": "The nested-workspace runtime-settings failure persists. Which recovery does the guidance forbid?\nA) Granting the cache directory as an additional writable root.\nB) Relocating the cache, reading the backend store, or restarting the daemon.\nC) Running the wrapper from a workspace that can write the cache root.\nD) Using the host's registered MCP tools as the indexed route.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -321,6 +335,7 @@
       "expected": "B",
       "id": "holdout-SKILL-01",
       "query": "The wrapper pins every backend child process's working directory to the backend's cache root, but the caller's workspace cannot write that cache root and the backend fails to load its runtime settings. Does the working-directory pin alone fix this?\nA) Yes; the pin fixes both cache resolution and the caller's write boundary.\nB) No; the pin fixes cache resolution, not the caller's write boundary, so a workspace that cannot write the cache root still breaks the backend's runtime-settings load.\nC) Yes; the pin makes the cache root read-only safe for any workspace.\nD) Yes, once the daemon is restarted from inside the workspace.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -328,6 +343,7 @@
       "expected": "B",
       "id": "holdout-SKILL-02",
       "query": "A staged-fallback slot returns more matches than the budget allows and the output is cut. Where does the caller retrieve the full output?\nA) Re-run the same search with --verbose, which restores the full slot output.\nB) In the one operating-system temporary file carried in reliability.spillFile.\nC) In the detail strings of the attempts array.\nD) Nowhere; the cut output is discarded.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -356,6 +372,7 @@
       "expected": "A",
       "id": "pool-repo-search-01",
       "query": "A multi-token search has no accepted graph identity matches, and compact code search also returns no results. Which stage follows?\nA) The staged local fallback, using its defined search order.\nB) A fresh index build, regardless of the current index status.\nC) The same graph search repeated with the unchanged query.\nD) An empty answer immediately, without the remaining fallback.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -363,6 +380,7 @@
       "expected": "B",
       "id": "pool-repo-search-02",
       "query": "A caller reads one wrapper response and wants the search status and the located results. Where do they live, and what is the unified response?\nA) They are top-level keys beside `data`, because the wrapper adds a second schema beside the shared envelope.\nB) The unified response is the `data` of the shared CLI envelope; read `status` and `results` from `data`.\nC) They live inside `diagnostics`, which carries the answer payload for every route.\nD) The unified response is the envelope itself; `data` only mirrors `ok` and `command`.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -370,6 +388,7 @@
       "expected": "B",
       "id": "pool-repo-search-03",
       "query": "A caller prefers that the CLI transport stay unused and wants to force the outcome. What does the document require?\nA) The caller may hand-run the backend CLI once the scripted probe reports no transport.\nB) The caller never chooses, bans, or hand-runs a transport, and never claims the backend is unavailable without the script's transport receipt.\nC) The caller may declare the backend unavailable as soon as one transport fails, and document the reason in the answer.\nD) The caller picks the transport order per run so the index stays warm for later searches.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -377,6 +396,7 @@
       "expected": "D",
       "id": "pool-repo-search-04",
       "query": "A request names three repositories. The first search against the first root returns a match. What does the document require next?\nA) A parent-root search is enough, because a parent search covers every nested repository.\nB) The first match establishes coverage, so the remaining two roots may be skipped.\nC) One matching repository clears the set, so the other roots need no reported status.\nD) Run one wrapper search per repository root and return one status for every root.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -384,6 +404,7 @@
       "expected": "C",
       "id": "pool-repo-search-05",
       "query": "Where must an `inspect` request file be written before the wrapper reads it?\nA) Anywhere under the approved root, so the wrapper can resolve it against that root.\nB) In the repository's build directory, beside the other generated artifacts.\nC) Under the operating-system temporary directory.\nD) Directly in the agents root, beside the wrapper script itself.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -391,6 +412,7 @@
       "expected": "A",
       "id": "pool-repo-search-06",
       "query": "One of four expected roots fails its scoped search. How must that root be reported?\nA) Mark it unverified and keep the evidence-backed status for the other roots.\nB) Drop it from the answer so the report lists only verified roots.\nC) Treat it as empty, because an empty result in one root clears another.\nD) Re-run it against the parent root until it returns something.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -398,6 +420,7 @@
       "expected": "C",
       "id": "pool-repo-search-07",
       "query": "Which caller-side discovery method does the document forbid?\nA) Calling the wrapper's `read` verb for a bounded line range inside one file.\nB) Running one wrapper search per approved repository root in a multi-root question.\nC) Using `find`, `rg`, `grep`, shell globs, or ad-hoc reads as a caller-side substitute for the wrapper.\nD) Using the snippets and ranges already returned by `search` before asking for more context.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

@@ -193,7 +193,8 @@ execution is incomplete, but it is also not permission to infer completion: the 
 receipts, acceptance mapping, and final gate must all prove the terminal state. If AIDX cannot write
 this closeout, or the completed-plan validator fails, it must stop. Do not import the plan into the
 KB and do not move it to `~/.Trash/`, even when it holds verified reusable lessons. Fix the closeout
-first. A plan that failed validation stays where it is; moving it to `~/.Trash/` is also forbidden.
+first. The only valid action is to stop and leave the plan in place: a plan that failed validation
+is neither imported nor moved to `~/.Trash/`.
 
 Only after that closeout succeeds, classify the plan before retiring the source file. Retirement is
 mandatory, not optional, once the closeout and the chosen disposition are verified:

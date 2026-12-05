@@ -1,0 +1,33 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Use a failure-first repair loop for multi-lane work: run one baseline discovery or validation pass,",
+      "expected": "A",
+      "id": "train-01",
+      "query": "Which order does the failure-first repair loop for multi-lane work follow?\nA) One baseline pass, collect independent failures, apply compatible repairs as one batch, focused checks, final gate once.\nB) Baseline pass, fix one failure, rerun the full gate, repeat.\nC) Final gate first, then a baseline pass, then repairs.\nD) Focused checks, then repairs, then the final gate after each repair.",
+      "split": "train"
+    },
+    {
+      "evidence": "Never rerun an unchanged full gate after each individual fix.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "In a multi-lane repair, when is the final gate rerun?\nA) After every individual fix.\nB) Once, after compatible repairs are applied as one batch.\nC) Never.\nD) Before each focused check.",
+      "split": "train"
+    },
+    {
+      "evidence": "A missing, blocked, ambiguous, or unsafe packet is a hard stop; do not invent a repair or cross its boundaries.",
+      "expected": "D",
+      "id": "train-03",
+      "query": "A final-gate packet is ambiguous or unsafe. What must the workflow do?\nA) Invent a repair.\nB) Apply it anyway.\nC) Summarize it for the user and continue.\nD) Hard stop without crossing its boundaries.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "aidx--references-repair-and-recovery",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/aidx/references/repair-and-recovery.md"
+}

@@ -12,7 +12,7 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "evals/skills/biome-checker/rubric.md",
   "documentSha256": "894ffb6a1547dd32fc64403b61f052a03df8e7ffbb69b83c9ef43e52076fa86c",
   "fingerprint": {
@@ -33,12 +33,12 @@
       "train-07",
       "train-08"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "32c17dd525e721a57cfcc05c5693a86a02035b3d31d2cea6fe0d41b046f09bc6",
+  "selfSha256": "1e7a7765c0fd8fbf6b037fea6f56b499390d28dc2c5dfa1b80d83f3c59f93376",
   "setPath": "evals/skills/biome-checker/comprehension/evals-rubric.json",
-  "setSha256": "079a430fb03bb272653859c15a3382dbdc874124b87f92fe87f66926ac5ce9e3"
+  "setSha256": "c34290df4601c2778dca859b23fa6ad267c796f905296873d7d9407f6ef0e9fa"
 }

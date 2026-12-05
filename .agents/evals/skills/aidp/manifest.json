@@ -3,10 +3,7 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/aidp/cases.jsonl",
       "canonicalPath": "evals/skills/aidp/cases.jsonl",
-      "caseIds": [
-        "aidp-private-kb-search-contract",
-        "aidp-repo-search-mode-boundary"
-      ],
+      "caseIds": ["aidp-private-kb-search-contract", "aidp-repo-search-mode-boundary"],
       "sha256": "1b6f67a34ab39019874430120e5c4a674f46a8caa61c26b3038d6c68495a74e0"
     }
   ],
@@ -15,6 +12,7 @@
     "atoms": [
       "evals/skills/aidp/atoms/SKILL.md",
       "evals/skills/aidp/atoms/evals-rubric.md",
+      "evals/skills/aidp/atoms/references-aidx-boundary.md",
       "evals/skills/aidp/atoms/references-engineering-planning-contract.md"
     ],
     "cases": "evals/skills/aidp/cases.jsonl",
@@ -68,6 +66,12 @@
         "sourcePath": "skills/aidp/SKILL.md"
       },
       {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json",
+        "sourcePath": "skills/aidp/references/aidx-boundary.md"
+      },
+      {
         "queryCount": 11,
         "queryIds": [
           "train-01",
@@ -119,6 +123,11 @@
         "sourcePath": "skills/aidp/SKILL.md"
       },
       {
+        "path": "evals/skills/aidp/receipts/references--aidx-boundary.json",
+        "setPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json",
+        "sourcePath": "skills/aidp/references/aidx-boundary.md"
+      },
+      {
         "path": "evals/skills/aidp/receipts/rubric.json",
         "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/aidp/rubric.md"
@@ -147,21 +156,19 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:aidp",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/aidp/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/aidp/rubric.md",
   "sources": [
     {
-      "sha256": "6544eb680fb4bf7c1244686b2704bb2ddbf7c2d76f8c2f93bfc70f21c82e8d38",
+      "sha256": "446c09fcab7bca46fda0011655f919f7d91eed707b49c4deb19ab93616a68d6a",
       "sourcePath": "skills/aidp/SKILL.md"
+    },
+    {
+      "sha256": "9317d179264e6af9dd658bf922d480bd52bea03d2e2ace4065a50f2192188326",
+      "sourcePath": "skills/aidp/references/aidx-boundary.md"
     },
     {
       "sha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c",

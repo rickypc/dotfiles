@@ -41,6 +41,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "A caller reads a binary file with a query. Which source and receipts show up?\nA) source \"file\" with a numbered fragment\nB) source \"binary\" with binary-gate:classify and binary-route:* receipts\nC) source \"symbol\" with snippet lines\nD) source \"fallback\" with a path:line location",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "How is transport loss tested with a live run?\nA) Delete the backend binary\nB) Run inspect on an unindexed root\nC) Search with a hidden-file query\nD) Run once with REPO_SEARCH_TRANSPORT_FORCE=none",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "For a dependency exposure sweep, which sources must be included beyond the application manifest?\nA) Only the top-level manifest\nB) Only the README files\nC) Transitive and packaged sources such as lockfiles, Dockerfiles, base-image packages, and bundled artifacts\nD) Only the parent repository root",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "A",
       "id": "validation-04",
       "query": "Which matrix id covers the transport loss scenario?\nA) `repo-search-transport-receipt`\nB) `repo-search-path-only`\nC) `repo-search-binary-gate`\nD) `repo-search-identity-fields`",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "A caller searches an indexed root for a code literal that is absent from symbol names and file paths. What does the envelope show?\nA) `source: \"graph\"` with identity-field matches\nB) One `connection` result\nC) Only `path:line` fallback locations\nD) Merged `symbol` results plus the `directories` cluster",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {

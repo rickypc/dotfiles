@@ -47,46 +47,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-ef232c8543
-    placements:
-      - headingPath: &ref_0
-          - AI Writing Tells Reference
-          - When not to act
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags: []
-    textSha256: ef232c85432468cd83b0165fd0c5e408b45a848d0b74f2a6287aab292f37ffe1
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-5a068ad77a
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags: []
-    textSha256: 5a068ad77a2214606935748c19efbca829b643bab229818f0b0976a572c3ce26
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-a6d6d586ed
-    placements:
-      - headingPath:
-          - AI Writing Tells Reference
-          - Wikipedia field-guide signs worth carrying into general prose review
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags: []
-    textSha256: a6d6d586ed7f60bac7cd0487bfea06d18688358ad56e7bf4b80adc34fd0e31ad
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-1865a35984
     placements:
       - headingPath:
@@ -143,39 +103,97 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-ef232c8543
+    placements:
+      - headingPath: &ref_0
+          - AI Writing Tells Reference
+          - When not to act
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: ef232c85432468cd83b0165fd0c5e408b45a848d0b74f2a6287aab292f37ffe1
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-5a068ad77a
+    placements:
+      - headingPath: *ref_0
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 5a068ad77a2214606935748c19efbca829b643bab229818f0b0976a572c3ce26
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a6d6d586ed
+    placements:
+      - headingPath:
+          - AI Writing Tells Reference
+          - Wikipedia field-guide signs worth carrying into general prose review
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: a6d6d586ed7f60bac7cd0487bfea06d18688358ad56e7bf4b80adc34fd0e31ad
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-c07b260fa2
     placements:
       - headingPath:
           - AI Writing Tells Reference
           - Detector rules (Lynote AI text detector)
     precedence: 0
-    probeIds:
-      - validation-04
-    status: active
+    probeIds: []
+    status: retired
     tags: []
     textSha256: c07b260fa23f148df086b3435363596633b15b2168c1611e5a687cfa33373253
 description: >-
   Rule atoms placed in skills/content-writer/references/ai-writing-tells.md;
   derived from comprehension probe evidence.
 schemaVersion: 1
+sensitivity:
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-01
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-02
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-03
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-04
+  - mutantsFlipped: 0
+    mutantsTried: 2
+    probeId: train-05
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-06
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-07
+  - mutantsFlipped: 0
+    mutantsTried: 2
+    probeId: train-08
 source: skills/content-writer/references/ai-writing-tells.md
 tags:
   - atoms
 title: Atom map for skills/content-writer/references/ai-writing-tells.md
 type: atom-map
 ---
+
 Atoms for `skills/content-writer/references/ai-writing-tells.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-f16066c4be` | AI Writing Tells Reference | 2 |
-| `r-6cef6721a7` | AI Writing Tells Reference > C. Inflation and borrowed authority > 12. Overused AI words | 1 |
-| `r-997ae76bd2` | AI Writing Tells Reference > C. Inflation and borrowed authority > 15. Shallow -ing phrases | 1 |
-| `r-ef232c8543` | AI Writing Tells Reference > When not to act | 1 |
-| `r-5a068ad77a` | AI Writing Tells Reference > When not to act | 1 |
-| `r-a6d6d586ed` | AI Writing Tells Reference > Wikipedia field-guide signs worth carrying into general prose review | 1 |
-| `r-1865a35984` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
-| `r-56692fda77` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
-| `r-f8cb89ae8f` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
-| `r-d324a2ae0e` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
-| `r-c07b260fa2` | AI Writing Tells Reference > Detector rules (Lynote AI text detector) | 1 |
+| Atom           | Placements                                                                                  | Probes |
+| -------------- | ------------------------------------------------------------------------------------------- | ------ |
+| `r-f16066c4be` | AI Writing Tells Reference                                                                  | 2      |
+| `r-6cef6721a7` | AI Writing Tells Reference > C. Inflation and borrowed authority > 12. Overused AI words    | 1      |
+| `r-997ae76bd2` | AI Writing Tells Reference > C. Inflation and borrowed authority > 15. Shallow -ing phrases | 1      |
+| `r-1865a35984` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                       | 1      |
+| `r-56692fda77` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                       | 1      |
+| `r-f8cb89ae8f` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                       | 1      |
+| `r-d324a2ae0e` | AI Writing Tells Reference > Detector rules (Lynote AI text detector)                       | 1      |

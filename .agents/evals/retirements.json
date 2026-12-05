@@ -143,6 +143,434 @@
     {
       "caseId": "atom:r-1403d0251d",
       "reason": "State the precedence as three direct conditions without dropping the closeout rule."
+    },
+    {
+      "caseId": "atom:r-45066ac57e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-7bee1fe30e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-f5531a7b78",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-5e4228439e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-66fedbff94",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-a868f6e992",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-27c45df260",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c9d8539c0b",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-efaf46e17d",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c90b682d69",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-47fe0caca7",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-488b91239e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-d791813b60",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-75825b9d9e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-40be56e6fb",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-81da29eb05",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-b6009ad873",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-79d5f2d40f",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-4d1564fd18",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-7bc55796cd",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-8c633f0b40",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-9b547fcaaa",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-29cc7da99e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-e46466d246",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-b44faec378",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-09f8f5c583",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-96d0711d90",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-e4e2431639",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-b87335ab8b",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-70e3e06f12",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-a4cae260a0",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-ddc7478299",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-cca039de4a",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-bef5f06c47",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-a7b557b77f",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-bb0b988ec6",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-632c39871b",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-701463cc49",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-225531af29",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-4672f0bc3c",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c164b62c82",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-4d4cf1d85d",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-ea4f1ba612",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-0c5e1b2e49",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-57623c55dd",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-5717d0db0e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-883373693a",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-3008ea81af",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-134385c50d",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c90c907d34",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-5c36019ad1",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-733a710a66",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-554c448c26",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-0a2e4a93c3",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-a057b26161",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-5531cfde23",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-850d8d9636",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-70b6b9933e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-ab267f62cf",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-647903bb80",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-f6424f1daf",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-6a532d6562",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-5c082dd3cf",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-66ee85bf04",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-e6d374448d",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-be59d7defa",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-96b074559b",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-d91b307835",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-7fec2d9903",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-ef3a6aaab6",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-e534328736",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-7eda9dcfcb",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-584712e131",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-7198596d06",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-80341af452",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-50ab7c66b7",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-83fe122374",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-3f5d2e24b9",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-cba220f37b",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-7274cd92cc",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-8b6135ff6c",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-9011e53586",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-65b8d1761b",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-2e5315f907",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-957ba5b66f",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-4fdb572b29",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-8d6d46f795",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-2ca1fbccfe",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-db30ef57b7",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c0ad177910",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-6be9dc5c49",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-677bffa60d",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-feedbfd75a",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-22076dc720",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-eb795722f2",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-1e530493d7",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-54376d25cd",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-f0385825a5",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-becaa5c6ab",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-e286f048b8",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c3fe20527e",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-8cfab7ef43",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-626bc01a95",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-c94f49ac49",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-5269f9d8da",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-b4c8db73da",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-2649723680",
+      "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
     }
   ],
   "schemaVersion": 1

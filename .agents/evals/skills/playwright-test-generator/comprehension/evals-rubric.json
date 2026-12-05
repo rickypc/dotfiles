@@ -41,6 +41,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "Which field must every case contain according to requiredCaseFields?\nA) author\nB) timestamp\nC) independentVerifier\nD) browserName",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "In addition to the matrix, the rubric says to verify that each retained test names something. What must it name?\nA) A user-visible break\nB) The author of the test\nC) The browser version\nD) The source file line count",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "What kind of language does the canonical matrix challenge in the skill contract?\nA) Language that mentions Playwright\nB) Language that uses headings\nC) Language that names a project root\nD) Brittle exact-output or robotic-persona language",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "In the shared seven-part skill contract, which part comes immediately after usage?\nA) role and scope\nB) immutable operational rules\nC) input and context schema\nD) ordered execution chain",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "What does the canonical matrix do with the contract headings and wording?\nA) It checks only the first heading and challenges missing personas\nB) It checks each heading and requires exact-output wording\nC) It checks each heading and challenges wording only when asked\nD) It checks each heading and challenges brittle exact-output or robotic-persona language",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

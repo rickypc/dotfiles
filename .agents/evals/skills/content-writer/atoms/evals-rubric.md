@@ -74,52 +74,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-8fcd4d936d
-    placements:
-      - headingPath:
-          - Content Writer Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 8fcd4d936dc1ddd2672d9f48064d2c36e3e40ddc1eaab4bbd8abea4d116cbbb4
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-6bc54f13be
-    placements:
-      - headingPath: &ref_0
-          - Content Writer Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 6bc54f13bea593dc5e1c8e6b16249e669d1ce99cbeac65f2a10f36e1d86f1fd4
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-0a4e4c2943
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 0a4e4c29432ecb01b95f87d87ffaff9cb4f36ce4b89ff1a1a136ad1c7392ae07
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-267c23695b
     placements:
-      - headingPath: &ref_1
+      - headingPath: &ref_0
           - Content Writer Evaluation Rubric
     precedence: 0
     probeIds:
@@ -134,7 +91,7 @@ atoms:
     helpful: 0
     id: r-679461f24e
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-07
@@ -148,7 +105,7 @@ atoms:
     helpful: 0
     id: r-540dd397b2
     placements:
-      - headingPath: &ref_2
+      - headingPath: &ref_1
           - Content Writer Evaluation Rubric
     precedence: 0
     probeIds:
@@ -162,7 +119,7 @@ atoms:
     helpful: 0
     id: r-f2a89d20aa
     placements:
-      - headingPath: *ref_2
+      - headingPath: *ref_1
     precedence: 0
     probeIds:
       - train-08
@@ -170,50 +127,6 @@ atoms:
     tags:
       - rule_meaning
     textSha256: f2a89d20aa46c6ae00360b55e17d5407cb89e67db449d2fc8ceab890ebd1e057
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-d80edd7fb0
-    placements:
-      - headingPath: &ref_3
-          - Content Writer Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: d80edd7fb074b51d1fbf46a3dcf5cae5237ceb888dcdd8bd1b7df117d53afdc4
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-862b8d9a61
-    placements:
-      - headingPath: *ref_3
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 862b8d9a617b0e41c29be2cc9fc47ec7f5c679cec3e4a872f8b4e01b1fa3289c
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-3067ac1c7b
-    placements:
-      - headingPath:
-          - Content Writer Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-01
-      - validation-02
-    status: active
-    tags:
-      - boundary
-      - exception_failure
-      - rule_meaning
-    textSha256: 3067ac1c7b1ca18def64f02e73dc99350fca7e9c429bc3fb22c133386984dd3d
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -228,6 +141,86 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 7d82f2d48d3214f07038abc5dcf71de221a0adf1bd762c7238df50feab6a3f06
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8fcd4d936d
+    placements:
+      - headingPath:
+          - Content Writer Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 8fcd4d936dc1ddd2672d9f48064d2c36e3e40ddc1eaab4bbd8abea4d116cbbb4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-6bc54f13be
+    placements:
+      - headingPath: &ref_2
+          - Content Writer Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 6bc54f13bea593dc5e1c8e6b16249e669d1ce99cbeac65f2a10f36e1d86f1fd4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0a4e4c2943
+    placements:
+      - headingPath: *ref_2
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 0a4e4c29432ecb01b95f87d87ffaff9cb4f36ce4b89ff1a1a136ad1c7392ae07
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-d80edd7fb0
+    placements:
+      - headingPath: &ref_3
+          - Content Writer Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: d80edd7fb074b51d1fbf46a3dcf5cae5237ceb888dcdd8bd1b7df117d53afdc4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-862b8d9a61
+    placements:
+      - headingPath: *ref_3
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 862b8d9a617b0e41c29be2cc9fc47ec7f5c679cec3e4a872f8b4e01b1fa3289c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-3067ac1c7b
+    placements:
+      - headingPath:
+          - Content Writer Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - exception_failure
+      - rule_meaning
+    textSha256: 3067ac1c7b1ca18def64f02e73dc99350fca7e9c429bc3fb22c133386984dd3d
 description: >-
   Rule atoms placed in evals/skills/content-writer/rubric.md; derived from
   comprehension probe evidence.
@@ -254,7 +247,7 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-07
-  - mutantsFlipped: 0
+  - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-08
 source: evals/skills/content-writer/rubric.md
@@ -263,23 +256,18 @@ tags:
 title: Atom map for evals/skills/content-writer/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/content-writer/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-8fcd4d936d` | Content Writer Evaluation Rubric | 1 |
-| `r-6bc54f13be` | Content Writer Evaluation Rubric | 1 |
-| `r-0a4e4c2943` | Content Writer Evaluation Rubric | 1 |
-| `r-267c23695b` | Content Writer Evaluation Rubric | 1 |
-| `r-679461f24e` | Content Writer Evaluation Rubric | 1 |
-| `r-540dd397b2` | Content Writer Evaluation Rubric | 1 |
-| `r-f2a89d20aa` | Content Writer Evaluation Rubric | 1 |
-| `r-d80edd7fb0` | Content Writer Evaluation Rubric | 1 |
-| `r-862b8d9a61` | Content Writer Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | Content Writer Evaluation Rubric | 2 |
-| `r-7d82f2d48d` | Content Writer Evaluation Rubric | 1 |
+| Atom           | Placements                       | Probes |
+| -------------- | -------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                      | 1      |
+| `r-b17f9d3052` | frontmatter                      | 2      |
+| `r-c23b61a13a` | frontmatter                      | 1      |
+| `r-f74dc9a964` | frontmatter                      | 1      |
+| `r-ef9c34b4b5` | frontmatter                      | 1      |
+| `r-267c23695b` | Content Writer Evaluation Rubric | 1      |
+| `r-679461f24e` | Content Writer Evaluation Rubric | 1      |
+| `r-540dd397b2` | Content Writer Evaluation Rubric | 1      |
+| `r-f2a89d20aa` | Content Writer Evaluation Rubric | 1      |
+| `r-7d82f2d48d` | Content Writer Evaluation Rubric | 1      |

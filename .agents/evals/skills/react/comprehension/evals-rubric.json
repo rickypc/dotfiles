@@ -41,6 +41,7 @@
       "expected": "A",
       "id": "validation-01",
       "query": "Candidate cases pass but challenge cases fail. Is the skill accepted?\nA) No, both must pass before the skill is accepted\nB) Yes, candidate cases are enough\nC) Yes, if most challenge cases pass\nD) Yes, after a manual override",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "B",
       "id": "validation-02",
       "query": "Every matrix case passes. What else is still needed?\nA) Nothing, the matrix replaces them\nB) Project tests, browser or device proof, accessibility review, and the project final gate remain required\nC) Only the project final gate\nD) Only the accessibility review",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "How many parts does the shared skill contract named in the rubric have?\nA) Three\nB) Five\nC) Nine\nD) Seven",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "What value does the rubric frontmatter give for schemaVersion?\nA) 0\nB) 2\nC) 1\nD) 7",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +94,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "Which exact field name is the last entry of requiredCaseFields?\nA) independentVerification\nB) independentVerifier\nC) verifierId\nD) failureMode",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

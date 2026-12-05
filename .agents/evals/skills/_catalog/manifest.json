@@ -65,9 +65,7 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill-catalog",
-  "requiredLanes": [
-    "activation"
-  ],
+  "requiredLanes": ["activation"],
   "schemaVersion": 2,
   "scope": "evals/skills/_catalog/",
   "sources": [

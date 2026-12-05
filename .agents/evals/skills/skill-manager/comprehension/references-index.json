@@ -27,6 +27,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "An agent needs the Agent Skills specification, description optimization, eval design, and script interfaces. Which reference covers them?\nA) skill-lifecycle.md\nB) train-protocol.md\nC) agent-skills-guidance.md\nD) skill-template.md",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -34,6 +35,7 @@
       "expected": "B",
       "id": "validation-02",
       "query": "An agent wants the evaluation-surface rules and independent evidence expectations. Where does the map send it?\nA) skill-lifecycle.md\nB) ../evals/rubric.md\nC) train-protocol.md\nD) ../evals/cases.jsonl",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -62,6 +64,7 @@
       "expected": "B",
       "id": "validation-03",
       "query": "An agent needs eval design guidance and also the evaluation-surface rules with independent evidence expectations. Which pair of entries does the map point to?\nA) skill-lifecycle.md and ../evals/rubric.md\nB) agent-skills-guidance.md and ../evals/rubric.md\nC) agent-skills-guidance.md and skill-template.md\nD) train-protocol.md and ../evals/rubric.md",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +72,7 @@
       "expected": "D",
       "id": "validation-04",
       "query": "How many entries does the reference map list in total, counting the entry outside the references folder?\nA) 3\nB) 4\nC) 6\nD) 5",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

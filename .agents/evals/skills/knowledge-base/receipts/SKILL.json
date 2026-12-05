@@ -14,6 +14,7 @@
       "train-11",
       "train-12",
       "train-13",
+      "train-14",
       "train-15",
       "train-16",
       "train-17",
@@ -28,11 +29,15 @@
       "train-26",
       "train-27"
     ],
-    "validationPassed": 14
+    "validationPassed": 0
   },
-  "decision": "swap",
+  "counterfactual": {
+    "probes": 3,
+    "seed": 1183768487
+  },
+  "decision": "perfect",
   "document": "skills/knowledge-base/SKILL.md",
-  "documentSha256": "43d7e22378f901b9f60a6d0953c8f74fbd6f6feea480deb1840f5df118c1d22f",
+  "documentSha256": "79b08d099a1a8e493de422f8cd78366d0d44a94dc235cf7034714bbca48884fe",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -40,7 +45,7 @@
     "readerVersion": "reader-v11"
   },
   "measurement": {
-    "trainFailed": ["train-16"],
+    "trainFailed": [],
     "trainPassed": [
       "train-01",
       "train-02",
@@ -57,6 +62,7 @@
       "train-13",
       "train-14",
       "train-15",
+      "train-16",
       "train-17",
       "train-18",
       "train-19",
@@ -69,12 +75,12 @@
       "train-26",
       "train-27"
     ],
-    "validationPassed": 14,
-    "validationTotal": 14
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "Accept the one-for-one non-core trade: train-14 gained, train-16 lost, and all 14 held-out validation probes passed.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "74a62960c637cbe5bfa84ff0746ce9dbb3b5d9a9c1b31d22e082023f8bb03e39",
+  "selfSha256": "8bdd674e233f72735751ee00329154b88697150d9878926d0251fb88db07775b",
   "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
-  "setSha256": "9cf48215bf6ed2bf7cdab24fcc81376d9ffe0badbbc947648b5195e0e4ce6466"
+  "setSha256": "8580217f3d9faac4ae87659373959d08617587dd7673b1d60b09a3e9571a4053"
 }

@@ -32,7 +32,8 @@
       "evals/skills/aidx/atoms/SKILL.md",
       "evals/skills/aidx/atoms/evals-rubric.md",
       "evals/skills/aidx/atoms/references-engineering-execution-contract.md",
-      "evals/skills/aidx/atoms/references-execution-contract.md"
+      "evals/skills/aidx/atoms/references-execution-contract.md",
+      "evals/skills/aidx/atoms/references-repair-and-recovery.md"
     ],
     "cases": "evals/skills/aidx/cases.jsonl",
     "comprehension": [
@@ -87,6 +88,12 @@
         ],
         "setPath": "evals/skills/aidx/comprehension/SKILL.json",
         "sourcePath": "skills/aidx/SKILL.md"
+      },
+      {
+        "queryCount": 3,
+        "queryIds": ["train-01", "train-02", "train-03"],
+        "setPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
+        "sourcePath": "skills/aidx/references/repair-and-recovery.md"
       },
       {
         "queryCount": 13,
@@ -164,6 +171,11 @@
         "sourcePath": "skills/aidx/SKILL.md"
       },
       {
+        "path": "evals/skills/aidx/receipts/references--repair-and-recovery.json",
+        "setPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
+        "sourcePath": "skills/aidx/references/repair-and-recovery.md"
+      },
+      {
         "path": "evals/skills/aidx/receipts/rubric.json",
         "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/aidx/rubric.md"
@@ -197,21 +209,19 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:aidx",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/aidx/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/aidx/rubric.md",
   "sources": [
     {
-      "sha256": "288aaf701fd3c2274df5b2f5afca6cc188f98f4702904a0eaaebfae70b32dd3f",
+      "sha256": "2973109bc3c6788284a4697d9001512aea532aa43ddcec149e0747a788d7964f",
       "sourcePath": "skills/aidx/SKILL.md"
+    },
+    {
+      "sha256": "a92b3d8a2651d169be60cbd56e71243b06750b761487d701e12ee69e9ec280e7",
+      "sourcePath": "skills/aidx/references/repair-and-recovery.md"
     },
     {
       "sha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d",

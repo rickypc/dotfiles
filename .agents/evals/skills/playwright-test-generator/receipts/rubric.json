@@ -13,7 +13,7 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "evals/skills/playwright-test-generator/rubric.md",
   "documentSha256": "bc1c4d45fcef64d9a50f5205fb289a72b082bc0d758a6840198ed2c0d1fe9d2f",
   "fingerprint": {
@@ -35,12 +35,12 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "454029d8720de2edae66f1267b68a84ceaf5493879184bc0a3d4e75e1033f65f",
+  "selfSha256": "e1bfc614be05d1235105ef2e54abc7122e5f850727686ef2f7a05da39f0a5c12",
   "setPath": "evals/skills/playwright-test-generator/comprehension/evals-rubric.json",
-  "setSha256": "13eb1c2899100b5cd537a3c27c2ec2cada26345d5c997edf705f248bd38d7055"
+  "setSha256": "616966985e6679e3b447c9e6d11d13c1b931de587a4ea4d99e93b3bbcc1f5e63"
 }

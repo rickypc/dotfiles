@@ -62,6 +62,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "Which imported modules should be registered with mock.module() according to the rule?\nA) Only the modules that touch the network\nB) Every imported module other than the SUT\nC) Every imported module including the SUT\nD) Only built-in modules",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +70,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "A test only needs to reset call history on a mock. Which method does the document prefer?\nA) mockClear()\nB) mockReset()\nC) mock.restore()\nD) mockRestore()",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +78,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "A timeout test needs to be fast. What delay does the document suggest for it?\nA) 1000ms\nB) 100ms\nC) 1ms, then advance the fake timers\nD) No delay and a real clock",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "D",
       "id": "validation-04",
       "query": "Which of these is listed as an anti-pattern for built-in module mocks?\nA) Preserving unrelated exports\nB) Running the full suite in more than one order\nC) Using the real platform value\nD) Registering a narrow top-level built-in mock",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +122,7 @@
       "expected": "C",
       "id": "validation-05",
       "query": "Which source does the document say stub types should be defined from?\nA) The test runner inferred types\nB) An as any cast with a comment\nC) The SUT's exported function types\nD) The return value of the first mock call",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +130,7 @@
       "expected": "A",
       "id": "validation-06",
       "query": "Where does the document say slow integration tests should be kept?\nA) Separate from fast unit tests, in different test files or directories\nB) In the same file, run last with longer timeouts\nC) In the same file, guarded by test.each\nD) Mocked at module boundary with real timers",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

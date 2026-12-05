@@ -412,7 +412,7 @@
     ],
     "validationPassed": 293
   },
-  "catalogManifestSha256": "acb8684b87774c54959dd0896be6df8e0e06af52c94d99ce4b976174707ada57",
+  "catalogManifestSha256": "d56e3aeff79350092564abbc8d0e64e916eb149413aa2dfb81e60ff78ac3c04f",
   "decision": "allowed-equal",
   "document": "skills/*/SKILL.md",
   "documentSha256": "85048b983076754f21587d91e9c1e127a8c8760365a0225011b878d9924fb2fc",
@@ -897,11 +897,11 @@
     "validationPassed": 293,
     "validationTotal": 335
   },
-  "reason": "Reader routing failures on correct descriptions; no description was weakened.",
-  "runId": "activation-20261204083323902-1",
-  "runReferenceSha256": "83755c7fc393bc5c3a5459300d7c900974e8eaf6b6899c95dcfb545190005395",
+  "reason": "catalog activation repeat; descriptions text unchanged",
+  "runId": "activation-20261205145749864-1",
+  "runReferenceSha256": "7727186ea541de9bed92c55e42b3e2ff3d2eca0a1d9f04ceaa904c424be636dc",
   "schema": 1,
-  "selfSha256": "452fd86dd7130a2dcbe5443d14b4f95fac482f16407c0181803f200e9877a549",
+  "selfSha256": "705ea683664cfc7af99cdcdce1917e0b4b191b6ddb382755a7aca25ea4bfff18",
   "setPath": "evals/skills/*/trigger-queries.json",
   "setSha256": "9eecec2aa8b4463bdee8910c2eeec0d29b5b74ac1ae2e10dd8f3dd0667123a53"
 }

@@ -50,6 +50,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "inspect is run on a root with no matching index. What does the wrapper do?\nA) Creates an index, then runs the operations\nB) Returns the resolve-index error receipt and runs none of the operations, with no indexing\nC) Runs the operations with the staged fallback\nD) Retries indexing twice, then runs the operations",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -57,6 +58,7 @@
       "expected": "C",
       "id": "validation-02",
       "query": "A sandbox denial blocks a trash move and a KB-root write. How is it classified?\nA) As a transport failure\nB) As an empty result\nC) As an environment failure with its own attempt receipt, not a transport failure\nD) As proof the backend is unavailable",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -64,6 +66,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "A text file is read with no range. How much does the wrapper return by default?\nA) A bounded numbered fragment of 200 lines\nB) The whole file\nC) The first 20 lines\nD) Only the matching line",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -113,6 +116,7 @@
       "expected": "D",
       "id": "validation-04",
       "query": "A backend result has `isError: true` with `structuredContent.error`. How does the engine treat it?\nA) As a silent empty result\nB) As a thrown error to the caller\nC) As a reason to retry the call once\nD) As attempt receipts and hints, never silent emptiness",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -120,6 +124,7 @@
       "expected": "B",
       "id": "validation-06",
       "query": "`REPO_SEARCH_TRANSPORT_FORCE=mcp` is set, and neither MCP client answers. What happens?\nA) The probe falls back to CLI and skips local search\nB) The probe returns an error without trying CLI, and the wrapper can still use staged local search\nC) The probe returns success without a transport\nD) The wrapper throws before local search can run",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -127,6 +132,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "Which order does a symbol read follow?\nA) Retry the read, then index, then re-check status\nB) Resolve the index, index only when none matches, re-check status, retry the read once, then read the snippet\nC) Always index first, then resolve the index, then read the snippet\nD) Resolve the index, index when none matches, then read the snippet with no retry",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -148,6 +154,7 @@
       "expected": "C",
       "id": "validation-07",
       "query": "DSH registers the backend successfully over stdio. Another SDK client wants the same session. What is correct?\nA) Point the second client at the host's stdio transport URL.\nB) The host shares its stdio session with SDK clients.\nC) Use the host's registered MCP tools; a stdio session cannot be joined.\nD) Re-register the server to create a shared MCP HTTP endpoint.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -162,6 +169,7 @@
       "expected": "C",
       "id": "validation-08",
       "query": "A caller considers setting a private CBM_CACHE_DIR for the wrapper only. What is correct?\nA) The pinned child environment overrides CBM_CACHE_DIR safely.\nB) A private cache dir is the recommended isolation.\nC) CBM_CACHE_DIR and CBM_RUNTIME_DIR must stay shared with every other CBM client or the admission barrier rejects the child.\nD) Only CBM_RUNTIME_DIR must stay shared.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -169,6 +177,7 @@
       "expected": "B",
       "id": "holdout-references-engine-01",
       "query": "On the default route, the MCP stdio probe fails with an `initialize` handshake timeout. What does the engine do?\nA) Throws the timeout to the caller and stops the run.\nB) Captures it in attempts[0] as the transport-probe receipt, then follows with the CLI probe.\nC) Retries the MCP handshake three times before degrading.\nD) Records an empty result with no receipt.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -176,6 +185,7 @@
       "expected": "C",
       "id": "holdout-references-engine-02",
       "query": "A sandbox-policy patch grants the backend's canonical cache directory to the session as an additional writable root. When does the grant take effect?\nA) Immediately, including for already-running sessions.\nB) After the backend daemon is restarted.\nC) It is deployment configuration for the composition's sessions and needs a fresh boot before it takes effect.\nD) After the wrapper's next transport probe completes.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

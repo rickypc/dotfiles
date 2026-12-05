@@ -1,0 +1,117 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Otherwise restore the baseline snapshot. Never hand-edit the ledger or a snapshot.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "A training edit's `train measure` result is `blocked`. What happens to the edit and the ledger?\nA) Keep the edit and fix the ledger by hand\nB) Keep the edit and lower the query threshold\nC) Restore the baseline snapshot; never hand-edit the ledger or a snapshot\nD) Keep the edit if validation rose",
+      "split": "train"
+    },
+    {
+      "evidence": "Only fresh child agents given the blind bundle answer router prompts; the editing agent never answers them.",
+      "expected": "D",
+      "id": "train-02",
+      "query": "Who may answer router prompts during blind training measurement?\nA) The editing agent, after hiding the labels\nB) Any agent that has read the skill\nC) The user\nD) Only fresh child agents given the blind bundle",
+      "split": "train"
+    },
+    {
+      "evidence": "A file directly at the agents root or project root needs a set only when its name begins with `AGENTS`, `CLAUDE`, or `GEMINI`.",
+      "expected": "A",
+      "id": "train-03",
+      "query": "The agents root holds GEMINI.md, README.md, and package.json. A skill package holds references/index.md. Which of these files need a comprehension set?\nA) GEMINI.md and references/index.md only.\nB) GEMINI.md only.\nC) All four files.\nD) references/index.md and README.md only.",
+      "split": "train"
+    },
+    {
+      "evidence": "Training never makes a skill worse. Record a baseline before editing; keep an edit only when the `train measure` gate returns `accepted`: deterministic checks pass, the frozen query set is unchanged, no query that passed at baseline fails, and at least one query newly passes on every run.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "An agent wants to keep a training edit. Which condition does the source require?\nA) The edit's average score is higher.\nB) The train measure gate returns accepted: deterministic checks pass, the frozen query set is unchanged, no baseline-passing query fails, and at least one query newly passes on every run.\nC) At least one validation answer changes.\nD) A reviewer approves the edit without measurement.",
+      "split": "train"
+    },
+    {
+      "evidence": "When the baseline already passes every query, append harder near-miss queries, ratchet, and record a new baseline; do not declare the skill optimal.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "The recorded baseline already passes every query. What does the source require before recording a new baseline?\nA) Edit an existing query to make it harder.\nB) Append harder near-miss queries, ratchet, and record a new baseline.\nC) Lower the pass threshold.\nD) Reuse the same set and overwrite the baseline.",
+      "split": "train"
+    },
+    {
+      "evidence": "A file directly at the agents root or project root needs a set only when its name begins with `AGENTS`, `CLAUDE`, or `GEMINI`.",
+      "expected": "A",
+      "id": "train-06",
+      "query": "A review finds `CLAUDE.override.md`, `README.md`, and `package.json` at the agents root, plus `references/setup.md` inside a skill package. Which files need comprehension sets?\nA) `CLAUDE.override.md` and `references/setup.md` only.\nB) All four files.\nC) `CLAUDE.override.md` and `README.md` only.\nD) `references/setup.md` and `package.json` only.",
+      "split": "train"
+    },
+    {
+      "evidence": "  Before GREEN, scan the complete candidate snapshot produced by `propose`, not the live baseline\n  file or only the changed atom. If the candidate has no saved path, pass all of its text to\n  `bun <agents-root>/scripts/prose-cues.ts scan -`. Read each marker with the surrounding rule and\n  nearby steps. Revise only where context shows padding, repetition, vagueness, or an unsupported\n  claim; keep evidence, quotations, command contracts, scope, exceptions, technical precision,\n  uncertainty, register, and useful voice. A hit does not imply authorship or alter the score;\n  frozen probes and the owner gate decide acceptance.",
+      "expected": "B",
+      "id": "train-07",
+      "query": "A policy candidate is still unsaved and includes a necessary quotation and command. The scanner reports a cue in that passage. What is the correct review?\nA) Scan only that paragraph, remove the quotation, and require zero hits.\nB) Send the complete candidate to `scan -`, review the cue in context, preserve the needed quotation and command, and judge the candidate with its frozen checks and owner gate.\nC) Treat the hit as an authorship detector and reject the candidate.\nD) Skip the scan and use the hit count from the prior draft.",
+      "split": "train"
+    },
+    {
+      "evidence": "  Before GREEN, scan the complete candidate snapshot produced by `propose`, not the live baseline\n  file or only the changed atom. If the candidate has no saved path, pass all of its text to\n  `bun <agents-root>/scripts/prose-cues.ts scan -`.",
+      "expected": "A",
+      "id": "train-08",
+      "query": "`propose` produced candidate C, while the on-disk instruction is still baseline B and only one atom changed. Which text should receive the advisory prose-cue scan before `check`?\nA) The complete candidate C, using stdin if it has no saved path.\nB) The on-disk baseline B.\nC) Only the changed atom.\nD) No scan; `check` performs it automatically.",
+      "split": "train"
+    },
+    {
+      "evidence": "A Markdown file inside a skill package, at any depth, needs a comprehension set.",
+      "expected": "A",
+      "id": "train-09",
+      "query": "A skill package contains `skills/demo/README.md` and `skills/demo/references/index.md`. The agents root contains `README.md`, `package.json`, and `CLAUDE.override.md`. Which files need comprehension sets?\nA) Both package Markdown files and `CLAUDE.override.md` only.\nB) Both README files and `package.json` only.\nC) `skills/demo/references/index.md` and the root `README.md` only.\nD) All five files.",
+      "split": "train"
+    },
+    {
+      "evidence": "A Markdown file inside a skill package, at any depth, needs a comprehension set. Examples: `skills/demo/README.md`, `skills/demo/references/index.md` (`references/index.md`), and `skills/demo/references/setup.md` (`references/setup.md`).",
+      "expected": "A",
+      "id": "train-10",
+      "query": "A skill package has a nested Markdown file at skills/demo/references/setup.md. Does it need a comprehension set?\nA) Yes, every Markdown file below the package directory qualifies at any depth.\nB) No, only SKILL.md files qualify.\nC) No, references files are excluded.\nD) Only if another file links to it.",
+      "split": "train"
+    },
+    {
+      "evidence": "A file directly at the agents root or project root needs a set only when its name begins with `AGENTS`, `CLAUDE`, or `GEMINI`. Dotted names such as `GEMINI.md` and `CLAUDE.override.md` qualify.",
+      "expected": "B",
+      "id": "train-11",
+      "query": "The agents root contains `CLAUDE.override.md`, `README.md`, and `package.json`. Which files need a comprehension set?\nA) All three.\nB) `CLAUDE.override.md` only.\nC) `README.md` and `package.json` only.\nD) None of them.",
+      "split": "train"
+    },
+    {
+      "evidence": "Every other file needs none, including root `README.md` and `package.json`.",
+      "expected": "A",
+      "id": "train-12",
+      "query": "The agents root contains `README.md`; a skill package contains `references/index.md`. Which file needs a comprehension set?\nA) `references/index.md` only.\nB) Both files.\nC) `README.md` only.\nD) Neither file.",
+      "split": "train"
+    },
+    {
+      "evidence": "A root file does not inherit package scope because a review lists it beside a package file.",
+      "expected": "B",
+      "id": "train-13",
+      "query": "A review lists `/agents-root/README.md` beside `skills/demo/references/setup.md`. Does the root file inherit the package file's comprehension scope?\nA) Yes; every listed Markdown file inherits the package scope.\nB) No; classify each file by its path. The root README is excluded, and the package Markdown file qualifies.\nC) Only if the README links to `setup.md`.\nD) The package file is excluded because it is not named `SKILL.md`.",
+      "split": "train"
+    },
+    {
+      "evidence": "A nested file outside a skill package, such as `docs/CLAUDE.local.md`, does not qualify under the root rule.",
+      "expected": "C",
+      "id": "train-14",
+      "query": "The project root has `GEMINI.override.md`, while `docs/CLAUDE.local.md` is nested outside every skill package. Which file qualifies for a comprehension set?\nA) Both files, because both names begin with listed prefixes.\nB) Only `docs/CLAUDE.local.md`, because its name begins with a listed prefix.\nC) Only the directly rooted `GEMINI.override.md`.\nD) Neither file; dotted names never qualify.",
+      "split": "train"
+    },
+    {
+      "evidence": "A nested file outside a skill package, such as `docs/CLAUDE.local.md`, does not qualify under the root rule.",
+      "expected": "A",
+      "id": "train-15",
+      "query": "A review contains `skills/demo/docs/guide.md`, `skills/demo/assets/config.json`, agents-root `AGENTS.local.md`, agents-root `README.md`, and `docs/CLAUDE.local.md` outside every skill package. Which files need comprehension sets?\nA) `skills/demo/docs/guide.md` and `AGENTS.local.md` only.\nB) `skills/demo/docs/guide.md`, `config.json`, and `AGENTS.local.md`.\nC) `skills/demo/docs/guide.md`, `README.md`, and `docs/CLAUDE.local.md`.\nD) All five files.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-training-rules",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/training-rules.md"
+}

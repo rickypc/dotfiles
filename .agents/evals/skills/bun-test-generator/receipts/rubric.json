@@ -13,7 +13,7 @@
     ],
     "validationPassed": 6
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "evals/skills/bun-test-generator/rubric.md",
   "documentSha256": "415a71ca8791c8cd9fb8abf68cd0a58981401322878bbd0029990540358c01a9",
   "fingerprint": {
@@ -35,12 +35,12 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 6,
-    "validationTotal": 6
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "9036b3b19e43acdbeb93ee528566f856326b319bf613ef2397c7138c0871bb16",
+  "selfSha256": "7e08783630753f3b38e13be9195ddb65ecad35338b83c4112e550820817ccca6",
   "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
-  "setSha256": "e5cfbf3d39dbf7df2cf8a4ceb7def030e22b8498753796b4dc1cb9cc032e81e5"
+  "setSha256": "1692af742283e764f0465e6bfa13d3bf4db6a13180bc61211ded78683fe83de3"
 }

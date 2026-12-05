@@ -8,11 +8,12 @@
       "train-05",
       "train-06",
       "train-07",
+      "train-08",
       "train-09"
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "evals/skills/knowledge-base/rubric.md",
   "documentSha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c",
   "fingerprint": {
@@ -34,12 +35,12 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "d1499c24f7262a9391f0a9ee66c0de21f85b67b82815ccb27f11dda5cba123a4",
+  "selfSha256": "d501b08d81f30e062c8fccde4d8c44c1cabfeafc46b83377f3f657d4a82e061d",
   "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
-  "setSha256": "7ee39923dcf6376c0dba9dfe9d102fb5ff36eecba60445e4020408fca43efb38"
+  "setSha256": "58c2659de37dd52ee14a71d5062c1a296046b34315a834c72489c24ddba5ab35"
 }

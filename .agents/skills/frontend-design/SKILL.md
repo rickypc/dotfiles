@@ -107,6 +107,8 @@ brief and context -> design direction -> state/accessibility definition
                   -> critique -> user approval -> implementation handoff
 ```
 
+State/accessibility definition comes before critique; approval comes after critique.
+
 1. **Intake:** Classify the target as existing rendered UI, a new target in an existing codebase, or
    new UI without a codebase. For existing UI, inspect the actual render branch and current states.
    For a new target, inspect a representative sibling, shared shell, and reusable patterns. For a

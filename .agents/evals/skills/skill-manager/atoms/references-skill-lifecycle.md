@@ -19,21 +19,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-3f5992a742
-    placements:
-      - headingPath:
-          - Skill lifecycle method
-          - 2. Inspect the package and consumers
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 3f5992a74250350dbea7043fb4e94c02ffcf79ef47c9ef425d9c24e8ab235201
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-cdb868580c
     placements:
       - headingPath:
@@ -128,7 +113,7 @@ atoms:
     helpful: 0
     id: r-26f07de31e
     placements:
-      - headingPath: &ref_1
+      - headingPath:
           - Skill lifecycle method
           - 5. Freeze quality before judging the candidate
     precedence: 0
@@ -140,21 +125,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 26f07de31eb4cc39bc64f658d8fd15c9e63b8c2e894f68fb7729f4b26a87e876
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-60df3c6ee5
-    placements:
-      - headingPath: *ref_1
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - exception_failure
-      - precedence_order
-      - rule_meaning
-    textSha256: 60df3c6ee5abb141532e4b3c0624420505e0471961a8d8b06f116825e8f8668f
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -177,7 +147,7 @@ atoms:
     helpful: 0
     id: r-2df987c9b5
     placements:
-      - headingPath: &ref_2
+      - headingPath:
           - Skill lifecycle method
           - 5. Freeze quality before judging the candidate
     precedence: 0
@@ -188,35 +158,6 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 2df987c9b52966855a0e15d85f123f6f1b06d7459e3109e1c41f1d532fd653da
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-49dc72dfb2
-    placements:
-      - headingPath: *ref_2
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - combined_pressure
-      - rule_meaning
-    textSha256: 49dc72dfb234107dd71be676e617037a29366f91c9a2def8989bf25094f45d09
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-dbb8242e53
-    placements:
-      - headingPath:
-          - Skill lifecycle method
-          - 6. Validate and forward-test
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: dbb8242e536b5acd69fc69463308839f530a62c97ea79d024426bca5d8df8cbc
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -271,15 +212,73 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-3f5992a742
+    placements:
+      - headingPath:
+          - Skill lifecycle method
+          - 2. Inspect the package and consumers
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 3f5992a74250350dbea7043fb4e94c02ffcf79ef47c9ef425d9c24e8ab235201
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-60df3c6ee5
+    placements:
+      - headingPath:
+          - Skill lifecycle method
+          - 5. Freeze quality before judging the candidate
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - exception_failure
+      - precedence_order
+      - rule_meaning
+    textSha256: 60df3c6ee5abb141532e4b3c0624420505e0471961a8d8b06f116825e8f8668f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-49dc72dfb2
+    placements:
+      - headingPath:
+          - Skill lifecycle method
+          - 5. Freeze quality before judging the candidate
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - rule_meaning
+    textSha256: 49dc72dfb234107dd71be676e617037a29366f91c9a2def8989bf25094f45d09
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-dbb8242e53
+    placements:
+      - headingPath:
+          - Skill lifecycle method
+          - 6. Validate and forward-test
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: dbb8242e536b5acd69fc69463308839f530a62c97ea79d024426bca5d8df8cbc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-f1366932e9
     placements:
       - headingPath:
           - Skill lifecycle method
           - 6. Validate and forward-test
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - exception_failure
@@ -294,9 +293,8 @@ atoms:
           - Skill lifecycle method
           - 7. Close out
     precedence: 0
-    probeIds:
-      - validation-04
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - rule_meaning
@@ -309,11 +307,17 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-04
+  - mutantsFlipped: 1
+    mutantsTried: 1
+    probeId: train-05
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-07
   - mutantsFlipped: 1
     mutantsTried: 1
+    probeId: train-08
+  - mutantsFlipped: 2
+    mutantsTried: 2
     probeId: train-09
   - mutantsFlipped: 0
     mutantsTried: 1
@@ -321,41 +325,27 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-11
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-04
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-06
 source: skills/skill-manager/references/skill-lifecycle.md
 tags:
   - atoms
 title: Atom map for skills/skill-manager/references/skill-lifecycle.md
 type: atom-map
 ---
+
 Atoms for `skills/skill-manager/references/skill-lifecycle.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-86301ce48c` | Skill lifecycle method > 1. Understand the request | 1 |
-| `r-3f5992a742` | Skill lifecycle method > 2. Inspect the package and consumers | 1 |
-| `r-cdb868580c` | Skill lifecycle method > 3. Define the smallest reusable package | 1 |
-| `r-6efed64dca` | Skill lifecycle method > 3. Define the smallest reusable package | 1 |
-| `r-d60aa6250e` | Skill lifecycle method > 3. Define the smallest reusable package | 1 |
-| `r-1d16c4297b` | Skill lifecycle method > 4. Create or update | 1 |
-| `r-df605d2e24` | Skill lifecycle method > 4. Create or update | 1 |
-| `r-c3ba84e7e5` | Skill lifecycle method > 4. Create or update | 1 |
-| `r-26f07de31e` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
-| `r-60df3c6ee5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
-| `r-2e01c56039` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
-| `r-2df987c9b5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
-| `r-49dc72dfb2` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1 |
-| `r-dbb8242e53` | Skill lifecycle method > 6. Validate and forward-test | 1 |
-| `r-6214a9d6d6` | Skill lifecycle method > 6. Validate and forward-test | 1 |
-| `r-d6cd55ff85` | Skill lifecycle method > 6. Validate and forward-test | 1 |
-| `r-4a08e5b265` | Skill lifecycle method > 6. Validate and forward-test | 1 |
-| `r-f1366932e9` | Skill lifecycle method > 6. Validate and forward-test | 1 |
-| `r-7b47395b5f` | Skill lifecycle method > 7. Close out | 1 |
+| Atom           | Placements                                                              | Probes |
+| -------------- | ----------------------------------------------------------------------- | ------ |
+| `r-86301ce48c` | Skill lifecycle method > 1. Understand the request                      | 1      |
+| `r-cdb868580c` | Skill lifecycle method > 3. Define the smallest reusable package        | 1      |
+| `r-6efed64dca` | Skill lifecycle method > 3. Define the smallest reusable package        | 1      |
+| `r-d60aa6250e` | Skill lifecycle method > 3. Define the smallest reusable package        | 1      |
+| `r-1d16c4297b` | Skill lifecycle method > 4. Create or update                            | 1      |
+| `r-df605d2e24` | Skill lifecycle method > 4. Create or update                            | 1      |
+| `r-c3ba84e7e5` | Skill lifecycle method > 4. Create or update                            | 1      |
+| `r-26f07de31e` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
+| `r-2e01c56039` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
+| `r-2df987c9b5` | Skill lifecycle method > 5. Freeze quality before judging the candidate | 1      |
+| `r-6214a9d6d6` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
+| `r-d6cd55ff85` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |
+| `r-4a08e5b265` | Skill lifecycle method > 6. Validate and forward-test                   | 1      |

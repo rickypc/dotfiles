@@ -8,7 +8,19 @@ import {
   parseTriggerQuerySet,
   type TriggerQuerySet,
 } from '../../utils/quality-engine/train/index.js';
-import { isNoAdapterFailure } from '../weak-reader/index.js';
+import type { BatchOutcome } from '../objective-reader/batch.js';
+import { isNoAdapterFailure } from '../objective-reader/index.js';
+import {
+  answersOf,
+  applyCounterfactual,
+  type CounterfactualPlan,
+  type CounterfactualResult,
+  counterfactualBundle,
+  evidencesOf,
+  planCounterfactual,
+  resultOf,
+  scoreCounterfactual,
+} from './counterfactual.js';
 import {
   type Intent,
   type IntentResult,
@@ -17,13 +29,17 @@ import {
   MAX_INTENTS,
   scoreIntents,
 } from './intent.js';
+import { RATCHET_FILE } from './tokens.js';
 
 export interface BatchCandidateResult {
+  readonly counterfactual?: CounterfactualResult;
   readonly failures: readonly BatchFailure[];
   readonly id: string;
   readonly intents: readonly IntentResult[];
   readonly measurement: BatchMeasurement;
   readonly passed: Readonly<Record<string, boolean>>;
+  // Set when the reader's preflight rejected the candidate; nothing else in the result is measured.
+  readonly rejected?: readonly { readonly check: string; readonly reason: string }[];
   readonly sourceSha256: string;
 }
 
@@ -31,6 +47,7 @@ export interface BatchDeps {
   readonly agentsRoot: string;
   readonly executor: CommandExecutor;
   readonly makeTempDir: () => Promise<string>;
+  readonly now?: () => Date;
   readonly readText: (file: string) => Promise<string | undefined>;
   readonly sha256: (text: string) => string;
   readonly toolsRoot: string;
@@ -84,8 +101,11 @@ export interface BatchTarget {
 }
 
 interface LoadedTarget {
+  readonly counterfactual?: { readonly beforeAnswers: string; readonly plan: CounterfactualPlan };
   readonly current: string;
+  readonly evidences: readonly string[];
   readonly querySet: TriggerQuerySet;
+  readonly setPath: string;
   readonly setSha256: string;
 }
 
@@ -97,6 +117,12 @@ interface MadeCandidate {
 interface Prepared {
   readonly answersPath: string;
   readonly candidateId: string;
+  readonly counterfactual?: {
+    readonly afterAnswers: string;
+    readonly beforeAnswers: string;
+    readonly missing: readonly string[];
+    readonly plan: CounterfactualPlan;
+  };
   readonly document: string;
   readonly intent?: {
     readonly afterAnswers: string;
@@ -112,12 +138,65 @@ interface Prepared {
 
 export const MAX_BATCH_CANDIDATES = 3;
 
+const SEED_MODULUS = 4294967296;
+
 const areIntents = (value: unknown): boolean =>
   value === undefined
   || (Array.isArray(value)
     && value.length <= MAX_INTENTS
     && value.every(isIntent)
     && new Set(value.map((intent: Intent) => intent.id)).size === value.length);
+
+const counterfactualItem = async (
+  base: string,
+  source: string,
+  loaded: LoadedTarget,
+  deps: BatchDeps,
+): Promise<
+  | {
+      readonly entry: Omit<NonNullable<Prepared['counterfactual']>, 'plan'>;
+      readonly items: readonly object[];
+      readonly plan: CounterfactualPlan;
+    }
+  | undefined
+> => {
+  if (loaded.counterfactual === undefined) {
+    return undefined;
+  }
+  const { beforeAnswers, plan } = loaded.counterfactual;
+  const applied = applyCounterfactual(plan, source);
+  const afterAnswers = `${base}.cf-after.answers.jsonl`;
+  await deps.writeText(`${base}.cf-after.bundle.json`, counterfactualBundle(plan, applied.text));
+  return {
+    entry: { afterAnswers, beforeAnswers, missing: applied.missing },
+    items: [{ answersPath: afterAnswers, bundlePath: `${base}.cf-after.bundle.json` }],
+    plan,
+  };
+};
+
+const counterfactualResultOf = async (
+  entry: Prepared,
+  deps: BatchDeps,
+): Promise<CounterfactualResult | undefined> => {
+  if (entry.counterfactual === undefined) {
+    return undefined;
+  }
+  const { afterAnswers, beforeAnswers, missing, plan } = entry.counterfactual;
+  const before = await deps.readText(beforeAnswers);
+  const after = await deps.readText(afterAnswers);
+  if (before === undefined || after === undefined) {
+    throw new Error(
+      `The reader wrote no counterfactual answers for ${entry.document} (${entry.candidateId}).`,
+    );
+  }
+  const score = scoreCounterfactual({
+    after: answersOf(after),
+    before: answersOf(before),
+    missing,
+    plan,
+  });
+  return resultOf(plan, score, missing);
+};
 
 const expectedOf = (querySet: TriggerQuerySet): Record<string, string> =>
   Object.fromEntries(
@@ -225,7 +304,13 @@ const loadTarget = async (
   if (querySet.kind !== 'comprehension') {
     throw new Error(`${gate.setPath} is not a comprehension set.`);
   }
-  return { current, querySet, setSha256: deps.sha256(setText) };
+  return {
+    current,
+    evidences: evidencesOf(setText),
+    querySet,
+    setPath: path.join(deps.agentsRoot, gate.setPath),
+    setSha256: deps.sha256(setText),
+  };
 };
 
 const mapOf = (
@@ -264,6 +349,15 @@ const failuresFor = async (
   });
 };
 
+const outcomesOf = (stdout: string): readonly (BatchOutcome | undefined)[] => {
+  try {
+    const envelope = JSON.parse(stdout) as { data?: { outcomes?: readonly BatchOutcome[] } };
+    return envelope.data?.outcomes ?? [];
+  } catch {
+    return [];
+  }
+};
+
 export const parseBatchRequest = (content: string): BatchRequest => {
   let parsed: unknown;
   try {
@@ -300,9 +394,11 @@ const prepareCandidate = async (
     intents.length > 0
       ? await intentItems(base, intents, { after: source, before: loaded.current }, deps)
       : undefined;
+  const counterfactual = await counterfactualItem(base, source, loaded, deps);
   const entry: Prepared = {
     answersPath: `${base}.answers.jsonl`,
     candidateId: candidate.id,
+    counterfactual: counterfactual && { ...counterfactual.entry, plan: counterfactual.plan },
     document,
     intent: planned && {
       afterAnswers: planned.afterAnswers,
@@ -319,14 +415,23 @@ const prepareCandidate = async (
     `${base}.bundle.json`,
     JSON.stringify(blindDocumentBundleFor(loaded.querySet, source)),
   );
+  // The candidate's own bundle is preflighted by the reader; the derived intent and counterfactual
+  // bundles ride in its group, so a rejected candidate costs no GPU time at all.
   const item = {
     answersPath: entry.answersPath,
     bundlePath: `${base}.bundle.json`,
     expected: expectedOf(loaded.querySet),
+    group: base,
+    preflight: {
+      document,
+      ratchetPath: path.join(deps.agentsRoot, RATCHET_FILE),
+      setPath: loaded.setPath,
+    },
     rawRepliesPath: entry.rawRepliesPath,
     suggestionsPath: entry.suggestionsPath,
   };
-  return { entry, items: [item, ...(planned?.items ?? [])] };
+  const derived = [...(planned?.items ?? []), ...(counterfactual?.items ?? [])];
+  return { entry, items: [item, ...derived.map((extra) => ({ ...extra, group: base }))] };
 };
 
 const prepareTarget = async (
@@ -337,13 +442,42 @@ const prepareTarget = async (
   hooks: BatchHooks<unknown>,
 ): Promise<readonly MadeCandidate[]> => {
   const loaded = await loadTarget(target.document, deps, hooks);
+  const beforeBase = path.join(work, `${offset}.cf-before`);
+  const seed = (deps.now?.() ?? new Date()).getTime() % SEED_MODULUS;
+  const plan = planCounterfactual(loaded.current, loaded.evidences, seed);
+  const withPlan: LoadedTarget =
+    plan.probes.length === 0
+      ? loaded
+      : { ...loaded, counterfactual: { beforeAnswers: `${beforeBase}.answers.jsonl`, plan } };
   const made: MadeCandidate[] = [];
   for (const candidate of target.candidates) {
     const base = path.join(work, `${offset + made.length}`);
-    made.push(await prepareCandidate(base, target.document, candidate, loaded, deps));
+    made.push(await prepareCandidate(base, target.document, candidate, withPlan, deps));
   }
+  if (withPlan.counterfactual === undefined || made[0] === undefined) {
+    return made;
+  }
+  await deps.writeText(`${beforeBase}.bundle.json`, counterfactualBundle(plan, plan.mutatedText));
+  const beforeItem = {
+    answersPath: withPlan.counterfactual.beforeAnswers,
+    bundlePath: `${beforeBase}.bundle.json`,
+  };
+  made[0] = { ...made[0], items: [...made[0].items, beforeItem] };
   return made;
 };
+
+const rejectedResult = (
+  entry: Prepared,
+  rejected: NonNullable<BatchCandidateResult['rejected']>,
+): BatchCandidateResult => ({
+  failures: [],
+  id: entry.candidateId,
+  intents: [],
+  measurement: { trainFailed: [], trainPassed: [], validationPassed: 0, validationTotal: 0 },
+  passed: {},
+  rejected,
+  sourceSha256: entry.sourceSha256,
+});
 
 const scoreOf = async (
   entry: Prepared,
@@ -358,7 +492,9 @@ const scoreOf = async (
   const measurement = hooks.measurementOf(
     JSON.stringify({ measurement: editorMeasurementOf(scored) }),
   );
+  const counterfactual = await counterfactualResultOf(entry, deps);
   return {
+    ...(counterfactual === undefined ? {} : { counterfactual }),
     failures: await failuresFor(entry, measurement, deps),
     id: entry.candidateId,
     intents: await intentResultsOf(entry, deps),
@@ -382,7 +518,11 @@ export const evaluateBatch = async <Fingerprint>(
   const manifestPath = path.join(work, 'batch.json');
   await deps.writeText(manifestPath, JSON.stringify({ items: made.flatMap(({ items }) => items) }));
   const read = await deps.executor({
-    args: [path.join(deps.toolsRoot, 'scripts', 'weak-reader', 'index.ts'), 'batch', manifestPath],
+    args: [
+      path.join(deps.toolsRoot, 'scripts', 'objective-reader', 'index.ts'),
+      'batch',
+      manifestPath,
+    ],
     command: 'bun',
     timeoutMs: 40 * 60 * 1000,
   });
@@ -391,9 +531,20 @@ export const evaluateBatch = async <Fingerprint>(
       ? ' (no GPU adapter: run this command outside the sandbox)'
       : '';
     const details = read.stderr.trim() || read.stdout.trim();
-    throw new Error(`weak reader exited ${read.code}${hint}: ${details.slice(-300)}`);
+    throw new Error(`objective reader exited ${read.code}${hint}: ${details.slice(-300)}`);
   }
-  const results = await Promise.all(made.map(({ entry }) => scoreOf(entry, deps, hooks)));
+  const outcomes = outcomesOf(read.stdout);
+  const starts = made.map((_, index) =>
+    made.slice(0, index).reduce((total, { items }) => total + items.length, 0),
+  );
+  const results = await Promise.all(
+    made.map(({ entry }, index) => {
+      const outcome = outcomes[starts[index] as number];
+      return outcome?.status === 'rejected'
+        ? rejectedResult(entry, outcome.rejections)
+        : scoreOf(entry, deps, hooks);
+    }),
+  );
   return {
     fingerprint: hooks.fingerprint(),
     reader: read.stderr.trim(),

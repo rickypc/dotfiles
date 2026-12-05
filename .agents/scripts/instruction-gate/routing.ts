@@ -405,7 +405,7 @@ const diagnose = async (
   await deps.writeText(failuresPath, JSON.stringify(failures));
   const suggested = await deps.executor({
     args: [
-      path.join(deps.toolsRoot, 'scripts', 'weak-reader', 'index.ts'),
+      path.join(deps.toolsRoot, 'scripts', 'objective-reader', 'index.ts'),
       'suggest',
       measured.bundle,
       failuresPath,

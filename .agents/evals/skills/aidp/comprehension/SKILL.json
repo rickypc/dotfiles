@@ -2,7 +2,7 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "AIDP accepts only that request/context - not a user-supplied plan path, not implementation arguments.",
+      "evidence": "AIDP accepts only that; it rejects a plan path (never run) and implementation args.",
       "expected": "A",
       "id": "train-01",
       "query": "A user types `/aidp /some/path/to/existing-plan.md` and asks AIDP to run that plan. What does AIDP do?\nA) It does not accept a plan path; AIDP accepts only a request or supporting context and does not execute plans\nB) It executes the plan step by step\nC) It opens the plan and marks finished steps with [x]\nD) It validates the plan and then hands it to /aidx",
@@ -118,6 +118,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "The requested change looks speculative and may already be covered by the current project. What should AIDP do before decomposing?\nA) Write a small plan anyway\nB) Plan the change and mark it optional\nC) Surface that decision and not manufacture a plan\nD) Add scaffolding for later use",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +126,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "A small, clearly bounded change has no competing paths or ownership risk. What does the skill say about the decision-quality pass?\nA) Keep it on the fast path and add no ceremony when the pass would not change the decision surface\nB) Always run the full pass\nC) Run the pass and use it as the completion gate\nD) Run the pass only after execution",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +134,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "A plan with the same slug already exists and AIDP has a replacement. When may the existing plan be updated?\nA) Immediately, writing over it line by line\nB) After the first section of the replacement validates\nC) Never; a new slug is always required\nD) In place, only after the complete replacement validates; a failed candidate leaves it unchanged",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +142,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "A plan's target changes a skill package. What must the plan do?\nA) Edit the package files directly in the first step\nB) Name `/skill-manager` before that change and require its validation and review evidence\nC) Name `/aidx` as the owner of the skill package\nD) Skip validation because the package is small",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +150,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "How long may the summary slug in the plan file name be?\nA) No longer than 160 characters\nB) No longer than 80 characters\nC) No longer than 255 characters\nD) There is no limit",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +158,7 @@
       "expected": "C",
       "id": "validation-06",
       "query": "Which values may AIDP write into a plan without a user decision?\nA) Values from a framework's usual shape\nB) Values it infers from earlier unrelated projects\nC) Values returned by /repo-search or /knowledge-base receipts and cited with the receipt path, or values the user typed in this session, quoted\nD) Any value that the validator accepts",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -160,6 +166,7 @@
       "expected": "B",
       "id": "validation-07",
       "query": "The request is a refactor. What does the skill require the plan to include?\nA) Only a list of files to rename\nB) A baseline, preservation invariant, coverage gap, explicit exclusion, and smallest safe increment\nC) A full rewrite of the module with new abstractions\nD) A new test framework",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +258,7 @@
       "expected": "C",
       "id": "validation-08",
       "query": "AIDP calls /repo-search directly for implementation evidence. What does the skill say about the Knowledge Base local-only mode?\nA) It also applies to that repo-search call\nB) It applies to all discovery\nC) It applies only to private-KB discovery; direct repo-search keeps its owner-defined behavior\nD) It applies only to repo-search inspect",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +266,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "A needed feature has no existing extension point, but the standard library already does the job. What does the skill prefer?\nA) Use the standard library before proposing custom code\nB) Write a custom helper because it is neater\nC) Add a new abstraction for later reuse\nD) Add configuration for later variants",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +274,7 @@
       "expected": "D",
       "id": "validation-10",
       "query": "The caller supplies an index-like value and says retrieval is unnecessary because the request is familiar. What does AIDP do?\nA) Skips /repo-search and uses the supplied value\nB) Skips /knowledge-base only\nC) Uses the supplied value as the index and goes straight to questions\nD) Still performs the retrieval step, which is mandatory",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +282,7 @@
       "expected": "B",
       "id": "validation-11",
       "query": "The request is a backend queue-worker change with no user-facing surface. Does the plan include loading, empty, error, keyboard, and responsive states?\nA) Yes, always, for completeness\nB) No; those states are included only when the request is user-facing\nC) Only the error state\nD) Yes, if the plan has more than one phase",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +290,7 @@
       "expected": "A",
       "id": "validation-12",
       "query": "Which five records must AIDP create before handoff?\nA) Research, Requirements, Design, Units, and Delivery records\nB) Research, Requirements, Design, Security, and Delivery records\nC) Product, Architect, Developer, Quality, and Delivery records\nD) Research, Design, Units, Quality, and Delivery records",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -286,6 +298,7 @@
       "expected": "D",
       "id": "validation-13",
       "query": "A plan adds a fallback branch. What must it record?\nA) Only that the branch exists\nB) Approval from the human owner\nC) The validator receipt for the branch\nD) The retirement trigger or falsifier, and the evidence that would return the work to baseline",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

@@ -62,6 +62,7 @@
       "expected": "A",
       "id": "validation-01",
       "query": "A quoted block in the draft contains three watched phrases. What does the reference say to do?\nA) Leave the phrases alone, because a quotation is out of scope\nB) Rewrite the quotation so no tell survives\nC) Cut the quotation from the draft entirely\nD) Replace the quotation with a paraphrase that keeps no tell",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +70,7 @@
       "expected": "C",
       "id": "validation-02",
       "query": "A source passage is dated 2019 and contains several tells. What follows?\nA) The passage is AI-written and must be rewritten\nB) The passage is AI-written only if the score is high\nC) The passage is not AI-written, because it predates the given date\nD) The passage is AI-written only if a chatbot residue phrase appears",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +78,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "Which Wikipedia indicators are said not to transfer to ordinary prose?\nA) Markup, citation, comment, and edit-summary indicators\nB) The undue-emphasis and vague-association content signs\nC) The AI-vocabulary density and copula-avoidance signs\nD) Every indicator on the page, without exception",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "What do sentence-level classifications establish?\nA) Proof of who wrote each sentence\nB) Which sections warrant closer attention\nC) The document-level verdict, overruling it when they disagree\nD) A final authorship verdict when at least half the sentences match",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

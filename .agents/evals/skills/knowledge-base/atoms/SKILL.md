@@ -32,21 +32,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: a77f0f0a5da8a829b130a02c822d04c6c9c7e38ab790e03b949014381733deed
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-002fa20dda
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: 002fa20dda25c1bcf83ddba8ac335b546c9afa4dcc87e3a1138eb01aa1beb171
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -172,7 +157,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-08b29fc185
+    id: r-ff0c6cbd73
     placements:
       - headingPath: &ref_4
           - Knowledge Base
@@ -181,11 +166,8 @@ atoms:
     probeIds:
       - train-07
     status: active
-    tags:
-      - boundary
-      - exception_failure
-      - rule_meaning
-    textSha256: 08b29fc185077b4404a035b810e024ea14f69c467148b5a46f8df769e0724861
+    tags: []
+    textSha256: ff0c6cbd736313856d52a4ab8057006dce9d7e8651de70d8907a2f2135f2b19a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -248,40 +230,6 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: f1e0ee85b3c8c150525e833bd414e8b0cba916cfafec39f9a3d17d36cb723d2b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-fa611455c9
-    placements:
-      - headingPath: &ref_6
-          - Knowledge Base
-          - 4. Input & Context Schema
-    precedence: 0
-    probeIds:
-      - validation-08
-    status: active
-    tags:
-      - combined_pressure
-      - exception_failure
-      - precedence_order
-      - rule_meaning
-    textSha256: fa611455c9d78de7d7e68b70a7d03068be9f2e8a3bd855f6ebf5a02c38e411ca
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-25fe71d493
-    placements:
-      - headingPath: *ref_6
-    precedence: 0
-    probeIds:
-      - validation-08
-    status: active
-    tags:
-      - combined_pressure
-      - exception_failure
-      - precedence_order
-      - rule_meaning
-    textSha256: 25fe71d493ad3bce6214ebd08b59894fc20508df8eb8d80e704e81cd0babb465
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -319,35 +267,9 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-9a8b643b01
-    placements:
-      - headingPath: &ref_7
-          - Knowledge Base
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - holdout-SKILL-01
-    status: active
-    tags: []
-    textSha256: 9a8b643b01a0e5f6f2c73817d982ae1fad6e950c7540d1fde7409eebf98b8fa9
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-b46cb807ed
-    placements:
-      - headingPath: *ref_7
-    precedence: 0
-    probeIds:
-      - holdout-SKILL-01
-    status: active
-    tags: []
-    textSha256: b46cb807ed7232a5635a493127b2a463a7a3af0cf60d0c2076c4f4724920475d
-  - behavioral: true
-    harmful: 0
-    helpful: 0
     id: r-b0a82140b1
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_6
           - Knowledge Base
           - 5. Ordered Execution Chain
     precedence: 0
@@ -358,12 +280,12 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: b0a82140b123067196dffdfafc4b6f5b524cdc3e9e0fa7811b6cba6bc89fbeb3
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-3209faa19a
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-19
@@ -392,28 +314,12 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-1e38f87cf7
+    id: r-5be385836b
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_7
           - Knowledge Base
           - 5. Ordered Execution Chain
           - Fixed JSON request boundary
-    precedence: 0
-    probeIds:
-      - holdout-SKILL-02
-      - validation-07
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: 1e38f87cf7d93c445979d5a98331a474f7c9dcbd03a5530f3f3b0cea57bacb13
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-5be385836b
-    placements:
-      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - train-13
@@ -427,7 +333,7 @@ atoms:
     helpful: 0
     id: r-cd6a833bdd
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-27
@@ -441,7 +347,7 @@ atoms:
     helpful: 0
     id: r-dcb5694d39
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-27
@@ -455,7 +361,7 @@ atoms:
     helpful: 0
     id: r-bb7575b820
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-27
@@ -469,7 +375,7 @@ atoms:
     helpful: 0
     id: r-1f38f0e5c4
     placements:
-      - headingPath: &ref_10
+      - headingPath:
           - Knowledge Base
           - 5. Ordered Execution Chain
           - Reconciliation schema and dispositions
@@ -480,20 +386,6 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 1f38f0e5c43c065db5621eb352e3ffaa92ce310d109fe84b305a843a90915118
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-628525cb6f
-    placements:
-      - headingPath: *ref_10
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - exception_failure
-      - rule_meaning
-    textSha256: 628525cb6f979b753eaf96d6d5ebee5aa5353399ae4a77bc2b0f1f4aa5751fdf
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -564,38 +456,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-56733e9501
-    placements:
-      - headingPath: &ref_11
-          - Knowledge Base
-          - 5. Ordered Execution Chain
-          - Reconciliation schema and dispositions
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 56733e950100c6a2de660628560c006330077c5199fdd6f04c422de35e386d07
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-e0664660ac
-    placements:
-      - headingPath: *ref_11
-    precedence: 0
-    probeIds:
-      - validation-09
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: e0664660ac45cdf8c788f7deab647bb32c10cdd2043e6138078b02229151b906
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-c89f34f5de
     placements:
       - headingPath:
@@ -605,7 +465,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-22
-      - validation-10
     status: active
     tags:
       - precedence_order
@@ -648,58 +507,74 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-6f5677ddf5
+    id: r-a99d40948c
     placements:
-      - headingPath: &ref_12
+      - headingPath:
           - Knowledge Base
           - 5. Ordered Execution Chain
           - Search and batch retrieval
     precedence: 0
     probeIds:
-      - validation-01
+      - train-16
     status: active
     tags: []
-    textSha256: 6f5677ddf587cc1a492933811703d2a1e98f9f34916550194534abebfca70f3e
+    textSha256: a99d40948c0cf70fc6652392ac39952fe1bb14049c63c5f5a8163b66a8eabdb8
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-426b9aca90
+    id: r-b42c29e246
     placements:
-      - headingPath: *ref_12
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - "Admission, access, and usefulness judgment"
     precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 426b9aca9078d77a0b1a53c6751ab80c51a1a7f046063e63a1b45481e7342429
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: b42c29e2462a123431ae622bf3fe71a0aac2cc671afee585cd1c10ac431b4bcc
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-1bdfe34023
+    id: r-249b79feb6
     placements:
-      - headingPath: &ref_13
+      - headingPath:
           - Knowledge Base
           - 5. Ordered Execution Chain
           - Search and batch retrieval
     precedence: 0
-    probeIds:
-      - validation-02
-    status: active
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 249b79feb606a9fb23f00d266ddd76aef7f0e4a99079725ee3f60abb51ea2955
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-08b29fc185
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
     tags:
       - boundary
+      - exception_failure
       - rule_meaning
-    textSha256: 1bdfe3402352332df34c388edf278b82339953d7eba6c4930549a2403d18ad4e
+    textSha256: 08b29fc185077b4404a035b810e024ea14f69c467148b5a46f8df769e0724861
   - behavioral: false
     harmful: 0
     helpful: 0
     id: r-85ee9540e8
     placements:
-      - headingPath: *ref_13
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Search and batch retrieval
     precedence: 0
-    probeIds:
-      - train-16
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - combined_pressure
@@ -709,15 +584,191 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-002fa20dda
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: 002fa20dda25c1bcf83ddba8ac335b546c9afa4dcc87e3a1138eb01aa1beb171
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-fa611455c9
+    placements:
+      - headingPath: &ref_8
+          - Knowledge Base
+          - 4. Input & Context Schema
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - exception_failure
+      - precedence_order
+      - rule_meaning
+    textSha256: fa611455c9d78de7d7e68b70a7d03068be9f2e8a3bd855f6ebf5a02c38e411ca
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-25fe71d493
+    placements:
+      - headingPath: *ref_8
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - exception_failure
+      - precedence_order
+      - rule_meaning
+    textSha256: 25fe71d493ad3bce6214ebd08b59894fc20508df8eb8d80e704e81cd0babb465
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-9a8b643b01
+    placements:
+      - headingPath: &ref_9
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 9a8b643b01a0e5f6f2c73817d982ae1fad6e950c7540d1fde7409eebf98b8fa9
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-b46cb807ed
+    placements:
+      - headingPath: *ref_9
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: b46cb807ed7232a5635a493127b2a463a7a3af0cf60d0c2076c4f4724920475d
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-1e38f87cf7
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Fixed JSON request boundary
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: 1e38f87cf7d93c445979d5a98331a474f7c9dcbd03a5530f3f3b0cea57bacb13
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-628525cb6f
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Reconciliation schema and dispositions
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - exception_failure
+      - rule_meaning
+    textSha256: 628525cb6f979b753eaf96d6d5ebee5aa5353399ae4a77bc2b0f1f4aa5751fdf
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-56733e9501
+    placements:
+      - headingPath: &ref_10
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Reconciliation schema and dispositions
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 56733e950100c6a2de660628560c006330077c5199fdd6f04c422de35e386d07
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-e0664660ac
+    placements:
+      - headingPath: *ref_10
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: e0664660ac45cdf8c788f7deab647bb32c10cdd2043e6138078b02229151b906
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-6f5677ddf5
+    placements:
+      - headingPath: &ref_11
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Search and batch retrieval
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 6f5677ddf587cc1a492933811703d2a1e98f9f34916550194534abebfca70f3e
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-426b9aca90
+    placements:
+      - headingPath: *ref_11
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 426b9aca9078d77a0b1a53c6751ab80c51a1a7f046063e63a1b45481e7342429
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-1bdfe34023
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Search and batch retrieval
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 1bdfe3402352332df34c388edf278b82339953d7eba6c4930549a2403d18ad4e
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-a177824390
     placements:
       - headingPath:
           - Knowledge Base
           - 6. Output & Completion Contract
     precedence: 0
-    probeIds:
-      - validation-12
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - combined_pressure
@@ -729,13 +780,12 @@ atoms:
     helpful: 0
     id: r-8316102eb6
     placements:
-      - headingPath: &ref_14
+      - headingPath: &ref_12
           - Knowledge Base
           - 6. Output & Completion Contract
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - exception_failure
       - rule_meaning
@@ -745,11 +795,10 @@ atoms:
     helpful: 0
     id: r-d73f9e818a
     placements:
-      - headingPath: *ref_14
+      - headingPath: *ref_12
     precedence: 0
-    probeIds:
-      - validation-06
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - rule_meaning
     textSha256: d73f9e818a0341f1fda80bf22fe73699667476cbde598e8d8823f4114ecfa151
@@ -786,75 +835,58 @@ sensitivity:
     mutantsTried: 1
     probeId: train-07
   - mutantsFlipped: 1
-    mutantsTried: 1
+    mutantsTried: 2
     probeId: train-09
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-14
+  - mutantsFlipped: 1
+    mutantsTried: 1
+    probeId: train-16
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-27
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-02
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-09
 source: skills/knowledge-base/SKILL.md
 tags:
   - atoms
 title: Atom map for skills/knowledge-base/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/knowledge-base/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-cad20e90a2` | Knowledge Base > 2. Usage | 1 |
-| `r-a77f0f0a5d` | Knowledge Base > 2. Usage | 1 |
-| `r-002fa20dda` | Knowledge Base > 2. Usage | 1 |
-| `r-c9dce4a271` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-af22d9d7c5` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-2ceb8f4d67` | Knowledge Base > 3. Immutable Operational Rules | 2 |
-| `r-ec2a8a70ed` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-651b95bd46` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-0bf0835348` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-05e45e4ba8` | Knowledge Base > 3. Immutable Operational Rules | 2 |
-| `r-a734608116` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-08b29fc185` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-e91915dd23` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-a7d5f8e2e5` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-6352b2a071` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-f1e0ee85b3` | Knowledge Base > 3. Immutable Operational Rules | 1 |
-| `r-fa611455c9` | Knowledge Base > 4. Input & Context Schema | 1 |
-| `r-25fe71d493` | Knowledge Base > 4. Input & Context Schema | 1 |
-| `r-d2c451bdaf` | Knowledge Base > 4. Input & Context Schema | 1 |
-| `r-21487ee7b4` | Knowledge Base > 5. Ordered Execution Chain | 1 |
-| `r-9a8b643b01` | Knowledge Base > 5. Ordered Execution Chain | 1 |
-| `r-b46cb807ed` | Knowledge Base > 5. Ordered Execution Chain | 1 |
-| `r-b0a82140b1` | Knowledge Base > 5. Ordered Execution Chain | 1 |
-| `r-3209faa19a` | Knowledge Base > 5. Ordered Execution Chain | 1 |
-| `r-513f7f3f7f` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
-| `r-1e38f87cf7` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 2 |
-| `r-5be385836b` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
-| `r-cd6a833bdd` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
-| `r-dcb5694d39` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
-| `r-bb7575b820` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary | 1 |
-| `r-1f38f0e5c4` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-628525cb6f` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-4c4af956ad` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-8d641da851` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-963f3283cc` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-ddcd429379` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-56733e9501` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-e0664660ac` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-c89f34f5de` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 2 |
-| `r-7e0d1999f2` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-f3f3677a72` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1 |
-| `r-6f5677ddf5` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
-| `r-426b9aca90` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
-| `r-1bdfe34023` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
-| `r-85ee9540e8` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval | 1 |
-| `r-a177824390` | Knowledge Base > 6. Output & Completion Contract | 1 |
-| `r-8316102eb6` | Knowledge Base > 6. Output & Completion Contract | 1 |
-| `r-d73f9e818a` | Knowledge Base > 6. Output & Completion Contract | 1 |
+| Atom           | Placements                                                                           | Probes |
+| -------------- | ------------------------------------------------------------------------------------ | ------ |
+| `r-cad20e90a2` | Knowledge Base > 2. Usage                                                            | 1      |
+| `r-a77f0f0a5d` | Knowledge Base > 2. Usage                                                            | 1      |
+| `r-c9dce4a271` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-af22d9d7c5` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-2ceb8f4d67` | Knowledge Base > 3. Immutable Operational Rules                                      | 2      |
+| `r-ec2a8a70ed` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-651b95bd46` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-0bf0835348` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-05e45e4ba8` | Knowledge Base > 3. Immutable Operational Rules                                      | 2      |
+| `r-a734608116` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-ff0c6cbd73` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-e91915dd23` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-a7d5f8e2e5` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-6352b2a071` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-f1e0ee85b3` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
+| `r-d2c451bdaf` | Knowledge Base > 4. Input & Context Schema                                           | 1      |
+| `r-21487ee7b4` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
+| `r-b0a82140b1` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
+| `r-3209faa19a` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
+| `r-513f7f3f7f` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
+| `r-5be385836b` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
+| `r-cd6a833bdd` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
+| `r-dcb5694d39` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
+| `r-bb7575b820` | Knowledge Base > 5. Ordered Execution Chain > Fixed JSON request boundary            | 1      |
+| `r-1f38f0e5c4` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-4c4af956ad` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-8d641da851` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-963f3283cc` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-ddcd429379` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-c89f34f5de` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-7e0d1999f2` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-f3f3677a72` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions | 1      |
+| `r-a99d40948c` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval             | 1      |

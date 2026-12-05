@@ -41,6 +41,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "The rubric says the canonical matrix challenges certain wording in a skill. Which wording does it challenge?\nA) Long headings and short sections\nB) Brittle exact-output or robotic-persona language\nC) Any mention of a backup file\nD) Use of code fences in examples",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "The rubric says the package must conform to a shared skill contract. How many parts does that contract have?\nA) Four parts\nB) Five parts\nC) Six parts\nD) Seven parts",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "What is the schemaVersion value in the md-compress rubric frontmatter?\nA) 0\nB) 2\nC) 1\nD) 7",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "The rubric says the contract must stay compatible with which three things of this skill?\nA) speed, cost, and size\nB) uncertainty, authority, and proof\nC) uncertainty, ownership, and proof boundary\nD) uncertainty, ownership, and persona",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +94,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "In the rubric frontmatter, which key holds the list that contains source-structure?\nA) verifierIds\nB) requiredVisibility\nC) requiredCaseFields\nD) schemaVersion",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

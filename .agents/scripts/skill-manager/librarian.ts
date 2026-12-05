@@ -226,6 +226,17 @@ const assertCurrent = (manifest: BatchManifest, inputs: Inputs): void => {
   }
 };
 
+// A batch with a free slot also measures the current text, so gains are counted against a real
+// baseline instead of a possibly stale receipt.
+const counterfactualProblems = (row: BatchCandidateResult): readonly string[] => {
+  const regressed = row.counterfactual?.regressed ?? [];
+  return regressed.length === 0
+    ? []
+    : [
+        `Counterfactual probes regressed against the baseline (seed ${row.counterfactual?.seed}): ${regressed.join(', ')}.`,
+      ];
+};
+
 export const defaultLibrarianDeps = (agentsRoot: string): LibrarianDeps => {
   const gate = defaultDependencies(agentsRoot);
   return {
@@ -716,8 +727,6 @@ const writeStore = (
 ): Promise<void> =>
   deps.writeText(storeFile(deps, batchId, name), `${JSON.stringify(value, null, 2)}\n`);
 
-// A batch with a free slot also measures the current text, so gains are counted against a real
-// baseline instead of a possibly stale receipt.
 const evaluateRows = async (
   deps: LibrarianDeps,
   manifest: BatchManifest,
@@ -850,6 +859,7 @@ const judgeBatch = async (
       );
       const problems = [
         ...policy.problems,
+        ...counterfactualProblems(row),
         ...(await behaviorProblems(deps, inputs, snapshot, target.setPath)),
       ];
       return {

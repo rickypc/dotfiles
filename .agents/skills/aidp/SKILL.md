@@ -23,7 +23,7 @@ clickable plan link and one `/aidx` command.
 ### Trigger and accepted input
 
 **Trigger:** The user invokes `/aidp` with a request, partial request, or supporting context; AIDP
-accepts only that request/context - not a user-supplied plan path, not implementation arguments.
+accepts only that; it rejects a plan path (never run) and implementation args.
 
 AIDP never executes a plan; running a plan path is `/aidx`.
 

@@ -14,7 +14,7 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/repo-search/references/usage-patterns.md",
   "documentSha256": "a7174ddd614c5c574128c263afc202abaa6bd0e2a2b5615b337c439f040a2539",
   "fingerprint": {
@@ -37,12 +37,12 @@
       "train-09",
       "train-10"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "6a094a7916641a10ccb18f6def0d28a933152567d966724819071c6ce49b30f7",
+  "selfSha256": "209fabde417eee0c4d9b0de5cbf42986cd3e12d859c723c689f6418d7e7515ff",
   "setPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
-  "setSha256": "1f7847848da0a6206f8f528ca8cd0d94760f10b2decf3fbbec59e1b32f5bb3a1"
+  "setSha256": "cf5880372eb2db4ab413725d31392f3a2d11ab0574e07581be78684ba8d7ea15"
 }

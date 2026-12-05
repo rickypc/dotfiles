@@ -28,6 +28,8 @@ export interface MatrixCase {
 
 export interface MatrixEvidence {
   readonly delegatedChecks: Readonly<Record<string, CheckResult | undefined>>;
+  // Text of references the source links to; text assertions search it with the source.
+  readonly linkedText?: string;
   readonly ownedFiles: ReadonlySet<string>;
   readonly text: string;
 }
@@ -137,7 +139,8 @@ const resultFor = (
   const expected = normalized(assertion.expected);
   const name = `${matrixCase.id}:${assertion.kind}:${assertionIndex + 1}`;
   if (assertion.kind === 'required-text' || assertion.kind === 'forbidden-text') {
-    return textResultFor(matrixCase, assertion, text, expected, assertionIndex);
+    const searched = `${text}\n${normalized(evidence.linkedText ?? '')}`;
+    return textResultFor(matrixCase, assertion, searched, expected, assertionIndex);
   }
   if (assertion.kind === 'owned-file') {
     return ownedFileResultFor(matrixCase, assertion, evidence, assertionIndex);

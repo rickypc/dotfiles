@@ -55,6 +55,7 @@
       "expected": "D",
       "id": "validation-01",
       "query": "A challenge case fails after the candidate looked good. The author considers changing the matrix so it passes. What does the method say?\nA) Weaken the matrix once, then record the reason\nB) Reuse a receipt from the earlier source\nC) Treat the measurement score as closure evidence\nD) Do not weaken the matrix after seeing a failure",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -62,6 +63,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "A complex skill is forward-tested from a clean context. What should the tester supply?\nA) Raw artifacts, not the intended answer\nB) The intended answer with the artifacts\nC) A summary of how the skill was authored\nD) Only the skill's description",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +71,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "Replicated runs of the same case give inconsistent outputs. How does the method treat this?\nA) As normal noise to ignore\nB) As permission to add extra prose that was not tested\nC) As a wording defect requiring a tighter form\nD) As proof the model is broken",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +79,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "At closeout, the agent wants to store the raw prompts and a generic success note as a lesson. What does the method allow?\nA) Store both in the knowledge base\nB) Capture a lesson only when it is specific, verified, and owned by the knowledge base\nC) Store raw prompts but skip the success note\nD) Store the evaluation noise for later study",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -111,6 +115,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "A discipline skill is being pressure-tested. Which setup meets the method?\nA) A no-guidance control, at least three combined pressures, and 5+ samples where supported.\nB) A no-guidance control, one pressure at a time, and 5+ samples.\nC) A no-guidance control, three combined pressures, and a single sample.\nD) Guidance-only runs, three combined pressures, and 5+ samples.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +123,7 @@
       "expected": "D",
       "id": "validation-06",
       "query": "An agent creating a new skill inspects a neighboring skill that has its own router and provider metadata. What does the method allow?\nA) Copy the neighbor's router so the skills match.\nB) Copy only the provider metadata.\nC) Do not inspect neighboring skills at all.\nD) Take conventions from it but do not copy its unrelated routers or provider metadata.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

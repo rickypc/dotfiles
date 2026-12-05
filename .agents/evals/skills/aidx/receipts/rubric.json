@@ -12,7 +12,7 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "evals/skills/aidx/rubric.md",
   "documentSha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d",
   "fingerprint": {
@@ -33,12 +33,12 @@
       "train-07",
       "train-08"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "04964c8d236704919ed792a612839f3f1a8b2cfd259e88967c35d79b9d062fc1",
+  "selfSha256": "6d9cfc7f270911af321b36142e1a0e16082eb1fb4af688558f6a21715a202ed2",
   "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
-  "setSha256": "27a262cb86a50ac51d060344acffb8f9f11163b9b3a527fbdf3154095d2b944f"
+  "setSha256": "b157cd840cd8aca086a61afaed26b16bdf6bf96b0b21afc0fd5468d3ff34786d"
 }

@@ -106,6 +106,12 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
       const failed = await exec(['verify'], broken);
       expect(failed.code).toBe(1);
       expect(JSON.parse(failed.out[0] ?? '').diagnostics[0]).toContain('not an error');
+      const packaged = await exec(['package-check', 'AGENTS.md'], {
+        ...harness.deps,
+        tokenCounter: async () => 'tokenizer missing',
+      });
+      expect(packaged.code).toBe(1);
+      expect(JSON.parse(packaged.out[0] ?? '').data.output).toContain('tokenizer missing');
       const help = await exec(['--help']);
       expect(help.code).toBe(0);
       expect(help.out[0]).toContain('evaluate-batch');
@@ -127,7 +133,7 @@ const registerGateRecordFailureCases = (context: GateCommandContext): void => {
       [
         'the reader without a GPU',
         (spec: CommandSpec) =>
-          spec.args.some((a) => a.endsWith('weak-reader/index.ts'))
+          spec.args.some((a) => a.endsWith('objective-reader/index.ts'))
             ? { code: 1, stderr: 'no adapter', stdout: '{"data":{"reason":"no-adapter"}}' }
             : undefined,
         'outside the sandbox',
@@ -135,10 +141,10 @@ const registerGateRecordFailureCases = (context: GateCommandContext): void => {
       [
         'the reader failing otherwise',
         (spec: CommandSpec) =>
-          spec.args.some((a) => a.endsWith('weak-reader/index.ts'))
+          spec.args.some((a) => a.endsWith('objective-reader/index.ts'))
             ? { code: 3, stderr: 'bad blob', stdout: '' }
             : undefined,
-        'weak reader exited 3: bad blob',
+        'objective reader exited 3: bad blob',
       ],
       [
         'train measure',
@@ -241,7 +247,7 @@ const registerAgentRootRecordCases = (context: GateCommandContext): void => {
 
       const commands = commandsOf(harness);
       expect(commands[0]).toContain(path.join(ROOT, 'scripts', 'skill-manager', 'index.ts'));
-      expect(commands[1]).toContain(path.join(ROOT, 'scripts', 'weak-reader', 'index.ts'));
+      expect(commands[1]).toContain(path.join(ROOT, 'scripts', 'objective-reader', 'index.ts'));
       expect(commands.some((command) => command.includes(path.join(PROJECT, 'scripts')))).toBe(
         false,
       );
@@ -501,11 +507,7 @@ const registerEvaluateBatchCases = (context: GateCommandContext): void => {
 
 const registerPolicyRecordCases = (context: GateCommandContext): void => {
   const { CENTRAL_SET, DOCUMENT, GLOBAL_ROOT, makeHarness, parseRecordArguments, record } = context;
-  const looksFile = path.join(GLOBAL_ROOT, 'evals/skills/aidp/held-out-looks.jsonl');
-  const poolFile = path.join(GLOBAL_ROOT, 'evals/skills/aidp/pool.md');
-  const look = (digit: string): string =>
-    `${JSON.stringify({ at: 'x', document: DOCUMENT, documentSha256: digit.repeat(64), kind: 'look' })}\n`;
-  const harnessFor = (files: Record<string, string> = {}) => {
+  const harnessFor = () => {
     const harness = makeHarness({ agentsRoot: GLOBAL_ROOT });
     harness.files.set(path.join(GLOBAL_ROOT, DOCUMENT), 'document text');
     harness.files.set(
@@ -516,63 +518,41 @@ const registerPolicyRecordCases = (context: GateCommandContext): void => {
       path.join(GLOBAL_ROOT, CENTRAL_SET),
       harness.files.get(path.join(GLOBAL_ROOT, context.SET)) ?? '',
     );
-    for (const [file, text] of Object.entries(files)) {
-      harness.files.set(file, text);
-    }
     const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex');
     return { ...harness, deps: { ...harness.deps, sha256 } };
   };
 
-  describe('held-out look budget in record', () => {
-    test('parses the swap and rotation flags and refuses them without a value', () => {
-      const parsed = parseRecordArguments([
-        '--allow-swap',
-        'reorder',
-        '--rotate-pool',
-        'p.md',
-        'a.md',
-      ]);
+  describe('record flags and the central policy', () => {
+    test('parses the swap flag and refuses a flag without a value', () => {
+      const parsed = parseRecordArguments(['--allow-swap', 'reorder', 'a.md']);
       expect(parsed).toEqual({
         documents: ['a.md'],
         options: {
           allowEqualReason: undefined,
           rebaselineReason: undefined,
-          rotatePoolPath: 'p.md',
           swapReason: 'reorder',
         },
       });
       expect(() => parseRecordArguments(['--allow-swap'])).toThrow(
         '--allow-swap needs a written reason',
       );
-      expect(() => parseRecordArguments(['--rotate-pool'])).toThrow(
-        '--rotate-pool needs a sealed pool file path',
-      );
     });
 
-    test('blocks a third distinct text before any reader run', async () => {
-      const harness = harnessFor({ [looksFile]: look('a') + look('b') });
+    test('blocks a central document that has no atom map before any reader run', async () => {
+      const harness = harnessFor();
+      harness.files.delete(path.join(GLOBAL_ROOT, 'evals/skills/aidp/atoms/SKILL.md'));
       expect(await record([DOCUMENT], {}, harness.deps)).toBe(1);
-      expect(harness.output.join('')).toContain('BLOCKED skills/aidp/SKILL.md: 2 held-out looks');
+      expect(harness.output.join('')).toContain(
+        'BLOCKED skills/aidp/SKILL.md: no readable atom map',
+      );
       expect(harness.executorCalls()).toBe(0);
     });
 
-    test('counts a new text once and not again when the same text is recorded again', async () => {
+    test('records a central document without any look accounting', async () => {
       const harness = harnessFor();
       expect(await record([DOCUMENT], {}, harness.deps)).toBe(0);
-      expect(harness.files.get(looksFile)?.trim().split('\n')).toHaveLength(1);
       expect(await record([DOCUMENT], {}, harness.deps)).toBe(0);
-      expect(harness.files.get(looksFile)?.trim().split('\n')).toHaveLength(1);
-    });
-
-    test('a sealed pool rotates the epoch and the record then proceeds', async () => {
-      const harness = harnessFor({ [looksFile]: look('a') + look('b'), [poolFile]: 'new probes' });
-      const options = { rotatePoolPath: 'evals/skills/aidp/pool.md' };
-      expect(await record([DOCUMENT], options, harness.deps)).toBe(0);
-      const kinds = (harness.files.get(looksFile) ?? '')
-        .trim()
-        .split('\n')
-        .map((line) => (JSON.parse(line) as { kind: string }).kind);
-      expect(kinds).toEqual(['look', 'look', 'rotation', 'look']);
+      expect([...harness.files.keys()].some((file) => file.includes('held-out'))).toBe(false);
     });
   });
 };

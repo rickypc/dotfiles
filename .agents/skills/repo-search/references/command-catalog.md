@@ -1,0 +1,41 @@
+# repo-search command catalog
+
+## Appendix A: repo-search command catalog
+
+The caller-facing wrapper is `bun <agents-root>/scripts/repo-search.ts` with three verbs; the bare
+two-argument form is an alias for `search`. The script executes every backend operation itself -
+transport probe, index resolution, searches, reads, and binary routing - and prints one unified JSON
+response contract on every route.
+
+```bash
+bun <agents-root>/scripts/repo-search.ts [search] "<approved-root>" "<query...>"
+bun <agents-root>/scripts/repo-search.ts read "<approved-root>" "<file-or-URL-or-PID-or-process-or-symbol>" ["<query...>"]
+bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"
+```
+
+| Command   | Arguments                             | When to use                                                                                      | Additional information                                                                                                               |
+| --------- | ------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `search`  | `<approved-root> <query...>`          | Any code, symbol, call-path, architecture, connection, keyword-cluster, or literal-text question | Graph then code search, connection traces, the binary content gate, then the staged literal fallback; search never creates an index. |
+| `read`    | `<approved-root> <target> [query...]` | One file fragment, symbol snippet, URL, PID, or process target                                   | Classifies the target by content and shape; binary targets route through the eighteen-row binary router.                             |
+| `inspect` | `<approved-root> <jsonl-path>`        | Several independent indexed reads for one decision                                               | One readiness check, then every declared read concurrently; the inspect route never indexes.                                         |
+
+Every envelope carries `ok`, `status`, `transport`, `source`, `query`, `results`, `reliability`,
+`attempts`, and `next` with the same schema regardless of transport. Backend storage paths are
+redacted as `<backend-store>`; never access the backend storage directly. A cache-private or sandbox
+denial is a transport failure, never an empty result.
+
+Inspection JSONL operations:
+
+```jsonl
+{"operation":"architecture","path":"<directory-prefix>"}
+{"operation":"schema"}
+{"operation":"search-graph","namePattern":"<regular-expression>","label":"<graph-label>","limit":<positive-integer>}
+{"operation":"snippet","qualifiedName":"<qualified-name>"}
+{"operation":"trace","qualifiedName":"<qualified-name>","direction":"<inbound-or-outbound>","depth":<positive-integer>}
+{"operation":"search-code","pattern":"<literal-pattern>","limit":<positive-integer>}
+```
+
+`OKF` means Open Knowledge Format: the Markdown/frontmatter representation and indexing convention
+used by the private KB. It describes how knowledge is represented, not what the knowledge is about.
+The private-KB root is independent of `<agents-root>` and cannot be selected or overridden by a
+project runtime.

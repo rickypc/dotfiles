@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
+  "document": "skills/skill-manager/references/objective-reader.md",
+  "documentSha256": "35cf36cde8b05da2fc4a4cbf2dd29443a5731e49b7e6886a2056c10ff4a49955",
+  "fingerprint": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04"],
+    "validationPassed": 0,
+    "validationTotal": 0
+  },
+  "reason": "",
+  "schema": 1,
+  "selfSha256": "694eb51d67e33c42fda67914932ed8d6edde36b00d83684335783cae5a36d0bc",
+  "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
+  "setSha256": "978e0f5b9fd16086f0fda22558e2ec1d9f6df23e581ef090a8c711e459b5c647"
+}

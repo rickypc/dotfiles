@@ -1,21 +1,5 @@
 ---
 atoms:
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-995ba849ea
-    placements:
-      - headingPath:
-          - Content Writer
-          - 1. Role & Scope
-    precedence: 0
-    probeIds:
-      - validation-10
-      - validation-14
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 995ba849ea6fac8e9bf4b6b841b30969ae8aabc4e3c0b858f874b8fb6923fb94
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -36,27 +20,14 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-f66d1f24f1
+    id: r-c04c8e1a78
     placements:
       - headingPath: &ref_0
           - Content Writer
           - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
-      - validation-15
-    status: active
-    tags: []
-    textSha256: f66d1f24f17a68dccaaefb78e051efbbe1062e04a93a54a2312f9b48f3b56969
-  - behavioral: true
-    harmful: 0
-    helpful: 0
-    id: r-c04c8e1a78
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
       - train-01
-      - validation-15
     status: active
     tags:
       - boundary
@@ -103,7 +74,6 @@ atoms:
       - headingPath: *ref_1
     precedence: 0
     probeIds:
-      - pool-01
       - train-04
     status: active
     tags:
@@ -285,36 +255,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-c6364c807e
-    placements:
-      - headingPath: &ref_6
-          - Content Writer
-          - 3. Immutable Operational Rules
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: c6364c807eb30bca66443a0bc9a30c62dc13a44938c349867fa80ab06d7006e9
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-2b546fe228
-    placements:
-      - headingPath: *ref_6
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 2b546fe228c2f60fc7e92c30cd325e99db0c05691d380943bb79e99c13bdb2ad
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-d05c2f7f69
     placements:
       - headingPath:
@@ -327,67 +267,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: d05c2f7f6996af815a9133ad93bfcfabaa45ca0b0eee33fe0747c5f94b9faee5
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-cd11e7ee3b
-    placements:
-      - headingPath:
-          - Content Writer
-          - 4. Input & Context Schema
-    precedence: 0
-    probeIds:
-      - validation-03
-      - validation-16
-    status: active
-    tags:
-      - combined_pressure
-      - exception_failure
-      - rule_meaning
-    textSha256: cd11e7ee3b787bfd284b82b519e19b40ac3db51727e8737a5b2434957fbc8bcc
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-5dde61f843
-    placements:
-      - headingPath:
-          - Content Writer
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-09
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 5dde61f843c37a58b0b7ba8c22df9cce59a6323f08454a724e533228994bcfab
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-a8faa1c58f
-    placements:
-      - headingPath: &ref_7
-          - Content Writer
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-17
-    status: active
-    tags: []
-    textSha256: a8faa1c58f97bf6c1d58dded02a8b7f38dd7bfd5c84290f456ca4163ab69be28
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-5f1c182b7e
-    placements:
-      - headingPath: *ref_7
-    precedence: 0
-    probeIds:
-      - validation-17
-    status: active
-    tags: []
-    textSha256: 5f1c182b7e5ab7915ab7cbe3127e9ecb795cceaeed5618e2ab25dd905d8f1fe1
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-2b93b5e2b7
@@ -406,37 +286,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-e0ee759637
-    placements:
-      - headingPath:
-          - Content Writer
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-11
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: e0ee759637dcd6dda18e565bcdf3ea305c2122c12039bef198b03cd0966180e9
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-a59f23317d
-    placements:
-      - headingPath:
-          - Content Writer
-          - 5. Ordered Execution Chain
-    precedence: 0
-    probeIds:
-      - validation-12
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: a59f23317d36a182bf2464c17b7aae2524137dcf7505d3e9eb0ac481e9923dbc
-  - behavioral: true
-    harmful: 0
-    helpful: 0
     id: r-021bf776b3
     placements:
       - headingPath:
@@ -445,7 +294,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-11
-      - validation-08
     status: active
     tags:
       - rule_meaning
@@ -492,7 +340,7 @@ atoms:
     helpful: 0
     id: r-2e15fdd775
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_6
           - Content Writer
           - 5. Ordered Execution Chain
           - Refresh and research distillation
@@ -509,7 +357,7 @@ atoms:
     helpful: 0
     id: r-cab96e599f
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-12
@@ -518,38 +366,6 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: cab96e599f247a20393ab0874277cdfdf76dbf16ff25ed56a49490decac295f1
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-0b4902121c
-    placements:
-      - headingPath:
-          - Content Writer
-          - 6. Output & Completion Contract
-    precedence: 0
-    probeIds:
-      - validation-04
-      - validation-18
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 0b4902121c53f5c596f5db61a2274525e89305e9b24f293ce8d118f2748e8508
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-9a310b93eb
-    placements:
-      - headingPath:
-          - Content Writer
-          - 6. Output & Completion Contract
-          - Content quality matrix
-    precedence: 0
-    probeIds:
-      - validation-13
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 9a310b93eba1e15f036dc3a9cf6ff4eea633fffcd791bc7ad660bc14a579befe
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -567,40 +383,6 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: f4b4615c4afd00228079d44ea272ef9dfe2b924462c6df4c8199b148aca4dd09
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-bf63878a9c
-    placements:
-      - headingPath:
-          - Content Writer
-          - 6. Output & Completion Contract
-          - Content quality matrix
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: bf63878a9ca502e4f8a6e756f2bba68a5de59365a29f2cab069ba82b6aef0fc3
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-ea8f8662b1
-    placements:
-      - headingPath:
-          - Content Writer
-          - 6. Output & Completion Contract
-          - Content quality matrix
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: ea8f8662b14d6f502e2acbbe011844adc97085a5af128ffe68af16053bd83f61
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -628,7 +410,6 @@ atoms:
           - Content quality matrix
     precedence: 0
     probeIds:
-      - pool-02
       - train-16
     status: active
     tags:
@@ -638,15 +419,214 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-995ba849ea
+    placements:
+      - headingPath:
+          - Content Writer
+          - 1. Role & Scope
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 995ba849ea6fac8e9bf4b6b841b30969ae8aabc4e3c0b858f874b8fb6923fb94
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-f66d1f24f1
+    placements:
+      - headingPath:
+          - Content Writer
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: f66d1f24f17a68dccaaefb78e051efbbe1062e04a93a54a2312f9b48f3b56969
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-c6364c807e
+    placements:
+      - headingPath: &ref_7
+          - Content Writer
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: c6364c807eb30bca66443a0bc9a30c62dc13a44938c349867fa80ab06d7006e9
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-2b546fe228
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 2b546fe228c2f60fc7e92c30cd325e99db0c05691d380943bb79e99c13bdb2ad
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-cd11e7ee3b
+    placements:
+      - headingPath:
+          - Content Writer
+          - 4. Input & Context Schema
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - exception_failure
+      - rule_meaning
+    textSha256: cd11e7ee3b787bfd284b82b519e19b40ac3db51727e8737a5b2434957fbc8bcc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-5dde61f843
+    placements:
+      - headingPath:
+          - Content Writer
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 5dde61f843c37a58b0b7ba8c22df9cce59a6323f08454a724e533228994bcfab
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-a8faa1c58f
+    placements:
+      - headingPath: &ref_8
+          - Content Writer
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: a8faa1c58f97bf6c1d58dded02a8b7f38dd7bfd5c84290f456ca4163ab69be28
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-5f1c182b7e
+    placements:
+      - headingPath: *ref_8
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 5f1c182b7e5ab7915ab7cbe3127e9ecb795cceaeed5618e2ab25dd905d8f1fe1
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-e0ee759637
+    placements:
+      - headingPath:
+          - Content Writer
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: e0ee759637dcd6dda18e565bcdf3ea305c2122c12039bef198b03cd0966180e9
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a59f23317d
+    placements:
+      - headingPath:
+          - Content Writer
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: a59f23317d36a182bf2464c17b7aae2524137dcf7505d3e9eb0ac481e9923dbc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0b4902121c
+    placements:
+      - headingPath:
+          - Content Writer
+          - 6. Output & Completion Contract
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 0b4902121c53f5c596f5db61a2274525e89305e9b24f293ce8d118f2748e8508
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9a310b93eb
+    placements:
+      - headingPath:
+          - Content Writer
+          - 6. Output & Completion Contract
+          - Content quality matrix
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 9a310b93eba1e15f036dc3a9cf6ff4eea633fffcd791bc7ad660bc14a579befe
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-bf63878a9c
+    placements:
+      - headingPath:
+          - Content Writer
+          - 6. Output & Completion Contract
+          - Content quality matrix
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: bf63878a9ca502e4f8a6e756f2bba68a5de59365a29f2cab069ba82b6aef0fc3
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ea8f8662b1
+    placements:
+      - headingPath:
+          - Content Writer
+          - 6. Output & Completion Contract
+          - Content quality matrix
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: ea8f8662b14d6f502e2acbbe011844adc97085a5af128ffe68af16053bd83f61
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-3fe5732c80
     placements:
       - headingPath:
           - Content Writer
           - 7. Evaluation Anchors
     precedence: 0
-    probeIds:
-      - validation-07
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - combined_pressure
       - exception_failure
@@ -711,68 +691,54 @@ sensitivity:
     probeId: train-12
   - mutantsFlipped: 0
     mutantsTried: 1
+    probeId: train-14
+  - mutantsFlipped: 1
+    mutantsTried: 2
+    probeId: train-17
+  - mutantsFlipped: 0
+    mutantsTried: 1
     probeId: train-21
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-24
   - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-02
-  - mutantsFlipped: 0
     mutantsTried: 1
-    probeId: validation-03
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-12
+    probeId: train-28
 source: skills/content-writer/SKILL.md
 tags:
   - atoms
 title: Atom map for skills/content-writer/SKILL.md
 type: atom-map
 ---
+
 Atoms for `skills/content-writer/SKILL.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-995ba849ea` | Content Writer > 1. Role & Scope | 2 |
-| `r-05e38e852e` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-f66d1f24f1` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-c04c8e1a78` | Content Writer > 3. Immutable Operational Rules | 2 |
-| `r-ef62369af9` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-a68c27bdaa` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-d66913f8bc` | Content Writer > 3. Immutable Operational Rules | 2 |
-| `r-80a3f8f6cd` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-0b3b05e012` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-e9cbcb1e4b` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-c6656391e2` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-94ecc8d759` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-5aabb81452` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-0ec42695ae` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-402bfde4f3` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-07d42d731a` | Content Writer > 3. Immutable Operational Rules | 3 |
-| `r-0e1df84362` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-9299588217` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-a403e5978d` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-c6364c807e` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-2b546fe228` | Content Writer > 3. Immutable Operational Rules | 1 |
-| `r-d05c2f7f69` | Content Writer > 4. Input & Context Schema | 1 |
-| `r-cd11e7ee3b` | Content Writer > 4. Input & Context Schema | 2 |
-| `r-5dde61f843` | Content Writer > 5. Ordered Execution Chain | 1 |
-| `r-a8faa1c58f` | Content Writer > 5. Ordered Execution Chain | 1 |
-| `r-5f1c182b7e` | Content Writer > 5. Ordered Execution Chain | 1 |
-| `r-2b93b5e2b7` | Content Writer > 5. Ordered Execution Chain | 1 |
-| `r-e0ee759637` | Content Writer > 5. Ordered Execution Chain | 1 |
-| `r-a59f23317d` | Content Writer > 5. Ordered Execution Chain | 1 |
-| `r-021bf776b3` | Content Writer > 5. Ordered Execution Chain | 2 |
-| `r-2e92f2272a` | Content Writer > 5. Ordered Execution Chain > Research ledger and claim matrix | 1 |
-| `r-70cd77ce72` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1 |
-| `r-2e15fdd775` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1 |
-| `r-cab96e599f` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1 |
-| `r-0b4902121c` | Content Writer > 6. Output & Completion Contract | 2 |
-| `r-9a310b93eb` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
-| `r-f4b4615c4a` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
-| `r-bf63878a9c` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
-| `r-ea8f8662b1` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
-| `r-01a42638f6` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 1 |
-| `r-4ebc69c606` | Content Writer > 6. Output & Completion Contract > Content quality matrix | 2 |
-| `r-3fe5732c80` | Content Writer > 7. Evaluation Anchors | 1 |
+| Atom           | Placements                                                                      | Probes |
+| -------------- | ------------------------------------------------------------------------------- | ------ |
+| `r-05e38e852e` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-c04c8e1a78` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-ef62369af9` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-a68c27bdaa` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-d66913f8bc` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-80a3f8f6cd` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-0b3b05e012` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-e9cbcb1e4b` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-c6656391e2` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-94ecc8d759` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-5aabb81452` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-0ec42695ae` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-402bfde4f3` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-07d42d731a` | Content Writer > 3. Immutable Operational Rules                                 | 3      |
+| `r-0e1df84362` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-9299588217` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-a403e5978d` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-d05c2f7f69` | Content Writer > 4. Input & Context Schema                                      | 1      |
+| `r-2b93b5e2b7` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
+| `r-021bf776b3` | Content Writer > 5. Ordered Execution Chain                                     | 1      |
+| `r-2e92f2272a` | Content Writer > 5. Ordered Execution Chain > Research ledger and claim matrix  | 1      |
+| `r-70cd77ce72` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1      |
+| `r-2e15fdd775` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1      |
+| `r-cab96e599f` | Content Writer > 5. Ordered Execution Chain > Refresh and research distillation | 1      |
+| `r-f4b4615c4a` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
+| `r-01a42638f6` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |
+| `r-4ebc69c606` | Content Writer > 6. Output & Completion Contract > Content quality matrix       | 1      |

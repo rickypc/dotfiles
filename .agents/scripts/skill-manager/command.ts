@@ -56,6 +56,14 @@ const SPECS: readonly Spec[] = [
     { check: 'boolean' },
   ],
   [
+    'balance',
+    'Preview or write answer-letter balance of the comprehension sets.',
+    '<absolute-agents-root>',
+    1,
+    1,
+    { write: 'boolean' },
+  ],
+  [
     'batch',
     'Run baseline or candidate evaluations for several skills.',
     '<review-id> <baseline|candidate> <absolute-matrix-jsonl-path> <absolute-skill-file-path>...',
@@ -92,6 +100,14 @@ const SPECS: readonly Spec[] = [
     '<absolute-agents-root> <absolute-proposal-json>',
     2,
     2,
+  ],
+  [
+    'register',
+    'Preview or write the manifest entries of new skill reference documents.',
+    '<absolute-agents-root> <reference-path>...',
+    2,
+    Number.POSITIVE_INFINITY,
+    { write: 'boolean' },
   ],
   [
     'ratchet',

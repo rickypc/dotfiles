@@ -368,7 +368,7 @@ const proseExtensions = new Set(['.md', '.txt', '.yaml', '.yml']);
 const isProsePath = (path: string): boolean => proseExtensions.has(extname(path));
 
 export const localMarkdownLinkTargets = (source: string): readonly string[] => {
-  const prose = source.replace(/```[\s\S]*?```/g, '');
+  const prose = source.replace(/```[\s\S]*?```/g, '').replace(/`[^`\n]+`/g, '');
   const targets: string[] = [];
   for (const match of prose.matchAll(/!?\[[^\]]*\]\((?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\)/g)) {
     targets.push(match[1] ?? match[2] ?? '');
@@ -490,6 +490,21 @@ const instructionDocumentsIn = async (
     .sort();
 };
 
+// Rules relocated to a linked reference still satisfy the skill's contract cases.
+const linkedEvidenceText = async (
+  fileSystem: Pick<FileSystem, 'readFile'>,
+  skillPath: string,
+  sourceText: string,
+): Promise<string> => {
+  const targets = localMarkdownLinkTargets(sourceText)
+    .map((target) => target.split('#')[0] ?? '')
+    .filter((target) => target.endsWith('.md') && !/^[a-z]+:/u.test(target));
+  const texts = await Promise.all(
+    [...new Set(targets)].map((target) => readOptional(fileSystem, join(skillPath, target))),
+  );
+  return texts.filter((text) => text !== undefined).join('\n');
+};
+
 // A project-local runtime lives in `<project-root>/.agents`; its project-root instruction files
 // need sets too. The machine-wide runtime in the home directory has no project root.
 const projectRootFor = (agentsRoot: string): string | undefined => {
@@ -519,6 +534,7 @@ const validateEvaluationMatrix = (
   matrix: Parameters<typeof validateRubricForMatrix>[1],
   matrixPath: string,
   sourceText: string,
+  linkedText: string,
   sourceFingerprint: string,
 ): { readonly candidateCount: number; readonly challengeCount: number } => {
   validateRubricForMatrix(rubric, matrix);
@@ -531,7 +547,7 @@ const validateEvaluationMatrix = (
   for (const { label, phase } of phases) {
     const receipt = evaluateSkillMatrix(
       matrix,
-      { delegatedChecks: {}, ownedFiles: new Set(), text: sourceText },
+      { delegatedChecks: {}, linkedText, ownedFiles: new Set(), text: sourceText },
       sourceFingerprint,
       phase,
     );
@@ -619,6 +635,7 @@ export const validateSkillEvaluations = async (
   const sourcePath = join(skillPath, 'SKILL.md');
   const sourceText = await fileSystem.readFile(sourcePath, 'utf8');
   const sourceFingerprint = fingerprint(sourceText);
+  const linkedText = await linkedEvidenceText(fileSystem, skillPath, sourceText);
   const evaluationPaths = await skillEvaluationPathsFor(fileSystem, skillPath);
   const rubricText = (await readOptional(fileSystem, evaluationPaths.rubricPath)) ?? '';
   if (!rubricText.trim()) {
@@ -641,6 +658,7 @@ export const validateSkillEvaluations = async (
       matrix,
       matrixPath,
       sourceText,
+      linkedText,
       sourceFingerprint,
     );
     candidateCount += counts.candidateCount;

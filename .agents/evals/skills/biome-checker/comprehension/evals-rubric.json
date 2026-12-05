@@ -41,6 +41,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "In the fresh-session JSON result protocol, which status comes with an action packet?\nA) passed\nB) blocked\nC) failed\nD) not-applicable",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "B",
       "id": "validation-02",
       "query": "Which verifier id does the rubric frontmatter list?\nA) shell-output\nB) source-structure\nC) exact-match\nD) persona-check",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "What must selected-path verification avoid, according to the rubric?\nA) Running Biome on TypeScript\nB) Reporting any lint results\nC) Checking more than one path\nD) Target configuration changes and semantic declaration edits",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -83,6 +86,7 @@
       "expected": "A",
       "id": "validation-04",
       "query": "Which three behaviors does the rubric say are verified for selected paths?\nA) Lint, TypeScript, and top-level declaration order\nB) Lint, unit tests, and top-level declaration order\nC) Lint, TypeScript, and import order\nD) Formatting, TypeScript, and top-level declaration order",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +94,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "In the shared seven-part skill contract, which part is the fifth?\nA) Input and context schema\nB) Output and completion contract\nC) Evaluation anchors\nD) Ordered execution chain",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

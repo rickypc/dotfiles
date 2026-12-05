@@ -13,7 +13,7 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/aidx/references/execution-contract.md",
   "documentSha256": "f59c37e9fe815c16dc3d2437d503d70681a42e784e78c2417391e1b3ce37bba3",
   "fingerprint": {
@@ -35,12 +35,12 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "8b21cb7e1d7390247697ea400cac63a57ee94c404b293dbc5863b929f188a1f8",
+  "selfSha256": "51ead9290cf80e1e0a81d1c2c8db9e1b1dbf91e770de3b3a30b83680a94f2b1b",
   "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
-  "setSha256": "e6ab9be57bad418d32edab33f55ccc3645686408c7ce57900da47ecc292793ac"
+  "setSha256": "eaf3802db3eae64afcd00b86c35be771816882e0005ca91dfe68a5ff13bdd908"
 }

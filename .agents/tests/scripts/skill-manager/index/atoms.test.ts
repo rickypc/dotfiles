@@ -1,7 +1,8 @@
 import { expect, test } from 'bun:test';
 import { run, usage } from '../../../../scripts/skill-manager/index.js';
+import { formatJson } from '../../../../utils/json-format.js';
 
-const json = (value: unknown): string => `${JSON.stringify(value, null, 2)}\n`;
+const json = (value: unknown): string => formatJson(value);
 
 const world = () => {
   const files = new Map<string, string>([

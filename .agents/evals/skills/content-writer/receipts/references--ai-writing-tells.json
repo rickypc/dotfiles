@@ -33,12 +33,12 @@
       "train-07",
       "train-08"
     ],
-    "validationPassed": 4,
-    "validationTotal": 4
+    "validationPassed": 0,
+    "validationTotal": 0
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "fa9f639bdf750d2b9ed7efb9105d6b8924c6d4a47d01e9b9fee90c7c13767d69",
+  "selfSha256": "854523ccf9d7b09a832c80e840c145332972732ac16fbb0b91d0c8b162d766a5",
   "setPath": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
-  "setSha256": "7c0489efaaaaf59fdefc01b41268c270729626bdb283c665a4084afa21106cbc"
+  "setSha256": "48e8f7ceafe2b8b2cc67790bde300283edd39a75a1df241a2a19685253d6fba0"
 }

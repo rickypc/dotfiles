@@ -56,9 +56,10 @@ and all scope folders without `ls`-ing directories.
 - Do not create a new concept when an existing matching concept can be safely updated. Do not move,
   delete, or merge concepts during reconciliation. Ambiguous ownership is a user decision.
 - Use the owning command and the required absolute temporary request-file transport for writes. A
-  missing scope folder is valid for `new-primary`; `writeText` recursively creates missing concept,
-  subject, scope, and root directories. For `new-primary`, capture recursively creates missing
-  concept, subject, scope, and root directories; it writes the concept and all three index.md files.
+  missing scope folder is valid for `new-primary` only (search never creates it); `writeText`
+  recursively creates missing concept, subject, scope, and root directories. For `new-primary`,
+  capture recursively creates missing concept, subject, scope, and root directories; it writes the
+  concept and all three index.md files.
 - For a concept update, guard each changed Markdown source with `/md-compress` `guard` (no-edit
   validation) or `begin`/`finalize` (with edit), then validate OKF structure and protected content.
   A compression backup is outside the KB tree.
@@ -180,8 +181,14 @@ each remaining directory level in the `from` path after the common prefix, then 
 - Two levels up: `from` = `idx/sub1/sub2/A.md`, `to` = `idx/sub3/B.md` → `](../../sub3/B.md)`
 - Two levels up, other names: `from` = `idx/a/b/X.md`, `to` = `idx/c/Y.md` → `](../../c/Y.md)`
 
-Rule of thumb: count how many folders the `from` file sits below the folder that both paths share,
-and write that many `../`. The shared folder name itself is never written.
+Count the folders from the `from` file up to the shared folder.
+
+One folder below the shared folder: write one `../`. Example: `idx/sub1/A.md` to `idx/sub2/B.md` is
+`](../sub2/B.md)`.
+
+Two folders below the shared folder: write `../../`.
+
+Never write the shared folder name itself.
 
 The `shared/` scope follows the same rule: `from` = `idx/sub/A.md`, `to` = `shared/team/B.md` →
 `](../../shared/team/B.md)`. The writer's string-only fields include `content` and `write`; the
@@ -283,8 +290,14 @@ the private KB. The `discovery` envelope records the local repo-search attempt. 
 deduplicated and ordered by title/description coverage.
 
 For several independent terms use `search-batch` with the private-KB root and one to four distinct
-queries. A missing scope folder yields no local concepts. ### Admission, access, and usefulness
-judgment
+queries.
+
+A missing scope folder yields no local concepts; search never creates it, so the result is empty,
+not an error and not a created folder.
+
+Only a successful `new-primary` capture creates a scope folder.
+
+### Admission, access, and usefulness judgment
 
 Admission: capture, import-plan, and reconcile run admission judgment before writing concepts. A
 rejected admission writes no concept or navigation index. Checks cover metadata, non-placeholder
@@ -292,9 +305,9 @@ body, source evidence, and deterministic discoverability. This deterministic str
 provenance gate does not establish truth.
 
 OKF Markdown remains the canonical knowledge content. SQLite is an append-only telemetry ledger, not
-a content index. Admission and capture do not create or refresh a persistent content index. A
-missing scope folder yields no local concepts from search or search-batch; only a successful
-new-primary capture creates its directories and navigation indexes.
+a content index. Admission and capture do not create or refresh a persistent content index. Only a
+successful new-primary capture creates directories and navigation indexes; search and search-batch
+never do.
 
 search, related, search-batch, and read accept an optional --session-id and append access events.
 Ordered search hits preserve the returned rank. Read and injection events carry the exact content

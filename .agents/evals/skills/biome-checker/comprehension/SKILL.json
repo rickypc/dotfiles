@@ -111,6 +111,7 @@
       "expected": "D",
       "id": "validation-01",
       "query": "A returned packet's reorder would only work if a function signature were rewritten. What is allowed?\nA) Rewrite the signature as long as the body stays the same\nB) Rewrite the signature if a comment explains it\nC) Rename the function and update its exports\nD) Nothing; the reorder never changes bodies, signatures, comments, imports, exports, names, or configuration",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +119,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "Two runtime declarations in a file do not depend on each other. In what order do they belong?\nA) Alphabetical, as independent declarations; dependencies come first\nB) In the order they were written\nC) Longest declaration first\nD) Exported declarations first, then private ones",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +127,7 @@
       "expected": "B",
       "id": "validation-03",
       "query": "The global gate runs on a healthy tree where every file passes. What does it emit?\nA) One line per checked file\nB) One checked-file summary\nC) Nothing at all\nD) Only the declaration-order packets",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +135,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "What serves as the proof that a focused check succeeded?\nA) The agent's own summary of what it ran\nB) The absence of any error text in chat\nC) The JSON receipt and exit status\nD) A passing test for an unrelated path",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +143,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "A declaration-order failure has a safe packet. The agent applied the packet but has not rerun the checker. Is failure handling complete?\nA) No, it is complete only after the identical checker is rerun\nB) Yes, applying the packet completes it\nC) Yes, once the user is told the packet was applied\nD) No, the agent must also run Biome autofix on the directory",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +151,7 @@
       "expected": "B",
       "id": "validation-06",
       "query": "The user passes many paths that share one check boundary and wants a concise multi-file receipt. Which optional input applies?\nA) A comment-defined region list\nB) A grouped path list with summary mode\nC) A shorthand argument that skips Biome\nD) A path list with --apply to fix them all",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -237,6 +243,7 @@
       "expected": "C",
       "id": "validation-07",
       "query": "A failed packet lists only src/a.ts in allowedPaths. The agent also notices that src/b.ts has noncanonical order. What may it reorder?\nA) Both files, since both are noncanonical\nB) src/b.ts first, then src/a.ts\nC) Whole declarations in src/a.ts only\nD) Individual statements in either file",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -244,6 +251,7 @@
       "expected": "B",
       "id": "validation-08",
       "query": "What is the order of the ordered execution chain for a TypeScript path?\nA) Declaration-order check, permitted reorder, Biome and bun check, receipt\nB) Biome and bun check, declaration-order check, permitted reorder, receipt\nC) Permitted reorder, Biome and bun check, declaration-order check, receipt\nD) Biome, receipt, declaration-order check, then bun check",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +259,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "The agent ran bun <agents-root>/scripts/declaration-order.ts src/a.ts, got status failed, and applied the packet with --apply. Which command does it rerun to verify?\nA) The same declaration-order.ts inspection command without --apply\nB) declaration-order.ts --apply again\nC) declaration-order.ts --summary only\nD) biome-checker.ts alone",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +267,7 @@
       "expected": "B",
       "id": "validation-10",
       "query": "Which checkers does the global bun run test:lint gate run?\nA) Biome only\nB) Biome, declaration-order inspection for every TypeScript source, and the all-skill validator\nC) Biome, bun check, and the all-skill validator\nD) Declaration-order inspection and bun check",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +275,7 @@
       "expected": "C",
       "id": "validation-11",
       "query": "The global gate fails because 2 of 500 files failed. What does the failure output contain?\nA) A receipt line for all 500 files\nB) A single checked-file summary and nothing else\nC) Only the failed or blocked paths and their action packets\nD) Only the first failing path",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -272,6 +283,7 @@
       "expected": "D",
       "id": "validation-12",
       "query": "A selected file has a function whose inner body contains a side-effecting call, nested inside the function. How much of the syntax tree does the declaration-order check inspect?\nA) The whole tree, recursively\nB) Only exported declarations\nC) Only the comments\nD) Only direct program children",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -279,6 +291,7 @@
       "expected": "B",
       "id": "validation-13",
       "query": "For a selected file named app.jsx, which grammar is used for inspection and what is its type check result?\nA) TypeScript grammar; bun check runs\nB) TSX grammar; type check is not-applicable\nC) TypeScript grammar; type check is not-applicable\nD) TSX grammar; bun check runs",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -286,6 +299,7 @@
       "expected": "D",
       "id": "validation-14",
       "query": "Biome reports errors on a selected file that a stricter target-project config would avoid. What is the permitted way to get a green result?\nA) Relax the target project's Biome configuration for that path\nB) Add or upgrade dependencies in the target package\nC) Switch to the target project's own config instead of the shared one\nD) None of those; use the shared config unchanged and do not alter target configuration or dependencies",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -293,6 +307,7 @@
       "expected": "A",
       "id": "validation-15",
       "query": "How must the declaration-order inspection treat import statements among top-level children?\nA) As barriers that are not crossed or repaired\nB) As movable declarations sorted alphabetically with the rest\nC) As ignorable statements that can be reordered across freely\nD) As barriers only when they are side-effect imports",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -300,6 +315,7 @@
       "expected": "A",
       "id": "validation-16",
       "query": "When is the apply flag of the declaration-order command permitted?\nA) Only after a failed packet has been reviewed; it applies whole-declaration moves\nB) Whenever the user selects a TypeScript path, before any inspection\nC) After a blocked result, to break the cycle or shadowing\nD) Any time, since it only moves comments and section markers",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -307,6 +323,7 @@
       "expected": "C",
       "id": "validation-17",
       "query": "What does the global lint gate output look like for a healthy run versus a failing one?\nA) Healthy run lists every path's full receipt; failure lists only counts\nB) Both emit the complete per-path JSON for every file\nC) Healthy run emits one checked-file summary; failure retains only failed or blocked paths and their action packets\nD) Healthy run is silent; failure lists every checked path",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

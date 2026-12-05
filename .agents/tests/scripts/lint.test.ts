@@ -31,12 +31,9 @@ const makeContext = () => {
   return { context, err, out };
 };
 
-test('limits Biome to JavaScript and TypeScript sources, leaving evaluation data unchanged', () => {
+test('checks every file with Biome and fails on warnings', () => {
   const biome = lintCommandsFor('/agents').find(({ name }) => name === 'biome');
-  expect(biome?.spec.args).toEqual([
-    '-lc',
-    "rg --files -0 -g '*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}' | xargs -0 bun x biome check",
-  ]);
+  expect(biome?.spec.args).toEqual(['-lc', 'bun x biome check . --error-on-warnings']);
 });
 
 test('prints every receipt in the envelope when all commands pass', async () => {
@@ -75,7 +72,7 @@ test('replays diagnostics as text and exits 1 with every receipt after a failed 
     ['--format', 'text'],
     text.context,
   );
-  expect(text.err[0]).toContain('xargs -0 bun x biome check');
+  expect(text.err[0]).toContain('bun x biome check . --error-on-warnings');
   expect(text.err[0]).toContain('Lint failed: biome.');
 });
 

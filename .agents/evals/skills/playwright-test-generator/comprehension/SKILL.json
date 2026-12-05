@@ -104,6 +104,7 @@
       "expected": "A",
       "id": "validation-01",
       "query": "The agent runs the project command with the project trace option to debug a failure. What is that run?\nA) A project-owned debug artifact, not a final gate; repair then rerun\nB) The final gate\nC) Proof that the criterion is accepted\nD) A replacement for the focused command",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -111,6 +112,7 @@
       "expected": "D",
       "id": "validation-02",
       "query": "Where should expected outcomes in a test come from?\nA) The implementation code\nB) The page source text\nC) The existing snapshot of the current page\nD) The accepted criterion",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +120,7 @@
       "expected": "B",
       "id": "validation-03",
       "query": "Which item belongs in a successful result returned by the skill?\nA) A list of global dependencies installed\nB) Mutation result and the final-gate receipt\nC) An exploratory-only test\nD) A second gate result",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +128,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "A criterion is about responsive layout. What should the test use?\nA) A single default viewport for all tests\nB) Any visual baseline that is available\nC) The required viewports and only stable project-owned visual baselines\nD) Screenshots from a local machine only",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +136,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "While building the coverage matrix, the agent meets a criterion that is ambiguous or covers only the happy path. What should it do?\nA) Reject it\nB) Test only the happy path\nC) Guess the missing negative path\nD) Merge it into another criterion",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +144,7 @@
       "expected": "D",
       "id": "validation-06",
       "query": "A criterion covers a valid controlled write. What should the test assert?\nA) Only that no write request occurred\nB) Only the HTTP status code\nC) Only that the form was visible\nD) Successful write feedback, call count, and controlled side effects",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -230,6 +236,7 @@
       "expected": "A",
       "id": "validation-07",
       "query": "The user supplies criteria for a login-error flow, the project root, and the runner, but no browser project, viewport, budget, or trace option. None of the criteria is about performance. What follows?\nA) Proceed, because those inputs are optional\nB) Stop, because a viewport is required\nC) Stop, because a budget is required for every test\nD) Ask for a trace option first",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -237,6 +244,7 @@
       "expected": "B",
       "id": "validation-08",
       "query": "In the command table, what is the project action for discovering ownership, and what is its required input?\nA) Run the test path; requires the test command\nB) Read manifest and Playwright configuration; requires the project root\nC) Run with --project; requires a configured browser\nD) Read the trace; requires the trace option",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -244,6 +252,7 @@
       "expected": "C",
       "id": "validation-09",
       "query": "Which item is named as the proof of acceptance?\nA) A screenshot of the finished page\nB) A passing mutation check alone\nC) The configured project command executing the real flow\nD) An HTTP 200 from the start command",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -251,6 +260,7 @@
       "expected": "D",
       "id": "validation-10",
       "query": "Criteria include two form criteria and one performance criterion, and no project-owned budget exists. What happens?\nA) All generation stops\nB) Form tests are written and the agent invents a performance threshold\nC) Form tests are written and a performance test uses a Core Web Vitals default\nD) The performance branch stops without a substitute while the form criteria proceed",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -258,6 +268,7 @@
       "expected": "B",
       "id": "validation-11",
       "query": "Which set does the matrix list for each accepted criterion?\nA) Condition, action, observable outcome, source file, and final gate\nB) Condition, action, observable outcome, target viewport where material, negative/recovery paths, and the existing exact covering test\nC) Condition, action, observable outcome, viewport for every criterion, happy path only, and the existing exact covering test\nD) Condition, action, trace option, target viewport where material, negative/recovery paths, and the implementation file",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -265,6 +276,7 @@
       "expected": "A",
       "id": "validation-12",
       "query": "A test needs to find the Save button. What does the Assert step prefer?\nA) Semantic locators and visible assertions\nB) CSS class selectors with snapshot assertions\nC) XPath selectors with a source-text match\nD) Test IDs read from the implementation source",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

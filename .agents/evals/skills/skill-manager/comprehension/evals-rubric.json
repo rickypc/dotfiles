@@ -41,6 +41,7 @@
       "expected": "D",
       "id": "validation-01",
       "query": "A skill update is being prepared. Which cases are left out of the candidate action packet?\nA) Candidate cases\nB) All matrix cases\nC) Cases with failing assertions\nD) Challenge cases",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "B",
       "id": "validation-02",
       "query": "A skill update has a perfect matrix score and a passing candidate receipt. Can the update be closed?\nA) Yes, a perfect score closes the update\nB) No, deterministic gates and the owner's review receipt are still required\nC) Yes, if the challenge receipt also passes\nD) No, a human must rerun the matrix three times first",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "C",
       "id": "validation-03",
       "query": "A migrated skill has a section titled Ordered Execution Chain. How must that section begin?\nA) With a command table of four columns\nB) With the numbered steps and no diagram\nC) With a plain-text flow diagram before the step-by-step explanation\nD) With the invocation catalog",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "A",
       "id": "validation-04",
       "query": "Which statement about invocation syntax and the normal route is correct for a migrated skill?\nA) Usage owns invocation syntax; the execution diagram owns the normal route.\nB) The execution diagram owns invocation syntax; Usage owns the normal route.\nC) Usage owns both the invocation syntax and the normal route.\nD) The downstream command table owns both the invocation syntax and the normal route.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "C",
       "id": "validation-05",
       "query": "A skill needs a concrete project path or assistant path to be written down. Where does the rubric allow concrete paths to appear?\nA) In the reusable skill guidance, as an example.\nB) In this rubric file, next to the placeholder.\nC) Only in the corresponding project or assistant local policy.\nD) Only in the shared ~/.agents/AGENTS.md file.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +123,7 @@
       "expected": "B",
       "id": "validation-06",
       "query": "The agents root holds GEMINI.md. A skill package holds assets/guide.md. Which need a comprehension set?\nA) GEMINI.md only.\nB) Both files.\nC) assets/guide.md only.\nD) Neither file.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +131,7 @@
       "expected": "D",
       "id": "validation-07",
       "query": "A near-miss query should not trigger the skill. It is run 3 times and one run loads the skill. Does it pass?\nA) Yes, because two of three runs agree.\nB) Yes, because near-miss queries only need a majority.\nC) No, but only if it is in the validation split.\nD) No, because every run must agree with its label.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

@@ -2524,7 +2524,7 @@
       "answersPath": "/private/tmp/aidx-phase1-gemma-answers.jsonl",
       "answersRows": 252,
       "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
-      "attemptedCommand": "/usr/bin/time -l bun scripts/weak-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
+      "attemptedCommand": "/usr/bin/time -l bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
       "benchmarkInput": "/Users/rhuang/.agents/evals/comprehension/AGENTS.json",
       "bundlePath": "/private/tmp/aidx-phase1-gemma-bundle.json",
       "bundleProfile": {
@@ -2555,7 +2555,7 @@
       "peakMemoryRecorded": true,
       "runLabelsPerQuery": 3,
       "sandboxFailure": {
-        "command": "bun scripts/weak-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
+        "command": "bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
         "exitCode": 2,
         "output": "No GPU adapter is available; this process is probably sandboxed. Run this one command outside the sandbox."
       },
@@ -2566,7 +2566,7 @@
     "ownerId": "weak-reader",
     "probeCount": 990,
     "sourceDocumentCount": 39,
-    "sourcePath": "scripts/weak-reader/index.ts"
+    "sourcePath": "scripts/objective-reader/index.ts"
   },
   "root": {
     "cases": {

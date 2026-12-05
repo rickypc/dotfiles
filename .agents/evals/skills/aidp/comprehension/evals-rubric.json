@@ -34,6 +34,7 @@
       "expected": "B",
       "id": "validation-01",
       "query": "What minimum pass rate does the rubric frontmatter require?\nA) 0.5\nB) 1\nC) 0.9\nD) 0.75",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -41,6 +42,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "Which visibility values does the rubric require each case to use?\nA) candidate and challenge\nB) public and private\nC) train and validation\nD) visible and hidden",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -69,6 +71,7 @@
       "expected": "B",
       "id": "validation-03",
       "query": "Where does the rubric say the Aegis-derived decision-quality method lives?\nA) In a separate Aegis skill that AIDP calls\nB) Inside AIDP\nC) In AIDX as its completion gate\nD) In the knowledge base only",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -76,6 +79,7 @@
       "expected": "A",
       "id": "validation-04",
       "query": "What schemaVersion does the rubric frontmatter declare?\nA) 1\nB) 2\nC) 0\nD) 1.5",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

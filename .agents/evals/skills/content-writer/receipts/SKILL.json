@@ -30,11 +30,11 @@
       "train-28",
       "train-finish-checks"
     ],
-    "validationPassed": 20
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/content-writer/SKILL.md",
-  "documentSha256": "94dad137242a1483be4941c6e762e2d08bbd4f1c07bfc51cf53bcad2641734f6",
+  "documentSha256": "090b8cdab3425daea9e771b9ab3c14a7e8144d596ea38fddcd9a49f30453054b",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -73,12 +73,12 @@
       "train-28",
       "train-finish-checks"
     ],
-    "validationPassed": 20,
-    "validationTotal": 20
+    "validationPassed": 0,
+    "validationTotal": 0
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "b437d2ec46c288f137a515861d103d955e11ed83eca3e67f564e33c50ed0f2bb",
+  "selfSha256": "7334f92007a8c2d957624a9b7c759b552fbce2d7e8ffcc60ec323d43bd6c82f7",
   "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
-  "setSha256": "f8558d75f1ea4b92b35dea0fe6c2456aefab63a330b0cc41139ee21f004a21bd"
+  "setSha256": "3b102dcc82d745b710596712353ccce56cabe17ec6d9b2fc68b224d69f4b1f54"
 }

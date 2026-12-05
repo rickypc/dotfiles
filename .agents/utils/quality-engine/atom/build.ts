@@ -1,4 +1,5 @@
 import type { FileSystem } from '../../filesystem.js';
+import { formatJson } from '../../json-format.js';
 import { renderOkfConcept } from '../../okf.js';
 import { baseName, isRecord, type OwnerEntry, ownerEntryOf, readJson } from './audit.js';
 import { type RuleRange, ruleRangesOf, tagBehavioral } from './behavior.js';
@@ -101,6 +102,18 @@ const editSourceHashes =
   };
 
 const FINGERPRINTED_ARTIFACTS = ['cases', 'activationQueries'] as const;
+
+// The repository formatter writes YAML strings double-quoted; js-yaml single-quotes some of them.
+const doubleQuoted = (text: string): string => {
+  const end = text.indexOf('\n---', 4);
+  const quoted = text
+    .slice(0, end)
+    .replace(
+      /^(\s*(?:- |[\w-]+: ))'((?:[^'"\\]|'')*)'$/gmu,
+      (_all, lead: string, inner: string) => `${lead}"${inner.replaceAll("''", "'")}"`,
+    );
+  return quoted + text.slice(end);
+};
 
 // The case matrix and activation queries are gated by a recorded SHA-256. Refreshing it here keeps
 // the value derived from the file instead of hand-edited. The retirement fingerprint stays manual
@@ -219,6 +232,20 @@ const ownersOf = (manifest: unknown, ownerId: string | undefined): readonly Owne
   return owners;
 };
 
+// Pads every column to its widest cell, the layout the repository formatter writes.
+const paddedTable = (header: readonly string[], rows: readonly (readonly string[])[]): string[] => {
+  const widths = header.map((cell, column) =>
+    Math.max(cell.length, ...rows.map((row) => (row[column] ?? '').length)),
+  );
+  const line = (cells: readonly string[]): string =>
+    `| ${cells.map((cell, column) => cell.padEnd(widths[column] ?? 0)).join(' | ')} |`;
+  return [
+    line(header),
+    line(widths.map((width) => '-'.repeat(width))),
+    ...rows.map((row) => line(row)),
+  ];
+};
+
 const probeIdsOf = (value: unknown): readonly BuildProbe[] =>
   (isRecord(value) && Array.isArray(value.queries) ? value.queries : []).flatMap((query) =>
     isRecord(query)
@@ -232,19 +259,18 @@ const probeIdsOf = (value: unknown): readonly BuildProbe[] =>
 export const renderAtomMap = (map: AtomMap): string => {
   const rows = map.atoms
     .filter((atom) => atom.status === 'active')
-    .map(
-      (atom) =>
-        `| \`${atom.id}\` | ${atom.placements
-          .map((place) => place.headingPath.join(' > '))
-          .join('; ')
-          .replaceAll('|', '/')} | ${atom.probeIds.length} |`,
-    );
+    .map((atom) => [
+      `\`${atom.id}\``,
+      atom.placements
+        .map((place) => place.headingPath.join(' > '))
+        .join('; ')
+        .replaceAll('|', '/'),
+      String(atom.probeIds.length),
+    ]);
   const body = [
     `Atoms for \`${map.source}\`.`,
     '',
-    '| Atom | Placements | Probes |',
-    '| --- | --- | --- |',
-    ...rows,
+    ...paddedTable(['Atom', 'Placements', 'Probes'], rows),
   ].join('\n');
   const metadata = {
     atoms: map.atoms,
@@ -256,7 +282,10 @@ export const renderAtomMap = (map: AtomMap): string => {
     title: `Atom map for ${map.source}`,
     type: 'atom-map',
   };
-  return renderOkfConcept(metadata, body);
+  return doubleQuoted(renderOkfConcept(metadata, body)).replace(
+    /\n---\n(?=Atoms for )/u,
+    '\n---\n\n',
+  );
 };
 
 export const resolveTarget = (setPath: string, target: unknown): string | undefined => {
@@ -338,10 +367,9 @@ const updateManifest = async (
 ): Promise<boolean> => {
   const text = await fileSystem.readFile(path, 'utf8');
   const manifest = JSON.parse(text) as Record<string, unknown>;
-  const indentation = text.match(/(?:^|\r?\n)([ \t]+)"/u)?.[1] ?? '  ';
   const lineEnding = text.includes('\r\n') ? '\r\n' : '\n';
   const serialize = (value: Record<string, unknown>): string =>
-    `${JSON.stringify(value, null, indentation)}\n`.replaceAll('\n', lineEnding);
+    formatJson(value).replaceAll('\n', lineEnding);
   if (serialize(manifest) !== text) {
     throw new Error(`Manifest does not round-trip byte-identically: ${path}`);
   }

@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
+  "document": "skills/skill-manager/references/command-details.md",
+  "documentSha256": "00613c9b7664bb5d0d20ea09563a6299872b6eb029493162be80a1b491dab4ca",
+  "fingerprint": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
+    "validationPassed": 0,
+    "validationTotal": 0
+  },
+  "reason": "",
+  "schema": 1,
+  "selfSha256": "b4a91321808fc644eb3874343f4dca5b156e3db1ce934ef1c51040bc09522adc",
+  "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
+  "setSha256": "ec9746779c53f6733722b1f35c3d621693e0fc172e3e4b8198385abf0a3db473"
+}

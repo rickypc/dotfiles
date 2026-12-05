@@ -63,11 +63,20 @@
       "evals/skills/skill-manager/atoms/SKILL.md",
       "evals/skills/skill-manager/atoms/evals-rubric.md",
       "evals/skills/skill-manager/atoms/references-agent-skills-guidance.md",
+      "evals/skills/skill-manager/atoms/references-atom-maps.md",
+      "evals/skills/skill-manager/atoms/references-authoring-rules.md",
+      "evals/skills/skill-manager/atoms/references-command-details.md",
+      "evals/skills/skill-manager/atoms/references-evaluation-contract.md",
       "evals/skills/skill-manager/atoms/references-index.md",
+      "evals/skills/skill-manager/atoms/references-instruction-gates.md",
       "evals/skills/skill-manager/atoms/references-librarian.md",
+      "evals/skills/skill-manager/atoms/references-objective-reader.md",
+      "evals/skills/skill-manager/atoms/references-runtime-discipline.md",
+      "evals/skills/skill-manager/atoms/references-script-contracts.md",
       "evals/skills/skill-manager/atoms/references-skill-lifecycle.md",
       "evals/skills/skill-manager/atoms/references-skill-template.md",
-      "evals/skills/skill-manager/atoms/references-train-protocol.md"
+      "evals/skills/skill-manager/atoms/references-train-protocol.md",
+      "evals/skills/skill-manager/atoms/references-training-rules.md"
     ],
     "caseRetirements": "evals/skills/skill-manager/retirements.json",
     "cases": "evals/skills/skill-manager/cases.jsonl",
@@ -183,6 +192,84 @@
         ],
         "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
         "sourcePath": "skills/skill-manager/SKILL.md"
+      },
+      {
+        "queryCount": 15,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14",
+          "train-15"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-training-rules.json",
+        "sourcePath": "skills/skill-manager/references/training-rules.md"
+      },
+      {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json",
+        "sourcePath": "skills/skill-manager/references/script-contracts.md"
+      },
+      {
+        "queryCount": 3,
+        "queryIds": ["train-01", "train-02", "train-03"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
+        "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+      },
+      {
+        "queryCount": 4,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
+        "sourcePath": "skills/skill-manager/references/objective-reader.md"
+      },
+      {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+      },
+      {
+        "queryCount": 5,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
+        "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+      },
+      {
+        "queryCount": 6,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
+        "sourcePath": "skills/skill-manager/references/command-details.md"
+      },
+      {
+        "queryCount": 7,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
+        "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+      },
+      {
+        "queryCount": 3,
+        "queryIds": ["train-01", "train-02", "train-03"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-atom-maps.json",
+        "sourcePath": "skills/skill-manager/references/atom-maps.md"
       },
       {
         "queryCount": 18,
@@ -415,6 +502,51 @@
         "sourcePath": "skills/skill-manager/SKILL.md"
       },
       {
+        "path": "evals/skills/skill-manager/receipts/references--training-rules.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-training-rules.json",
+        "sourcePath": "skills/skill-manager/references/training-rules.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--script-contracts.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json",
+        "sourcePath": "skills/skill-manager/references/script-contracts.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--runtime-discipline.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
+        "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--objective-reader.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
+        "sourcePath": "skills/skill-manager/references/objective-reader.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--instruction-gates.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--evaluation-contract.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
+        "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--command-details.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
+        "sourcePath": "skills/skill-manager/references/command-details.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--authoring-rules.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
+        "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--atom-maps.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-atom-maps.json",
+        "sourcePath": "skills/skill-manager/references/atom-maps.md"
+      },
+      {
         "path": "evals/skills/skill-manager/receipts/rubric.json",
         "setPath": "evals/skills/skill-manager/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/skill-manager/rubric.md"
@@ -458,7 +590,7 @@
   "fingerprints": {
     "activationQueriesSha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d",
     "caseRetirementsSha256": "a3436e6895b494401f232b8392aff35727e722c29f1fae2b23e024bc3607ed90",
-    "casesSha256": "594807853c16b93f978969960ddc24a16ee7d7039f552fa23357d31664cd64dc",
+    "casesSha256": "be5e8d9cc69eee36d0b097ae54a4ef5e05c94efdfd12e88b1a10388440219cc0",
     "sourceRubricSha256": "6c799c445d5cbc74d428bea5a1c1ca06a4bf2d63dba09a9eceaf53af9c320913"
   },
   "inventory": {
@@ -469,21 +601,51 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:skill-manager",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/skill-manager/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/skill-manager/rubric.md",
   "sources": [
     {
-      "sha256": "87f14cab981d3dad3b13b79932f9e6942db31345afccc4c596857508cd1a1d44",
+      "sha256": "c2aea00169c9a6f48d154fb976732c217a672957493ea1e7aa671fee8e95a0e9",
       "sourcePath": "skills/skill-manager/SKILL.md"
+    },
+    {
+      "sha256": "d1214188a24bf1c02bc35e58981cb9ca32732f5875196191697305cb06d83cb7",
+      "sourcePath": "skills/skill-manager/references/training-rules.md"
+    },
+    {
+      "sha256": "46f6268cc7d2858325aa6eec7dbe4a67ac5c36417a64dd8ca688c08b00e0459b",
+      "sourcePath": "skills/skill-manager/references/script-contracts.md"
+    },
+    {
+      "sha256": "3e9dff966ab6737380c357957669db404c9fd1a8161e653ddf35a8de3bed99fa",
+      "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+    },
+    {
+      "sha256": "35cf36cde8b05da2fc4a4cbf2dd29443a5731e49b7e6886a2056c10ff4a49955",
+      "sourcePath": "skills/skill-manager/references/objective-reader.md"
+    },
+    {
+      "sha256": "cecd5ed054370d93e6b69bb36e55d65095c4b159a61ddab2810fc38af07f2941",
+      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+    },
+    {
+      "sha256": "8a04442b311be2dd61b095afbf7385be86a3bf2827c928c2c1f22d94ba11bc29",
+      "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+    },
+    {
+      "sha256": "00613c9b7664bb5d0d20ea09563a6299872b6eb029493162be80a1b491dab4ca",
+      "sourcePath": "skills/skill-manager/references/command-details.md"
+    },
+    {
+      "sha256": "5388dc07f4d9f7c0f303ac81a2f0871921cd656bf6647e7b01b89b7c2cc0f903",
+      "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+    },
+    {
+      "sha256": "2ef7824364d5dc99b6734cef4bf97fffedded7ef8dbda78538f9b892cd64111e",
+      "sourcePath": "skills/skill-manager/references/atom-maps.md"
     },
     {
       "sha256": "6c799c445d5cbc74d428bea5a1c1ca06a4bf2d63dba09a9eceaf53af9c320913",
@@ -498,7 +660,7 @@
       "sourcePath": "skills/skill-manager/references/index.md"
     },
     {
-      "sha256": "42410f224612cc252ba7b359296aa784dcf2a0efeaa53ef9607c921fc96ff957",
+      "sha256": "cc6dd36356c0dce71b384e2fa7e95607819021708587673a999bd8209a0c92c5",
       "sourcePath": "skills/skill-manager/references/librarian.md"
     },
     {
@@ -510,7 +672,7 @@
       "sourcePath": "skills/skill-manager/references/skill-template.md"
     },
     {
-      "sha256": "2ec1f78fd2eb49883ddb2ca7fee88bad752413ff574ac9bd0df60b8e43b57770",
+      "sha256": "9b245c66f58c9b0a6d66f74f6d5ec6140f8cc7c7e7f7a49e6afb0099c1fe70da",
       "sourcePath": "skills/skill-manager/references/train-protocol.md"
     }
   ]

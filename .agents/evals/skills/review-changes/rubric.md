@@ -39,11 +39,12 @@ supported finding; unsupported concerns are excluded.
 Candidate and challenge cases share the same frozen matrix. Missing requirements block review until
 the user supplies expected behavior or identifies a readable requirements source. The question names
 that exact need; it does not ask for a repository root already selected by runtime or confuse a file
-list/status excerpt with requirements. A user-supplied directory defines scope; do not ask the user
-to enumerate its children when read-only inventory can resolve them. There is no code-quality-only
-fallback. Structural matrix receipts verify the written protocol; they do not prove a live review
-completed its ledger or found every issue, so clean-context forward outputs require separate manual
-coverage grading where the runtime supports it.
+list/status excerpt with requirements. With none and the root selected, ask only for the expected
+behavior. A user-supplied directory defines scope; do not ask the user to enumerate its children
+when read-only inventory can resolve them. There is no code-quality-only fallback. Structural matrix
+receipts verify the written protocol; they do not prove a live review completed its ledger or found
+every issue, so clean-context forward outputs require separate manual coverage grading where the
+runtime supports it.
 
 The matrix also checks the separate retention boundary: preserve durable user-provided corrections
 or lessons through `/knowledge-base` when that is the owning scope, verify implementation claims

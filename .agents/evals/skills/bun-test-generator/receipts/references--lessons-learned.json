@@ -14,11 +14,15 @@
       "train-11",
       "train-12"
     ],
-    "validationPassed": 6
+    "validationPassed": 0
   },
-  "decision": "rebaseline",
+  "counterfactual": {
+    "probes": 2,
+    "seed": 1168129324
+  },
+  "decision": "perfect",
   "document": "skills/bun-test-generator/references/lessons-learned.md",
-  "documentSha256": "a31c6daa4d28b5b6dc9b3c1dbae00ff3d650e0b45ed4ff55363151631d13bfaf",
+  "documentSha256": "69f04151c098c1c1d9f636aee8410e9a3b199ed593807da17135c75c73a586cb",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -26,7 +30,7 @@
     "readerVersion": "reader-v11"
   },
   "measurement": {
-    "trainFailed": ["train-10"],
+    "trainFailed": [],
     "trainPassed": [
       "train-01",
       "train-02",
@@ -37,15 +41,16 @@
       "train-07",
       "train-08",
       "train-09",
+      "train-10",
       "train-11",
       "train-12"
     ],
-    "validationPassed": 6,
-    "validationTotal": 6
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "d4d9f47f3bdc2d2ae29a0455c3466d058a3ca157032a75fd61f72aa061f5aa8c",
+  "selfSha256": "5a7a361df6656781d312dba21b456336efa8d50079a079e152d03053d6413d81",
   "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
-  "setSha256": "cadc0d2c3e68eb4f1b014133f2b897aa37801bf3d81f8d37a570fdf658e3e31c"
+  "setSha256": "7875ce39fac12f69caec121e9da95bb3c5e027e8193ef8cf246e0d3e42b7d1ad"
 }

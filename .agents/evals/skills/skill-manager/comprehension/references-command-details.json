@@ -1,0 +1,54 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "take `<previous>` from `git show HEAD:<path>` written under the OS temp directory.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "For `ratchet`, where should `<previous>` come from?\nA) The newest uncommitted working copy\nB) `git show HEAD:<path>` written under the OS temp directory\nC) A backup the agent saved beside the file\nD) The ledger snapshot folder",
+      "split": "train"
+    },
+    {
+      "evidence": "`<state>` is `candidate-checked`, `candidate-requested`, or `draft`, as returned by the workflow.",
+      "expected": "A",
+      "id": "train-02",
+      "query": "The agent runs `/skill-manager packet <review-id> <state> <path>`. Which value is accepted for `<state>`?\nA) candidate-requested\nB) candidate-passed\nC) challenge-checked\nD) baseline",
+      "split": "train"
+    },
+    {
+      "evidence": "The valid `[flags]` are `--measure-only`, `--attempt <n>`, `--status <ledger-status>`, `--runs <n>`, `--ledger-root <path>`, and `--skills-root <path>`; statuses are `baseline`, `attempt`, `applied`, `post-change`, and `rollback`.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "The agent records a training measurement with `--status`. Which value is one of the listed ledger statuses?\nA) accepted\nB) post-change\nC) winner\nD) measured",
+      "split": "train"
+    },
+    {
+      "evidence": "absolute comprehension set `.json` path (document track).",
+      "expected": "D",
+      "id": "train-04",
+      "query": "The agent must train the probes of one Markdown document. Its comprehension set is the absolute file /abs/evals/AGENTS.json. Which command emits the blind bundle?\nA) /skill-manager train bundle /abs/AGENTS.md\nB) /skill-manager train bundle /abs/skills\nC) /skill-manager train measure /abs/evals/AGENTS.json --measure-only\nD) /skill-manager train bundle /abs/evals/AGENTS.json",
+      "split": "train"
+    },
+    {
+      "evidence": "`commit` writes the selected candidate\nbut does not refresh its instruction-gate receipt. After commit, run `gate record`; the old receipt\nis stale until that command accepts the new text.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "After `/skill-manager commit` writes the selected candidate, what state is the receipt of that document in?\nA) Current, because commit seals it\nB) Stale until `gate record` seals the new text\nC) Deleted by commit\nD) Rebaselined automatically",
+      "split": "train"
+    },
+    {
+      "evidence": "exit code is 0 when answered and 1 on any failure, and the failure envelope `data.reason` is `failure`, `integrity`, `missing-dependency`, `no-adapter`, or `too-long`",
+      "expected": "C",
+      "id": "train-06",
+      "query": "The weak reader fails because the document is longer than its context window. Which `data.reason` does the failure envelope carry?\nA) `integrity`\nB) `failure`\nC) `too-long`\nD) `missing-dependency`",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-command-details",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/command-details.md"
+}

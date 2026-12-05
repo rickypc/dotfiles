@@ -41,6 +41,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "A review runs `git diff --no-index` on a new file and the command exits with status 1 and prints a non-empty diff. What does the rubric treat this as?\nA) A command failure that needs a user question\nB) A sign that the file is ignored\nC) The normal status for a successful non-empty diff\nD) A reason to restart the review",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "The user names a directory as the review scope. What must the agent do about the files inside it?\nA) Resolve the children with read-only inventory and not ask the user to list them\nB) Ask the user to list every file in the directory\nC) Review only the files the user names later\nD) Review only tracked files and skip the rest",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "The first pass of the omission sweep adds one new supported finding. When is the review complete?\nA) Right away, since the sweep ran once\nB) After the child reports any finding\nC) After exactly two sweeps\nD) After a full omission sweep adds no new supported finding and every coverage entry is checked",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "The package neutrality gate finds a named product in a trigger queries file, although SKILL.md is generic. Where do those constraints belong?\nA) In SKILL.md, so they are all in one place\nB) In the rubric, as a hard gate\nC) In the owning project skill\nD) In the cases file",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "A",
       "id": "validation-05",
       "query": "Which set of Git inspections does the rubric allow?\nA) git status, git ls-files, git grep, and git diff\nB) git status, git add, git grep, and git diff\nC) git ls-files, git reset, and git diff\nD) git diff and git commit",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

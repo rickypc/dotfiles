@@ -39,12 +39,12 @@
       "train-11",
       "train-12"
     ],
-    "validationPassed": 6,
-    "validationTotal": 6
+    "validationPassed": 0,
+    "validationTotal": 0
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "1016a407786aef133d1f184ea844f96a4012df67be37ab0bc0b3bab7d585ad0e",
+  "selfSha256": "ccb79494f71043a960609c0dcf836a39708e821d5e67fd1a92bfe05646b2788f",
   "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
-  "setSha256": "2e4140acf1d4f4dd9abfe20ef3bdc36d2cacf0270a3db0a16044d19577415744"
+  "setSha256": "76f17831d01355711eed0b1f593408d7681ba717b4a2f5e49e666d7bfd7862b3"
 }

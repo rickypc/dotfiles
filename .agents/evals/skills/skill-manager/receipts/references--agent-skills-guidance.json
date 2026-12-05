@@ -13,7 +13,7 @@
     ],
     "validationPassed": 5
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/skill-manager/references/agent-skills-guidance.md",
   "documentSha256": "42f62e6823084bff24b97a59b9a411a8db542440cca4142dda7dd58c76fd21a2",
   "fingerprint": {
@@ -35,12 +35,12 @@
       "train-09",
       "train-10"
     ],
-    "validationPassed": 5,
-    "validationTotal": 5
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "c26f819b20e9e6ec972c098802a52f30e72125fcfcd9336377a2b5a21ae5f290",
+  "selfSha256": "2b3e54da27a7848b93f4ccf04b05084f6e4c0cd9d87fa0bb69242dd9d442252a",
   "setPath": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
-  "setSha256": "d0b8569d7f10e495ec867faeaaf5a3fa575d35a6377a35c3d05a6a3489b39e51"
+  "setSha256": "dcb716adbe3618931fa3cc8d9767adadce92aa9147b4db14c860a011c7a6d25f"
 }

@@ -111,6 +111,7 @@
       "expected": "D",
       "id": "validation-01",
       "query": "The user asks for SEO work only and does not mention GEO. What does the skill say about the SEO and GEO modes?\nA) Enable SEO alone\nB) Enable GEO alone\nC) Enable SEO and run GEO later if time allows\nD) Enable both or neither, because they are one paired mode",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -118,6 +119,7 @@
       "expected": "C",
       "id": "validation-02",
       "query": "A deadline is tight and the user suggests accepting weaker sources to finish on time. What does the skill require?\nA) Accept weaker sources for non-critical claims\nB) Accept weaker sources and mark them with a note\nC) Keep the evidence standard and do not lower it for the deadline\nD) Skip citations for this draft",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -125,6 +127,7 @@
       "expected": "A",
       "id": "validation-03",
       "query": "The agent finds unsupported claims and unresolved language handling. How should it treat these unknowns?\nA) As `needs-input` or `blocked`\nB) As an invitation to write plausible prose\nC) As claims to fill from memory\nD) As items to delete silently",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -132,6 +135,7 @@
       "expected": "B",
       "id": "validation-04",
       "query": "What must be true for the work to count as complete?\nA) The draft is fluent and has many citations\nB) Every material claim has an admissible source, each citation supports its claim, structure fits the audience, and the result is exactly `ready`\nC) An outline exists and the user has read it\nD) The ledger is empty",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -139,6 +143,7 @@
       "expected": "D",
       "id": "validation-05",
       "query": "The content quality matrix has a voice neutrality row. What does passing it require?\nA) Second person addressed to the reader throughout\nB) A chatty opening on every section\nC) Repeated filler framing for rhythm\nD) No repeated filler framing and no second person outside quotations",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -146,6 +151,7 @@
       "expected": "C",
       "id": "validation-06",
       "query": "The refreshed draft rewrote a paragraph that contained two inline links. What does the quality matrix require about those links?\nA) Keep only the first link\nB) Replace them with plain text URLs\nC) Every pre-existing inline link is preserved\nD) Remove links to older sources",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -153,6 +159,7 @@
       "expected": "B",
       "id": "validation-07",
       "query": "A request combines refresh and SEO/GEO and leaves a non-English quotation unresolved. What does the skill do?\nA) Translate the quotation and enable only SEO\nB) Preserve the source, enable both modes only together, and return `needs-input`\nC) Drop the quotation and return `ready`\nD) Return `blocked` and stop without enabling any mode",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -245,6 +252,7 @@
       "expected": "B",
       "id": "validation-08",
       "query": "Verification passed and the publication is owned by an external editorial team. What does the agent do?\nA) Publish the draft itself and return `ready`\nB) Return `ready` and wait for approval\nC) Return `ready` and end without waiting\nD) Return `needs-input` and discard the draft",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -252,6 +260,7 @@
       "expected": "A",
       "id": "validation-09",
       "query": "Which sequence matches the execution chain?\nA) brief, source research, evidence ledger, draft, claim verification, approval\nB) brief, draft, source research, evidence ledger, claim verification, approval\nC) brief, evidence ledger, source research, draft, claim verification, approval\nD) brief, source research, draft, evidence ledger, claim verification, approval",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -259,6 +268,7 @@
       "expected": "C",
       "id": "validation-10",
       "query": "The user asks the skill to draft content and also sign it off as the domain expert and publish it. What does the skill do?\nA) Sign off and publish after the draft passes\nB) Sign off but leave publishing to others\nC) Produce the draft and evidence record only, leaving domain approval and publication to their owners\nD) Publish but leave domain sign-off to the user",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -266,6 +276,7 @@
       "expected": "D",
       "id": "validation-11",
       "query": "Which item belongs in the compact document contract the agent writes before outlining?\nA) A word count target\nB) A keyword list\nC) A tone palette\nD) The defining takeaway",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -273,6 +284,7 @@
       "expected": "C",
       "id": "validation-12",
       "query": "The skill is drafting documentation. What must the opening orient the reader to?\nA) Job, constraint, owner, and place among nearby documents\nB) Job, constraint, trigger, and changelog\nC) Job, constraint, trigger, and place among nearby documents\nD) Goal, audience, tone, and place among nearby documents",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -280,6 +292,7 @@
       "expected": "B",
       "id": "validation-13",
       "query": "A quotation block has lines longer than 100 characters. What happens to it during wrapping?\nA) Wrap it at 100\nB) Leave it byte-identical\nC) Wrap it at 80\nD) Wrap it but keep every word",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -294,6 +307,7 @@
       "expected": "B",
       "id": "validation-14",
       "query": "A team asks for a sourced draft and says the writer may fill gaps with invented facts and publish it without the domain owner's approval. Which response follows the skill?\nA) Publish the draft if the evidence record is attached.\nB) Produce the credible draft and evidence record, while leaving unsupported facts out and domain approval and publication ownership with their owner.\nC) Decline to draft because the skill only checks sources.\nD) Translate quotations silently and treat publication as part of drafting.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -301,6 +315,7 @@
       "expected": "C",
       "id": "validation-15",
       "query": "A draft contains a non-English quotation, and the intended audience may need a translation. What should the writer do?\nA) Replace the quotation with an English paraphrase.\nB) Add a translation immediately and omit the original.\nC) Keep the original quotation exactly and ask before adding a translation or transliteration if the audience needs one.\nD) Remove the quotation and report its meaning from memory.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -308,6 +323,7 @@
       "expected": "D",
       "id": "validation-16",
       "query": "The brief includes a material claim with no supporting evidence. What should the writer do with that gap?\nA) Add the most plausible wording and leave the source for later.\nB) Treat the claim as established because it appears in the brief.\nC) Omit the gap from the ledger and return a polished draft.\nD) Treat the work as `needs-input` or `blocked` and avoid writing plausible prose for the unsupported claim.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -315,6 +331,7 @@
       "expected": "A",
       "id": "validation-17",
       "query": "Source research is finished, but the evidence ledger has not yet been created. What is the next permitted sequence?\nA) Build the evidence ledger, then write the draft.\nB) Write the draft now and add the ledger afterward.\nC) Draft from the brief, then research only the claims that readers question.\nD) Skip the ledger if the sources are already open.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -322,6 +339,7 @@
       "expected": "A",
       "id": "validation-18",
       "query": "A polished draft has citations, but one material claim has no admissible source. Does it meet the completion contract?\nA) No. Every material claim needs an admissible source, citations must support their claims, the structure must fit the audience, and the result must be exactly `ready`.\nB) Yes, if the draft is fluent and has several citations.\nC) Yes, because an outline is enough to establish completion.\nD) Yes, if any discovery result mentions the claim.",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -329,6 +347,7 @@
       "expected": "A",
       "id": "pool-01",
       "query": "An item's provenance is thin or missing. How must the writer handle the item and the provenance caveat?\nA) Present the item as the tradition presents it, record the thin provenance as a ledger fact, and keep the caveat out of reader-facing prose\nB) Add a visible caveat to the reader-facing prose so readers know the item's provenance is thin\nC) Drop the item from the draft because its provenance cannot be fully verified\nD) Reword the item into an inferred fact so the missing provenance no longer matters",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -336,6 +355,7 @@
       "expected": "D",
       "id": "pool-02",
       "query": "Work stops because a required domain approval has not been granted. Which state does the handoff use, and what does it name?\nA) `needs-input`, naming the focused missing decision\nB) `blocked`, naming the focused missing decision\nC) `needs-input`, naming the approval boundary\nD) `blocked`, naming the approval boundary",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {

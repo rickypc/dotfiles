@@ -3,7 +3,7 @@
     "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
     "validationPassed": 4
   },
-  "decision": "rebaseline",
+  "decision": "perfect",
   "document": "skills/skill-manager/references/index.md",
   "documentSha256": "4345a0cb1ad527bc83c1d71bf0d79a12b724cab4b1ed5eba4dc7253e062a9c20",
   "fingerprint": {
@@ -15,12 +15,12 @@
   "measurement": {
     "trainFailed": [],
     "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
-    "validationPassed": 4,
-    "validationTotal": 4
+    "validationPassed": 0,
+    "validationTotal": 0
   },
-  "reason": "User-approved refresh for the current reader fingerprint and active comprehension probes.",
+  "reason": "",
   "schema": 1,
-  "selfSha256": "9ce7e9a75dfa78b4f246de1eba42a4cae0d672cf1244ff6c4f74b332172d152f",
+  "selfSha256": "0d8cb0519df9bb6986c05ae951eb801a09ff3d2af6cda4722dd0fe720e145cf2",
   "setPath": "evals/skills/skill-manager/comprehension/references-index.json",
-  "setSha256": "cf434e20dd94874c68f8d6f20d69efcf5ab338457a67d57280b3b5d2e6873b12"
+  "setSha256": "ac12f717cc0d13cfeed156132730a9f8fc28592a50cbbfa967b94d133b3168fc"
 }

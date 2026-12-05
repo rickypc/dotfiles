@@ -16,19 +16,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-b17f9d3052
-    placements:
-      - headingPath:
-          - frontmatter
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags: []
-    textSha256: b17f9d3052eed91ec3f6eedaac9b05ff394e8e233a2245520049f113eaafa7bc
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-c23b61a13a
     placements:
       - headingPath:
@@ -68,35 +55,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-382afa9e63
-    placements:
-      - headingPath: &ref_0
-          - Playwright Test Generator Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags: []
-    textSha256: 382afa9e6388e62d1aa8767dfee8bd82784f666fe5ed0cbe5cc5b4b04fdc238a
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-3067ac1c7b
-    placements:
-      - headingPath: *ref_0
-    precedence: 0
-    probeIds:
-      - validation-03
-      - validation-05
-    status: active
-    tags: []
-    textSha256: 3067ac1c7b1ca18def64f02e73dc99350fca7e9c429bc3fb22c133386984dd3d
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-910e768753
     placements:
-      - headingPath: &ref_1
+      - headingPath: &ref_0
           - Playwright Test Generator Evaluation Rubric
     precedence: 0
     probeIds:
@@ -109,7 +70,7 @@ atoms:
     helpful: 0
     id: r-dcaf813df4
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-02
@@ -121,7 +82,7 @@ atoms:
     helpful: 0
     id: r-1850ce61b0
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-04
@@ -133,16 +94,50 @@ atoms:
     helpful: 0
     id: r-9e49c5212d
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-04
       - train-08
       - train-09
-      - validation-02
     status: active
     tags: []
     textSha256: 9e49c5212da48714293e93b5dcb68c199ca0ab69c7079fb81a8dfff818f47094
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b17f9d3052
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: b17f9d3052eed91ec3f6eedaac9b05ff394e8e233a2245520049f113eaafa7bc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-382afa9e63
+    placements:
+      - headingPath: &ref_1
+          - Playwright Test Generator Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 382afa9e6388e62d1aa8767dfee8bd82784f666fe5ed0cbe5cc5b4b04fdc238a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-3067ac1c7b
+    placements:
+      - headingPath: *ref_1
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 3067ac1c7b1ca18def64f02e73dc99350fca7e9c429bc3fb22c133386984dd3d
 description: >-
   Rule atoms placed in evals/skills/playwright-test-generator/rubric.md; derived
   from comprehension probe evidence.
@@ -172,33 +167,22 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-09
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-01
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-02
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-04
 source: evals/skills/playwright-test-generator/rubric.md
 tags:
   - atoms
 title: Atom map for evals/skills/playwright-test-generator/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/playwright-test-generator/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 1 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-50ff6c9632` | Playwright Test Generator Evaluation Rubric | 1 |
-| `r-382afa9e63` | Playwright Test Generator Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | Playwright Test Generator Evaluation Rubric | 2 |
-| `r-910e768753` | Playwright Test Generator Evaluation Rubric | 1 |
-| `r-dcaf813df4` | Playwright Test Generator Evaluation Rubric | 1 |
-| `r-1850ce61b0` | Playwright Test Generator Evaluation Rubric | 1 |
-| `r-9e49c5212d` | Playwright Test Generator Evaluation Rubric | 4 |
+| Atom           | Placements                                  | Probes |
+| -------------- | ------------------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                                 | 1      |
+| `r-c23b61a13a` | frontmatter                                 | 1      |
+| `r-ef9c34b4b5` | frontmatter                                 | 1      |
+| `r-50ff6c9632` | Playwright Test Generator Evaluation Rubric | 1      |
+| `r-910e768753` | Playwright Test Generator Evaluation Rubric | 1      |
+| `r-dcaf813df4` | Playwright Test Generator Evaluation Rubric | 1      |
+| `r-1850ce61b0` | Playwright Test Generator Evaluation Rubric | 1      |
+| `r-9e49c5212d` | Playwright Test Generator Evaluation Rubric | 3      |

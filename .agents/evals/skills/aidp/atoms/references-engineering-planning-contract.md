@@ -110,22 +110,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-29db9e6ef3
-    placements:
-      - headingPath:
-          - Engineering planning contract
-          - Evidence and records
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 29db9e6ef333117171249c22362e0331aca832628b38cdb8c2f31d6f2bc2a934
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-28cdd22bc4
     placements:
       - headingPath:
@@ -141,25 +125,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-a00f429964
-    placements:
-      - headingPath:
-          - Engineering planning contract
-          - Common engineering rules
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: a00f42996447b7be9eed6aef40526c507a9a0e2dd6e33c0a2fa2b8e20ea745c8
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-ac1cf2335f
     placements:
-      - headingPath: &ref_3
+      - headingPath:
           - Engineering planning contract
           - Common engineering rules
     precedence: 0
@@ -169,51 +137,6 @@ atoms:
     tags:
       - rule_meaning
     textSha256: ac1cf2335fe8a5076020544f377b74aea40c50253ba5d68dcad562486a4b2c78
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-b4434aae50
-    placements:
-      - headingPath: *ref_3
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: b4434aae503dcc8c6d6e8ab8410480fd0cde8989e1b8e8e4971f7a10fb623748
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-c8e4b7b887
-    placements:
-      - headingPath:
-          - Engineering planning contract
-          - Observed-language routing
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: c8e4b7b88742451c5f9aa079226858545b65450bebc0af0b0f1242fa88993931
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-eecccf9854
-    placements:
-      - headingPath:
-          - Engineering planning contract
-          - Observed-language routing
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: eecccf98545b34d3cfcc9bb91419c9c7daeb0d7183608c64cee28110a4979468
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -236,9 +159,9 @@ atoms:
     helpful: 0
     id: r-a74a9d6c38
     placements:
-      - headingPath: &ref_4
+      - headingPath:
           - Engineering planning contract
-          - 'UI, NFR, and delivery gates'
+          - "UI, NFR, and delivery gates"
     precedence: 0
     probeIds:
       - train-11
@@ -249,13 +172,88 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-29db9e6ef3
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Evidence and records
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 29db9e6ef333117171249c22362e0331aca832628b38cdb8c2f31d6f2bc2a934
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a00f429964
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Common engineering rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: a00f42996447b7be9eed6aef40526c507a9a0e2dd6e33c0a2fa2b8e20ea745c8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b4434aae50
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Common engineering rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: b4434aae503dcc8c6d6e8ab8410480fd0cde8989e1b8e8e4971f7a10fb623748
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-c8e4b7b887
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Observed-language routing
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: c8e4b7b88742451c5f9aa079226858545b65450bebc0af0b0f1242fa88993931
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-eecccf9854
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Observed-language routing
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: eecccf98545b34d3cfcc9bb91419c9c7daeb0d7183608c64cee28110a4979468
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-ac60e34b38
     placements:
-      - headingPath: *ref_4
+      - headingPath:
+          - Engineering planning contract
+          - "UI, NFR, and delivery gates"
     precedence: 0
-    probeIds:
-      - validation-02
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - combined_pressure
       - rule_meaning
@@ -266,53 +264,48 @@ description: >-
 schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 1
+    mutantsTried: 1
+    probeId: train-01
+  - mutantsFlipped: 1
     mutantsTried: 2
     probeId: train-02
   - mutantsFlipped: 0
     mutantsTried: 1
+    probeId: train-03
+  - mutantsFlipped: 0
+    mutantsTried: 1
     probeId: train-04
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-05
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-10
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-02
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-04
   - mutantsFlipped: 1
     mutantsTried: 1
-    probeId: validation-06
+    probeId: train-11
 source: skills/aidp/references/engineering-planning-contract.md
 tags:
   - atoms
 title: Atom map for skills/aidp/references/engineering-planning-contract.md
 type: atom-map
 ---
+
 Atoms for `skills/aidp/references/engineering-planning-contract.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-e05e9e2cf8` | Engineering planning contract > Evidence and records | 1 |
-| `r-dfb8964539` | Engineering planning contract > Evidence and records | 1 |
-| `r-880055c4a8` | Engineering planning contract > Evidence and records | 1 |
-| `r-7b130dff42` | Engineering planning contract > Evidence and records | 1 |
-| `r-3df44e376d` | Engineering planning contract > Evidence and records | 1 |
-| `r-1a20f3ff50` | Engineering planning contract > Evidence and records | 1 |
-| `r-17d099bb7d` | Engineering planning contract > Evidence and records | 1 |
-| `r-29db9e6ef3` | Engineering planning contract > Evidence and records | 1 |
-| `r-28cdd22bc4` | Engineering planning contract > Evidence and records | 1 |
-| `r-a00f429964` | Engineering planning contract > Common engineering rules | 1 |
-| `r-ac1cf2335f` | Engineering planning contract > Common engineering rules | 1 |
-| `r-b4434aae50` | Engineering planning contract > Common engineering rules | 1 |
-| `r-c8e4b7b887` | Engineering planning contract > Observed-language routing | 1 |
-| `r-eecccf9854` | Engineering planning contract > Observed-language routing | 1 |
-| `r-89f22829d7` | Engineering planning contract > Role routing | 1 |
-| `r-a74a9d6c38` | Engineering planning contract > UI, NFR, and delivery gates | 1 |
-| `r-ac60e34b38` | Engineering planning contract > UI, NFR, and delivery gates | 1 |
+| Atom           | Placements                                                  | Probes |
+| -------------- | ----------------------------------------------------------- | ------ |
+| `r-e05e9e2cf8` | Engineering planning contract > Evidence and records        | 1      |
+| `r-dfb8964539` | Engineering planning contract > Evidence and records        | 1      |
+| `r-880055c4a8` | Engineering planning contract > Evidence and records        | 1      |
+| `r-7b130dff42` | Engineering planning contract > Evidence and records        | 1      |
+| `r-3df44e376d` | Engineering planning contract > Evidence and records        | 1      |
+| `r-1a20f3ff50` | Engineering planning contract > Evidence and records        | 1      |
+| `r-17d099bb7d` | Engineering planning contract > Evidence and records        | 1      |
+| `r-28cdd22bc4` | Engineering planning contract > Evidence and records        | 1      |
+| `r-ac1cf2335f` | Engineering planning contract > Common engineering rules    | 1      |
+| `r-89f22829d7` | Engineering planning contract > Role routing                | 1      |
+| `r-a74a9d6c38` | Engineering planning contract > UI, NFR, and delivery gates | 1      |

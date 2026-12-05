@@ -24,10 +24,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-06
-      - validation-01
-      - validation-03
-      - validation-04
-      - validation-05
     status: active
     tags:
       - precedence_order
@@ -47,20 +43,6 @@ atoms:
     tags:
       - rule_meaning
     textSha256: c23b61a13a87768829432bb58436e6ec0b41cfe678a828fdd32dbab787ff11ce
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-f74dc9a964
-    placements:
-      - headingPath:
-          - frontmatter
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: f74dc9a9649e21b5e9c7dedfbd19ada747510a47580074cbc3540bcf4f7206ba
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -107,6 +89,19 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 3ed88417f8d424325c5051425400bd9f38d5bbd2ef73c64597dd484d99c48524
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-f74dc9a964
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: f74dc9a9649e21b5e9c7dedfbd19ada747510a47580074cbc3540bcf4f7206ba
 description: >-
   Rule atoms placed in evals/skills/aidx/rubric.md; derived from comprehension
   probe evidence.
@@ -136,35 +131,20 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-01
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-02
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-04
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-05
 source: evals/skills/aidx/rubric.md
 tags:
   - atoms
 title: Atom map for evals/skills/aidx/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/aidx/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 5 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 1 |
-| `r-04d35080de` | AIDX evaluation rubric | 2 |
-| `r-3ed88417f8` | AIDX evaluation rubric | 2 |
+| Atom           | Placements             | Probes |
+| -------------- | ---------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter            | 1      |
+| `r-b17f9d3052` | frontmatter            | 1      |
+| `r-c23b61a13a` | frontmatter            | 1      |
+| `r-ef9c34b4b5` | frontmatter            | 1      |
+| `r-04d35080de` | AIDX evaluation rubric | 2      |
+| `r-3ed88417f8` | AIDX evaluation rubric | 2      |

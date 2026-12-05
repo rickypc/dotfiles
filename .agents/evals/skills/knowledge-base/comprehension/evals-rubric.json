@@ -41,6 +41,7 @@
       "expected": "C",
       "id": "validation-01",
       "query": "The rubric says the package conforms to a shared skill contract. How many parts does that contract have?\nA) Five\nB) Six\nC) Seven\nD) Eight",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -48,6 +49,7 @@
       "expected": "A",
       "id": "validation-02",
       "query": "Which field must every evaluation case include besides id, visibility, scenario, assertions, failureMode, and repairBoundary?\nA) independentVerifier\nB) author\nC) createdAt\nD) priority",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -55,6 +57,7 @@
       "expected": "D",
       "id": "validation-03",
       "query": "What is the schemaVersion value in the rubric frontmatter?\nA) 0\nB) 2\nC) 3\nD) 1",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -90,6 +93,7 @@
       "expected": "C",
       "id": "validation-04",
       "query": "The rubric says the shared contract must remain compatible with which boundary of this skill?\nA) its speed, cost, and cache boundary\nB) its persona, tone, and output-format boundary\nC) its uncertainty, ownership, and proof boundary\nD) its retrieval, ranking, and index boundary",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
     {
@@ -97,6 +101,7 @@
       "expected": "B",
       "id": "validation-05",
       "query": "In the shared seven-part contract, which part is listed immediately before \"output and completion contract\"?\nA) input and context schema\nB) ordered execution chain\nC) immutable operational rules\nD) evaluation anchors",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }
   ],

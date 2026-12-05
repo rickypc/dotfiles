@@ -1,0 +1,47 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "For no-edit Markdown passes in the review set, use `/md-compress guard <absolute-markdown-path>` before reading and require its `guarded` receipt.",
+      "expected": "A",
+      "id": "train-01",
+      "query": "The agent reads a Markdown file in the review set and will not edit it. Which command applies, and what receipt must it require?\nA) `/md-compress guard <absolute-markdown-path>` and the `guarded` receipt\nB) `/md-compress begin <absolute-markdown-path>` and the `done` receipt\nC) `/md-compress finalize <absolute-markdown-path>` and the `guarded` receipt\nD) No command is needed for read-only passes",
+      "split": "train"
+    },
+    {
+      "evidence": "Run declared verifiers only through the in-process fixed registry; arbitrary shell commands and descriptive verifier prose are not executable evidence.",
+      "expected": "A",
+      "id": "train-02",
+      "query": "A rubric lists a verifier described in prose as \"a careful person reads the output and approves\". Is that executable evidence?\nA) No; only declared verifiers run through the in-process fixed registry count.\nB) Yes, if the person signs the receipt.\nC) Yes, if a shell command prints the approval.\nD) Yes, if a candidate receipt exists.",
+      "split": "train"
+    },
+    {
+      "evidence": "Use each train failure for one guarded edit; prefer the description, changing the body only for routing.",
+      "expected": "D",
+      "id": "train-03",
+      "query": "Train failures remain after a baseline. How does the Reflect step say to edit?\nA) Rewrite several body sections to improve general style.\nB) Edit the descriptions of every neighbor skill at once.\nC) Edit the body first and the description last.\nD) Make one edit through the Markdown transaction, preferring the description and editing the body only for routing text.",
+      "split": "train"
+    },
+    {
+      "evidence": "guards prove token preservation, not authority or meaning.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "A Markdown guard returned `guarded` for a document in the review set. What does that receipt prove?\nA) The authority and meaning of the document are correct.\nB) Token preservation only.\nC) Policy inheritance was verified.\nD) Every link in the document is valid.",
+      "split": "train"
+    },
+    {
+      "evidence": "A mixed result is an unstable query to fix, never a pass.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "A should-trigger query is run 5 times in a description evaluation. The skill loads in 4 runs and does not load in 1 run. What is the result of this query?\nA) It passes, because most runs agree with the label.\nB) It is an unstable query to fix; a mixed result is never a pass.\nC) It passes, because the hit rate is above a threshold.\nD) It passes only after the missed run is repeated until it loads.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-evaluation-contract",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/evaluation-contract.md"
+}

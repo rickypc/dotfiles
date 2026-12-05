@@ -149,7 +149,7 @@
     "activationQueriesSha256": "7ac45c6f64ff70ae3e28ab03ae8aead1a27265f1f9e53cf819684a503c0bcd98",
     "caseRetirementsSha256": "d65d1d39031da1106c479947442a4d1cc90f52caad722ca6c2217e1231e4d46c",
     "casesSha256": "59c45b89a632a604ecbda56fa1b141b6325067d19e41c3cf591891afce330d14",
-    "sourceRubricSha256": "e5393175000d02da70c3b734540681222b865762f3bc1ac2a144842cd21fadf6"
+    "sourceRubricSha256": "f2587ee1175c3c7f80c8c2a7846ffafbaeac4f6d5a2bc52b6476338b03499e68"
   },
   "inventory": {
     "activationQueries": 63,
@@ -159,24 +159,18 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:review-changes",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/review-changes/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/review-changes/rubric.md",
   "sources": [
     {
-      "sha256": "350de41f3f44ff88c61de3adefbfbd0f88bfd1b2b60bf17d573041d7d2ded912",
+      "sha256": "19a1f7c7f8069688b15e4c5d459177b9096c19a822c5466dfdc9d402271da5a8",
       "sourcePath": "skills/review-changes/SKILL.md"
     },
     {
-      "sha256": "e5393175000d02da70c3b734540681222b865762f3bc1ac2a144842cd21fadf6",
+      "sha256": "f2587ee1175c3c7f80c8c2a7846ffafbaeac4f6d5a2bc52b6476338b03499e68",
       "sourcePath": "evals/skills/review-changes/rubric.md"
     }
   ]

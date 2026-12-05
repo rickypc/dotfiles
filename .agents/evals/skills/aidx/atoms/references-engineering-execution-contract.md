@@ -148,22 +148,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-31c8c09e88
-    placements:
-      - headingPath:
-          - Engineering execution contract
-          - Role routing during execution
-    precedence: 0
-    probeIds:
-      - validation-07
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 31c8c09e881df2d57ab8421f134d86192444192f7d175d68956de205615450e1
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-de5fc6a21b
     placements:
       - headingPath:
@@ -181,7 +165,7 @@ atoms:
     helpful: 0
     id: r-4e3d546594
     placements:
-      - headingPath: &ref_2
+      - headingPath:
           - Engineering execution contract
           - Execution and proof rules
     precedence: 0
@@ -193,19 +177,6 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 4e3d546594c3c517c92cb5404de1eb8391a60e5f7ae45c595a295e9309eff008
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-f60b037532
-    placements:
-      - headingPath: *ref_2
-    precedence: 0
-    probeIds:
-      - validation-06
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: f60b0375329fd1d36c35ba9f8fe27188d1e1f659abb7c085926f79fdf970f6ad
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -225,6 +196,51 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-cc88364d3a
+    placements:
+      - headingPath:
+          - Engineering execution contract
+          - Large multi-file fan-out
+    precedence: 0
+    probeIds:
+      - train-12
+    status: active
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: cc88364d3a4057c0b0c4a43449769a0790f7aae95e97a61d52d2eef4f8f578a0
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-31c8c09e88
+    placements:
+      - headingPath:
+          - Engineering execution contract
+          - Role routing during execution
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 31c8c09e881df2d57ab8421f134d86192444192f7d175d68956de205615450e1
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-f60b037532
+    placements:
+      - headingPath:
+          - Engineering execution contract
+          - Execution and proof rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: f60b0375329fd1d36c35ba9f8fe27188d1e1f659abb7c085926f79fdf970f6ad
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-676e858cd3
     placements:
       - headingPath:
@@ -232,9 +248,8 @@ atoms:
           - Execution and proof rules
           - Dependency verification and anomaly protocol
     precedence: 0
-    probeIds:
-      - validation-01
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - rule_meaning
     textSha256: 676e858cd32944437edf4942c0a20b7ae50b33c2ff1f7e7a1361be7d8bb25891
@@ -248,9 +263,8 @@ atoms:
           - Execution and proof rules
           - Dependency verification and anomaly protocol
     precedence: 0
-    probeIds:
-      - validation-02
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - precedence_order
       - rule_meaning
@@ -265,9 +279,8 @@ atoms:
           - Execution and proof rules
           - Dependency verification and anomaly protocol
     precedence: 0
-    probeIds:
-      - validation-05
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - precedence_order
       - rule_meaning
@@ -282,9 +295,8 @@ atoms:
           - Execution and proof rules
           - Dependency verification and anomaly protocol
     precedence: 0
-    probeIds:
-      - validation-03
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - exception_failure
@@ -296,36 +308,27 @@ atoms:
     helpful: 0
     id: r-55407e0383
     placements:
-      - headingPath: &ref_3
+      - headingPath:
           - Engineering execution contract
           - Large multi-file fan-out
     precedence: 0
-    probeIds:
-      - validation-04
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - rule_meaning
     textSha256: 55407e0383f958c363d24cc2558b3b97818c41ceedf9f0f24eeeaf75e3fd4ecd
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-cc88364d3a
-    placements:
-      - headingPath: *ref_3
-    precedence: 0
-    probeIds:
-      - train-12
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: cc88364d3a4057c0b0c4a43449769a0790f7aae95e97a61d52d2eef4f8f578a0
 description: >-
   Rule atoms placed in skills/aidx/references/engineering-execution-contract.md;
   derived from comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-02
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-03
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-05
@@ -341,39 +344,27 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-12
-  - mutantsFlipped: 1
-    mutantsTried: 2
-    probeId: validation-03
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-05
 source: skills/aidx/references/engineering-execution-contract.md
 tags:
   - atoms
 title: Atom map for skills/aidx/references/engineering-execution-contract.md
 type: atom-map
 ---
+
 Atoms for `skills/aidx/references/engineering-execution-contract.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-3316fb137e` | Engineering execution contract > Evidence ledger and work packets | 1 |
-| `r-4da17613ba` | Engineering execution contract > Evidence ledger and work packets | 1 |
-| `r-48b9dbe114` | Engineering execution contract > Evidence ledger and work packets | 1 |
-| `r-85b15c2762` | Engineering execution contract > Language routing | 1 |
-| `r-c2d7a9f915` | Engineering execution contract > Language routing | 1 |
-| `r-5fef8ed934` | Engineering execution contract > Language routing | 1 |
-| `r-e10b9a068f` | Engineering execution contract > Role routing during execution | 1 |
-| `r-7cda464d4c` | Engineering execution contract > Role routing during execution | 1 |
-| `r-dc2138c490` | Engineering execution contract > Role routing during execution | 1 |
-| `r-31c8c09e88` | Engineering execution contract > Role routing during execution | 1 |
-| `r-de5fc6a21b` | Engineering execution contract > Execution and proof rules | 1 |
-| `r-4e3d546594` | Engineering execution contract > Execution and proof rules | 1 |
-| `r-f60b037532` | Engineering execution contract > Execution and proof rules | 1 |
-| `r-49b8ccd06b` | Engineering execution contract > Execution and proof rules | 1 |
-| `r-676e858cd3` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
-| `r-b78e89e661` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
-| `r-ea289c9fc0` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
-| `r-228b5917fe` | Engineering execution contract > Execution and proof rules > Dependency verification and anomaly protocol | 1 |
-| `r-55407e0383` | Engineering execution contract > Large multi-file fan-out | 1 |
-| `r-cc88364d3a` | Engineering execution contract > Large multi-file fan-out | 1 |
+| Atom           | Placements                                                        | Probes |
+| -------------- | ----------------------------------------------------------------- | ------ |
+| `r-3316fb137e` | Engineering execution contract > Evidence ledger and work packets | 1      |
+| `r-4da17613ba` | Engineering execution contract > Evidence ledger and work packets | 1      |
+| `r-48b9dbe114` | Engineering execution contract > Evidence ledger and work packets | 1      |
+| `r-85b15c2762` | Engineering execution contract > Language routing                 | 1      |
+| `r-c2d7a9f915` | Engineering execution contract > Language routing                 | 1      |
+| `r-5fef8ed934` | Engineering execution contract > Language routing                 | 1      |
+| `r-e10b9a068f` | Engineering execution contract > Role routing during execution    | 1      |
+| `r-7cda464d4c` | Engineering execution contract > Role routing during execution    | 1      |
+| `r-dc2138c490` | Engineering execution contract > Role routing during execution    | 1      |
+| `r-de5fc6a21b` | Engineering execution contract > Execution and proof rules        | 1      |
+| `r-4e3d546594` | Engineering execution contract > Execution and proof rules        | 1      |
+| `r-49b8ccd06b` | Engineering execution contract > Execution and proof rules        | 1      |
+| `r-cc88364d3a` | Engineering execution contract > Large multi-file fan-out         | 1      |

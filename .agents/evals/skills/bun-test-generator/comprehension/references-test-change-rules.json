@@ -1,0 +1,40 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "- Never add an unbounded top-level `mock.module()` to a shared Bun suite. Bun mocks can persist",
+      "expected": "A",
+      "id": "train-01",
+      "query": "An agent wants a quick mock in a shared Bun suite by adding a top-level `mock.module()` call. What does the policy say?\nA) Never add an unbounded top-level one; prove same-process compatibility or use test-local injection.\nB) It is fine because mocks are reset per file.\nC) Add it and call `mock.restore()` as proof of isolation.\nD) Add it only if the test passes.",
+      "split": "train"
+    },
+    {
+      "evidence": "- For every JavaScript/TypeScript test change, invoke `/bun-test-generator` first, then use the real SUT - the system under test itself - with every external boundary mocked, run `validate-boundaries`, and then use `/biome-checker` on selected paths. A passing test, coverage result, or skill validation cannot substitute for the required generator receipt.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "The user asks to add a unit test to a TypeScript file. What is the first required step?\nA) Write the test, then run Biome.\nB) Invoke `/bun-test-generator` first.\nC) Invoke `/biome-checker` first.\nD) Invoke `/playwright-test-generator` first.",
+      "split": "train"
+    },
+    {
+      "evidence": "- For every JavaScript/TypeScript test change, invoke `/bun-test-generator` first, then use the real SUT - the system under test itself - with every external boundary mocked, run `validate-boundaries`, and then use `/biome-checker` on selected paths. A passing test, coverage result, or skill validation cannot substitute for the required generator receipt.",
+      "expected": "D",
+      "id": "train-03",
+      "query": "Which sequence applies to a JavaScript/TypeScript test change?\nA) Write the test, run `/biome-checker`, then invoke `/bun-test-generator`.\nB) Invoke the generator, run `/biome-checker`, then `validate-boundaries`.\nC) Invoke the generator, mock the SUT, `validate-boundaries`, then `/biome-checker`.\nD) Invoke the generator, use the real SUT with external boundaries mocked, run `validate-boundaries`, then `/biome-checker`.",
+      "split": "train"
+    },
+    {
+      "evidence": "- For every JavaScript/TypeScript test change, invoke `/bun-test-generator` first, then use the real SUT - the system under test itself - with every external boundary mocked, run `validate-boundaries`, and then use `/biome-checker` on selected paths. A passing test, coverage result, or skill validation cannot substitute for the required generator receipt.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "Per the policy, is the SUT itself mocked in the required test-change sequence?\nA) Yes, mock the SUT\nB) No - use the real SUT, the system under test itself, with every external boundary mocked\nC) Only in shared suites\nD) The policy does not say",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "bun-test-generator--references-test-change-rules",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/bun-test-generator/references/test-change-rules.md"
+}

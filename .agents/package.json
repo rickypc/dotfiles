@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@huggingface/tokenizers": "^0.2.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "gray-matter": "4.0.3",
     "tree-sitter": "0.25.1",

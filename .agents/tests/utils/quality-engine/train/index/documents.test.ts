@@ -158,3 +158,36 @@ test('derives a stable snapshot path from the ledger root and entry id', () => {
     '/plans/quality/skill-manager-attempt-2.snapshot.md',
   );
 });
+
+const trainOnlyProbes = [
+  probeFor('t1', 'train', 'A'),
+  probeFor('t2', 'train', 'B'),
+  probeFor('v1', 'validation', 'C', { retired: 'moved to counterfactual probes' }),
+];
+
+test('a comprehension set may retire every validation probe and still balances and measures', () => {
+  const set = comprehensionSetFor({}, trainOnlyProbes);
+  expect(querySetBalanceProblems(set)).toEqual([]);
+  const records = ['t1', 't2'].flatMap((queryId) =>
+    [1, 2, 3].map((run) => ({
+      answer: queryId === 't1' ? 'A' : 'B',
+      queryId,
+      run,
+      skillName: queryId === 't1' ? 'A' : 'B',
+    })),
+  );
+  const measurement = measurementFromRecords(set, records as never);
+  expect(measurement.validation).toEqual({ passedQueries: 0, score: 0, totalQueries: 0 });
+  expect(measurement.train.totalQueries).toBe(2);
+});
+
+test('a comprehension set with no active train probe cannot be measured', () => {
+  const set = comprehensionSetFor({}, [
+    probeFor('t1', 'train', 'A', { retired: 'gone' }),
+    probeFor('v1', 'validation', 'A'),
+  ]);
+  const records = [1, 2, 3].map((run) => ({ answer: 'A', queryId: 'v1', run, skillName: 'A' }));
+  expect(() => measurementFromRecords(set, records as never)).toThrow(
+    'A comprehension set requires train queries.',
+  );
+});

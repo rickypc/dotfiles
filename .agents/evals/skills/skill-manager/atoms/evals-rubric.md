@@ -3,20 +3,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-0f7aeaaee1
-    placements:
-      - headingPath:
-          - Skill Manager Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-01
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 0f7aeaaee17da9c3d7ef204a6802f6a0441e16344fdf540b07d557223c3af97a
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-668d9ffc40
     placements:
       - headingPath:
@@ -30,21 +16,6 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: 668d9ffc405fb742885b19e3a1112984ea1fa5100c85ce82f0c322929cd69e51
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-038f6c5551
-    placements:
-      - headingPath:
-          - Skill Manager Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - combined_pressure
-      - rule_meaning
-    textSha256: 038f6c5551dd05638edb931d1c2d121fb6ce4673feebdd24d011ee701d0ebd2d
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -254,51 +225,10 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-3d508277dc
-    placements:
-      - headingPath: &ref_6
-          - Skill Manager Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 3d508277dcfceaa07da7e28247788b1a76f8f9e4ccccbc6e4ee83a91417d90af
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-9792fee05c
-    placements:
-      - headingPath: *ref_6
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 9792fee05c755dc25927da79d7a53182c16750a748b40f3765bd51714761a19c
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-1626ab6091
-    placements:
-      - headingPath: *ref_6
-    precedence: 0
-    probeIds:
-      - validation-04
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 1626ab6091c0c245860a37d0762baf33727cbd79ee21722add80f30100463d33
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-87dac703ab
     placements:
-      - headingPath: *ref_6
+      - headingPath:
+          - Skill Manager Evaluation Rubric
     precedence: 0
     probeIds:
       - train-05
@@ -327,7 +257,7 @@ atoms:
     helpful: 0
     id: r-b295e368c2
     placements:
-      - headingPath: &ref_7
+      - headingPath:
           - Skill Manager Evaluation Rubric
     precedence: 0
     probeIds:
@@ -340,28 +270,13 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-bda7d110e2
-    placements:
-      - headingPath: *ref_7
-    precedence: 0
-    probeIds:
-      - validation-05
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: bda7d110e27968060ed15b3d04a7bef87961fc8a181545ded7c1349de3acc861
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-ef24279475
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_6
           - Skill Manager Evaluation Rubric
     precedence: 0
     probeIds:
       - train-10
-      - validation-07
     status: active
     tags:
       - boundary
@@ -372,7 +287,7 @@ atoms:
     helpful: 0
     id: r-b4c9672b0b
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-11
@@ -385,13 +300,93 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-0f7aeaaee1
+    placements:
+      - headingPath:
+          - Skill Manager Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 0f7aeaaee17da9c3d7ef204a6802f6a0441e16344fdf540b07d557223c3af97a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-038f6c5551
+    placements:
+      - headingPath:
+          - Skill Manager Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - rule_meaning
+    textSha256: 038f6c5551dd05638edb931d1c2d121fb6ce4673feebdd24d011ee701d0ebd2d
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-3d508277dc
+    placements:
+      - headingPath: &ref_7
+          - Skill Manager Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 3d508277dcfceaa07da7e28247788b1a76f8f9e4ccccbc6e4ee83a91417d90af
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9792fee05c
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 9792fee05c755dc25927da79d7a53182c16750a748b40f3765bd51714761a19c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-1626ab6091
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 1626ab6091c0c245860a37d0762baf33727cbd79ee21722add80f30100463d33
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-bda7d110e2
+    placements:
+      - headingPath:
+          - Skill Manager Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: bda7d110e27968060ed15b3d04a7bef87961fc8a181545ded7c1349de3acc861
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-0d79e0ab0e
     placements:
-      - headingPath: *ref_8
+      - headingPath: &ref_8
+          - Skill Manager Evaluation Rubric
     precedence: 0
-    probeIds:
-      - validation-06
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - rule_meaning
     textSha256: 0d79e0ab0ebd1b29ee1c01822cf9f3c1651f2a977f04269c90cf38cea30194f8
@@ -402,9 +397,8 @@ atoms:
     placements:
       - headingPath: *ref_8
     precedence: 0
-    probeIds:
-      - validation-06
-    status: active
+    probeIds: []
+    status: retired
     tags:
       - rule_meaning
     textSha256: f363a31ad111ff6d74d20ff56c74bdcec49c413c5570a84ca2df169aad7a2cc8
@@ -414,9 +408,15 @@ description: >-
 schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 1
+    mutantsTried: 1
+    probeId: train-01
+  - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-02
-  - mutantsFlipped: 1
+  - mutantsFlipped: 0
+    mutantsTried: 1
+    probeId: train-04
+  - mutantsFlipped: 0
     mutantsTried: 3
     probeId: train-06
   - mutantsFlipped: 0
@@ -425,47 +425,34 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
-  - mutantsFlipped: 0
-    mutantsTried: 1
-    probeId: validation-05
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-06
 source: evals/skills/skill-manager/rubric.md
 tags:
   - atoms
 title: Atom map for evals/skills/skill-manager/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/skill-manager/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-0f7aeaaee1` | Skill Manager Evaluation Rubric | 1 |
-| `r-668d9ffc40` | Skill Manager Evaluation Rubric | 1 |
-| `r-038f6c5551` | Skill Manager Evaluation Rubric | 1 |
-| `r-8874f8fad5` | Skill Manager Evaluation Rubric | 1 |
-| `r-c409155592` | Skill Manager Evaluation Rubric | 1 |
-| `r-b81e7a473b` | Skill Manager Evaluation Rubric | 1 |
-| `r-be3ce2e4ab` | Skill Manager Evaluation Rubric | 1 |
-| `r-c977dbe785` | Skill Manager Evaluation Rubric | 1 |
-| `r-ae37c041c6` | Skill Manager Evaluation Rubric | 1 |
-| `r-6bc54f13be` | Skill Manager Evaluation Rubric | 1 |
-| `r-407090af40` | Skill Manager Evaluation Rubric | 1 |
-| `r-267c23695b` | Skill Manager Evaluation Rubric | 1 |
-| `r-bcf5b2a926` | Skill Manager Evaluation Rubric | 1 |
-| `r-23f663630e` | Skill Manager Evaluation Rubric | 1 |
-| `r-0df21d63ca` | Skill Manager Evaluation Rubric | 1 |
-| `r-fd4b244aa2` | Skill Manager Evaluation Rubric | 1 |
-| `r-234e15f358` | Skill Manager Evaluation Rubric | 1 |
-| `r-3d508277dc` | Skill Manager Evaluation Rubric | 1 |
-| `r-9792fee05c` | Skill Manager Evaluation Rubric | 1 |
-| `r-1626ab6091` | Skill Manager Evaluation Rubric | 1 |
-| `r-87dac703ab` | Skill Manager Evaluation Rubric | 1 |
-| `r-9eb26dd4ec` | Skill Manager Evaluation Rubric | 1 |
-| `r-b295e368c2` | Skill Manager Evaluation Rubric | 1 |
-| `r-bda7d110e2` | Skill Manager Evaluation Rubric | 1 |
-| `r-ef24279475` | Skill Manager Evaluation Rubric | 2 |
-| `r-b4c9672b0b` | Skill Manager Evaluation Rubric | 1 |
-| `r-0d79e0ab0e` | Skill Manager Evaluation Rubric | 1 |
-| `r-f363a31ad1` | Skill Manager Evaluation Rubric | 1 |
+| Atom           | Placements                      | Probes |
+| -------------- | ------------------------------- | ------ |
+| `r-668d9ffc40` | Skill Manager Evaluation Rubric | 1      |
+| `r-8874f8fad5` | Skill Manager Evaluation Rubric | 1      |
+| `r-c409155592` | Skill Manager Evaluation Rubric | 1      |
+| `r-b81e7a473b` | Skill Manager Evaluation Rubric | 1      |
+| `r-be3ce2e4ab` | Skill Manager Evaluation Rubric | 1      |
+| `r-c977dbe785` | Skill Manager Evaluation Rubric | 1      |
+| `r-ae37c041c6` | Skill Manager Evaluation Rubric | 1      |
+| `r-6bc54f13be` | Skill Manager Evaluation Rubric | 1      |
+| `r-407090af40` | Skill Manager Evaluation Rubric | 1      |
+| `r-267c23695b` | Skill Manager Evaluation Rubric | 1      |
+| `r-bcf5b2a926` | Skill Manager Evaluation Rubric | 1      |
+| `r-23f663630e` | Skill Manager Evaluation Rubric | 1      |
+| `r-0df21d63ca` | Skill Manager Evaluation Rubric | 1      |
+| `r-fd4b244aa2` | Skill Manager Evaluation Rubric | 1      |
+| `r-234e15f358` | Skill Manager Evaluation Rubric | 1      |
+| `r-87dac703ab` | Skill Manager Evaluation Rubric | 1      |
+| `r-9eb26dd4ec` | Skill Manager Evaluation Rubric | 1      |
+| `r-b295e368c2` | Skill Manager Evaluation Rubric | 1      |
+| `r-ef24279475` | Skill Manager Evaluation Rubric | 1      |
+| `r-b4c9672b0b` | Skill Manager Evaluation Rubric | 1      |

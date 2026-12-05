@@ -1,0 +1,26 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "route. It prints that script's usage contract to stdout, exits successfully, and performs no file,",
+      "expected": "D",
+      "id": "train-01",
+      "query": "The agent runs a bundled script with exactly one `--help` argument. What must the script do?\nA) Print usage to stderr and exit non-zero.\nB) Read stdin first, then print usage.\nC) Run its main work in dry-run mode.\nD) Print its usage contract to stdout, exit successfully, and do no file, process, network, or stdin work.",
+      "split": "train"
+    },
+    {
+      "evidence": "its default JSON output is one envelope with `ok`, `command`, `data`, `diagnostics`, and `exitCode`, and the documented result is its `data`.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A bundled script prints its default JSON output. Where is its documented result?\nA) At the top level of the printed object\nB) In the `data` of one envelope that also carries `ok`, `diagnostics`, and `exitCode`\nC) In `diagnostics`\nD) In a separate file",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-script-contracts",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/script-contracts.md"
+}

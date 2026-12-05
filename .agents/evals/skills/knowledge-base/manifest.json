@@ -17,7 +17,9 @@
     "activationQueries": "evals/skills/knowledge-base/trigger-queries.json",
     "atoms": [
       "evals/skills/knowledge-base/atoms/SKILL.md",
-      "evals/skills/knowledge-base/atoms/evals-rubric.md"
+      "evals/skills/knowledge-base/atoms/evals-rubric.md",
+      "evals/skills/knowledge-base/atoms/references-injected-memory.md",
+      "evals/skills/knowledge-base/atoms/references-json-boundary.md"
     ],
     "cases": "evals/skills/knowledge-base/cases.jsonl",
     "comprehension": [
@@ -70,6 +72,31 @@
         "sourcePath": "skills/knowledge-base/SKILL.md"
       },
       {
+        "queryCount": 12,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12"
+        ],
+        "setPath": "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
+        "sourcePath": "skills/knowledge-base/references/json-boundary.md"
+      },
+      {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
+        "sourcePath": "skills/knowledge-base/references/injected-memory.md"
+      },
+      {
         "queryCount": 14,
         "queryIds": [
           "train-01",
@@ -99,6 +126,16 @@
         "sourcePath": "skills/knowledge-base/SKILL.md"
       },
       {
+        "path": "evals/skills/knowledge-base/receipts/references--json-boundary.json",
+        "setPath": "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
+        "sourcePath": "skills/knowledge-base/references/json-boundary.md"
+      },
+      {
+        "path": "evals/skills/knowledge-base/receipts/references--injected-memory.json",
+        "setPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
+        "sourcePath": "skills/knowledge-base/references/injected-memory.md"
+      },
+      {
         "path": "evals/skills/knowledge-base/receipts/rubric.json",
         "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/knowledge-base/rubric.md"
@@ -122,21 +159,23 @@
   },
   "manifestVersion": 1,
   "ownerId": "skill:knowledge-base",
-  "requiredLanes": [
-    "contract",
-    "behavior",
-    "comprehension",
-    "activation",
-    "atoms"
-  ],
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
   "schemaVersion": 2,
   "scope": "evals/skills/knowledge-base/",
   "sharedRubric": "evals/rubric.md",
   "sourceRubric": "evals/skills/knowledge-base/rubric.md",
   "sources": [
     {
-      "sha256": "43d7e22378f901b9f60a6d0953c8f74fbd6f6feea480deb1840f5df118c1d22f",
+      "sha256": "79b08d099a1a8e493de422f8cd78366d0d44a94dc235cf7034714bbca48884fe",
       "sourcePath": "skills/knowledge-base/SKILL.md"
+    },
+    {
+      "sha256": "709ae64319666f36384eac76c65736c1bbe75ef1cd694effeb266ed3a3fc80f3",
+      "sourcePath": "skills/knowledge-base/references/json-boundary.md"
+    },
+    {
+      "sha256": "dc713c4b883aa25e7addd3e64a12444d91cabfa66ac00e47fffcdb1080935611",
+      "sourcePath": "skills/knowledge-base/references/injected-memory.md"
     },
     {
       "sha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c",

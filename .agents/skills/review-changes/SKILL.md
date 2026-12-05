@@ -241,10 +241,11 @@ user report unless requested.
 ## 6. Output & Completion Contract
 
 Within each lens, sort by file path in ascending A-to-Z order. Within one path, sort by ascending
-line number. Do not rerank across the two lenses. Emit a consecutive finding index before details.
-Each index line contains only its file path, line number, and category label; put the problem,
-consequence, and concrete correction in its matching numbered Details entry. Keep both lists in the
-same order. The index is a locator only; each item maps to one complete numbered Details entry.
+line number. Do not rerank across the two lenses. So a.ts:12 precedes a.ts:90, and a.ts precedes
+z.ts whatever the category. Emit a consecutive finding index before details. Each index line
+contains only its file path, line number, and category label; put the problem, consequence, and
+concrete correction in its matching numbered Details entry. Keep both lists in the same order. The
+index is a locator only; each item maps to one complete numbered Details entry.
 
 Review output: return only review feedback and any scope limitation. Do not claim that tests passed
 or approve a change. Return all supported findings from every applicable category together in one
@@ -283,9 +284,9 @@ must cite a file path and changed line and state the problem, consequence, and c
   number, the quoted text, and the repair. Never report an authorship conclusion, never name a
   person as the writer, and never claim a detector score proves provenance; a risk estimate is not
   evidence of authorship. When a claim could rest on detector output alone, report the pattern text
-  and omit the detector entirely.
-  Keep ordinary findings concise; include more explanation for security or architectural findings when
-  needed. Say when a lens has no findings and name any limitation that static review cannot resolve.
+  and omit the detector entirely. Keep ordinary findings concise; include more explanation for
+  security or architectural findings when needed. Say when a lens has no findings and name any
+  limitation that static review cannot resolve.
 
 ## 7. Evaluation Anchors
 

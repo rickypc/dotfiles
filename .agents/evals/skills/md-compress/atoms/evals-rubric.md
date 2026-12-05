@@ -46,20 +46,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-f74dc9a964
-    placements:
-      - headingPath:
-          - frontmatter
-    precedence: 0
-    probeIds:
-      - validation-03
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: f74dc9a9649e21b5e9c7dedfbd19ada747510a47580074cbc3540bcf4f7206ba
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-ef9c34b4b5
     placements:
       - headingPath:
@@ -67,25 +53,10 @@ atoms:
     precedence: 0
     probeIds:
       - train-04
-      - validation-05
     status: active
     tags:
       - rule_meaning
     textSha256: ef9c34b4b5f386bd2983d871ba875d7c83c4da21e26a8958f0e5639e0170c048
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-8fcd4d936d
-    placements:
-      - headingPath:
-          - Markdown Compression Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - validation-02
-    status: active
-    tags:
-      - rule_meaning
-    textSha256: 8fcd4d936dc1ddd2672d9f48064d2c36e3e40ddc1eaab4bbd8abea4d116cbbb4
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -125,8 +96,6 @@ atoms:
     precedence: 0
     probeIds:
       - train-07
-      - validation-01
-      - validation-04
     status: active
     tags:
       - boundary
@@ -147,6 +116,32 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 84e0c9d9fb5659beeb2f4502c6aa7efcebd826f08a6e79b49079045e7af85e26
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-f74dc9a964
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: f74dc9a9649e21b5e9c7dedfbd19ada747510a47580074cbc3540bcf4f7206ba
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8fcd4d936d
+    placements:
+      - headingPath:
+          - Markdown Compression Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 8fcd4d936dc1ddd2672d9f48064d2c36e3e40ddc1eaab4bbd8abea4d116cbbb4
 description: >-
   Rule atoms placed in evals/skills/md-compress/rubric.md; derived from
   comprehension probe evidence.
@@ -176,32 +171,22 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-08
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-01
-  - mutantsFlipped: 0
-    mutantsTried: 2
-    probeId: validation-04
-  - mutantsFlipped: 1
-    mutantsTried: 1
-    probeId: validation-05
 source: evals/skills/md-compress/rubric.md
 tags:
   - atoms
 title: Atom map for evals/skills/md-compress/rubric.md
 type: atom-map
 ---
+
 Atoms for `evals/skills/md-compress/rubric.md`.
 
-| Atom | Placements | Probes |
-| --- | --- | --- |
-| `r-8ee3ed35dd` | frontmatter | 1 |
-| `r-b17f9d3052` | frontmatter | 2 |
-| `r-c23b61a13a` | frontmatter | 1 |
-| `r-f74dc9a964` | frontmatter | 1 |
-| `r-ef9c34b4b5` | frontmatter | 2 |
-| `r-8fcd4d936d` | Markdown Compression Evaluation Rubric | 1 |
-| `r-267c23695b` | Markdown Compression Evaluation Rubric | 1 |
-| `r-679461f24e` | Markdown Compression Evaluation Rubric | 1 |
-| `r-3067ac1c7b` | Markdown Compression Evaluation Rubric | 3 |
-| `r-84e0c9d9fb` | Markdown Compression Evaluation Rubric | 1 |
+| Atom           | Placements                             | Probes |
+| -------------- | -------------------------------------- | ------ |
+| `r-8ee3ed35dd` | frontmatter                            | 1      |
+| `r-b17f9d3052` | frontmatter                            | 2      |
+| `r-c23b61a13a` | frontmatter                            | 1      |
+| `r-ef9c34b4b5` | frontmatter                            | 1      |
+| `r-267c23695b` | Markdown Compression Evaluation Rubric | 1      |
+| `r-679461f24e` | Markdown Compression Evaluation Rubric | 1      |
+| `r-3067ac1c7b` | Markdown Compression Evaluation Rubric | 1      |
+| `r-84e0c9d9fb` | Markdown Compression Evaluation Rubric | 1      |

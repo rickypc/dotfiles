@@ -1,0 +1,33 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Never edit a map by hand.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "How should an atom map be changed after its document or a probe's evidence changes?\nA) Edit the map by hand.\nB) Run the atoms command with --write; never edit a map by hand.\nC) Delete the map and recreate it from memory.\nD) Edit the manifest list only.",
+      "split": "train"
+    },
+    {
+      "evidence": "A retired probe is skipped.",
+      "expected": "D",
+      "id": "train-02",
+      "query": "A probe is retired. What does the atom-map derivation do with it?\nA) Links its evidence to atoms anyway.\nB) Fails the audit.\nC) Counts it as an orphan probe.\nD) Skips it.",
+      "split": "train"
+    },
+    {
+      "evidence": "`near-duplicate` and `duplicate-text` are reports for the owner to review, not failures.",
+      "expected": "A",
+      "id": "train-03",
+      "query": "How are the audit findings near-duplicate and duplicate-text treated?\nA) As reports for the owner to review, not failures.\nB) As hard failures.\nC) As errors that block commit.\nD) They are ignored and never printed.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-atom-maps",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/atom-maps.md"
+}
