@@ -88,6 +88,13 @@ need research, citations, quotation preservation, or refresh verification.
   only to display expertise. Example: "the recognition through which the aggregates are purified"
   makes the same claim as "the insight that purifies the five aggregates"; keep the second and keep
   every link target beside the word it glosses.
+- **Carry one harmonious professional voice through the whole set.** State each fact as concrete
+  motion through the thing itself, in everyday words: short declarative sentences, one idea at a
+  time, plain nouns instead of stacked abstractions, and quiet confidence instead of selling. When
+  a passage reads like a capability flyer, rewrite it as the plain narration of what actually
+  happens. Example: a claim such as "expertise spanning ingestion, processing, and serving layers"
+  becomes "I can follow one record from where it arrives, through each step that changes it, to
+  where a reader sees it, and fix it at whichever step breaks."
 - Keep the research ledger separate from reader-facing prose.
 - **Finish every content edit with the owned checks.** Run
   `bun <agents-root>/scripts/content-writer-finish.ts <path>...`: it drives `prose-cues.ts scan`,
