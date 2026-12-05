@@ -95,6 +95,13 @@ need research, citations, quotation preservation, or refresh verification.
   happens. Example: a claim such as "expertise spanning ingestion, processing, and serving layers"
   becomes "I can follow one record from where it arrives, through each step that changes it, to
   where a reader sees it, and fix it at whichever step breaks."
+- **Choose words that do not offend.** Stay courteous in business-professional English even when a
+  fact is unflattering. Never insult the reader, a group, or the people described. Never label a
+  person by a protected trait - age, gender, orientation, culture, race, disability, or belief -
+  even to state a true fact; give the fact in neutral words instead. Prefer the positive-leaning
+  term over the negative one when both are accurate: "design discussions" not "design debates", and
+  "the project was stalled" not "the team was too slow". Scan every draft for blame words and
+  conflict words, and rewrite them as states of the work or as questions the team answers together.
 - Keep the research ledger separate from reader-facing prose.
 - **Finish every content edit with the owned checks.** Run
   `bun <agents-root>/scripts/content-writer-finish.ts <path>...`: it drives `prose-cues.ts scan`,
