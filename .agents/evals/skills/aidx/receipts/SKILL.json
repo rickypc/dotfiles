@@ -34,7 +34,7 @@
   },
   "decision": "perfect",
   "document": "skills/aidx/SKILL.md",
-  "documentSha256": "2973109bc3c6788284a4697d9001512aea532aa43ddcec149e0747a788d7964f",
+  "documentSha256": "272136ee92be67f30ff71c39bcf2a776aaa4e54efeb47732226f6cd800054335",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -78,7 +78,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "359e17df520aed22cd8b211bea5a78c4f8f6b9a6a15bb801b2dbc03280696f80",
+  "selfSha256": "2f0f4d5fa3d30831db315bc71b79a9dfbb3763500a716425e5f6f8710d93df93",
   "setPath": "evals/skills/aidx/comprehension/SKILL.json",
   "setSha256": "8cc18d65ce7f243aa79e70594fb29fcbdfc14375d72932535e3111a770b8457c"
 }

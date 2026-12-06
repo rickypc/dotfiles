@@ -220,7 +220,8 @@ a missing `retiredTo` in the closeout is an unfinished retirement, not a soft op
 completed-plan validator, run
 `bun <agents-root>/scripts/plans/aidx-delta.ts record <absolute-plan-path> <absolute-observations-path>`
 so the sibling `.delta.json` exists; the validator fails without it, and `import-plan` carries the
-delta into the knowledge base before retirement.
+delta into the knowledge base before retirement. The completion report's last block is the suggested
+commit message defined in Section 6; it prints after the `retiredTo` receipt and is advisory only.
 
 ## 6. Output & Completion Contract
 
@@ -251,6 +252,32 @@ unappliable packet; never invent a repair. When the plan changes JavaScript or T
 follow its explicit `/bun-test-generator`, boundary-validation, and `/biome-checker` route before
 editing; when it changes retained browser coverage, follow its explicit `/playwright-test-generator`
 route.
+
+### Suggested commit message
+
+A completed run that changed files inside a git repository ends its completion report with one
+fenced, suggested git commit message, and nothing follows that block. Establish with read-only
+inspection only (`git status`, `git diff`, `git show HEAD:<file>`) that at least one changed file
+belongs to a git working tree, and emit the suggestion only in that case; an analysis, answer-only,
+or out-of-repository run states instead, in one line, that no commit message is suggested.
+
+AIDX never commits. It never runs `git add`, `git commit`, `git push`, `git stash`, `git checkout`,
+or any other mutating git command, and it never stages, amends, or pushes work. The fenced block is
+advisory text for the human to review and use at their discretion.
+
+````text
+```text
+<subject>
+
+<body>
+```
+````
+
+Compose the message from the plan's definition of complete, not the agent's working process. The
+subject is one imperative line of at most 72 characters naming the plan's objective; the body is two
+to four wrapped lines naming the acceptance outcomes that now hold, each with its receipt. The block
+never carries work the user still has to do: follow-up steps, manual checks, gates the user must
+run, and open decisions stay in the report's limitations and follow-up sections, never in the block.
 
 ## 7. Evaluation Anchors
 
