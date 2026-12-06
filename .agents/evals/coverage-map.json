@@ -1148,7 +1148,7 @@
     "sourceDocumentCount": 32,
     "status": "comprehension-and-provenance-checks-complete"
   },
-  "coverageMapSha256": "3d07bf640cbac24d11477c7638afd3bc84a32735f8d259ac143079ad684d9095",
+  "coverageMapSha256": "ca06a63f33276b17c75d64e6e70da06a1d1fcaaacb85c5d6126984eed962c004",
   "coverageMapSha256Rule": "SHA-256 of UTF-8 JSON.stringify(this object with coverageMapSha256 omitted, two-space indentation, and a terminal newline).",
   "deduplication": {
     "behaviorCaseAudit": {
@@ -5058,7 +5058,7 @@
               }
             ],
             "id": "frontend-design-rendered-baseline-validation",
-            "sourceRule": "Use the fixture’s active route and current-only baseline. Source: <agents-root>/skills/frontend-design/SKILL.md §5, lines 110-116.",
+            "sourceRule": "Use the fixture’s active route and current-only baseline. Source: <agents-root>/skills/frontend-design/SKILL.md lines 63-65.",
             "split": "validation",
             "taskFamily": "rendered-target-grounding"
           },
@@ -8791,7 +8791,7 @@
               }
             ],
             "id": "skill-manager-complete-markdown-edit-transaction",
-            "sourceRule": "skills/skill-manager/SKILL.md atom:r-814c624d2a atom:r-89ef3203b8 - guarded begin/edit/finalize, preserve protected tokens, then apply reflow.",
+            "sourceRule": "skills/skill-manager/SKILL.md atom:r-c45e67205f - guarded begin/edit/finalize, preserve protected tokens, then apply reflow.",
             "split": "train",
             "taskFamily": "skill-markdown-edit-lifecycle"
           },
@@ -8824,7 +8824,7 @@
               }
             ],
             "id": "skill-manager-guard-before-no-edit-markdown-read",
-            "sourceRule": "skills/skill-manager/SKILL.md atom:r-c8b33dccd5 atom:r-585c96c0eb atom:r-b9d8d240fc - no-edit Markdown reads require `/md-compress guard` and a guarded receipt.",
+            "sourceRule": "skills/skill-manager/SKILL.md atom:r-e76d15cbeb - no-edit Markdown reads require `/md-compress guard` and a guarded receipt.",
             "split": "validation",
             "taskFamily": "markdown-no-edit-guard"
           },

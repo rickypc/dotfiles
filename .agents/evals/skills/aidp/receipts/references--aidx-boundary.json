@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/aidp/references/aidx-boundary.md",
   "documentSha256": "9317d179264e6af9dd658bf922d480bd52bea03d2e2ace4065a50f2192188326",
   "fingerprint": {
@@ -17,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "6a1b23b5309ac4604edf01c2bbebde1f9a193b817f19a462a1085088ba87c52c",
+  "selfSha256": "b53a53802dc1a3c56b252cb121e37f8d27ac13522bb3b7f453e812d43bb8f6c9",
   "setPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json",
   "setSha256": "b3c2e694680bd3e1fc77f1f242348d150c9bdb67062d0b194846d5394ae88d7b"
 }

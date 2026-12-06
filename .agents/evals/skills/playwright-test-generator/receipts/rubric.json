@@ -11,7 +11,7 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 5
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "evals/skills/playwright-test-generator/rubric.md",
@@ -40,7 +40,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "e1bfc614be05d1235105ef2e54abc7122e5f850727686ef2f7a05da39f0a5c12",
+  "selfSha256": "7e76d46ce24c5f51cc1623cd28e5e2d97bdeaaf7bf32e4a3d87bed29b6dab1f8",
   "setPath": "evals/skills/playwright-test-generator/comprehension/evals-rubric.json",
   "setSha256": "616966985e6679e3b447c9e6d11d13c1b931de587a4ea4d99e93b3bbcc1f5e63"
 }

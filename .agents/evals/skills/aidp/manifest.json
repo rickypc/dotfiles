@@ -145,7 +145,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "e8d3d0de042d050a167174052aa9d76c9ba7764c97ddf0fd635e36b201ad6374",
-    "casesSha256": "ce1f69f0943ac2575443bdb14a7783118e92e0415c9824a2249b43b78f3a4431",
+    "casesSha256": "0cc3a0a73faf4c705772aa8ed96ac0a9ea0b4a8231f9e46f628e717e3acfa33e",
     "sourceRubricSha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c"
   },
   "inventory": {
@@ -163,7 +163,7 @@
   "sourceRubric": "evals/skills/aidp/rubric.md",
   "sources": [
     {
-      "sha256": "446c09fcab7bca46fda0011655f919f7d91eed707b49c4deb19ab93616a68d6a",
+      "sha256": "c0770d2dfd97e2e889506df290cd80c091de7edf1cdeb5512bef5c33a7ad7e2c",
       "sourcePath": "skills/aidp/SKILL.md"
     },
     {

@@ -824,6 +824,20 @@
       "query": "A review contains `skills/demo/docs/guide.md`, `skills/demo/assets/config.json`, agents-root `AGENTS.local.md`, agents-root `README.md`, and `docs/CLAUDE.local.md` outside every skill package. Which files need comprehension sets?\nA) `skills/demo/docs/guide.md` and `AGENTS.local.md` only.\nB) `skills/demo/docs/guide.md`, `config.json`, and `AGENTS.local.md`.\nC) `skills/demo/docs/guide.md`, `README.md`, and `docs/CLAUDE.local.md`.\nD) All five files.",
       "retired": "Moved with its rule to skills/skill-manager/references/training-rules.md; the destination set carries the probe.",
       "split": "train"
+    },
+    {
+      "evidence": "For no-edit Markdown passes in the review set, run `/md-compress guard <absolute-markdown-path>` before reading and require its `guarded` receipt.",
+      "expected": "B",
+      "id": "train-57",
+      "query": "A review pass reads a Markdown file and will not edit it. Which command applies, and what must its receipt be?\nA) `/md-compress begin <absolute-markdown-path>` and the `done` receipt\nB) `/md-compress guard <absolute-markdown-path>` and the `guarded` receipt\nC) `/md-compress finalize <absolute-markdown-path>` and the `guarded` receipt\nD) No command is needed; read the file directly",
+      "split": "train"
+    },
+    {
+      "evidence": "Follow the transaction defined by `/md-compress begin` and `/md-compress finalize` in Immutable Operational Rules.",
+      "expected": "B",
+      "id": "train-58",
+      "query": "An agent must change a heading in an instruction document. What does the ordered edit transaction require?\nA) Edit the source first, then run `/md-compress begin` to record it\nB) Run `/md-compress begin`, edit, then run `/md-compress finalize`\nC) Run `/md-compress guard`, edit, then run `/md-compress finalize`\nD) Edit and reflow without any md-compress command",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

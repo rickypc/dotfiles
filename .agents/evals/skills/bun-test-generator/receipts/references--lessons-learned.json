@@ -16,10 +16,6 @@
     ],
     "validationPassed": 0
   },
-  "counterfactual": {
-    "probes": 2,
-    "seed": 1168129324
-  },
   "decision": "perfect",
   "document": "skills/bun-test-generator/references/lessons-learned.md",
   "documentSha256": "69f04151c098c1c1d9f636aee8410e9a3b199ed593807da17135c75c73a586cb",
@@ -50,7 +46,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "5a7a361df6656781d312dba21b456336efa8d50079a079e152d03053d6413d81",
+  "selfSha256": "15cedc66ea419fe12d450b3c172b42cb4a021732b7d516850ee356c87f9f8143",
   "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
   "setSha256": "7875ce39fac12f69caec121e9da95bb3c5e027e8193ef8cf246e0d3e42b7d1ad"
 }

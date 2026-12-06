@@ -284,8 +284,8 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b",
-    "casesSha256": "0636d946f475611d67b170875289e7243f66f0d7112d918d8a56894baaa99799",
-    "sourceRubricSha256": "b6825e2fcf480088d241a227446877099da27367622071272cbc69c5cf9ef9e7"
+    "casesSha256": "b08de51a574e17bd744e0ef4926f9ef4377d2125e072dbed514ded27e013e32b",
+    "sourceRubricSha256": "9382c17e13184821c8fa423940eb4e3f2ad9081ca822605be54cced2e10c2361"
   },
   "inventory": {
     "activationQueries": 62,
@@ -310,7 +310,7 @@
       "sourcePath": "skills/repo-search/references/command-catalog.md"
     },
     {
-      "sha256": "b6825e2fcf480088d241a227446877099da27367622071272cbc69c5cf9ef9e7",
+      "sha256": "9382c17e13184821c8fa423940eb4e3f2ad9081ca822605be54cced2e10c2361",
       "sourcePath": "evals/skills/repo-search/rubric.md"
     },
     {
@@ -322,7 +322,7 @@
       "sourcePath": "skills/repo-search/references/engine.md"
     },
     {
-      "sha256": "a7174ddd614c5c574128c263afc202abaa6bd0e2a2b5615b337c439f040a2539",
+      "sha256": "850cb8716a4c640e81f4e8ce9f1f059d7283e61a66c74f45f6dea7e3e6390c0e",
       "sourcePath": "skills/repo-search/references/usage-patterns.md"
     }
   ]

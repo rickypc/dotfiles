@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-01", "train-02", "train-03"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/aidx/references/repair-and-recovery.md",
   "documentSha256": "a92b3d8a2651d169be60cbd56e71243b06750b761487d701e12ee69e9ec280e7",
   "fingerprint": {
@@ -17,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "0baa47c860a5c60bdfca5d8ae2aeec75c06b2fad05e792dacbb4bc386be9ef58",
+  "selfSha256": "fa7d5a105de2949f79d9a7a48ff89127920563577934944d04b4f8bd6836c687",
   "setPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
   "setSha256": "e9cf016aff34784ed8434d0b71f992f31aa3458c139fa14aeddff44d51950d74"
 }

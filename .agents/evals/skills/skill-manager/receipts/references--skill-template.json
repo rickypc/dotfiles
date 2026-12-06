@@ -13,7 +13,7 @@
       "train-10",
       "train-11"
     ],
-    "validationPassed": 6
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/skill-manager/references/skill-template.md",
@@ -44,7 +44,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "503053fcd334421946ad72e6054e7d67f8e6ce0f42d1c7a4d0a6cedb92cfa557",
+  "selfSha256": "4aa259f18fd5482c9f2f551468279d467e4ce28a55e138e3edf47b2a26c642f0",
   "setPath": "evals/skills/skill-manager/comprehension/references-skill-template.json",
   "setSha256": "b907d4879a29efea5abe69e75351fe212422f912f526bf9fb7697d2486b4e65d"
 }

@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/knowledge-base/references/injected-memory.md",
   "documentSha256": "dc713c4b883aa25e7addd3e64a12444d91cabfa66ac00e47fffcdb1080935611",
   "fingerprint": {
@@ -17,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "aa768e701d971c5f82089038af7e14534f80fcbb34203a532838e61d68d4ad52",
+  "selfSha256": "f5c281170a15192365164469c7a3d350bef8dd7c4bda31ed8a7beed8c4018f22",
   "setPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
   "setSha256": "ac1389b68d16e6e6cd764e47ef627932c69a1c0e5490877264f3a222c4f6b862"
 }

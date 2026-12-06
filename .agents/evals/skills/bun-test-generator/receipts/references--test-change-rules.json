@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/bun-test-generator/references/test-change-rules.md",
   "documentSha256": "7ce7622f22da83c2fdd4b2d814a7fa926f0f1da0f686bdf17223b35cb5331f6a",
   "fingerprint": {
@@ -17,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "6f79589746cc9ddb4105c683dc1baf440a2d862ed6371fe82821c85664f55ceb",
+  "selfSha256": "ae52bcc148a95a67510b2a99d0ca12db6db1f938c16ed7dd596cdab3d07d7971",
   "setPath": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json",
   "setSha256": "e92164bea1047ef93c1ca9321bbf5bcbb84fe7a0a68d4e329cdad0234983476e"
 }

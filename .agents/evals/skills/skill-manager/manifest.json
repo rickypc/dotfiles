@@ -82,7 +82,7 @@
     "cases": "evals/skills/skill-manager/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 105,
+        "queryCount": 107,
         "queryIds": [
           "train-37",
           "train-01",
@@ -188,10 +188,18 @@
           "train-53",
           "train-54",
           "train-55",
-          "train-56"
+          "train-56",
+          "train-57",
+          "train-58"
         ],
         "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
         "sourcePath": "skills/skill-manager/SKILL.md"
+      },
+      {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
       },
       {
         "queryCount": 15,
@@ -232,12 +240,6 @@
         "queryIds": ["train-01", "train-02", "train-03", "train-04"],
         "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
         "sourcePath": "skills/skill-manager/references/objective-reader.md"
-      },
-      {
-        "queryCount": 2,
-        "queryIds": ["train-01", "train-02"],
-        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
-        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
       },
       {
         "queryCount": 5,
@@ -502,6 +504,11 @@
         "sourcePath": "skills/skill-manager/SKILL.md"
       },
       {
+        "path": "evals/skills/skill-manager/receipts/references--instruction-gates.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+      },
+      {
         "path": "evals/skills/skill-manager/receipts/references--training-rules.json",
         "setPath": "evals/skills/skill-manager/comprehension/references-training-rules.json",
         "sourcePath": "skills/skill-manager/references/training-rules.md"
@@ -520,11 +527,6 @@
         "path": "evals/skills/skill-manager/receipts/references--objective-reader.json",
         "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
         "sourcePath": "skills/skill-manager/references/objective-reader.md"
-      },
-      {
-        "path": "evals/skills/skill-manager/receipts/references--instruction-gates.json",
-        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
-        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
       },
       {
         "path": "evals/skills/skill-manager/receipts/references--evaluation-contract.json",
@@ -590,8 +592,8 @@
   "fingerprints": {
     "activationQueriesSha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d",
     "caseRetirementsSha256": "a3436e6895b494401f232b8392aff35727e722c29f1fae2b23e024bc3607ed90",
-    "casesSha256": "be5e8d9cc69eee36d0b097ae54a4ef5e05c94efdfd12e88b1a10388440219cc0",
-    "sourceRubricSha256": "6c799c445d5cbc74d428bea5a1c1ca06a4bf2d63dba09a9eceaf53af9c320913"
+    "casesSha256": "e88a65104cc4e185fed44b8d1217118ce29b335855a3390c592d0a34066891c2",
+    "sourceRubricSha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c"
   },
   "inventory": {
     "activationQueries": 62,
@@ -612,6 +614,10 @@
       "sourcePath": "skills/skill-manager/SKILL.md"
     },
     {
+      "sha256": "cecd5ed054370d93e6b69bb36e55d65095c4b159a61ddab2810fc38af07f2941",
+      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+    },
+    {
       "sha256": "d1214188a24bf1c02bc35e58981cb9ca32732f5875196191697305cb06d83cb7",
       "sourcePath": "skills/skill-manager/references/training-rules.md"
     },
@@ -626,10 +632,6 @@
     {
       "sha256": "35cf36cde8b05da2fc4a4cbf2dd29443a5731e49b7e6886a2056c10ff4a49955",
       "sourcePath": "skills/skill-manager/references/objective-reader.md"
-    },
-    {
-      "sha256": "cecd5ed054370d93e6b69bb36e55d65095c4b159a61ddab2810fc38af07f2941",
-      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
     },
     {
       "sha256": "8a04442b311be2dd61b095afbf7385be86a3bf2827c928c2c1f22d94ba11bc29",
@@ -648,11 +650,11 @@
       "sourcePath": "skills/skill-manager/references/atom-maps.md"
     },
     {
-      "sha256": "6c799c445d5cbc74d428bea5a1c1ca06a4bf2d63dba09a9eceaf53af9c320913",
+      "sha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c",
       "sourcePath": "evals/skills/skill-manager/rubric.md"
     },
     {
-      "sha256": "42f62e6823084bff24b97a59b9a411a8db542440cca4142dda7dd58c76fd21a2",
+      "sha256": "56415853c09fc7a29cc51240e9102e3054ca4ba2f1e227a1bcfe46a0484a8fd0",
       "sourcePath": "skills/skill-manager/references/agent-skills-guidance.md"
     },
     {

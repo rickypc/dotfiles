@@ -73,6 +73,9 @@ import { cwd } from 'node:process';
 import type { CommandDeclaration } from '../utils/cli/declaration.js';
 import { runMain } from '../utils/cli/index.js';
 import { UsageError } from '../utils/cli/usage-error.js';
+import { hiddenCharacterRipgrepClass, sanitizeText } from '../utils/sanitize/index.js';
+
+export { sanitizeText };
 
 export interface SanitizeDependencies {
   readonly cwd: () => string;
@@ -142,40 +145,7 @@ const BINARY_EXTS = new Set([
   '.zip',
 ]);
 
-// biome-ignore lint/suspicious/noControlCharactersInRegex: Unicode escapes in regex are intentional for control character matching
-const CONTROL_RE = /[\u0001-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
-
 const MAX_FILE_BYTES = 16 * 1024 * 1024; // 16 MB
-
-const REPLACE_MAP = {
-  '\u00A0': ' ',
-  '\u00AD': '',
-  '\u00D7': 'x', // MULTIPLICATION SIGN -> "x"
-  '\u200B': '',
-  '\u200C': '',
-  '\u200D': '',
-  '\u201C': '"', // LEFT DOUBLE QUOTATION MARK
-  '\u201D': '"', // RIGHT DOUBLE QUOTATION MARK
-  '\u201E': '"', // DOUBLE LOW-9 QUOTATION MARK
-  '\u201F': '"', // DOUBLE HIGH-REVERSED-9 QUOTATION MARK
-  '\u301D': '"', // REVERSED DOUBLE PRIME QUOTATION MARK
-  '\u301E': '"', // DOUBLE PRIME QUOTATION MARK
-  '\u301F': '"', // LOW DOUBLE PRIME QUOTATION MARK
-  '\u2010': '-',
-  '\u2011': '-',
-  '\u2012': '-',
-  '\u2013': '-',
-  '\u2014': '-',
-  '\u2028': '\n',
-  '\u2029': '\n',
-  '\u2033': '"', // DOUBLE PRIME
-  '\u2036': '"', // REVERSED DOUBLE PRIME
-  '\u2060': '',
-  '\uFEFF': '',
-  '\uFF02': '"', // FULLWIDTH QUOTATION MARK
-};
-
-const SINHALA_RE = /[\u0D80-\u0DFF]/;
 
 /**
  * Content-level binary guard. A file is treated as binary when it contains a NUL byte or when
@@ -188,22 +158,6 @@ export function isBinaryBuffer(buf: Uint8Array): boolean {
   }
   const decoded = Buffer.from(buf).toString('utf8');
   return !Buffer.from(decoded, 'utf8').equals(Buffer.from(buf));
-}
-
-export function sanitizeText(input: string): string {
-  return input
-    .split('\n')
-    .map((line) => {
-      if (SINHALA_RE.test(line)) {
-        return line;
-      }
-      let out = line;
-      for (const [from, to] of Object.entries(REPLACE_MAP)) {
-        out = out.split(from).join(to);
-      }
-      return out.replace(CONTROL_RE, '');
-    })
-    .join('\n');
 }
 
 export async function sanitizeFile(
@@ -306,18 +260,13 @@ const RG_EXCLUDE_GLOBS = [
 ];
 
 export async function* walk(dir: string): AsyncGenerator<string> {
-  const keys = Object.keys(REPLACE_MAP)
-    .map((ch) => `\\x{${(ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')}}`)
-    .join('');
-  // biome-ignore lint/security/noSecrets: regex character-class literal, not a credential
-  const controlClass = '\\x{0001}-\\x{0008}\\x{000B}\\x{000C}\\x{000E}-\\x{001F}\\x{007F}';
   const args = [
     'rg',
     '--files-with-matches',
     ...RG_EXCLUDE_GLOBS.flatMap((glob) => ['-g', glob]),
     `--max-filesize=${MAX_FILE_BYTES}`,
     '--no-messages',
-    `[${controlClass}${keys}]`,
+    `[${hiddenCharacterRipgrepClass()}]`,
     dir,
   ];
   let proc: ReturnType<typeof Bun.spawn> | null = null;

@@ -90,11 +90,11 @@ need research, citations, quotation preservation, or refresh verification.
   every link target beside the word it glosses.
 - **Carry one harmonious professional voice through the whole set.** State each fact as concrete
   motion through the thing itself, in everyday words: short declarative sentences, one idea at a
-  time, plain nouns instead of stacked abstractions, and quiet confidence instead of selling. When
-  a passage reads like a capability flyer, rewrite it as the plain narration of what actually
-  happens. Example: a claim such as "expertise spanning ingestion, processing, and serving layers"
-  becomes "I can follow one record from where it arrives, through each step that changes it, to
-  where a reader sees it, and fix it at whichever step breaks."
+  time, plain nouns instead of stacked abstractions, and quiet confidence instead of selling. When a
+  passage reads like a capability flyer, rewrite it as the plain narration of what actually happens.
+  Example: a claim such as "expertise spanning ingestion, processing, and serving layers" becomes "I
+  can follow one record from where it arrives, through each step that changes it, to where a reader
+  sees it, and fix it at whichever step breaks."
 - **Choose words that do not offend.** Stay courteous in business-professional English even when a
   fact is unflattering. Never insult the reader, a group, or the people described. Never label a
   person by a protected trait - age, gender, orientation, culture, race, disability, or belief -

@@ -1,7 +1,7 @@
 {
   "baseline": {
     "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
-    "validationPassed": 4
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/skill-manager/references/index.md",
@@ -20,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "0d8cb0519df9bb6986c05ae951eb801a09ff3d2af6cda4722dd0fe720e145cf2",
+  "selfSha256": "c8e42b439259584d8522371aad826263c664420ca66d5437827be27933a259ca",
   "setPath": "evals/skills/skill-manager/comprehension/references-index.json",
   "setSha256": "ac12f717cc0d13cfeed156132730a9f8fc28592a50cbbfa967b94d133b3168fc"
 }

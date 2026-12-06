@@ -197,7 +197,7 @@ const preflightBatch = JSON.stringify({
 test('run batch preflights each candidate with the real checks, sizes memory, and reports outcomes', async () => {
   const { deps, writes } = setup(modelOf(), {
     '/in/batch.json': preflightBatch,
-    '/in/long.json': bundle('x\n'.repeat(501)),
+    '/in/long.json': bundle(`${'x'.repeat(100)}\n`.repeat(501)),
     '/in/ok.json': bundle('Rule one.\n'),
   });
   const files = deps.readText;
@@ -285,7 +285,7 @@ describe('the answer verb preflight flags', () => {
 
   test('rejects with the failing checks on stderr and exit 6 before any answer', async () => {
     const { deps, writes } = setup(modelOf(), {
-      '/in/a.json': bundle('x\n'.repeat(501)),
+      '/in/a.json': bundle(`${'x'.repeat(100)}\n`.repeat(501)),
       '/r.json': '{"documents":{}}',
       '/s.json': '{"queries":[]}',
     });

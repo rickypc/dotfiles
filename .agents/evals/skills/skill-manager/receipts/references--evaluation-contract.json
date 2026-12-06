@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-02", "train-03", "train-04", "train-05"],
+    "validationPassed": 0
+  },
+  "decision": "allowed-equal",
   "document": "skills/skill-manager/references/evaluation-contract.md",
   "documentSha256": "8a04442b311be2dd61b095afbf7385be86a3bf2827c928c2c1f22d94ba11bc29",
   "fingerprint": {
@@ -15,9 +18,9 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
+  "reason": "the reader answered D on train-01 while the source rule states the md-compress guard route; the band reflow moved no probe evidence and the resident run reproduces the same answer",
   "schema": 1,
-  "selfSha256": "cb7290309493315bb81da706e79fe906f320f7b69013c81dbb057d043759b78f",
+  "selfSha256": "641a584d51ee208b752654e3944b2aac4737fba5e60d926eeb486da01f276f96",
   "setPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
   "setSha256": "264a9e5b5acf66ccabc3b67a8999c9002231410faf882fc6a705a8080aeb8143"
 }

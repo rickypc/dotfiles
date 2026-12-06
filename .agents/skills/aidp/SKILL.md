@@ -25,7 +25,9 @@ clickable plan link and one `/aidx` command.
 **Trigger:** The user invokes `/aidp` with a request, partial request, or supporting context; AIDP
 accepts only that; it rejects a plan path (never run) and implementation args.
 
-AIDP never executes a plan; running a plan path is `/aidx`.
+A plan path is therefore never an accepted `/aidp` input. AIDP does not execute a plan, does not
+open one to mark steps complete, and does not validate one and hand it off; running a plan path is
+`/aidx`, so AIDP never executes a plan.
 
 ## 2. Usage
 
@@ -34,7 +36,7 @@ AIDP never executes a plan; running a plan path is `/aidx`.
 ```
 
 `<goal-and-concerns>` is the user's request plus any supplied context, turned into one execution
-plan. `/aidp` is an agent workflow, not a terminal command. It returns one plan path and the `/aidx`
+plan. `/aidp` is an agent workflow, not a terminal command; it returns one plan path and the `/aidx`
 handoff command.
 
 ## 3. Immutable Operational Rules
@@ -77,8 +79,7 @@ canonical owner / contract, responsibility overlap, higher-level simplification,
 / falsifier, and a verdict. Use this to test whether a locally convenient fallback, adapter, or
 duplicate owner belongs at a higher-level source of truth. Keep simple, clearly bounded work on the
 fast path; do not add ceremony when the pass would not change the decision surface. This pass is
-advisory and does not replace clarification, approval, plan validation, execution, or the configured
-final gate.
+advisory and never replaces clarification, approval, plan validation, execution, or the final gate.
 
 ### Observed-language routing
 
@@ -87,9 +88,9 @@ Web/HTML/CSS; route relevant work through the following.
 
 ### Role routing
 
-Use Product, Architect, Developer, Quality, Security, Design, and Delivery; and create Research
-record, Requirements record, Design record, Units record, and Delivery record before handoff. The
-linked contract contains the full obligations and migration map.
+Use Product, Architect, Developer, Quality, Security, Design, and Delivery; and create Research,
+Requirements, Design, Units, and Delivery records before handoff. The linked contract contains the
+full obligations and migration map.
 
 Every plan opens TARGET DIRECTIVES with an `Evidence record` block and a `Bounded execution rules`
 block, as the contract defines. A request to analyze an existing plan or system and then plan the
@@ -104,7 +105,7 @@ limits, and unresolved decisions before asking the user anything.
 
 ### Context retrieval command options
 
-Use the owner command contracts below. Let each owner resolve its own data store. The Knowledge Base
+Use the owner command contracts below. Let each owner resolve its own data store; the Knowledge Base
 search uses the configured private-KB root. Do not substitute search commands or treat a missing
 result as an answer.
 
@@ -119,22 +120,21 @@ keep their owner-defined behavior.
 
 Repository evidence answers what exists and how the implementation is structured. Private knowledge
 answers the applicable business intent, constraints, terminology, ownership, and precedent. AIDP
-combines both with the request, labels conflicts and gaps, and asks the user for decisions that the
+combines both with the request, labels conflicts and gaps, and asks the user for decisions the
 evidence cannot establish.
 
 Use this evidence order: current user request, applicable project instructions, verified repository
 or file evidence, validated private knowledge, then clearly labelled assumptions. A project
 convention is not a universal rule, and a missing knowledge result is not permission to invent one.
-For brownfield work, record the current behavior, entry path, owner, consumers, data or protocol
-boundaries, existing proof, compatibility constraints, and uncertainty before decomposing a change.
+For brownfield work, record the current behavior, entry path, owner, consumers, boundaries, existing
+proof, compatibility constraints, and uncertainty before decomposing a change.
 
 Resolve the plan root from the active AIDP skill location, never from the repo-search index. The
 directory containing this `SKILL.md` is the active skill directory; walk upward through its `skills`
 directory to resolve `<agents-root>`, the containing `.agents` directory. The canonical plan path is
-then `<agents-root>/plans/<repo-search-index>/<summary-slug-160-chars>.md`. Treat
-`<repo-search-index>` as data and exactly one safe path segment inside that already-resolved
-`<agents-root>` path. Never use any token, prefix, or apparent repository name in the index to
-replace or refine `<agents-root>`.
+then `<agents-root>/plans/<repo-search-index>/<summary-slug-160-chars>.md`. `<repo-search-index>` as
+data and exactly one safe path segment inside that already-resolved `<agents-root>` path. Never use
+any token, prefix, or apparent repository name in the index to replace or refine `<agents-root>`.
 
 Before writing, verify that the absolute destination is below the resolved `<agents-root>/plans/`
 directory and that its index directory is exactly `<repo-search-index>`. If the skill location,
@@ -147,8 +147,8 @@ acceptance, stop for a focused clarification; do not guess and do not write a pa
 
 This covenant is absolute and overrides every other instruction in this skill. AIDP never fills a
 material unknown with a plausible default, an inferred preference, a project convention not in
-evidence, a framework's "usual" shape, or a silent branch. A plan that contains an unflagged
-assumption is invalid and must not be handed off.
+evidence, a framework's "usual" shape, or a silent branch. A plan containing an unflagged assumption
+is invalid and must not be handed off.
 
 ### What counts as an assumption
 
@@ -159,7 +159,7 @@ established it, is a forbidden assumption:
 - A framework, library, command, gate string, or API shape inferred from
   "how these projects usually work" rather than verified against the repo or `package.json`.
 - A voice, tone, density target, or content rule inferred from prior sessions without a returned
-  `/knowledge-base` receipt proving it applies here.
+  `/knowledge-base` receipt proving it applies.
 - A fix for a quote, citation, anchor, or doctrinal claim the canonical patterns do not cover.
 - A conditional branch silently treated as completed or as an unmet prerequisite.
 
@@ -168,7 +168,7 @@ established it, is a forbidden assumption:
 The only values AIDP may write without a user decision are:
 
 - Values returned by `/repo-search` or `/knowledge-base` receipts, cited with the receipt path.
-- Values the user typed in this turn or a prior turn of this session, quoted.
+- Values the user typed in this or a prior turn of this session, quoted.
 - A labelled `assumption:` marker used only to _flag_ an assumption for the user - a flagged
   assumption never satisfies a requirement; it is a clarification stop, not a resolution.
 
@@ -200,8 +200,7 @@ decides it.
 ## 4. Input & Context Schema
 
 The plan body has exactly one level-one heading (H1) followed by exactly these six numbered
-level-two sections, in this order. A Markdown document has exactly one H1; the six sections are H2
-under it.
+level-two sections, in this order; the six sections are H2 under it.
 
 **The document H1 must equal the frontmatter `title` verbatim.** It is written as
 `# <title-from-frontmatter>` on the first line after the YAML frontmatter. The validator rejects any
@@ -218,12 +217,12 @@ to the body. Headings must match the forms below; do not use aliases.
 State one objective and explicit scope boundaries, exclusions, and ownership.
 
 The singular ownership named in this block is the **human owner** (final decision-maker - the user
-who invoked AIDP). The AIDP planning skill that is running in the current turn is the **plan
-author**; the AIDX execution skill that consumes the materialized plan via `/aidx` is the
-**executor**. The human owner, the plan author, and the executor are three distinct identities.
-Conflating them pollutes every workflow step with redundant attribution. Establish them exactly once
-here, in TARGET DIRECTIVES, under an **Agent Role / Human Owner / Authority & Escalation** block. Do
-not paste `owner: AIDX` on every workflow step; the per-step field is `responsibility` (see the
+who invoked AIDP). The AIDP planning skill running in this turn is the **plan author**; the AIDX
+execution skill that consumes the materialized plan via `/aidx` is the **executor**. The human
+owner, the plan author, and the executor are three distinct identities; conflating them pollutes
+every workflow step with redundant attribution. Establish them exactly once here, in TARGET
+DIRECTIVES, under an **Agent Role / Human Owner / Authority & Escalation** block. Do not paste
+`owner: AIDX` on every workflow step; the per-step field is `responsibility` (see the
 chronological-workflow paragraph below), and it names the executor role that consumes the plan, not
 the plan author.
 
@@ -232,25 +231,22 @@ alternative shape, and do not omit any of the four sub-bullets when the plan cro
 brownfield, or cross-cutting boundary:
 
 - **Agent Role (Identity).** Name the plan author (the AIDP skill running in this turn) and
-  explicitly state that the AIDP skill does NOT execute the plan; AIDP produces one durable Markdown
-  plan and a `/aidx` handoff. The executor of every workflow step is the AIDX skill invoked with
-  this plan's path.
+  explicitly state that it does NOT execute the plan; AIDP produces one durable Markdown plan and a
+  `/aidx` handoff. The executor of every workflow step is the AIDX skill invoked with this plan's
+  path.
 - **Human Owner (Final Decision-Maker).** Name the human owner (the user). The human owner reviews
   each AIDX pass result, may veto any rewrite decision, may add new learnings from prior sessions,
-  and is the only authority on scope, voice, or surface changes that affect the public site.
+  and is the only authority on scope and surface changes.
 - **Authority & Escalation.** Enumerate the conditions under which the AIDX executor escalates to
   the human owner. Each condition names what AIDX pauses on, what it captures into the scratchpad,
-  and the question or option it surfaces. Typical conditions: a quote with a fix-eligible error and
-  no clear correction; a new citation that cannot be verified; a long page that cannot be cleanly
-  split; a strict-mode build failure whose fix requires a scope decision; any banned word or factual
-  claim the canonical patterns do not cover.
+  and the question or option it surfaces. Typical conditions: a fix-eligible error with no clear
+  correction; a citation that cannot be verified; a page that cannot be cleanly split; a failure
+  whose fix requires a scope decision; any banned word or unverified factual claim.
 - **Configured Final Gate.** Verify the gate against the project's `package.json` or `aidx.json`
   BEFORE writing the plan: `bun run test` (the agents-root default) when no override exists,
   otherwise `aidx.json`'s `finalGate`, otherwise the configured project gate. For npm-based projects
-  the equivalent is `npm run test && npm run test:e2e` (or whichever string the project's `test` and
-  `test:e2e` scripts compose). Do NOT invent a plausible-looking chain such as
-  `npm run test:lint && npm run test:unit && npm run test:e2e && npm run build` - that string is
-  wrong on most projects; verify first, then name the gate.
+  the equivalent is `npm run test && npm run test:e2e`. Do NOT invent a plausible-looking chain;
+  verify first, then name the gate.
 - **Pre-gate sanitizer step (mandatory).** The CHRONOLOGICAL WORKFLOW must end with one executable
   `- [ ]` step that runs the hidden-character sanitizer over the working tree immediately before the
   final-gate step, and never on the gate itself:
@@ -265,9 +261,8 @@ brownfield, or cross-cutting boundary:
   This strips zero-width/soft-hyphen characters, BOM, non-breaking and weird dashes (to ASCII "-"),
   and stale control bytes from every text file recursively, in parallel, skipping `.git`, `build`,
   `coverage`, `node_modules`, `playwright`, and binary extensions. A plan that omits this step is
-  incomplete and must not be handed off. Never pass `--write` without reviewing the dry-run first:
-  the write pass rewrites files in place and cannot be undone. Binary content (a NUL byte or invalid
-  UTF-8) is skipped by byte content.
+  incomplete. Never pass `--write` without reviewing the dry-run first: the write pass rewrites
+  files in place and cannot be undone.
 
 ### 2. VARIABLE DEFINITION MATRIX
 
@@ -312,7 +307,7 @@ failed results. Do not invent an unowned router.
 ### 5. SYSTEMATIC VERIFICATION CHECKLIST
 
 Map checks to the objective, variables, workflow results, exclusions, and failure states. A null,
-missing, ambiguous, unsafe, or unverifiable required input must stop the plan.
+missing, ambiguous, unsafe, or unverifiable required input stops the plan.
 
 ### 6. RIGID OUTPUT SCHEMA
 
@@ -322,8 +317,8 @@ response.
 ### Plan authoring skeleton
 
 Materialize the plan with exactly this frontmatter shape before the document H1 and the six H2
-sections. Replace every placeholder with verified or user-confirmed content; never leave a
-placeholder in a candidate.
+sections. Replace every placeholder with verified or user-confirmed content; never leave one in a
+candidate.
 
 ```yaml
 ---
@@ -391,8 +386,8 @@ The workflow checklist is mandatory: AIDP writes every executable step as `- [ ]
 `- [x]` for completed work or `- [-]` with a factual inapplicability reason.
 
 Keep facts, decisions, assumptions, and unknowns visibly separate: a complete plan is the resolved
-evidence, decisions, ownership, dependency order, acceptance proof, fallbacks, and final output
-contract needed by AIDX - not a list of plausible tasks.
+evidence, decisions, ownership, dependency order, acceptance proof, fallbacks, and output contract
+needed by AIDX - not a list of plausible tasks.
 
 ## 5. Ordered Execution Chain
 
@@ -404,15 +399,15 @@ request -> evidence retrieval -> clarification -> plan materialization
 ### Hardening rules
 
 Use the retained planning controls: map every target to one owner; preserve dependency order;
-distinguish facts from assumptions; separate reusable patterns from project-specific examples; and
-make proof observable. If a target changes a skill package, the plan must name `/skill-manager`
-before that change and require its validation and review evidence.
+distinguish facts from assumptions; separate reusable patterns from project-specific examples; make
+proof observable. If a target changes a skill package, the plan must name `/skill-manager` before
+that change and require its validation and review receipts.
 
 For a material directional choice, keep the decision-quality pass with the plan's Design record or
 Architect contribution rather than creating another workflow. A baseline-first read must establish
 the current owner, contract, source of truth, consumers, preserved behavior, and proof before
-alternatives are decomposed. If the plan adds a branch, record the retirement trigger or falsifier
-and the evidence that would return the work to baseline.
+alternatives are decomposed. If the plan adds a branch, record its retirement trigger or falsifier
+and the evidence that returns the work to baseline.
 
 Do not copy old scripts, utilities, session state, or implementation-specific domain content into
 the plan. Reject placeholders, duplicate sections, contradictory instructions, guessed commands, and
@@ -424,9 +419,8 @@ behavior, boundary or failure case, and proof. Record security, performance, rel
 accessibility, privacy, compatibility, and operational constraints when material. Prefer existing
 extension points over a new abstraction; record a material decision, rejected alternatives,
 reversibility, and migration or rollback impact. For UI work, include loading, empty, error,
-recovery, keyboard, responsive, and accessibility states only when the request is user-facing. For a
-refactor, require a baseline, preservation invariant, coverage gap, explicit exclusion, and smallest
-safe increment.
+recovery, keyboard, responsive, and accessibility states only when user-facing. For a refactor,
+require a baseline, preservation invariant, coverage gap, and smallest safe increment.
 
 ### Ordered clarification loop
 
@@ -434,8 +428,8 @@ AIDP follows this order for every request: intake the incomplete request; retrie
 evidence through `/repo-search` and business context through `/knowledge-base`; build and compare
 the evidence set; separate facts, evidence limits, decisions, and unknowns; ask clarification
 questions; repeat retrieval and questioning as needed; then write the complete plan only after the
-material questions are resolved. The retrieval step is mandatory even when the request appears
-familiar or the caller supplies an index-like value.
+material questions are resolved. Retrieval is mandatory even when the request appears familiar or
+the caller supplies an index-like value.
 
 The No-Assumption Covenant above governs this loop. Ask every remaining material question in ONE
 batched round - each question specific and self-contained, stating the decision it unlocks and the
@@ -444,9 +438,8 @@ surface, never dripping questions one per round (owner preference, 2026-10-24). 
 unknown with a plausible default, convention, inferred preference, silent branch, or
 `should probably` - a guess phrased as a tentative sentence is still a guess and is forbidden by the
 covenant. If an answer changes targets, ownership, scope, safety, or proof, retrieve the affected
-context again before the next round; when no material ambiguity remains, write the plan; otherwise
-stop and do not write or hand off. A conditional branch is either completed with evidence or skipped
-with a factual inapplicability reason; it is never a hidden prerequisite.
+context again; when no material ambiguity remains, write the plan; otherwise stop. A conditional
+branch is completed with evidence or skipped with a factual inapplicability reason.
 
 ## 6. Output & Completion Contract
 
@@ -454,12 +447,11 @@ Materialize only after the ordered clarification loop reaches a resolved state: 
 repository evidence, business context, target ownership, scope, dependencies, acceptance behavior,
 exclusions, and proof strategy are clear. An empty or unavailable repository/knowledge result
 remains an explicit unknown and is a clarification stop when it could affect the plan. Validate the
-complete candidate before writing: six sections in order, typed inputs, complete targets, ordered
-proofs, concrete fallback, explicit stops, and an unambiguous output schema. When the conditional
-decision-quality pass is triggered, include its invariant, smallest sufficient path, owner decision,
-and falsifier in the plan records. Write atomically at the canonical path. After writing, run the
-standalone validator against that exact absolute path. Only after a zero exit status may AIDP hand
-off the result in this exact shape:
+candidate before writing: six sections in order, typed inputs, complete targets, ordered proofs,
+concrete fallback, explicit stops, and an unambiguous output schema. When the conditional
+decision-quality pass is triggered, include its invariant, smallest sufficient path, and falsifier.
+Write atomically at the canonical path. After writing, run the standalone validator against that
+exact absolute path. Only after a zero exit status may AIDP hand off the result in this exact shape:
 
 ```text
 Plan: [<absolute-plan-path>](<absolute-plan-path>)
@@ -476,8 +468,7 @@ fails, report every finding and preserve the prior plan when one exists; do not 
 candidate. The validator also runs eight consistency checks, and any finding blocks the handoff. A
 plan with two or more phases makes Phase 1 a Preflight phase and declares a Predicted deviations
 table of `PD-n` rows. Every cap states `base x multiplier = cap`, with the multiplier taken before
-planning from `bun <agents-root>/scripts/plans/aidx-delta.ts history <agents-root>`. A stop reason
-never completes a deliverable.
+planning from `bun <agents-root>/scripts/plans/aidx-delta.ts history <agents-root>`.
 
 ### Standalone plan validation
 
@@ -487,20 +478,19 @@ Before handoff, validate an existing materialized plan with the lightweight AIDP
 bun <agents-root>/scripts/plans/aidp-validator.ts <absolute-plan-path>
 ```
 
-The validator is deliberately independent of execution. It checks the exact five-field frontmatter,
-canonical plan path and index match, real dates, allowed status, the document H1 exactly equals the
-frontmatter `title`, the six H2 headings in order (numbered, `## N. <TITLE>`), non-empty sections,
-unresolved placeholders, typed variable declarations, numbered workflow steps grouped under
-`### Phase N` blocks that each declare phase inputs, completion criteria, and a resume point,
-required workflow proof fields, a decision or clarified marker on every step that asserts a user
-decision, a no-assumption smell-phrase scan rejecting unflagged assumptions, primary method
-ownership, concrete fallback, mapped verification coverage, and an explicit output schema. It
-returns one JSON receipt on success and every actionable finding on failure; it reads only the FIRST
-line of each workflow item, so per-step fields must sit on that line (see CHRONOLOGICAL WORKFLOW).
-It validates AIDP plans only; it does not parse, complete, import, delete, or execute plans.
+The validator is deliberately independent of execution. It checks the five-field frontmatter,
+canonical plan path and index match, real dates, allowed status, the document H1 exactly equaling
+the frontmatter `title`, the six H2 headings in order, non-empty sections, unresolved placeholders,
+typed variable declarations, numbered workflow steps grouped under `### Phase N` blocks that each
+declare phase inputs, completion criteria, and a resume point, required workflow proof fields, a
+decision or clarified marker on every step asserting a user decision, a no-assumption smell-phrase
+scan rejecting unflagged assumptions, primary method ownership, concrete fallback, mapped
+verification coverage, and an explicit output schema. It returns one JSON receipt on success and
+every actionable finding on failure; it reads only the FIRST line of each workflow item, so per-step
+fields sit on it (see CHRONOLOGICAL WORKFLOW).
 
-On failure, report the exact missing evidence or validation finding and whether the prior plan was
-preserved. Never claim a plan was written when it was not.
+On failure, report the exact finding and whether the prior plan was preserved. Never claim a plan
+was written when it was not.
 
 ## 7. Evaluation Anchors
 

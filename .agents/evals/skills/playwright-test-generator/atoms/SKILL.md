@@ -30,20 +30,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-55147cd88e
-    placements:
-      - headingPath:
-          - Playwright Test Generator
-          - 2. Usage
-    precedence: 0
-    probeIds:
-      - train-25
-    status: active
-    tags: []
-    textSha256: 55147cd88ee1ace0d9195ae83f681f472bd226cb3ec8e738cd4212df644aaf67
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-b89d3b0d53
     placements:
       - headingPath: &ref_0
@@ -347,6 +333,19 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-55147cd88e
+    placements:
+      - headingPath:
+          - Playwright Test Generator
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 55147cd88ee1ace0d9195ae83f681f472bd226cb3ec8e738cd4212df644aaf67
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-630cf61997
     placements:
       - headingPath:
@@ -520,7 +519,6 @@ Atoms for `skills/playwright-test-generator/SKILL.md`.
 | -------------- | ---------------------------------------------------------------------------------------- | ------ |
 | `r-4da2ed6011` | frontmatter                                                                              | 1      |
 | `r-c4819642d6` | Playwright Test Generator > 2. Usage                                                     | 1      |
-| `r-55147cd88e` | Playwright Test Generator > 2. Usage                                                     | 1      |
 | `r-b89d3b0d53` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
 | `r-80cbe3e37b` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
 | `r-3136fc3ba5` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |

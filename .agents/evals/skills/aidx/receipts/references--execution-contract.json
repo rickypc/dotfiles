@@ -11,7 +11,7 @@
       "train-08",
       "train-09"
     ],
-    "validationPassed": 5
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/aidx/references/execution-contract.md",
@@ -40,7 +40,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "51ead9290cf80e1e0a81d1c2c8db9e1b1dbf91e770de3b3a30b83680a94f2b1b",
+  "selfSha256": "43d3afba260dc18731348464d547efa4886a9ca9a9563746ff8457dea9686f8b",
   "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
   "setSha256": "eaf3802db3eae64afcd00b86c35be771816882e0005ca91dfe68a5ff13bdd908"
 }

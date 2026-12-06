@@ -12,7 +12,7 @@
       "train-09",
       "train-10"
     ],
-    "validationPassed": 5
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "evals/skills/frontend-design/rubric.md",
@@ -42,7 +42,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "27fb4eab5d58d6530bb83015c2483e2bfc731c8329d2e8e28390186baeb23557",
+  "selfSha256": "9f1f2d364a73216c76b801a2041cba6970a5e2c3ffe300a258661353de930c75",
   "setPath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
   "setSha256": "9be5a8eedba18a83f4ee424a13889980ffdb185ba8b93eb08e3f976de3054bac"
 }

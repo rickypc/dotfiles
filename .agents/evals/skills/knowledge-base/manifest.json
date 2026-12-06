@@ -24,7 +24,7 @@
     "cases": "evals/skills/knowledge-base/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 41,
+        "queryCount": 42,
         "queryIds": [
           "train-01",
           "train-02",
@@ -66,7 +66,8 @@
           "validation-11",
           "validation-12",
           "holdout-SKILL-01",
-          "holdout-SKILL-02"
+          "holdout-SKILL-02",
+          "train-28"
         ],
         "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
         "sourcePath": "skills/knowledge-base/SKILL.md"
@@ -148,7 +149,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "adb270b7884a8b2f76b207dfcbb403ef60d1d4b82eeabbe9c42a5a2f37d49c8f",
-    "casesSha256": "fd30deab33391b060a6642e6ab316062945b141f19bc46486507043381bc2bb2",
+    "casesSha256": "1f90530438ad6c8abdcff40c42453e11756ca6768d03f60272396105b970656f",
     "sourceRubricSha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c"
   },
   "inventory": {
@@ -170,7 +171,7 @@
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {
-      "sha256": "709ae64319666f36384eac76c65736c1bbe75ef1cd694effeb266ed3a3fc80f3",
+      "sha256": "8bef3fc44cea962f041a603374d63a803b18d4ce58cd314006caf6fa9c40f26f",
       "sourcePath": "skills/knowledge-base/references/json-boundary.md"
     },
     {

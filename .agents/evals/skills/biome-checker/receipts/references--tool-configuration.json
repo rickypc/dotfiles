@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/biome-checker/references/tool-configuration.md",
   "documentSha256": "5c70904aed8ad6f32c0ff5d94d2722ede3aa4b1b149345d2ab7f3150a4d48e4a",
   "fingerprint": {
@@ -17,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "775bcaac71b86d2433144617bcb7adba5223eae01533c270ccf2959b6197006a",
+  "selfSha256": "0b418a579a295b82368286db11c3e4eb28bc05fc3e5ded74398e4198187826b5",
   "setPath": "evals/skills/biome-checker/comprehension/references-tool-configuration.json",
   "setSha256": "7b21b6ee8eaf22ede5b32bed40849c771c50b27540043860d4f0f8542c6fcb98"
 }

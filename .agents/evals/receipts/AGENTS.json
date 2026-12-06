@@ -46,10 +46,6 @@
     ],
     "validationPassed": 0
   },
-  "counterfactual": {
-    "probes": 2,
-    "seed": 1134763495
-  },
   "decision": "perfect",
   "document": "AGENTS.md",
   "documentSha256": "c6b6d160030b7bea1c6c2dca24a4846841431bdbebb56d510e4a60ef5ecf1fcf",
@@ -110,7 +106,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "754209214dd217ab901d41e53ba2ece52bf33d9947856f2ccfa874837c525cc1",
+  "selfSha256": "47dedbcb18f095c88b714249c95203ef376971a622b335aa56e20e934f77557b",
   "setPath": "evals/comprehension/AGENTS.json",
   "setSha256": "d8992865276f5dd6a65f37714484fb5a6480731181c660e82973fc999e15c6dd"
 }

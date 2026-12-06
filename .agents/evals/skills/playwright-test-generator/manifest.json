@@ -110,7 +110,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "3517451825aaa7dfd1c9aa586c9c24502b6f787086f52c5d0bd198c6127bda55",
-    "casesSha256": "05fc926235b2d709e470daa90b8e4131593adf38d012e2917800b38b48281c69",
+    "casesSha256": "bf35b7f7e075f7995256ca51e59159264f47cfa2c6d33986f6c0844299556249",
     "sourceRubricSha256": "bc1c4d45fcef64d9a50f5205fb289a72b082bc0d758a6840198ed2c0d1fe9d2f"
   },
   "inventory": {
@@ -127,7 +127,7 @@
   "sourceRubric": "evals/skills/playwright-test-generator/rubric.md",
   "sources": [
     {
-      "sha256": "0809457bc14003c2edde0091743d3e33a7590def9b47ee85517d126bcc920faf",
+      "sha256": "b72032a3b47a0732544cc6010cbd3eeb87f5b2d1d3865360364005508505299b",
       "sourcePath": "skills/playwright-test-generator/SKILL.md"
     },
     {

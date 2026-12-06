@@ -28,10 +28,10 @@ scenarios.
 Answer through the same fields on every route: `status` (found, empty, error), `transport` and
 `source` (how and where), `results[].location` and `results[].slot` (the located evidence and its
 fallback slot keyword), `reliability` (backend, `indexedAt`, `caveats`, and `spillFile` when the
-budgets spilled the full output), `attempts` (every executed or skipped strategy as a strategy
-code with a compact status - the SKILL.md table is the 1:1 strategy-to-command lookup, and
-`--verbose` restores the full command strings), and `next`. A missing index, a denial, or an empty
-result is a reported caveat - never a guess and never a reason to repeat a listed attempt.
+budgets spilled the full output), `attempts` (every executed or skipped strategy as a strategy code
+with a compact status - the SKILL.md table is the 1:1 strategy-to-command lookup, and `--verbose`
+restores the full command strings), and `next`. A missing index, a denial, or an empty result is a
+reported caveat - never a guess and never a reason to repeat a listed attempt.
 
 For a bounded multi-repository sweep, use the supplied inventory as the expected-root list and run
 the search independently against each root. An empty result applies only to that root. Missing,

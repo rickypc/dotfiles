@@ -37,8 +37,7 @@ and report the exact blocker.
    variable, heredoc, command substitution, and backtick interpretation. **If printf fails or the
    JSON is long, use Method A.**
 
-4. **Materialize, then invoke the owner.** Run
-   `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>`;
+4. **Materialize, then invoke the owner.** Run `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>`;
    the writer reads stdin, validates JSON, pretty-prints it, and writes only inside the OS temp
    directory.
 

@@ -29,19 +29,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-82422dcc3a
-    placements:
-      - headingPath:
-          - Bun Test Generator Evaluation Rubric
-    precedence: 0
-    probeIds:
-      - train-01
-    status: active
-    tags: []
-    textSha256: 82422dcc3ac49414bb043699e4cfcd10e67edd265ec144e174fbfcb3bf63692a
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-cab64e4d49
     placements:
       - headingPath:
@@ -115,6 +102,18 @@ atoms:
     status: active
     tags: []
     textSha256: 2945e252e9b85ac6e05fe6a86b4610f4cb904ca44247337056152c5a0018e887
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-82422dcc3a
+    placements:
+      - headingPath:
+          - Bun Test Generator Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 82422dcc3ac49414bb043699e4cfcd10e67edd265ec144e174fbfcb3bf63692a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -204,7 +203,6 @@ Atoms for `evals/skills/bun-test-generator/rubric.md`.
 | -------------- | ------------------------------------ | ------ |
 | `r-8ee3ed35dd` | frontmatter                          | 1      |
 | `r-c23b61a13a` | frontmatter                          | 1      |
-| `r-82422dcc3a` | Bun Test Generator Evaluation Rubric | 1      |
 | `r-cab64e4d49` | Bun Test Generator Evaluation Rubric | 1      |
 | `r-6e6a50e5a4` | Bun Test Generator Evaluation Rubric | 1      |
 | `r-d37b20f3fe` | Bun Test Generator Evaluation Rubric | 1      |

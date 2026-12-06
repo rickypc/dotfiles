@@ -52,8 +52,7 @@ allowed.
 
 Training evidence is separate from matrix evidence. The activation metric is each
 `<agents-root>/evals/skills/skill-manager/trigger-queries.json` query's pass state across repeated
-blind runs. The ledger gate keeps an
-edit only when all four conditions hold:
+blind runs. The ledger gate keeps an edit only when all four conditions hold:
 
 1. No query regresses.
 2. At least one query gains unanimously across all runs.

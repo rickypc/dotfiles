@@ -440,7 +440,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 4210d893e56d0034d50bdbc58964c8a22265227d73e6b294e1a6a3deb7e179fe
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-945b070ebc
@@ -455,7 +455,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 945b070ebc6af1285912349043886c1aece59c4783bbea79e50be8e3eff17399
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-6a471ec0ba
@@ -699,7 +699,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: f5b7126ee03a4917de5e295d72a7f33b5aa8fee643dc8b9c7510f1442c23a515
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-df898389d1

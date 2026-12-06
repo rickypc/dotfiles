@@ -10,6 +10,10 @@ argument-hint: <sut-path> <all|method-list|method-range>
 
 # Bun Test Generator
 
+The canonical test path repeats the SUT's own subfolders under `tests/`: a SUT at
+`<project-root>/scripts/run.ts` is tested at `<project-root>/tests/scripts/run.test.ts`, not at
+`<project-root>/tests/run.test.ts`.
+
 ## 1. Role & Scope
 
 This skill owns quality-focused TypeScript Bun test generation and conversion for one selected
@@ -20,13 +24,14 @@ browser flows.
 
 For a project-owned SUT, resolve the nearest `package.json` project root. Take the SUT path after
 the project root, keeping its subfolders such as `scripts/`. For `<project-root>/scripts/run.ts`,
-the canonical test is `<project-root>/tests/scripts/run.test.ts`. Keep `tests/` before the full
-SUT-relative path and use `.test.ts`. General template:
-`<project-root>/tests/<sut-relative-path-without-extension>.test.ts`.
-For a declared globally owned SUT, use its declared canonical source and test root and record that
-ownership exception in the matrix. Never copy or symlink the SUT to satisfy a path convention.
-Preserve every SUT subfolder in the test path. For example, `<project-root>/scripts/run.ts` maps to
-`<project-root>/tests/scripts/run.test.ts`.
+the canonical test is `<project-root>/tests/scripts/run.test.ts`, not
+`<project-root>/tests/run.test.ts`: the SUT subfolder is part of the SUT-relative path, so it stays
+in the test path. Keep `tests/` before the full SUT-relative path and use `.test.ts`. General
+template: `<project-root>/tests/<sut-relative-path-without-extension>.test.ts`. For a declared
+globally owned SUT, use its declared canonical source and test root and record that ownership
+exception in the matrix. That ownership exception belongs in the behavior matrix. Never copy or
+symlink the SUT to satisfy a path convention. Preserve every SUT subfolder in the test path. For
+example, `<project-root>/scripts/run.ts` maps to `<project-root>/tests/scripts/run.test.ts`.
 
 ## 2. Usage
 

@@ -1,8 +1,8 @@
 # Agent Skills creation guidance
 
 Skill Manager owns this guidance for designing or reviewing a skill package, its description,
-evaluation assets, or scripts. It distills the Agent Skills specification and creation guidance
-into the checks Skill Manager applies; linked sources remain authoritative for upstream changes.
+evaluation assets, or scripts. It distills the Agent Skills specification and creation guidance into
+the checks Skill Manager applies; linked sources remain authoritative for upstream changes.
 
 ## Package and `SKILL.md` contract
 

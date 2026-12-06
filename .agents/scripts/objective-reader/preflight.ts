@@ -1,4 +1,6 @@
-import { DEFAULT_OPTIONS, reflowText, residualOverLimitLines } from '../../utils/reflow/file.js';
+import { BAND_OPTIONS } from '../../utils/reflow/band.js';
+import { reflowText, residualOverLimitLines } from '../../utils/reflow/file.js';
+import { sanitizeFindings } from '../../utils/sanitize/index.js';
 import { evidencesOf } from '../instruction-gate/counterfactual.js';
 import {
   budgetProblems,
@@ -62,13 +64,27 @@ const probeEvidence: Check = async (text, spec, deps) => {
     .map((evidence) => `Probe evidence is not found exactly once: "${evidence.slice(0, 80)}"`);
 };
 
+// Band mode is the corpus standard: every receipted document is band-canonical, so a block whose
+// lines fall short of the band is a rejection exactly like a block that runs past the limit. Both
+// checks read the in-memory text only; this gate never writes a file.
 const reflowWidth: Check = async (text) => {
-  const reflowed = reflowText(text);
-  const stuck = residualOverLimitLines(reflowed.output, DEFAULT_OPTIONS);
+  const reflowed = reflowText(text, BAND_OPTIONS);
+  const stuck = residualOverLimitLines(reflowed.output, BAND_OPTIONS);
   return [
     ...(reflowed.changed ? ['Blocks run past 100 columns; reflow the document first.'] : []),
     ...(stuck.length > 0 ? [`Lines ${stuck.join(', ')} stay over 100 columns after reflow.`] : []),
   ];
+};
+
+const sanitize: Check = async (text) => {
+  const findings = sanitizeFindings(text);
+  return findings.length === 0
+    ? []
+    : [
+        `Hidden characters the sanitizer would strip: ${findings
+          .map(({ codePoint, column, line }) => `line ${line} column ${column} ${codePoint}`)
+          .join(', ')}.`,
+      ];
 };
 
 const tokenBudget: Check = async (text, spec, deps) => {
@@ -87,6 +103,7 @@ const tokenBudget: Check = async (text, spec, deps) => {
 const CHECKS: readonly (readonly [string, Check])[] = [
   ['line-limit', lineLimit],
   ['reflow-width', reflowWidth],
+  ['sanitize', sanitize],
   ['probe-evidence', probeEvidence],
   ['token-budget', tokenBudget],
 ];

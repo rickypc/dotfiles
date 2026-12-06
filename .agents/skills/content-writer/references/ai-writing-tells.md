@@ -37,9 +37,9 @@ The negative half names something no one claimed, so the positive half sounds la
 point directly. Keep a contrast only when the negative half corrects a belief the reader actually
 holds, or when both halves carry information.
 
-- Watched forms: `not X but Y`; `not just`, `not only`, or `not merely X, but Y`; `it's not X,
-  it's Y`; the reversed `X rather than Y`; the same contrast split across sentences; a clipped
-  negative tail.
+- Watched forms: `not X but Y`; `not just`, `not only`, or `not merely X, but Y`;
+- `it's not X, it's Y`; the reversed `X rather than Y`; the same contrast split across sentences; a
+  clipped negative tail.
 - Repair: rewrite as the claim, not as the contrast.
 
 ### 2. One-line closers and dramatic fragments
@@ -48,10 +48,10 @@ The line asks the reader to pause on a claim instead of adding to it. Cut a clos
 including one that explains an example the reader just saw. Keep it when it adds a fact or
 consequence the example does not show.
 
-- Watched forms: a one-sentence paragraph restating the paragraph before it; `That is the real
-  win.`; `That distinction matters.`; `Read that again.`; `Let that sink in.`; the same closer after
-  several sections; a sentence after an example, scene, or number that names what it showed; a row
-  of fragments; one word in ALL CAPS or with periods between words.
+- Watched forms: a one-sentence paragraph restating the paragraph before it;
+  `That is the real win.`; `That distinction matters.`; `Read that again.`; `Let that sink in.`; the
+  same closer after several sections; a sentence after an example, scene, or number that names what
+  it showed; a row of fragments; one word in ALL CAPS or with periods between words.
 - Repair: delete the repeated line, or merge the fragment row into a sentence with a specific claim.
 
 ### 3. Sayings that sound deep
@@ -69,9 +69,10 @@ An ordinary point is dressed as a hidden truth or an aphorism, and the dressing 
 The writer announces the point or stages a moment of candor instead of making the point. Remove the
 run-up, not just its tone. `The part` in place of a named thing does the same work.
 
-- Watched forms: `Let's dive in`, `let's explore`, `let's break this down`, `here's what you need
-  to know`, `without further ado`, `heads up`, `quick note`, `Here's the thing`, `Let's be honest`,
-  `Real talk`; `the hard part is`; `the part that matters is`; `the part worth X`.
+- Watched forms: `Let's dive in`, `let's explore`, `let's break this down`,
+  `here's what you need to know`, `without further ado`, `heads up`, `quick note`,
+  `Here's the thing`, `Let's be honest`, `Real talk`; `the hard part is`;
+  `the part that matters is`; `the part worth X`.
 - Repair: name the thing and state it directly. Leave a literal part alone, such as one part of a
   multipart upload.
 
@@ -80,9 +81,9 @@ run-up, not just its tone. `The part` in place of a named thing does the same wo
 The text answers an objection or rejects an option that appears nowhere else, usually a leftover
 from an earlier draft. Remove the defense; if it holds a real claim, state the claim.
 
-- Watched forms: `This isn't (mainly) about`; `I'm not saying`; `To be clear`; `Don't get me
-  wrong`; `Some might say... but`; `A tempting approach would be`; `One might be tempted to`; `An
-  obvious approach would be`; `You might think... but`.
+- Watched forms: `This isn't (mainly) about`; `I'm not saying`; `To be clear`; `Don't get me wrong`;
+  `Some might say... but`; `A tempting approach would be`; `One might be tempted to`;
+  `An obvious approach would be`; `You might think... but`.
 - Repair: delete the fake objection. Keep an objection the text attributes or answers in full.
 
 ## B. Rhythm by rule
@@ -98,8 +99,8 @@ be one sentence, three parallel examples, or three short facts followed by a les
 ### 7. Repeated sentence openings
 
 Several sentences in a row start with the same subject. Merge the sentences, change the subject, or
-begin with the action. Do not ban the repeated word; a writer also repeats an opening on purpose
-for rhythm, as in `She came. She saw. She conquered.`
+begin with the action. Do not ban the repeated word; a writer also repeats an opening on purpose for
+rhythm, as in `She came. She saw. She conquered.`
 
 ### 8. Dashes as the universal connector
 
@@ -111,15 +112,15 @@ Many editors and journalists also use dashes, so one dash is weak alone; a text 
 Repeated editing stacks qualifiers until every claim sounds uncertain, usually to soften an earlier
 overstatement rather than to report real doubt. Weak alone.
 
-- Watched forms: `to be fair`; `it's also possible`; `could potentially`; `might arguably`; `in some
-  cases it may`; `this is an inference`.
+- Watched forms: `to be fair`; `it's also possible`; `could potentially`; `might arguably`;
+  `in some cases it may`; `this is an inference`.
 - Repair: keep a qualifier only when the source supports it and the meaning needs it. Keep scope
   statements, legal and safety notices, and real corrections.
 
 ### 10. Hyphenated pairs everywhere
 
-Compound modifiers keep their hyphen in every position. Keep the hyphen before a noun (`a
-high-quality report`) and drop it after the noun (`the report is high quality`). Words the
+Compound modifiers keep their hyphen in every position. Keep the hyphen before a noun
+(`a high-quality report`) and drop it after the noun (`the report is high quality`). Words the
 dictionary always hyphenates, such as `third-party`, keep it everywhere. Weak alone.
 
 ### 11. Passive voice and missing subjects
@@ -145,9 +146,9 @@ An ordinary detail is said to mark a change, prove a legacy, or promise a future
 drop the significance. End on the last concrete fact, or on real plans if the source states them.
 
 - Watched forms: `stands as a testament`; `a pivotal or crucial moment`; `plays a key role`;
-  `setting the stage for`; `evolving landscape`; `indelible mark`; `Despite these
-  challenges... continues to thrive`; the stock sections `Challenges and Legacy`, `Future Outlook`,
-  `Awards and recognition`.
+  `setting the stage for`; `evolving landscape`; `indelible mark`;
+  `Despite these challenges... continues to thrive`; the stock sections `Challenges and Legacy`,
+  `Future Outlook`, `Awards and recognition`.
 
 ### 14. Vague connection or association
 
@@ -171,8 +172,8 @@ The text reads like an advertisement, especially for places, culture, products, 
 State what the thing is.
 
 - Watched forms: `rich` (figurative), `profound`, `exemplifies`, `commitment to`, `natural beauty`,
-  `nestled`, `in the heart of`, `groundbreaking` (figurative), `renowned`, `featuring`, `diverse
-  array`, `breathtaking`, `must-visit`, `stunning`.
+  `nestled`, `in the heart of`, `groundbreaking` (figurative), `renowned`, `featuring`,
+  `diverse array`, `breathtaking`, `must-visit`, `stunning`.
 
 ### 17. Borrowed authority
 
@@ -200,8 +201,8 @@ Remove the bold. Turn a labeled list into prose when the labels carry no informa
 ### 20. Decorative headings
 
 Headings capitalize every main word; headings or list items carry emojis or arrows as decoration; a
-horizontal rule sits between every section; the document opens with a top-level heading that
-repeats its own title. A heading written for effect should name what it is.
+horizontal rule sits between every section; the document opens with a top-level heading that repeats
+its own title. A heading written for effect should name what it is.
 
 ### 21. Curly quotation marks
 
@@ -215,18 +216,18 @@ so this is weak alone.
 A chatbot's greeting, praise, offer, or closing remains in text that should stand on its own. It is
 the clearest tell in this list and the easiest to miss when it wraps real content.
 
-- Watched forms: `I hope this helps`, `Of course!`, `Certainly!`, `Great question!`, `You're
-  absolutely right`, `Would you like...`, `Want me to...?`, `Should I continue?`, `let me know`,
-  `here is a...`
+- Watched forms: `I hope this helps`, `Of course!`, `Certainly!`, `Great question!`,
+  `You're absolutely right`, `Would you like...`, `Want me to...?`, `Should I continue?`,
+  `let me know`, `here is a...`
 
 ### 23. Knowledge-limit disclaimers and guesses
 
 The text mentions where the model's knowledge ends, or admits it found no source and then fills the
 gap with a plausible guess. State what the source does not show, or cut the sentence.
 
-- Watched forms: `as of [date]`; `up to my last training update`; `while specific details are
-  limited`; `based on available information`; `not publicly available`; `in the provided sources`;
-  `maintains a low profile`; `likely [grew up, studied, began...]`.
+- Watched forms: `as of [date]`; `up to my last training update`;
+- `while specific details are limited`; `based on available information`; `not publicly available`;
+  `in the provided sources`; `maintains a low profile`; `likely [grew up, studied, began...]`.
 
 ### 24. A heading repeated in the first sentence
 
@@ -240,8 +241,9 @@ release notes, migration guides, and other documents about change. Keep a source
 can follow; cut the account of how the work was done. Keep a caveat that changes what the reader
 should do.
 
-- Watched forms: `was added to replace`; `generated from`; `compiled from`; `anything unconfirmed
-  is flagged rather than guessed`; `the table below compares`; `this section is organized by owner`.
+- Watched forms: `was added to replace`; `generated from`; `compiled from`;
+  `anything unconfirmed is flagged rather than guessed`; `the table below compares`;
+  `this section is organized by owner`.
 
 ## F. Writing for the wrong reader
 
@@ -270,8 +272,8 @@ the writer can explain; a genuine aside, parenthetical, or self-correction.
 ## Signs of human writing
 
 Wikipedia records what argues against an AI verdict: text that predates ChatGPT; syntax a model
-would not produce; the ability to explain one's own editorial choices; and lexical variety models
-do not generate. A single sign never settles authorship.
+would not produce; the ability to explain one's own editorial choices; and lexical variety models do
+not generate. A single sign never settles authorship.
 
 ## Wikipedia field-guide signs worth carrying into general prose review
 
@@ -279,8 +281,8 @@ The rest of the Wikipedia list targets wiki artifacts. The transferable content 
 
 - Undue emphasis on significance, legacy, and broader trends, including claims that a topic has
   shaped discussions about related topics.
-- Undue emphasis on notability, attribution, and media coverage, including identification by
-  primary or tertiary sources and online presence.
+- Undue emphasis on notability, attribution, and media coverage, including identification by primary
+  or tertiary sources and online presence.
 - Superficial analyses that name a cause, effect, or theme without evidence.
 - Vague attributions and overgeneralization of opinions.
 - Outline-like conclusions about challenges and future prospects, and `Awards and recognition`

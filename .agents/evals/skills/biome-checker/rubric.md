@@ -22,9 +22,8 @@ The package follows the shared seven-part skill contract:
 The canonical matrix checks all seven headings. It rejects brittle exact-output language and robotic
 personas. Keep this contract compatible with the skill's uncertainty, ownership, and proof boundary.
 
-Verify lint, TypeScript, and top-level declaration order for the selected paths.
-Do not change target configuration or declaration meaning.
-Report barriers and cycles. Do not cross them.
+Verify lint, TypeScript, and top-level declaration order for the selected paths. Do not change
+target configuration or declaration meaning. Report barriers and cycles. Do not cross them.
 
 For a fresh session, verify the JSON result protocol:
 

@@ -91,6 +91,10 @@
     {
       "caseId": "atom:r-0d881132ff",
       "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-82422dcc3a",
+      "reason": "The probe-evidence duplicate was removed by rewording the pass-rate sentence so the frontmatter minimumPassRate entry appears exactly once; the 100 percent pass-rate rule is unchanged."
     }
   ]
 }

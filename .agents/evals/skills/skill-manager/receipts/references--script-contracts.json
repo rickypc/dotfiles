@@ -1,6 +1,9 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": ["train-01", "train-02"],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/skill-manager/references/script-contracts.md",
   "documentSha256": "46f6268cc7d2858325aa6eec7dbe4a67ac5c36417a64dd8ca688c08b00e0459b",
   "fingerprint": {
@@ -17,7 +20,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "53825deb0ab1b8b941058b51e142dc9298e037a3ffc65a2c2df52577c9ba0e87",
+  "selfSha256": "52d55dec90dd45bfedc0adafa169c7efa7f9c87c043dc6a610fa55cc3d312865",
   "setPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json",
   "setSha256": "ab073a81f6d8a43e60caa97f7bcdb545b982935dd78b25cc177663d705faa310"
 }

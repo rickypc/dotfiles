@@ -193,12 +193,9 @@
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
-  "deferredLanes": {
-    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
-  },
   "fingerprints": {
     "activationQueriesSha256": "823f3b216ffe9c3bda8e9025dcc910be68ca3076781599bc6066d519d133e688",
-    "casesSha256": "7cf7a8987d98d56ffdc2e5b1cf078ae6db09c81e4bda8d469436f2d28d4d1f81",
+    "casesSha256": "4f1643be4e6234c78f5d558af32d6743f08a810f165dc73a2257fb030c569152",
     "sourceRubricSha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d"
   },
   "inventory": {
@@ -216,7 +213,7 @@
   "sourceRubric": "evals/skills/aidx/rubric.md",
   "sources": [
     {
-      "sha256": "272136ee92be67f30ff71c39bcf2a776aaa4e54efeb47732226f6cd800054335",
+      "sha256": "414efe626febeb55c4332cdcfa775ede2f9a412ffdfaf7e39088e2f21ab719af",
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {

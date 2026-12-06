@@ -301,6 +301,13 @@
       "query": "A reconciliation request source contains malformed JSON, although its requested output path is absolute and under the real OS temporary directory. What does the fixed writer do?\nA) It rejects the malformed JSON instead of writing it.\nB) It writes the malformed source unchanged and lets reconcile parse it.\nC) It repairs the JSON semantically and writes the repaired request.\nD) It accepts the source because the output path is valid.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
+    },
+    {
+      "evidence": "Use validated concept records, the combined search command, or `related` to find current candidates.",
+      "expected": "C",
+      "id": "train-28",
+      "query": "A question uses wording that matches no concept record verbatim. Which retrieval routes may be used to find the candidates?\nA) Only a verbatim string match on the question wording\nB) Only the combined search command\nC) Validated concept records, the combined search command, or `related`\nD) A raw `rg` scan of the KB root",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

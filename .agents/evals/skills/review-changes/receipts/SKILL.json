@@ -22,6 +22,7 @@
       "train-19",
       "train-20",
       "train-21",
+      "train-22",
       "train-23",
       "train-24",
       "train-25",
@@ -29,11 +30,7 @@
     ],
     "validationPassed": 0
   },
-  "counterfactual": {
-    "probes": 6,
-    "seed": 1134981088
-  },
-  "decision": "improved",
+  "decision": "perfect",
   "document": "skills/review-changes/SKILL.md",
   "documentSha256": "19a1f7c7f8069688b15e4c5d459177b9096c19a822c5466dfdc9d402271da5a8",
   "fingerprint": {
@@ -77,7 +74,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "7c1339cc3a3897f678a04977404f5be604663d611a37c21cdddcb5078c1a282a",
+  "selfSha256": "6923e419be18c702e1821220504d7c9aa81eeb3b1ecbd0bd58e9fdd89a7eea6f",
   "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
   "setSha256": "5915589361d95f70a5248f2b2787ce1f7ac04b0bcd02603ad58aca4fc29be744"
 }

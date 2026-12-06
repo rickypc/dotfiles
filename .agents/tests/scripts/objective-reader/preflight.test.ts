@@ -1,4 +1,4 @@
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, mock, test } from 'bun:test';
 import {
   type PreflightDeps,
   type PreflightSpec,
@@ -7,6 +7,10 @@ import {
 } from '../../../scripts/objective-reader/preflight.js';
 
 const CLEAN = 'Rule one holds.\n\nRule two holds.\n';
+
+// Fixtures that carry hidden characters are built from code points: a literal mixing zero-width,
+// non-breaking, and control characters reads as a high-entropy secret to the linter.
+const at = (codePoint: number): string => String.fromCodePoint(codePoint);
 
 const checksOf = (rejections: readonly { check: string }[]): string[] =>
   rejections.map(({ check }) => check);
@@ -21,13 +25,17 @@ const depsOf = (
 
 const setOf = (...queries: object[]): string => JSON.stringify({ queries });
 
+const sinhala = (): string => `${at(0x0d9a)}${at(0x0dca)}${at(0x200d)}${at(0x0dbb)}`;
+
 const specOf = (overrides: Partial<PreflightSpec> = {}): PreflightSpec => ({
   document: 'skills/demo/references/doc.md',
   ...overrides,
 });
 
 describe('preflight line limit', () => {
-  const lines = (count: number): string => `${'x\n'.repeat(count)}`;
+  // A filler line of exactly 100 columns is band-canonical: greedy max-fill cannot add a second
+  // atom to it, so the reflow-width check stays silent and only the line limit is exercised.
+  const lines = (count: number): string => `${'x'.repeat(100)}\n`.repeat(count);
 
   test('rejects a SKILL.md above the limit and names the count', async () => {
     const found = await preflight(
@@ -68,6 +76,112 @@ describe('preflight reflow width', () => {
     expect(found).toEqual([
       { check: 'reflow-width', reason: 'Blocks run past 100 columns; reflow the document first.' },
     ]);
+  });
+});
+
+describe('preflight band reflow', () => {
+  // Band mode refills every reflowable block with the greedy max-fill objective, so a block
+  // whose authored lines fall short of the band is a rejection exactly like a block that runs
+  // past the limit: both are blocks the band reflow would rewrite.
+  const bandCanonical = [
+    'Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau',
+    'upsilon.',
+  ].join('\n');
+
+  const underFilled = [
+    'Alpha beta gamma delta epsilon zeta eta theta iota kappa.',
+    'Lambda mu nu xi omicron pi rho sigma tau upsilon.',
+  ].join('\n');
+
+  test('accepts a band-canonical block byte-identically', async () => {
+    expect(await preflight(specOf(), `${bandCanonical}\n`, depsOf())).toEqual([]);
+    expect(await preflight(specOf(), CLEAN, depsOf())).toEqual([]);
+  });
+
+  test('rejects an under-filled block the band reflow would refill', async () => {
+    const found = await preflight(specOf(), `${underFilled}\n`, depsOf());
+    expect(found).toEqual([
+      { check: 'reflow-width', reason: 'Blocks run past 100 columns; reflow the document first.' },
+    ]);
+  });
+
+  test('rejects a block whose lines run past 100 columns', async () => {
+    const wide = `${'word '.repeat(40).trim()}\n`;
+    const found = await preflight(specOf(), wide, depsOf());
+    expect(found).toEqual([
+      { check: 'reflow-width', reason: 'Blocks run past 100 columns; reflow the document first.' },
+    ]);
+  });
+
+  test('rejects an over-limit block outside the exempt classes and names its line', async () => {
+    // A link atom is atomic and stays byte-identical, so the owner rule accepts it; a table row
+    // is an exempt class. Neither may reach the record-time check as a non-exempt residual.
+    const tableRow = `| ${'header | '.repeat(30)}\n`;
+    const linkAtom = `[label](https://example.com/${'a'.repeat(110)})\n`;
+    for (const text of [tableRow, linkAtom]) {
+      expect(await preflight(specOf(), text, depsOf())).toEqual([]);
+    }
+    const found = await preflight(specOf(), `${'word '.repeat(40).trim()}\n`, depsOf());
+    expect(found[0]?.check).toBe('reflow-width');
+  });
+
+  test('reads only the in-memory text and never reaches a write seam', async () => {
+    const readText = mock(async (file: string) => files[file]);
+    const writeText = mock(async () => undefined);
+    const deps: PreflightDeps & { readonly writeText: typeof writeText } = {
+      countTokens: async () => () => 10,
+      readText,
+      writeText,
+    };
+    const files: Record<string, string> = {};
+    const found = await preflight(
+      specOf({ document: 'skills/demo/SKILL.md' }),
+      'Rule one holds.\n\nab\u200Bc\n',
+      deps,
+    );
+    expect(checksOf(found)).toEqual(['sanitize']);
+    expect(readText).not.toHaveBeenCalled();
+    expect(writeText).not.toHaveBeenCalled();
+  });
+});
+
+describe('preflight sanitize findings', () => {
+  const hiddenCharacters = [
+    ['zero-width space', 'a\u200Bb', 'U+200B'],
+    ['BOM', 'a\uFEFFb', 'U+FEFF'],
+    ['non-breaking space', 'a\u00A0b', 'U+00A0'],
+    ['en dash', 'a\u2013b', 'U+2013'],
+  ] as const;
+
+  test('accepts a document with no hidden characters', async () => {
+    expect(await preflight(specOf(), CLEAN, depsOf())).toEqual([]);
+    expect(await preflight(specOf(), `${'word '.repeat(40).trim()}\n`, depsOf())).toHaveLength(1);
+  });
+
+  test.each(hiddenCharacters)(
+    'rejects a %s and names its line, column, and code point',
+    async (_label, text, codePoint) => {
+      const found = await preflight(specOf(), `${text}\n`, depsOf());
+      expect(found).toHaveLength(1);
+      expect(found[0]?.check).toBe('sanitize');
+      expect(found[0]?.reason).toContain(`line 1 column 2 ${codePoint}`);
+    },
+  );
+
+  test('rejects every hidden character in the document with its own position', async () => {
+    const found = await preflight(
+      specOf(),
+      `clean line\n\nab${at(0x200b)}c\n\nxy${at(0x00a0)}z\n`,
+      depsOf(),
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0]?.check).toBe('sanitize');
+    expect(found[0]?.reason).toContain('line 3 column 3 U+200B');
+    expect(found[0]?.reason).toContain('line 5 column 3 U+00A0');
+  });
+
+  test('leaves a Sinhala line alone, including its zero-width joiner', async () => {
+    expect(await preflight(specOf(), `${sinhala()} ${at(0x2014)} abc\n`, depsOf())).toEqual([]);
   });
 });
 

@@ -150,6 +150,11 @@ owner explicitly named by the plan. Treat a gap in the plan by its size:
   scope change, an unsafe action, or a missing owner is also material.
 - Never pick the most likely value for a material omission.
 
+Resolution order for mixed gaps: a minor gap is resolved from local context and execution continues
+through it before any stop is considered. A material gap is a separate stop condition that applies
+only to itself, so it never blocks the minor resolution around it. Only the material gap stops the
+run.
+
 With one minor gap and one material gap, resolve the minor one and stop for the material one.
 
 Implement the smallest compatible change and reuse verified extension points, types, conventions,
@@ -217,8 +222,12 @@ Never remove a plan selected for distillation before the KB receipt succeeds; th
 source only after its own write+receipt succeeds. The closeout output MUST name the exact
 `retiredTo` path returned by the importer (or the `~/.Trash/` destination for the remove-only case);
 a missing `retiredTo` in the closeout is an unfinished retirement, not a soft option. Before the
-completed-plan validator, run
-`bun <agents-root>/scripts/plans/aidx-delta.ts record <absolute-plan-path> <absolute-observations-path>`
+completed-plan validator, run:
+
+```text
+bun <agents-root>/scripts/plans/aidx-delta.ts record <absolute-plan-path> <absolute-observations-path>
+```
+
 so the sibling `.delta.json` exists; the validator fails without it, and `import-plan` carries the
 delta into the knowledge base before retirement. The completion report's last block is the suggested
 commit message defined in Section 6; it prints after the `retiredTo` receipt and is advisory only.

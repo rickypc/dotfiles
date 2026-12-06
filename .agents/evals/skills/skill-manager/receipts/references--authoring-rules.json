@@ -1,6 +1,17 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": [
+      "train-01",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07"
+    ],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/skill-manager/references/authoring-rules.md",
   "documentSha256": "5388dc07f4d9f7c0f303ac81a2f0871921cd656bf6647e7b01b89b7c2cc0f903",
   "fingerprint": {
@@ -25,7 +36,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "beb5b224b1db92167377430cf4225cf8e70646056dc750f6db2b679da2857cb5",
+  "selfSha256": "9f7b88f61b8a2741b3931e7b6bc7db3dd2f11e16b198f6bb062818d91a79879a",
   "setPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
   "setSha256": "fec142ab2b51876d6dde27bc64e89d3789dbaa90a8e22f1eb0db191fbccb61d4"
 }

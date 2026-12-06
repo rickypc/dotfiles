@@ -13,7 +13,7 @@
       "train-11",
       "train-12"
     ],
-    "validationPassed": 6
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/aidp/references/engineering-planning-contract.md",
@@ -44,7 +44,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "ccb79494f71043a960609c0dcf836a39708e821d5e67fd1a92bfe05646b2788f",
+  "selfSha256": "0092a805711a472e24285a4f413668d096c74954d6d6f210ff31016dee92c737",
   "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
   "setSha256": "76f17831d01355711eed0b1f593408d7681ba717b4a2f5e49e666d7bfd7862b3"
 }

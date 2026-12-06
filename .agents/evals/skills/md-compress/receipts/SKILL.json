@@ -30,7 +30,7 @@
       "train-27",
       "train-28"
     ],
-    "validationPassed": 12
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/md-compress/SKILL.md",
@@ -78,7 +78,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "5777806cd2428349b94d8fac57f8fa52e56da66837f1ac1dc68e005420250105",
+  "selfSha256": "7a8aa3694c75c22db1c37dc23d8916dc77c1719ef1c0790274fc0577ff8a8ab7",
   "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
   "setSha256": "0dad76724946e072dbcf80e400e978e163c4159d0db59c762475e59b57bce172"
 }

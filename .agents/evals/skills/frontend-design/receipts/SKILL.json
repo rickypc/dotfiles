@@ -25,12 +25,13 @@
       "train-22",
       "train-23",
       "train-24",
+      "train-25",
       "train-26",
       "train-27"
     ],
     "validationPassed": 0
   },
-  "decision": "improved",
+  "decision": "perfect",
   "document": "skills/frontend-design/SKILL.md",
   "documentSha256": "fe0959aa775490696dc7b3a99690cfc05527cf48573c894be552e549bb94bb6d",
   "fingerprint": {
@@ -75,7 +76,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "0e3632ea7e81ab1eb427157e46850a92d571619bafec1a770893692893b875a6",
+  "selfSha256": "6b62016a6330bbac2e767e3c8bc5ad60899727565dae3a86efc695ae1fa06c8e",
   "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
   "setSha256": "04be5f25c977bc3bfcd0f5a008acea1aebee7db3c546552d92aa1295fb2343de"
 }

@@ -8,6 +8,7 @@
       "train-07",
       "train-14",
       "train-25",
+      "train-26",
       "train-32",
       "train-39",
       "train-40",
@@ -15,11 +16,13 @@
       "train-42",
       "train-51",
       "train-52",
-      "train-53"
+      "train-53",
+      "train-57",
+      "train-58"
     ],
     "validationPassed": 0
   },
-  "decision": "improved",
+  "decision": "perfect",
   "document": "skills/skill-manager/SKILL.md",
   "documentSha256": "c2aea00169c9a6f48d154fb976732c217a672957493ea1e7aa671fee8e95a0e9",
   "fingerprint": {
@@ -46,14 +49,16 @@
       "train-42",
       "train-51",
       "train-52",
-      "train-53"
+      "train-53",
+      "train-57",
+      "train-58"
     ],
     "validationPassed": 0,
     "validationTotal": 0
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "d2ee0960648115576d66bcc322b18aad43f30a8170a3b7941a2c6014c7f04788",
+  "selfSha256": "6d315ac3ac6ae5692c52245c640f4fbb83b654c7fa06d376580cc7dfd22ca407",
   "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
-  "setSha256": "127e18c938e18c1e93116ad7f168ab1622147c9f1321794cf1804d76ac3709c4"
+  "setSha256": "2070330e2656e050ef8d058c6b1d9dc89cc5caa65b1d83e73896d920b17f945b"
 }

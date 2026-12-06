@@ -27,13 +27,10 @@
       "train-24",
       "train-25",
       "train-26",
-      "train-27"
+      "train-27",
+      "train-28"
     ],
     "validationPassed": 0
-  },
-  "counterfactual": {
-    "probes": 3,
-    "seed": 1183768487
   },
   "decision": "perfect",
   "document": "skills/knowledge-base/SKILL.md",
@@ -73,14 +70,15 @@
       "train-24",
       "train-25",
       "train-26",
-      "train-27"
+      "train-27",
+      "train-28"
     ],
     "validationPassed": 0,
     "validationTotal": 0
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "8bdd674e233f72735751ee00329154b88697150d9878926d0251fb88db07775b",
+  "selfSha256": "5ffd9ab662a67f951e567dd6fd98527d18b0805d845c89213ba8aadad4b42efe",
   "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
-  "setSha256": "8580217f3d9faac4ae87659373959d08617587dd7673b1d60b09a3e9571a4053"
+  "setSha256": "afc466425d50d4b3afbbb2b2d71e5b11647f954873a8371715206fa485b9d9a0"
 }

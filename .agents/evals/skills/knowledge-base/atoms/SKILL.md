@@ -250,6 +250,20 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
+    id: r-ae08386edc
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds:
+      - train-28
+    status: active
+    tags: []
+    textSha256: ae08386edc8ec60b8202bf2ec718f6bdc4fbb4bfa90d157c063fa4b439c632e2
+  - behavioral: true
+    harmful: 0
+    helpful: 0
     id: r-21487ee7b4
     placements:
       - headingPath:
@@ -873,6 +887,7 @@ Atoms for `skills/knowledge-base/SKILL.md`.
 | `r-6352b2a071` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
 | `r-f1e0ee85b3` | Knowledge Base > 3. Immutable Operational Rules                                      | 1      |
 | `r-d2c451bdaf` | Knowledge Base > 4. Input & Context Schema                                           | 1      |
+| `r-ae08386edc` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
 | `r-21487ee7b4` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
 | `r-b0a82140b1` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |
 | `r-3209faa19a` | Knowledge Base > 5. Ordered Execution Chain                                          | 1      |

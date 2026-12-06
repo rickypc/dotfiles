@@ -23,14 +23,9 @@ or claim acceptance from static checks.
 /playwright-test-generator <criteria> <project-root> <playwright-runner> # retain browser regression coverage
 ```
 
-The unannotated grammar is:
-
-```text
-/playwright-test-generator <criteria> <project-root> <playwright-runner>
-```
-
-Required: accepted user-facing criteria, selected project root, and the project-declared Playwright
-runner. Use only for durable browser regression coverage.
+The unannotated grammar is that same command without the trailing comment. Required: accepted
+user-facing criteria, selected project root, and the project-declared Playwright runner. Use only
+for durable browser regression coverage.
 
 ## 3. Immutable Operational Rules
 

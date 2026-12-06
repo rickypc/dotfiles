@@ -203,7 +203,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 2d6216e8c4b33f280d3acacf64b5ea909d978fedbf0dceb19132d6ebcf29306e
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-a2f74809f6
@@ -551,7 +551,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 2ae236f602bca19671dec896d73d202aa623005c43a2c7dd303e5504b4db01ab
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-bc2a717199

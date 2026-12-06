@@ -10,11 +10,11 @@
       "train-07",
       "train-08"
     ],
-    "validationPassed": 5
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "evals/skills/biome-checker/rubric.md",
-  "documentSha256": "894ffb6a1547dd32fc64403b61f052a03df8e7ffbb69b83c9ef43e52076fa86c",
+  "documentSha256": "b5300402ac4b4d414a9720578cc2b73e7df04d5cfa9a3bad7636acf1b7a52884",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -38,7 +38,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "1e7a7765c0fd8fbf6b037fea6f56b499390d28dc2c5dfa1b80d83f3c59f93376",
+  "selfSha256": "b725f606b609218d4acb80b31d1a1165bc9eccc114b64088ffef8d73900f29bd",
   "setPath": "evals/skills/biome-checker/comprehension/evals-rubric.json",
   "setSha256": "c34290df4601c2778dca859b23fa6ad267c796f905296873d7d9407f6ef0e9fa"
 }

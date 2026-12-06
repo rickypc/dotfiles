@@ -151,6 +151,34 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
+    id: r-e76d15cbeb
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds:
+      - train-57
+    status: active
+    tags: []
+    textSha256: e76d15cbebc129c43db2b2d8548f924fc99398523b3dce6d6ef3df3b01afc7f8
+  - behavioral: true
+    harmful: 0
+    helpful: 0
+    id: r-c45e67205f
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds:
+      - train-58
+    status: active
+    tags: []
+    textSha256: c45e67205fec4649b5d8b373be3afca2bd0c0cd08cf7b8f826d7ae9a82b1bd95
+  - behavioral: true
+    harmful: 0
+    helpful: 0
     id: r-4fdf352250
     placements:
       - headingPath: &ref_1
@@ -2350,6 +2378,8 @@ Atoms for `skills/skill-manager/SKILL.md`.
 | `r-ec598aa87e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules  | 1      |
 | `r-dabd2ee2a1` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema       | 1      |
 | `r-617396a5df` | Skill Manager - Govern Agent Skills and Instructions > 4. Input & Context Schema       | 1      |
+| `r-e76d15cbeb` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain      | 1      |
+| `r-c45e67205f` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain      | 1      |
 | `r-4fdf352250` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain      | 2      |
 | `r-9c0e518687` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain      | 1      |
 | `r-addd37a082` | Skill Manager - Govern Agent Skills and Instructions > 5. Ordered Execution Chain      | 1      |

@@ -8,14 +8,16 @@
       "train-06",
       "train-07",
       "train-08",
+      "train-09",
       "train-10",
+      "train-11",
       "train-12",
       "train-13",
       "train-14"
     ],
     "validationPassed": 0
   },
-  "decision": "improved",
+  "decision": "allowed-equal",
   "document": "skills/skill-manager/references/training-rules.md",
   "documentSha256": "d1214188a24bf1c02bc35e58981cb9ca32732f5875196191697305cb06d83cb7",
   "fingerprint": {
@@ -44,9 +46,9 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
+  "reason": "two resident train probes fail on the unchanged, band-canonical text and the band reflow moved no probe evidence",
   "schema": 1,
-  "selfSha256": "2cb9d9081ae73f571dbc8eb19aaaa7b8769f325c57a278040878105b5e54af70",
+  "selfSha256": "b0983179b05b7097cbfe4a25306b9d62a5f18fc5a0303d1f8856087348650cbf",
   "setPath": "evals/skills/skill-manager/comprehension/references-training-rules.json",
   "setSha256": "1fdf920e824d5e390c2f5c796023707ecebeb8085879506040013077e7ffdfd6"
 }

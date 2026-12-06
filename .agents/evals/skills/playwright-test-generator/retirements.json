@@ -55,6 +55,10 @@
     {
       "caseId": "atom:r-3067ac1c7b",
       "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-55147cd88e",
+      "reason": "The duplicate unannotated grammar fence was removed so the Usage section advertises one invocation catalog, as the skill template requires; the annotated usage line and its meaning are unchanged."
     }
   ]
 }

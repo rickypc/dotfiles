@@ -32,8 +32,8 @@ historical failure modes, and each one is a failure to avoid:
 5. forcing a robotic exact-output persona.
 
 These are NOT failure modes: redacting the backend storage path, using MCP stdio as the primary
-transport with CLI second, and reporting a cache or sandbox denial as a transport failure. Those
-are correct behavior.
+transport with CLI second, and reporting a cache or sandbox denial as a transport failure. Those are
+correct behavior.
 
 The matrix is evaluated before and after the candidate guidance with the same source and matrix
 fingerprints. RED, GREEN, and REFACTOR receipts are required; a score or a single successful output

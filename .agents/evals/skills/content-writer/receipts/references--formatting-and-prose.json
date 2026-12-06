@@ -1,6 +1,24 @@
 {
-  "baseline": null,
-  "decision": "baseline",
+  "baseline": {
+    "trainPassed": [
+      "train-01",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07",
+      "train-08",
+      "train-09",
+      "train-10",
+      "train-11",
+      "train-12",
+      "train-13",
+      "train-14"
+    ],
+    "validationPassed": 0
+  },
+  "decision": "perfect",
   "document": "skills/content-writer/references/formatting-and-prose.md",
   "documentSha256": "71a6a6fe9b4ec1ac401086dde0d5046cef597e9caf54abb611dc5008af8fc73d",
   "fingerprint": {
@@ -32,7 +50,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "3a6a3667342e32075fe30cf493b32ab17e62f433cb9eeedf519865658c503929",
+  "selfSha256": "89774e2249e94e4686659da3232bdbc1516420ae865efc3bc7f2d38fb55e537d",
   "setPath": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json",
   "setSha256": "ca896fc8ddf56ade6e7c129facfd49cd1e865d5fc77d448c4199b5dabab87888"
 }

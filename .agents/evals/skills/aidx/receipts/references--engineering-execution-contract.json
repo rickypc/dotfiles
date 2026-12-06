@@ -14,7 +14,7 @@
       "train-11",
       "train-12"
     ],
-    "validationPassed": 7
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/aidx/references/engineering-execution-contract.md",
@@ -46,7 +46,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "c4b4b4a098a17f92e7828235d8406d79d4d762108afc646a48bd18a07048b805",
+  "selfSha256": "1d1d2ae2e5c4872359ccef1fad002340ae651e9fcf7b198e8bcfd961c2ff79ce",
   "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
   "setSha256": "6adffe93217261b5b2fa02f0eb12f99e483560634e0faa27cbf5bd936cd4e332"
 }

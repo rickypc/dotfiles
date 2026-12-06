@@ -166,6 +166,10 @@
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
       "targetPath": "evals/skills/skill-manager/comprehension/references-training-rules.json"
     },
     {
@@ -179,10 +183,6 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
       "targetPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json"
-    },
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
@@ -522,6 +522,10 @@
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--instruction-gates.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
       "targetPath": "evals/skills/skill-manager/receipts/references--training-rules.json"
     },
     {
@@ -535,10 +539,6 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
       "targetPath": "evals/skills/skill-manager/receipts/references--objective-reader.json"
-    },
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--instruction-gates.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
@@ -1295,6 +1295,11 @@
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
       "path": "evals/skills/skill-manager/comprehension/references-training-rules.json"
     },
     {
@@ -1311,11 +1316,6 @@
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
       "path": "evals/skills/skill-manager/comprehension/references-objective-reader.json"
-    },
-    {
-      "lane": "comprehension",
-      "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
     },
     {
       "lane": "comprehension",
@@ -1990,11 +1990,11 @@
         "cases": "evals/skills/skill-manager/cases.jsonl",
         "comprehension": [
           "evals/skills/skill-manager/comprehension/SKILL.json",
+          "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
           "evals/skills/skill-manager/comprehension/references-training-rules.json",
           "evals/skills/skill-manager/comprehension/references-script-contracts.json",
           "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
           "evals/skills/skill-manager/comprehension/references-objective-reader.json",
-          "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
           "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
           "evals/skills/skill-manager/comprehension/references-command-details.json",
           "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
@@ -2011,11 +2011,11 @@
         "manifest": "evals/skills/skill-manager/manifest.json",
         "receipts": [
           "evals/skills/skill-manager/receipts/SKILL.json",
+          "evals/skills/skill-manager/receipts/references--instruction-gates.json",
           "evals/skills/skill-manager/receipts/references--training-rules.json",
           "evals/skills/skill-manager/receipts/references--script-contracts.json",
           "evals/skills/skill-manager/receipts/references--runtime-discipline.json",
           "evals/skills/skill-manager/receipts/references--objective-reader.json",
-          "evals/skills/skill-manager/receipts/references--instruction-gates.json",
           "evals/skills/skill-manager/receipts/references--evaluation-contract.json",
           "evals/skills/skill-manager/receipts/references--command-details.json",
           "evals/skills/skill-manager/receipts/references--authoring-rules.json",
@@ -2038,11 +2038,11 @@
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/skill-manager/SKILL.md",
+        "skills/skill-manager/references/instruction-gates.md",
         "skills/skill-manager/references/training-rules.md",
         "skills/skill-manager/references/script-contracts.md",
         "skills/skill-manager/references/runtime-discipline.md",
         "skills/skill-manager/references/objective-reader.md",
-        "skills/skill-manager/references/instruction-gates.md",
         "skills/skill-manager/references/evaluation-contract.md",
         "skills/skill-manager/references/command-details.md",
         "skills/skill-manager/references/authoring-rules.md",
@@ -2467,6 +2467,10 @@
     },
     {
       "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
       "sourcePath": "skills/skill-manager/references/training-rules.md"
     },
     {
@@ -2480,10 +2484,6 @@
     {
       "ownerId": "skill:skill-manager",
       "sourcePath": "skills/skill-manager/references/objective-reader.md"
-    },
-    {
-      "ownerId": "skill:skill-manager",
-      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
     },
     {
       "ownerId": "skill:skill-manager",

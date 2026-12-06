@@ -13,7 +13,7 @@
       "train-10",
       "train-11"
     ],
-    "validationPassed": 6
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "skills/skill-manager/references/skill-lifecycle.md",
@@ -44,7 +44,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "c081c23e5436991bbab337302a014d591493464bdda54d3f4a47f1f0f35b5de0",
+  "selfSha256": "65fd7ab9b40d61c52815f3fef731a269dedbecba5d0e52e5bda1a5caa7cf1975",
   "setPath": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json",
   "setSha256": "15b45c0e1fd1453e4ba11a7c687da73948ee8ff5de253d77582387f29db22233"
 }

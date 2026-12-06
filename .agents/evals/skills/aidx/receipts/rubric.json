@@ -10,7 +10,7 @@
       "train-07",
       "train-08"
     ],
-    "validationPassed": 5
+    "validationPassed": 0
   },
   "decision": "perfect",
   "document": "evals/skills/aidx/rubric.md",
@@ -38,7 +38,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "6d9cfc7f270911af321b36142e1a0e16082eb1fb4af688558f6a21715a202ed2",
+  "selfSha256": "371b23e855c8c487387e6cbfbdee5d4724aaa9746a1320390d724b28b0f8f002",
   "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
   "setSha256": "b157cd840cd8aca086a61afaed26b16bdf6bf96b0b21afc0fd5468d3ff34786d"
 }
