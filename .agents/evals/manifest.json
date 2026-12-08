@@ -1875,10 +1875,10 @@
       "artifacts": {
         "atoms": [
           "evals/skills/repo-search/atoms/SKILL.md",
-          "evals/skills/repo-search/atoms/references-engine.md",
           "evals/skills/repo-search/atoms/evals-rubric.md",
           "evals/skills/repo-search/atoms/references-binary-router.md",
           "evals/skills/repo-search/atoms/references-command-catalog.md",
+          "evals/skills/repo-search/atoms/references-engine.md",
           "evals/skills/repo-search/atoms/references-usage-patterns.md"
         ],
         "cases": "evals/skills/repo-search/cases.jsonl",

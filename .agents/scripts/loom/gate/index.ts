@@ -7,6 +7,8 @@ import type { CommandDeclaration } from '../../../utils/cli/declaration.js';
 import { errorMessage } from '../../../utils/cli/errors.js';
 import type { CommandExecutor } from '../../../utils/process.js';
 import { bunExecutor } from '../../../utils/process.js';
+import { auditAtoms } from '../../../utils/quality-engine/atom/audit.js';
+import { ownerIdOfSet, rebuildAtomMaps } from '../../../utils/quality-engine/atom/build.js';
 import type { DecidePolicy } from '../../../utils/quality-engine/decide.js';
 import { decide } from '../../../utils/quality-engine/decide.js';
 import { sha256Hex } from '../../../utils/quality-engine/seal.js';
@@ -23,6 +25,7 @@ import {
   withProblems,
 } from '../../../utils/quality-engine/target.js';
 import { cacheRootOf, MODEL_REVISION } from '../runtime/index.js';
+import { preflight } from '../runtime/preflight.js';
 import { evaluateBatch } from './batch.js';
 import { calibrateOwners } from './calibrate.js';
 import { buildCommand } from './command.js';
@@ -96,6 +99,11 @@ export interface DirectoryItem {
   readonly name: string;
 }
 
+interface Finding {
+  readonly fix: string;
+  readonly problem: string;
+}
+
 export interface GateDependencies {
   // The content root: documents, skills, comprehension sets, and receipts live under it.
   readonly agentsRoot: string;
@@ -148,6 +156,52 @@ const activeTrainIds = (set: ProbeSet): readonly string[] =>
     .filter((query) => query.split === 'train' && query.retired === undefined)
     .map((query) => query.id);
 
+// The atom layer reads and writes through the gate's own text boundary, so a record run under a
+// test or a project-local root touches exactly the files the gate dependencies expose.
+const atomSystem = (deps: GateDependencies) => ({
+  exists: async (file: string) => (await deps.readText(file)) !== undefined,
+  mkdir: async () => undefined,
+  readFile: async (file: string) => {
+    const text = await deps.readText(file);
+    if (text === undefined) {
+      throw new Error(`ENOENT ${file}`);
+    }
+    return text;
+  },
+  writeFile: async (file: string, content: string) => deps.writeText(file, content),
+});
+
+// Rebuilds the maps, manifests, and source fingerprints of the one owner whose comprehension set
+// serves the target, then audits them: a stale map can no longer reach the reader.
+const atomFindings = async (
+  target: GateTarget,
+  deps: GateDependencies,
+): Promise<readonly Finding[]> => {
+  const fileSystem = atomSystem(deps);
+  const ownerId = await ownerIdOfSet(fileSystem, deps.agentsRoot, target.setPath).catch(
+    () => undefined,
+  );
+  if (ownerId === undefined) {
+    deps.write(
+      `ATOMS ${target.document}: no atom owner serves ${target.setPath}; refresh skipped.\n`,
+    );
+    return [];
+  }
+  await rebuildAtomMaps(fileSystem, deps.agentsRoot, { ownerId, write: true });
+  const audits = await auditAtoms(fileSystem, deps.agentsRoot, ownerId);
+  return audits.flatMap((audit) => [
+    ...audit.findings
+      .filter((finding) => finding.severity === 'error')
+      .map((finding) => ({
+        fix:
+          finding.kind === 'orphan-probe'
+            ? `make probe ${finding.probeId} quote a sentence of ${finding.source}, or retire it in ${target.setPath}`
+            : `resolve it in ${finding.source}, then record again`,
+        problem: `${audit.ownerId}: ${finding.source}: ${finding.kind} ${finding.detail}`,
+      })),
+  ]);
+};
+
 export const defaultDependencies = (agentsRoot = PACKAGE_ROOT): GateDependencies => ({
   agentsRoot,
   executor: bunExecutor,
@@ -186,6 +240,25 @@ export const defaultDependencies = (agentsRoot = PACKAGE_ROOT): GateDependencies
     await writeFile(file, content, 'utf8');
   },
 });
+
+const formatFindings = async (
+  target: GateTarget,
+  deps: GateDependencies,
+): Promise<readonly Finding[]> => {
+  const formatted = await deps.executor({
+    args: ['x', 'biome', 'format', target.document],
+    command: 'bun',
+    cwd: deps.agentsRoot,
+  });
+  return formatted.code === 0
+    ? []
+    : [
+        {
+          fix: `bun x biome format --write ${target.document}`,
+          problem: `${target.document} is not Biome-formatted.`,
+        },
+      ];
+};
 
 const isCustomRoot = (deps: GateDependencies): boolean => deps.agentsRoot !== deps.toolsRoot;
 
@@ -322,6 +395,35 @@ const diagnose = async (
   return `DIAGNOSIS ${target.document}: failing train probes. ${advice}\n${blocks.join('\n')}\n${replies}`;
 };
 
+// The reflow-band rule is the reader preflight's own; only its reflow-width verdict is read here.
+const reflowFindings = async (
+  target: GateTarget,
+  documentText: string,
+  deps: GateDependencies,
+): Promise<readonly Finding[]> =>
+  (
+    await preflight({ document: target.document }, documentText, {
+      countTokens: async () => 'token count is not part of the pre-pass',
+      readText: deps.readText,
+    })
+  )
+    .filter(({ check }) => check === 'reflow-width')
+    .map(({ reason }) => ({
+      fix: `bun scripts/reflow.ts ${target.document} --band --write`,
+      problem: reason,
+    }));
+
+// One pass over every deterministic check, so the owner sees all findings at once.
+const prepass = async (
+  target: GateTarget,
+  documentText: string,
+  deps: GateDependencies,
+): Promise<readonly Finding[]> => [
+  ...(await atomFindings(target, deps)),
+  ...(await reflowFindings(target, documentText, deps)),
+  ...(await formatFindings(target, deps)),
+];
+
 const recordTarget = async (
   target: GateTarget,
   options: RecordOptions,
@@ -340,6 +442,13 @@ const recordTarget = async (
   const policy = await policyContext(deps, target, isGlobalAgentsRoot(deps.agentsRoot));
   if (policy.blocked !== undefined) {
     deps.write(`${policy.blocked}\n`);
+    return false;
+  }
+  const findings = await prepass(target, documentText, deps);
+  if (findings.length > 0) {
+    deps.write(
+      `PREFLIGHT ${target.document}: ${findings.length} deterministic finding(s); fix all, then record again.\n${findings.map(({ fix, problem }) => `  - ${problem} fix: ${fix}`).join('\n')}\n`,
+    );
     return false;
   }
   const previous = previousText === undefined ? undefined : parseReceipt(previousText);
@@ -436,6 +545,7 @@ export const usage = (): string =>
   + '[<instruction-path> | descriptions]...; '
   + 'bun <agents-root>/scripts/loom/index.ts record --dry-run --candidates <absolute-request-json> [<absolute-output-json>] '
   + '(score up to 3 candidate sources per document in one reader run; writes no receipt); '
+  + 'record first refreshes the target owner atom maps and fingerprints, then lists every deterministic finding with its fix before any reader run, and retries a regressed counterfactual once with a fresh seed; '
   + 'bun <agents-root>/scripts/loom/index.ts verify --package [<instruction-path>]... '
   + '(compare the changed instruction documents with HEAD: no net Gemma token growth and no lost atom); '
   + 'bun <agents-root>/scripts/loom/index.ts calibrate <owner-id>... [--write] '

@@ -571,6 +571,22 @@
     {
       "caseId": "atom:r-2649723680",
       "reason": "Rule text moved verbatim to a linked reference under a read-when trigger, or was reworded for the objective reader and token budget; the destination set carries its probe."
+    },
+    {
+      "caseId": "atom:r-8d84cd00ed",
+      "reason": "The advance-batch request was retired; the AIDX runner verbs in scripts/plans/aidx-step.ts replace it, and the probe evidence follows the new sentence."
+    },
+    {
+      "caseId": "atom:r-b3bbb3550c",
+      "reason": "The uncertain-applicability sentence duplicated the new top hard rule 'when in doubt, use the skill'; probe train-53 now quotes that rule."
+    },
+    {
+      "caseId": "atom:r-4f538aed17",
+      "reason": "The mandatory-even-when-obvious sentence duplicated the new top hard rule for /repo-search discovery; probe train-16 now quotes that rule."
+    },
+    {
+      "caseId": "atom:r-ac9d6f6547",
+      "reason": "Removing the preceding duplicated sentence changed this sentence's unit boundary and hash; the rebuilt map holds the current unit."
     }
   ],
   "schemaVersion": 1

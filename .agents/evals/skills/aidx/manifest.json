@@ -213,7 +213,7 @@
   "sourceRubric": "evals/skills/aidx/rubric.md",
   "sources": [
     {
-      "sha256": "680a51c35c1112879db8c6606f19835541e85467c17fde99b49cdb5d151a8ab0",
+      "sha256": "3065140365e8dca9c12782f62ef30e4688cd6dc8ebabe28447ad1009db0227e1",
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {

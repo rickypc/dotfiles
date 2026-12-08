@@ -54,8 +54,6 @@ Load [the engineering execution contract](references/engineering-execution-contr
 plan passes path preflight. It supplies language and role routing, work-packet evidence, specialized
 quality owners, and hard stop rules.
 
-The owner file must advertise these routes directly.
-
 ### Minimal-implementation discipline
 
 Read the whole affected flow, including callers, consumers, boundaries, and existing proof, before
@@ -73,9 +71,8 @@ path leaves at least one focused runnable proof through the plan's verification 
 ### Language routing
 
 Use the observed repository language rather than a guess, apply common rules first, and route PHP,
-TypeScript, React, or Web/HTML/CSS changes through their relevant proof obligations. Use the
-Product, Architect, Developer, Quality, Security, Design, and Delivery responsibilities named by the
-plan. Preserve work packets, acceptance mapping, completion proof, and limitations.
+TypeScript, React, or Web/HTML/CSS changes through their relevant proof obligations. Preserve work
+packets, acceptance mapping, completion proof, and limitations.
 
 ### Role routing during execution
 
@@ -150,12 +147,10 @@ report it with the decision needed and never pick the most likely value. Example
 `config.ts` with no directory, or does not say which database to migrate. A scope change, an unsafe
 action, or a missing owner is also a stop.
 
-Implement the smallest compatible change and reuse verified extension points, types, conventions,
-configuration, and test helpers. Keep persistence, serialization, authorization, public types,
-migrations, rollback, and external boundaries explicit when they are affected. For UI work, preserve
-the named loading, empty, error, recovery, keyboard, responsive, and accessibility criteria. For
-NFRs, verify only the categories named by the plan, including performance, security, scalability,
-reliability, observability, privacy, or operational constraints as applicable.
+Keep persistence, serialization, authorization, public types, migrations, rollback, and external
+boundaries explicit when affected. For UI work, preserve the named loading, empty, error, recovery,
+keyboard, responsive, and accessibility criteria; for NFRs, verify only the categories the plan
+names, such as performance, security, or reliability.
 
 ## 5. Ordered Execution Chain
 
@@ -170,12 +165,22 @@ proof fails, preserve the plan and work, report the target and observed result, 
 success. At preflight AIDX runs `start`, which validates the plan in resume mode and pins its body
 hash, and stops on any finding. Every phase checkpoint carries a deviation log: each deviation has a
 class of contradiction, env-fact, scope-change, cap-exceeded, unplanned-step, noise-retry, or
-stale-evidence, and a `registerId` equal to a Predicted deviations id when the plan foresaw it. A
-contradiction inside the plan stops execution with one question to the human owner.
+stale-evidence, and a `registerId` equal to a Predicted deviations id when the plan foresaw it.
 
-If discovered evidence invalidates a requirement, boundary, owner, dependency, risk assumption,
-architecture, or proof strategy, stop at the named re-plan trigger. Preserve unaffected work and
-return the exact changed evidence and decision needed; do not silently turn a new idea into scope.
+### Stop and escalation table
+
+Every stop must report the exact evidence. Preserve unaffected work, never widen scope, and never
+silently turn a new idea into scope.
+
+| Condition                                                                                | Action                                             |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Plan path invalid, or `start` validation reports a finding                               | Stop before mutation; report the findings          |
+| Any plan gap, a scope change, an unsafe action, or a missing owner                       | Stop; report the decision needed                   |
+| A contradiction inside the plan                                                          | Stop with one question to the human owner          |
+| Proof fails beyond the repair cap of three                                               | Stop; report target and observed result            |
+| Evidence invalidates a requirement, boundary, owner, dependency, risk, or proof strategy | Stop at the named re-plan trigger                  |
+| Closeout fails, or the completed-plan validator fails                                    | Stop; leave the plan in place, no import, no trash |
+| A gate packet is missing, blocked, ambiguous, or unsafe                                  | Stop; never invent a repair                        |
 
 ### Completed-plan retirement
 
@@ -185,13 +190,11 @@ with a reason, leave no `[ ]`, `[~]`, or `[!]` item, set frontmatter `status` to
 validate the updated plan at its same absolute path with
 `bun <agents-root>/scripts/plans/aidx-completed-validator.ts <absolute-plan-path>`. That validator
 owns the completed-plan contract; never reuse `aidp-validator.ts`, which requires an unchecked
-pending plan and rejects a completed closeout. A stale `pending` field is not evidence that
-execution is incomplete, but it is also not permission to infer completion: the current checklist,
-receipts, acceptance mapping, and final gate must all prove the terminal state. If AIDX cannot write
-this closeout, or the completed-plan validator fails, it must stop. Do not import the plan into the
-KB and do not move it to `~/.Trash/`, even when it holds verified reusable lessons. Fix the closeout
-first. The only valid action is to stop and leave the plan in place: a plan that failed validation
-is neither imported nor moved to `~/.Trash/`.
+pending plan and rejects a completed closeout. If AIDX cannot write this closeout, or the
+completed-plan validator fails, it must stop. Do not import the plan into the KB and do not move it
+to `~/.Trash/`, even when it holds verified reusable lessons. Fix the closeout first. The only valid
+action is to stop and leave the plan in place: a plan that failed validation is neither imported nor
+moved to `~/.Trash/`.
 
 Only after that closeout succeeds, classify the plan before retiring the source file. Retirement is
 mandatory, not optional, once the closeout and the chosen disposition are verified:
@@ -234,20 +237,16 @@ Run the hidden-character sanitizer over the working tree
 every implementation and focused check, never on the gate itself. That command is a dry-run preview
 and never modifies files; files change only with `--write`, which MUST NOT be passed without
 reviewing a dry-run of the exact same scope first, because the write pass rewrites files in place
-and cannot be undone. It strips zero-width/soft-hyphen characters, BOM, non-breaking space, weird
-dashes (to ASCII "-"), and stale control bytes from every text file recursively, in parallel,
-skipping `.git`, `build`, `coverage`, `node_modules`, `playwright`, and binary extensions, and it
-skips binary bytes (NUL or invalid UTF-8) by content; review the preview, run the real pass once
-with `--write`, then re-diff so any sanitized line is part of the same closeout batch. Then run the
-configured project final gate once at the final boundary when the plan names one; a green gate
-cannot prove an unmapped acceptance item. If that gate returns a non-blocked action packet, validate
-it, apply its required actions through the named owner's explicit apply route, verify that only
-`allowedPaths` changed, and rerun the identical gate. The packet is executable repair evidence, not
-display-only output or a user handoff. Stop for a missing, blocked, ambiguous, unsafe, or
-unappliable packet; never invent a repair. When the plan changes JavaScript or TypeScript tests,
-follow its explicit `/bun-test-generator`, boundary-validation, and `/biome-checker` route before
-editing; when it changes retained browser coverage, follow its explicit `/playwright-test-generator`
-route.
+and cannot be undone. Review the preview, run the real pass once with `--write`, then re-diff so any
+sanitized line is part of the same closeout batch. Then run the configured project final gate once
+at the final boundary when the plan names one; a green gate cannot prove an unmapped acceptance
+item. If that gate returns a non-blocked action packet, validate it, apply its required actions
+through the named owner's explicit apply route, verify that only `allowedPaths` changed, and rerun
+the identical gate. The packet is executable repair evidence, not display-only output or a user
+handoff. Stop for a missing, blocked, ambiguous, unsafe, or unappliable packet; never invent a
+repair. When the plan changes JavaScript or TypeScript tests, follow its explicit
+`/bun-test-generator`, boundary-validation, and `/biome-checker` route before editing; when it
+changes retained browser coverage, follow its explicit `/playwright-test-generator` route.
 
 ### Suggested commit message
 

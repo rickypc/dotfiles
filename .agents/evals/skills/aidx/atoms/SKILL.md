@@ -271,7 +271,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: b533bf426d3c642cc278a4f5f9cb6ef3d410fb24f3030c7b9a55b3fe6c7226ca
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-2f042b3b98

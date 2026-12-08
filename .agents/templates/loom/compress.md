@@ -61,9 +61,9 @@ candidate with a prose line over 100 columns is rejected.
 
 ## Response contract
 
-Reply with exactly three labeled candidates and no prose outside them. The candidate text follows the
-label on the same line and continues on the following lines. The candidate text is the passage only:
-no `kept` line, no notes, and no word count.
+Reply with exactly three labeled candidates and no prose outside them. The candidate text follows
+the label on the same line and continues on the following lines. The candidate text is the passage
+only: no `kept` line, no notes, and no word count.
 
 ```text
 A: <strategy A>

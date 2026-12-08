@@ -142,13 +142,24 @@ const hasStamp = (bullet: string): boolean =>
   || FILE_STAMP.test(bullet)
   || /\breceipt:/iu.test(bullet);
 
-const evidenceIssues = (target: string): readonly string[] =>
-  (blockBullets(target, 'Evidence record') ?? [])
+const RECEIPT_SKILLS = ['/repo-search', '/knowledge-base'] as const;
+
+const evidenceIssues = (target: string): readonly string[] => {
+  const bullets = blockBullets(target, 'Evidence record');
+  if (bullets === undefined) {
+    return [];
+  }
+  const stamps = bullets
     .filter((bullet) => !hasStamp(bullet))
     .map(
       (bullet) =>
         `Evidence record bullet lacks a cmd: plus out:, file:path:line, or receipt: stamp: "${bullet.slice(0, 60)}"`,
     );
+  const receipts = RECEIPT_SKILLS.filter(
+    (skill) => !bullets.some((bullet) => new RegExp(`${skill}\\b.*\\breceipt:`, 'iu').test(bullet)),
+  ).map((skill) => `Evidence record must hold a \`${skill}\` receipt bullet.`);
+  return [...stamps, ...receipts];
+};
 
 const listOf = (value: string | undefined): readonly string[] =>
   (value ?? '').split(',').map((entry) => entry.trim());

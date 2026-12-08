@@ -114,9 +114,10 @@ owner, implementation implication, and proof. Do not invent numeric targets. The
 read these forms: `Exclusion E-n | covers: <tokens> |` rows, `Count C-n: <noun> = <number>` rows,
 `<base> x <multiplier> = <cap>` arithmetic, `PD-n` rows of a Predicted deviations table with
 trigger, response, and budget cells, and an `**Evidence record**` whose every bullet carries a
-verified, receipt, or evidence stamp. A workflow step whose Target field names a token that an
-exclusion covers is rejected unless the step only proposes a diff or keeps the target unchanged. A
-cap quoted in the execution sections must equal a registered cap.
+verified, receipt, or evidence stamp and which holds a `/repo-search` receipt bullet and a
+`/knowledge-base` receipt bullet. A workflow step whose Target field names a token that an exclusion
+covers is rejected unless the step only proposes a diff or keeps the target unchanged. A cap quoted
+in the execution sections must equal a registered cap.
 
 For delivery, choose a proportionate unit count. Sequence by dependency, risk reduction, value, or
 test isolation; record the rationale. Every unit maps to acceptance and a completion proof. A
@@ -148,8 +149,7 @@ TARGET DIRECTIVES carries these required blocks so AIDX never rediscovers the re
   command or contract once on a throwaway input before planning on it.
 - `**Impact map**` lists `Consumer: | risk: | proof:` rows, each naming the step that proves it.
 - `**Evidence record**` lists the retrieval receipts, each verified fact with the command or file
-  that verified it, external sources with what was taken from them, evidence limits, and unknowns;
-  every bullet carries a verified, receipt, or evidence stamp.
+  that verified it, external sources with what was taken from them, evidence limits, and unknowns.
 - `**Bounded execution rules**` lists a repair-attempt cap per step with a named escalation after
   it, no re-measurement of an unchanged target, a cap on every expensive or external job, progress
   checkpoints kept outside the plan body, a plan body that changes only by checkbox state, new

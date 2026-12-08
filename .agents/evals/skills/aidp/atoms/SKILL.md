@@ -103,10 +103,7 @@ atoms:
     helpful: 0
     id: r-332998cb9f
     placements:
-      - headingPath:
-          - AIDP - Architect of Execution
-          - 3. Immutable Operational Rules
-          - Context retrieval command options
+      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-03
@@ -162,7 +159,7 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: 6147a004c5f4e960b3f8de3f7d67fae61aa96b7c3e1b095f02bc25b6ee2af5d3
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-fc3e1d35d7
@@ -254,7 +251,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 05fc238a6b36c15c4c4f5d8c3afef097e7cddd59ec4e6a858ff324f5f09c89e3
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-c0953c8841
@@ -408,7 +405,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 077e65035a7cff320d42b8f198c97e5d142852daa8b617b01466eb271ce2f0ce
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-9d3f61ebd5
@@ -425,7 +422,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 9d3f61ebd50a90a1daa2c195517e8393897be7890e039690abccaecc6e072a79
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-4210d893e5
@@ -440,7 +437,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 4210d893e56d0034d50bdbc58964c8a22265227d73e6b294e1a6a3deb7e179fe
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-945b070ebc
@@ -455,7 +452,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 945b070ebc6af1285912349043886c1aece59c4783bbea79e50be8e3eff17399
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-6a471ec0ba
@@ -471,7 +468,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 6a471ec0babe4c6e48ad06edf1b3e9d8a2de85694f42af7a1f4ddd50f936b6c4
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-ae557aa9c1

@@ -82,9 +82,9 @@
     "sha256": "74839642f318568e61725f9138315782d548af39a6171cbf400396dddd4f5449"
   },
   "schema": 2,
-  "selfSha256": "a0c576e97afb9d259058316a3e6b7b489a0a7070f5cb4b31d26cd9e290a2c34a",
+  "selfSha256": "72707c3fc0cab2d279b79dcdad080a4cd848430b18c1dc6ae6aa11b16d3617e6",
   "subject": {
     "path": "skills/aidx/SKILL.md",
-    "sha256": "680a51c35c1112879db8c6606f19835541e85467c17fde99b49cdb5d151a8ab0"
+    "sha256": "3065140365e8dca9c12782f62ef30e4688cd6dc8ebabe28447ad1009db0227e1"
   }
 }

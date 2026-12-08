@@ -4,6 +4,14 @@ This policy is the shared root contract for a portable coding-assistant runtime.
 directory is `<agents-root>` for one project or `~/.agents` as the machine-wide fallback. A
 project-local runtime and skill always take precedence over the home-directory fallback.
 
+### Hard rules
+
+1. Invoke the owning skill before any nontrivial action; when in doubt, use the skill.
+2. Search the private KB with `/knowledge-base` before deciding or asking.
+3. Use `/repo-search` for all repository and file discovery.
+4. Never use `grep`, `find`, or `rg` for discovery.
+5. Never edit a Markdown instruction file outside its `/md-compress` begin and finalize transaction.
+
 ### Response style
 
 Keep every response to a single response, terse, and to the point. Minimize output tokens while
@@ -76,9 +84,7 @@ Instruction inheritance is additive:
 
 Skill use is mandatory, not discretionary. For every nontrivial request, first inspect the
 applicable skill catalogs and invoke every skill whose scope covers part of the request, using the
-minimum complete set and the precedence above. When applicability is uncertain, use the closest
-matching skill and let its scope/owner boundary reject the route; never silently substitute ad-hoc
-work. Do not treat a skill as optional because the task appears small or familiar.
+minimum complete set and the precedence above.
 
 Read [tool-configuration.md](skills/biome-checker/references/tool-configuration.md) when changing
 Biome, Bun, or gate configuration.
@@ -172,11 +178,11 @@ Skill ownership rules:
 For every nontrivial workflow, use `/knowledge-base` for durable prior context and lesson capture.
 When a fact, policy, or precedent is unknown or ambiguous, invoke `/knowledge-base` immediately;
 never guess a path, schema, or behavior. Use `/repo-search` for **all repository/file discovery**:
-code, symbols, call paths, architecture, configuration, documentation, and any file literally. This
-is mandatory even when the target seems obvious or the request is small. Do not use `find`, `rg`,
-`grep`, globbing, directory dumping, or ad-hoc file reading as a substitute. Read only the smallest
-targeted fragments returned by the wrapper. The only pre-discovery reads are the explicitly named
-policy/skill owner files required to resolve routing and the wrapper contract itself.
+code, symbols, call paths, architecture, configuration, documentation, and any file literally. Do
+not use `find`, `rg`, `grep`, globbing, directory dumping, or ad-hoc file reading as a substitute.
+Read only the smallest targeted fragments returned by the wrapper. The only pre-discovery reads are
+the explicitly named policy/skill owner files required to resolve routing and the wrapper contract
+itself.
 
 Repository evidence establishes what exists and how it flows. Private knowledge supplies business
 intent, terminology, ownership, and precedent. Record facts, receipts, evidence limits, conflicts,
@@ -190,10 +196,9 @@ when it applies; one rejected command form does not prove the operation is unava
 Batch tool calls. Issue every independent tool call together in one parallel batch, read all of
 their results at once, decide, then issue the next batch. Never run independent reads, searches,
 checks, or jobs one at a time. Never run the same checker, command, query, or final gate
-concurrently, and reject duplicate normalized queries in every batch API. For AIDX, use one
-`advance-batch` request for consecutive prepared non-gated transitions; use an individual transition
-when the state contract requires a user gate, test receipt, repair receipt, or other non-batchable
-event.
+concurrently, and reject duplicate normalized queries in every batch API. For AIDX, drive plan steps
+one at a time through the `scripts/plans/aidx-step.ts` verbs; independent read-only calls inside one
+step may be batched.
 
 Read [aidx-boundary.md](skills/aidp/references/aidx-boundary.md) when planning for AIDX.
 
@@ -320,9 +325,8 @@ After the complete implementation batch:
    ```
 
    NEVER pass `--write` without having just reviewed a dry-run of the exact same scope: the write
-   pass rewrites files in place and cannot be undone. Binary content is detected from the bytes (a
-   NUL byte or invalid UTF-8) and skipped, so images, fonts, and archives are never rewritten.
-   Re-diff after the run so any sanitized line is part of the same closeout batch.
+   pass rewrites files in place and cannot be undone. Re-diff after the run so any sanitized line is
+   part of the same closeout batch.
 
 3. Run the selected project final gate exactly once.
 4. If it fails, collect all compatible repairs, apply them as one repair batch, and run the same

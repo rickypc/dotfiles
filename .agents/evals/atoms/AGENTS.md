@@ -3,9 +3,62 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-499d79638d
+    id: r-08087bba90
+    placements:
+      - headingPath: &ref_3
+          - Universal Assistant Runtime
+          - Hard rules
+    precedence: 0
+    probeIds:
+      - train-53
+    status: active
+    tags: []
+    textSha256: 08087bba9033dec5c839e1716d3b6cb9ebe006d70bfec92da48e6e2efe18c248
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-267c23695b
     placements:
       - headingPath: &ref_0
+          - Universal Assistant Runtime
+          - Hard rules
+      - headingPath: &ref_5
+          - Universal Assistant Runtime
+          - "1. Read this first: decision order"
+      - headingPath:
+          - Universal Assistant Runtime
+          - 2. Scope and authorization
+      - headingPath:
+          - Universal Assistant Runtime
+          - "9. Validation, gates, and closeout"
+      - headingPath: &ref_20
+          - Universal Assistant Runtime
+          - "9. Validation, gates, and closeout"
+    precedence: 0
+    probeIds:
+      - train-16
+      - train-35
+    status: active
+    tags: []
+    textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-29506d4b0e
+    placements:
+      - headingPath: *ref_0
+    precedence: 0
+    probeIds:
+      - train-16
+    status: active
+    tags: []
+    textSha256: 29506d4b0edadda55901bb769e9cfc7b005393796ae0add3e1eab2679c123dc5
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-499d79638d
+    placements:
+      - headingPath: &ref_1
           - Universal Assistant Runtime
           - Response style
     precedence: 0
@@ -20,7 +73,7 @@ atoms:
     helpful: 0
     id: r-a2594f3871
     placements:
-      - headingPath: *ref_0
+      - headingPath: *ref_1
     precedence: 0
     probeIds:
       - train-01
@@ -33,7 +86,7 @@ atoms:
     helpful: 0
     id: r-318d97ca34
     placements:
-      - headingPath: &ref_1
+      - headingPath: &ref_2
           - Universal Assistant Runtime
           - Response style
     precedence: 0
@@ -48,7 +101,7 @@ atoms:
     helpful: 0
     id: r-9283228139
     placements:
-      - headingPath: *ref_1
+      - headingPath: *ref_2
     precedence: 0
     probeIds:
       - train-02
@@ -61,7 +114,8 @@ atoms:
     helpful: 0
     id: r-c977dbe785
     placements:
-      - headingPath: &ref_2
+      - headingPath: *ref_3
+      - headingPath: &ref_4
           - Universal Assistant Runtime
           - "1. Read this first: decision order"
       - headingPath:
@@ -70,13 +124,14 @@ atoms:
       - headingPath:
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
-      - headingPath: &ref_16
+      - headingPath: &ref_18
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
     precedence: 0
     probeIds:
       - train-03
       - train-35
+      - train-53
     status: active
     tags:
       - boundary
@@ -89,7 +144,7 @@ atoms:
     helpful: 0
     id: r-3bdc3845d5
     placements:
-      - headingPath: *ref_2
+      - headingPath: *ref_4
     precedence: 0
     probeIds:
       - train-03
@@ -103,9 +158,7 @@ atoms:
     helpful: 0
     id: r-87d26439f0
     placements:
-      - headingPath: &ref_18
-          - Universal Assistant Runtime
-          - "1. Read this first: decision order"
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-04
@@ -119,7 +172,7 @@ atoms:
     helpful: 0
     id: r-058bcf59fc
     placements:
-      - headingPath: &ref_3
+      - headingPath: &ref_6
           - Universal Assistant Runtime
           - 2. Scope and authorization
     precedence: 0
@@ -136,7 +189,7 @@ atoms:
     helpful: 0
     id: r-f2d7a18ad1
     placements:
-      - headingPath: *ref_3
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-05
@@ -153,14 +206,17 @@ atoms:
     placements:
       - headingPath:
           - Universal Assistant Runtime
+          - Hard rules
+      - headingPath:
+          - Universal Assistant Runtime
           - "1. Read this first: decision order"
-      - headingPath: &ref_4
+      - headingPath: &ref_7
           - Universal Assistant Runtime
           - 2. Scope and authorization
       - headingPath:
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
-      - headingPath: &ref_17
+      - headingPath: &ref_19
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
     precedence: 0
@@ -178,7 +234,7 @@ atoms:
     helpful: 0
     id: r-4f672bb1c7
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_7
     precedence: 0
     probeIds:
       - train-31
@@ -241,25 +297,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-b3bbb3550c
-    placements:
-      - headingPath:
-          - Universal Assistant Runtime
-          - 3. Workspace and instruction precedence
-    precedence: 0
-    probeIds:
-      - train-53
-    status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: b3bbb3550cfc68c3a6af0bff69d60ccbfcbcff67aec48b0b756350281888d031
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-2b4d912bbd
     placements:
-      - headingPath: &ref_5
+      - headingPath: &ref_8
           - Universal Assistant Runtime
           - 4. Non-negotiable safety boundaries
           - Protected `.agents` configuration
@@ -276,7 +316,7 @@ atoms:
     helpful: 0
     id: r-71b7d5f2f4
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-11
@@ -290,7 +330,7 @@ atoms:
     helpful: 0
     id: r-3136c43f60
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-11
@@ -304,7 +344,7 @@ atoms:
     helpful: 0
     id: r-6ed0a78522
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-34
@@ -353,7 +393,7 @@ atoms:
     helpful: 0
     id: r-176cead8d5
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_9
           - Universal Assistant Runtime
           - 5. Skill routing quick start
     precedence: 0
@@ -371,7 +411,7 @@ atoms:
     helpful: 0
     id: r-3066919198
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_9
     precedence: 0
     probeIds:
       - train-14
@@ -615,38 +655,6 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-4f538aed17
-    placements:
-      - headingPath: &ref_7
-          - Universal Assistant Runtime
-          - "6. Evidence, discovery, and context"
-    precedence: 0
-    probeIds:
-      - train-16
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: 4f538aed17fb720b42be3856faab196749cfd461ba22db3b59c9a10558560bf0
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-ac9d6f6547
-    placements:
-      - headingPath: *ref_7
-    precedence: 0
-    probeIds:
-      - train-16
-    status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: ac9d6f6547017a4b8bda8637298616512107c78cf40f2e391c71dd3b4f29f347
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-ae0a543498
     placements:
       - headingPath:
@@ -666,7 +674,7 @@ atoms:
     helpful: 0
     id: r-fc8c55566a
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_10
           - Universal Assistant Runtime
           - "6. Evidence, discovery, and context"
     precedence: 0
@@ -683,7 +691,7 @@ atoms:
     helpful: 0
     id: r-20d5f0b5b5
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_10
     precedence: 0
     probeIds:
       - train-18
@@ -698,7 +706,7 @@ atoms:
     helpful: 0
     id: r-fa9beb32c5
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_10
     precedence: 0
     probeIds:
       - train-18
@@ -713,7 +721,7 @@ atoms:
     helpful: 0
     id: r-fcbd7e1429
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_10
     precedence: 0
     probeIds:
       - train-18
@@ -726,17 +734,15 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-8d84cd00ed
+    id: r-fa971ff249
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_10
     precedence: 0
     probeIds:
       - train-49
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 8d84cd00ed3ac7d4fcee5bf12c05187a0e4a5b0768419e356978adc187a37bfa
+    tags: []
+    textSha256: fa971ff249edb454eeca5deb90acfe503fae73875267347685a21c4e1b0b5b97
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -758,7 +764,7 @@ atoms:
     helpful: 0
     id: r-989dbe1eda
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_11
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -776,7 +782,7 @@ atoms:
     helpful: 0
     id: r-584364c6e4
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_11
     precedence: 0
     probeIds:
       - train-20
@@ -792,7 +798,7 @@ atoms:
     helpful: 0
     id: r-c32f483a94
     placements:
-      - headingPath: &ref_10
+      - headingPath: &ref_12
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -810,7 +816,7 @@ atoms:
     helpful: 0
     id: r-e0788287a0
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - train-55
@@ -826,7 +832,7 @@ atoms:
     helpful: 0
     id: r-58fbd83c19
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - train-55
@@ -842,7 +848,7 @@ atoms:
     helpful: 0
     id: r-5ca189d084
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - train-55
@@ -858,7 +864,7 @@ atoms:
     helpful: 0
     id: r-a34aa6a238
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds:
       - train-55
@@ -874,7 +880,7 @@ atoms:
     helpful: 0
     id: r-2665133df2
     placements:
-      - headingPath: &ref_11
+      - headingPath: &ref_13
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -892,7 +898,7 @@ atoms:
     helpful: 0
     id: r-7354e385db
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_13
     precedence: 0
     probeIds:
       - train-55
@@ -908,7 +914,7 @@ atoms:
     helpful: 0
     id: r-96b426bdc3
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_13
     precedence: 0
     probeIds:
       - train-55
@@ -941,7 +947,7 @@ atoms:
     helpful: 0
     id: r-4d35ec5f64
     placements:
-      - headingPath: &ref_12
+      - headingPath: &ref_14
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - File retirement (deletion is prohibited)
@@ -956,7 +962,7 @@ atoms:
     helpful: 0
     id: r-a043fba975
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_14
     precedence: 0
     probeIds:
       - train-72
@@ -968,7 +974,7 @@ atoms:
     helpful: 0
     id: r-9c0642679e
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_14
     precedence: 0
     probeIds:
       - train-72
@@ -1015,7 +1021,7 @@ atoms:
     helpful: 0
     id: r-60155438a3
     placements:
-      - headingPath: &ref_13
+      - headingPath: &ref_15
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - File retirement (deletion is prohibited)
@@ -1033,7 +1039,7 @@ atoms:
     helpful: 0
     id: r-1c72c756b6
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-41
@@ -1048,7 +1054,7 @@ atoms:
     helpful: 0
     id: r-a2fb43a443
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-41
@@ -1063,7 +1069,7 @@ atoms:
     helpful: 0
     id: r-0fb262925f
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-41
@@ -1078,7 +1084,7 @@ atoms:
     helpful: 0
     id: r-cb684dff73
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-73
@@ -1095,7 +1101,7 @@ atoms:
     helpful: 0
     id: r-d8efc48b0b
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-73
@@ -1108,7 +1114,7 @@ atoms:
     helpful: 0
     id: r-dafb68a52a
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-73
@@ -1121,7 +1127,7 @@ atoms:
     helpful: 0
     id: r-652a3f0e6e
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds:
       - train-73
@@ -1153,7 +1159,7 @@ atoms:
     helpful: 0
     id: r-c949df8d4f
     placements:
-      - headingPath: &ref_14
+      - headingPath: &ref_16
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
     precedence: 0
@@ -1169,7 +1175,7 @@ atoms:
     helpful: 0
     id: r-cbf3a032bf
     placements:
-      - headingPath: *ref_14
+      - headingPath: *ref_16
     precedence: 0
     probeIds:
       - train-27
@@ -1201,11 +1207,14 @@ atoms:
     placements:
       - headingPath:
           - Universal Assistant Runtime
+          - Hard rules
+      - headingPath:
+          - Universal Assistant Runtime
           - "1. Read this first: decision order"
       - headingPath:
           - Universal Assistant Runtime
           - 2. Scope and authorization
-      - headingPath: &ref_15
+      - headingPath: &ref_17
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
     precedence: 0
@@ -1222,7 +1231,7 @@ atoms:
     helpful: 0
     id: r-d0898ecdee
     placements:
-      - headingPath: *ref_15
+      - headingPath: *ref_17
     precedence: 0
     probeIds:
       - train-28
@@ -1254,7 +1263,7 @@ atoms:
     helpful: 0
     id: r-427c797756
     placements:
-      - headingPath: *ref_16
+      - headingPath: *ref_18
     precedence: 0
     probeIds:
       - train-35
@@ -1266,7 +1275,7 @@ atoms:
     helpful: 0
     id: r-3f5c5dee3a
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds:
       - train-35
@@ -1278,7 +1287,7 @@ atoms:
     helpful: 0
     id: r-571d0b4d72
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds:
       - train-35
@@ -1288,30 +1297,9 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-267c23695b
-    placements:
-      - headingPath: *ref_18
-      - headingPath:
-          - Universal Assistant Runtime
-          - 2. Scope and authorization
-      - headingPath:
-          - Universal Assistant Runtime
-          - "9. Validation, gates, and closeout"
-      - headingPath: &ref_19
-          - Universal Assistant Runtime
-          - "9. Validation, gates, and closeout"
-    precedence: 0
-    probeIds:
-      - train-35
-    status: active
-    tags: []
-    textSha256: 267c23695b6e8fc29bd88b9f5d1962d3d208fa9c2fafd974614e6ab3b84fa55c
-  - behavioral: false
-    harmful: 0
-    helpful: 0
     id: r-a75b53cd11
     placements:
-      - headingPath: *ref_19
+      - headingPath: *ref_20
     precedence: 0
     probeIds:
       - train-35
@@ -1323,7 +1311,7 @@ atoms:
     helpful: 0
     id: r-65cf241329
     placements:
-      - headingPath: &ref_20
+      - headingPath: &ref_21
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
     precedence: 0
@@ -1337,13 +1325,73 @@ atoms:
     helpful: 0
     id: r-4fc52efec5
     placements:
-      - headingPath: *ref_20
+      - headingPath: *ref_21
     precedence: 0
     probeIds:
       - train-35
     status: active
     tags: []
     textSha256: 4fc52efec52c2c2d5bb65dc1048dbfdc2b86628181f5dd15e1b8a71245e5bef8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b3bbb3550c
+    placements:
+      - headingPath:
+          - Universal Assistant Runtime
+          - 3. Workspace and instruction precedence
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: b3bbb3550cfc68c3a6af0bff69d60ccbfcbcff67aec48b0b756350281888d031
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-4f538aed17
+    placements:
+      - headingPath: &ref_22
+          - Universal Assistant Runtime
+          - "6. Evidence, discovery, and context"
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: 4f538aed17fb720b42be3856faab196749cfd461ba22db3b59c9a10558560bf0
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ac9d6f6547
+    placements:
+      - headingPath: *ref_22
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: ac9d6f6547017a4b8bda8637298616512107c78cf40f2e391c71dd3b4f29f347
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8d84cd00ed
+    placements:
+      - headingPath:
+          - Universal Assistant Runtime
+          - "6. Evidence, discovery, and context"
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 8d84cd00ed3ac7d4fcee5bf12c05187a0e4a5b0768419e356978adc187a37bfa
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -1402,7 +1450,7 @@ atoms:
     helpful: 0
     id: r-66fedbff94
     placements:
-      - headingPath: &ref_21
+      - headingPath: &ref_23
           - Universal Assistant Runtime
           - 3. Workspace and instruction precedence
     precedence: 0
@@ -1417,7 +1465,7 @@ atoms:
     helpful: 0
     id: r-a868f6e992
     placements:
-      - headingPath: *ref_21
+      - headingPath: *ref_23
     precedence: 0
     probeIds: []
     status: retired
@@ -1430,7 +1478,7 @@ atoms:
     helpful: 0
     id: r-27c45df260
     placements:
-      - headingPath: &ref_22
+      - headingPath: &ref_24
           - Universal Assistant Runtime
           - 4. Non-negotiable safety boundaries
           - Runtime and reusable-content boundaries
@@ -1446,7 +1494,7 @@ atoms:
     helpful: 0
     id: r-c9d8539c0b
     placements:
-      - headingPath: *ref_22
+      - headingPath: *ref_24
     precedence: 0
     probeIds: []
     status: retired
@@ -1473,7 +1521,7 @@ atoms:
     helpful: 0
     id: r-c90b682d69
     placements:
-      - headingPath: &ref_23
+      - headingPath: &ref_25
           - Universal Assistant Runtime
           - 4. Non-negotiable safety boundaries
           - Runtime and reusable-content boundaries
@@ -1489,7 +1537,7 @@ atoms:
     helpful: 0
     id: r-47fe0caca7
     placements:
-      - headingPath: *ref_23
+      - headingPath: *ref_25
     precedence: 0
     probeIds: []
     status: retired
@@ -1502,7 +1550,7 @@ atoms:
     helpful: 0
     id: r-488b91239e
     placements:
-      - headingPath: *ref_23
+      - headingPath: *ref_25
     precedence: 0
     probeIds: []
     status: retired
@@ -1529,7 +1577,7 @@ atoms:
     helpful: 0
     id: r-75825b9d9e
     placements:
-      - headingPath: &ref_24
+      - headingPath: &ref_26
           - Universal Assistant Runtime
           - "6. Evidence, discovery, and context"
           - AIDP and AIDX boundary
@@ -1544,7 +1592,7 @@ atoms:
     helpful: 0
     id: r-40be56e6fb
     placements:
-      - headingPath: *ref_24
+      - headingPath: *ref_26
     precedence: 0
     probeIds: []
     status: retired
@@ -1556,7 +1604,7 @@ atoms:
     helpful: 0
     id: r-81da29eb05
     placements:
-      - headingPath: *ref_24
+      - headingPath: *ref_26
     precedence: 0
     probeIds: []
     status: retired
@@ -1568,7 +1616,7 @@ atoms:
     helpful: 0
     id: r-b6009ad873
     placements:
-      - headingPath: *ref_24
+      - headingPath: *ref_26
     precedence: 0
     probeIds: []
     status: retired
@@ -1580,7 +1628,7 @@ atoms:
     helpful: 0
     id: r-79d5f2d40f
     placements:
-      - headingPath: *ref_24
+      - headingPath: *ref_26
     precedence: 0
     probeIds: []
     status: retired
@@ -1594,7 +1642,7 @@ atoms:
     helpful: 0
     id: r-4d1564fd18
     placements:
-      - headingPath: &ref_25
+      - headingPath: &ref_27
           - Universal Assistant Runtime
           - "6. Evidence, discovery, and context"
           - Injected memory discipline
@@ -1610,7 +1658,7 @@ atoms:
     helpful: 0
     id: r-7bc55796cd
     placements:
-      - headingPath: *ref_25
+      - headingPath: *ref_27
     precedence: 0
     probeIds: []
     status: retired
@@ -1637,7 +1685,7 @@ atoms:
     helpful: 0
     id: r-9b547fcaaa
     placements:
-      - headingPath: &ref_26
+      - headingPath: &ref_28
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -1652,7 +1700,7 @@ atoms:
     helpful: 0
     id: r-29cc7da99e
     placements:
-      - headingPath: *ref_26
+      - headingPath: *ref_28
     precedence: 0
     probeIds: []
     status: retired
@@ -1665,7 +1713,7 @@ atoms:
     helpful: 0
     id: r-e46466d246
     placements:
-      - headingPath: &ref_27
+      - headingPath: &ref_29
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -1680,7 +1728,7 @@ atoms:
     helpful: 0
     id: r-b44faec378
     placements:
-      - headingPath: *ref_27
+      - headingPath: *ref_29
     precedence: 0
     probeIds: []
     status: retired
@@ -1693,7 +1741,7 @@ atoms:
     helpful: 0
     id: r-09f8f5c583
     placements:
-      - headingPath: &ref_28
+      - headingPath: &ref_30
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -1706,7 +1754,7 @@ atoms:
     helpful: 0
     id: r-96d0711d90
     placements:
-      - headingPath: *ref_28
+      - headingPath: *ref_30
     precedence: 0
     probeIds: []
     status: retired
@@ -1717,7 +1765,7 @@ atoms:
     helpful: 0
     id: r-e4e2431639
     placements:
-      - headingPath: &ref_29
+      - headingPath: &ref_31
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -1734,7 +1782,7 @@ atoms:
     helpful: 0
     id: r-b87335ab8b
     placements:
-      - headingPath: *ref_29
+      - headingPath: *ref_31
     precedence: 0
     probeIds: []
     status: retired
@@ -1760,7 +1808,7 @@ atoms:
     helpful: 0
     id: r-a4cae260a0
     placements:
-      - headingPath: &ref_30
+      - headingPath: &ref_32
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -1777,7 +1825,7 @@ atoms:
     helpful: 0
     id: r-ddc7478299
     placements:
-      - headingPath: *ref_30
+      - headingPath: *ref_32
     precedence: 0
     probeIds: []
     status: retired
@@ -1790,7 +1838,7 @@ atoms:
     helpful: 0
     id: r-cca039de4a
     placements:
-      - headingPath: &ref_31
+      - headingPath: &ref_33
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Line length
@@ -1806,7 +1854,7 @@ atoms:
     helpful: 0
     id: r-bef5f06c47
     placements:
-      - headingPath: *ref_31
+      - headingPath: *ref_33
     precedence: 0
     probeIds: []
     status: retired
@@ -1819,7 +1867,7 @@ atoms:
     helpful: 0
     id: r-a7b557b77f
     placements:
-      - headingPath: *ref_31
+      - headingPath: *ref_33
     precedence: 0
     probeIds: []
     status: retired
@@ -1830,7 +1878,7 @@ atoms:
     helpful: 0
     id: r-bb0b988ec6
     placements:
-      - headingPath: *ref_31
+      - headingPath: *ref_33
     precedence: 0
     probeIds: []
     status: retired
@@ -1841,7 +1889,7 @@ atoms:
     helpful: 0
     id: r-632c39871b
     placements:
-      - headingPath: &ref_32
+      - headingPath: &ref_34
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Line length
@@ -1857,7 +1905,7 @@ atoms:
     helpful: 0
     id: r-701463cc49
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1870,7 +1918,7 @@ atoms:
     helpful: 0
     id: r-225531af29
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1881,7 +1929,7 @@ atoms:
     helpful: 0
     id: r-4672f0bc3c
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1964,7 +2012,7 @@ atoms:
     helpful: 0
     id: r-5717d0db0e
     placements:
-      - headingPath: &ref_33
+      - headingPath: &ref_35
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Line length
@@ -1978,7 +2026,7 @@ atoms:
     helpful: 0
     id: r-883373693a
     placements:
-      - headingPath: *ref_33
+      - headingPath: *ref_35
     precedence: 0
     probeIds: []
     status: retired
@@ -1989,7 +2037,7 @@ atoms:
     helpful: 0
     id: r-3008ea81af
     placements:
-      - headingPath: *ref_33
+      - headingPath: *ref_35
     precedence: 0
     probeIds: []
     status: retired
@@ -2002,7 +2050,7 @@ atoms:
     helpful: 0
     id: r-134385c50d
     placements:
-      - headingPath: *ref_33
+      - headingPath: *ref_35
     precedence: 0
     probeIds: []
     status: retired
@@ -2013,7 +2061,7 @@ atoms:
     helpful: 0
     id: r-c90c907d34
     placements:
-      - headingPath: &ref_34
+      - headingPath: &ref_36
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Line length
@@ -2030,7 +2078,7 @@ atoms:
     helpful: 0
     id: r-5c36019ad1
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -2044,7 +2092,7 @@ atoms:
     helpful: 0
     id: r-733a710a66
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -2058,7 +2106,7 @@ atoms:
     helpful: 0
     id: r-554c448c26
     placements:
-      - headingPath: &ref_35
+      - headingPath: &ref_37
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Line length
@@ -2072,7 +2120,7 @@ atoms:
     helpful: 0
     id: r-0a2e4a93c3
     placements:
-      - headingPath: *ref_35
+      - headingPath: *ref_37
     precedence: 0
     probeIds: []
     status: retired
@@ -2083,7 +2131,7 @@ atoms:
     helpful: 0
     id: r-a057b26161
     placements:
-      - headingPath: *ref_35
+      - headingPath: *ref_37
     precedence: 0
     probeIds: []
     status: retired
@@ -2094,7 +2142,7 @@ atoms:
     helpful: 0
     id: r-5531cfde23
     placements:
-      - headingPath: *ref_35
+      - headingPath: *ref_37
     precedence: 0
     probeIds: []
     status: retired
@@ -2106,7 +2154,7 @@ atoms:
     helpful: 0
     id: r-850d8d9636
     placements:
-      - headingPath: &ref_36
+      - headingPath: &ref_38
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Line length
@@ -2120,7 +2168,7 @@ atoms:
     helpful: 0
     id: r-70b6b9933e
     placements:
-      - headingPath: *ref_36
+      - headingPath: *ref_38
     precedence: 0
     probeIds: []
     status: retired
@@ -2132,7 +2180,7 @@ atoms:
     helpful: 0
     id: r-ab267f62cf
     placements:
-      - headingPath: *ref_36
+      - headingPath: *ref_38
     precedence: 0
     probeIds: []
     status: retired
@@ -2160,7 +2208,7 @@ atoms:
     helpful: 0
     id: r-f6424f1daf
     placements:
-      - headingPath: &ref_37
+      - headingPath: &ref_39
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Mechanical rewrites and formatting transforms
@@ -2176,7 +2224,7 @@ atoms:
     helpful: 0
     id: r-6a532d6562
     placements:
-      - headingPath: *ref_37
+      - headingPath: *ref_39
     precedence: 0
     probeIds: []
     status: retired
@@ -2206,7 +2254,7 @@ atoms:
     helpful: 0
     id: r-66ee85bf04
     placements:
-      - headingPath: &ref_38
+      - headingPath: &ref_40
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Mechanical rewrites and formatting transforms
@@ -2224,7 +2272,7 @@ atoms:
     helpful: 0
     id: r-e6d374448d
     placements:
-      - headingPath: *ref_38
+      - headingPath: *ref_40
     precedence: 0
     probeIds: []
     status: retired
@@ -2255,7 +2303,7 @@ atoms:
     helpful: 0
     id: r-96b074559b
     placements:
-      - headingPath: &ref_39
+      - headingPath: &ref_41
           - Universal Assistant Runtime
           - 7. Coding and test changes
           - Durable prose review
@@ -2269,7 +2317,7 @@ atoms:
     helpful: 0
     id: r-d91b307835
     placements:
-      - headingPath: *ref_39
+      - headingPath: *ref_41
     precedence: 0
     probeIds: []
     status: retired
@@ -2307,7 +2355,7 @@ atoms:
     helpful: 0
     id: r-e534328736
     placements:
-      - headingPath: &ref_40
+      - headingPath: &ref_42
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
     precedence: 0
@@ -2321,7 +2369,7 @@ atoms:
     helpful: 0
     id: r-7eda9dcfcb
     placements:
-      - headingPath: *ref_40
+      - headingPath: *ref_42
     precedence: 0
     probeIds: []
     status: retired
@@ -2333,7 +2381,7 @@ atoms:
     helpful: 0
     id: r-dd909140ee
     placements:
-      - headingPath: &ref_41
+      - headingPath: &ref_43
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2347,7 +2395,7 @@ atoms:
     helpful: 0
     id: r-584712e131
     placements:
-      - headingPath: *ref_41
+      - headingPath: *ref_43
     precedence: 0
     probeIds: []
     status: retired
@@ -2358,7 +2406,7 @@ atoms:
     helpful: 0
     id: r-ccd0edaa97
     placements:
-      - headingPath: *ref_41
+      - headingPath: *ref_43
     precedence: 0
     probeIds: []
     status: retired
@@ -2369,7 +2417,7 @@ atoms:
     helpful: 0
     id: r-7198596d06
     placements:
-      - headingPath: &ref_42
+      - headingPath: &ref_44
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2383,7 +2431,7 @@ atoms:
     helpful: 0
     id: r-80341af452
     placements:
-      - headingPath: *ref_42
+      - headingPath: *ref_44
     precedence: 0
     probeIds: []
     status: retired
@@ -2394,7 +2442,7 @@ atoms:
     helpful: 0
     id: r-50ab7c66b7
     placements:
-      - headingPath: *ref_42
+      - headingPath: *ref_44
     precedence: 0
     probeIds: []
     status: retired
@@ -2433,7 +2481,7 @@ atoms:
     helpful: 0
     id: r-cba220f37b
     placements:
-      - headingPath: &ref_43
+      - headingPath: &ref_45
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2447,7 +2495,7 @@ atoms:
     helpful: 0
     id: r-7274cd92cc
     placements:
-      - headingPath: *ref_43
+      - headingPath: *ref_45
     precedence: 0
     probeIds: []
     status: retired
@@ -2458,7 +2506,7 @@ atoms:
     helpful: 0
     id: r-8b6135ff6c
     placements:
-      - headingPath: &ref_44
+      - headingPath: &ref_46
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2472,7 +2520,7 @@ atoms:
     helpful: 1
     id: r-9011e53586
     placements:
-      - headingPath: *ref_44
+      - headingPath: *ref_46
     precedence: 0
     probeIds: []
     status: retired
@@ -2499,7 +2547,7 @@ atoms:
     helpful: 0
     id: r-2e5315f907
     placements:
-      - headingPath: &ref_45
+      - headingPath: &ref_47
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2516,7 +2564,7 @@ atoms:
     helpful: 0
     id: r-957ba5b66f
     placements:
-      - headingPath: *ref_45
+      - headingPath: *ref_47
     precedence: 0
     probeIds: []
     status: retired
@@ -2527,7 +2575,7 @@ atoms:
     helpful: 0
     id: r-4fdb572b29
     placements:
-      - headingPath: *ref_45
+      - headingPath: *ref_47
     precedence: 0
     probeIds: []
     status: retired
@@ -2538,7 +2586,7 @@ atoms:
     helpful: 0
     id: r-8d6d46f795
     placements:
-      - headingPath: *ref_45
+      - headingPath: *ref_47
     precedence: 0
     probeIds: []
     status: retired
@@ -2567,7 +2615,7 @@ atoms:
     helpful: 0
     id: r-db30ef57b7
     placements:
-      - headingPath: &ref_46
+      - headingPath: &ref_48
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2581,7 +2629,7 @@ atoms:
     helpful: 0
     id: r-c0ad177910
     placements:
-      - headingPath: *ref_46
+      - headingPath: *ref_48
     precedence: 0
     probeIds: []
     status: retired
@@ -2592,7 +2640,7 @@ atoms:
     helpful: 0
     id: r-6be9dc5c49
     placements:
-      - headingPath: *ref_46
+      - headingPath: *ref_48
     precedence: 0
     probeIds: []
     status: retired
@@ -2603,7 +2651,7 @@ atoms:
     helpful: 1
     id: r-677bffa60d
     placements:
-      - headingPath: *ref_46
+      - headingPath: *ref_48
     precedence: 0
     probeIds: []
     status: retired
@@ -2614,7 +2662,7 @@ atoms:
     helpful: 0
     id: r-04eedf1bea
     placements:
-      - headingPath: &ref_47
+      - headingPath: &ref_49
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -2628,7 +2676,7 @@ atoms:
     helpful: 0
     id: r-f46ec7fb10
     placements:
-      - headingPath: *ref_47
+      - headingPath: *ref_49
     precedence: 0
     probeIds: []
     status: retired
@@ -2639,7 +2687,7 @@ atoms:
     helpful: 0
     id: r-feedbfd75a
     placements:
-      - headingPath: *ref_47
+      - headingPath: *ref_49
     precedence: 0
     probeIds: []
     status: retired
@@ -2650,7 +2698,7 @@ atoms:
     helpful: 0
     id: r-22076dc720
     placements:
-      - headingPath: *ref_47
+      - headingPath: *ref_49
     precedence: 0
     probeIds: []
     status: retired
@@ -2723,7 +2771,7 @@ atoms:
     helpful: 0
     id: r-becaa5c6ab
     placements:
-      - headingPath: &ref_48
+      - headingPath: &ref_50
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
           - Behavioral evaluation sessions
@@ -2738,7 +2786,7 @@ atoms:
     helpful: 0
     id: r-e286f048b8
     placements:
-      - headingPath: *ref_48
+      - headingPath: *ref_50
     precedence: 0
     probeIds: []
     status: retired
@@ -2780,7 +2828,7 @@ atoms:
     helpful: 0
     id: r-626bc01a95
     placements:
-      - headingPath: &ref_49
+      - headingPath: &ref_51
           - Universal Assistant Runtime
           - "Appendix A: repo-search command catalog"
     precedence: 0
@@ -2795,7 +2843,7 @@ atoms:
     helpful: 0
     id: r-c94f49ac49
     placements:
-      - headingPath: *ref_49
+      - headingPath: *ref_51
     precedence: 0
     probeIds: []
     status: retired
@@ -2822,7 +2870,7 @@ atoms:
     helpful: 0
     id: r-b4c8db73da
     placements:
-      - headingPath: &ref_50
+      - headingPath: &ref_52
           - Universal Assistant Runtime
           - "Appendix A: repo-search command catalog"
     precedence: 0
@@ -2837,7 +2885,7 @@ atoms:
     helpful: 0
     id: r-2649723680
     placements:
-      - headingPath: *ref_50
+      - headingPath: *ref_52
     precedence: 0
     probeIds: []
     status: retired
@@ -2867,7 +2915,7 @@ atoms:
     helpful: 0
     id: r-38a726b3e9
     placements:
-      - headingPath: &ref_51
+      - headingPath: &ref_53
           - Universal Assistant Runtime
           - "9. Validation, gates, and closeout"
           - Atom maps
@@ -2881,7 +2929,7 @@ atoms:
     helpful: 0
     id: r-7a5b262ccf
     placements:
-      - headingPath: *ref_51
+      - headingPath: *ref_53
     precedence: 0
     probeIds: []
     status: retired
@@ -2937,7 +2985,7 @@ atoms:
     helpful: 0
     id: r-107dc904b8
     placements:
-      - headingPath: &ref_52
+      - headingPath: &ref_54
           - Universal Assistant Runtime
           - 7. Coding and test changes
     precedence: 0
@@ -2953,7 +3001,7 @@ atoms:
     helpful: 0
     id: r-19a731d465
     placements:
-      - headingPath: *ref_52
+      - headingPath: *ref_54
     precedence: 0
     probeIds: []
     status: retired
@@ -2996,7 +3044,7 @@ atoms:
     helpful: 0
     id: r-c3727ee485
     placements:
-      - headingPath: &ref_53
+      - headingPath: &ref_55
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -3012,7 +3060,7 @@ atoms:
     helpful: 0
     id: r-a6b9f3b28b
     placements:
-      - headingPath: *ref_53
+      - headingPath: *ref_55
     precedence: 0
     probeIds: []
     status: retired
@@ -3023,7 +3071,7 @@ atoms:
     helpful: 0
     id: r-0c7ff24faa
     placements:
-      - headingPath: *ref_53
+      - headingPath: *ref_55
     precedence: 0
     probeIds: []
     status: retired
@@ -3034,7 +3082,7 @@ atoms:
     helpful: 0
     id: r-6d2c15c8da
     placements:
-      - headingPath: &ref_54
+      - headingPath: &ref_56
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -3048,7 +3096,7 @@ atoms:
     helpful: 0
     id: r-ed34ad8dd1
     placements:
-      - headingPath: *ref_54
+      - headingPath: *ref_56
     precedence: 0
     probeIds: []
     status: retired
@@ -3073,7 +3121,7 @@ atoms:
     helpful: 0
     id: r-515b351ba4
     placements:
-      - headingPath: &ref_55
+      - headingPath: &ref_57
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -3088,7 +3136,7 @@ atoms:
     helpful: 0
     id: r-f769183794
     placements:
-      - headingPath: *ref_55
+      - headingPath: *ref_57
     precedence: 0
     probeIds: []
     status: retired
@@ -3173,7 +3221,7 @@ atoms:
     helpful: 0
     id: r-2a32264058
     placements:
-      - headingPath: &ref_56
+      - headingPath: &ref_58
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -3187,7 +3235,7 @@ atoms:
     helpful: 0
     id: r-e8e599b4fd
     placements:
-      - headingPath: *ref_56
+      - headingPath: *ref_58
     precedence: 0
     probeIds: []
     status: retired
@@ -3213,7 +3261,7 @@ atoms:
     helpful: 0
     id: r-45faf5f251
     placements:
-      - headingPath: &ref_57
+      - headingPath: &ref_59
           - Universal Assistant Runtime
           - "8. Command, script, and structured-data contracts"
           - String-only JSON boundary
@@ -3227,7 +3275,7 @@ atoms:
     helpful: 0
     id: r-7e7b9ff26e
     placements:
-      - headingPath: *ref_57
+      - headingPath: *ref_59
     precedence: 0
     probeIds: []
     status: retired
@@ -3304,91 +3352,90 @@ type: atom-map
 
 Atoms for `AGENTS.md`.
 
-| Atom           | Placements                                                                                                                                                                                                                                                     | Probes |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `r-499d79638d` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                   | 1      |
-| `r-a2594f3871` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                   | 1      |
-| `r-318d97ca34` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                   | 1      |
-| `r-9283228139` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                   | 1      |
-| `r-c977dbe785` | Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout; Universal Assistant Runtime > 9. Validation, gates, and closeout | 2      |
-| `r-3bdc3845d5` | Universal Assistant Runtime > 1. Read this first: decision order                                                                                                                                                                                               | 1      |
-| `r-87d26439f0` | Universal Assistant Runtime > 1. Read this first: decision order                                                                                                                                                                                               | 1      |
-| `r-058bcf59fc` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                       | 1      |
-| `r-f2d7a18ad1` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                       | 1      |
-| `r-6bc54f13be` | Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout; Universal Assistant Runtime > 9. Validation, gates, and closeout | 2      |
-| `r-4f672bb1c7` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                       | 1      |
-| `r-d952dcf769` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                       | 1      |
-| `r-69d5af3659` | Universal Assistant Runtime > 3. Workspace and instruction precedence                                                                                                                                                                                          | 1      |
-| `r-1debaf96ce` | Universal Assistant Runtime > 3. Workspace and instruction precedence                                                                                                                                                                                          | 1      |
-| `r-b3bbb3550c` | Universal Assistant Runtime > 3. Workspace and instruction precedence                                                                                                                                                                                          | 1      |
-| `r-2b4d912bbd` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                          | 1      |
-| `r-71b7d5f2f4` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                          | 1      |
-| `r-3136c43f60` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                          | 1      |
-| `r-6ed0a78522` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                          | 1      |
-| `r-b2437d18c2` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                          | 1      |
-| `r-dc84ff45c9` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Runtime and reusable-content boundaries                                                                                                                                                    | 1      |
-| `r-176cead8d5` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-3066919198` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-016ab28bfd` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-5a738eb5a6` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-026e6f9b10` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 2      |
-| `r-901280fa73` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 2      |
-| `r-7892c11a27` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 2      |
-| `r-88b8779cd4` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-4bd719d09c` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-c4f6a74508` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-dc1cf90ea8` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 2      |
-| `r-76f542558a` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-e757329bcb` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-7160fc9d11` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-df4a754ee3` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-1519baeadc` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-55338f51e8` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-25e7766529` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                     | 1      |
-| `r-4f538aed17` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-ac9d6f6547` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-ae0a543498` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-fc8c55566a` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-20d5f0b5b5` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-fa9beb32c5` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-fcbd7e1429` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-8d84cd00ed` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-5b4cceba0d` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                              | 1      |
-| `r-989dbe1eda` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 2      |
-| `r-584364c6e4` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 2      |
-| `r-c32f483a94` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-e0788287a0` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-58fbd83c19` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-5ca189d084` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-a34aa6a238` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-2665133df2` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-7354e385db` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-96b426bdc3` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-4e6e6a8660` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                       | 1      |
-| `r-4d35ec5f64` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 1      |
-| `r-a043fba975` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 1      |
-| `r-9c0642679e` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 1      |
-| `r-15d12abdaa` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 2      |
-| `r-e8d9634b8f` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 3      |
-| `r-60155438a3` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 4      |
-| `r-1c72c756b6` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 4      |
-| `r-a2fb43a443` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 4      |
-| `r-0fb262925f` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 4      |
-| `r-cb684dff73` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 2      |
-| `r-d8efc48b0b` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 2      |
-| `r-dafb68a52a` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 2      |
-| `r-652a3f0e6e` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 2      |
-| `r-3929e87a82` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                     | 1      |
-| `r-c949df8d4f` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-cbf3a032bf` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-1446fe02b4` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-23f663630e` | Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                   | 1      |
-| `r-d0898ecdee` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-1d78c71e69` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-427c797756` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-3f5c5dee3a` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-571d0b4d72` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-267c23695b` | Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout; Universal Assistant Runtime > 9. Validation, gates, and closeout | 1      |
-| `r-a75b53cd11` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-65cf241329` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
-| `r-4fc52efec5` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                               | 1      |
+| Atom           | Placements                                                                                                                                                                                                                                                                                               | Probes |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `r-08087bba90` | Universal Assistant Runtime > Hard rules                                                                                                                                                                                                                                                                 | 1      |
+| `r-267c23695b` | Universal Assistant Runtime > Hard rules; Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout; Universal Assistant Runtime > 9. Validation, gates, and closeout | 2      |
+| `r-29506d4b0e` | Universal Assistant Runtime > Hard rules                                                                                                                                                                                                                                                                 | 1      |
+| `r-499d79638d` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                                                             | 1      |
+| `r-a2594f3871` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                                                             | 1      |
+| `r-318d97ca34` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                                                             | 1      |
+| `r-9283228139` | Universal Assistant Runtime > Response style                                                                                                                                                                                                                                                             | 1      |
+| `r-c977dbe785` | Universal Assistant Runtime > Hard rules; Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout; Universal Assistant Runtime > 9. Validation, gates, and closeout | 3      |
+| `r-3bdc3845d5` | Universal Assistant Runtime > 1. Read this first: decision order                                                                                                                                                                                                                                         | 1      |
+| `r-87d26439f0` | Universal Assistant Runtime > 1. Read this first: decision order                                                                                                                                                                                                                                         | 1      |
+| `r-058bcf59fc` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                                                                 | 1      |
+| `r-f2d7a18ad1` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                                                                 | 1      |
+| `r-6bc54f13be` | Universal Assistant Runtime > Hard rules; Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout; Universal Assistant Runtime > 9. Validation, gates, and closeout | 2      |
+| `r-4f672bb1c7` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                                                                 | 1      |
+| `r-d952dcf769` | Universal Assistant Runtime > 2. Scope and authorization                                                                                                                                                                                                                                                 | 1      |
+| `r-69d5af3659` | Universal Assistant Runtime > 3. Workspace and instruction precedence                                                                                                                                                                                                                                    | 1      |
+| `r-1debaf96ce` | Universal Assistant Runtime > 3. Workspace and instruction precedence                                                                                                                                                                                                                                    | 1      |
+| `r-2b4d912bbd` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                                                                    | 1      |
+| `r-71b7d5f2f4` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                                                                    | 1      |
+| `r-3136c43f60` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                                                                    | 1      |
+| `r-6ed0a78522` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                                                                    | 1      |
+| `r-b2437d18c2` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Protected `.agents` configuration                                                                                                                                                                                                    | 1      |
+| `r-dc84ff45c9` | Universal Assistant Runtime > 4. Non-negotiable safety boundaries > Runtime and reusable-content boundaries                                                                                                                                                                                              | 1      |
+| `r-176cead8d5` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-3066919198` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-016ab28bfd` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-5a738eb5a6` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-026e6f9b10` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 2      |
+| `r-901280fa73` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 2      |
+| `r-7892c11a27` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 2      |
+| `r-88b8779cd4` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-4bd719d09c` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-c4f6a74508` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-dc1cf90ea8` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 2      |
+| `r-76f542558a` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-e757329bcb` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-7160fc9d11` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-df4a754ee3` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-1519baeadc` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-55338f51e8` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-25e7766529` | Universal Assistant Runtime > 5. Skill routing quick start                                                                                                                                                                                                                                               | 1      |
+| `r-ae0a543498` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-fc8c55566a` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-20d5f0b5b5` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-fa9beb32c5` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-fcbd7e1429` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-fa971ff249` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-5b4cceba0d` | Universal Assistant Runtime > 6. Evidence, discovery, and context                                                                                                                                                                                                                                        | 1      |
+| `r-989dbe1eda` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 2      |
+| `r-584364c6e4` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 2      |
+| `r-c32f483a94` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-e0788287a0` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-58fbd83c19` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-5ca189d084` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-a34aa6a238` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-2665133df2` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-7354e385db` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-96b426bdc3` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-4e6e6a8660` | Universal Assistant Runtime > 7. Coding and test changes                                                                                                                                                                                                                                                 | 1      |
+| `r-4d35ec5f64` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 1      |
+| `r-a043fba975` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 1      |
+| `r-9c0642679e` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 1      |
+| `r-15d12abdaa` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 2      |
+| `r-e8d9634b8f` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 3      |
+| `r-60155438a3` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 4      |
+| `r-1c72c756b6` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 4      |
+| `r-a2fb43a443` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 4      |
+| `r-0fb262925f` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 4      |
+| `r-cb684dff73` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 2      |
+| `r-d8efc48b0b` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 2      |
+| `r-dafb68a52a` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 2      |
+| `r-652a3f0e6e` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 2      |
+| `r-3929e87a82` | Universal Assistant Runtime > 8. Command, script, and structured-data contracts > File retirement (deletion is prohibited)                                                                                                                                                                               | 1      |
+| `r-c949df8d4f` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-cbf3a032bf` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-1446fe02b4` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-23f663630e` | Universal Assistant Runtime > Hard rules; Universal Assistant Runtime > 1. Read this first: decision order; Universal Assistant Runtime > 2. Scope and authorization; Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                   | 1      |
+| `r-d0898ecdee` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-1d78c71e69` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-427c797756` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-3f5c5dee3a` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-571d0b4d72` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-a75b53cd11` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-65cf241329` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |
+| `r-4fc52efec5` | Universal Assistant Runtime > 9. Validation, gates, and closeout                                                                                                                                                                                                                                         | 1      |

@@ -54,8 +54,8 @@
   },
   "evidence": {
     "counterfactual": {
-      "probes": 2,
-      "seed": 1326885459
+      "probes": 1,
+      "seed": 1447630529
     }
   },
   "measurement": {
@@ -113,12 +113,12 @@
   },
   "probeSet": {
     "path": "evals/comprehension/AGENTS.json",
-    "sha256": "d8992865276f5dd6a65f37714484fb5a6480731181c660e82973fc999e15c6dd"
+    "sha256": "ebc33bfdbefc943547070703a3954794b3052db6a5542eb12ecedc0a7b5381a9"
   },
   "schema": 2,
-  "selfSha256": "be58ccb001b8edc9408be2780df6a4fa6439e6221668bda8f50e07a2a66a8b1f",
+  "selfSha256": "0839460e558093d824b8db656502eacdc67d8c57b048fea515a966fd79f03504",
   "subject": {
     "path": "AGENTS.md",
-    "sha256": "b5f6b2f0c60e4a11c8a1cba7de0de14cc30c33d061cb2dace184eca65f465264"
+    "sha256": "3cea6b4d4fa9efa482d3f8131d81135cf69ed0b62408abacca2b462b202bb84f"
   }
 }

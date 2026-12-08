@@ -2,12 +2,12 @@
   "channels": {
     "compress": {
       "path": "templates/loom/compress.md",
-      "sha256": "71454c8867ea282d438afaab1d657f5b7c368dfac24dbde327df7b7afcdfd2d0",
+      "sha256": "2877b6252114fd36f91638a25b5eb42feda5ff3f794745e05a1db829ee86abc6",
       "specVersion": "v5"
     },
     "deslop": {
       "path": "templates/loom/deslop.md",
-      "sha256": "0d60f7ab4cb3c2f35ba816ceed51da216871aaeb51b0ad046a150a4f148b7afb",
+      "sha256": "a5a4d500d08863925c314d4885f8418bcf737a60a6385b8179f9c86559d52129",
       "specVersion": "v2"
     },
     "matrix": {

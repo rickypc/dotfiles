@@ -109,10 +109,10 @@
       "split": "train"
     },
     {
-      "evidence": "is mandatory even when the target seems obvious or the request is small. Do not use `find`, `rg`,",
+      "evidence": "3. Use `/repo-search` for all repository and file discovery.",
       "expected": "D",
       "id": "train-16",
-      "query": "The agent needs to find which file defines a symbol. The target seems obvious and the request is small. What should it use?\nA) `grep` for speed.\nB) `rg` for speed.\nC) A directory listing.\nD) `/repo-search`, because it is mandatory even when the target seems obvious.",
+      "query": "The agent needs to find which file defines a symbol. The target seems obvious and the request is small. What should it use?\nA) `grep` for speed.\nB) `rg` for speed.\nC) A directory listing.\nD) `/repo-search`, which owns all repository and file discovery.",
       "split": "train"
     },
     {
@@ -486,10 +486,10 @@
       "split": "train"
     },
     {
-      "evidence": "use one `advance-batch` request for consecutive prepared non-gated transitions; use an individual",
+      "evidence": "one at a time through the `scripts/plans/aidx-step.ts` verbs; independent read-only calls inside one",
       "expected": "A",
       "id": "train-49",
-      "query": "Three consecutive AIDX transitions are prepared and non-gated, and the fourth needs a test receipt. How should they be submitted?\nA) One `advance-batch` for the first three, then an individual transition for the fourth.\nB) One `advance-batch` for all four.\nC) Four individual transitions.\nD) Three separate `advance-batch` requests, then the fourth.",
+      "query": "How should AIDX execute plan steps, and which calls may be batched?\nA) Steps one at a time through the aidx-step.ts verbs; independent read-only calls inside one step may be batched.\nB) All plan steps submitted together in one batch request.\nC) Steps in parallel, each through its own verb call.\nD) Steps one at a time, with no call ever batched.",
       "split": "train"
     },
     {
@@ -516,10 +516,10 @@
       "split": "train"
     },
     {
-      "evidence": "matching skill and let its scope/owner boundary reject the route; never silently substitute ad-hoc",
+      "evidence": "1. Invoke the owning skill before any nontrivial action; when in doubt, use the skill.",
       "expected": "B",
       "id": "train-53",
-      "query": "The agent is unsure whether a skill covers part of a nontrivial request. What does the policy say?\nA) Skip skills and work ad hoc.\nB) Use the closest matching skill and let its scope or owner boundary reject the route.\nC) Do the work ad hoc first, then check for a skill.\nD) Ask the user which skill to use before anything else.",
+      "query": "The agent is unsure whether a skill covers part of a nontrivial request. What does the policy say?\nA) Skip skills and work ad hoc.\nB) Use the skill.\nC) Do the work ad hoc first, then check for a skill.\nD) Ask the user which skill to use before anything else.",
       "split": "train"
     },
     {

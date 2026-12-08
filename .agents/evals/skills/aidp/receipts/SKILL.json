@@ -41,7 +41,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 2,
-      "seed": 1441670047
+      "seed": 1444468224
     }
   },
   "measurement": {
@@ -88,9 +88,9 @@
     "sha256": "328e4087ed4d9b01aa720d42632d01b1689080aefdc04f231f74a2dff7584018"
   },
   "schema": 2,
-  "selfSha256": "d43ac879ddb1f2bebae1501b75322e8fc49d73507801c43511ff6686a154f33f",
+  "selfSha256": "f4c2d868ce1a4b6466d890fdc445ea0a5cbe0c3dc896fa5b3fe2cb504cf14240",
   "subject": {
     "path": "skills/aidp/SKILL.md",
-    "sha256": "f62e28226364e7dc94aed0427596a6c6129ad55d4ba0d8de84fc9187ae44d02f"
+    "sha256": "045f8f7028f40715b65211dbf4440f62e251b59e7759f8b08e31cad79292fbb4"
   }
 }

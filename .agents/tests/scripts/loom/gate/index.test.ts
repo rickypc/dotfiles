@@ -366,9 +366,10 @@ const makeHarness = (
       })
     );
   });
+  // The Biome format probe of the record pre-pass is answered here so it never shifts the reader call order.
   const deps: GateDependencies = {
     agentsRoot,
-    executor,
+    executor: async (spec: CommandSpec) => (spec.args.includes('biome') ? OK : executor(spec)),
     listDirectory: mock(async (directory: string) => options.tree?.[directory] ?? []),
     makeTempDir: mock(async () => {
       const configured = options.tempDirs?.[tempDirCalls];

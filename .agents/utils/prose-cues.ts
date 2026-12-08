@@ -96,7 +96,7 @@ const MARKERS: readonly Marker[] = [
 const FENCE_OPEN = /^\s{0,3}(\x60{3,}|~{3,})/u;
 const INLINE_CODE = /(\x60+)(.*?)\1/gu;
 const LINE_ID = /^\[(L\d{3})\]\s*(.*)$/u;
-const QUOTED_SPAN = /"[^"]+"|“[^”]+”|‘[^’]+’|«[^»]+»/u;
+const QUOTED_SPAN = /"[^"]+"|"[^"]+"|‘[^’]+’|«[^»]+»/u;
 
 const closeFence = (line: string, fence: string): boolean => {
   const trimmed = line.trim();

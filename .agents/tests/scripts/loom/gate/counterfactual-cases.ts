@@ -37,22 +37,29 @@ export const CF_SET = JSON.stringify({
 const flip = (letter: string): string => (letter === 'A' ? 'B' : 'A');
 
 // Scripts git HEAD and the reader batch run: the after side answers like the baseline or wrongly.
-export const counterfactualOverrides =
-  (seed: number, files: () => Map<string, string>, afterCorrect: boolean) =>
-  (spec: CommandSpec): CommandResult | undefined => {
+// Each batch run draws the next seed, as the record check's single retry does.
+export const counterfactualOverrides = (
+  seed: number,
+  files: () => Map<string, string>,
+  afterCorrect: boolean,
+) => {
+  let runs = 0;
+  return (spec: CommandSpec): CommandResult | undefined => {
     if (spec.command === 'git') {
       return { code: 0, stderr: '', stdout: HEAD_TEXT };
     }
     if (!spec.args.includes('batch')) {
       return undefined;
     }
-    const expected = planCounterfactual(HEAD_TEXT, [FACT], seed).probes[0]?.expected ?? 'A';
+    const expected = planCounterfactual(HEAD_TEXT, [FACT], seed + runs).probes[0]?.expected ?? 'A';
+    runs += 1;
     const row = (letter: string): string =>
       JSON.stringify({ answer: letter, query_id: 'cf-1', run: 1 });
     files().set('/work/cf-before.answers.jsonl', row(expected));
     files().set('/work/cf-after.answers.jsonl', row(afterCorrect ? expected : flip(expected)));
     return { code: 0, stderr: '', stdout: '' };
   };
+};
 
 const ROOT = '/agents';
 const SEED_MS = new Date('2026-11-14T18:00:00.000Z').getTime() % 4294967296;
@@ -63,7 +70,7 @@ export const registerCounterfactualTests = (context: CasesContext): void => {
       overrides: counterfactualOverrides(SEED_MS, () => harness.files, afterCorrect),
     });
     harness.files.set(context.join(ROOT, context.set), CF_SET);
-    harness.files.set(context.join(ROOT, context.document), `${HEAD_TEXT}\nExtra line.`);
+    harness.files.set(context.join(ROOT, context.document), `${POOL}\n\n${FACT}\n\nExtra line.`);
     return harness;
   };
 

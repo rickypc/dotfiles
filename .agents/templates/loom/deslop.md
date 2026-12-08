@@ -37,9 +37,9 @@ is; the guard preserves those spans and so does the rewrite.
 
 ## The three strategies
 
-Each candidate applies a different strategy, so the three texts are three different rewrites and never
-collapsed copies of each other. When two strategies would land on the same text for a short passage,
-the second one goes one step further rather than repeating the first.
+Each candidate applies a different strategy, so the three texts are three different rewrites and
+never collapsed copies of each other. When two strategies would land on the same text for a short
+passage, the second one goes one step further rather than repeating the first.
 
 - **A - de-filler.** Delete every banned phrase that adds no information and repair each sentence it
   left behind. Sentence count and heading structure stay as they were.

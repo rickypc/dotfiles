@@ -194,6 +194,57 @@ describe('evidence stamp', () => {
   });
 });
 
+describe('evidence receipts', () => {
+  const repoLine =
+    '- **Receipt:** `/repo-search` search returned the entry point (receipt: src/parser.ts:12).\n';
+  const kbLine =
+    '- **Receipt:** `/knowledge-base` search returned no concept (receipt: none found).\n';
+  const repoFinding = 'Evidence record must hold a `/repo-search` receipt bullet.';
+  const kbFinding = 'Evidence record must hold a `/knowledge-base` receipt bullet.';
+
+  test.each([
+    ['repo-search', repoLine, [repoFinding]],
+    ['knowledge-base', kbLine, [kbFinding]],
+  ])('rejects a plan without the %s receipt', (_name, line, findings) => {
+    expect(issuesFor(validPlan.replace(line, ''))).toEqual(findings);
+  });
+
+  test('reports both findings when neither receipt is present', () => {
+    expect(issuesFor(validPlan.replace(repoLine, '').replace(kbLine, ''))).toEqual([
+      repoFinding,
+      kbFinding,
+    ]);
+  });
+
+  test('rejects a bullet that names the skill without a receipt stamp', () => {
+    expect(
+      issuesFor(
+        validPlan.replace(
+          kbLine,
+          '- **Verified:** `/knowledge-base` was searched (cmd: kb search; out: none).\n',
+        ),
+      ),
+    ).toEqual([kbFinding]);
+  });
+
+  test('rejects a receipt stamp that names neither skill', () => {
+    expect(
+      issuesFor(validPlan.replace(kbLine, '- **Receipt:** retrieval ran (receipt: kb ok).\n')),
+    ).toEqual([kbFinding]);
+  });
+
+  test('accepts wrapped bullets and a skill name in any letter case', () => {
+    expect(
+      issuesFor(
+        validPlan.replace(
+          kbLine,
+          '- **Receipt:** `/Knowledge-Base` search\n  returned none (receipt: none found).\n',
+        ),
+      ),
+    ).toEqual([]);
+  });
+});
+
 describe('required blocks', () => {
   test.each([
     ['Prototype record', '**Notes**', 'must contain a **Prototype record** block'],

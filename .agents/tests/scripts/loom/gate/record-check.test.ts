@@ -8,6 +8,7 @@ interface Options {
   before?: string | undefined;
   head?: string | undefined;
   readerCode?: number;
+  second?: { after?: string; before?: string };
   stderr?: string;
   stdout?: string;
 }
@@ -35,6 +36,10 @@ const PLAN = realCounterfactual.planCounterfactual(BASE, [FACT], SEED);
 const EXPECTED = PLAN.probes[0]?.expected ?? 'A';
 const WRONG = EXPECTED === 'A' ? 'B' : 'A';
 
+const PLAN2 = realCounterfactual.planCounterfactual(BASE, [FACT], SEED + 1);
+const EXPECTED2 = PLAN2.probes[0]?.expected ?? 'A';
+const WRONG2 = EXPECTED2 === 'A' ? 'B' : 'A';
+
 const answers = (letter: string): string =>
   JSON.stringify({ answer: letter, query_id: 'cf-1', run: 1 });
 
@@ -50,11 +55,23 @@ const input = (documentText: string) => ({
   work: '/w',
 });
 
-const readerResult = (options: Options, files: Map<string, string>): CommandResult => {
+const runAnswers = (options: Options, run: number): { after: string; before: string } =>
+  run === 0
+    ? {
+        after: options.after ?? answers(EXPECTED),
+        before: options.before ?? answers(EXPECTED),
+      }
+    : {
+        after: options.second?.after ?? answers(EXPECTED2),
+        before: options.second?.before ?? answers(EXPECTED2),
+      };
+
+const readerResult = (options: Options, files: Map<string, string>, run: number): CommandResult => {
   const code = options.readerCode ?? 0;
   if (code === 0) {
-    files.set('/w/cf-before.answers.jsonl', options.before ?? answers(EXPECTED));
-    files.set('/w/cf-after.answers.jsonl', options.after ?? answers(EXPECTED));
+    const { after, before } = runAnswers(options, run);
+    files.set('/w/cf-before.answers.jsonl', before);
+    files.set('/w/cf-after.answers.jsonl', after);
   }
   return { code, stderr: options.stderr ?? '', stdout: options.stdout ?? '' };
 };
@@ -62,9 +79,14 @@ const readerResult = (options: Options, files: Map<string, string>): CommandResu
 const setup = (options: Options) => {
   const files = new Map<string, string>();
   const calls: CommandSpec[] = [];
+  let readerRuns = 0;
   const executor = mock(async (spec: CommandSpec): Promise<CommandResult> => {
     calls.push(spec);
-    return spec.command === 'git' ? gitResult(options.head) : readerResult(options, files);
+    if (spec.command === 'git') {
+      return gitResult(options.head);
+    }
+    readerRuns += 1;
+    return readerResult(options, files, readerRuns - 1);
   });
   const deps = {
     agentsRoot: '/root',
@@ -111,12 +133,33 @@ describe('recordCounterfactual', () => {
     expect(manifest.items).toHaveLength(2);
   });
 
-  test('rejects a regressed probe and names the seed', async () => {
-    const { deps } = setup({ after: answers(WRONG), head: BASE });
+  test('a passing first seed is not rerun', async () => {
+    const { calls, deps } = setup({ head: BASE });
+    const checked = await recordCounterfactual(input(`${BASE}\nExtra line.`), deps);
+    expect(checked.problems).toEqual([]);
+    expect(calls.filter((call) => call.command !== 'git')).toHaveLength(1);
+  });
+
+  test('a regression on the first seed is rechecked once and passes on the fresh seed', async () => {
+    const { calls, deps } = setup({ after: answers(WRONG), head: BASE });
+    const checked = await recordCounterfactual(input(`${BASE}\nExtra line.`), deps);
+    expect(checked.problems).toEqual([]);
+    expect(checked.result).toMatchObject({ regressed: [], seed: SEED + 1 });
+    expect(calls.filter((call) => call.command !== 'git')).toHaveLength(2);
+  });
+
+  test('a regression on both seeds is rejected once, naming both seeds, with no third run', async () => {
+    const { calls, deps } = setup({
+      after: answers(WRONG),
+      head: BASE,
+      second: { after: answers(WRONG2) },
+    });
     const checked = await recordCounterfactual(input(`${BASE}\nExtra line.`), deps);
     expect(checked.problems).toHaveLength(1);
     expect(checked.problems[0]).toContain(`seed ${SEED}`);
+    expect(checked.problems[0]).toContain(`seed ${SEED + 1}`);
     expect(checked.problems[0]).toContain('cf-1');
+    expect(calls.filter((call) => call.command !== 'git')).toHaveLength(2);
   });
 
   test('throws when the reader fails, with the sandbox hint for a missing adapter', async () => {

@@ -76,9 +76,14 @@ const editAtomList =
     if (artifacts === undefined) {
       throw new Error(`Manifest has no artifacts object: ${path}`);
     }
-    const next = [...maps].sort();
-    const same = JSON.stringify(artifacts.atoms) === JSON.stringify(next);
-    artifacts.atoms = next;
+    const recorded = Array.isArray(artifacts.atoms) ? artifacts.atoms : [];
+    const sorted = [...maps].sort();
+    // The recorded order is kept when it lists exactly the same maps, so a rebuild never reorders.
+    const same =
+      recorded.length === sorted.length && [...recorded].sort().join('\n') === sorted.join('\n');
+    if (!same) {
+      artifacts.atoms = sorted;
+    }
     return !same;
   };
 
@@ -220,6 +225,16 @@ export const mapPathFor = (owner: OwnerEntry, setPath: string): string =>
   owner.id === 'root'
     ? `evals/atoms/${baseName(setPath)}.md`
     : `${owner.directory}atoms/${baseName(setPath)}.md`;
+
+export const ownerIdOfSet = async (
+  fileSystem: Pick<FileSystem, 'readFile'>,
+  root: string,
+  setPath: string,
+): Promise<string | undefined> => {
+  const manifest = await readJson(fileSystem, `${root}/evals/manifest.json`);
+  const rows = isRecord(manifest) && Array.isArray(manifest.owners) ? manifest.owners : [];
+  return rows.map(ownerEntryOf).find((owner) => owner?.sets.includes(setPath))?.id;
+};
 
 const ownersOf = (manifest: unknown, ownerId: string | undefined): readonly OwnerEntry[] => {
   const rows = isRecord(manifest) && Array.isArray(manifest.owners) ? manifest.owners : [];

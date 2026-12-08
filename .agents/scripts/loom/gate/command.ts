@@ -96,7 +96,7 @@ export const buildCommand = (
     ),
     record: gateBody(
       'record',
-      'Record receipts for instruction documents or descriptions (descriptions only for the default root); --dry-run --candidates scores candidate sources and writes no receipt.',
+      'Record receipts for instruction documents or descriptions (descriptions only for the default root); first refreshes the owner atom maps and lists every deterministic finding at once; --dry-run --candidates scores candidate sources and writes no receipt.',
       [
         '[<instruction-path> | descriptions]... | --dry-run --candidates <absolute-request-json> [<absolute-output-json>]',
         0,

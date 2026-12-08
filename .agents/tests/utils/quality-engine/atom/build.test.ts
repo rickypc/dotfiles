@@ -16,7 +16,7 @@ mock.module('../okf.js', () => realOkf);
 mock.module('./atom-audit.js', () => realAudit);
 mock.module('./atoms.js', () => realAtoms);
 
-const { buildAtomMap, rebuildAtomMaps, renderAtomMap } = await import(
+const { buildAtomMap, ownerIdOfSet, rebuildAtomMaps, renderAtomMap } = await import(
   '../../../../utils/quality-engine/atom/build.js'
 );
 const { parseAtomMap } = realAtoms;
@@ -410,4 +410,64 @@ test('writes YAML strings double-quoted so the repository formatter leaves the m
   expect(text).toContain(`- "${heading}"`);
   expect(text).not.toContain(`'${heading}'`);
   expect(parseAtomMap(text)).toEqual(map);
+});
+
+const SKILL_SET = 'evals/skills/demo/comprehension/SKILL.json';
+const REF_SET = 'evals/skills/demo/comprehension/REF.json';
+const SKILL_MAP = 'evals/skills/demo/atoms/SKILL.md';
+const REF_MAP = 'evals/skills/demo/atoms/REF.md';
+
+const twoSetWorld = (listed: string[]) => {
+  const row = ownerRow('skill:demo', 'evals/skills/demo/', [SKILL_SET, REF_SET], []);
+  return world({
+    '/r/evals/manifest.json': json({
+      owners: [{ ...row, artifacts: { ...row.artifacts, atoms: listed } }],
+    }),
+    '/r/evals/skills/demo/comprehension/REF.json': set(
+      'final gate',
+      '../../../../skills/demo/SKILL.md',
+    ),
+    '/r/evals/skills/demo/manifest.json': json({ artifacts: { atoms: listed } }),
+  });
+};
+
+test('rebuild keeps the recorded list order when the set of maps is unchanged', async () => {
+  const { fileSystem, files } = twoSetWorld([SKILL_MAP, REF_MAP]);
+  const before = new Map(files);
+
+  const report = await rebuildAtomMaps(fileSystem, '/r', { ownerId: 'skill:demo', write: true });
+
+  expect(report.manifests).toEqual([]);
+  expect(files.get('/r/evals/manifest.json')).toBe(before.get('/r/evals/manifest.json'));
+  expect(files.get('/r/evals/skills/demo/manifest.json')).toBe(
+    before.get('/r/evals/skills/demo/manifest.json'),
+  );
+});
+
+test('rebuild writes a changed set of maps in sorted order', async () => {
+  const { fileSystem, files } = twoSetWorld(['evals/skills/demo/atoms/OLD.md']);
+
+  const report = await rebuildAtomMaps(fileSystem, '/r', { ownerId: 'skill:demo', write: true });
+
+  expect(report.manifests).toEqual(['evals/manifest.json', 'evals/skills/demo/manifest.json']);
+  const written = JSON.parse(files.get('/r/evals/skills/demo/manifest.json') ?? '{}') as {
+    artifacts: { atoms: string[] };
+  };
+  expect(written.artifacts.atoms).toEqual([REF_MAP, SKILL_MAP]);
+});
+
+test('ownerIdOfSet returns the owner whose comprehension set matches, or undefined', async () => {
+  const { fileSystem } = world();
+
+  expect(await ownerIdOfSet(fileSystem, '/r', 'evals/comprehension/AGENTS.json')).toBe('root');
+  expect(await ownerIdOfSet(fileSystem, '/r', 'evals/skills/demo/comprehension/SKILL.json')).toBe(
+    'skill:demo',
+  );
+  expect(await ownerIdOfSet(fileSystem, '/r', 'evals/comprehension/none.json')).toBeUndefined();
+});
+
+test('ownerIdOfSet reports no owner when the root manifest lists none', async () => {
+  const { fileSystem } = world({ '/r/evals/manifest.json': '{}' });
+
+  expect(await ownerIdOfSet(fileSystem, '/r', 'evals/comprehension/AGENTS.json')).toBeUndefined();
 });
