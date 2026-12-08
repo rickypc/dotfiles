@@ -1,6 +1,6 @@
 import path from 'node:path';
 import type { CommandExecutor } from '../../../utils/process.js';
-import { isNoAdapterFailure } from '../runtime/index.js';
+import { runReaderBatch } from './batch.js';
 import {
   answersOf,
   applyCounterfactual,
@@ -44,23 +44,6 @@ const headText = async (document: string, deps: RecordCheckDeps): Promise<string
   return shown.code === 0 ? shown.stdout : undefined;
 };
 
-const runReader = async (manifest: string, deps: RecordCheckDeps): Promise<void> => {
-  const read = await deps.executor({
-    args: [path.join(deps.toolsRoot, 'scripts', 'loom', 'runtime', 'index.ts'), 'batch', manifest],
-    command: 'bun',
-    timeoutMs: 20 * 60 * 1000,
-  });
-  if (read.code !== 0) {
-    const hint = isNoAdapterFailure(read.stdout)
-      ? ' (no GPU adapter: run this command outside the sandbox)'
-      : '';
-    const details = (read.stderr.trim() || read.stdout.trim()).slice(-300);
-    throw new Error(
-      `objective reader exited ${read.code}${hint} during the counterfactual check: ${details}`,
-    );
-  }
-};
-
 // One seeded counterfactual check per record: the git HEAD text is the baseline, every eligible
 // fact is mutated in both texts, and a probe the baseline answers correctly must stay correct.
 export const recordCounterfactual = async (
@@ -95,7 +78,10 @@ export const recordCounterfactual = async (
       items: items.map(({ answersPath, bundlePath }) => ({ answersPath, bundlePath })),
     }),
   );
-  await runReader(manifest, deps);
+  await runReaderBatch(deps, manifest, {
+    during: ' during the counterfactual check',
+    timeoutMs: 20 * 60 * 1000,
+  });
   const [before, after] = await Promise.all(items.map((item) => deps.readText(item.answersPath)));
   if (before === undefined || after === undefined) {
     throw new Error('The reader wrote no counterfactual answers.');

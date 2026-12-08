@@ -20,7 +20,6 @@ mock.module('./train-errors.js', () => realTrainErrors);
 
 const {
   activeQueriesOf,
-  appendLedgerEntry,
   baselineEntryFor,
   blindBundleFor,
   buildSkillCatalog,
@@ -29,7 +28,6 @@ const {
   decideRollbackGate,
   defaultLedgerRootFor,
   editorMeasurementOf,
-  LedgerError,
   ledgerPathFor,
   ledgerEntriesForSubject,
   loadResponses,
@@ -44,7 +42,6 @@ const {
   promptsFor,
   queryRatchetViolations,
   querySetBalanceProblems,
-  readLedger,
   selectWinningAttempt,
   TriggerQuerySetError,
   withCandidateDescription,
@@ -139,6 +136,7 @@ const entryFor = (
   id: `skill-manager-${status}-${attempt}`,
   matrixFingerprint: 'matrix',
   measurement: measurementFor(trainScore, validationScore),
+  selfSha256: 'seal',
   sourceFingerprint: `source-${attempt}`,
   status,
   timestamp: '2026-10-30T00:00:00.000Z',
@@ -516,22 +514,8 @@ test('loads router responses or reports the missing input', async () => {
   ).rejects.toThrow('/bad.jsonl:1 is not valid JSON');
 });
 
-test('reads an append-only ledger and rejects corrupt lines', async () => {
-  const entry = entryFor(1, 'baseline', 0.5, 0.5);
-  await expect(readLedger(readFileSystemFor({}), '/ledger.json')).resolves.toEqual([]);
-  await expect(
-    readLedger(readFileSystemFor({ '/ledger.json': `${JSON.stringify(entry)}\n` }), '/ledger.json'),
-  ).resolves.toEqual([entry]);
+test('parses an empty response file without error', () => {
   expect(() => parseResponses('', '/r.jsonl')).not.toThrow();
-  await expect(
-    readLedger(readFileSystemFor({ '/ledger.json': 'not json\n' }), '/ledger.json'),
-  ).rejects.toThrow(LedgerError);
-  await expect(
-    readLedger(readFileSystemFor({ '/ledger.json': 'not json\n' }), '/ledger.json'),
-  ).rejects.toThrow('/ledger.json:1 is not valid JSON');
-  await expect(
-    readLedger(readFileSystemFor({ '/ledger.json': '{"attempt":1}\n' }), '/ledger.json'),
-  ).rejects.toThrow('ledger entry with an id');
 });
 
 test('derives the gitignored ledger path from the agents root at run time', () => {
@@ -554,58 +538,6 @@ const baselineInput = (overrides: Partial<LedgerEntryInput> = {}): LedgerEntryIn
   status: 'baseline',
   timestamp: '2026-10-30T00:00:00.000Z',
   ...overrides,
-});
-
-const ledgerFileSystem = (initial: Readonly<Record<string, string>> = {}) => {
-  const files = new Map<string, string>(Object.entries(initial));
-  const directories: string[] = [];
-  const fileSystem: FileSystem = {
-    exists: async (filePath: string) => files.has(filePath),
-    mkdir: async (directory: string) => {
-      directories.push(directory);
-      return directory;
-    },
-    readdir: async () => [],
-    readFile: async (filePath: string) => {
-      const content = files.get(filePath);
-      if (content === undefined) {
-        throw new Error(`Missing ${filePath}`);
-      }
-      return content;
-    },
-    rm: async () => undefined,
-    writeFile: async (filePath: string, content: string) => {
-      files.set(filePath, content);
-    },
-  };
-  return { directories, fileSystem, files };
-};
-
-test('appends ledger entries without rewriting prior lines', async () => {
-  const { directories, files, fileSystem } = ledgerFileSystem();
-  const first = await appendLedgerEntry(fileSystem, '/ledger/skill-manager.json', baselineInput());
-  expect(first.id).toBe('skill-manager-baseline-1');
-  expect(directories).toEqual(['/ledger']);
-  const second = await appendLedgerEntry(
-    fileSystem,
-    '/ledger/skill-manager.json',
-    baselineInput({ attempt: 1, sourceFingerprint: 'candidate-source', status: 'attempt' }),
-  );
-  expect(second.id).toBe('skill-manager-attempt-2');
-  const lines = (files.get('/ledger/skill-manager.json') ?? '').split('\n').filter(Boolean);
-  expect(lines).toHaveLength(2);
-  expect(JSON.parse(lines[0] ?? '')).toEqual(first);
-  await expect(readLedger(fileSystem, '/ledger/skill-manager.json')).resolves.toEqual([
-    first,
-    second,
-  ]);
-});
-
-test('appends after authored content that lacks a trailing newline', async () => {
-  const seeded = JSON.stringify(entryFor(1, 'baseline', 0.5, 0.5));
-  const { files, fileSystem } = ledgerFileSystem({ '/ledger.json': seeded });
-  const entry = await appendLedgerEntry(fileSystem, '/ledger.json', baselineInput());
-  expect(files.get('/ledger.json')).toBe(`${seeded}\n${JSON.stringify(entry)}\n`);
 });
 
 test('selects the recorded baseline for the never-worse gate', () => {
@@ -669,6 +601,7 @@ const gateEntry = (
   status,
   timestamp: '2026-10-30T00:00:00.000Z',
   ...overrides,
+  selfSha256: 'seal',
 });
 
 const gateBaseline = gateEntry(0, 'baseline', failingBaseline);

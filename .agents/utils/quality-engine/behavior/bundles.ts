@@ -5,6 +5,7 @@ import {
   behaviorRubricAxes,
   evaluateHardAssertions,
 } from '../evaluation-cases.js';
+import { isRecord } from '../shared.js';
 import {
   assertBehaviorRunOutputReference,
   BEHAVIOR_RUN_OUTPUT_REFERENCE_SCHEMA_VERSION,
@@ -133,9 +134,6 @@ const exactKeys = (value: Record<string, unknown>, keys: readonly string[]): boo
   const expected = [...keys].sort((left, right) => left.localeCompare(right, 'en'));
   return actual.length === expected.length && actual.every((key, index) => key === expected[index]);
 };
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const graderResponseFor = (
   value: unknown,

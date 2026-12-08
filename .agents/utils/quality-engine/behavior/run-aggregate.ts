@@ -1,3 +1,4 @@
+import { unanimousDecision } from '../decide.js';
 import {
   BEHAVIOR_RUNS_PER_CASE,
   type BehaviorRunAggregateCaseReceipt,
@@ -52,13 +53,13 @@ const decisionFor = (
   caseResults: readonly BehaviorRunAggregateCaseReceipt[],
   requiredRuns: number,
 ): 'provisional' | 'reject' =>
-  caseResults.every(
-    ({ axes, hardAssertionsPass }) =>
-      hardAssertionsPass.passCount === requiredRuns
-      && Object.values(axes).every(({ passCount }) => passCount === requiredRuns),
-  )
-    ? 'provisional'
-    : 'reject';
+  unanimousDecision(
+    caseResults.flatMap(({ axes, hardAssertionsPass }) => [
+      hardAssertionsPass.passCount,
+      ...Object.values(axes).map(({ passCount }) => passCount),
+    ]),
+    requiredRuns,
+  );
 
 const expectedAssertionDefinitions = (
   assertions: BehaviorRunExpected['cases'][number]['hardAssertions'],

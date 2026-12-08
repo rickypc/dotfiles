@@ -22,8 +22,10 @@ import {
   parseAtomMap,
 } from '../../../utils/quality-engine/atom/index.js';
 import { parseSealLines, unsealedCases } from '../../../utils/quality-engine/behavior/seal.js';
-import type { ProbeVectorCandidate } from '../../../utils/quality-engine/candidate-frontier.js';
 import { decideBatch } from '../../../utils/quality-engine/controller.js';
+import type { ProbeVectorCandidate } from '../../../utils/quality-engine/frontier.js';
+import { appendRowText, sealRow } from '../../../utils/quality-engine/ledger.js';
+import { isRecord } from '../../../utils/quality-engine/shared.js';
 import { reflowText } from '../../../utils/reflow/file.js';
 import {
   type BatchCandidateResult,
@@ -187,7 +189,7 @@ const appendRound = async (
 ): Promise<void> => {
   const file = path.join(deps.storeRoot, 'rounds.jsonl');
   const existing = (await deps.readText(file)) ?? '';
-  await deps.writeText(file, `${existing}${JSON.stringify(row)}\n`);
+  await deps.writeText(file, appendRowText(existing, sealRow('round', row, deps.sha256)));
 };
 
 const applyCounters = async (
@@ -219,6 +221,26 @@ const assertCurrent = (manifest: BatchManifest, inputs: Inputs): void => {
   ) {
     throw new Error('Stale batch: the document, atom map, or probe set changed since propose.');
   }
+};
+
+const baselineOf = async (
+  deps: LibrarianDeps,
+  receiptPath: string,
+): Promise<{ readonly trainPassed: readonly string[]; readonly validationPassed: number }> => {
+  const text = await deps.readText(path.join(deps.agentsRoot, receiptPath));
+  const value: unknown = text === undefined ? undefined : JSON.parse(text);
+  const measurement = isRecord(value) ? value.measurement : undefined;
+  if (
+    !isRecord(measurement)
+    || !Array.isArray(measurement.trainPassed)
+    || typeof measurement.validationPassed !== 'number'
+  ) {
+    throw new Error('The document has no accepted receipt to compare against.');
+  }
+  return {
+    trainPassed: measurement.trainPassed as string[],
+    validationPassed: measurement.validationPassed,
+  };
 };
 
 // A batch with a free slot also measures the current text, so gains are counted against a real
@@ -270,29 +292,6 @@ const harmfulOf = (
       .flatMap(({ touched }) => touched),
   ),
 ];
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const baselineOf = async (
-  deps: LibrarianDeps,
-  receiptPath: string,
-): Promise<{ readonly trainPassed: readonly string[]; readonly validationPassed: number }> => {
-  const text = await deps.readText(path.join(deps.agentsRoot, receiptPath));
-  const value: unknown = text === undefined ? undefined : JSON.parse(text);
-  const measurement = isRecord(value) ? value.measurement : undefined;
-  if (
-    !isRecord(measurement)
-    || !Array.isArray(measurement.trainPassed)
-    || typeof measurement.validationPassed !== 'number'
-  ) {
-    throw new Error('The document has no accepted receipt to compare against.');
-  }
-  return {
-    trainPassed: measurement.trainPassed as string[],
-    validationPassed: measurement.validationPassed,
-  };
-};
 
 export const librarianUsage = (): string =>
   [
@@ -478,7 +477,7 @@ const behaviorProblems = async (
   }
   const seals = await deps.readText(path.join(deps.agentsRoot, sealsPathOf(setPath)));
   return unsealedCases(
-    seals === undefined ? [] : parseSealLines(seals),
+    seals === undefined ? [] : parseSealLines(seals, deps.sha256),
     cases,
     snapshot.candidateSha256,
   ).map((id) => `Behavior case ${id} has no passing seal for this candidate.`);

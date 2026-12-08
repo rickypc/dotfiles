@@ -1,3 +1,4 @@
+import { isRecord } from '../shared.js';
 import { type AtomMap, normalizeText, sha256Hex, sourceUnits } from './index.js';
 
 export type AddOp = { readonly after: AtomRef; readonly op: 'add'; readonly text: string };
@@ -112,9 +113,6 @@ const expectedUnits = (
     ...spans.filter((span) => !removed.has(span)).map((span) => span.text),
     ...inserted.flatMap((text) => sourceUnits(text).map((unit) => normalizeText(unit.text))),
   ].sort();
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const lineBreakEnd = (source: string, start: number, newline: number): number => {
   const next = newline + 1;

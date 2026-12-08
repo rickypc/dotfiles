@@ -16,9 +16,11 @@ import {
   matrixFingerprintFor,
   validateMatrix,
 } from '../quality-engine/matrix.js';
-import { type ActionPacket, createActionPacket, fingerprint } from '../quality-engine/packet.js';
+import { type ActionPacket, createActionPacket } from '../quality-engine/packet.js';
 import type { EvidenceReceipt } from '../quality-engine/receipt.js';
 import { createReceipt, failedCheckNames, receiptPasses } from '../quality-engine/receipt.js';
+import { sha256Hex } from '../quality-engine/seal.js';
+import { readOptional } from '../quality-engine/shared.js';
 import type { WorkflowState } from '../quality-engine/state.js';
 import { loadTriggerQuerySet, querySetBalanceProblems } from '../quality-engine/train/index.js';
 import { isMatrixVerifierId, runIndependentVerifier } from '../quality-engine/verifier.js';
@@ -27,7 +29,6 @@ import {
   agentsRootFor,
   isWithin,
   markdownFilesUnder,
-  readOptional,
   type SkillEvaluationPaths,
   skillEvaluationPathsFor,
   skillNameFor,
@@ -432,7 +433,7 @@ const validateTriggerQueries = async (
 ): Promise<void> => {
   if (
     expectedFingerprint
-    && fingerprint(await fileSystem.readFile(triggerQueriesPath, 'utf8')) !== expectedFingerprint
+    && sha256Hex(await fileSystem.readFile(triggerQueriesPath, 'utf8')) !== expectedFingerprint
   ) {
     throw new Error(`Skill activation-query fingerprint is stale: ${triggerQueriesPath}`);
   }
@@ -459,7 +460,7 @@ const evaluationMatrixFor = async (
   if (
     evaluationPaths.central
     && evaluationPaths.fingerprints
-    && fingerprint(matrixText) !== evaluationPaths.fingerprints.casesSha256
+    && sha256Hex(matrixText) !== evaluationPaths.fingerprints.casesSha256
   ) {
     throw new Error(`Skill case-matrix fingerprint is stale: ${matrixPath}`);
   }
@@ -634,7 +635,7 @@ export const validateSkillEvaluations = async (
 ): Promise<number> => {
   const sourcePath = join(skillPath, 'SKILL.md');
   const sourceText = await fileSystem.readFile(sourcePath, 'utf8');
-  const sourceFingerprint = fingerprint(sourceText);
+  const sourceFingerprint = sha256Hex(sourceText);
   const linkedText = await linkedEvidenceText(fileSystem, skillPath, sourceText);
   const evaluationPaths = await skillEvaluationPathsFor(fileSystem, skillPath);
   const rubricText = (await readOptional(fileSystem, evaluationPaths.rubricPath)) ?? '';
@@ -845,7 +846,7 @@ const receiptFor = (
   evaluateSkillMatrix(
     target.matrix,
     { delegatedChecks: {}, ownedFiles: new Set(), text: target.sourceText },
-    fingerprint(target.sourceText),
+    sha256Hex(target.sourceText),
     phase,
   );
 

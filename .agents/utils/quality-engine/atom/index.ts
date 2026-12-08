@@ -1,5 +1,6 @@
 import { type OkfMetadata, parseOkfConcept } from '../../okf.js';
 import { sha256Hex } from '../seal.js';
+import { hasExactKeys, isRecord } from '../shared.js';
 
 export { sha256Hex };
 
@@ -111,9 +112,6 @@ const sensitivityKeys = ['mutantsFlipped', 'mutantsTried', 'probeId'];
 
 const sha256Pattern = /^[0-9a-f]{64}$/u;
 
-const hasExactKeys = (value: Record<string, unknown>, keys: readonly string[]): boolean =>
-  Object.keys(value).length === keys.length && keys.every((key) => key in value);
-
 const hasUniqueValues = (values: readonly string[]): boolean =>
   new Set(values).size === values.length;
 
@@ -137,9 +135,6 @@ const assertMapShape = (metadata: OkfMetadata): void => {
     throw new Error('Atom map source is required.');
   }
 };
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
 
 const isSensitivity = (value: unknown): value is Sensitivity =>
   isRecord(value)

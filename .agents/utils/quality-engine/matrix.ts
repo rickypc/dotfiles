@@ -1,5 +1,5 @@
 import type { CheckResult } from '../contracts.js';
-import { fingerprint } from './packet.js';
+import { sha256Hex } from './seal.js';
 import { isMatrixVerifierId } from './verifier.js';
 
 export type AssertionKind =
@@ -36,7 +36,7 @@ export interface MatrixEvidence {
 
 export type MatrixVerifierId = 'source-structure' | 'matrix-shape';
 
-const assertionKinds = new Set<AssertionKind>([
+export const assertionKinds = new Set<AssertionKind>([
   'required-text',
   'forbidden-text',
   'owned-file',
@@ -66,8 +66,10 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
 export const matrixFingerprintFor = (cases: readonly MatrixCase[]): string =>
-  fingerprint(
-    cases.map(canonicalCaseFor).sort((left, right) => left.id.localeCompare(right.id, 'en')),
+  sha256Hex(
+    JSON.stringify(
+      cases.map(canonicalCaseFor).sort((left, right) => left.id.localeCompare(right.id, 'en')),
+    ),
   );
 
 export const matrixRatchetViolations = (

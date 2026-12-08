@@ -21,7 +21,6 @@ const {
   parseTriggerQuerySet,
   queryRatchetViolations,
   querySetBalanceProblems,
-  snapshotPathFor,
 } = await import('../../../../../utils/quality-engine/train/index.js');
 
 const probeFor = (
@@ -151,12 +150,6 @@ test('rejects a ratchet that changes the kind, target, or expected answer', () =
       ]),
     ),
   ).toEqual(['Query t1 was changed.']);
-});
-
-test('derives a stable snapshot path from the ledger root and entry id', () => {
-  expect(snapshotPathFor('/plans/quality', 'skill-manager-attempt-2')).toBe(
-    '/plans/quality/skill-manager-attempt-2.snapshot.md',
-  );
 });
 
 const trainOnlyProbes = [

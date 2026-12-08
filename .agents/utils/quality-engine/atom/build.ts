@@ -1,7 +1,8 @@
 import type { FileSystem } from '../../filesystem.js';
 import { formatJson } from '../../json-format.js';
 import { renderOkfConcept } from '../../okf.js';
-import { baseName, isRecord, type OwnerEntry, ownerEntryOf, readJson } from './audit.js';
+import { isRecord } from '../shared.js';
+import { baseName, type OwnerEntry, ownerEntryOf, readJson } from './audit.js';
 import { type RuleRange, ruleRangesOf, tagBehavioral } from './behavior.js';
 import {
   type Atom,

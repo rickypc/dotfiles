@@ -257,6 +257,31 @@ describe('the judge phase', () => {
     ]);
   });
 
+  test('records a pick identical to the passage as rejected', async () => {
+    const line = 'We must explore the matter.';
+    const same = `A: ${line}\nB: ${CANDIDATE_B}\nC: ${CANDIDATE_C}`;
+    const { written } = await runEdit(judge('--pick', 'A'), {
+      ...BASE_FILES,
+      '/abs/answer.txt': same,
+      '/abs/doc.md': line,
+    });
+    const row = JSON.parse(written['/agents/evals/instruction-engine/ledger.jsonl'] ?? '');
+    expect(row.status).toBe('rejected');
+    expect(row.beforeSha256).toBe(row.afterSha256);
+    expect(Object.keys(written).filter((path) => path.includes('/.snapshots/'))).toHaveLength(1);
+  });
+
+  test('records a pick with durable before and after snapshots', async () => {
+    const { written } = await runEdit(judge('--pick', 'B'));
+    const row = JSON.parse(written['/agents/evals/instruction-engine/ledger.jsonl'] ?? '');
+    expect(row.status).toBe('recorded');
+    expect(row.id).toMatch(/^engine-edit-[0-9a-f]{12}$/u);
+    expect(written[`/agents/.snapshots/${row.afterSha256}.snapshot.md`]).toContain(
+      'read the matter',
+    );
+    expect(written[`/agents/.snapshots/${row.beforeSha256}.snapshot.md`]).toBe(PASSAGE);
+  });
+
   test('records a judged set without a pick as a ledger row with no after text', async () => {
     const { written } = await runEdit(judge());
     const row = JSON.parse(written['/agents/evals/instruction-engine/ledger.jsonl'] ?? '');

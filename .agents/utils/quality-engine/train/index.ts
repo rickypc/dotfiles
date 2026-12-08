@@ -2,11 +2,12 @@ import { join } from 'node:path';
 import matter from 'gray-matter';
 import { errorMessage } from '../../cli/errors.js';
 import type { FileSystem } from '../../filesystem.js';
-import { readText, writeText } from '../../filesystem.js';
 import { keptSkillDirectoryNames } from '../../scan-ignore.js';
+import type { Measurement, Verdict } from '../decide.js';
+import { decide } from '../decide.js';
+import type { SealedRow } from '../ledger.js';
 import type { MatrixCase } from '../matrix.js';
 import { casesFor, evaluateMatrix } from '../matrix.js';
-import { fingerprint } from '../packet.js';
 import type {
   ResponderProblem,
   ResponderResult,
@@ -19,7 +20,10 @@ import {
   ROUTER_INSTRUCTIONS,
   routerPromptFor,
 } from '../provider.js';
-import { LedgerError, MeasurementError, TriggerQuerySetError } from './errors.js';
+import { sha256Hex } from '../seal.js';
+import { isRecord } from '../shared.js';
+import { readSnapshot } from '../snapshots.js';
+import { MeasurementError, TriggerQuerySetError } from './errors.js';
 
 export interface BlindBundle {
   readonly boundary: string;
@@ -69,9 +73,7 @@ export interface GateOptions {
   readonly requireGain: boolean;
 }
 
-export interface LedgerEntry extends LedgerEntryInput {
-  readonly id: string;
-}
+export interface LedgerEntry extends LedgerEntryInput, SealedRow {}
 
 export interface LedgerEntryInput {
   readonly attempt: number;
@@ -173,14 +175,11 @@ export interface TriggerQuerySet {
   readonly target?: string;
 }
 
-export { LedgerError, MeasurementError, TriggerQuerySetError };
+export { MeasurementError, TriggerQuerySetError };
 
 const IN_SESSION_BOUNDARY = 'in-session';
 
 const querySplits: Readonly<Record<QuerySplit, true>> = { train: true, validation: true };
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const lineFor = (content: string, index: number): number =>
   content.slice(0, Math.max(index, 0)).split('\n').length;
@@ -292,29 +291,7 @@ const comprehensionAnswerFrom = (
   return expected;
 };
 
-const countBySplit = (queries: readonly PerQueryRate[]): SplitCounts => ({
-  train: queries.filter(({ split }) => split === 'train').length,
-  validation: queries.filter(({ split }) => split === 'validation').length,
-});
-
-export const decideRollbackGate = (
-  baseline: LedgerEntry,
-  candidate: LedgerEntryInput,
-): GateDecision => {
-  const restored = candidate.sourceFingerprint === baseline.sourceFingerprint;
-  return {
-    candidate: { attempt: candidate.attempt, sourceFingerprint: candidate.sourceFingerprint },
-    decision: restored ? 'accepted' : 'blocked',
-    gained: NO_COUNTS,
-    reason: restored
-      ? 'The restored source matches the baseline snapshot.'
-      : 'The restored source differs from the baseline snapshot; copy the baseline snapshot back.',
-    regressed: NO_COUNTS,
-  };
-};
-
-const describeCounts = ({ train, validation }: SplitCounts): string =>
-  `train ${train}, validation ${validation}`;
+const NO_PROBES = { trainFailed: [], trainPassed: [], validationPassed: 0, validationTotal: 0 };
 
 export const editorMeasurementOf = (measurement: TriggerMeasurement): EditorMeasurement => ({
   boundary: measurement.boundary,
@@ -365,6 +342,14 @@ export const buildSkillCatalog = async (
 export const candidateDescriptionOf = (skillSource: string): string =>
   frontmatterString(matter(skillSource), 'description');
 
+const gateDecisionOf = (candidate: LedgerEntryInput, verdict: Verdict): GateDecision => ({
+  candidate: { attempt: candidate.attempt, sourceFingerprint: candidate.sourceFingerprint },
+  decision: verdict.accepted ? 'accepted' : 'blocked',
+  gained: verdict.gained ?? NO_COUNTS,
+  reason: verdict.reason ?? verdict.problems.join(' '),
+  regressed: verdict.regressed ?? NO_COUNTS,
+});
+
 const hitFor = (
   querySet: TriggerQuerySet,
   triggerQuery: TriggerQuery,
@@ -414,22 +399,24 @@ const letterSpreadProblems = (inSplit: readonly TriggerQuery[], split: string): 
 };
 
 export const matrixFingerprintForQuerySet = (querySet: TriggerQuerySet): string =>
-  fingerprint({
-    kind: querySet.kind,
-    queries: querySet.queries
-      .map(({ expected, id, query, retired, shouldTrigger, split }) => ({
-        expected,
-        id,
-        query,
-        retired,
-        shouldTrigger,
-        split,
-      }))
-      .sort((left, right) => left.id.localeCompare(right.id, 'en')),
-    runsPerQuery: querySet.runsPerQuery,
-    skillName: querySet.skillName,
-    target: querySet.target,
-  });
+  sha256Hex(
+    JSON.stringify({
+      kind: querySet.kind,
+      queries: querySet.queries
+        .map(({ expected, id, query, retired, shouldTrigger, split }) => ({
+          expected,
+          id,
+          query,
+          retired,
+          shouldTrigger,
+          split,
+        }))
+        .sort((left, right) => left.id.localeCompare(right.id, 'en')),
+      runsPerQuery: querySet.runsPerQuery,
+      skillName: querySet.skillName,
+      target: querySet.target,
+    }),
+  );
 
 const normalizedQuery = (query: string): string =>
   query.trim().toLowerCase().replaceAll(/\s+/gu, ' ');
@@ -505,6 +492,42 @@ const polarityProblems = (inSplit: readonly TriggerQuery[], split: string): stri
     : [];
 };
 
+const probesOf = (measurement: TriggerMeasurement): Measurement => ({
+  ...NO_PROBES,
+  probes: measurement.perQuery.map(({ id, passed, split }) => ({ id, passed, split })),
+});
+
+export const decideNeverWorseGate = (
+  baseline: LedgerEntry,
+  candidate: LedgerEntryInput,
+  options: GateOptions = { requireGain: true },
+): GateDecision =>
+  gateDecisionOf(
+    candidate,
+    decide(probesOf(candidate.measurement), probesOf(baseline.measurement), {
+      fingerprintChanged: false,
+      perProbe: {
+        hardFailure: options.hardFailure,
+        matrixChanged: candidate.matrixFingerprint !== baseline.matrixFingerprint,
+        requireGain: options.requireGain,
+        sourceIdentical: candidate.sourceFingerprint === baseline.sourceFingerprint,
+      },
+    }),
+  );
+
+// Both gates are policies on the one core decide; only the printed shape stays training-owned.
+export const decideRollbackGate = (
+  baseline: LedgerEntry,
+  candidate: LedgerEntryInput,
+): GateDecision =>
+  gateDecisionOf(
+    candidate,
+    decide(probesOf(baseline.measurement), probesOf(baseline.measurement), {
+      fingerprintChanged: false,
+      restore: { restored: candidate.sourceFingerprint === baseline.sourceFingerprint },
+    }),
+  );
+
 export const promptsFor = (querySet: TriggerQuerySet, catalog: readonly SkillCatalogEntry[]) =>
   activeQueriesOf(querySet).flatMap((triggerQuery) =>
     Array.from({ length: querySet.runsPerQuery }, (_, runIndex) => ({
@@ -527,60 +550,6 @@ const queryDifferencesOf = (
     regressions: baseline.measurement.perQuery.filter(
       (query) => query.passed && !candidateById.get(query.id)?.passed,
     ),
-  };
-};
-
-export const decideNeverWorseGate = (
-  baseline: LedgerEntry,
-  candidate: LedgerEntryInput,
-  options: GateOptions = { requireGain: true },
-): GateDecision => {
-  const compared = { attempt: candidate.attempt, sourceFingerprint: candidate.sourceFingerprint };
-  const blocked = (
-    reason: string,
-    regressed: SplitCounts = NO_COUNTS,
-    gained: SplitCounts = NO_COUNTS,
-  ): GateDecision => ({
-    candidate: compared,
-    decision: 'blocked',
-    gained,
-    reason,
-    regressed,
-  });
-  if (options.hardFailure) {
-    return blocked(`Deterministic check failed: ${options.hardFailure}`);
-  }
-  if (candidate.matrixFingerprint !== baseline.matrixFingerprint) {
-    return blocked(
-      'The frozen query set changed since the baseline; record a new baseline only after a query-set ratchet check passes.',
-    );
-  }
-  if (candidate.sourceFingerprint === baseline.sourceFingerprint && options.requireGain) {
-    return blocked('The candidate source is identical to the baseline source.');
-  }
-  const { gains, regressions } = queryDifferencesOf(baseline, candidate);
-  const regressed = countBySplit(regressions);
-  const gained = countBySplit(gains);
-  if (regressions.length > 0) {
-    return blocked(
-      `Regressed ${regressions.length} previously passing queries (${describeCounts(regressed)}).`,
-      regressed,
-      gained,
-    );
-  }
-  if (options.requireGain && gains.length === 0) {
-    return blocked(
-      baseline.measurement.perQuery.every(({ passed }) => passed)
-        ? 'No headroom: the baseline passes every query on every run; append harder queries and record a new baseline.'
-        : 'No query newly passes on every run.',
-    );
-  }
-  return {
-    candidate: compared,
-    decision: 'accepted',
-    gained,
-    reason: `Gained ${gains.length} queries (${describeCounts(gained)}) with no regressions.`,
-    regressed,
   };
 };
 
@@ -620,15 +589,14 @@ const rateFor = (hits: number, runs: number): number => (runs === 0 ? 0 : hits /
 
 export const readBaselineSnapshot = async (
   fileSystem: Pick<FileSystem, 'readFile'>,
-  ledgerRoot: string,
+  snapshotRoot: string,
   baseline: LedgerEntry,
 ): Promise<string> => {
-  const path = snapshotPathFor(ledgerRoot, baseline.id);
   try {
-    return await fileSystem.readFile(path, 'utf8');
-  } catch {
+    return await readSnapshot(fileSystem, snapshotRoot, baseline.sourceFingerprint, sha256Hex);
+  } catch (error) {
     throw new MeasurementError(
-      `The baseline snapshot is missing, so the edit size cannot be measured: ${path}`,
+      `The baseline snapshot is missing, so the edit size cannot be measured: ${errorMessage(error)}`,
     );
   }
 };
@@ -818,50 +786,6 @@ export const measureTriggerBehavior = async (
   return { measurement: measurementFromRecords(querySet, records), status: 'measured' };
 };
 
-export const readLedger = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  path: string,
-): Promise<readonly LedgerEntry[]> => {
-  let content: string;
-  try {
-    content = await fileSystem.readFile(path, 'utf8');
-  } catch {
-    return [];
-  }
-  return content
-    .split('\n')
-    .map((line, lineNumber) => ({ line: line.trim(), lineNumber: lineNumber + 1 }))
-    .filter(({ line }) => line.length > 0)
-    .map(({ line, lineNumber }) => {
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(line);
-      } catch {
-        throw new LedgerError(`${path}:${lineNumber} is not valid JSON.`);
-      }
-      if (!isRecord(parsed) || typeof parsed.id !== 'string' || !parsed.id.trim()) {
-        throw new LedgerError(`${path}:${lineNumber} is not a ledger entry with an id.`);
-      }
-      return parsed as unknown as LedgerEntry;
-    });
-};
-
-export const appendLedgerEntry = async (
-  fileSystem: FileSystem,
-  path: string,
-  input: LedgerEntryInput,
-): Promise<LedgerEntry> => {
-  const entries = await readLedger(fileSystem, path);
-  const entry: LedgerEntry = {
-    ...input,
-    id: `${input.measurement.skillName}-${input.status}-${entries.length + 1}`,
-  };
-  const existing = await readText(fileSystem, path).catch(() => '');
-  const separator = existing.length === 0 || existing.endsWith('\n') ? '' : '\n';
-  await writeText(fileSystem, path, `${existing}${separator}${JSON.stringify(entry)}\n`);
-  return entry;
-};
-
 const scanStringChar = (scanner: StringScanner, character: string): void => {
   if (scanner.escaped) {
     scanner.escaped = false;
@@ -930,9 +854,6 @@ export const selectWinningAttempt = (
       || left.attempt - right.attempt,
   )[0];
 };
-
-export const snapshotPathFor = (ledgerRoot: string, entryId: string): string =>
-  join(ledgerRoot, `${entryId}.snapshot.md`);
 
 const splitFrom = (entry: Record<string, unknown>, id: string, sourcePath: string): QuerySplit => {
   const split = entry.split;

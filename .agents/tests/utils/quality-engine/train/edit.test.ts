@@ -7,6 +7,7 @@ import type { MatrixCase } from '../../../../utils/quality-engine/matrix.js';
 import * as realMatrix from '../../../../utils/quality-engine/matrix.js';
 import * as realPacket from '../../../../utils/quality-engine/packet.js';
 import * as realProvider from '../../../../utils/quality-engine/provider.js';
+import { sha256Hex } from '../../../../utils/quality-engine/seal.js';
 import * as realTrainErrors from '../../../../utils/quality-engine/train/errors.js';
 import type {
   LedgerEntry,
@@ -30,7 +31,7 @@ const {
   rejectedEditFor,
 } = await import('../../../../utils/quality-engine/train/index.js');
 const { changeSummaryOf, DEFAULT_EDIT_CAPS, editCapViolation, editSizeOf } = await import(
-  '../../../../utils/quality-engine/train/edit.js'
+  '../../../../utils/quality-engine/edit-policy.js'
 );
 
 const matrixCase = (
@@ -77,6 +78,7 @@ const entryFromMeasurement = (
   id: `demo-contract-${status}-${attempt}`,
   matrixFingerprint: 'contract-matrix',
   measurement,
+  selfSha256: 'seal',
   sourceFingerprint: `source-${attempt}`,
   status,
   timestamp: '2026-10-31T00:00:00.000Z',
@@ -114,7 +116,7 @@ test('measures a description-only edit by trimmed common prefix and suffix', () 
 
 test('enforces the description percent, body line, and one-edit caps', () => {
   const caps = DEFAULT_EDIT_CAPS;
-  expect(caps).toEqual({ maxBodyLines: 40, maxDescriptionPercent: 25 });
+  expect(caps).toEqual({ maxBodyLines: 40, maxDescriptionPercent: 25, singleEdit: true });
   const size = { bodyLines: 0, descriptionBaselineChars: 100, descriptionChars: 25 };
   expect(editCapViolation(size)).toBeUndefined();
   expect(editCapViolation({ ...size, descriptionChars: 26 })).toContain('cap is 25');
@@ -132,18 +134,28 @@ test('enforces the description percent, body line, and one-edit caps', () => {
   expect(changeSummaryOf(size)).toBe('description 25 of 100 characters, body 0 lines');
 });
 
+test('a policy with no caps and no single-edit rule accepts every edit size', () => {
+  const huge = { bodyLines: 500, descriptionBaselineChars: 10, descriptionChars: 400 };
+  expect(editCapViolation(huge, { singleEdit: false })).toBeUndefined();
+  expect(editCapViolation(huge, {})).toContain('one edit');
+  expect(editCapViolation({ ...huge, bodyLines: 0 }, { singleEdit: false })).toBeUndefined();
+});
+
 test('reads the baseline snapshot or names its missing path', async () => {
   const baseline = entryFromMeasurement(
     'baseline',
     1,
     measurementFromMatrix('demo-contract', contractCases, 'edit cap HIDDEN-CHALLENGE-TEXT'),
   );
-  const root = '/ledger';
-  const fileSystem = readFileSystemFor({ [`${root}/${baseline.id}.snapshot.md`]: 'snapshot text' });
-  expect(await readBaselineSnapshot(fileSystem, root, baseline)).toBe('snapshot text');
-  await expect(readBaselineSnapshot(readFileSystemFor({}), root, baseline)).rejects.toThrow(
-    `${root}/${baseline.id}.snapshot.md`,
-  );
+  const root = '/snapshots';
+  const stored = { ...baseline, sourceFingerprint: sha256Hex('snapshot text') };
+  const path = `${root}/${stored.sourceFingerprint}.snapshot.md`;
+  const fileSystem = readFileSystemFor({ [path]: 'snapshot text' });
+  expect(await readBaselineSnapshot(fileSystem, root, stored)).toBe('snapshot text');
+  await expect(readBaselineSnapshot(readFileSystemFor({}), root, stored)).rejects.toThrow(path);
+  await expect(
+    readBaselineSnapshot(readFileSystemFor({ [path]: 'edited' }), root, stored),
+  ).rejects.toThrow('does not match its hash');
 });
 
 test('maps matrix assertions to per-query records split by visibility', () => {

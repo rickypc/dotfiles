@@ -11,7 +11,7 @@
 import { join } from 'node:path';
 
 import { type FileSystem, readText, writeText } from '../../filesystem.js';
-import { fingerprint } from '../packet.js';
+import { sha256Hex } from '../seal.js';
 
 export const CHANNEL_IDS = ['compress', 'deslop', 'matrix'] as const;
 
@@ -96,7 +96,7 @@ export const readChannelSpec = async (
   return {
     channel,
     path,
-    sha256: fingerprint(text),
+    sha256: sha256Hex(text),
     specVersion: specVersionOf(text, channel),
     text,
   };

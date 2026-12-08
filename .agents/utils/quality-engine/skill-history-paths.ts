@@ -1,5 +1,3 @@
-export type Fingerprint = (value: object | string) => string;
-
 export type JoinPath = (...parts: readonly string[]) => string;
 
 export interface SkillHistoryPathInput {
@@ -7,46 +5,12 @@ export interface SkillHistoryPathInput {
   readonly overrideRoot?: string;
   readonly ownerRoot?: string;
   readonly skillName: string;
-  readonly temporarySnapshotRoot: string;
 }
 
-export interface SkillHistoryPaths {
-  readonly ledgerPath: string;
-  readonly snapshotRoot: string;
-}
-
-export interface TemporarySnapshotRootInput {
-  readonly ownerRoot: string;
-  readonly repositoryRoot: string;
-  readonly skillName: string;
-  readonly temporaryDirectory: string;
-}
-
-export const skillHistoryPathsFor = (
-  input: SkillHistoryPathInput,
-  joinPath: JoinPath,
-): SkillHistoryPaths => {
+/** Where a skill's training ledger lives; snapshots are not here, they live in the snapshot store. */
+export const skillLedgerPathFor = (input: SkillHistoryPathInput, joinPath: JoinPath): string => {
   if (input.overrideRoot === undefined && input.ownerRoot !== undefined) {
-    return {
-      ledgerPath: joinPath(input.ownerRoot, 'ledger.jsonl'),
-      snapshotRoot: input.temporarySnapshotRoot,
-    };
+    return joinPath(input.ownerRoot, 'ledger.jsonl');
   }
-  const ledgerRoot = input.overrideRoot ?? input.legacyRoot;
-  return {
-    ledgerPath: joinPath(ledgerRoot, `${input.skillName}.json`),
-    snapshotRoot: input.temporarySnapshotRoot,
-  };
+  return joinPath(input.overrideRoot ?? input.legacyRoot, `${input.skillName}.json`);
 };
-
-export const temporarySnapshotRootFor = (
-  input: TemporarySnapshotRootInput,
-  joinPath: JoinPath,
-  fingerprint: Fingerprint,
-): string =>
-  joinPath(
-    input.temporaryDirectory,
-    'agents-evaluation-snapshots',
-    fingerprint(input.repositoryRoot).slice(0, 24),
-    fingerprint({ ownerRoot: input.ownerRoot, skillName: input.skillName }).slice(0, 24),
-  );

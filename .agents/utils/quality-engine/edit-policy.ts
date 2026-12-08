@@ -1,8 +1,16 @@
 import matter from 'gray-matter';
 
+/**
+ * The edit policy of the quality engine: how large one rewrite may be.
+ *
+ * A cap that is absent is unbounded, and `singleEdit` defaults to on, so training keeps its
+ * description-or-body rule while a pipeline that rewrites freely, such as a lane edit, names a
+ * policy with no caps and `singleEdit: false` and every size is accepted.
+ */
 export interface EditCaps {
-  readonly maxBodyLines: number;
-  readonly maxDescriptionPercent: number;
+  readonly maxBodyLines?: number;
+  readonly maxDescriptionPercent?: number;
+  readonly singleEdit?: boolean;
 }
 
 export interface EditSize {
@@ -11,7 +19,11 @@ export interface EditSize {
   readonly descriptionChars: number;
 }
 
-export const DEFAULT_EDIT_CAPS: EditCaps = { maxBodyLines: 40, maxDescriptionPercent: 25 };
+export const DEFAULT_EDIT_CAPS: EditCaps = {
+  maxBodyLines: 40,
+  maxDescriptionPercent: 25,
+  singleEdit: true,
+};
 
 const changedCharsOf = (before: string, after: string): number => {
   const shared = Math.min(before.length, after.length);
@@ -41,17 +53,19 @@ export const editCapViolation = (
   size: EditSize,
   caps: EditCaps = DEFAULT_EDIT_CAPS,
 ): string | undefined => {
-  if (size.descriptionChars > 0 && size.bodyLines > 0) {
+  if (caps.singleEdit !== false && size.descriptionChars > 0 && size.bodyLines > 0) {
     return `An attempt makes one edit: change the description or the body, not both (${changeSummaryOf(size)}).`;
   }
-  const allowedChars = Math.floor(
-    (size.descriptionBaselineChars * caps.maxDescriptionPercent) / 100,
-  );
+  const { maxBodyLines, maxDescriptionPercent } = caps;
+  const allowedChars =
+    maxDescriptionPercent === undefined
+      ? Number.POSITIVE_INFINITY
+      : Math.floor((size.descriptionBaselineChars * maxDescriptionPercent) / 100);
   if (size.descriptionChars > allowedChars) {
-    return `The description edit changes ${size.descriptionChars} characters; the cap is ${allowedChars} (${caps.maxDescriptionPercent} percent of ${size.descriptionBaselineChars}).`;
+    return `The description edit changes ${size.descriptionChars} characters; the cap is ${allowedChars} (${maxDescriptionPercent} percent of ${size.descriptionBaselineChars}).`;
   }
-  return size.bodyLines > caps.maxBodyLines
-    ? `The body edit changes ${size.bodyLines} lines; the cap is ${caps.maxBodyLines}.`
+  return maxBodyLines !== undefined && size.bodyLines > maxBodyLines
+    ? `The body edit changes ${size.bodyLines} lines; the cap is ${maxBodyLines}.`
     : undefined;
 };
 

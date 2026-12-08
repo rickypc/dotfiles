@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'bun:test';
 
 import { run } from '../../../../../scripts/loom/skill-manager/index.js';
-import { fingerprint } from '../../../../../utils/quality-engine/packet.js';
+import { sealRecord, sha256Hex } from '../../../../../utils/quality-engine/seal.js';
 
 const skillSource = (): string =>
   '---\nname: skill-manager\ndescription: Manage skills.\n---\n\n# Skill Manager\n\ncontract\n';
@@ -146,9 +146,9 @@ const createWorld = () => {
       ],
     },
     fingerprints: {
-      activationQueriesSha256: fingerprint(triggerSource),
-      casesSha256: fingerprint(cases),
-      sourceRubricSha256: fingerprint(rubricSource),
+      activationQueriesSha256: sha256Hex(triggerSource),
+      casesSha256: sha256Hex(cases),
+      sourceRubricSha256: sha256Hex(rubricSource),
     },
     manifestVersion: 1,
     ownerId: 'skill:skill-manager',
@@ -157,8 +157,8 @@ const createWorld = () => {
     sharedRubric: 'evals/rubric.md',
     sourceRubric: rubricPath,
     sources: [
-      { sha256: fingerprint(sourceText), sourcePath: 'skills/skill-manager/SKILL.md' },
-      { sha256: fingerprint(rubricSource), sourcePath: rubricPath },
+      { sha256: sha256Hex(sourceText), sourcePath: 'skills/skill-manager/SKILL.md' },
+      { sha256: sha256Hex(rubricSource), sourcePath: rubricPath },
     ],
   };
   const files = new Map<string, string>([
@@ -259,17 +259,27 @@ test('scopes interleaved contract and activation history in the owner ledger', a
   expect(contract.ledger).toMatchObject({ entries: 2, path: ownerLedger });
 
   const lines = String(world.files.get(ownerLedger)).trim().split('\n');
-  const entry = JSON.parse(lines[1] ?? '') as Record<string, unknown>;
+  const { selfSha256: _seal, ...entryFields } = JSON.parse(lines[1] ?? '') as Record<
+    string,
+    unknown
+  >;
   world.files.set(
     ownerLedger,
-    `${lines.join('\n')}\n${JSON.stringify({
-      ...entry,
-      attempt: 3,
-      id: 'skill-manager-contract-attempt-3',
-      sourceFingerprint: fingerprint(skillSource().replace('\ncontract\n', '\ncontract revised\n')),
-      status: 'attempt',
-      timestamp: '2026-11-14T00:00:00.000Z',
-    })}\n`,
+    `${lines.join('\n')}\n${JSON.stringify(
+      sealRecord(
+        {
+          ...entryFields,
+          attempt: 3,
+          id: 'skill-manager-contract-attempt-3',
+          sourceFingerprint: sha256Hex(
+            skillSource().replace('\ncontract\n', '\ncontract revised\n'),
+          ),
+          status: 'attempt',
+          timestamp: '2026-11-14T00:00:00.000Z',
+        },
+        sha256Hex,
+      ),
+    )}\n`,
   );
 
   const contractSelection = await execute<{

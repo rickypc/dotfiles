@@ -2,7 +2,8 @@ import type { EvaluationCase } from '../../../utils/quality-engine/evaluation-ca
 import { parseEvaluationCasesJsonl } from '../../../utils/quality-engine/evaluation-cases.js';
 import type { MatrixCase } from '../../../utils/quality-engine/matrix.js';
 import { matrixRatchetViolations } from '../../../utils/quality-engine/matrix.js';
-import { fingerprint } from '../../../utils/quality-engine/packet.js';
+import { sealedFields, sha256Hex } from '../../../utils/quality-engine/seal.js';
+import { hasExactKeys, isRecord } from '../../../utils/quality-engine/shared.js';
 import {
   parseTriggerQuerySet,
   queryRatchetViolations,
@@ -29,12 +30,6 @@ interface RatchetResult {
 type Read = (path: string) => Promise<string | Buffer>;
 
 type Write = (message: string) => void;
-
-const hasExactKeys = (value: Record<string, unknown>, keys: readonly string[]): boolean =>
-  Object.keys(value).sort().join(',') === [...keys].sort().join(',');
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const evaluationCasesFor = (content: string): EvaluationCase[] => {
   const versionedContent = content
@@ -177,6 +172,29 @@ const ratchetPathsFor = (args: readonly string[], usage: () => string): RatchetP
   };
 };
 
+const recordViolationsFor = (
+  previous: readonly EvaluationCase[],
+  next: readonly EvaluationCase[],
+  retirements: readonly CaseRetirement[],
+): string[] => {
+  const nextById = new Map(next.map((item) => [item.id, item]));
+  const retiredIds = new Set(retirements.map(({ caseId }) => caseId));
+  return previous.flatMap((before) => {
+    const after = nextById.get(before.id);
+    if (!after) {
+      return retiredIds.has(before.id)
+        ? []
+        : [`Case ${before.id} was removed without an owner-local retirement record.`];
+    }
+    if (before.kind !== after.kind) {
+      return [`Case ${before.id} changed kind.`];
+    }
+    return before.kind === 'behavior' && sealedFields(before) !== sealedFields(after)
+      ? [`Behavior case ${before.id} changed its frozen record.`]
+      : [];
+  });
+};
+
 const retirementViolationsFor = (
   previous: readonly EvaluationCase[],
   next: readonly EvaluationCase[],
@@ -191,6 +209,16 @@ const retirementViolationsFor = (
     return nextIds.has(caseId) ? [`Retirement ${caseId} is stale because the case remains.`] : [];
   });
 };
+
+const evaluationCaseViolationsFor = (
+  previous: readonly EvaluationCase[],
+  next: readonly EvaluationCase[],
+  retirements: readonly CaseRetirement[],
+): string[] => [
+  ...retirementViolationsFor(previous, next, retirements),
+  ...recordViolationsFor(previous, next, retirements),
+  ...contractViolationsFor(previous, next, retirements),
+];
 
 export const runSkillManagerEvaluation = async (
   args: readonly string[],
@@ -216,57 +244,11 @@ export const runSkillManagerEvaluation = async (
   const receipt = evaluateSkillMatrix(
     parseMatrixJsonl(String(matrixContent)),
     { delegatedChecks: {}, ownedFiles: new Set(), text: sourceText },
-    fingerprint(sourceText),
+    sha256Hex(sourceText),
     selectedPhase,
   );
   write(JSON.stringify(receipt, null, 2));
 };
-
-const stableJsonFor = (value: unknown): string => {
-  if (Array.isArray(value)) {
-    return `[${value.map(stableJsonFor).join(',')}]`;
-  }
-  if (isRecord(value)) {
-    return `{${Object.entries(value)
-      .sort(([left], [right]) => left.localeCompare(right, 'en'))
-      .map(([key, item]) => `${JSON.stringify(key)}:${stableJsonFor(item)}`)
-      .join(',')}}`;
-  }
-  return JSON.stringify(value) ?? 'undefined';
-};
-
-const recordViolationsFor = (
-  previous: readonly EvaluationCase[],
-  next: readonly EvaluationCase[],
-  retirements: readonly CaseRetirement[],
-): string[] => {
-  const nextById = new Map(next.map((item) => [item.id, item]));
-  const retiredIds = new Set(retirements.map(({ caseId }) => caseId));
-  return previous.flatMap((before) => {
-    const after = nextById.get(before.id);
-    if (!after) {
-      return retiredIds.has(before.id)
-        ? []
-        : [`Case ${before.id} was removed without an owner-local retirement record.`];
-    }
-    if (before.kind !== after.kind) {
-      return [`Case ${before.id} changed kind.`];
-    }
-    return before.kind === 'behavior' && stableJsonFor(before) !== stableJsonFor(after)
-      ? [`Behavior case ${before.id} changed its frozen record.`]
-      : [];
-  });
-};
-
-const evaluationCaseViolationsFor = (
-  previous: readonly EvaluationCase[],
-  next: readonly EvaluationCase[],
-  retirements: readonly CaseRetirement[],
-): string[] => [
-  ...retirementViolationsFor(previous, next, retirements),
-  ...recordViolationsFor(previous, next, retirements),
-  ...contractViolationsFor(previous, next, retirements),
-];
 
 const versionedCasesResultFor = (
   previousContent: string,

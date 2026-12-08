@@ -7,7 +7,8 @@ import type {
   ChannelId,
   ChannelManifest,
 } from '../../../../utils/quality-engine/channels/spec-loader.js';
-import * as realPacket from '../../../../utils/quality-engine/packet.js';
+import * as realSeal from '../../../../utils/quality-engine/seal.js';
+import { sha256Hex } from '../../../../utils/quality-engine/seal.js';
 
 interface MemoryFileSystemHarness {
   readonly directories: readonly string[];
@@ -21,7 +22,7 @@ const repoRoot = `${import.meta.dir}/../../../..`;
 
 mock.module('node:path', () => realPath);
 mock.module(`${repoRoot}/utils/filesystem.js`, () => realFilesystem);
-mock.module(`${repoRoot}/utils/quality-engine/packet.js`, () => realPacket);
+mock.module(`${repoRoot}/utils/quality-engine/seal.js`, () => realSeal);
 
 const {
   CHANNEL_DIRECTORY,
@@ -50,17 +51,17 @@ const manifestFor = (overrides: Partial<ChannelManifest> = {}): ChannelManifest 
   channels: {
     compress: {
       path: relativeTemplatePathFor('compress'),
-      sha256: realPacket.fingerprint(templateTexts.compress),
+      sha256: sha256Hex(templateTexts.compress),
       specVersion: 'v4',
     },
     deslop: {
       path: relativeTemplatePathFor('deslop'),
-      sha256: realPacket.fingerprint(templateTexts.deslop),
+      sha256: sha256Hex(templateTexts.deslop),
       specVersion: 'v1',
     },
     matrix: {
       path: relativeTemplatePathFor('matrix'),
-      sha256: realPacket.fingerprint(templateTexts.matrix),
+      sha256: sha256Hex(templateTexts.matrix),
       specVersion: 'matrix',
     },
   },
@@ -190,7 +191,7 @@ describe('readChannelSpec', () => {
     expect(await readChannelSpec(fileSystem, agentsRoot, 'compress')).toEqual({
       channel: 'compress',
       path: templatePathFor(agentsRoot, 'compress'),
-      sha256: realPacket.fingerprint(templateTexts.compress),
+      sha256: sha256Hex(templateTexts.compress),
       specVersion: 'v4',
       text: templateTexts.compress,
     });
@@ -284,7 +285,7 @@ describe('channelManifestDrift', () => {
     });
 
     expect(await channelManifestDrift(fileSystem, agentsRoot)).toEqual([
-      `deslop manifest sha256 stale-hash does not match the template ${realPacket.fingerprint(
+      `deslop manifest sha256 stale-hash does not match the template ${sha256Hex(
         templateTexts.deslop,
       )}; run templates hash.`,
     ]);

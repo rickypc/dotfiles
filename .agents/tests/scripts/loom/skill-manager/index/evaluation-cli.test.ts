@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'bun:test';
 
-import { run, usage } from '../../../../../scripts/loom/skill-manager/index.js';
+import { run } from '../../../../../scripts/loom/skill-manager/index.js';
+import { usage } from '../../../../../scripts/loom/skill-manager/usage.js';
 
 test('evaluates a matrix in one deterministic script phase', async () => {
   const matrix = [

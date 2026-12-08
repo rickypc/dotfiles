@@ -1,12 +1,13 @@
 import { expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
 import * as realRun from '../../../../utils/quality-engine/behavior/run.js';
+import { sealRow } from '../../../../utils/quality-engine/ledger.js';
 
 // Real implementations are registered so no divergent double leaks into other same-process files.
 mock.module('node:crypto', () => realCrypto);
 mock.module('./behavior-run.js', () => realRun);
 
-const { parseCapture, parseSealLines, renderSealLine, sealCase, unsealedCases } = await import(
+const { parseCapture, parseSealLines, sealCase, sealedLineFor, unsealedCases } = await import(
   '../../../../utils/quality-engine/behavior/seal.js'
 );
 
@@ -87,11 +88,17 @@ test('seal lines round trip and the latest bound seal decides a case', () => {
     transcriptSha256: 't',
   });
   const text = [line('a', true), line('a', false), line('b', true), line('c', true, 'z')]
-    .map(renderSealLine)
+    .map((entry) => `${JSON.stringify(sealedLineFor(entry, sha))}\n`)
     .join('');
-  const lines = parseSealLines(`${text}\n`);
+  const aggregate = `${JSON.stringify(sealRow('aggregate-demo', { schemaVersion: 3 }, sha))}\n`;
+  const lines = parseSealLines(`${text}${aggregate}`, sha);
   expect(lines).toHaveLength(4);
+  expect(lines.map(({ id }) => id).every((id) => /^seal-[a-z]-[0-9a-f]{12}$/u.test(id))).toBe(true);
   expect(unsealedCases(lines, ['a', 'b', 'c', 'd'], DOC)).toEqual(['a', 'c', 'd']);
-  expect(() => parseSealLines('{"schema":2}')).toThrow('malformed');
-  expect(() => parseSealLines('[]')).toThrow('malformed');
+  expect(() => parseSealLines(text.replace('"passed":true', '"passed":false'), sha)).toThrow(
+    'not sealed',
+  );
+  expect(() => parseSealLines('{"schema":1}', sha)).toThrow('not a ledger entry');
+  const noCase = JSON.stringify(sealRow('seal-x', { schema: 1 }, sha));
+  expect(() => parseSealLines(noCase, sha)).toThrow('malformed');
 });

@@ -82,10 +82,12 @@ const createHash = mock((algorithm: string) => {
 });
 
 const readFile = mock(async (_path: string, _encoding: string) => '');
+const appendFile = mock(async (_path: string, _content: string, _encoding: string) => undefined);
+const mkdir = mock(async (_path: string, _options: { recursive: boolean }) => undefined);
 const resolvePath = mock(realPath.resolve);
 const fileURLToPath = mock(realUrl.fileURLToPath);
 mock.module('node:crypto', () => ({ ...realCrypto, createHash }));
-mock.module('node:fs/promises', () => ({ ...realFsPromises, readFile }));
+mock.module('node:fs/promises', () => ({ ...realFsPromises, appendFile, mkdir, readFile }));
 mock.module('node:path', () => ({ ...realPath, resolve: resolvePath }));
 mock.module('node:url', () => ({ ...realUrl, fileURLToPath }));
 
@@ -502,6 +504,45 @@ test('CLI aggregates the manifest-required run count and links each case to its 
   );
 });
 
+test('CLI keeps the aggregate as one sealed ledger row and leaves stdout unchanged', async () => {
+  const sealsPath = `${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/behavior-seals.jsonl`;
+  const files = new Map<string, string>([
+    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
+    [BEHAVIOR_RUN_ROOT_MANIFEST_PATH, rootManifestText],
+    [
+      '/run-receipts.jsonl',
+      `${[1, 2, 3].map((index) => JSON.stringify(aggregateReceiptForRun(index))).join('\n')}\n`,
+    ],
+  ]);
+  const outputs: string[] = [];
+  const appended: string[] = [];
+  const dependencies = {
+    appendText: async (path: string, content: string) => {
+      appended.push(path);
+      files.set(path, `${files.get(path) ?? ''}${content}`);
+    },
+    readText: async (path: string) => {
+      const text = files.get(path);
+      if (text === undefined) {
+        throw new Error('ENOENT');
+      }
+      return text;
+    },
+    write: (message: string) => outputs.push(message),
+  };
+  const args = ['aggregate', 'root', 'train', '/run-receipts.jsonl'];
+  await runBehaviorRunCli(args, dependencies);
+  await runBehaviorRunCli(args, dependencies);
+  const rows = (files.get(sealsPath) ?? '').trim().split('\n');
+  expect(appended).toEqual([sealsPath]);
+  expect(rows).toHaveLength(1);
+  const row = JSON.parse(rows[0] ?? '') as Record<string, unknown>;
+  expect(row.id).toMatch(/^aggregate-root-[0-9a-f]{12}$/u);
+  const { id: _id, selfSha256: _seal, ...fields } = row;
+  expect(JSON.parse(outputs[0] ?? '')).toEqual(fields);
+  expect(outputs[1]).toBe(outputs[0]);
+});
+
 test('CLI requires one manifest-owned behavior case matrix for aggregation', async () => {
   const files = new Map<string, string>([
     [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
@@ -784,4 +825,35 @@ test('CLI main uses the filesystem and reports usage through the help route', as
   );
   expect(code).toBe(0);
   expect(JSON.parse(out[0] ?? '')).toMatchObject({ role: 'target', task: evaluationCase.task });
+});
+
+test('CLI main keeps an aggregate beside the owner cases through the filesystem', async () => {
+  const sealsPath = `${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/behavior-seals.jsonl`;
+  const files = new Map<string, string>([
+    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
+    [BEHAVIOR_RUN_ROOT_MANIFEST_PATH, rootManifestText],
+    [
+      '/run-receipts.jsonl',
+      `${[1, 2, 3].map((index) => JSON.stringify(aggregateReceiptForRun(index))).join('\n')}\n`,
+    ],
+  ]);
+  readFile.mockImplementation(async (path: string) => {
+    const text = files.get(path);
+    if (text === undefined) {
+      throw new Error('ENOENT');
+    }
+    return text;
+  });
+  appendFile.mockClear();
+  mkdir.mockClear();
+  const code = await runCommand(
+    command,
+    ['aggregate', 'root', 'train', '/run-receipts.jsonl', '--format', 'text'],
+    makeContext([]),
+  );
+  expect(code).toBe(0);
+  expect(mkdir).toHaveBeenCalledWith(realPath.dirname(sealsPath), { recursive: true });
+  expect(appendFile).toHaveBeenCalledTimes(1);
+  expect(appendFile.mock.calls[0]?.[0]).toBe(sealsPath);
+  expect(appendFile.mock.calls[0]?.[1]).toContain('"id":"aggregate-root-');
 });

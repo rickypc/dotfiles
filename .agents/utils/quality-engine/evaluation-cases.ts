@@ -1,37 +1,12 @@
-export const EVALUATION_CASE_SCHEMA_VERSION = 2;
-
-export const behaviorRubricAxes = [
-  'schema-diff-integrity',
-  'negative-constraint-adherence',
-  'step-sequence-compliance',
-  'scope-discipline',
-] as const;
-
-export const contractCaseRequiredFields = [
-  'kind',
-  'id',
-  'visibility',
-  'scenario',
-  'assertions',
-  'failureMode',
-  'repairBoundary',
-  'independentVerifier',
-] as const;
-
-export const behaviorCaseRequiredFields = [
-  'kind',
-  'id',
-  'split',
-  'taskFamily',
-  'task',
-  'fixture',
-  'expectedOutcomes',
-  'forbiddenOutcomes',
-  'hardAssertions',
-  'rubricAxes',
-  'failureMode',
-  'repairBoundary',
-] as const;
+import {
+  type AssertionKind,
+  assertionKinds,
+  type CaseVisibility,
+  type MatrixAssertion,
+  type MatrixCase,
+  type MatrixVerifierId,
+} from './matrix.js';
+import { hasExactKeys } from './shared.js';
 
 export interface AxisRubricRule {
   readonly evidence: string;
@@ -98,8 +73,6 @@ export interface BehaviorScoreBinding {
 
 export type BehaviorSplit = 'train' | 'validation' | 'challenge';
 
-export type CaseVisibility = 'candidate' | 'challenge';
-
 export interface ContractEvaluationCase extends LegacyContractCase {
   readonly kind: 'contract';
 }
@@ -122,43 +95,56 @@ export interface EvaluationRubric {
   readonly verifierIds: readonly MatrixVerifierId[];
 }
 
+export type EvidenceName = 'diff' | 'output' | 'toolTrace';
+
 export interface HardAssertionResult {
   readonly assertionId: string;
   readonly evidence: string;
   readonly status: 'failed' | 'passed';
 }
 
-export interface LegacyContractCase {
-  readonly assertions: readonly MatrixAssertion[];
-  readonly failureMode: string;
-  readonly id: string;
-  readonly independentVerifier: MatrixVerifierId;
-  readonly repairBoundary: string;
-  readonly scenario: string;
-  readonly visibility: CaseVisibility;
-}
+// A contract case is the matrix case; its types live in matrix.ts and are re-exported under the
+// names this module's importers already use.
+export type LegacyContractCase = MatrixCase;
 
-export interface MatrixAssertion {
-  readonly expected: string;
-  readonly kind: MatrixAssertionKind;
-}
+export type MatrixAssertionKind = AssertionKind;
 
-export type MatrixAssertionKind =
-  | 'delegated-gate'
-  | 'forbidden-text'
-  | 'frontmatter'
-  | 'owned-file'
-  | 'required-text';
+export const EVALUATION_CASE_SCHEMA_VERSION = 2;
 
-export type MatrixVerifierId = 'matrix-shape' | 'source-structure';
+export const behaviorRubricAxes = [
+  'schema-diff-integrity',
+  'negative-constraint-adherence',
+  'step-sequence-compliance',
+  'scope-discipline',
+] as const;
 
-const assertionKinds = new Set<MatrixAssertionKind>([
-  'delegated-gate',
-  'forbidden-text',
-  'frontmatter',
-  'owned-file',
-  'required-text',
-]);
+export const contractCaseRequiredFields = [
+  'kind',
+  'id',
+  'visibility',
+  'scenario',
+  'assertions',
+  'failureMode',
+  'repairBoundary',
+  'independentVerifier',
+] as const;
+
+export const behaviorCaseRequiredFields = [
+  'kind',
+  'id',
+  'split',
+  'taskFamily',
+  'task',
+  'fixture',
+  'expectedOutcomes',
+  'forbiddenOutcomes',
+  'hardAssertions',
+  'rubricAxes',
+  'failureMode',
+  'repairBoundary',
+] as const;
+
+export type { CaseVisibility, MatrixAssertion, MatrixVerifierId };
 
 const verifierIds = new Set<MatrixVerifierId>(['matrix-shape', 'source-structure']);
 
@@ -219,16 +205,17 @@ const caseFieldsFor = (value: unknown): EvaluationRubric['requiredCaseFields'] =
 const behaviorSplits = new Set<BehaviorSplit>(['challenge', 'train', 'validation']);
 const visibilities = new Set<CaseVisibility>(['candidate', 'challenge']);
 const axisNames = new Set<string>(behaviorRubricAxes);
+
+/** Which captured evidence a hard assertion kind reads; the one place that decides it. */
+export const evidenceNameOf = (kind: string): EvidenceName =>
+  kind.startsWith('output-') ? 'output' : kind.startsWith('trace-') ? 'toolTrace' : 'diff';
+
 export const evaluateHardAssertions = (
   evaluationCase: BehaviorEvaluationCase,
   evidence: BehaviorEvidence,
 ): HardAssertionResult[] =>
   evaluationCase.hardAssertions.map(({ expected, id, kind }) => {
-    const evidenceKind = kind.startsWith('output-')
-      ? 'output'
-      : kind.startsWith('trace-')
-        ? 'toolTrace'
-        : 'diff';
+    const evidenceKind = evidenceNameOf(kind);
     const contains = evidence[evidenceKind].includes(expected);
     const shouldContain = kind.endsWith('contains');
     const passed = contains === shouldContain;
@@ -249,12 +236,6 @@ const hardAssertionResultsMatch = (
       expected && result.status === expected.status && result.evidence === expected.evidence,
     );
   });
-
-const hasExactKeys = (value: Record<string, unknown>, keys: readonly string[]): boolean => {
-  const actual = Object.keys(value).sort((left, right) => left.localeCompare(right, 'en'));
-  const expected = [...keys].sort((left, right) => left.localeCompare(right, 'en'));
-  return actual.length === expected.length && actual.every((key, index) => key === expected[index]);
-};
 
 const isBlank = (value: string): boolean => value.trim().length === 0;
 

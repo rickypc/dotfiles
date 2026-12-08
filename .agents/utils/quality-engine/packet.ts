@@ -21,9 +21,6 @@ export interface ActionPacket {
 
 export interface ActionPacketInput extends Omit<ActionPacket, 'packetFingerprint'> {}
 
-export const fingerprint = (value: object | string): string =>
-  sha256Hex(typeof value === 'string' ? value : JSON.stringify(value));
-
 export const createActionPacket = (input: ActionPacketInput): ActionPacket => {
   if (!input.intentId.trim() || !input.packetId.trim() || !input.nextPhase.trim()) {
     throw new Error('Action packet identity and next phase are required.');
@@ -38,7 +35,7 @@ export const createActionPacket = (input: ActionPacketInput): ActionPacket => {
     }
     ids.add(group.id);
   }
-  return { ...input, packetFingerprint: fingerprint(input) };
+  return { ...input, packetFingerprint: sha256Hex(JSON.stringify(input)) };
 };
 
 export const renderActionPacket = (packet: ActionPacket): string => JSON.stringify(packet, null, 2);

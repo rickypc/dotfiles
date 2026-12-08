@@ -18,6 +18,7 @@ import * as realAtoms from '../../../../utils/quality-engine/atom/index.js';
 import * as realSeal from '../../../../utils/quality-engine/behavior/seal.js';
 import * as realFrontier from '../../../../utils/quality-engine/candidate-frontier.js';
 import * as realController from '../../../../utils/quality-engine/controller.js';
+import { sealRow } from '../../../../utils/quality-engine/ledger.js';
 import * as realReflow from '../../../../utils/reflow/file.js';
 
 interface Harness {
@@ -624,16 +625,22 @@ const behavioralBatch = async (coverage: string | undefined) => {
 };
 
 const sealLine = (caseId: string, documentSha256: string, passed = true) =>
-  `${JSON.stringify({
-    assertions: [],
-    caseId,
-    documentSha256,
-    passed,
-    runId: 'r',
-    schema: 1,
-    sessionId: 's',
-    transcriptSha256: 't',
-  })}\n`;
+  `${JSON.stringify(
+    sealRow(
+      `seal-${caseId}`,
+      {
+        assertions: [],
+        caseId,
+        documentSha256,
+        passed,
+        runId: 'r',
+        schema: 1,
+        sessionId: 's',
+        transcriptSha256: 't',
+      },
+      sha,
+    ),
+  )}\n`;
 
 test('check blocks a candidate that touches a behavioral atom until its case is sealed', async () => {
   const unsealed = await behavioralBatch(COVERAGE);

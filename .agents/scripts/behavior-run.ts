@@ -1,6 +1,5 @@
-import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { appendFile, mkdir, readFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { CommandBody, CommandDeclaration } from '../utils/cli/declaration.js';
 import { runMain } from '../utils/cli/index.js';
@@ -28,8 +27,13 @@ import {
   type EvaluationCase,
   parseEvaluationCasesJsonl,
 } from '../utils/quality-engine/evaluation-cases.js';
+import { appendRowText, parseLedgerText, sealRow } from '../utils/quality-engine/ledger.js';
+import { sha256Hex } from '../utils/quality-engine/seal.js';
+import { isRecord } from '../utils/quality-engine/shared.js';
 
 export interface BehaviorRunCliDependencies {
+  // When present, an aggregate receipt is also kept as a sealed row beside the owner's cases.
+  readonly appendText?: (path: string, content: string) => Promise<void>;
   readonly readText: (path: string) => Promise<string>;
   readonly write: (message: string) => void;
 }
@@ -45,75 +49,6 @@ interface BehaviorRunManifestPolicy {
 export const BEHAVIOR_RUN_ROOT_MANIFEST_PATH = fileURLToPath(
   new URL('../evals/manifest.json', import.meta.url),
 );
-
-const behaviorCasesFrom = (content: string): readonly BehaviorEvaluationCase[] =>
-  parseEvaluationCasesJsonl(content).filter(
-    (item): item is BehaviorEvaluationCase => item.kind === 'behavior',
-  );
-
-const caseFor = (cases: readonly BehaviorEvaluationCase[], id: string): BehaviorEvaluationCase => {
-  const evaluationCase = cases.find((item) => item.id === id);
-  if (!evaluationCase) {
-    throw new Error(`No behavior case has id ${id}.`);
-  }
-  return evaluationCase;
-};
-
-const evaluationCasesFrom = (content: string): readonly EvaluationCase[] =>
-  parseEvaluationCasesJsonl(content);
-
-const isAbsoluteJsonlPath = (value: string | undefined): value is string =>
-  value?.startsWith('/') === true && value?.endsWith('.jsonl') === true;
-
-const isAbsoluteJsonPath = (value: string | undefined): value is string =>
-  value?.startsWith('/') === true && value?.endsWith('.json') === true;
-
-const isAbsoluteMarkdownPath = (value: string | undefined): value is string =>
-  value?.startsWith('/') === true && value?.endsWith('.md') === true;
-
-export const assertBehaviorRunArguments = (args: readonly string[]): void => {
-  const [command, casesPath, argument3, argument4] = args;
-  const commonValid = isAbsoluteJsonlPath(casesPath);
-  const valid =
-    (command === 'expected'
-      && commonValid
-      && isAbsoluteJsonPath(argument3)
-      && isAbsoluteJsonlPath(args[4])
-      && args.length === 5)
-    || (command === 'target'
-      && commonValid
-      && isAbsoluteMarkdownPath(argument3)
-      && typeof argument4 === 'string'
-      && isAbsoluteJsonPath(args[4])
-      && args.length === 5)
-    || (command === 'grader'
-      && commonValid
-      && isAbsoluteMarkdownPath(argument3)
-      && typeof argument4 === 'string'
-      && isAbsoluteJsonPath(args[4])
-      && isAbsoluteJsonPath(args[5])
-      && args.length === 6)
-    || (command === 'seal'
-      && commonValid
-      && isAbsoluteJsonPath(argument3)
-      && isAbsoluteJsonlPath(argument4)
-      && isAbsoluteJsonlPath(args[4])
-      && args.length === 5)
-    || (command === 'aggregate'
-      && typeof casesPath === 'string'
-      && casesPath.trim().length > 0
-      && (argument3 === 'train' || argument3 === 'validation' || argument3 === 'challenge')
-      && isAbsoluteJsonlPath(args[3])
-      && args.length === 4);
-  if (!valid) {
-    throw new UsageError(
-      `Invalid arguments for behavior-run ${command ?? ''}; run with --help for the argument grammar.`,
-    );
-  }
-};
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const assertManifestBinding = (value: unknown, policy: BehaviorRunManifestPolicy): void => {
   if (
@@ -133,6 +68,59 @@ const assertManifestBinding = (value: unknown, policy: BehaviorRunManifestPolicy
   ) {
     throw new Error(`Run metadata runIndex must be between 1 and ${policy.behaviorRunsPerCase}.`);
   }
+};
+
+const assertMatrixFingerprint = (
+  metadata: Pick<BehaviorRunMetadata, 'matrixFingerprint'>,
+  cases: readonly EvaluationCase[],
+): void => {
+  const expectedFingerprint = evaluationMatrixFingerprintFor(cases, sha256Hex);
+  if (!/^[a-f0-9]{64}$/u.test(expectedFingerprint)) {
+    throw new Error('Evaluation case matrix fingerprint must be a lowercase SHA-256 value.');
+  }
+  if (metadata.matrixFingerprint !== expectedFingerprint) {
+    throw new Error(
+      `Run metadata matrixFingerprint does not match the evaluation case matrix; expected ${expectedFingerprint}.`,
+    );
+  }
+};
+
+const behaviorCasesFrom = (content: string): readonly BehaviorEvaluationCase[] =>
+  parseEvaluationCasesJsonl(content).filter(
+    (item): item is BehaviorEvaluationCase => item.kind === 'behavior',
+  );
+
+const behaviorRunPolicyFromManifest = (content: string): BehaviorRunManifestPolicy => {
+  const manifest: unknown = JSON.parse(content);
+  if (!isRecord(manifest) || typeof manifest.evaluationId !== 'string' || !manifest.evaluationId) {
+    throw new Error('Root evaluation manifest must contain a nonblank evaluationId.');
+  }
+  if (
+    !isRecord(manifest.policy)
+    || !Number.isInteger(manifest.policy.behaviorRunsPerCase)
+    || Number(manifest.policy.behaviorRunsPerCase) !== BEHAVIOR_RUNS_PER_CASE
+  ) {
+    throw new Error(
+      `Root evaluation manifest policy must require exactly ${BEHAVIOR_RUNS_PER_CASE} behavior runs per case.`,
+    );
+  }
+  const manifestFingerprint = sha256Hex(content);
+  if (!/^[a-f0-9]{64}$/u.test(manifestFingerprint)) {
+    throw new Error('Root evaluation manifest fingerprint must be a lowercase SHA-256 value.');
+  }
+  return {
+    behaviorRunsPerCase: Number(manifest.policy.behaviorRunsPerCase),
+    evaluationId: manifest.evaluationId,
+    manifestFingerprint,
+  };
+};
+
+const caseFor = (cases: readonly BehaviorEvaluationCase[], id: string): BehaviorEvaluationCase => {
+  const evaluationCase = cases.find((item) => item.id === id);
+  if (!evaluationCase) {
+    throw new Error(`No behavior case has id ${id}.`);
+  }
+  return evaluationCase;
 };
 
 const caseSessionsFrom = (content: string): readonly BehaviorRunCaseSessions[] => {
@@ -201,6 +189,9 @@ const casesPathForManifestOwner = (manifestContent: string, ownerId: string): st
   return resolve(BEHAVIOR_RUN_AGENTS_ROOT_PATH, casesPath);
 };
 
+const evaluationCasesFrom = (content: string): readonly EvaluationCase[] =>
+  parseEvaluationCasesJsonl(content);
+
 const expectedFrom = (value: unknown, split: BehaviorRunSplit): BehaviorRunExpected => {
   if (!isRecord(value) || !isRecord(value.metadata)) {
     throw new Error('Run metadata must be a JSON object.');
@@ -219,46 +210,71 @@ const expectedFrom = (value: unknown, split: BehaviorRunSplit): BehaviorRunExpec
   };
 };
 
-const sha256 = (value: string): string => createHash('sha256').update(value).digest('hex');
+const isAbsoluteJsonlPath = (value: string | undefined): value is string =>
+  value?.startsWith('/') === true && value?.endsWith('.jsonl') === true;
 
-const assertMatrixFingerprint = (
-  metadata: Pick<BehaviorRunMetadata, 'matrixFingerprint'>,
-  cases: readonly EvaluationCase[],
-): void => {
-  const expectedFingerprint = evaluationMatrixFingerprintFor(cases, sha256);
-  if (!/^[a-f0-9]{64}$/u.test(expectedFingerprint)) {
-    throw new Error('Evaluation case matrix fingerprint must be a lowercase SHA-256 value.');
-  }
-  if (metadata.matrixFingerprint !== expectedFingerprint) {
-    throw new Error(
-      `Run metadata matrixFingerprint does not match the evaluation case matrix; expected ${expectedFingerprint}.`,
+const isAbsoluteJsonPath = (value: string | undefined): value is string =>
+  value?.startsWith('/') === true && value?.endsWith('.json') === true;
+
+const isAbsoluteMarkdownPath = (value: string | undefined): value is string =>
+  value?.startsWith('/') === true && value?.endsWith('.md') === true;
+
+export const assertBehaviorRunArguments = (args: readonly string[]): void => {
+  const [command, casesPath, argument3, argument4] = args;
+  const commonValid = isAbsoluteJsonlPath(casesPath);
+  const valid =
+    (command === 'expected'
+      && commonValid
+      && isAbsoluteJsonPath(argument3)
+      && isAbsoluteJsonlPath(args[4])
+      && args.length === 5)
+    || (command === 'target'
+      && commonValid
+      && isAbsoluteMarkdownPath(argument3)
+      && typeof argument4 === 'string'
+      && isAbsoluteJsonPath(args[4])
+      && args.length === 5)
+    || (command === 'grader'
+      && commonValid
+      && isAbsoluteMarkdownPath(argument3)
+      && typeof argument4 === 'string'
+      && isAbsoluteJsonPath(args[4])
+      && isAbsoluteJsonPath(args[5])
+      && args.length === 6)
+    || (command === 'seal'
+      && commonValid
+      && isAbsoluteJsonPath(argument3)
+      && isAbsoluteJsonlPath(argument4)
+      && isAbsoluteJsonlPath(args[4])
+      && args.length === 5)
+    || (command === 'aggregate'
+      && typeof casesPath === 'string'
+      && casesPath.trim().length > 0
+      && (argument3 === 'train' || argument3 === 'validation' || argument3 === 'challenge')
+      && isAbsoluteJsonlPath(args[3])
+      && args.length === 4);
+  if (!valid) {
+    throw new UsageError(
+      `Invalid arguments for behavior-run ${command ?? ''}; run with --help for the argument grammar.`,
     );
   }
 };
 
-const behaviorRunPolicyFromManifest = (content: string): BehaviorRunManifestPolicy => {
-  const manifest: unknown = JSON.parse(content);
-  if (!isRecord(manifest) || typeof manifest.evaluationId !== 'string' || !manifest.evaluationId) {
-    throw new Error('Root evaluation manifest must contain a nonblank evaluationId.');
+// The same aggregate sealed twice is the same row, so a rerun leaves the ledger as it was.
+const persistAggregate = async (
+  dependencies: BehaviorRunCliDependencies,
+  file: string,
+  aggregate: BehaviorRunAggregateReceipt,
+): Promise<void> => {
+  if (dependencies.appendText === undefined) {
+    return;
   }
-  if (
-    !isRecord(manifest.policy)
-    || !Number.isInteger(manifest.policy.behaviorRunsPerCase)
-    || Number(manifest.policy.behaviorRunsPerCase) !== BEHAVIOR_RUNS_PER_CASE
-  ) {
-    throw new Error(
-      `Root evaluation manifest policy must require exactly ${BEHAVIOR_RUNS_PER_CASE} behavior runs per case.`,
-    );
+  const row = sealRow(`aggregate-${aggregate.ownerId}`, aggregate, sha256Hex);
+  const existing = await dependencies.readText(file).catch(() => '');
+  const held = parseLedgerText(existing, file, sha256Hex);
+  if (!held.some(({ id }) => id === row.id)) {
+    await dependencies.appendText(file, appendRowText(existing, row).slice(existing.length));
   }
-  const manifestFingerprint = sha256(content);
-  if (!/^[a-f0-9]{64}$/u.test(manifestFingerprint)) {
-    throw new Error('Root evaluation manifest fingerprint must be a lowercase SHA-256 value.');
-  }
-  return {
-    behaviorRunsPerCase: Number(manifest.policy.behaviorRunsPerCase),
-    evaluationId: manifest.evaluationId,
-    manifestFingerprint,
-  };
 };
 
 const splitFrom = (value: string | undefined): BehaviorRunSplit => {
@@ -292,7 +308,7 @@ const runAggregate = async (
   if (expectedCases.length === 0) {
     throw new Error(`Manifest owner ${ownerId} has no frozen ${split} behavior cases.`);
   }
-  const matrixFingerprint = evaluationMatrixFingerprintFor(evaluationCases, sha256);
+  const matrixFingerprint = evaluationMatrixFingerprintFor(evaluationCases, sha256Hex);
   const content = await dependencies.readText(receiptsPath ?? '');
   const lines = content.split(/\r?\n/u);
   if (lines.at(-1) === '') {
@@ -323,8 +339,9 @@ const runAggregate = async (
       split,
     },
     policy.behaviorRunsPerCase,
-    sha256,
+    sha256Hex,
   );
+  await persistAggregate(dependencies, join(dirname(casesPath), 'behavior-seals.jsonl'), aggregate);
   dependencies.write(JSON.stringify(aggregate, null, 2));
 };
 
@@ -385,7 +402,7 @@ const runSeal = async (
     await dependencies.readText(graderResponsesPath ?? ''),
     expected,
     matchingCases,
-    { sha256 },
+    { sha256: sha256Hex },
   );
   dependencies.write(JSON.stringify(receipt, null, 2));
 };
@@ -536,6 +553,10 @@ const behaviorBody = (
 });
 
 const defaultDependencies: BehaviorRunCliDependencies = {
+  appendText: async (path, content) => {
+    await mkdir(dirname(path), { recursive: true });
+    await appendFile(path, content, 'utf8');
+  },
   readText: async (path) => readFile(path, 'utf8'),
   write: console.log,
 };

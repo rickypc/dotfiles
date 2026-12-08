@@ -1,3 +1,4 @@
+import { isRecord } from '../shared.js';
 import { locateUnits } from './delta.js';
 import type { Atom } from './index.js';
 
@@ -15,9 +16,6 @@ export type RuleRange =
       readonly path: string;
       readonly start: number;
     };
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const PATH_PATTERN = /([\w./-]+\.md)/u;
 const ATOM_PATTERN = /\batom:(r-[0-9a-f]{10})/gu;

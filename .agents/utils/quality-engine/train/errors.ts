@@ -10,5 +10,3 @@
 export class TriggerQuerySetError extends Error {}
 
 export class MeasurementError extends Error {}
-
-export class LedgerError extends Error {}

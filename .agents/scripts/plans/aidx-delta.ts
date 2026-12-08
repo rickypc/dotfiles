@@ -2,6 +2,7 @@ import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { errorMessage } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import { type FileSystem, nodeFileSystem, readText, writeText } from '../../utils/filesystem.js';
+import { isRecord } from '../../utils/quality-engine/shared.js';
 
 export interface CapUse {
   readonly id: string;
@@ -75,9 +76,6 @@ const countSteps = (plan: string): StepCounts => {
 };
 
 export const deltaPathFor = (planPath: string): string => planPath.replace(/\.md$/u, '.delta.json');
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const listDirectory = async (fileSystem: FileSystem, path: string) => {
   try {

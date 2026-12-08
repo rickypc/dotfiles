@@ -1,3 +1,7 @@
+import { evidenceNameOf } from '../evaluation-cases.js';
+import { parseLedgerText, type SealedRow, sealRow } from '../ledger.js';
+import type { Sha256 } from '../seal.js';
+import { isRecord } from '../shared.js';
 import type { BehaviorRunAssertion } from './run.js';
 import { canonicalJson, isBehaviorRunId } from './run.js';
 
@@ -21,15 +25,8 @@ export interface SealLine {
   readonly transcriptSha256: string;
 }
 
-const evidenceOf = (capture: SealCapture, kind: BehaviorRunAssertion['kind']): string => {
-  if (kind.startsWith('output-')) {
-    return capture.output;
-  }
-  return kind.startsWith('trace-') ? capture.toolTrace : capture.diff;
-};
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
+const evidenceOf = (capture: SealCapture, kind: BehaviorRunAssertion['kind']): string =>
+  capture[evidenceNameOf(kind)];
 
 const isText = (value: unknown): value is string => typeof value === 'string';
 
@@ -63,19 +60,17 @@ export const parseCapture = (value: unknown): SealCapture => {
   };
 };
 
-export const parseSealLines = (text: string): readonly SealLine[] =>
-  text
-    .split('\n')
-    .filter((line) => line.trim() !== '')
-    .map((line) => {
-      const value: unknown = JSON.parse(line);
-      if (!isRecord(value) || value.schema !== 1 || !isText(value.caseId)) {
+// The seal file is one sealed ledger holding two row kinds: case seals (schema 1) and aggregate
+// receipts (schemaVersion). Only case seals decide whether a case is sealed; every row is verified.
+export const parseSealLines = (text: string, sha256: Sha256): readonly (SealLine & SealedRow)[] =>
+  parseLedgerText<SealedRow & Record<string, unknown>>(text, 'behavior-seals.jsonl', sha256)
+    .filter((row) => row.schema === 1)
+    .map((row) => {
+      if (!isText(row.caseId)) {
         throw new Error('A behavior seal line is malformed.');
       }
-      return value as unknown as SealLine;
+      return row as unknown as SealLine & SealedRow;
     });
-
-export const renderSealLine = (line: SealLine): string => `${JSON.stringify(line)}\n`;
 
 // The hard assertions are literal checks over the captured output, trace, and diff. No model grades
 // them, so the verdict depends only on the target's captured evidence.
@@ -107,6 +102,9 @@ export const sealCase = (input: {
     transcriptSha256: input.sha256(canonicalJson({ diff, output, toolTrace })),
   };
 };
+
+export const sealedLineFor = (line: SealLine, sha256: Sha256): SealLine & SealedRow =>
+  sealRow(`seal-${line.caseId}`, line, sha256);
 
 // Cases with no passing seal bound to this exact document text. The latest seal per case wins.
 export const unsealedCases = (

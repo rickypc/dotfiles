@@ -1,7 +1,7 @@
 import path from 'node:path';
 import type { Measurement, Verdict } from '../../../utils/quality-engine/decide.js';
+import { appendRowText } from '../../../utils/quality-engine/ledger.js';
 import { canonicalize } from '../../../utils/quality-engine/seal.js';
-import { appendRowText } from '../../../utils/quality-engine/store.js';
 import {
   judge,
   parseReceipt,

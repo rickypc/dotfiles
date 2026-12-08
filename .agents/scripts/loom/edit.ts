@@ -34,7 +34,9 @@ import {
 } from '../../utils/quality-engine/channels/guards.js';
 import type { ChannelId } from '../../utils/quality-engine/channels/spec-loader.js';
 import { isChannelId, readChannelSpec } from '../../utils/quality-engine/channels/spec-loader.js';
-import { createEngineStore, engineStatePathsFor } from '../../utils/quality-engine/store.js';
+import { appendLedgerRow } from '../../utils/quality-engine/ledger.js';
+import { sha256Hex } from '../../utils/quality-engine/seal.js';
+import { snapshotRootFor, writeSnapshot } from '../../utils/quality-engine/snapshots.js';
 import { type BoundaryBundle, type BoundaryPrompt, boundaryChildPrompt } from './boundary.js';
 
 export interface CandidateRow {
@@ -178,6 +180,57 @@ const isPreparedData = (data: unknown): data is PreparedData =>
   && typeof (data as { answerPath?: unknown }).answerPath === 'string'
   && typeof (data as { childPrompt?: unknown }).childPrompt === 'string';
 
+/** Phase one: write the child bundle and hand back the prompt the agent passes to the child. */
+const prepareRun = async (dependencies: EditDependencies, run: EditRun): Promise<PreparedData> => {
+  const bundle = await dependencies.bundleFor(
+    boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target),
+  );
+  return {
+    answerPath: bundle.answerPath,
+    bundlePath: bundle.bundlePath,
+    channel: run.channel,
+    childPrompt: boundaryChildPrompt(bundle),
+    path: run.target,
+  };
+};
+
+// A pick equal to the passage changes nothing and is recorded as rejected.
+const recordEdit = async (
+  { fileSystem }: EditDependencies,
+  run: EditRun,
+  rows: readonly { readonly findings: readonly string[]; readonly label: string }[],
+  chosen: { readonly label: string; readonly text: string } | undefined,
+): Promise<void> => {
+  const after = chosen?.text;
+  const root = snapshotRootFor(run.agentsRoot);
+  const beforeSha256 = await writeSnapshot(fileSystem, root, run.passage, sha256Hex);
+  const afterSha256 =
+    after === undefined ? null : await writeSnapshot(fileSystem, root, after, sha256Hex);
+  await appendLedgerRow(
+    fileSystem,
+    nodePath.join(run.agentsRoot, 'evals', 'instruction-engine', 'ledger.jsonl'),
+    'engine-edit',
+    {
+      afterSha256,
+      beforeSha256,
+      createdAt: new Date().toISOString(),
+      document: nodePath.relative(run.agentsRoot, run.target),
+      kind: 'edit',
+      measurement: {
+        candidates: rows.map((row) => ({ findings: row.findings.length, label: row.label })),
+        channel: run.channel,
+      },
+      modelRevision: '',
+      readerVersion: '',
+      reason: chosen === undefined ? 'judged without a pick' : `picked ${chosen.label}`,
+      runtimeBundleSha256: '',
+      specSha256: run.spec.sha256,
+      status: after === run.passage ? 'rejected' : 'recorded',
+    },
+    sha256Hex,
+  );
+};
+
 /** Phase two: judge every candidate with the channel guards and record one ledger row. */
 const judgeRun = async (
   dependencies: EditDependencies,
@@ -197,33 +250,8 @@ const judgeRun = async (
     throw new UsageError(`--pick ${String(picked)} is not one of ${CANDIDATE_LABELS.join(', ')}.`);
   }
   const chosen = rows.find((row) => row.selected);
-  await createEngineStore(dependencies.fileSystem, engineStatePathsFor(run.agentsRoot)).append({
-    after: chosen?.text ?? null,
-    before: passage,
-    document: nodePath.relative(run.agentsRoot, run.target),
-    kind: 'edit',
-    measurement: {
-      candidates: rows.map((row) => ({ findings: row.findings.length, label: row.label })),
-      channel,
-    },
-    reason: chosen === undefined ? 'judged without a pick' : `picked ${chosen.label}`,
-    specSha256: run.spec.sha256,
-  });
+  await recordEdit(dependencies, run, rows, chosen);
   return { candidates: rows, channel, path: run.target };
-};
-
-/** Phase one: write the child bundle and hand back the prompt the agent passes to the child. */
-const prepareRun = async (dependencies: EditDependencies, run: EditRun): Promise<PreparedData> => {
-  const bundle = await dependencies.bundleFor(
-    boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target),
-  );
-  return {
-    answerPath: bundle.answerPath,
-    bundlePath: bundle.bundlePath,
-    channel: run.channel,
-    childPrompt: boundaryChildPrompt(bundle),
-    path: run.target,
-  };
 };
 
 /**

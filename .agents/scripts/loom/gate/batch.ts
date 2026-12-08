@@ -1,6 +1,8 @@
 import path from 'node:path';
+import type { CommandResult } from '../../../utils/contracts.js';
 import type { CommandExecutor } from '../../../utils/process.js';
 import { type Measurement, NO_MEASUREMENT } from '../../../utils/quality-engine/decide.js';
+import { isRecord } from '../../../utils/quality-engine/shared.js';
 import {
   blindDocumentBundleFor,
   editorMeasurementOf,
@@ -255,9 +257,6 @@ const intentResultsOf = async (
   return scoreIntents(entry.intent.intents, { after, before });
 };
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
 const isCandidate = (value: unknown): value is BatchTarget['candidates'][number] =>
   isRecord(value)
   && typeof value.id === 'string'
@@ -476,6 +475,33 @@ const rejectedResult = (
   sourceSha256: entry.sourceSha256,
 });
 
+/** The one reader spawn: runs the runtime batch over a manifest and fails in the reader's own words. */
+export const runReaderBatch = async (
+  deps: Pick<BatchDeps, 'executor' | 'toolsRoot'>,
+  manifestPath: string,
+  options: { readonly during?: string; readonly timeoutMs: number },
+): Promise<CommandResult> => {
+  const read = await deps.executor({
+    args: [
+      path.join(deps.toolsRoot, 'scripts', 'loom', 'runtime', 'index.ts'),
+      'batch',
+      manifestPath,
+    ],
+    command: 'bun',
+    timeoutMs: options.timeoutMs,
+  });
+  if (read.code !== 0) {
+    const hint = isNoAdapterFailure(read.stdout)
+      ? ' (no GPU adapter: run this command outside the sandbox)'
+      : '';
+    const details = read.stderr.trim() || read.stdout.trim();
+    throw new Error(
+      `objective reader exited ${read.code}${hint}${options.during ?? ''}: ${details.slice(-300)}`,
+    );
+  }
+  return read;
+};
+
 const scoreOf = async (
   entry: Prepared,
   deps: BatchDeps,
@@ -514,22 +540,7 @@ export const evaluateBatch = async <Fingerprint>(
   }
   const manifestPath = path.join(work, 'batch.json');
   await deps.writeText(manifestPath, JSON.stringify({ items: made.flatMap(({ items }) => items) }));
-  const read = await deps.executor({
-    args: [
-      path.join(deps.toolsRoot, 'scripts', 'loom', 'runtime', 'index.ts'),
-      'batch',
-      manifestPath,
-    ],
-    command: 'bun',
-    timeoutMs: 40 * 60 * 1000,
-  });
-  if (read.code !== 0) {
-    const hint = isNoAdapterFailure(read.stdout)
-      ? ' (no GPU adapter: run this command outside the sandbox)'
-      : '';
-    const details = read.stderr.trim() || read.stdout.trim();
-    throw new Error(`objective reader exited ${read.code}${hint}: ${details.slice(-300)}`);
-  }
+  const read = await runReaderBatch(deps, manifestPath, { timeoutMs: 40 * 60 * 1000 });
   const outcomes = outcomesOf(read.stdout);
   const starts = made.map((_, index) =>
     made.slice(0, index).reduce((total, { items }) => total + items.length, 0),

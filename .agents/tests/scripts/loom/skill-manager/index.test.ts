@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, expect, mock, setSystemTime, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 
-import { run, usage } from '../../../../scripts/loom/skill-manager/index.js';
+import { run } from '../../../../scripts/loom/skill-manager/index.js';
+import { usage } from '../../../../scripts/loom/skill-manager/usage.js';
 
 const realOs = { ...(await import('node:os')) };
 const { homedir, tmpdir } = realOs;
@@ -65,9 +66,11 @@ interface SelectReceipt {
 
 type World = ReturnType<typeof newWorld>;
 
-const expectTemporarySnapshot = (path: string, entryId: string): void => {
-  expect(path).toMatch(/\/agents-evaluation-snapshots\/[0-9a-f]{24}\/[0-9a-f]{24}\//u);
-  expect(path.endsWith(`${entryId}.snapshot.md`)).toBe(true);
+const entryIdLike = (status: string): RegExp =>
+  new RegExp(`^skill-manager(-contract)?-${status}-[0-9a-f]{12}$`, 'u');
+
+const expectDurableSnapshot = (path: string): void => {
+  expect(path).toMatch(/\/\.snapshots\/[0-9a-f]{64}\.snapshot\.md$/u);
   expect(path).not.toContain(LEDGER_ROOT);
 };
 
@@ -484,9 +487,9 @@ test('records a blind-safe baseline with a source snapshot and no decision', asy
   expect(receipt.decision).toBeUndefined();
   expect(receipt.ledger).toMatchObject({
     entries: 1,
-    entryId: 'skill-manager-baseline-1',
+    entryId: expect.stringMatching(entryIdLike('baseline')),
   });
-  expectTemporarySnapshot(receipt.ledger.snapshot, 'skill-manager-baseline-1');
+  expectDurableSnapshot(receipt.ledger.snapshot);
   expect(world.files.get(receipt.ledger.snapshot)).toBe(skillSource());
   expect(receipt.measurement.train).toMatchObject({ passedQueries: 3, totalQueries: 4 });
   expect(receipt.measurement.validationFailures).toBe(1);
@@ -560,7 +563,10 @@ test('accepts an attempt that gains a query without regressing additional querie
     regressed: { train: 0, validation: 0 },
   });
   expect(receipt.decision?.baseline).toBeUndefined();
-  expect(receipt.ledger).toMatchObject({ entries: 2, entryId: 'skill-manager-attempt-2' });
+  expect(receipt.ledger).toMatchObject({
+    entries: 2,
+    entryId: expect.stringMatching(entryIdLike('attempt')),
+  });
   expect(world.files.get(receipt.ledger.snapshot)).toContain('instruction documents');
 });
 
@@ -601,12 +607,12 @@ test('selects the accepted winner and reports where the live source stands', asy
   const winner = await select();
   expect(winner).toMatchObject({ decision: 'apply', liveState: 'winner' });
   expect(winner.nextAction).toContain('winner is live');
-  expectTemporarySnapshot(winner.winner?.snapshot ?? '', 'skill-manager-attempt-2');
+  expectDurableSnapshot(winner.winner?.snapshot ?? '');
   expect(winner.attempts).toEqual([
     expect.objectContaining({
       attempt: 1,
       decision: 'accepted',
-      entryId: 'skill-manager-attempt-2',
+      entryId: expect.stringMatching(entryIdLike('attempt')),
     }),
   ]);
   world.files.set(skillFile, skillSource());
@@ -621,7 +627,7 @@ test('selects the accepted winner and reports where the live source stands', asy
   const measured = await select();
   expect(measured).toMatchObject({
     decision: 'apply',
-    liveEntry: { entryId: 'skill-manager-attempt-3', status: 'attempt' },
+    liveEntry: { entryId: expect.stringMatching(entryIdLike('attempt')), status: 'attempt' },
     liveState: 'measured',
   });
   expect(measured.nextAction).toContain('Copy the winner snapshot');
@@ -696,7 +702,7 @@ test('rebaselines only when the query set is extended and never when it shrinks'
     '--ledger-root',
     LEDGER_ROOT,
   ]);
-  expect(extended.ledger.entryId).toBe('skill-manager-baseline-2');
+  expect(extended.ledger.entryId).toMatch(entryIdLike('baseline'));
   expect(extended.decision).toBeUndefined();
   world.files.set(
     `${trainSkillPath}/evals/trigger-queries.json`,
@@ -948,7 +954,7 @@ test('stores the rejected edit on a blocked attempt and lists it in doNotRetry',
   expect(select.doNotRetry).toHaveLength(1);
   expect(select.doNotRetry[0]).toMatchObject({
     attempt: 1,
-    entryId: 'skill-manager-attempt-2',
+    entryId: expect.stringMatching(entryIdLike('attempt')),
     gainedIds: ['train-p1'],
     regressedIds: ['validation-n1'],
   });
@@ -987,11 +993,9 @@ test('records a contract baseline from the matrix with no responses file', async
     ['candidate:required-text:1', 'train'],
     ['challenge:forbidden-text:1', 'validation'],
   ]);
-  const snapshots = [...world.files.entries()].filter(([path]) =>
-    path.endsWith('/skill-manager-contract-baseline-1.snapshot.md'),
-  );
+  const snapshots = [...world.files.entries()].filter(([path]) => path.includes('/.snapshots/'));
   expect(snapshots).toHaveLength(1);
-  expectTemporarySnapshot(snapshots[0]?.[0] ?? '', 'skill-manager-contract-baseline-1');
+  expectDurableSnapshot(snapshots[0]?.[0] ?? '');
   expect(snapshots[0]?.[1]).toBe(skillSource().replace('contract', 'agreement'));
   expect(world.files.has(LEDGER)).toBe(false);
 });

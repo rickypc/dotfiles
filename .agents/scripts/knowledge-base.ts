@@ -1,5 +1,4 @@
 // biome-ignore-all lint/style/noExcessiveLinesPerFile: Keep this CLI entrypoint cohesive until its handler boundary is extracted.
-import { createHash } from 'node:crypto';
 import { homedir } from 'node:os';
 import { basename, resolve } from 'node:path';
 import matter from 'gray-matter';
@@ -26,6 +25,7 @@ import { parseOkfConcept, renderOkfConcept, validateOkfMetadata } from '../utils
 import type { CommandExecutor } from '../utils/process.js';
 import { bunExecutor } from '../utils/process.js';
 import { type BatchTask, runBatched } from '../utils/quality-engine/batch.js';
+import { sha256Hex } from '../utils/quality-engine/seal.js';
 import { type RepoSearchEnvelope, repoSearchDiscover } from '../utils/repo-search/index.js';
 import {
   DEVIATION_CLASSES,
@@ -628,7 +628,7 @@ export const searchKnowledgeBase = async (
     const headline = `${metadata.title}\n${metadata.description}`.toLowerCase();
     const weight = tokens.filter((token) => tokenMatches(headline, token)).length;
     return {
-      contentHash: createHash('sha256').update(content, 'utf8').digest('hex'),
+      contentHash: sha256Hex(content),
       description: metadata.description,
       path: path.slice(normalizedRoot.length + 1),
       title: metadata.title,
@@ -955,7 +955,7 @@ export const readKnowledgeBaseConcept = async (
   const path = `${kbRoot.replace(/\/$/u, '')}/${relativePath}`;
   const content = await readText(fileSystem, path);
   const metadata = parseOkfConcept(content);
-  const contentHash = createHash('sha256').update(content, 'utf8').digest('hex');
+  const contentHash = sha256Hex(content);
   if (telemetry) {
     await telemetry.event(kbRoot, {
       contentHash,

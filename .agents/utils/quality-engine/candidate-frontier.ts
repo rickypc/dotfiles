@@ -1,5 +1,8 @@
 import type { BehaviorRubricAxis } from './evaluation-cases.js';
 import { behaviorRubricAxes } from './evaluation-cases.js';
+import type { Axis, Relation } from './frontier.js';
+import { frontierOf } from './frontier.js';
+import { hasExactKeys, isRecord } from './shared.js';
 
 export type CandidateAxisStatus = 'fail' | 'pass';
 
@@ -24,22 +27,6 @@ interface ParsedCandidateSnapshot extends CandidateSnapshot {
   >;
 }
 
-export interface ProbeSelection {
-  readonly frontier: readonly string[];
-  readonly selected: string | null;
-  readonly stopReason: 'no-admissible' | 'selected' | 'trade-off';
-}
-
-// Per-atom probe vectors: a candidate is a set of passing train probes plus a held-out count, so the
-// same dominance and tie-break rules the behavior axes use apply to the Gemma gate.
-export interface ProbeVectorCandidate {
-  readonly candidateId: string;
-  readonly changedAtoms: number;
-  readonly tokenDelta: number;
-  readonly trainPassed: readonly string[];
-  readonly validationPassed: number;
-}
-
 const aggregateTaskAxes = (
   validationCases: Readonly<Record<string, CandidateCaseResult>>,
 ): Record<string, Record<BehaviorRubricAxis, CandidateAxisStatus>> => {
@@ -60,67 +47,6 @@ const aggregateTaskAxes = (
     ]),
   ) as Record<string, Record<BehaviorRubricAxis, CandidateAxisStatus>>;
 };
-
-const dominates = (candidate: ParsedCandidateSnapshot, other: ParsedCandidateSnapshot): boolean => {
-  const relations = Object.keys(candidate.taskAxes).map((taskFamily) => {
-    const axes = behaviorRubricAxes.map((axis) => {
-      const status = candidate.taskAxes[taskFamily][axis];
-      const otherStatus = other.taskAxes[taskFamily][axis];
-      return status === otherStatus ? 'equal' : status === 'pass' ? 'better' : 'worse';
-    });
-    return axes.includes('worse') ? 'worse' : axes.includes('better') ? 'better' : 'equal';
-  });
-  return !relations.includes('worse') && relations.includes('better');
-};
-
-const frontierForParsedSnapshots = (
-  candidates: readonly ParsedCandidateSnapshot[],
-): ParsedCandidateSnapshot[] => {
-  const eligible = candidates.filter((candidate) =>
-    Object.values(candidate.validationCases).every(({ hardAssertionsPass }) => hardAssertionsPass),
-  );
-  return eligible
-    .filter(
-      (candidate) => !eligible.some((other) => other !== candidate && dominates(other, candidate)),
-    )
-    .sort((left, right) => left.candidateId.localeCompare(right.candidateId, 'en'));
-};
-
-const hasAllValidationAxesPass = (candidate: ParsedCandidateSnapshot): boolean =>
-  Object.values(candidate.validationCases).every((result) =>
-    behaviorRubricAxes.every((axis) => result.axes[axis] === 'pass'),
-  );
-
-const hasExactKeys = (value: Record<string, unknown>, keys: readonly string[]): boolean => {
-  const actual = Object.keys(value).sort((left, right) => left.localeCompare(right, 'en'));
-  const expected = [...keys].sort((left, right) => left.localeCompare(right, 'en'));
-  return actual.length === expected.length && actual.every((key, index) => key === expected[index]);
-};
-
-const hasNoRegression = (
-  candidate: ParsedCandidateSnapshot,
-  baseline: ParsedCandidateSnapshot,
-): boolean =>
-  Object.entries(baseline.validationCases).every(([caseId, baselineResult]) =>
-    behaviorRubricAxes.every(
-      (axis) =>
-        !(
-          baselineResult.axes[axis] === 'pass'
-          && candidate.validationCases[caseId].axes[axis] === 'fail'
-        ),
-    ),
-  );
-
-const isBlank = (value: string): boolean => value.trim().length === 0;
-
-const isFingerprint = (value: unknown): value is string =>
-  typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value);
-
-const isNonBlankString = (value: unknown): value is string =>
-  typeof value === 'string' && !isBlank(value);
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const axesFor = (caseId: string, value: unknown): CandidateCaseResult['axes'] => {
   if (!isRecord(value) || !hasExactKeys(value, behaviorRubricAxes)) {
@@ -155,21 +81,43 @@ const candidateSnapshotObjectFor = (value: unknown): Record<string, unknown> => 
   return value;
 };
 
-const probeDominates = (left: ProbeVectorCandidate, right: ProbeVectorCandidate): boolean => {
-  const covers = right.trainPassed.every((id) => left.trainPassed.includes(id));
-  const better =
-    left.trainPassed.length > right.trainPassed.length
-    || left.validationPassed > right.validationPassed;
-  return covers && left.validationPassed >= right.validationPassed && better;
+const familyRelation = (
+  candidate: Readonly<Record<BehaviorRubricAxis, CandidateAxisStatus>>,
+  other: Readonly<Record<BehaviorRubricAxis, CandidateAxisStatus>>,
+): Relation => {
+  const axes = behaviorRubricAxes.map((axis): Relation => {
+    const status = candidate[axis];
+    return status === other[axis] ? 'equal' : status === 'pass' ? 'better' : 'worse';
+  });
+  return axes.includes('worse') ? 'worse' : axes.includes('better') ? 'better' : 'equal';
 };
 
-export const probeFrontierFor = (
-  candidates: readonly ProbeVectorCandidate[],
-): ProbeVectorCandidate[] =>
-  candidates.filter(
-    (candidate) =>
-      !candidates.some((other) => other !== candidate && probeDominates(other, candidate)),
+const hasAllValidationAxesPass = (candidate: ParsedCandidateSnapshot): boolean =>
+  Object.values(candidate.validationCases).every((result) =>
+    behaviorRubricAxes.every((axis) => result.axes[axis] === 'pass'),
   );
+
+const hasNoRegression = (
+  candidate: ParsedCandidateSnapshot,
+  baseline: ParsedCandidateSnapshot,
+): boolean =>
+  Object.entries(baseline.validationCases).every(([caseId, baselineResult]) =>
+    behaviorRubricAxes.every(
+      (axis) =>
+        !(
+          baselineResult.axes[axis] === 'pass'
+          && candidate.validationCases[caseId].axes[axis] === 'fail'
+        ),
+    ),
+  );
+
+const isBlank = (value: string): boolean => value.trim().length === 0;
+
+const isFingerprint = (value: unknown): value is string =>
+  typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value);
+
+const isNonBlankString = (value: unknown): value is string =>
+  typeof value === 'string' && !isBlank(value);
 
 const publicSnapshotFor = (snapshot: ParsedCandidateSnapshot): CandidateSnapshot => ({
   candidateId: snapshot.candidateId,
@@ -195,32 +143,22 @@ const sameValidationCoverage = (
   );
 };
 
-const sameVector = (left: ProbeVectorCandidate, right: ProbeVectorCandidate): boolean =>
-  left.validationPassed === right.validationPassed
-  && left.trainPassed.length === right.trainPassed.length
-  && left.trainPassed.every((id) => right.trainPassed.includes(id));
+// One dominance axis per task family; a family is worse when any of its rubric axes is worse.
+const taskFamilyAxes = (candidate: ParsedCandidateSnapshot): Axis<ParsedCandidateSnapshot>[] =>
+  Object.keys(candidate.taskAxes).map((taskFamily) => ({
+    compare: (left, right) => familyRelation(left.taskAxes[taskFamily], right.taskAxes[taskFamily]),
+  }));
 
-const tieBreak = (left: ProbeVectorCandidate, right: ProbeVectorCandidate): number =>
-  left.changedAtoms - right.changedAtoms
-  || Math.abs(left.tokenDelta) - Math.abs(right.tokenDelta)
-  || left.candidateId.localeCompare(right.candidateId, 'en');
-
-// Admissible candidates only. Equal vectors are ordered by fewest changed atoms, smallest token
-// delta, then id; incomparable vectors are a trade-off with no unique choice, so none is selected.
-export const selectProbeCandidate = (
-  admissible: readonly ProbeVectorCandidate[],
-): ProbeSelection => {
-  const frontier = probeFrontierFor(admissible);
-  const first = frontier[0];
-  if (first === undefined) {
-    return { frontier: [], selected: null, stopReason: 'no-admissible' };
-  }
-  const ids = frontier.map(({ candidateId }) => candidateId).sort();
-  if (!frontier.every((candidate) => sameVector(candidate, first))) {
-    return { frontier: ids, selected: null, stopReason: 'trade-off' };
-  }
-  const [winner] = [...frontier].sort(tieBreak);
-  return { frontier: ids, selected: winner?.candidateId ?? null, stopReason: 'selected' };
+const frontierForParsedSnapshots = (
+  candidates: readonly ParsedCandidateSnapshot[],
+): ParsedCandidateSnapshot[] => {
+  const eligible = candidates.filter((candidate) =>
+    Object.values(candidate.validationCases).every(({ hardAssertionsPass }) => hardAssertionsPass),
+  );
+  const [first] = eligible;
+  return (first === undefined ? [] : frontierOf(eligible, taskFamilyAxes(first))).sort(
+    (left, right) => left.candidateId.localeCompare(right.candidateId, 'en'),
+  );
 };
 
 const validateBaselineSnapshot = (baseline: ParsedCandidateSnapshot): void => {

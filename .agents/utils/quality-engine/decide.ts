@@ -8,6 +8,8 @@
  */
 
 export interface Baseline {
+  // Per-probe results; present when the pipeline compares each probe, not totals.
+  readonly probes?: readonly ProbeResult[];
   readonly trainPassed: readonly string[];
   readonly validationPassed: number;
 }
@@ -23,7 +25,11 @@ export interface DecidePolicy {
   readonly core?: readonly string[];
   // The answerer or its evidence changed since the baseline, so scores are not comparable.
   readonly fingerprintChanged: boolean;
+  // Compare each probe and refuse any regression; set only by the training pipeline.
+  readonly perProbe?: PerProbePolicy;
   readonly rebaselineReason?: string;
+  // A rollback is accepted only when the restored source equals the baseline snapshot.
+  readonly restore?: { readonly restored: boolean };
   readonly swapReason?: string;
 }
 
@@ -34,13 +40,37 @@ export type Decision =
   | 'improved'
   | 'perfect'
   | 'rebaseline'
+  | 'rollback'
   | 'swap';
 
 export interface Measurement {
+  readonly probes?: readonly ProbeResult[];
   readonly trainFailed: readonly string[];
   readonly trainPassed: readonly string[];
   readonly validationPassed: number;
   readonly validationTotal: number;
+}
+
+export interface PerProbePolicy {
+  // A deterministic check failed, so the candidate is refused before any comparison.
+  readonly hardFailure?: string;
+  // The frozen probe set changed since the baseline, so results are not comparable.
+  readonly matrixChanged: boolean;
+  // A candidate must newly pass a probe; false records a result that only may not be worse.
+  readonly requireGain: boolean;
+  // The candidate source equals the baseline source, which a gain-seeking edit may not do.
+  readonly sourceIdentical: boolean;
+}
+
+export interface PolicyVerdict {
+  readonly problems: readonly string[];
+  readonly swapped: boolean;
+}
+
+export interface ProbeResult {
+  readonly id: string;
+  readonly passed: boolean;
+  readonly split: 'train' | 'validation';
 }
 
 /** The measurement of a candidate nothing could be measured for, such as a rejected preflight. */
@@ -51,14 +81,20 @@ export const NO_MEASUREMENT: Measurement = {
   validationTotal: 0,
 };
 
-export interface PolicyVerdict {
-  readonly problems: readonly string[];
-  readonly swapped: boolean;
+export interface SplitCounts {
+  readonly train: number;
+  readonly validation: number;
 }
 
-export type Verdict =
+export type Verdict = (
   | { readonly accepted: true; readonly decision: Decision; readonly problems: readonly string[] }
-  | { readonly accepted: false; readonly decision?: never; readonly problems: readonly string[] };
+  | { readonly accepted: false; readonly decision?: never; readonly problems: readonly string[] }
+) & {
+  // Per-probe counts by split; present for a per-probe policy.
+  readonly gained?: SplitCounts;
+  readonly reason?: string;
+  readonly regressed?: SplitCounts;
+};
 
 const carryVerdict = (problems: readonly string[]): Verdict =>
   problems.length === 0
@@ -144,6 +180,16 @@ const rebaselineVerdict = (policy: DecidePolicy): Verdict =>
 export const sameIds = (left: readonly string[], right: readonly string[]): boolean =>
   left.length === right.length && [...left].sort().join('\n') === [...right].sort().join('\n');
 
+/**
+ * The aggregate policy of repeated runs: every counted score must reach the required count. A
+ * behavior case passes only when each of its checks passed in every run, so one miss rejects.
+ */
+export const unanimousDecision = (
+  scores: readonly number[],
+  required: number,
+): 'provisional' | 'reject' =>
+  scores.every((score) => score === required) ? 'provisional' : 'reject';
+
 // The never-worse rule: nothing that passed at baseline may fail now, held-out validation may not
 // lose a pass, and a target that still has failing train probes must gain at least one pass.
 const worseProblems = (
@@ -168,11 +214,104 @@ const worseProblems = (
   return problems;
 };
 
+const NO_COUNTS: SplitCounts = { train: 0, validation: 0 };
+
+const countBySplit = (probes: readonly ProbeResult[]): SplitCounts => ({
+  train: probes.filter(({ split }) => split === 'train').length,
+  validation: probes.filter(({ split }) => split === 'validation').length,
+});
+
+const describeCounts = ({ train, validation }: SplitCounts): string =>
+  `train ${train}, validation ${validation}`;
+
+const probeBlock = (
+  problem: string,
+  regressed: SplitCounts = NO_COUNTS,
+  gained: SplitCounts = NO_COUNTS,
+): Verdict => ({ accepted: false, gained, problems: [problem], regressed });
+
+// Guards that refuse a candidate before any probe is compared.
+const probeRefusal = (guard: PerProbePolicy): string | undefined => {
+  if (guard.hardFailure) {
+    return `Deterministic check failed: ${guard.hardFailure}`;
+  }
+  if (guard.matrixChanged) {
+    return 'The frozen query set changed since the baseline; record a new baseline only after a query-set ratchet check passes.';
+  }
+  return guard.sourceIdentical && guard.requireGain
+    ? 'The candidate source is identical to the baseline source.'
+    : undefined;
+};
+
+// The per-probe never-worse rule: no probe that passed at baseline may fail now, and a candidate
+// that must gain has to newly pass at least one probe.
+const perProbeVerdict = (
+  candidate: Measurement,
+  baseline: Baseline,
+  guard: PerProbePolicy,
+): Verdict => {
+  const refusal = probeRefusal(guard);
+  if (refusal !== undefined) {
+    return probeBlock(refusal);
+  }
+  const before = baseline.probes ?? [];
+  const after = candidate.probes ?? [];
+  const beforeById = new Map(before.map((probe) => [probe.id, probe]));
+  const afterById = new Map(after.map((probe) => [probe.id, probe]));
+  const gains = after.filter((probe) => probe.passed && !beforeById.get(probe.id)?.passed);
+  const regressions = before.filter((probe) => probe.passed && !afterById.get(probe.id)?.passed);
+  const regressed = countBySplit(regressions);
+  const gained = countBySplit(gains);
+  if (regressions.length > 0) {
+    return probeBlock(
+      `Regressed ${regressions.length} previously passing queries (${describeCounts(regressed)}).`,
+      regressed,
+      gained,
+    );
+  }
+  if (guard.requireGain && gains.length === 0) {
+    return probeBlock(
+      before.every(({ passed }) => passed)
+        ? 'No headroom: the baseline passes every query on every run; append harder queries and record a new baseline.'
+        : 'No query newly passes on every run.',
+    );
+  }
+  return {
+    accepted: true,
+    decision: gains.length > 0 ? 'improved' : 'perfect',
+    gained,
+    problems: [],
+    reason: `Gained ${gains.length} queries (${describeCounts(gained)}) with no regressions.`,
+    regressed,
+  };
+};
+
+const restoreVerdict = (restored: boolean): Verdict =>
+  restored
+    ? {
+        accepted: true,
+        decision: 'rollback',
+        problems: [],
+        reason: 'The restored source matches the baseline snapshot.',
+      }
+    : {
+        accepted: false,
+        problems: [
+          'The restored source differs from the baseline snapshot; copy the baseline snapshot back.',
+        ],
+      };
+
 export const decide = (
   candidate: Measurement,
   baseline: Baseline | null,
   policy: DecidePolicy,
 ): Verdict => {
+  if (policy.restore !== undefined) {
+    return restoreVerdict(policy.restore.restored);
+  }
+  if (policy.perProbe !== undefined && baseline !== null) {
+    return perProbeVerdict(candidate, baseline, policy.perProbe);
+  }
   if (policy.carry !== undefined) {
     return carryVerdict(policy.carry);
   }

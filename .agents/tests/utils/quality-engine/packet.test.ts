@@ -1,10 +1,6 @@
 import { expect, test } from 'bun:test';
 
-import {
-  createActionPacket,
-  fingerprint,
-  renderActionPacket,
-} from '../../../utils/quality-engine/packet.js';
+import { createActionPacket, renderActionPacket } from '../../../utils/quality-engine/packet.js';
 
 const actionGroup = {
   allowedPaths: ['/skill/SKILL.md'],
@@ -28,7 +24,7 @@ test('creates a stable packet fingerprint and renders JSON', () => {
   const second = createActionPacket(input);
   expect(first.packetFingerprint).toBe(second.packetFingerprint);
   expect(renderActionPacket(first)).toContain('candidate-edit');
-  expect(fingerprint('source')).toHaveLength(64);
+  expect(first.packetFingerprint).toHaveLength(64);
 });
 
 test('rejects incomplete packet identities and groups', () => {

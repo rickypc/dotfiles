@@ -72,7 +72,9 @@ test('seals a passing run and appends one line to the owner seal file', async ()
   const line = JSON.parse(out[0] as string);
   expect(line.passed).toBe(true);
   expect(line.documentSha256).toBe(DOC);
+  expect(line.id).toMatch(/^seal-case-1-[0-9a-f]{12}$/u);
   expect(files.get('/r/evals/skills/demo/behavior-seals.jsonl')).toBe(`${JSON.stringify(line)}\n`);
+  await expect(sut.runSeal(args(), () => undefined, deps)).rejects.toThrow('already holds the row');
   await sut.runSeal(args('root'), () => undefined, deps);
   expect(files.has('/r/evals/behavior-seals.jsonl')).toBe(true);
 });

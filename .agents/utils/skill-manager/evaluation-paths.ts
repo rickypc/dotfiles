@@ -2,7 +2,8 @@ import { homedir } from 'node:os';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
 
 import type { FileSystem } from '../filesystem.js';
-import { fingerprint } from '../quality-engine/packet.js';
+import { sha256Hex } from '../quality-engine/seal.js';
+import { isRecord, readOptional } from '../quality-engine/shared.js';
 
 interface CentralArtifacts extends Record<string, unknown> {
   readonly comprehension: readonly unknown[];
@@ -57,6 +58,33 @@ export const agentsRootFor = (path: string): string | undefined => {
   return path.endsWith('/.agents') ? path : undefined;
 };
 
+const artifactsFor = (
+  data: Record<string, unknown>,
+  manifestPath: string,
+  name: string,
+): CentralArtifacts => {
+  if (!isRecord(data.artifacts)) {
+    throw new Error(`Skill central evaluation manifest has invalid artifacts: ${manifestPath}`);
+  }
+  const artifacts = data.artifacts;
+  const casesRelative = `evals/skills/${name}/cases.jsonl`;
+  const triggerRelative = `evals/skills/${name}/trigger-queries.json`;
+  if (artifacts.cases !== casesRelative) {
+    throw new Error(`Skill cases path must stay inside the central skill scope: ${manifestPath}`);
+  }
+  if (artifacts.activationQueries !== triggerRelative) {
+    throw new Error(
+      `Skill activation path must stay inside the central skill scope: ${manifestPath}`,
+    );
+  }
+  if (!Array.isArray(artifacts.comprehension) || artifacts.comprehension.length === 0) {
+    throw new Error(
+      `Skill central manifest requires per-source comprehension sets: ${manifestPath}`,
+    );
+  }
+  return artifacts as CentralArtifacts;
+};
+
 const assertAtomLane = (
   data: Record<string, unknown>,
   artifacts: CentralArtifacts,
@@ -85,36 +113,6 @@ const assertAtomLane = (
       `Skill atom maps must be unique Markdown paths inside the owner scope: ${manifestPath}`,
     );
   }
-};
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
-
-const artifactsFor = (
-  data: Record<string, unknown>,
-  manifestPath: string,
-  name: string,
-): CentralArtifacts => {
-  if (!isRecord(data.artifacts)) {
-    throw new Error(`Skill central evaluation manifest has invalid artifacts: ${manifestPath}`);
-  }
-  const artifacts = data.artifacts;
-  const casesRelative = `evals/skills/${name}/cases.jsonl`;
-  const triggerRelative = `evals/skills/${name}/trigger-queries.json`;
-  if (artifacts.cases !== casesRelative) {
-    throw new Error(`Skill cases path must stay inside the central skill scope: ${manifestPath}`);
-  }
-  if (artifacts.activationQueries !== triggerRelative) {
-    throw new Error(
-      `Skill activation path must stay inside the central skill scope: ${manifestPath}`,
-    );
-  }
-  if (!Array.isArray(artifacts.comprehension) || artifacts.comprehension.length === 0) {
-    throw new Error(
-      `Skill central manifest requires per-source comprehension sets: ${manifestPath}`,
-    );
-  }
-  return artifacts as CentralArtifacts;
 };
 
 const fingerprintsFor = (data: Record<string, unknown>, manifestPath: string) => {
@@ -209,34 +207,6 @@ const comprehensionSetsFor = (
   return sets;
 };
 
-export const markdownFilesUnder = async (
-  fileSystem: Pick<FileSystem, 'readdir'>,
-  directory: string,
-): Promise<readonly string[]> => {
-  const entries = (await fileSystem.readdir?.(directory, { withFileTypes: true })) ?? [];
-  const nested = await Promise.all(
-    entries.map(async (entry) => {
-      const child = join(directory, entry.name);
-      if (entry.isDirectory()) {
-        return markdownFilesUnder(fileSystem, child);
-      }
-      return extname(entry.name) === '.md' ? [child] : [];
-    }),
-  );
-  return nested.flat().sort();
-};
-
-export const readOptional = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  path: string,
-): Promise<string | undefined> => {
-  try {
-    return await fileSystem.readFile(path, 'utf8');
-  } catch {
-    return undefined;
-  }
-};
-
 const jsonObjectFor = async (
   fileSystem: Pick<FileSystem, 'readFile'>,
   manifestPath: string,
@@ -291,6 +261,23 @@ const legacyPathsFor = async (
   };
 };
 
+export const markdownFilesUnder = async (
+  fileSystem: Pick<FileSystem, 'readdir'>,
+  directory: string,
+): Promise<readonly string[]> => {
+  const entries = (await fileSystem.readdir?.(directory, { withFileTypes: true })) ?? [];
+  const nested = await Promise.all(
+    entries.map(async (entry) => {
+      const child = join(directory, entry.name);
+      if (entry.isDirectory()) {
+        return markdownFilesUnder(fileSystem, child);
+      }
+      return extname(entry.name) === '.md' ? [child] : [];
+    }),
+  );
+  return nested.flat().sort();
+};
+
 export const skillNameFor = (skillPath: string): string => {
   const name = basename(resolve(skillPath));
   if (!skillNamePattern.test(name)) {
@@ -335,7 +322,7 @@ const sourceMapFor = async (
       throw new Error(`Skill source path escapes its owner scope: ${sourcePath}`);
     }
     const sourceText = await fileSystem.readFile(absolute, 'utf8');
-    if (fingerprint(sourceText) !== sha256) {
+    if (sha256Hex(sourceText) !== sha256) {
       throw new Error(`Skill source fingerprint is stale: ${sourcePath}`);
     }
     sourceByPath.set(sourcePath, sha256);

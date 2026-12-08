@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
-import { run, usage } from '../../../../../scripts/loom/skill-manager/index.js';
+import { run } from '../../../../../scripts/loom/skill-manager/index.js';
+import { usage } from '../../../../../scripts/loom/skill-manager/usage.js';
 import { formatJson } from '../../../../../utils/json-format.js';
 
 const json = (value: unknown): string => formatJson(value);

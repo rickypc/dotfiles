@@ -1,5 +1,6 @@
 import { errorMessage } from '../../cli/errors.js';
 import type { FileSystem } from '../../filesystem.js';
+import { isRecord } from '../shared.js';
 import {
   type AtomCheckPolicy,
   type AtomFinding,
@@ -57,9 +58,6 @@ const emptySensitivity: SensitivityState = { calibrated: 0, uncalibrated: 0, unm
 
 export const baseName = (path: string): string =>
   (path.split('/').pop() ?? path).replace(/\.[^.]+$/u, '');
-
-export const isRecord = (value: unknown): value is Record<string, unknown> =>
-  value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export const readJson = async (reader: Reader, path: string): Promise<unknown> =>
   JSON.parse(await reader.readFile(path, 'utf8')) as unknown;

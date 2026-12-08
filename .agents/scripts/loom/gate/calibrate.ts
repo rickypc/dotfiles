@@ -1,6 +1,5 @@
 import path from 'node:path';
 import {
-  isRecord,
   type OwnerEntry,
   ownerEntryOf,
   readJson,
@@ -25,13 +24,13 @@ import {
   mutantsFor,
   selectAtoms,
 } from '../../../utils/quality-engine/atom/mutate.js';
+import { isRecord } from '../../../utils/quality-engine/shared.js';
 import {
   blindDocumentBundleFor,
   parseTriggerQuerySet,
   type TriggerQuerySet,
 } from '../../../utils/quality-engine/train/index.js';
-import { isNoAdapterFailure } from '../runtime/index.js';
-import type { BatchDeps } from './batch.js';
+import { type BatchDeps, runReaderBatch } from './batch.js';
 
 export interface CalibrationReport {
   readonly owners: readonly OwnerCalibration[];
@@ -124,23 +123,7 @@ const runReader = async (
 ): Promise<void> => {
   const manifestPath = path.join(work, 'batch.json');
   await deps.writeText(manifestPath, JSON.stringify({ items }));
-  const read = await deps.executor({
-    args: [
-      path.join(deps.toolsRoot, 'scripts', 'loom', 'runtime', 'index.ts'),
-      'batch',
-      manifestPath,
-    ],
-    command: 'bun',
-    timeoutMs: 120 * 60 * 1000,
-  });
-  if (read.code !== 0) {
-    const hint = isNoAdapterFailure(read.stdout)
-      ? ' (no GPU adapter: run this command outside the sandbox)'
-      : '';
-    throw new Error(
-      `objective reader exited ${read.code}${hint}: ${read.stderr.trim().slice(-300)}`,
-    );
-  }
+  await runReaderBatch(deps, manifestPath, { timeoutMs: 120 * 60 * 1000 });
 };
 
 const scorePlan = async (deps: BatchDeps, plan: Plan): Promise<readonly Sensitivity[]> => {

@@ -4,8 +4,10 @@ import {
   decide,
   type Measurement,
   NO_MEASUREMENT,
+  type PerProbePolicy,
   policyProblems,
   sameIds,
+  unanimousDecision,
 } from '../../../utils/quality-engine/decide.js';
 
 const measure = (passed: string[], failed: string[], valid = 1, total = 2): Measurement => ({
@@ -109,4 +111,129 @@ test('sameIds ignores order and rejects different sets', () => {
   expect(sameIds(['b', 'a'], ['a', 'b'])).toBe(true);
   expect(sameIds(['a'], ['a', 'b'])).toBe(false);
   expect(sameIds(['a', 'c'], ['a', 'b'])).toBe(false);
+});
+
+describe('per-probe policy', () => {
+  const probes = (rows: [string, boolean, 'train' | 'validation'][]) =>
+    rows.map(([id, passed, split]) => ({ id, passed, split }));
+  const perProbe = (overrides: Partial<PerProbePolicy> = {}) => ({
+    fingerprintChanged: false,
+    perProbe: { matrixChanged: false, requireGain: true, sourceIdentical: false, ...overrides },
+  });
+  const withProbes = (rows: [string, boolean, 'train' | 'validation'][]): Measurement => ({
+    ...NO_MEASUREMENT,
+    probes: probes(rows),
+  });
+  const before = {
+    probes: probes([
+      ['a', true, 'train'],
+      ['b', false, 'validation'],
+    ]),
+    trainPassed: [],
+    validationPassed: 0,
+  };
+
+  test('accepts a gain with no regression and reports the split counts', () => {
+    const verdict = decide(
+      withProbes([
+        ['a', true, 'train'],
+        ['b', true, 'validation'],
+      ]),
+      before,
+      perProbe(),
+    );
+    expect(verdict).toMatchObject({
+      accepted: true,
+      decision: 'improved',
+      gained: { train: 0, validation: 1 },
+      reason: 'Gained 1 queries (train 0, validation 1) with no regressions.',
+      regressed: { train: 0, validation: 0 },
+    });
+  });
+
+  test('refuses a regression, counting a missing probe as a regression', () => {
+    const verdict = decide(withProbes([['b', true, 'validation']]), before, perProbe());
+    expect(verdict.accepted).toBe(false);
+    expect(verdict.problems).toEqual([
+      'Regressed 1 previously passing queries (train 1, validation 0).',
+    ]);
+    expect(verdict.gained).toEqual({ train: 0, validation: 1 });
+  });
+
+  test('refuses a hard failure, a changed matrix and an identical source before comparing', () => {
+    const candidate = withProbes([['a', true, 'train']]);
+    expect(decide(candidate, before, perProbe({ hardFailure: 'broken' })).problems).toEqual([
+      'Deterministic check failed: broken',
+    ]);
+    expect(decide(candidate, before, perProbe({ matrixChanged: true })).problems[0]).toContain(
+      'frozen query set changed',
+    );
+    expect(decide(candidate, before, perProbe({ sourceIdentical: true })).problems).toEqual([
+      'The candidate source is identical to the baseline source.',
+    ]);
+    expect(
+      decide(candidate, before, perProbe({ requireGain: false, sourceIdentical: true })).accepted,
+    ).toBe(true);
+  });
+
+  test('requires a gain unless told otherwise, and names a baseline with no headroom', () => {
+    const same = withProbes([
+      ['a', true, 'train'],
+      ['b', false, 'validation'],
+    ]);
+    expect(decide(same, before, perProbe()).problems).toEqual([
+      'No query newly passes on every run.',
+    ]);
+    const perfect = { ...before, probes: probes([['a', true, 'train']]) };
+    expect(decide(withProbes([['a', true, 'train']]), perfect, perProbe()).problems[0]).toContain(
+      'No headroom',
+    );
+    expect(decide(same, before, perProbe({ requireGain: false }))).toMatchObject({
+      accepted: true,
+      decision: 'perfect',
+      reason: 'Gained 0 queries (train 0, validation 0) with no regressions.',
+    });
+  });
+
+  test('a first measurement under a per-probe policy is still the baseline', () => {
+    expect(decide(withProbes([]), null, perProbe()).decision).toBe('baseline');
+  });
+
+  test('treats a baseline with no recorded probes as empty', () => {
+    const verdict = decide(
+      withProbes([['a', true, 'train']]),
+      { trainPassed: [], validationPassed: 0 },
+      perProbe(),
+    );
+    expect(verdict).toMatchObject({ accepted: true, decision: 'improved' });
+    expect(
+      decide(
+        { ...NO_MEASUREMENT },
+        { trainPassed: [], validationPassed: 0 },
+        perProbe({ requireGain: false }),
+      ).accepted,
+    ).toBe(true);
+  });
+});
+
+describe('restore policy', () => {
+  test('accepts a rollback only when the source matches the baseline snapshot', () => {
+    const baseline: Baseline = { trainPassed: [], validationPassed: 0 };
+    expect(
+      decide(NO_MEASUREMENT, baseline, { fingerprintChanged: false, restore: { restored: true } }),
+    ).toMatchObject({ accepted: true, decision: 'rollback' });
+    expect(
+      decide(NO_MEASUREMENT, baseline, { fingerprintChanged: false, restore: { restored: false } })
+        .problems[0],
+    ).toContain('copy the baseline snapshot back');
+  });
+});
+
+describe('unanimousDecision', () => {
+  test('provisional only when every score reaches the required count', () => {
+    expect(unanimousDecision([3, 3, 3], 3)).toBe('provisional');
+    expect(unanimousDecision([3, 2, 3], 3)).toBe('reject');
+    expect(unanimousDecision([], 3)).toBe('provisional');
+    expect(unanimousDecision([1, 0], 1)).toBe('reject');
+  });
 });

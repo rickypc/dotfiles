@@ -1,5 +1,5 @@
 import { Database } from 'bun:sqlite';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import type { CheckResult } from '../contracts.js';
@@ -9,6 +9,7 @@ import {
   type MatrixEvidence,
   matrixFingerprintFor,
 } from '../quality-engine/matrix.js';
+import { sha256Hex } from '../quality-engine/seal.js';
 
 export interface AccessEventInput {
   readonly ablationDelta?: 'uplift' | 'harm' | 'no-difference';
@@ -328,8 +329,6 @@ const sessionIdFor = (event: AccessEventInput): string => {
   return sessionId;
 };
 
-const sha256 = (value: string): string => createHash('sha256').update(value, 'utf8').digest('hex');
-
 const validateTokenCount = (event: AccessEventInput): void => {
   if (
     event.tokenCount !== undefined
@@ -400,7 +399,7 @@ export const recordSearchAccess = async (
         new Date().toISOString(),
         input.sessionId?.trim() || 'unattributed',
         query,
-        sha256(query.toLocaleLowerCase('en-US')),
+        sha256Hex(query.toLocaleLowerCase('en-US')),
       );
     const insertHit = database.query(`
       INSERT INTO search_hits (event_id, rank, resource_type, resource_id, content_hash, title)
@@ -758,7 +757,7 @@ export const judgeKnowledgeAdmission = (
   const admitted = passed === results.length;
   return {
     admitted,
-    contentHash: sha256(input.renderedContent),
+    contentHash: sha256Hex(input.renderedContent),
     matrixFingerprint: matrixFingerprintFor(knowledgeAdmissionMatrix),
     results,
     score: { passed, total: results.length },
@@ -932,7 +931,7 @@ const judgmentFor = (
 };
 
 export const queryHashFor = (query: string): string =>
-  sha256(redactQuery(query).toLocaleLowerCase('en-US'));
+  sha256Hex(redactQuery(query).toLocaleLowerCase('en-US'));
 
 export const reportSessionAccess = async (
   kbRoot: string,

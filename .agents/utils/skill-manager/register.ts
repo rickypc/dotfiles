@@ -1,6 +1,7 @@
 import type { FileSystem } from '../filesystem.js';
 import { formatJson } from '../json-format.js';
 import { sha256Hex } from '../quality-engine/seal.js';
+import { isRecord, readOptional } from '../quality-engine/shared.js';
 
 export interface RegisterOptions {
   readonly write: boolean;
@@ -18,6 +19,11 @@ type Substitution = readonly [from: string, to: string];
 
 const REFERENCE = /^skills\/([^/]+)\/references\/([^/]+)\.md$/u;
 
+// Adds a copy of every list entry that names the skill's SKILL.md artifacts, rewritten for the
+// new reference, so a reference document is registered exactly like the skill document.
+const childrenOf = (node: unknown): readonly unknown[] =>
+  Array.isArray(node) ? node : isRecord(node) ? Object.values(node) : [];
+
 const dropRepeats = (list: unknown[]): void => {
   const seen = new Set<string>();
   for (let index = 0; index < list.length; index += 1) {
@@ -30,14 +36,6 @@ const dropRepeats = (list: unknown[]): void => {
     }
   }
 };
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null && !Array.isArray(value);
-
-// Adds a copy of every list entry that names the skill's SKILL.md artifacts, rewritten for the
-// new reference, so a reference document is registered exactly like the skill document.
-const childrenOf = (node: unknown): readonly unknown[] =>
-  Array.isArray(node) ? node : isRecord(node) ? Object.values(node) : [];
 
 const dedupe = (node: unknown): void => {
   if (Array.isArray(node)) {
@@ -75,17 +73,6 @@ const parseDocument = (document: string): { base: string; skill: string } => {
 
 const queryIdsOf = (text: string): readonly string[] =>
   (JSON.parse(text) as { queries: readonly { id: string }[] }).queries.map((query) => query.id);
-
-const readOptional = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  path: string,
-): Promise<string | undefined> => {
-  try {
-    return await fileSystem.readFile(path, 'utf8');
-  } catch {
-    return undefined;
-  }
-};
 
 const refreshNode = async (
   node: Record<string, unknown>,

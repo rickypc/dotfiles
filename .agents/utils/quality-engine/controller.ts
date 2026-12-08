@@ -1,5 +1,5 @@
-import type { ProbeSelection, ProbeVectorCandidate } from './candidate-frontier.js';
-import { selectProbeCandidate } from './candidate-frontier.js';
+import type { ProbeSelection, ProbeVectorCandidate } from './frontier.js';
+import { selectProbeCandidate } from './frontier.js';
 import type { EvidenceReceipt } from './receipt.js';
 import { receiptPasses } from './receipt.js';
 import type { WorkflowState } from './state.js';
