@@ -242,3 +242,10 @@ describe('createEngineStore', () => {
     expect(one.id).not.toBe(two.id);
   });
 });
+
+test('appendRowText appends one row and supplies a missing newline', async () => {
+  const { appendRowText } = await import('../../../utils/quality-engine/store.js');
+  expect(appendRowText('', { a: 1 })).toBe('{"a":1}\n');
+  expect(appendRowText('{"x":1}\n', { a: 1 })).toBe('{"x":1}\n{"a":1}\n');
+  expect(appendRowText('{"x":1}', { a: 1 })).toBe('{"x":1}\n{"a":1}\n');
+});

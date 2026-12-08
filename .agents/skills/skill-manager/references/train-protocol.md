@@ -2,7 +2,7 @@
 
 Skill Manager owns this protocol for evaluation training and objective-reader execution across the
 global and supported project-local `.agents` scopes. This reference owns the training loop that
-`/loom skill-train` runs. The invocation grammar stays in the parent Usage section; the scripts own
+`/loom skill train` runs. The invocation grammar stays in the parent Usage section; the scripts own
 every number. The only LLM boundary is the executing agent and the fresh child agents it spawns. No
 provider endpoint, credential, or model identifier is configured, read, or embedded.
 

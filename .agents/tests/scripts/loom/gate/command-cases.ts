@@ -5,6 +5,7 @@ import type { GateDependencies } from '../../../../scripts/loom/gate/index.js';
 import { defaultContext } from '../../../../utils/cli/context.js';
 import { runCommand } from '../../../../utils/cli/index.js';
 import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js';
+import { parseReceipt } from '../../../../utils/quality-engine/target.js';
 
 interface GateCommandContext {
   readonly CENTRAL_SET: string;
@@ -54,7 +55,11 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
     test('parses paths and reasons', () => {
       expect(parseRecordArguments(['a.md', '--allow-equal', 'typo fix', 'b.md'])).toEqual({
         documents: ['a.md', 'b.md'],
-        options: { allowEqualReason: 'typo fix', guardOnly: false, rebaselineReason: undefined },
+        options: {
+          allowEqualReason: 'typo fix',
+          guardOnly: false,
+          rebaselineReason: undefined,
+        },
       });
       expect(parseRecordArguments(['--rebaseline', 'new model']).options.rebaselineReason).toBe(
         'new model',
@@ -113,7 +118,7 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
       const failed = await exec(['verify'], broken);
       expect(failed.code).toBe(1);
       expect(JSON.parse(failed.out[0] ?? '').diagnostics[0]).toContain('not an error');
-      const packaged = await exec(['package-check', 'AGENTS.md'], {
+      const packaged = await exec(['verify', '--package', 'AGENTS.md'], {
         ...harness.deps,
         tokenCounter: async () => 'tokenizer missing',
       });
@@ -121,7 +126,9 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
       expect(JSON.parse(packaged.out[0] ?? '').data.output).toContain('tokenizer missing');
       const help = await exec(['--help']);
       expect(help.code).toBe(0);
-      expect(help.out[0]).toContain('evaluate-batch');
+      expect(help.out[0]).toContain('--candidates');
+      expect(help.out[0]).not.toContain('evaluate-batch');
+      expect(help.out[0]).not.toContain('package-check');
     });
   });
 };
@@ -210,6 +217,7 @@ const projectTree = {
 };
 const commandsOf = (harness: GateCommandHarness): string[] =>
   harness.executor.mock.calls.map(([spec]) => (spec as CommandSpec).args.join(' '));
+
 const projectHarness = (context: GateCommandContext): GateCommandHarness => {
   const { DOCUMENT, ROOT, SET, makeHarness } = context;
   const harness = makeHarness({ tree: projectTree });
@@ -240,7 +248,9 @@ const registerAgentRootRecordCases = (context: GateCommandContext): void => {
       expect(await run(['record', '--agents-root', PROJECT, DOCUMENT], harness.deps)).toBe(0);
 
       expect(harness.files.has(path.join(ROOT, RECEIPT))).toBe(false);
-      expect(JSON.parse(harness.files.get(path.join(PROJECT, RECEIPT)) ?? '{}')).toMatchObject({
+      expect(
+        parseReceipt(harness.files.get(path.join(PROJECT, RECEIPT)) ?? '') ?? {},
+      ).toMatchObject({
         document: DOCUMENT,
         setPath: SET,
       });
@@ -304,6 +314,22 @@ const registerAgentRootValidationCases = (context: GateCommandContext): void => 
       ).rejects.toThrow('gated only for the default root');
       expect(harness.executor).not.toHaveBeenCalled();
       expect(usage()).toContain('--agents-root <absolute-path>');
+    });
+  });
+};
+
+const registerRetiredSchemaCases = (context: GateCommandContext): void => {
+  const { DOCUMENT, RECEIPT, run } = context;
+  describe('retired receipt schema', () => {
+    test('verify rejects a schema 1 receipt with a message naming the retired layout', async () => {
+      const harness = projectHarness(context);
+      await run(['record', '--agents-root', PROJECT, DOCUMENT], harness.deps);
+      const stored = JSON.parse(harness.files.get(path.join(PROJECT, RECEIPT)) ?? '{}');
+      harness.files.set(path.join(PROJECT, RECEIPT), JSON.stringify({ ...stored, schema: 1 }));
+      harness.output.length = 0;
+
+      expect(await run(['verify', '--agents-root', PROJECT], harness.deps)).toBe(1);
+      expect(harness.output.join('')).toContain('retired schema 1');
     });
   });
 };
@@ -488,11 +514,22 @@ const registerEvaluateBatchCases = (context: GateCommandContext): void => {
       const harness = batchHarness();
       const { code, out } = await execCommand(
         createCommand,
-        ['evaluate-batch', '/req.json', '--format', 'text'],
+        ['record', '--dry-run', '--candidates', '/req.json', '--format', 'text'],
         harness.deps,
       );
       expect(code).toBe(0);
       expect(JSON.parse(out[0] ?? '').targets).toHaveLength(1);
+    });
+
+    test.each<[readonly string[]]>([
+      [['record', '--dry-run']],
+      [['record', '--candidates', '/req.json']],
+      [['record', '--dry-run', '--candidates', '--guard-only', '/req.json']],
+      [['record', '--dry-run', '--candidates', '--allow-equal', 'why', '/req.json']],
+      [['verify', 'AGENTS.md']],
+    ])('the command refuses the flag shape %p with exit 2', async (args) => {
+      const { code } = await execCommand(createCommand, args, batchHarness().deps);
+      expect(code).toBe(2);
     });
 
     test.each<[readonly string[]]>([
@@ -570,6 +607,7 @@ export const registerGateCommandCases = (context: GateCommandContext): void => {
   registerCalibrateCases(context);
   registerEvaluateBatchCases(context);
   registerAgentRootRecordCases(context);
+  registerRetiredSchemaCases(context);
   registerAgentRootValidationCases(context);
   registerGateArgumentCases(context);
   registerGateRecordFailureCases(context);

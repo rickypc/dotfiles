@@ -1,4 +1,10 @@
 {
+  "answerer": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
   "baseline": {
     "trainPassed": [
       "train-01",
@@ -14,15 +20,6 @@
       "train-11"
     ],
     "validationPassed": 0
-  },
-  "decision": "perfect",
-  "document": "skills/skill-manager/references/skill-template.md",
-  "documentSha256": "4b947a56af34923de40441c33d803b4af0c90f58a799435fd9dcd0530af94e13",
-  "fingerprint": {
-    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
-    "maxNewTokens": 16,
-    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
-    "readerVersion": "reader-v11"
   },
   "measurement": {
     "trainFailed": [],
@@ -42,9 +39,18 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
-  "schema": 1,
-  "selfSha256": "4aa259f18fd5482c9f2f551468279d467e4ce28a55e138e3edf47b2a26c642f0",
-  "setPath": "evals/skills/skill-manager/comprehension/references-skill-template.json",
-  "setSha256": "b907d4879a29efea5abe69e75351fe212422f912f526bf9fb7697d2486b4e65d"
+  "policy": {
+    "decision": "perfect",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "evals/skills/skill-manager/comprehension/references-skill-template.json",
+    "sha256": "b907d4879a29efea5abe69e75351fe212422f912f526bf9fb7697d2486b4e65d"
+  },
+  "schema": 2,
+  "selfSha256": "d69518dbd88cab7034444ddfb38b7174e9e889b8a824f3db716ca4ad3a930741",
+  "subject": {
+    "path": "skills/skill-manager/references/skill-template.md",
+    "sha256": "4b947a56af34923de40441c33d803b4af0c90f58a799435fd9dcd0530af94e13"
+  }
 }

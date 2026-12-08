@@ -5,6 +5,7 @@ import * as realOs from 'node:os';
 import path from 'node:path';
 import type { GateDependencies, Receipt } from '../../../../../scripts/loom/gate/index.js';
 import type { CommandResult, CommandSpec } from '../../../../../utils/contracts.js';
+import { parseReceipt, receiptText } from '../../../../../utils/quality-engine/target.js';
 
 const realProcess = await import('../../../../../utils/process.js');
 const realObjectiveReader = await import('../../../../../scripts/loom/runtime/index.js');
@@ -151,7 +152,7 @@ const receiptFor = (
         validationTotal: skills.length,
       },
       reason: '',
-      schema: 1,
+      schema: 2,
       setPath: 'skills/*/evals/trigger-queries.json',
       setSha256: setSha(skills),
       ...overrides,
@@ -250,7 +251,7 @@ describe('verifying the routing receipt', () => {
   const withReceipt = (receipt: Receipt | undefined, options = {}) => {
     const harness = makeDeps(options);
     if (receipt) {
-      harness.files.set(path.join(ROOT, ROUTING_RECEIPT), JSON.stringify(receipt));
+      harness.files.set(path.join(ROOT, ROUTING_RECEIPT), receiptText(receipt));
     }
     return harness;
   };
@@ -329,11 +330,11 @@ describe('recording the routing receipt', () => {
     expect(
       commands.filter((line) => line.includes('train measure /agents/skills/aidx')),
     ).toHaveLength(1);
-    const written = JSON.parse(harness.files.get(path.join(ROOT, ROUTING_RECEIPT)) ?? '{}');
-    expect(written.documentSha256).toBe(CATALOG_SHA);
-    expect(written.fingerprint).toEqual(currentFingerprint(true));
-    expect(written.measurement.trainPassed).toEqual(['aidp/a1', 'aidp/a2', 'aidx/a1', 'aidx/a2']);
-    expect(written.measurement.validationTotal).toBe(2);
+    const written = parseReceipt(harness.files.get(path.join(ROOT, ROUTING_RECEIPT)) ?? '');
+    expect(written?.documentSha256).toBe(CATALOG_SHA);
+    expect(written?.fingerprint).toEqual(currentFingerprint(true));
+    expect(written?.measurement.trainPassed).toEqual(['aidp/a1', 'aidp/a2', 'aidx/a1', 'aidx/a2']);
+    expect(written?.measurement.validationTotal).toBe(2);
     expect(harness.output.join('')).toContain(
       'ACCEPTED descriptions (train 4/4, validation 2/2; aidp 2/2, aidx 2/2) as baseline',
     );
@@ -342,7 +343,7 @@ describe('recording the routing receipt', () => {
 
   test('a lower score is rejected with the per-skill diagnosis and the old receipt stays', async () => {
     const harness = makeDeps({ measures: { aidp: measureStdout(['a2'], ['a1']) } });
-    const before = JSON.stringify(receiptFor());
+    const before = receiptText(receiptFor());
     harness.files.set(path.join(ROOT, ROUTING_RECEIPT), before);
 
     expect(await record([ROUTING_TOKEN], {}, harness.deps)).toBe(1);
@@ -373,7 +374,7 @@ describe('recording the routing receipt', () => {
         validationTotal: 2,
       },
     });
-    harness.files.set(path.join(ROOT, ROUTING_RECEIPT), JSON.stringify(partial));
+    harness.files.set(path.join(ROOT, ROUTING_RECEIPT), receiptText(partial));
 
     expect(await record([ROUTING_TOKEN], {}, harness.deps)).toBe(1);
     expect(harness.output.join('')).toContain(
@@ -383,13 +384,15 @@ describe('recording the routing receipt', () => {
     const changed = makeDeps({ measures: { aidx: measureStdout(['a1'], ['a2']) } });
     changed.files.set(
       path.join(ROOT, ROUTING_RECEIPT),
-      JSON.stringify(
+      receiptText(
         receiptFor({ fingerprint: { ...currentFingerprint(true), readerVersion: 'old' } }),
       ),
     );
 
     expect(await record([ROUTING_TOKEN], { rebaselineReason: 'new model' }, changed.deps)).toBe(0);
-    expect(JSON.parse(changed.files.get(path.join(ROOT, ROUTING_RECEIPT)) ?? '{}')).toMatchObject({
+    expect(
+      parseReceipt(changed.files.get(path.join(ROOT, ROUTING_RECEIPT)) ?? '') ?? {},
+    ).toMatchObject({
       decision: 'rebaseline',
       reason: 'new model',
     });
@@ -414,8 +417,8 @@ describe('recording the routing receipt', () => {
       .map(([spec]) => (spec as CommandSpec).args.join(' '))
       .filter((line) => line.includes('train measure'));
     expect(measured).toHaveLength(5);
-    const written = JSON.parse(harness.files.get(path.join(ROOT, ROUTING_RECEIPT)) ?? '{}');
-    expect(written.measurement.trainPassed).toHaveLength(10);
+    const written = parseReceipt(harness.files.get(path.join(ROOT, ROUTING_RECEIPT)) ?? '');
+    expect(written?.measurement.trainPassed).toHaveLength(10);
   });
 
   test('a failed measurement is reported for the routing target', async () => {

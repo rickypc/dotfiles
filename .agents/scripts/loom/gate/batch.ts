@@ -1,5 +1,6 @@
 import path from 'node:path';
 import type { CommandExecutor } from '../../../utils/process.js';
+import { type Measurement, NO_MEASUREMENT } from '../../../utils/quality-engine/decide.js';
 import {
   blindDocumentBundleFor,
   editorMeasurementOf,
@@ -36,7 +37,7 @@ export interface BatchCandidateResult {
   readonly failures: readonly BatchFailure[];
   readonly id: string;
   readonly intents: readonly IntentResult[];
-  readonly measurement: BatchMeasurement;
+  readonly measurement: Measurement;
   readonly passed: Readonly<Record<string, boolean>>;
   // Set when the reader's preflight rejected the candidate; nothing else in the result is measured.
   readonly rejected?: readonly { readonly check: string; readonly reason: string }[];
@@ -65,16 +66,12 @@ export interface BatchFailure {
 
 export interface BatchHooks<Fingerprint> {
   readonly fingerprint: () => Fingerprint;
-  readonly measurementOf: (stdout: string) => BatchMeasurement;
+  readonly measurementOf: (stdout: string) => Measurement;
   readonly targetOf: (document: string) => { readonly setPath: string; readonly skill?: string };
 }
 
-export interface BatchMeasurement {
-  readonly trainFailed: readonly string[];
-  readonly trainPassed: readonly string[];
-  readonly validationPassed: number;
-  readonly validationTotal: number;
-}
+// The librarian still imports the old name; it moves onto the core in a later plan (E-4).
+export type BatchMeasurement = Measurement;
 
 export interface BatchRequest {
   readonly targets: readonly BatchTarget[];
@@ -321,7 +318,7 @@ const mapOf = (
 
 const failuresFor = async (
   entry: Prepared,
-  measurement: BatchMeasurement,
+  measurement: Measurement,
   deps: BatchDeps,
 ): Promise<readonly BatchFailure[]> => {
   const answers = jsonLines(await deps.readText(entry.answersPath));
@@ -473,7 +470,7 @@ const rejectedResult = (
   failures: [],
   id: entry.candidateId,
   intents: [],
-  measurement: { trainFailed: [], trainPassed: [], validationPassed: 0, validationTotal: 0 },
+  measurement: NO_MEASUREMENT,
   passed: {},
   rejected,
   sourceSha256: entry.sourceSha256,

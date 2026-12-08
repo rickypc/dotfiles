@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto';
 import type { FileSystem } from '../filesystem.js';
 import { formatJson } from '../json-format.js';
+import { sha256Hex } from '../quality-engine/seal.js';
 
 export interface RegisterOptions {
   readonly write: boolean;
@@ -87,6 +87,39 @@ const readOptional = async (
   }
 };
 
+const refreshNode = async (
+  node: Record<string, unknown>,
+  fileSystem: Pick<FileSystem, 'readFile'>,
+  root: string,
+): Promise<void> => {
+  if (typeof node.sourcePath === 'string' && typeof node.sha256 === 'string') {
+    const text = await readOptional(fileSystem, `${root}/${node.sourcePath}`);
+    node.sha256 = text === undefined ? node.sha256 : sha256Hex(text);
+  }
+  if (typeof node.setPath === 'string' && Array.isArray(node.queryIds)) {
+    const text = await readOptional(fileSystem, `${root}/${node.setPath}`);
+    if (text !== undefined) {
+      const ids = queryIdsOf(text);
+      node.queryIds = ids;
+      node.queryCount = ids.length;
+    }
+  }
+};
+
+// Recomputes every source hash and every comprehension query list from the files on disk.
+const refresh = async (
+  node: unknown,
+  fileSystem: Pick<FileSystem, 'readFile'>,
+  root: string,
+): Promise<void> => {
+  if (isRecord(node)) {
+    await refreshNode(node, fileSystem, root);
+  }
+  for (const child of childrenOf(node)) {
+    await refresh(child, fileSystem, root);
+  }
+};
+
 const requireFiles = async (
   fileSystem: Pick<FileSystem, 'exists'>,
   root: string,
@@ -138,41 +171,6 @@ const insertClones = (node: unknown, pairs: readonly Substitution[]): void => {
     for (const child of childrenOf(node)) {
       insertClones(child, pairs);
     }
-  }
-};
-
-const sha256 = (text: string): string => createHash('sha256').update(text).digest('hex');
-
-const refreshNode = async (
-  node: Record<string, unknown>,
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  root: string,
-): Promise<void> => {
-  if (typeof node.sourcePath === 'string' && typeof node.sha256 === 'string') {
-    const text = await readOptional(fileSystem, `${root}/${node.sourcePath}`);
-    node.sha256 = text === undefined ? node.sha256 : sha256(text);
-  }
-  if (typeof node.setPath === 'string' && Array.isArray(node.queryIds)) {
-    const text = await readOptional(fileSystem, `${root}/${node.setPath}`);
-    if (text !== undefined) {
-      const ids = queryIdsOf(text);
-      node.queryIds = ids;
-      node.queryCount = ids.length;
-    }
-  }
-};
-
-// Recomputes every source hash and every comprehension query list from the files on disk.
-const refresh = async (
-  node: unknown,
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  root: string,
-): Promise<void> => {
-  if (isRecord(node)) {
-    await refreshNode(node, fileSystem, root);
-  }
-  for (const child of childrenOf(node)) {
-    await refresh(child, fileSystem, root);
   }
 };
 

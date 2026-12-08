@@ -141,7 +141,7 @@ test('defines the distinct lint commands under one agents root', () => {
   ]);
   expect(commands.every(({ spec }) => spec.cwd === '/agents')).toBe(true);
   expect(commands[0]?.spec.args.join(' ')).toContain(
-    'scripts/loom/index.ts skill-audit "$PWD" --check',
+    'scripts/loom/index.ts skill audit "$PWD" --check',
   );
   expect(commands[2]?.spec.args.join(' ')).toContain('*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}');
   expect(commands[3]?.spec.args.join(' ')).toContain('scripts/loom/index.ts verify');

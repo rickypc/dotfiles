@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
@@ -8,18 +7,22 @@ import type { CommandDeclaration } from '../../../utils/cli/declaration.js';
 import { errorMessage } from '../../../utils/cli/errors.js';
 import type { CommandExecutor } from '../../../utils/process.js';
 import { bunExecutor } from '../../../utils/process.js';
-import { keptSkillDirectoryNames } from '../../../utils/scan-ignore.js';
+import type { DecidePolicy } from '../../../utils/quality-engine/decide.js';
+import { decide } from '../../../utils/quality-engine/decide.js';
+import { sha256Hex } from '../../../utils/quality-engine/seal.js';
+import type { Receipt, Target } from '../../../utils/quality-engine/target.js';
 import {
-  cacheRootOf,
-  DOCUMENT_READER_VERSION,
-  isNoAdapterFailure,
-  MAX_NEW_TOKENS,
-  MODEL_REVISION,
-  READER_VERSION,
-  ROUTER_MAX_NEW_TOKENS,
-  ROUTER_VERSION,
-  VENDORED_BUNDLE_SHA256,
-} from '../runtime/index.js';
+  fingerprintMatches,
+  judge,
+  parseReceipt,
+  receiptFor,
+  receiptText,
+  recordedProblems,
+  sealReceipt,
+  unreadableReceipt,
+  withProblems,
+} from '../../../utils/quality-engine/target.js';
+import { cacheRootOf, MODEL_REVISION } from '../runtime/index.js';
 import { evaluateBatch } from './batch.js';
 import { calibrateOwners } from './calibrate.js';
 import { buildCommand } from './command.js';
@@ -39,14 +42,17 @@ import {
   routingSkillTarget,
   setPathFor,
 } from './paths.js';
-import { policyContext, policyProblems } from './policy.js';
-import { assertNotRejected, orRejected, preflightFlags } from './preflight.js';
-import { recordCounterfactual } from './record-check.js';
-import type { RoutingRuntime } from './routing.js';
+import { policyContext } from './policy.js';
+import { orRejected } from './preflight.js';
 import {
-  recordRouting as recordRoutingImpl,
-  verifyRouting as verifyRoutingImpl,
-} from './routing.js';
+  catalogSha,
+  currentFingerprint,
+  type Measured,
+  measureDocument,
+  measurementOf,
+} from './reader.js';
+import { recordCounterfactual } from './record-check.js';
+import { recordRouting, verifyRouting } from './routing.js';
 import {
   loadTokenCounter,
   mergeChecks,
@@ -55,10 +61,22 @@ import {
   tokenChecks,
 } from './tokens.js';
 
+export type {
+  Baseline,
+  Decision,
+  Measurement,
+  Verdict,
+} from '../../../utils/quality-engine/decide.js';
+export type { Fingerprint, Receipt } from '../../../utils/quality-engine/target.js';
+export { activationSkills, verifyRouting } from './routing.js';
 export type { GateTarget };
 export {
   CATALOG_ROUTING_RECEIPT,
+  catalogSha,
+  currentFingerprint,
   DESCRIPTION_PREFIX,
+  decide,
+  fingerprintMatches,
   instructionDocuments,
   isGlobalAgentsRoot,
   RECEIPT_DIRECTORY,
@@ -66,44 +84,16 @@ export {
   ROUTING_RECEIPT,
   ROUTING_TOKEN,
   receiptPathFor,
+  receiptText as formatReceipt,
   routingReceiptPathFor,
   routingSkillTarget,
+  sealReceipt,
   setPathFor,
 };
-
-export interface Baseline {
-  readonly trainPassed: readonly string[];
-  readonly validationPassed: number;
-}
-
-interface DecideOptions extends RecordOptions {
-  // Routing compares score totals: the router reads every description, so one edit moves other
-  // skills' probes; a per-probe rule would reject edits for noise the editor cannot control.
-  readonly aggregate?: boolean;
-  // Train probes a rule change can flip; present only where the document has calibrated atoms.
-  readonly core?: readonly string[];
-  readonly fingerprintChanged: boolean;
-}
-
-export type Decision =
-  | 'allowed-equal'
-  | 'baseline'
-  | 'guard-only'
-  | 'improved'
-  | 'perfect'
-  | 'rebaseline'
-  | 'swap';
 
 export interface DirectoryItem {
   readonly isDirectory: boolean;
   readonly name: string;
-}
-
-export interface Fingerprint {
-  readonly bundleSha256: string;
-  readonly maxNewTokens: number;
-  readonly modelRevision: string;
-  readonly readerVersion: string;
 }
 
 export interface GateDependencies {
@@ -128,24 +118,6 @@ interface Inputs {
   readonly setText: string;
 }
 
-type JsonFormatter = (value: unknown, indent: number, lead: number) => string;
-
-interface Measured {
-  readonly answers: string;
-  readonly bundle: string;
-  readonly measurement: Measurement;
-  readonly rawReplies: string;
-  readonly readerLog: string;
-  readonly work: string;
-}
-
-export interface Measurement {
-  readonly trainFailed: readonly string[];
-  readonly trainPassed: readonly string[];
-  readonly validationPassed: number;
-  readonly validationTotal: number;
-}
-
 interface ProbeDetail {
   readonly evidence?: string;
   readonly expected?: string;
@@ -162,34 +134,12 @@ interface ProbeSet {
   }[];
 }
 
-export interface Receipt {
-  readonly baseline: Baseline | null;
-  readonly catalogManifestSha256?: string;
-  readonly counterfactual?: { readonly probes: number; readonly seed: number };
-  readonly decision: Decision;
-  readonly document: string;
-  readonly documentSha256: string;
-  readonly fingerprint: Fingerprint;
-  readonly measurement: Measurement;
-  readonly reason: string;
-  readonly runId?: string;
-  readonly runReferenceSha256?: string;
-  readonly schema: 1;
-  readonly selfSha256: string;
-  readonly setPath: string;
-  readonly setSha256: string;
-}
-
 export interface RecordOptions {
   readonly allowEqualReason?: string;
   readonly guardOnly?: boolean;
   readonly rebaselineReason?: string;
   readonly swapReason?: string;
 }
-
-export type Verdict =
-  | { readonly accepted: true; readonly decision: Decision; readonly problems: readonly string[] }
-  | { readonly accepted: false; readonly decision?: never; readonly problems: readonly string[] };
 
 export const ROUTING_BATCH = 4;
 
@@ -199,21 +149,6 @@ const activeTrainIds = (set: ProbeSet): readonly string[] =>
   (set.queries ?? [])
     .filter((query) => query.split === 'train' && query.retired === undefined)
     .map((query) => query.id);
-
-const baselineOf = (previous: Receipt | undefined): Baseline | null =>
-  previous === undefined
-    ? null
-    : {
-        trainPassed: previous.measurement.trainPassed,
-        validationPassed: previous.measurement.validationPassed,
-      };
-
-export const currentFingerprint = (routing = false): Fingerprint => ({
-  bundleSha256: VENDORED_BUNDLE_SHA256,
-  maxNewTokens: routing ? ROUTER_MAX_NEW_TOKENS : MAX_NEW_TOKENS,
-  modelRevision: MODEL_REVISION,
-  readerVersion: routing ? `${READER_VERSION}+${ROUTER_VERSION}` : DOCUMENT_READER_VERSION,
-});
 
 export const defaultDependencies = (agentsRoot = PACKAGE_ROOT): GateDependencies => ({
   agentsRoot,
@@ -232,7 +167,7 @@ export const defaultDependencies = (agentsRoot = PACKAGE_ROOT): GateDependencies
       return undefined;
     }
   },
-  sha256: (text) => createHash('sha256').update(text).digest('hex'),
+  sha256: sha256Hex,
   tokenCounter: () =>
     loadTokenCounter({
       cacheRoot: cacheRootOf(process.env, homedir()),
@@ -254,323 +189,6 @@ export const defaultDependencies = (agentsRoot = PACKAGE_ROOT): GateDependencies
   },
 });
 
-export const fingerprintMatches = (left: Fingerprint, right: Fingerprint): boolean =>
-  left.bundleSha256 === right.bundleSha256
-  && left.maxNewTokens === right.maxNewTokens
-  && left.modelRevision === right.modelRevision
-  && left.readerVersion === right.readerVersion;
-
-const gainedScore = (
-  candidate: Measurement,
-  baseline: Baseline,
-  aggregate: boolean | undefined,
-): boolean =>
-  (aggregate
-    ? candidate.trainPassed.length > baseline.trainPassed.length
-    : candidate.trainPassed.some((id) => !baseline.trainPassed.includes(id)))
-  || candidate.validationPassed > baseline.validationPassed;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
-
-// Keys are sorted at every depth so the stored file satisfies the repository's sorted-keys lint and
-// the seal does not depend on object construction order.
-const canonicalize = (value: unknown): unknown => {
-  if (Array.isArray(value)) {
-    return value.map(canonicalize);
-  }
-  return isRecord(value)
-    ? Object.fromEntries(
-        Object.keys(value)
-          .sort()
-          .map((key) => [key, canonicalize(value[key])]),
-      )
-    : value;
-};
-
-const measurementOf = (stdout: string): Measurement => {
-  const parsed: unknown = JSON.parse(stdout);
-  const measurement = isRecord(parsed) ? parsed.measurement : undefined;
-  const train = isRecord(measurement) ? measurement.trainQueries : undefined;
-  const validation = isRecord(measurement) ? measurement.validation : undefined;
-  if (!Array.isArray(train) || !isRecord(validation)) {
-    throw new Error('train measure returned no trainQueries or validation.');
-  }
-  const entries = train as readonly { readonly id: string; readonly passed: boolean }[];
-  return {
-    trainFailed: entries.filter((entry) => !entry.passed).map((entry) => entry.id),
-    trainPassed: entries.filter((entry) => entry.passed).map((entry) => entry.id),
-    validationPassed: Number(validation.passedQueries),
-    validationTotal: Number(validation.totalQueries),
-  };
-};
-
-const optionValue = (args: readonly string[], flag: string): string | undefined => {
-  const index = args.indexOf(flag);
-  const value = index === -1 ? undefined : args[index + 1];
-  return value?.startsWith('--') ? undefined : value;
-};
-
-const parseReceipt = (content: string): Receipt | undefined => {
-  try {
-    const value: unknown = JSON.parse(content);
-    return isRecord(value) && value.schema === 1 ? (value as unknown as Receipt) : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
-const readerFailureDetails = (stdout: string, stderr: string): string => {
-  const text = stdout.trim();
-  const details = text.startsWith('{') ? text : stderr.trim() || text;
-  return details.slice(0, 500) || '(no output captured)';
-};
-
-const measureDocument = async (target: GateTarget, deps: GateDependencies): Promise<Measured> => {
-  const work = await deps.makeTempDir();
-  const set = target.skill
-    ? path.join(deps.agentsRoot, 'skills', target.skill)
-    : path.join(deps.agentsRoot, target.setPath);
-  const script = (name: string): string => path.join(deps.toolsRoot, 'scripts', name);
-  const bundle = path.join(work, 'bundle.json');
-  const answers = path.join(work, 'answers.jsonl');
-  const rawReplies = path.join(work, 'raw-replies.jsonl');
-  const built = await deps.executor({
-    args: [script('loom/index.ts'), '--format', 'text', 'skill-train', 'bundle', set],
-    command: 'bun',
-  });
-  if (built.code !== 0) {
-    throw new Error(`train bundle failed: ${built.stderr.trim()}`);
-  }
-  await deps.writeText(bundle, built.stdout);
-  const read = await deps.executor({
-    args: [
-      script('loom/runtime/index.ts'),
-      '--raw-replies',
-      rawReplies,
-      ...preflightFlags(target, deps.agentsRoot),
-      bundle,
-      answers,
-    ],
-    command: 'bun',
-    timeoutMs: 20 * 60 * 1000,
-  });
-  assertNotRejected(read.code, read.stderr);
-  if (read.code !== 0) {
-    const hint = isNoAdapterFailure(read.stdout)
-      ? ' (no GPU adapter: run this command outside the sandbox)'
-      : '';
-    const details = readerFailureDetails(read.stdout, read.stderr);
-    throw new Error(`objective reader exited ${read.code}${hint}: ${details}`);
-  }
-  const measured = await deps.executor({
-    args: [
-      script('loom/index.ts'),
-      '--format',
-      'text',
-      'skill-train',
-      'measure',
-      set,
-      answers,
-      '--measure-only',
-      '--ledger-root',
-      path.join(work, 'ledger'),
-    ],
-    command: 'bun',
-  });
-  if (measured.code !== 0) {
-    throw new Error(`train measure failed: ${measured.stderr.trim()}`);
-  }
-  return {
-    answers,
-    bundle,
-    measurement: measurementOf(measured.stdout),
-    rawReplies,
-    readerLog: read.stderr,
-    work,
-  };
-};
-
-const reasonProblems = (receipt: Receipt): string[] =>
-  ['allowed-equal', 'rebaseline', 'swap'].includes(receipt.decision) && receipt.reason.trim() === ''
-    ? [`The ${receipt.decision} decision has no recorded reason.`]
-    : [];
-
-// The never-worse rule: nothing that passed at baseline may fail now, held-out validation may not
-// lose a pass, and a target that still has failing train probes must gain at least one pass.
-const rebaselineVerdict = (options: DecideOptions): Verdict =>
-  options.rebaselineReason
-    ? { accepted: true, decision: 'rebaseline', problems: [] }
-    : {
-        accepted: false,
-        problems: [
-          'The reader changed since the baseline, so scores are not comparable; rerun with --rebaseline <reason>.',
-        ],
-      };
-
-const sameIds = (left: readonly string[], right: readonly string[]): boolean =>
-  left.length === right.length && [...left].sort().join('\n') === [...right].sort().join('\n');
-
-const worseProblems = (
-  candidate: Measurement,
-  baseline: Baseline,
-  aggregate: boolean | undefined,
-): string[] => {
-  const problems = aggregate
-    ? candidate.trainPassed.length < baseline.trainPassed.length
-      ? [
-          `Train score fell from ${baseline.trainPassed.length} to ${candidate.trainPassed.length} passing probes.`,
-        ]
-      : []
-    : baseline.trainPassed
-        .filter((id) => candidate.trainFailed.includes(id))
-        .map((id) => `Train probe ${id} passed at baseline and now fails.`);
-  if (candidate.validationTotal > 0 && candidate.validationPassed < baseline.validationPassed) {
-    problems.push(
-      `Held-out validation fell from ${baseline.validationPassed} to ${candidate.validationPassed} passing probes.`,
-    );
-  }
-  return problems;
-};
-
-export const decide = (
-  candidate: Measurement,
-  baseline: Baseline | null,
-  options: DecideOptions,
-): Verdict => {
-  if (baseline === null) {
-    return { accepted: true, decision: 'baseline', problems: [] };
-  }
-  if (options.fingerprintChanged) {
-    return rebaselineVerdict(options);
-  }
-  const policy =
-    options.core === undefined
-      ? undefined
-      : policyProblems(candidate, baseline, options.core, options.swapReason);
-  const problems = policy?.problems ?? worseProblems(candidate, baseline, options.aggregate);
-  if (problems.length > 0) {
-    return { accepted: false, problems };
-  }
-  if (policy?.swapped) {
-    return { accepted: true, decision: 'swap', problems: [] };
-  }
-  if (gainedScore(candidate, baseline, options.aggregate)) {
-    return { accepted: true, decision: 'improved', problems: [] };
-  }
-  if (candidate.trainFailed.length === 0) {
-    return { accepted: true, decision: 'perfect', problems: [] };
-  }
-  return options.allowEqualReason
-    ? { accepted: true, decision: 'allowed-equal', problems: [] }
-    : {
-        accepted: false,
-        problems: [
-          'The edit did not improve a target that still has failing probes; rewrite until a probe newly passes, or rerun with --allow-equal <reason>.',
-        ],
-      };
-};
-
-const comparisonProblems = (receipt: Receipt, aggregate: boolean): string[] => {
-  if (!receipt.baseline || /^(baseline|guard-only|rebaseline|swap)$/u.test(receipt.decision)) {
-    return [];
-  }
-  const verdict = decide(receipt.measurement, receipt.baseline, {
-    aggregate,
-    allowEqualReason: receipt.decision === 'allowed-equal' ? receipt.reason : undefined,
-    fingerprintChanged: false,
-  });
-  return verdict.problems.map((problem) => `Recorded result is worse: ${problem}`);
-};
-
-const JSON_LINE_WIDTH = 100;
-
-export const activationSkills = async (deps: GateDependencies): Promise<readonly string[]> => {
-  const skills = await deps.listDirectory(path.join(deps.agentsRoot, 'skills'));
-  const named = await Promise.all(
-    keptSkillDirectoryNames(skills.filter((item) => item.isDirectory)).map(async (name) => {
-      const entries = await deps.listDirectory(path.join(deps.agentsRoot, 'skills', name));
-      return entries.some((entry) => entry.name === 'SKILL.md') ? [name] : [];
-    }),
-  );
-  return named.flat().sort();
-};
-
-// The router reads every description, so one catalog hash stales the routing receipt.
-export const catalogSha = async (
-  deps: GateDependencies,
-  skills: readonly string[],
-): Promise<string | undefined> => {
-  const first = skills[0];
-  if (first === undefined) {
-    return undefined;
-  }
-  const built = await deps.executor({
-    args: [
-      path.join(deps.toolsRoot, 'scripts', 'loom', 'index.ts'),
-      '--format',
-      'text',
-      'skill-train',
-      'bundle',
-      path.join(deps.agentsRoot, 'skills', first),
-    ],
-    command: 'bun',
-  });
-  try {
-    return built.code === 0
-      ? deps.sha256(JSON.stringify((JSON.parse(built.stdout) as { catalog: unknown }).catalog))
-      : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
-const counterfactualField = (
-  result: { readonly probes: number; readonly seed: number } | undefined,
-): Pick<Receipt, 'counterfactual'> =>
-  result === undefined ? {} : { counterfactual: { probes: result.probes, seed: result.seed } };
-
-const formatArray = (
-  value: readonly unknown[],
-  indent: number,
-  lead: number,
-  formatChild: JsonFormatter,
-): string => {
-  if (value.length === 0) {
-    return '[]';
-  }
-  const inline = JSON.stringify(value).replaceAll(',', ', ');
-  if (value.every((item) => !isRecord(item)) && lead + inline.length + 1 <= JSON_LINE_WIDTH) {
-    return inline;
-  }
-  const pad = ' '.repeat(indent);
-  const items = value.map((item) => `${pad}  ${formatChild(item, indent + 2, indent + 2)}`);
-  return `[\n${items.join(',\n')}\n${pad}]`;
-};
-
-const formatObject = (
-  value: Record<string, unknown>,
-  indent: number,
-  formatChild: JsonFormatter,
-): string => {
-  const pad = ' '.repeat(indent);
-  const entries = Object.entries(value).map(([key, child]) => {
-    const head = `${pad}  ${JSON.stringify(key)}: `;
-    return `${head}${formatChild(child, indent + 2, head.length)}`;
-  });
-  return entries.length === 0 ? '{}' : `{\n${entries.join(',\n')}\n${pad}}`;
-};
-
-function formatJsonValue(value: unknown, indent: number, lead: number): string {
-  if (Array.isArray(value)) {
-    return formatArray(value, indent, lead, formatJsonValue);
-  }
-  return isRecord(value) ? formatObject(value, indent, formatJsonValue) : JSON.stringify(value);
-}
-
-// Matches the repository's Biome JSON format: short arrays stay on one line.
-export const formatReceipt = (receipt: Receipt): string => `${formatJsonValue(receipt, 0, 0)}\n`;
-
 const isCustomRoot = (deps: GateDependencies): boolean => deps.agentsRoot !== deps.toolsRoot;
 
 const missingInput = (
@@ -581,6 +199,18 @@ const missingInput = (
   documentText === undefined || setText === undefined
     ? `${target.document}: missing document or comprehension set ${target.setPath}`
     : undefined;
+
+const optionValue = (args: readonly string[], flag: string): string | undefined => {
+  const index = args.indexOf(flag);
+  const value = index === -1 ? undefined : args[index + 1];
+  return value?.startsWith('--') ? undefined : value;
+};
+
+const policyOf = (options: RecordOptions): Omit<DecidePolicy, 'fingerprintChanged'> => ({
+  allowEqualReason: options.allowEqualReason,
+  rebaselineReason: options.rebaselineReason,
+  swapReason: options.swapReason,
+});
 
 const queriesOf = (setText: string): readonly ProbeDetail[] =>
   (JSON.parse(setText) as { queries: readonly ProbeDetail[] }).queries;
@@ -694,114 +324,6 @@ const diagnose = async (
   return `DIAGNOSIS ${target.document}: failing train probes. ${advice}\n${blocks.join('\n')}\n${replies}`;
 };
 
-const recordRouting = (options: RecordOptions, deps: GateDependencies): Promise<boolean> =>
-  recordRoutingImpl(options, deps, routingRuntime);
-
-const sealedFields = (receipt: Omit<Receipt, 'selfSha256'>): string =>
-  JSON.stringify(canonicalize(receipt));
-
-export const sealReceipt = (
-  receipt: Omit<Receipt, 'selfSha256'>,
-  sha256: (text: string) => string,
-): Receipt => canonicalize({ ...receipt, selfSha256: sha256(sealedFields(receipt)) }) as Receipt;
-
-const staleProblems = (receipt: Receipt, inputs: Inputs, deps: GateDependencies): string[] => {
-  const stale: string[] = [];
-  if (receipt.documentSha256 !== deps.sha256(inputs.documentText)) {
-    stale.push('The document changed after its receipt was recorded.');
-  }
-  if (receipt.setSha256 !== deps.sha256(inputs.setText)) {
-    stale.push('The comprehension set changed after its receipt was recorded.');
-  }
-  return stale;
-};
-
-export const targetOf = (document: string, deps: GateDependencies): GateTarget => {
-  const central = isGlobalAgentsRoot(deps.agentsRoot);
-  return {
-    document,
-    receiptPath: receiptPathFor(document, central),
-    setPath: setPathFor(document, central),
-  };
-};
-
-export const usage = (): string =>
-  'Usage: bun <agents-root>/scripts/loom/index.ts verify [--agents-root <absolute-path>]; '
-  + 'bun <agents-root>/scripts/loom/index.ts record [--agents-root <absolute-path>] '
-  + '[--allow-equal <reason>] [--rebaseline <reason>] [--allow-swap <reason>] '
-  + '[--guard-only] '
-  + '[<instruction-path> | descriptions]...; '
-  + 'bun <agents-root>/scripts/loom/index.ts evaluate-batch <absolute-request-json> [<absolute-output-json>] '
-  + '(score up to 3 candidate sources per document in one reader run; writes no receipt); '
-  + 'bun <agents-root>/scripts/loom/index.ts package-check [<instruction-path>]... '
-  + '(compare the changed instruction documents with HEAD: no net Gemma token growth and no lost atom); '
-  + 'bun <agents-root>/scripts/loom/index.ts calibrate <owner-id>... [--write] '
-  + '(mutate selected atoms, record which probes flip, and with --write store it in the atom maps) '
-  + '--agents-root selects the content root (documents, skills, sets, receipts) for a '
-  + 'project-local agents root; scripts still run from the gate package. '
-  + 'The routing of skill descriptions is gated only for the default global root: '
-  + 'with --agents-root, verify skips it and record rejects `descriptions`.';
-
-export const parseRecordArguments = (
-  args: readonly string[],
-): { readonly documents: readonly string[]; readonly options: RecordOptions } => {
-  const options: RecordOptions = {
-    allowEqualReason: optionValue(args, '--allow-equal'),
-    guardOnly: args.includes('--guard-only'),
-    rebaselineReason: optionValue(args, '--rebaseline'),
-    swapReason: optionValue(args, '--allow-swap'),
-  };
-  for (const flag of ['--allow-equal', '--rebaseline', '--allow-swap']) {
-    if (args.includes(flag) && !optionValue(args, flag)?.trim()) {
-      throw new Error(`${flag} needs a written reason. ${usage()}`);
-    }
-  }
-  const values = new Set([options.allowEqualReason, options.rebaselineReason, options.swapReason]);
-  const documents = args.filter((arg) => !arg.startsWith('--') && !values.has(arg));
-  return { documents, options };
-};
-
-const withoutSeal = (receipt: Receipt): Omit<Receipt, 'selfSha256'> => {
-  const { selfSha256: _seal, ...rest } = receipt;
-  return rest;
-};
-
-const recordedProblems = (
-  receipt: Receipt,
-  deps: GateDependencies,
-  expected: {
-    readonly fingerprint: Fingerprint;
-    readonly ids: readonly string[];
-    readonly routing: boolean;
-  },
-): string[] => {
-  const recordedIds = [...receipt.measurement.trainPassed, ...receipt.measurement.trainFailed];
-  const checks: readonly [boolean, string][] = [
-    [
-      receipt.selfSha256 !== deps.sha256(sealedFields(withoutSeal(receipt))),
-      'The receipt was edited by hand: its seal does not match.',
-    ],
-    [
-      !fingerprintMatches(receipt.fingerprint, expected.fingerprint),
-      'The receipt was recorded by a different reader; rerun record with --rebaseline <reason>.',
-    ],
-    [
-      !sameIds(recordedIds, expected.ids),
-      'The receipt does not cover exactly the active train probes of the set.',
-    ],
-  ];
-  return [
-    ...checks.filter(([failing]) => failing).map(([, message]) => message),
-    ...comparisonProblems(receipt, expected.routing),
-    ...reasonProblems(receipt),
-  ];
-};
-
-const withProblems = (verdict: Verdict, problems: readonly string[]): Verdict =>
-  problems.length === 0
-    ? verdict
-    : { accepted: false, problems: [...verdict.problems, ...problems] };
-
 const recordTarget = async (
   target: GateTarget,
   options: RecordOptions,
@@ -829,18 +351,20 @@ const recordTarget = async (
     return false;
   }
   const { measurement } = measured;
-  const baseline = baselineOf(previous);
   const checked = await recordCounterfactual(
     { document: target.document, documentText, setText, work: measured.work },
     deps,
   );
-  const decided = decide(measurement, baseline, {
-    ...options,
-    core: policy.core,
-    fingerprintChanged:
-      previous !== undefined && !fingerprintMatches(previous.fingerprint, currentFingerprint()),
-  });
-  const verdict = withProblems(decided, checked.problems);
+  const candidate: Target = {
+    answerer: currentFingerprint(),
+    evidence: checked.result && {
+      counterfactual: { probes: checked.result.probes, seed: checked.result.seed },
+    },
+    policy: { ...policyOf(options), core: policy.core },
+    probeSet: { path: target.setPath, sha256: deps.sha256(setText) },
+    subject: { path: target.document, sha256: deps.sha256(documentText) },
+  };
+  const verdict = withProblems(judge(candidate, measurement, previous), checked.problems);
   const baselineRegression = verdict.problems.some((problem) =>
     problem.includes('passed at baseline and now fails'),
   );
@@ -852,28 +376,40 @@ const recordTarget = async (
     deps.write(await diagnose(target, measured, setText, deps, baselineRegression));
     return false;
   }
-  const reason = options.rebaselineReason ?? options.allowEqualReason ?? options.swapReason ?? '';
-  const receipt = sealReceipt(
-    {
-      baseline: baselineOf(previous),
-      ...counterfactualField(checked.result),
-      decision: verdict.decision,
-      document: target.document,
-      documentSha256: deps.sha256(documentText),
-      fingerprint: currentFingerprint(),
-      measurement,
-      reason: ['allowed-equal', 'rebaseline', 'swap'].includes(verdict.decision) ? reason : '',
-      schema: 1,
-      setPath: target.setPath,
-      setSha256: deps.sha256(setText),
-    },
-    deps.sha256,
-  );
-  await deps.writeText(path.join(deps.agentsRoot, target.receiptPath), formatReceipt(receipt));
+  const receipt = receiptFor(candidate, measurement, previous, verdict.decision, deps.sha256);
+  await deps.writeText(path.join(deps.agentsRoot, target.receiptPath), receiptText(receipt));
   deps.write(`ACCEPTED ${target.document} (${score}) as ${verdict.decision}\n`);
   deps.write(await diagnose(target, measured, setText, deps));
   return true;
 };
+
+const staleProblems = (receipt: Receipt, inputs: Inputs, deps: GateDependencies): string[] => {
+  const stale: string[] = [];
+  if (receipt.documentSha256 !== deps.sha256(inputs.documentText)) {
+    stale.push('The document changed after its receipt was recorded.');
+  }
+  if (receipt.setSha256 !== deps.sha256(inputs.setText)) {
+    stale.push('The comprehension set changed after its receipt was recorded.');
+  }
+  return stale;
+};
+
+export const targetOf = (document: string, deps: GateDependencies): GateTarget => {
+  const central = isGlobalAgentsRoot(deps.agentsRoot);
+  return {
+    document,
+    receiptPath: receiptPathFor(document, central),
+    setPath: setPathFor(document, central),
+  };
+};
+
+// One reader run over every candidate source in a batch request; writes no receipt.
+export const evaluateBatchText = (requestText: string, deps: GateDependencies) =>
+  evaluateBatch(requestText, deps, {
+    fingerprint: currentFingerprint,
+    measurementOf,
+    targetOf: (document) => targetOf(document, deps),
+  });
 
 const recordSafely = async (
   token: string,
@@ -886,7 +422,7 @@ const recordSafely = async (
     }
     const target = targetOf(token, deps);
     return await (options.guardOnly === true
-      ? recordGuardOnly(target, deps, { ...routingRuntime, parse: parseReceipt })
+      ? recordGuardOnly(target, deps, currentFingerprint(), parseReceipt)
       : recordTarget(target, options, deps));
   } catch (error) {
     deps.write(`FAILED ${token}: ${errorMessage(error)}\n`);
@@ -894,15 +430,22 @@ const recordSafely = async (
   }
 };
 
-const routingRuntime: RoutingRuntime = {
-  currentFingerprint,
-  decide,
-  fingerprintMatches,
-  formatReceipt,
-  measureDocument,
-  recordedProblems,
-  sealReceipt,
-};
+export const usage = (): string =>
+  'Usage: bun <agents-root>/scripts/loom/index.ts verify [--agents-root <absolute-path>]; '
+  + 'bun <agents-root>/scripts/loom/index.ts record [--agents-root <absolute-path>] '
+  + '[--allow-equal <reason>] [--rebaseline <reason>] [--allow-swap <reason>] '
+  + '[--guard-only] '
+  + '[<instruction-path> | descriptions]...; '
+  + 'bun <agents-root>/scripts/loom/index.ts record --dry-run --candidates <absolute-request-json> [<absolute-output-json>] '
+  + '(score up to 3 candidate sources per document in one reader run; writes no receipt); '
+  + 'bun <agents-root>/scripts/loom/index.ts verify --package [<instruction-path>]... '
+  + '(compare the changed instruction documents with HEAD: no net Gemma token growth and no lost atom); '
+  + 'bun <agents-root>/scripts/loom/index.ts calibrate <owner-id>... [--write] '
+  + '(mutate selected atoms, record which probes flip, and with --write store it in the atom maps) '
+  + '--agents-root selects the content root (documents, skills, sets, receipts) for a '
+  + 'project-local agents root; scripts still run from the gate package. '
+  + 'The routing of skill descriptions is gated only for the default global root: '
+  + 'with --agents-root, verify skips it and record rejects `descriptions`.';
 
 const calibrateCommand = async (
   args: readonly string[],
@@ -916,14 +459,6 @@ const calibrateCommand = async (
   deps.write(`${JSON.stringify(report, null, 2)}\n`);
   return 0;
 };
-
-// One reader run over every candidate source in a batch request; writes no receipt.
-export const evaluateBatchText = (requestText: string, deps: GateDependencies) =>
-  evaluateBatch(requestText, deps, {
-    fingerprint: currentFingerprint,
-    measurementOf,
-    targetOf: (document) => targetOf(document, deps),
-  });
 
 const evaluateBatchCommand = async (
   args: readonly string[],
@@ -951,8 +486,24 @@ const evaluateBatchCommand = async (
   return 0;
 };
 
-export const verifyRouting = (deps: GateDependencies): Promise<readonly string[]> =>
-  verifyRoutingImpl(deps, routingRuntime);
+export const parseRecordArguments = (
+  args: readonly string[],
+): { readonly documents: readonly string[]; readonly options: RecordOptions } => {
+  const options: RecordOptions = {
+    allowEqualReason: optionValue(args, '--allow-equal'),
+    guardOnly: args.includes('--guard-only'),
+    rebaselineReason: optionValue(args, '--rebaseline'),
+    swapReason: optionValue(args, '--allow-swap'),
+  };
+  for (const flag of ['--allow-equal', '--rebaseline', '--allow-swap']) {
+    if (args.includes(flag) && !optionValue(args, flag)?.trim()) {
+      throw new Error(`${flag} needs a written reason. ${usage()}`);
+    }
+  }
+  const values = new Set([options.allowEqualReason, options.rebaselineReason, options.swapReason]);
+  const documents = args.filter((arg) => !arg.startsWith('--') && !values.has(arg));
+  return { documents, options };
+};
 
 export const verifyTarget = async (
   target: GateTarget,
@@ -973,15 +524,19 @@ export const verifyTarget = async (
   }
   const receipt = receiptText === undefined ? undefined : parseReceipt(receiptText);
   if (receipt === undefined) {
-    return [`No valid receipt at ${target.receiptPath}; run record where a GPU adapter exists.`];
+    return [unreadableReceipt(receiptText, target.receiptPath)];
   }
   return [
     ...staleProblems(receipt, { documentText, setText }, deps),
-    ...recordedProblems(receipt, deps, {
-      fingerprint: currentFingerprint(),
-      ids: activeTrainIds(JSON.parse(setText) as ProbeSet),
-      routing: false,
-    }),
+    ...recordedProblems(
+      receipt,
+      {
+        aggregate: false,
+        fingerprint: currentFingerprint(),
+        ids: activeTrainIds(JSON.parse(setText) as ProbeSet),
+      },
+      deps.sha256,
+    ),
   ];
 };
 
@@ -1018,6 +573,16 @@ export const record = async (
       : `instruction-gate: ${failures} target(s) not accepted.\n`,
   );
   return failures === 0 ? 0 : 1;
+};
+
+const recordCommand = async (args: readonly string[], deps: GateDependencies): Promise<number> => {
+  const parsed = parseRecordArguments(args);
+  if (isCustomRoot(deps) && parsed.documents.includes(ROUTING_TOKEN)) {
+    throw new Error(
+      `${ROUTING_TOKEN} is gated only for the default root, not with ${AGENTS_ROOT_FLAG}.`,
+    );
+  }
+  return record(parsed.documents, parsed.options, deps);
 };
 
 export const verify = async (deps: GateDependencies): Promise<number> => {
@@ -1070,19 +635,12 @@ export const run = async (args: readonly string[], base: GateDependencies): Prom
     return packageCheck(rest, { ...deps, listDocuments: () => instructionDocuments(deps) });
   }
   if (command === 'record') {
-    const parsed = parseRecordArguments(rest);
-    if (isCustomRoot(deps) && parsed.documents.includes(ROUTING_TOKEN)) {
-      throw new Error(
-        `${ROUTING_TOKEN} is gated only for the default root, not with ${AGENTS_ROOT_FLAG}.`,
-      );
-    }
-    return record(parsed.documents, parsed.options, deps);
+    return recordCommand(rest, deps);
   }
   throw new Error(usage());
 };
 
-export const createCommand = (
-  makeDeps: () => GateDependencies = defaultDependencies,
-): CommandDeclaration<unknown> => buildCommand(run, makeDeps);
+export const createCommand = (makeDeps?: () => GateDependencies): CommandDeclaration<unknown> =>
+  buildCommand(run, makeDeps ?? defaultDependencies);
 
 export const command = createCommand();

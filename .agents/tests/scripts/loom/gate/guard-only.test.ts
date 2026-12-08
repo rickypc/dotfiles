@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test';
-import { type GuardOnlyOps, recordGuardOnly } from '../../../../scripts/loom/gate/guard-only.js';
+import { recordGuardOnly } from '../../../../scripts/loom/gate/guard-only.js';
 import type { GateTarget } from '../../../../scripts/loom/gate/paths.js';
 import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js';
 import { renderAtomMap } from '../../../../utils/quality-engine/atom/build.js';
@@ -8,15 +8,20 @@ import {
   sha256Hex,
   sourceUnits,
 } from '../../../../utils/quality-engine/atom/index.js';
+import {
+  type Fingerprint,
+  parseReceipt,
+  type Receipt,
+  receiptSealed,
+  receiptText,
+} from '../../../../utils/quality-engine/target.js';
 
-interface Receipt {
-  readonly decision: string;
-  readonly documentSha256: string;
-  readonly fingerprint: string;
-  readonly reason: string;
-  readonly selfSha256: string;
-  readonly setSha256: string;
-}
+const fingerprintOf = (version: string): Fingerprint => ({
+  bundleSha256: 'bundle',
+  maxNewTokens: 16,
+  modelRevision: 'model',
+  readerVersion: version,
+});
 
 const ROOT = '/r';
 const TARGET: GateTarget = {
@@ -49,30 +54,33 @@ const atomMapFor = (text: string): string =>
 
 const sha = (text: string): string => `sha:${text.length}:${text.slice(0, 8)}`;
 
-const previousReceipt: Receipt = {
+const previousReceipt = {
+  baseline: null,
   decision: 'improved',
+  document: 'a.md',
   documentSha256: 'old',
-  fingerprint: 'reader-1',
+  fingerprint: fingerprintOf('reader-1'),
+  measurement: {
+    trainFailed: [],
+    trainPassed: ['train-01'],
+    validationPassed: 1,
+    validationTotal: 1,
+  },
   reason: '',
+  schema: 2,
   selfSha256: 'seal',
+  setPath: 'evals/sets/a.json',
   setSha256: sha(SET_TEXT),
-};
-
-const makeOps = (current = 'reader-1'): GuardOnlyOps<Receipt> => ({
-  currentFingerprint: () => current,
-  fingerprintMatches: (left, right) => left === right,
-  formatReceipt: (receipt) => JSON.stringify(receipt),
-  parse: (content) => JSON.parse(content) as Receipt,
-  sealReceipt: (receipt, hash) => ({ ...receipt, selfSha256: hash(JSON.stringify(receipt)) }),
-});
+} as const;
 
 const attempt = async (
   options: {
     readonly document?: string;
     readonly files?: Record<string, string>;
     readonly heads?: Record<string, string>;
-    readonly ops?: GuardOnlyOps<Receipt>;
-    readonly previous?: Receipt | null;
+    readonly parse?: (content: string) => Receipt | undefined;
+    readonly previous?: typeof previousReceipt | null;
+    readonly reader?: string;
     readonly set?: string | null;
   } = {},
 ) => {
@@ -83,7 +91,11 @@ const attempt = async (
     ...(options.set === null ? {} : { [`${ROOT}/evals/sets/a.json`]: options.set ?? SET_TEXT }),
     ...(options.previous === null
       ? {}
-      : { [`${ROOT}/evals/receipts/a.json`]: JSON.stringify(options.previous ?? previousReceipt) }),
+      : {
+          [`${ROOT}/evals/receipts/a.json`]: receiptText(
+            (options.previous ?? previousReceipt) as unknown as Receipt,
+          ),
+        }),
     ...options.files,
   };
   const heads = options.heads ?? {
@@ -108,7 +120,8 @@ const attempt = async (
         written[file] = content;
       },
     },
-    options.ops ?? makeOps(),
+    fingerprintOf(options.reader ?? 'reader-1'),
+    options.parse ?? parseReceipt,
   );
   return { accepted, out: out.join(''), written };
 };
@@ -119,11 +132,13 @@ describe('recordGuardOnly', () => {
     const { accepted, out, written } = await attempt({ document: rewrite });
     expect(accepted).toBe(true);
     expect(out).toBe('ACCEPTED a.md (guard-only) carrying the prior measurement\n');
-    const receipt = JSON.parse(written[`${ROOT}/evals/receipts/a.json`] ?? '') as Receipt;
+    const receipt = parseReceipt(written[`${ROOT}/evals/receipts/a.json`] ?? '') as Receipt;
+    expect(receiptSealed(receipt, sha)).toBe(true);
     expect(receipt.decision).toBe('guard-only');
     expect(receipt.documentSha256).toBe(sha(rewrite));
     expect(receipt.setSha256).toBe(sha(SET_TEXT));
-    expect(receipt.fingerprint).toBe('reader-1');
+    expect(receipt.fingerprint).toEqual(fingerprintOf('reader-1'));
+    expect(receipt.measurement).toEqual(previousReceipt.measurement);
     expect(receipt.reason).toBe('');
   });
 
@@ -151,8 +166,7 @@ describe('recordGuardOnly', () => {
   });
 
   test('refuses an unparseable prior receipt as no prior receipt', async () => {
-    const ops: GuardOnlyOps<Receipt> = { ...makeOps(), parse: () => undefined };
-    const { accepted, out } = await attempt({ ops });
+    const { accepted, out } = await attempt({ parse: () => undefined });
     expect(accepted).toBe(false);
     expect(out).toContain('needs a prior receipt to carry');
   });
@@ -164,7 +178,7 @@ describe('recordGuardOnly', () => {
   });
 
   test('refuses when the reader changed since the prior receipt', async () => {
-    const { accepted, out } = await attempt({ ops: makeOps('reader-2') });
+    const { accepted, out } = await attempt({ reader: 'reader-2' });
     expect(accepted).toBe(false);
     expect(out).toContain('The reader changed since the prior receipt');
   });
@@ -172,7 +186,7 @@ describe('recordGuardOnly', () => {
   test('reports every reason at once', async () => {
     const { out } = await attempt({
       document: 'Alpha rule applies always here.\n',
-      ops: makeOps('reader-2'),
+      reader: 'reader-2',
       set: '{}',
     });
     expect(out.split('\n').filter((line) => line.startsWith('  - '))).toHaveLength(3);

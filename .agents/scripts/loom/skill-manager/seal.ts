@@ -1,13 +1,12 @@
-import { createHash } from 'node:crypto';
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-
 import type { BehaviorRunAssertion } from '../../../utils/quality-engine/behavior/run.js';
 import {
   parseCapture,
   renderSealLine,
   sealCase,
 } from '../../../utils/quality-engine/behavior/seal.js';
+import { sha256Hex } from '../../../utils/quality-engine/seal.js';
 
 export interface SealDeps {
   readonly appendText: (file: string, content: string) => Promise<void>;
@@ -27,7 +26,7 @@ export const defaultSealDeps = (): SealDeps => ({
       return undefined;
     }
   },
-  sha256: (text) => createHash('sha256').update(text).digest('hex'),
+  sha256: sha256Hex,
 });
 
 const hardAssertionsOf = (cases: string, caseId: string): readonly BehaviorRunAssertion[] => {
@@ -55,7 +54,7 @@ const ownerDirectory = (ownerId: string): string => {
 };
 
 export const sealUsage = (): string =>
-  'Usage: bun <agents-root>/scripts/loom/index.ts skill-seal <absolute-agents-root> <owner-id> '
+  'Usage: bun <agents-root>/scripts/loom/index.ts skill seal <absolute-agents-root> <owner-id> '
   + '<case-id> <absolute-capture-json> <document-sha256>';
 
 // Seals one fresh target run: literal hard assertions over the captured output, trace, and diff,

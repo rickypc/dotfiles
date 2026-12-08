@@ -1,5 +1,4 @@
-import { createHash } from 'node:crypto';
-
+import { sha256Hex } from './seal.js';
 import type { WorkflowState } from './state.js';
 
 export interface ActionGroup {
@@ -23,9 +22,7 @@ export interface ActionPacket {
 export interface ActionPacketInput extends Omit<ActionPacket, 'packetFingerprint'> {}
 
 export const fingerprint = (value: object | string): string =>
-  createHash('sha256')
-    .update(typeof value === 'string' ? value : JSON.stringify(value))
-    .digest('hex');
+  sha256Hex(typeof value === 'string' ? value : JSON.stringify(value));
 
 export const createActionPacket = (input: ActionPacketInput): ActionPacket => {
   if (!input.intentId.trim() || !input.packetId.trim() || !input.nextPhase.trim()) {

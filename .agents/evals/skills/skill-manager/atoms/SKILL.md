@@ -16,7 +16,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-9c3878c33e
+    id: r-f47d498b10
     placements:
       - headingPath:
           - Skill Manager - Govern Agent Skills and Instructions
@@ -30,7 +30,7 @@ atoms:
       - train-42
     status: active
     tags: []
-    textSha256: 9c3878c33ef44fb28a47c84eeff9017f56009185fdadaa90c8f9dafde36220da
+    textSha256: f47d498b100ac12f0fe75dc1dc09304ddf78e2f40ca086da3e9bc3b0e95067b8
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -176,7 +176,7 @@ atoms:
     status: active
     tags: []
     textSha256: c45e67205fec4649b5d8b373be3afca2bd0c0cd08cf7b8f826d7ae9a82b1bd95
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-4fdf352250
@@ -191,7 +191,7 @@ atoms:
     status: active
     tags: []
     textSha256: 4fdf35225090ce0cb68ab0e1d19f8d3f0796414ee6bfa1a9d155c0bac951aa46
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-9c0e518687
@@ -229,7 +229,7 @@ atoms:
     status: active
     tags: []
     textSha256: 59e29ed76543afeb0adda1f28e1e23a861469529163a26a90a637f7a95b0dce7
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-a67a3e0732
@@ -241,7 +241,7 @@ atoms:
     status: active
     tags: []
     textSha256: a67a3e0732eaf062c4b2f27c22f0a09dfd4bb4d4b6e0d15bfbcc20fec018bf70
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-7d16a8b220
@@ -303,6 +303,19 @@ atoms:
     status: active
     tags: []
     textSha256: 1428029f51dd979a2e9f8480e9b29b2a480756676ba0e748ed15edd0f626eb00
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9c3878c33e
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 9c3878c33ef44fb28a47c84eeff9017f56009185fdadaa90c8f9dafde36220da
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -2454,7 +2467,7 @@ Atoms for `skills/skill-manager/SKILL.md`.
 | Atom           | Placements                                                                             | Probes |
 | -------------- | -------------------------------------------------------------------------------------- | ------ |
 | `r-5fc366dbc2` | frontmatter                                                                            | 1      |
-| `r-9c3878c33e` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
+| `r-f47d498b10` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
 | `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-8770a35342` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-5fc72f5d43` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |

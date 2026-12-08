@@ -5,6 +5,7 @@ import type {
   RecordOptions,
 } from '../../../../scripts/loom/gate/index.js';
 import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js';
+import { parseReceipt } from '../../../../utils/quality-engine/target.js';
 
 export interface CentralTestContext {
   readonly centralReceipt: string;
@@ -185,7 +186,10 @@ export const rewriteCatalogRun = (
     };
   }
   const receiptPath = context.join(context.globalRoot, CATALOG_RECEIPT_PATH);
-  const receipt = JSON.parse(harness.files.get(receiptPath) ?? '{}') as Record<string, unknown>;
+  const receipt = (parseReceipt(harness.files.get(receiptPath) ?? '') ?? {}) as Record<
+    string,
+    unknown
+  >;
   if (receipt.runId === runId) {
     delete receipt.selfSha256;
     receipt.runReferenceSha256 = hash(runText);
@@ -323,7 +327,7 @@ export const migratedCatalogStateFor = (
         validationTotal: 1,
       },
       reason: '',
-      schema: 1,
+      schema: 2,
       setPath: 'skills/*/evals/trigger-queries.json',
       setSha256: hash(`aidp\0${triggerSet}`),
     }),
@@ -375,7 +379,7 @@ const registerAcceptedCatalogRunTest = (context: CentralTestContext): void => {
     expect(harness.output.join('')).toContain('ACCEPTED');
 
     const receiptPath = join(globalRoot, CATALOG_RECEIPT_PATH);
-    const receipt = JSON.parse(harness.files.get(receiptPath) ?? '{}') as {
+    const receipt = (parseReceipt(harness.files.get(receiptPath) ?? '') ?? {}) as {
       catalogManifestSha256?: string;
       runId?: string;
       runReferenceSha256?: string;
@@ -511,11 +515,11 @@ const registerRoutingRunIdAndDiagnosisTests = (context: CentralTestContext): voi
     const harness = catalogHarness(context, catalogManifestJson(CATALOG_TRIGGER_PATH));
     expect(await record(['descriptions'], {}, harness.deps)).toBe(0);
     expect(await record(['descriptions'], {}, harness.deps)).toBe(0);
-    const receipt = JSON.parse(
-      harness.files.get(join(globalRoot, CATALOG_RECEIPT_PATH)) ?? '{}',
-    ) as { runId?: string };
+    const receipt = parseReceipt(harness.files.get(join(globalRoot, CATALOG_RECEIPT_PATH)) ?? '') as
+      | { runId?: string }
+      | undefined;
 
-    expect(receipt.runId).toBe('activation-20261114180000000-2');
+    expect(receipt?.runId).toBe('activation-20261114180000000-2');
     expect(
       harness.files.get(join(globalRoot, CATALOG_LEDGER_PATH))?.trim().split('\n'),
     ).toHaveLength(2);

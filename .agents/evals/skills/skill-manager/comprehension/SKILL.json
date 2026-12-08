@@ -28,7 +28,7 @@
       "evidence": "/loom instructions <file-path> <operation>",
       "expected": "C",
       "id": "train-03",
-      "query": "Which Usage line maintains one instruction document?\nA) /loom skill-init <file-path> <operation>\nB) /loom skill-review <file-path> <operation>\nC) /loom instructions <file-path> <operation>\nD) /loom skill-validate <file-path> <operation>",
+      "query": "Which Usage line maintains one instruction document?\nA) /loom skill init <file-path> <operation>\nB) /loom skill review <file-path> <operation>\nC) /loom instructions <file-path> <operation>\nD) /loom skill validate <file-path> <operation>",
       "split": "train"
     },
     {
@@ -417,28 +417,28 @@
       "split": "train"
     },
     {
-      "evidence": "/loom skill-check <agents-root> <batch-id>",
+      "evidence": "/loom skill check <agents-root> <batch-id>",
       "expected": "B",
       "id": "train-39",
       "query": "Which route does `/skill-manager check` use to score the candidates?\nA) Offline deterministic checks only\nB) The GPU weak-reader route that `gate record` uses\nC) An in-session child agent\nD) A provider API",
       "split": "train"
     },
     {
-      "evidence": "/loom skill-seal <agents-root> <owner> <case> <capture> <sha>",
+      "evidence": "/loom skill seal <agents-root> <owner> <case> <capture> <sha>",
       "expected": "A",
       "id": "train-40",
       "query": "A candidate edits a behavioral atom. What must exist before `check` selects it?\nA) A passing seal for each citing behavior case, bound to the candidate hash\nB) A refreshed receipt for the document\nC) A new comprehension probe\nD) Nothing; check selects it directly",
       "split": "train"
     },
     {
-      "evidence": "/loom skill-check <agents-root> <batch-id>",
+      "evidence": "/loom skill check <agents-root> <batch-id>",
       "expected": "A",
       "id": "train-41",
       "query": "According to the Usage rows, what kind of run does `check` perform?\nA) A GPU reader run\nB) A CPU-only lint\nC) A provider API call\nD) A manual review",
       "split": "train"
     },
     {
-      "evidence": "/loom skill-check <agents-root> <batch-id>",
+      "evidence": "/loom skill check <agents-root> <batch-id>",
       "expected": "A",
       "id": "train-42",
       "query": "According to the Usage rows, what does `check` need before it selects a behavioral edit?\nA) A passing seal\nB) A new receipt\nC) A GPU token\nD) Nothing",

@@ -1,17 +1,16 @@
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import type { Fingerprint, GateDependencies, Measurement } from './index.js';
+import type { Measurement } from '../../../utils/quality-engine/decide.js';
+import { canonicalize, sealRecord } from '../../../utils/quality-engine/seal.js';
+import { type Fingerprint, fingerprintMatches } from '../../../utils/quality-engine/target.js';
+import type { GateDependencies } from './index.js';
 import { routingReceiptPathFor } from './paths.js';
+import { currentFingerprint } from './reader.js';
 
 export const CATALOG_MANIFEST_PATH = 'evals/skills/_catalog/manifest.json';
 export const CATALOG_OWNER_ID = 'skill-catalog';
 export const CATALOG_RUNS_DIRECTORY =
   'os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/';
-
-export interface CatalogEvidenceRuntime {
-  readonly currentFingerprint: (routing?: boolean) => Fingerprint;
-  readonly fingerprintMatches: (left: Fingerprint, right: Fingerprint) => boolean;
-}
 
 export interface CatalogManifest {
   readonly activationRuns?: number;
@@ -234,19 +233,6 @@ const answersMatchPrompts = (
   return undefined;
 };
 
-export const canonicalize = (value: unknown): unknown => {
-  if (Array.isArray(value)) {
-    return value.map(canonicalize);
-  }
-  return isRecord(value)
-    ? Object.fromEntries(
-        Object.keys(value)
-          .sort()
-          .map((key) => [key, canonicalize(value[key])]),
-      )
-    : value;
-};
-
 const exactManifestRows = (
   actual: unknown,
   expected: readonly { readonly path: string; readonly skill: string }[],
@@ -261,17 +247,13 @@ const exactManifestRows = (
       && entry[pathKey] === expected[index]?.path,
   );
 
-const fingerprintIsCurrent = (
-  value: unknown,
-  expected: Fingerprint,
-  runtime: CatalogEvidenceRuntime,
-): boolean =>
+const fingerprintIsCurrent = (value: unknown, expected: Fingerprint): boolean =>
   isRecord(value)
   && typeof value.bundleSha256 === 'string'
   && typeof value.maxNewTokens === 'number'
   && typeof value.modelRevision === 'string'
   && typeof value.readerVersion === 'string'
-  && runtime.fingerprintMatches(value as unknown as Fingerprint, expected);
+  && fingerprintMatches(value as unknown as Fingerprint, expected);
 
 const activationRunFingerprintMatches = (
   entry: Record<string, unknown>,
@@ -279,7 +261,6 @@ const activationRunFingerprintMatches = (
   inputs: CatalogStabilityInputs,
   requiredRuns: number,
   fingerprint: Fingerprint,
-  runtime: CatalogEvidenceRuntime,
 ): boolean =>
   entry.manifestSha256 === inputs.catalogManifestSha256
   && isRecord(entry.fingerprints)
@@ -289,7 +270,7 @@ const activationRunFingerprintMatches = (
   && run.activationRuns === requiredRuns
   && run.sourceFingerprint === inputs.catalogHash
   && run.setFingerprint === inputs.setSha
-  && fingerprintIsCurrent(run.fingerprint, fingerprint, runtime);
+  && fingerprintIsCurrent(run.fingerprint, fingerprint);
 
 const isValidActivationRunCount = (value: unknown): value is number =>
   typeof value === 'number' && Number.isSafeInteger(value) && value >= 3;
@@ -465,14 +446,13 @@ const activationRunFor = (
   inputs: CatalogStabilityInputs,
   requiredRuns: number,
   fingerprint: Fingerprint,
-  runtime: CatalogEvidenceRuntime,
 ): Record<string, unknown> | string => {
   const runId = typeof entry.runId === 'string' ? entry.runId : '';
   const run = isRecord(entry.portableRunEvidence) ? entry.portableRunEvidence : undefined;
   if (run === undefined || run.schema !== 2) {
     return `The latest ${requiredRuns} catalog activation entries must all have portable schema-2 run evidence.`;
   }
-  if (!activationRunFingerprintMatches(entry, run, inputs, requiredRuns, fingerprint, runtime)) {
+  if (!activationRunFingerprintMatches(entry, run, inputs, requiredRuns, fingerprint)) {
     return `The latest ${requiredRuns} catalog activation runs must match the current source, sets, manifest, and model fingerprint.`;
   }
   return readerGenerationIdentityMatches(run, fingerprint, requiredRuns)
@@ -658,14 +638,13 @@ export const catalogRunArtifacts = (
   readerGenerations: readonly ReaderGeneration[],
   receiptPath: string,
   deps: GateDependencies,
-  runtime: CatalogEvidenceRuntime,
 ): CatalogRunArtifacts => {
   const manifest = inputs.catalogManifest;
   const recordedAt = deps.now().toISOString();
   const runId = nextRunId(recordedAt, inputs.catalogLedgerEntries);
   const unsigned: Omit<CatalogRunReference, 'selfSha256'> = {
     activationRuns: manifest.activationRuns ?? 5,
-    fingerprint: runtime.currentFingerprint(true),
+    fingerprint: currentFingerprint(true),
     manifestPath: inputs.catalogManifestPath,
     manifestSha256: inputs.catalogManifestSha256,
     measurement: {
@@ -684,10 +663,7 @@ export const catalogRunArtifacts = (
     setFingerprint: inputs.setSha,
     sourceFingerprint: inputs.catalogHash,
   };
-  const run = canonicalize({
-    ...unsigned,
-    selfSha256: deps.sha256(JSON.stringify(canonicalize(unsigned))),
-  });
+  const run = sealRecord(unsigned, deps.sha256);
   const runText = `${JSON.stringify(run, null, 2)}\n`;
   const runPath = runReferenceTextFor(deps.agentsRoot, manifest, runId);
   const portableRunEvidence: PortableCatalogRunEvidence = {
@@ -778,7 +754,6 @@ const skillStabilityProblems = (
 
 export const catalogActivationStabilityProblems = async (
   inputs: CatalogStabilityInputs,
-  runtime: CatalogEvidenceRuntime,
 ): Promise<string[]> => {
   const requiredRuns = inputs.catalogManifest.activationRuns ?? 5;
   const latest = latestActivationEntries(inputs.catalogLedgerEntries, requiredRuns);
@@ -787,10 +762,10 @@ export const catalogActivationStabilityProblems = async (
       `Catalog activation stability needs ${requiredRuns} fresh runs; found ${latest.length}/${requiredRuns}.`,
     ];
   }
-  const fingerprint = runtime.currentFingerprint(true);
+  const fingerprint = currentFingerprint(true);
   const runs: Record<string, unknown>[] = [];
   for (const entry of latest) {
-    const verified = activationRunFor(entry, inputs, requiredRuns, fingerprint, runtime);
+    const verified = activationRunFor(entry, inputs, requiredRuns, fingerprint);
     if (typeof verified === 'string') {
       return [verified];
     }

@@ -1,15 +1,21 @@
 import path from 'node:path';
+import type { Measurement, Verdict } from '../../../utils/quality-engine/decide.js';
+import { canonicalize } from '../../../utils/quality-engine/seal.js';
+import { appendRowText } from '../../../utils/quality-engine/store.js';
+import {
+  judge,
+  parseReceipt,
+  type Receipt,
+  type ReceiptEvidence,
+  receiptFor,
+  receiptSealed,
+  receiptText,
+  recordedProblems,
+  type Target,
+  unreadableReceipt,
+} from '../../../utils/quality-engine/target.js';
 import { keptSkillDirectoryNames } from '../../../utils/scan-ignore.js';
-import type {
-  Baseline,
-  Fingerprint,
-  GateDependencies,
-  Measurement,
-  Receipt,
-  RecordOptions,
-  Verdict,
-} from './index.js';
-import type { GateTarget } from './paths.js';
+import type { GateDependencies, RecordOptions } from './index.js';
 import {
   DESCRIPTION_PREFIX,
   isGlobalAgentsRoot,
@@ -17,6 +23,7 @@ import {
   routingReceiptPathFor,
   routingSkillTarget,
 } from './paths.js';
+import { catalogSha, currentFingerprint, measureDocument } from './reader.js';
 import type {
   CatalogManifest,
   PortableCatalogRunEvidence,
@@ -30,6 +37,7 @@ import {
   catalogLedgerEntriesOf,
   catalogManifestOf,
   catalogRunArtifacts,
+  objectFromJson,
   readerGenerationsFor,
 } from './routing-evidence.js';
 
@@ -72,35 +80,7 @@ interface RoutingMeasured {
   readonly work: string;
 }
 
-export interface RoutingRuntime {
-  readonly currentFingerprint: (routing?: boolean) => Fingerprint;
-  readonly decide: (
-    candidate: Measurement,
-    baseline: Baseline | null,
-    options: RecordOptions & { readonly aggregate?: boolean; readonly fingerprintChanged: boolean },
-  ) => Verdict;
-  readonly fingerprintMatches: (left: Fingerprint, right: Fingerprint) => boolean;
-  readonly formatReceipt: (receipt: Receipt) => string;
-  readonly measureDocument: (
-    target: GateTarget,
-    deps: GateDependencies,
-  ) => Promise<Omit<RoutingMeasured, 'skill'>>;
-  readonly recordedProblems: (
-    receipt: Receipt,
-    deps: GateDependencies,
-    expected: {
-      readonly fingerprint: Fingerprint;
-      readonly ids: readonly string[];
-      readonly routing: boolean;
-    },
-  ) => string[];
-  readonly sealReceipt: (
-    receipt: Omit<Receipt, 'selfSha256'>,
-    sha256: (text: string) => string,
-  ) => Receipt;
-}
-
-const activationSkills = async (deps: GateDependencies): Promise<readonly string[]> => {
+export const activationSkills = async (deps: GateDependencies): Promise<readonly string[]> => {
   const skills = await deps.listDirectory(path.join(deps.agentsRoot, 'skills'));
   const named = await Promise.all(
     keptSkillDirectoryNames(skills.filter((item) => item.isDirectory)).map(async (name) => {
@@ -117,58 +97,6 @@ const activeTrainIds = (setText: string): readonly string[] =>
   ).queries
     .filter((query) => query.split === 'train' && query.retired === undefined)
     .map((query) => query.id);
-
-const baselineOf = (receipt: Receipt | undefined): Baseline | null =>
-  receipt === undefined
-    ? null
-    : {
-        trainPassed: receipt.measurement.trainPassed,
-        validationPassed: receipt.measurement.validationPassed,
-      };
-
-const catalogSha = async (
-  deps: GateDependencies,
-  firstSkill: string,
-): Promise<string | undefined> => {
-  const built = await deps.executor({
-    args: [
-      path.join(deps.toolsRoot, 'scripts', 'loom', 'index.ts'),
-      '--format',
-      'text',
-      'skill-train',
-      'bundle',
-      path.join(deps.agentsRoot, 'skills', firstSkill),
-    ],
-    command: 'bun',
-  });
-  try {
-    return built.code === 0
-      ? deps.sha256(JSON.stringify((JSON.parse(built.stdout) as { catalog: unknown }).catalog))
-      : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
-const isAcceptedRoutingCandidate = (
-  candidate: RoutingCandidate,
-): candidate is AcceptedRoutingCandidate => candidate.verdict.accepted;
-
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null;
-
-const canonicalize = (value: unknown): unknown => {
-  if (Array.isArray(value)) {
-    return value.map(canonicalize);
-  }
-  return isRecord(value)
-    ? Object.fromEntries(
-        Object.keys(value)
-          .sort()
-          .map((key) => [key, canonicalize(value[key])]),
-      )
-    : value;
-};
 
 const appendCatalogLedger = async (
   inputs: CentralRoutingInputs,
@@ -217,18 +145,20 @@ const appendCatalogLedger = async (
     runReferenceSha256: run.runSha256,
     schema: 1,
   });
-  const separator = ledgerText === '' || ledgerText.endsWith('\n') ? '' : '\n';
   await deps.writeText(run.runPath, run.runText);
   await deps.writeText(
     path.join(deps.agentsRoot, ledgerPath),
-    `${ledgerText}${separator}${JSON.stringify(row)}\n`,
+    appendRowText(ledgerText, row as object),
   );
 };
+
+const isAcceptedRoutingCandidate = (
+  candidate: RoutingCandidate,
+): candidate is AcceptedRoutingCandidate => candidate.verdict.accepted;
 
 const measureRouting = async (
   skills: readonly string[],
   deps: GateDependencies,
-  runtime: RoutingRuntime,
 ): Promise<readonly RoutingMeasured[]> => {
   const central = isGlobalAgentsRoot(deps.agentsRoot);
   const parts: RoutingMeasured[] = [];
@@ -237,7 +167,7 @@ const measureRouting = async (
     parts.push(
       ...(await Promise.all(
         batch.map(async (skill) => ({
-          ...(await runtime.measureDocument(routingSkillTarget(skill, central), deps)),
+          ...(await measureDocument(routingSkillTarget(skill, central), deps)),
           skill,
         })),
       )),
@@ -291,7 +221,6 @@ const catalogReceiptProblems = (
   receiptText: string,
   inputs: RoutingInputs,
   deps: GateDependencies,
-  runtime: RoutingRuntime,
 ): Promise<string[]> => {
   if (inputs.source === 'package') {
     return Promise.resolve([]);
@@ -323,21 +252,7 @@ const catalogReceiptProblems = (
   }
   return problems.length > 0
     ? Promise.resolve(problems)
-    : catalogActivationStabilityProblems(inputs, runtime);
-};
-
-const objectFromJson = (text: string): Record<string, unknown> | undefined => {
-  try {
-    const value: unknown = JSON.parse(text);
-    return isRecord(value) ? value : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
-const parseReceipt = (text: string): Receipt | undefined => {
-  const value = objectFromJson(text);
-  return value?.schema === 1 ? (value as unknown as Receipt) : undefined;
+    : catalogActivationStabilityProblems(inputs);
 };
 
 const queriesOf = (
@@ -512,7 +427,7 @@ const readRoutingInputs = async (deps: GateDependencies): Promise<RoutingInputs 
     return catalogState;
   }
   const setMap = new Map(skills.map((skill, index) => [skill, sets[index] ?? ''] as const));
-  const catalogHash = await catalogSha(deps, firstSkill);
+  const catalogHash = await catalogSha(deps, skills);
   if (catalogHash === undefined) {
     return 'Could not read the skill catalog from `train bundle`.';
   }
@@ -526,14 +441,6 @@ const readRoutingInputs = async (deps: GateDependencies): Promise<RoutingInputs 
       }
     : { ...shared, source: 'package' };
 };
-
-const receiptFields = (receipt: Receipt): Omit<Receipt, 'selfSha256'> => {
-  const { selfSha256: _seal, ...fields } = receipt;
-  return fields;
-};
-
-const receiptSealValid = (receipt: Receipt, deps: GateDependencies): boolean =>
-  receipt.selfSha256 === deps.sha256(JSON.stringify(canonicalize(receiptFields(receipt))));
 
 const prepareRoutingRecord = async (
   deps: GateDependencies,
@@ -556,7 +463,7 @@ const prepareRoutingRecord = async (
   if (previousText !== undefined && previous === undefined) {
     return 'the existing catalog receipt is malformed; preserve it and repair its owner evidence before recording.';
   }
-  if (previous !== undefined && !receiptSealValid(previous, deps)) {
+  if (previous !== undefined && !receiptSealed(previous, deps.sha256)) {
     return 'the existing catalog receipt seal does not match.';
   }
   const migrated =
@@ -589,86 +496,6 @@ const routingDiagnosis = async (
   return blocks.join('');
 };
 
-const acceptRoutingCandidate = async (
-  inputs: RoutingInputs,
-  previous: Receipt | undefined,
-  options: RecordOptions,
-  candidate: AcceptedRoutingCandidate,
-  deps: GateDependencies,
-  runtime: RoutingRuntime,
-): Promise<boolean> => {
-  const central = inputs.source === 'central';
-  const receiptPath = routingReceiptPathFor(central);
-  let readerGenerations: readonly ReaderGeneration[] = [];
-  if (central) {
-    const evidence = await readerGenerationsFor(
-      inputs.skills,
-      candidate.parts,
-      runtime.currentFingerprint(true),
-      deps,
-    );
-    if (typeof evidence === 'string') {
-      deps.write(`${ROUTING_TOKEN}: ${evidence}\n`);
-      return false;
-    }
-    readerGenerations = evidence;
-  }
-  const run =
-    inputs.source === 'central'
-      ? {
-          artifacts: catalogRunArtifacts(
-            inputs,
-            candidate.measurement,
-            readerGenerations,
-            receiptPath,
-            deps,
-            runtime,
-          ),
-          inputs,
-        }
-      : undefined;
-  const reason = options.rebaselineReason ?? options.allowEqualReason ?? '';
-  const receipt = runtime.sealReceipt(
-    {
-      baseline: baselineOf(previous),
-      ...(run !== undefined
-        ? {
-            catalogManifestSha256: run.inputs.catalogManifestSha256,
-            runId: run.artifacts.runId,
-            runReferenceSha256: run.artifacts.runSha256,
-          }
-        : {}),
-      decision: candidate.verdict.decision,
-      document: 'skills/*/SKILL.md',
-      documentSha256: inputs.catalogHash,
-      fingerprint: runtime.currentFingerprint(true),
-      measurement: candidate.measurement,
-      reason: ['allowed-equal', 'rebaseline'].includes(candidate.verdict.decision) ? reason : '',
-      schema: 1,
-      setPath: central
-        ? 'evals/skills/*/trigger-queries.json'
-        : 'skills/*/evals/trigger-queries.json',
-      setSha256: inputs.setSha,
-    },
-    deps.sha256,
-  );
-  const receiptText = runtime.formatReceipt(receipt);
-  if (run !== undefined) {
-    await appendCatalogLedger(
-      run.inputs,
-      run.artifacts,
-      receiptText,
-      receiptPath,
-      candidate.measurement,
-      deps,
-    );
-  }
-  await deps.writeText(path.join(deps.agentsRoot, receiptPath), receiptText);
-  deps.write(`ACCEPTED ${ROUTING_TOKEN} (${candidate.score}) as ${candidate.verdict.decision}\n`);
-  deps.write(await routingDiagnosis(inputs, candidate.parts, deps));
-  return true;
-};
-
 const rejectRoutingCandidate = async (
   inputs: RoutingInputs,
   candidate: Awaited<ReturnType<typeof evaluateRoutingCandidate>>,
@@ -695,34 +522,126 @@ const routingScore = (skills: readonly string[], parts: readonly RoutingMeasured
     })
     .join(', ');
 
+// The routing target: one subject (the catalog), every skill's trigger queries as the probe set, the
+// router build as the answerer, and a total-score comparison because one edit moves every skill.
+const routingTarget = (
+  inputs: RoutingInputs,
+  options: RecordOptions,
+  evidence?: ReceiptEvidence,
+  evidenceChanged?: boolean,
+): Target => ({
+  answerer: currentFingerprint(true),
+  evidence,
+  evidenceChanged,
+  policy: {
+    aggregate: true,
+    allowEqualReason: options.allowEqualReason,
+    rebaselineReason: options.rebaselineReason,
+  },
+  probeSet: {
+    path:
+      inputs.source === 'central'
+        ? 'evals/skills/*/trigger-queries.json'
+        : 'skills/*/evals/trigger-queries.json',
+    sha256: inputs.setSha,
+  },
+  subject: { path: 'skills/*/SKILL.md', sha256: inputs.catalogHash },
+});
+
+const acceptRoutingCandidate = async (
+  inputs: RoutingInputs,
+  previous: Receipt | undefined,
+  options: RecordOptions,
+  candidate: AcceptedRoutingCandidate,
+  deps: GateDependencies,
+): Promise<boolean> => {
+  const central = inputs.source === 'central';
+  const receiptPath = routingReceiptPathFor(central);
+  let readerGenerations: readonly ReaderGeneration[] = [];
+  if (central) {
+    const evidence = await readerGenerationsFor(
+      inputs.skills,
+      candidate.parts,
+      currentFingerprint(true),
+      deps,
+    );
+    if (typeof evidence === 'string') {
+      deps.write(`${ROUTING_TOKEN}: ${evidence}\n`);
+      return false;
+    }
+    readerGenerations = evidence;
+  }
+  const run =
+    inputs.source === 'central'
+      ? {
+          artifacts: catalogRunArtifacts(
+            inputs,
+            candidate.measurement,
+            readerGenerations,
+            receiptPath,
+            deps,
+          ),
+          inputs,
+        }
+      : undefined;
+  const evidence: ReceiptEvidence | undefined =
+    run === undefined
+      ? undefined
+      : {
+          catalogManifestSha256: run.inputs.catalogManifestSha256,
+          runId: run.artifacts.runId,
+          runReferenceSha256: run.artifacts.runSha256,
+        };
+  const receipt = receiptFor(
+    routingTarget(inputs, options, evidence),
+    candidate.measurement,
+    previous,
+    candidate.verdict.decision,
+    deps.sha256,
+  );
+  const stored = receiptText(receipt);
+  if (run !== undefined) {
+    await appendCatalogLedger(
+      run.inputs,
+      run.artifacts,
+      stored,
+      receiptPath,
+      candidate.measurement,
+      deps,
+    );
+  }
+  await deps.writeText(path.join(deps.agentsRoot, receiptPath), stored);
+  deps.write(`ACCEPTED ${ROUTING_TOKEN} (${candidate.score}) as ${candidate.verdict.decision}\n`);
+  deps.write(await routingDiagnosis(inputs, candidate.parts, deps));
+  return true;
+};
+
 const evaluateRoutingCandidate = async (
   inputs: RoutingInputs,
   previous: Receipt | undefined,
   migrated: boolean,
   options: RecordOptions,
   deps: GateDependencies,
-  runtime: RoutingRuntime,
 ): Promise<{
   readonly measurement: Measurement;
   readonly parts: readonly RoutingMeasured[];
   readonly score: string;
   readonly verdict: Verdict;
 }> => {
-  const parts = await measureRouting(inputs.skills, deps, runtime);
+  const parts = await measureRouting(inputs.skills, deps);
   const measurement = mergeRouting(inputs.skills, parts);
   const central = inputs.source === 'central';
-  const fingerprintChanged =
+  const evidenceChanged =
     previous !== undefined
-    && (!runtime.fingerprintMatches(previous.fingerprint, runtime.currentFingerprint(true))
-      || (central
-        && !migrated
-        && (previous.catalogManifestSha256 !== inputs.catalogManifestSha256
-          || previous.setSha256 !== inputs.setSha)));
-  const verdict = runtime.decide(measurement, baselineOf(previous), {
-    ...options,
-    aggregate: true,
-    fingerprintChanged,
-  });
+    && central
+    && !migrated
+    && (previous.catalogManifestSha256 !== inputs.catalogManifestSha256
+      || previous.setSha256 !== inputs.setSha);
+  const verdict = judge(
+    routingTarget(inputs, options, undefined, evidenceChanged),
+    measurement,
+    previous,
+  );
   const total = measurement.trainPassed.length + measurement.trainFailed.length;
   return {
     measurement,
@@ -735,7 +654,6 @@ const evaluateRoutingCandidate = async (
 export const recordRouting = async (
   options: RecordOptions,
   deps: GateDependencies,
-  runtime: RoutingRuntime,
 ): Promise<boolean> => {
   const prepared = await prepareRoutingRecord(deps);
   if (typeof prepared === 'string') {
@@ -748,25 +666,14 @@ export const recordRouting = async (
     prepared.migrated,
     options,
     deps,
-    runtime,
   );
   if (isAcceptedRoutingCandidate(candidate)) {
-    return acceptRoutingCandidate(
-      prepared.inputs,
-      prepared.previous,
-      options,
-      candidate,
-      deps,
-      runtime,
-    );
+    return acceptRoutingCandidate(prepared.inputs, prepared.previous, options, candidate, deps);
   }
   return rejectRoutingCandidate(prepared.inputs, candidate, deps);
 };
 
-export const verifyRouting = async (
-  deps: GateDependencies,
-  runtime: RoutingRuntime,
-): Promise<readonly string[]> => {
+export const verifyRouting = async (deps: GateDependencies): Promise<readonly string[]> => {
   const receiptPath = routingReceiptPathFor(isGlobalAgentsRoot(deps.agentsRoot));
   const inputs = await readRoutingInputs(deps);
   if (typeof inputs === 'string') {
@@ -775,7 +682,7 @@ export const verifyRouting = async (
   const receiptText = await deps.readText(path.join(deps.agentsRoot, receiptPath));
   const receipt = receiptText === undefined ? undefined : parseReceipt(receiptText);
   if (receiptText === undefined || receipt === undefined) {
-    return [`No valid receipt at ${receiptPath}; run record where a GPU adapter exists.`];
+    return [unreadableReceipt(receiptText, receiptPath)];
   }
   const stale: string[] = [];
   if (receipt.documentSha256 !== inputs.catalogHash) {
@@ -788,11 +695,11 @@ export const verifyRouting = async (
   }
   return [
     ...stale,
-    ...(await catalogReceiptProblems(receipt, receiptText, inputs, deps, runtime)),
-    ...runtime.recordedProblems(receipt, deps, {
-      fingerprint: runtime.currentFingerprint(true),
-      ids: routingIds(inputs),
-      routing: true,
-    }),
+    ...(await catalogReceiptProblems(receipt, receiptText, inputs, deps)),
+    ...recordedProblems(
+      receipt,
+      { aggregate: true, fingerprint: currentFingerprint(true), ids: routingIds(inputs) },
+      deps.sha256,
+    ),
   ];
 };

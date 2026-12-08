@@ -14,7 +14,7 @@ appears: a rule written twice is one atom with two placements.
   document; the sentences it covers become atoms linked to that probe. A retired probe is skipped.
   Never edit a map by hand.
 - After you edit a document or a probe's `evidence`, run
-  `/loom skill-atoms <agents-root> <owner-id>` to preview, then run it again with `--write`. It
+  `/loom skill atoms <agents-root> <owner-id>` to preview, then run it again with `--write`. It
   keeps each atom's recorded state by atom id: `tags`, `precedence`, `behavioral`, `helpful`,
   `harmful`, and sensitivity. It also rewrites the manifest lists. For a skill it refreshes the
   `sources` hashes and the rubric fingerprint in the skill manifest, which `validate-skills` rejects
@@ -22,10 +22,10 @@ appears: a rule written twice is one atom with two placements.
   `retirements.json` as a row whose `caseId` is `atom:<id>`. A probe whose evidence no longer
   matches appears under `unresolvedProbes`: correct its `evidence`, or retire the probe (§11).
 - A new `skills/<skill>/references/<name>.md` needs its comprehension set first. Then
-  `/loom skill-register <agents-root> <path> --write` adds its manifest entries, and
-  `/loom skill-balance <agents-root> --write` spreads answer letters so no letter holds more than
+  `/loom skill register <agents-root> <path> --write` adds its manifest entries, and
+  `/loom skill balance <agents-root> --write` spreads answer letters so no letter holds more than
   half of a split. Both preview without `--write`.
-- `/loom skill-audit <agents-root> [owner-id]` never writes. For each owner it lists map errors,
+- `/loom skill audit <agents-root> [owner-id]` never writes. For each owner it lists map errors,
   including a comprehension set with no map, and these findings:
 
   | Finding                 | Meaning                                                             |
@@ -42,11 +42,11 @@ appears: a rule written twice is one atom with two placements.
   limits are in the root manifest `policy.atomChecks`. The audit also counts each active probe as
   `calibrated`, `uncalibrated`, or `unmeasured`; a probe is `unmeasured` until a calibration run
   records mutant results for it in the map's `sensitivity` list.
-- `instruction-gate evaluate-batch <request> [<output>]` scores candidate document texts against a
-  document's comprehension set without recording anything. The request holds 1 to 3 candidates per
-  document; the result gives each candidate's measurement, per-probe pass vector, and failure
-  diagnoses. It uses the reader and the scoring code of `record`, so a candidate equal to the
-  current file scores like its receipt. It writes no receipt, ledger, or snapshot.
+- `instruction-gate record --dry-run --candidates <request> [<output>]` scores candidate document
+  texts against a document's comprehension set without recording anything. The request holds 1 to 3
+  candidates per document; the result gives each candidate's measurement, per-probe pass vector, and
+  failure diagnoses. It uses the reader and the scoring code of `record`, so a candidate equal to
+  the current file scores like its receipt. It writes no receipt, ledger, or snapshot.
 - A candidate may carry `intents`: one question per delta that the edit must change, each with `id`,
   `op`, `prompt`, `options` (2 to 6), and `expected` (the option letter). The result reports each as
   `before`, `after`, and `proven`. An `add` or `modify` is proven when the reader misses it on the
@@ -59,10 +59,11 @@ appears: a rule written twice is one atom with two placements.
   `always`, `do not` swapped for their opposites), or, for a numbered step, swapped with the next
   step. It asks only the mutated atom's probes on each mutant, and a probe is flipped when its
   answer differs from its answer on the unmutated text. A fresh model answers each mutant, as in
-  `evaluate-batch`. With `--write` the counts go into the map's `sensitivity` list, replacing the
-  entry of every probe it measured. A probe that never flipped is `uncalibrated`: no rule change
-  reaches it, so its pass or fail carries no signal. The report lists those probes for the owner.
-  Never weaken or remove a probe because of this; retire it by §11 only after the owner agrees.
+  `record --dry-run --candidates`. With `--write` the counts go into the map's `sensitivity` list,
+  replacing the entry of every probe it measured. A probe that never flipped is `uncalibrated`: no
+  rule change reaches it, so its pass or fail carries no signal. The report lists those probes for
+  the owner. Never weaken or remove a probe because of this; retire it by §11 only after the owner
+  agrees.
 - `audit` also lists each probe that never flipped under `uncalibrated`, with the document and the
   number of mutants tried. Review that list with the owner before relying on the core.
 - `instruction-gate record` applies an acceptance policy to a global document that has an atom map.

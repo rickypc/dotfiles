@@ -1,7 +1,10 @@
 import path from 'node:path';
 
 import { parseAtomMap } from '../../../utils/quality-engine/atom/index.js';
-import type { Baseline, Measurement } from './index.js';
+import type { PolicyVerdict } from '../../../utils/quality-engine/decide.js';
+
+export { policyProblems } from '../../../utils/quality-engine/decide.js';
+export type { PolicyVerdict };
 
 export interface PolicyContext {
   readonly blocked: string | undefined;
@@ -17,11 +20,6 @@ export interface PolicyTarget {
   readonly document: string;
   readonly receiptPath: string;
   readonly setPath: string;
-}
-
-export interface PolicyVerdict {
-  readonly problems: readonly string[];
-  readonly swapped: boolean;
 }
 
 export const atomMapPathOf = (setPath: string): string =>
@@ -63,39 +61,4 @@ export const policyContext = async (
         : undefined,
     core,
   };
-};
-
-// The never-worse rule with a protected core. A core probe is one a rule change can flip, so losing
-// it is a real regression. Losing any other train probe is a swap: allowed only with a written
-// reason and only when the edit gains at least as many probes as it loses. Held-out validation may
-// still never lose a pass, because per-probe validation ids stay hidden from the editor.
-export const policyProblems = (
-  candidate: Measurement,
-  baseline: Baseline,
-  core: readonly string[],
-  swapReason: string | undefined,
-): PolicyVerdict => {
-  const lost = baseline.trainPassed.filter((id) => candidate.trainFailed.includes(id));
-  const problems = lost
-    .filter((id) => core.includes(id))
-    .map((id) => `Core train probe ${id} passed at baseline and now fails.`);
-  const swapped = lost.filter((id) => !core.includes(id));
-  const gained =
-    candidate.trainPassed.filter((id) => !baseline.trainPassed.includes(id)).length
-    + Math.max(0, candidate.validationPassed - baseline.validationPassed);
-  if (swapped.length > 0 && !swapReason) {
-    problems.push(
-      `Non-core train probe ${swapped.join(', ')} passed at baseline and now fails; a swap needs --allow-swap <reason>.`,
-    );
-  } else if (swapped.length > gained) {
-    problems.push(
-      `A swap must not lose more than it gains: ${swapped.length} lost against ${gained} gained.`,
-    );
-  }
-  if (candidate.validationTotal > 0 && candidate.validationPassed < baseline.validationPassed) {
-    problems.push(
-      `Held-out validation fell from ${baseline.validationPassed} to ${candidate.validationPassed} passing probes.`,
-    );
-  }
-  return { problems, swapped: swapped.length > 0 };
 };

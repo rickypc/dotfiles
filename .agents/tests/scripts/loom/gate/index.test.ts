@@ -11,6 +11,7 @@ import type {
   Receipt,
 } from '../../../../scripts/loom/gate/index.js';
 import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js';
+import { parseReceipt } from '../../../../utils/quality-engine/target.js';
 
 interface Harness {
   readonly deps: GateDependencies;
@@ -439,7 +440,7 @@ const sealed = (overrides: Partial<Omit<Receipt, 'selfSha256'>> = {}): Receipt =
       fingerprint: currentFingerprint(),
       measurement: measurement(['t1'], ['t2']),
       reason: '',
-      schema: 1,
+      schema: 2,
       setPath: SET,
       setSha256: hash(SET_TEXT),
       ...overrides,
@@ -450,7 +451,7 @@ const sealed = (overrides: Partial<Omit<Receipt, 'selfSha256'>> = {}): Receipt =
 const withReceipt = (harness: Harness, receipt: Receipt | string): Harness => {
   harness.files.set(
     path.join(ROOT, RECEIPT),
-    typeof receipt === 'string' ? receipt : JSON.stringify(receipt),
+    typeof receipt === 'string' ? receipt : formatReceipt(receipt),
   );
   return harness;
 };
@@ -488,7 +489,7 @@ const gateTestContext = {
 const withActivationReceipt = (harness: Harness): Harness => {
   harness.files.set(
     path.join(ROOT, ROUTING_RECEIPT),
-    JSON.stringify(
+    formatReceipt(
       sealed({
         document: 'skills/*/SKILL.md',
         documentSha256: CATALOG_SHA,
@@ -824,7 +825,7 @@ describe('record', () => {
     expect(commands[2]).toContain('--measure-only --ledger-root /work/ledger');
     expect(harness.files.get('/work/bundle.json')).toBe('{"bundle":true}');
     expect(await verifyTarget(target, harness.deps)).toEqual([]);
-    expect(JSON.parse(harness.files.get(path.join(ROOT, RECEIPT)) ?? '{}')).toMatchObject({
+    expect(parseReceipt(harness.files.get(path.join(ROOT, RECEIPT)) ?? '') ?? {}).toMatchObject({
       baseline: null,
       decision: 'baseline',
     });
@@ -873,7 +874,7 @@ describe('record', () => {
 
     expect(await record([DOCUMENT], {}, harness.deps)).toBe(0);
 
-    expect(JSON.parse(harness.files.get(path.join(ROOT, RECEIPT)) ?? '{}')).toMatchObject({
+    expect(parseReceipt(harness.files.get(path.join(ROOT, RECEIPT)) ?? '') ?? {}).toMatchObject({
       baseline: { trainPassed: ['t1'], validationPassed: 2 },
       decision: 'improved',
     });
@@ -887,7 +888,7 @@ describe('record', () => {
 
     expect(await record([DOCUMENT], { allowEqualReason: 'typo only' }, harness.deps)).toBe(0);
 
-    expect(JSON.parse(harness.files.get(path.join(ROOT, RECEIPT)) ?? '{}')).toMatchObject({
+    expect(parseReceipt(harness.files.get(path.join(ROOT, RECEIPT)) ?? '') ?? {}).toMatchObject({
       decision: 'allowed-equal',
       reason: 'typo only',
     });
@@ -901,7 +902,7 @@ describe('record', () => {
 
     expect(await record([DOCUMENT], { rebaselineReason: 'new model' }, harness.deps)).toBe(0);
 
-    expect(JSON.parse(harness.files.get(path.join(ROOT, RECEIPT)) ?? '{}')).toMatchObject({
+    expect(parseReceipt(harness.files.get(path.join(ROOT, RECEIPT)) ?? '') ?? {}).toMatchObject({
       decision: 'rebaseline',
       reason: 'new model',
     });

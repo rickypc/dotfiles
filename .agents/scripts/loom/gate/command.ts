@@ -4,16 +4,46 @@ import type {
   ParsedInput,
 } from '../../../utils/cli/declaration.js';
 import { CliError } from '../../../utils/cli/errors.js';
+import { STANDARD_SWITCHES } from '../../../utils/cli/options.js';
+import { UsageError } from '../../../utils/cli/usage-error.js';
 import type { GateDependencies } from './index.js';
 
 type GateRunner = (args: readonly string[], deps: GateDependencies) => Promise<number>;
 
 type Options = NonNullable<CommandBody<unknown>['options']>;
 
+const candidatesArgs = (input: ParsedInput): readonly string[] | undefined => {
+  if (input.values.candidates !== true) {
+    if (input.values['dry-run'] === true) {
+      throw new UsageError('record --dry-run is only valid with --candidates.');
+    }
+    return undefined;
+  }
+  const conflicting = [...RECORD_FLAGS, 'guard-only'].filter(
+    (flag) => input.values[flag] !== undefined && input.values[flag] !== false,
+  );
+  if (input.values['dry-run'] !== true || conflicting.length > 0) {
+    throw new UsageError(
+      'record --candidates writes no receipt: pass --dry-run and no other record flag.',
+    );
+  }
+  return ['evaluate-batch', ...input.positionals];
+};
+
 const gateText = (data: unknown): string =>
   typeof data === 'object' && data !== null && 'output' in data
     ? String(data.output).trimEnd()
     : JSON.stringify(data, null, 2);
+
+const packageArgs = (input: ParsedInput): readonly string[] => {
+  if (input.values.package === true) {
+    return ['package-check', ...input.positionals];
+  }
+  if (input.positionals.length > 0) {
+    throw new UsageError('verify takes no arguments unless --package is given.');
+  }
+  return ['verify'];
+};
 
 const RECORD_FLAGS = ['allow-equal', 'rebaseline', 'allow-swap'] as const;
 
@@ -34,7 +64,7 @@ const gateBody = (
     const lines: string[] = [];
     const agentsRoot = input.agentsRoot === undefined ? {} : { agentsRoot: input.agentsRoot };
     const deps = { ...makeDeps(), ...agentsRoot, write: (message: string) => lines.push(message) };
-    const exitCode = await runGate([name, ...toArgs(input)], deps);
+    const exitCode = await runGate(toArgs(input), deps);
     const output = lines.join('');
     const data =
       exitCode === 0 && output.startsWith('{') ? JSON.parse(output) : { exitCode, output };
@@ -55,39 +85,33 @@ export const buildCommand = (
       'calibrate',
       'Mutate selected atoms, record which probes flip, and with --write store it in the atom maps.',
       ['<owner-id>...', 1, Number.POSITIVE_INFINITY],
-      (input) => [...input.positionals, ...(input.values.write === true ? ['--write'] : [])],
+      (input) => [
+        'calibrate',
+        ...input.positionals,
+        ...(input.values.write === true ? ['--write'] : []),
+      ],
       runGate,
       makeDeps,
       { write: { description: 'Store the measured sensitivity.', type: 'boolean' } },
     ),
-    'evaluate-batch': gateBody(
-      'evaluate-batch',
-      'Score up to 3 candidate sources per document in one reader run; writes no receipt.',
-      ['<absolute-request-json> [<absolute-output-json>]', 1, 2],
-      (input) => input.positionals,
-      runGate,
-      makeDeps,
-    ),
-    'package-check': gateBody(
-      'package-check',
-      'Compare changed instruction documents with HEAD for net token growth and lost atoms.',
-      ['[<instruction-path>]...', 0, Number.POSITIVE_INFINITY],
-      (input) => input.positionals,
-      runGate,
-      makeDeps,
-    ),
     record: gateBody(
       'record',
-      'Record receipts for instruction documents or descriptions (descriptions only for the default root).',
-      ['[<instruction-path> | descriptions]...', 0, Number.POSITIVE_INFINITY],
-      (input) => [
-        ...(input.values['guard-only'] === true ? ['--guard-only'] : []),
-        ...RECORD_FLAGS.flatMap((flag) => {
-          const value = input.values[flag];
-          return typeof value === 'string' ? [`--${flag}`, value] : [];
-        }),
-        ...input.positionals,
+      'Record receipts for instruction documents or descriptions (descriptions only for the default root); --dry-run --candidates scores candidate sources and writes no receipt.',
+      [
+        '[<instruction-path> | descriptions]... | --dry-run --candidates <absolute-request-json> [<absolute-output-json>]',
+        0,
+        Number.POSITIVE_INFINITY,
       ],
+      (input) =>
+        candidatesArgs(input) ?? [
+          'record',
+          ...(input.values['guard-only'] === true ? ['--guard-only'] : []),
+          ...RECORD_FLAGS.flatMap((flag) => {
+            const value = input.values[flag];
+            return typeof value === 'string' ? [`--${flag}`, value] : [];
+          }),
+          ...input.positionals,
+        ],
       runGate,
       makeDeps,
       {
@@ -97,6 +121,12 @@ export const buildCommand = (
             { description: `Value for --${flag}.`, type: 'string' },
           ]),
         ) as Options),
+        candidates: {
+          description:
+            'With --dry-run, score up to 3 candidate sources per document from a request JSON in one reader run.',
+          type: 'boolean',
+        },
+        'dry-run': STANDARD_SWITCHES['dry-run'],
         'guard-only': {
           description:
             'Reseal the prior measurement over a rewrite that lost no atom; runs no reader.',
@@ -106,11 +136,18 @@ export const buildCommand = (
     ),
     verify: gateBody(
       'verify',
-      'Verify that every instruction document and the skill description routing have current receipts.',
-      ['', 0, 0],
-      () => [],
+      'Verify that every instruction document and the skill description routing have current receipts; --package compares changed documents with HEAD for net token growth and lost atoms.',
+      ['[--package [<instruction-path>]...]', 0, Number.POSITIVE_INFINITY],
+      packageArgs,
       runGate,
       makeDeps,
+      {
+        package: {
+          description:
+            'Compare the changed instruction documents with HEAD instead of verifying receipts.',
+          type: 'boolean',
+        },
+      },
     ),
   },
   script: 'scripts/loom/index.ts',

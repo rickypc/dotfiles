@@ -4,6 +4,7 @@ import type {
   ParsedInput,
 } from '../../../utils/cli/declaration.js';
 import type { FileSystem } from '../../../utils/filesystem.js';
+import { groupBody } from '../group.js';
 
 type FlagKind = 'boolean' | 'string';
 
@@ -29,15 +30,6 @@ type Spec = readonly [
 ];
 
 const MANY = Number.POSITIVE_INFINITY;
-
-/**
- * The prefix every skill-lifecycle verb carries at the engine surface.
- *
- * One group shares the engine with the reader runtime, and the runtime already owns `batch`, so the
- * skill-lifecycle verbs are namespaced rather than renamed: the runner still receives the bare verb
- * it dispatches on, and the caller invokes the namespaced name.
- */
-export const SKILL_VERB_PREFIX = 'skill-';
 
 const TRAIN_FLAGS: Readonly<Record<string, FlagKind>> = {
   attempt: 'string',
@@ -193,9 +185,13 @@ export const buildCommand = (
   runCore: SkillManagerRunner,
   overrides: SkillManagerOverrides,
 ): CommandDeclaration<unknown> => ({
-  commands: Object.fromEntries(
-    SPECS.map((spec) => [`${SKILL_VERB_PREFIX}${spec[0]}`, bodyFor(spec, runCore, overrides)]),
-  ),
+  commands: {
+    skill: groupBody(
+      'skill',
+      'Skill and instruction lifecycle.',
+      Object.fromEntries(SPECS.map((spec) => [spec[0], bodyFor(spec, runCore, overrides)])),
+    ),
+  },
   script: 'scripts/loom/index.ts',
   summary:
     'Skill and instruction lifecycle: audit, atoms, propose, check, commit, train, and more.',

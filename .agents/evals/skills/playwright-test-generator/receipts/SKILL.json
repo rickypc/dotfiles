@@ -1,4 +1,10 @@
 {
+  "answerer": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
   "baseline": {
     "trainPassed": [
       "train-01",
@@ -30,18 +36,11 @@
     ],
     "validationPassed": 0
   },
-  "counterfactual": {
-    "probes": 1,
-    "seed": 1265252219
-  },
-  "decision": "perfect",
-  "document": "skills/playwright-test-generator/SKILL.md",
-  "documentSha256": "b72032a3b47a0732544cc6010cbd3eeb87f5b2d1d3865360364005508505299b",
-  "fingerprint": {
-    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
-    "maxNewTokens": 16,
-    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
-    "readerVersion": "reader-v11"
+  "evidence": {
+    "counterfactual": {
+      "probes": 1,
+      "seed": 1265252219
+    }
   },
   "measurement": {
     "trainFailed": [],
@@ -76,9 +75,18 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
-  "schema": 1,
-  "selfSha256": "acdceec815d47e4bb57c1cf5ead6276a4041fde596507ade39feae90d7f4b617",
-  "setPath": "evals/skills/playwright-test-generator/comprehension/SKILL.json",
-  "setSha256": "d566206ed43d0cf389c12a182276c8506fe866e3a90b0618619ae6e1e03aec35"
+  "policy": {
+    "decision": "perfect",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "evals/skills/playwright-test-generator/comprehension/SKILL.json",
+    "sha256": "d566206ed43d0cf389c12a182276c8506fe866e3a90b0618619ae6e1e03aec35"
+  },
+  "schema": 2,
+  "selfSha256": "e7aaf53296b13ae7ef3c3f8a57528593203f8f47c2c05a9da14777782cc43b21",
+  "subject": {
+    "path": "skills/playwright-test-generator/SKILL.md",
+    "sha256": "b72032a3b47a0732544cc6010cbd3eeb87f5b2d1d3865360364005508505299b"
+  }
 }

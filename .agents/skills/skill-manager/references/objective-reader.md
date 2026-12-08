@@ -21,17 +21,17 @@
   miss.
 - The reader runs on macOS (Metal through Dawn); it is not meant for any other platform.
 - To learn what the objective reader finds hard, run
-  `bun <agents-root>/scripts/loom/index.ts suggest <bundle> <failures> <suggestions>`. `<failures>`
-  is a JSON array of train misses, each with `id`, `query`, `expected`, and `given`. For every miss
-  the reader quotes the sentence it relied on, says what was hard to read, and proposes a clearer
-  replacement. Treat the output as a lead: check each proposal against the document before editing.
-  The deterministic validator requires these fields in this exact order: `Issue`, `Rule`,
-  `Derived answer`, `Option text`, `Reader answer`, `Repair`, `Check`.
-- `bun <agents-root>/scripts/loom/index.ts batch <batch-json>` answers many bundles in oneprocess,
-  loading a fresh model for each document, so every answer matches the single-document run. A shared
-  session kept the previous document's cached prefix and flipped one probe in a parity check. Do not
-  call it by hand: `instruction-gate evaluate-batch` builds the batch file and scores the answers
-  (§12).
+  `bun <agents-root>/scripts/loom/index.ts reader suggest <bundle> <failures> <suggestions>`.
+  `<failures>` is a JSON array of train misses, each with `id`, `query`, `expected`, and `given`.
+  For every miss the reader quotes the sentence it relied on, says what was hard to read, and
+  proposes a clearer replacement. Treat the output as a lead: check each proposal against the
+  document before editing. The deterministic validator requires these fields in this exact order:
+  `Issue`, `Rule`, `Derived answer`, `Option text`, `Reader answer`, `Repair`, `Check`.
+- `bun <agents-root>/scripts/loom/index.ts reader batch <batch-json>` answers many bundles in
+  oneprocess, loading a fresh model for each document, so every answer matches the single-document
+  run. A shared session kept the previous document's cached prefix and flipped one probe in a parity
+  check. Do not call it by hand: `instruction-gate record --dry-run --candidates` builds the batch
+  file and scores the answers (§12).
 - The runtime bundle is vendored in `vendor/gemma-4-e2b/` with its origin, license status, and two
   edits recorded there. The edits let the reader keep the cached document prefix between questions
   and size the context from the document (up to the model limit of 131072 tokens). The document is

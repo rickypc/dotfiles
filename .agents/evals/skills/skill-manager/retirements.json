@@ -1035,6 +1035,10 @@
     {
       "caseId": "atom:r-8a60a5d402",
       "reason": "The route phase rule was restructured to state the batch constraint first and in the option phrasing the reader matches, so the weak reader no longer reads the evaluate phase list onto the batch route; the probe keeps its question and its expected answer, and the replacement atom carries the new rule text."
+    },
+    {
+      "caseId": "atom:r-9c3878c33e",
+      "reason": "The Usage invocation block now names the collapsed grammar (skill <sub>, reader <sub>, record --dry-run --candidates), so the block text and hash changed; the rebuilt map holds the current block."
     }
   ],
   "schemaVersion": 1

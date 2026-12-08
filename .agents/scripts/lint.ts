@@ -52,7 +52,7 @@ export const lintCommandsFor = (
   {
     name: 'atom-maps',
     spec: shellCommand(
-      'bun scripts/loom/index.ts skill-audit "$PWD" --check --format text',
+      'bun scripts/loom/index.ts skill audit "$PWD" --check --format text',
       agentsRoot,
     ),
   },

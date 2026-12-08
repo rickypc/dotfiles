@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import path from 'node:path';
 import type { Measurement, Receipt } from '../../../../scripts/loom/gate/index.js';
+import { parseReceipt } from '../../../../utils/quality-engine/target.js';
 
 interface GateValueContext {
   readonly currentFingerprint: typeof import('../../../../scripts/loom/gate/index.js').currentFingerprint;
@@ -197,7 +198,7 @@ export const registerGateValueCases = (context: GateValueContext): void => {
             validationTotal: 3,
           },
           reason: '',
-          schema: 1,
+          schema: 2,
           setPath: SET,
           setSha256: hash(SET_TEXT),
         },
@@ -234,17 +235,14 @@ export const registerGateValueCases = (context: GateValueContext): void => {
       expect(text).toContain('"trainFailed": [],');
       expect(text).toContain('"trainPassed": [\n      "train-00",\n');
       expect(formatReceipt(sealed())).toContain('"trainFailed": ["t2"],');
-      const lines = text.split('\n').filter((line) => !line.includes('Sha256'));
+      const lines = text.split('\n').filter((line) => !/sha256/iu.test(line));
       expect(Math.max(...lines.map((line) => line.length))).toBeLessThanOrEqual(100);
     });
 
-    test('round-trips through JSON and expands arrays that hold objects', () => {
-      const odd = { ...sealed(), empty: {}, nested: [{ a: 1 }, [2, 3]] } as unknown as Receipt;
-      const text = formatReceipt(odd);
+    test('round-trips through parseReceipt', () => {
+      const receipt = sealed({ measurement: measurement(many, ['t2']) });
 
-      expect(JSON.parse(text)).toEqual(JSON.parse(JSON.stringify(odd)));
-      expect(text).toContain('"empty": {},');
-      expect(text).toContain('"nested": [\n    {\n      "a": 1\n    },\n    [2, 3]\n  ]');
+      expect(parseReceipt(formatReceipt(receipt))).toEqual(receipt);
     });
   });
 

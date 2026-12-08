@@ -37,11 +37,12 @@ const exec = async (args: readonly string[]) => {
 
 describe('skill-manager command', () => {
   test('prints structured output as envelope data and plain output as text', async () => {
-    const packet = await exec(['skill-packet', 'improve-skill', 'draft', '/skill.md']);
+    const packet = await exec(['skill', 'packet', 'improve-skill', 'draft', '/skill.md']);
     expect(packet.code).toBe(0);
     expect(JSON.parse(packet.out[0] ?? '').data).toEqual(expect.any(Object));
     const text = await exec([
-      'skill-packet',
+      'skill',
+      'packet',
       'improve-skill',
       'draft',
       '/skill.md',
@@ -52,25 +53,36 @@ describe('skill-manager command', () => {
   });
 
   test.each([
-    [['skill-validate', 'relative-root']],
-    [['skill-atoms', '/agents', '--write']],
-    [['skill-check', '/agents', 'batch-1', '--allow-swap', 'reason']],
-    [['skill-train', 'measure', '/skill', '/responses.jsonl', '--attempt', '1', '--measure-only']],
+    [['skill', 'validate', 'relative-root']],
+    [['skill', 'atoms', '/agents', '--write']],
+    [['skill', 'check', '/agents', 'batch-1', '--allow-swap', 'reason']],
+    [
+      [
+        'skill',
+        'train',
+        'measure',
+        '/skill',
+        '/responses.jsonl',
+        '--attempt',
+        '1',
+        '--measure-only',
+      ],
+    ],
   ])('maps a core failure of %j to exit 1', async (args) => {
     expect((await exec(args)).code).toBe(1);
   });
 
   test('passes the --check flag through to the audit', async () => {
-    const audited = await exec(['skill-audit', '/agents', '--check', '--format', 'text']);
+    const audited = await exec(['skill', 'audit', '/agents', '--check', '--format', 'text']);
     expect(audited.code).toBe(0);
     expect(audited.out[0]).toContain('atom-maps');
   });
 
   test.each([
     [[]],
-    [['skill-unknown']],
-    [['skill-validate']],
-    [['skill-seal', '/agents', 'owner']],
+    [['skill', 'unknown']],
+    [['skill', 'validate']],
+    [['skill', 'seal', '/agents', 'owner']],
   ])('maps the argument shape %j to usage exit 2', async (args) => {
     expect((await exec(args)).code).toBe(2);
   });

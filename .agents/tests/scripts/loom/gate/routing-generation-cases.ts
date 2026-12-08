@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import type { Receipt } from '../../../../scripts/loom/gate/index.js';
+import { parseReceipt } from '../../../../utils/quality-engine/target.js';
 import {
   CATALOG_LEDGER_PATH,
   CATALOG_MANIFEST_PATH,
@@ -61,11 +62,11 @@ const registerCatalogGenerationCreationTests = (context: CentralTestContext): vo
     });
 
     expect(await recordFreshCatalogRun(context, harness)).toBe(0);
-    const receipt = JSON.parse(
-      harness.files.get(join(globalRoot, CATALOG_RECEIPT_PATH)) ?? '{}',
-    ) as { runId?: string };
+    const receipt = parseReceipt(harness.files.get(join(globalRoot, CATALOG_RECEIPT_PATH)) ?? '') as
+      | { runId?: string }
+      | undefined;
     const run = JSON.parse(
-      harness.files.get(catalogRunPathFor(join, receipt.runId ?? 'missing-run-id')) ?? '{}',
+      harness.files.get(catalogRunPathFor(join, receipt?.runId ?? 'missing-run-id')) ?? '{}',
     ) as Record<string, unknown>;
     const generations = run.readerGenerations as readonly Record<string, unknown>[];
     const ledger = catalogLedgerRows(context, harness)[0];
@@ -130,11 +131,11 @@ const registerCatalogGenerationCreationTests = (context: CentralTestContext): vo
     });
 
     expect(await recordFreshCatalogRun(context, harness)).toBe(0);
-    const receipt = JSON.parse(
-      harness.files.get(join(globalRoot, CATALOG_RECEIPT_PATH)) ?? '{}',
-    ) as { runId?: string };
+    const receipt = parseReceipt(harness.files.get(join(globalRoot, CATALOG_RECEIPT_PATH)) ?? '') as
+      | { runId?: string }
+      | undefined;
     const run = JSON.parse(
-      harness.files.get(catalogRunPathFor(join, receipt.runId ?? 'missing-run-id')) ?? '{}',
+      harness.files.get(catalogRunPathFor(join, receipt?.runId ?? 'missing-run-id')) ?? '{}',
     ) as { readonly readerGenerations?: readonly Record<string, unknown>[] };
 
     expect(run.readerGenerations?.[0]).toMatchObject({
@@ -629,7 +630,7 @@ const registerCatalogReceiptIntegrityTests = (context: CentralTestContext): void
     [
       'missing run reference',
       (receipt: Record<string, unknown>) => {
-        delete receipt.runId;
+        delete receipt?.runId;
         delete receipt.runReferenceSha256;
       },
       'has no run id or sealed run reference',
@@ -640,7 +641,10 @@ const registerCatalogReceiptIntegrityTests = (context: CentralTestContext): void
       const harness = catalogHarness(context, catalogManifestJson(CATALOG_TRIGGER_PATH));
       expect(await record(['descriptions'], {}, harness.deps)).toBe(0);
       const receiptPath = join(globalRoot, CATALOG_RECEIPT_PATH);
-      const current = JSON.parse(harness.files.get(receiptPath) ?? '{}') as Record<string, unknown>;
+      const current = (parseReceipt(harness.files.get(receiptPath) ?? '') ?? {}) as Record<
+        string,
+        unknown
+      >;
       delete current.selfSha256;
       edit(current);
       harness.files.set(
@@ -786,7 +790,9 @@ const registerCentralDocumentRecordTest = (context: CentralTestContext): void =>
     expect(harness.readPaths).not.toContain(join(globalRoot, set));
     expect(harness.files.has(join(globalRoot, centralReceipt))).toBe(true);
     expect(harness.files.has(join(globalRoot, receipt))).toBe(false);
-    expect(JSON.parse(harness.files.get(join(globalRoot, centralReceipt)) ?? '{}')).toMatchObject({
+    expect(
+      parseReceipt(harness.files.get(join(globalRoot, centralReceipt)) ?? '') ?? {},
+    ).toMatchObject({
       document,
       setPath: centralSet,
     });

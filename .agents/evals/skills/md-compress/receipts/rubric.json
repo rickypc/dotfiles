@@ -1,4 +1,10 @@
 {
+  "answerer": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
   "baseline": {
     "trainPassed": [
       "train-01",
@@ -11,15 +17,6 @@
       "train-08"
     ],
     "validationPassed": 0
-  },
-  "decision": "perfect",
-  "document": "evals/skills/md-compress/rubric.md",
-  "documentSha256": "1787410479065cefee80e1718ccff6e2bbee85b9a4e328d9a86e91b9ef20298b",
-  "fingerprint": {
-    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
-    "maxNewTokens": 16,
-    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
-    "readerVersion": "reader-v11"
   },
   "measurement": {
     "trainFailed": [],
@@ -36,9 +33,18 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
-  "schema": 1,
-  "selfSha256": "cbf21dd188aa85a30aa211681d32fd3f632b89e43461a9ca226443637c698485",
-  "setPath": "evals/skills/md-compress/comprehension/evals-rubric.json",
-  "setSha256": "ab711ad68ea16f88fcfc3b7013f43a203821678e2f52622fe4e8c14fb276637c"
+  "policy": {
+    "decision": "perfect",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "evals/skills/md-compress/comprehension/evals-rubric.json",
+    "sha256": "ab711ad68ea16f88fcfc3b7013f43a203821678e2f52622fe4e8c14fb276637c"
+  },
+  "schema": 2,
+  "selfSha256": "d9ab3e4f4c26c35ec19d9e13c33d336cfa6d47098ccecf304a925f44221f1040",
+  "subject": {
+    "path": "evals/skills/md-compress/rubric.md",
+    "sha256": "1787410479065cefee80e1718ccff6e2bbee85b9a4e328d9a86e91b9ef20298b"
+  }
 }

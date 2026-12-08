@@ -1,6 +1,7 @@
-import { createHash } from 'node:crypto';
-
 import { type OkfMetadata, parseOkfConcept } from '../../okf.js';
+import { sha256Hex } from '../seal.js';
+
+export { sha256Hex };
 
 export interface Atom {
   readonly behavioral: boolean;
@@ -284,6 +285,15 @@ export const parseAtomCheckPolicy = (value: unknown): AtomCheckPolicy => {
 
 const pathKey = (path: readonly string[]): string => path.join('\n');
 
+const placementsResolve = (atom: Atom, blocks: readonly SourceBlock[]): boolean => {
+  const found = blocks
+    .filter((block) => sha256Hex(normalizeText(block.text)) === atom.textSha256)
+    .map((block) => pathKey(block.headingPath))
+    .sort();
+  const recorded = atom.placements.map((placement) => pathKey(placement.headingPath)).sort();
+  return found.length === recorded.length && found.every((key, index) => key === recorded[index]);
+};
+
 const retirementFindings = (input: AtomCheckInput): readonly AtomFinding[] =>
   input.map.atoms
     .filter((atom) => atom.status === 'retired' && !input.recordedRetirements.has(atom.id))
@@ -295,17 +305,6 @@ const retirementFindings = (input: AtomCheckInput): readonly AtomFinding[] =>
 
 const sentencesOf = (text: string): readonly string[] =>
   normalizeText(text).split(/(?<=[.!?])\s+/u);
-
-export const sha256Hex = (text: string): string => createHash('sha256').update(text).digest('hex');
-
-const placementsResolve = (atom: Atom, blocks: readonly SourceBlock[]): boolean => {
-  const found = blocks
-    .filter((block) => sha256Hex(normalizeText(block.text)) === atom.textSha256)
-    .map((block) => pathKey(block.headingPath))
-    .sort();
-  const recorded = atom.placements.map((placement) => pathKey(placement.headingPath)).sort();
-  return found.length === recorded.length && found.every((key, index) => key === recorded[index]);
-};
 
 const shinglesOf = (text: string): ReadonlySet<string> => {
   const words = normalizeText(text).toLowerCase().split(' ');

@@ -8,7 +8,7 @@ are absolute matrix `.jsonl` or trigger query set `.json` paths; take `<previous
 `git show HEAD:<path>` written under the OS temp directory. `<responses>` is an absolute
 router-answer `.jsonl` path. A train target is an absolute skill directory (activation track) or an
 absolute comprehension set `.json` path (document track). The training CLI is
-`bun <agents-root>/scripts/loom/index.ts skill-train measure <skill-path> <responses> [flags]`. The
+`bun <agents-root>/scripts/loom/index.ts skill train measure <skill-path> <responses> [flags]`. The
 valid `[flags]` are `--measure-only`, `--attempt <n>`, `--status <ledger-status>`, `--runs <n>`,
 `--ledger-root <path>`, and `--skills-root <path>`; statuses are `baseline`, `attempt`, `applied`,
 `post-change`, and `rollback`. `<bundle>` is the absolute document bundle `.json` that
@@ -25,8 +25,7 @@ The pinned Gemma reader is required and answers saved probes.
 
 The loom engine is the single measurement surface over every instruction document class. Read
 `bun <agents-root>/scripts/loom/index.ts --help` for the authoritative grammar; its verbs include
-`measure <document-path>`,
-`edit <document-path> --channel <compress|matrix|deslop> [--candidates <answer-path>] [--pick <label>]`,
+`measure <document-path>`, `edit <document-path> --channel <compress|matrix|deslop> [--candidates <answer-path>] [--pick <label>]`,
 `record [--guard-only] <document-path>`, `verify`, and `pin templates [--write]`. Every verb takes
 `--agents-root <absolute-path>` before its arguments, exactly as the gate routes do. The engine
 writes one ledger under `evals/instruction-engine/` with before and after snapshots, and each row
@@ -60,17 +59,17 @@ package. `descriptions` is gated only for the global root. `--runs` belongs to `
 never `instruction-gate record`. For global catalog freshness, only accepted `record descriptions`
 receipts increment manifest `activationRuns`; `train measure --runs` has no effect.
 
-`gate evaluate-batch` runs
-`bun <agents-root>/scripts/loom/index.ts evaluate-batch <request> [<output>]`. `<request>` is an
-absolute JSON file with `schemaVersion: 1` and a `targets` array. Each target has a `document` path
-and 1 to 3 `candidates`; each candidate has an `id` and optional text `source`. If `source` is
-absent, that candidate uses the current file. It needs the same GPU route as `gate record`, prints
-one JSON result with per-probe pass vectors, measurements, and failure diagnoses, writes the
-optional absolute `<output>`, and writes no receipt or ledger. A candidate may also carry `intents`,
-each `{"id","op","prompt","options","expected"}` with `op` one of `add`, `modify`, `retire`, or
-`move`. The same run scores each intent on the current text and on the candidate text and reports
-`before`, `after`, and `proven`: an `add` or `modify` must fail before and pass after, a `retire`
-the reverse, and a `move` must pass both times.
+`gate record --dry-run --candidates` runs
+`bun <agents-root>/scripts/loom/index.ts record --dry-run --candidates <request> [<output>]`.
+`<request>` is an absolute JSON file with `schemaVersion: 1` and a `targets` array. Each target has
+a `document` path and 1 to 3 `candidates`; each candidate has an `id` and optional text `source`. If
+`source` is absent, that candidate uses the current file. It needs the same GPU route as
+`gate record`, prints one JSON result with per-probe pass vectors, measurements, and failure
+diagnoses, writes the optional absolute `<output>`, and writes no receipt or ledger. A candidate may
+also carry `intents`, each `{"id","op","prompt","options","expected"}` with `op` one of `add`,
+`modify`, `retire`, or `move`. The same run scores each intent on the current text and on the
+candidate text and reports `before`, `after`, and `proven`: an `add` or `modify` must fail before
+and pass after, a `retire` the reverse, and a `move` must pass both times.
 
 `gate calibrate <owner-id>... [--write]` runs `bun <agents-root>/scripts/loom/index.ts calibrate`.
 For each document of the owner it mutates up to 8 atoms (delete, negate, and swap two ordered

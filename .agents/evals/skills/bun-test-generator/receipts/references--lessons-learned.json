@@ -1,4 +1,10 @@
 {
+  "answerer": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
   "baseline": {
     "trainPassed": [
       "train-01",
@@ -15,15 +21,6 @@
       "train-12"
     ],
     "validationPassed": 0
-  },
-  "decision": "perfect",
-  "document": "skills/bun-test-generator/references/lessons-learned.md",
-  "documentSha256": "69f04151c098c1c1d9f636aee8410e9a3b199ed593807da17135c75c73a586cb",
-  "fingerprint": {
-    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
-    "maxNewTokens": 16,
-    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
-    "readerVersion": "reader-v11"
   },
   "measurement": {
     "trainFailed": [],
@@ -44,9 +41,18 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
-  "schema": 1,
-  "selfSha256": "15cedc66ea419fe12d450b3c172b42cb4a021732b7d516850ee356c87f9f8143",
-  "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
-  "setSha256": "7875ce39fac12f69caec121e9da95bb3c5e027e8193ef8cf246e0d3e42b7d1ad"
+  "policy": {
+    "decision": "perfect",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
+    "sha256": "7875ce39fac12f69caec121e9da95bb3c5e027e8193ef8cf246e0d3e42b7d1ad"
+  },
+  "schema": 2,
+  "selfSha256": "7e1b76fd3a064f0408fd8aa6f2ffb1b0f6a7397a181e4de3f6bf00b7c0b2aff5",
+  "subject": {
+    "path": "skills/bun-test-generator/references/lessons-learned.md",
+    "sha256": "69f04151c098c1c1d9f636aee8410e9a3b199ed593807da17135c75c73a586cb"
+  }
 }

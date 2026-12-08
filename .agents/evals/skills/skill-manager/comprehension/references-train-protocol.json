@@ -370,7 +370,7 @@
       "evidence": "An `add` or `modify` is proven when the reader misses it on the current text and gets it on the candidate; a `retire` is the reverse; a `move` must be answered correctly on both. An unproven intent means the reader cannot see the edit. Intent probes are scored in the same run and are never added to the document's held-out set.",
       "expected": "D",
       "id": "holdout-references-train-protocol-02",
-      "query": "Which intent result is proven under the evaluate-batch contract?\nA) An add intent that the reader answers correctly on both current and candidate texts.\nB) A move intent missed on the current text but answered correctly on the candidate.\nC) A retire intent missed on the current text and answered correctly on the candidate.\nD) A modify intent missed on the current text and answered correctly on the candidate.",
+      "query": "Which intent result is proven under the record --dry-run --candidates contract?\nA) An add intent that the reader answers correctly on both current and candidate texts.\nB) A move intent missed on the current text but answered correctly on the candidate.\nC) A retire intent missed on the current text and answered correctly on the candidate.\nD) A modify intent missed on the current text and answered correctly on the candidate.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },

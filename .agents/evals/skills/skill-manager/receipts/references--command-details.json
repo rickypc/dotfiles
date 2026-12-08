@@ -1,20 +1,19 @@
 {
-  "baseline": {
-    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
-    "validationPassed": 0
-  },
-  "counterfactual": {
-    "probes": 2,
-    "seed": 1391709653
-  },
-  "decision": "guard-only",
-  "document": "skills/skill-manager/references/command-details.md",
-  "documentSha256": "3d075380c8f4e3f6f584698cf2477558a395423f7fc4d1252c13f5eac7cddbcd",
-  "fingerprint": {
+  "answerer": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
     "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
     "readerVersion": "reader-v11"
+  },
+  "baseline": {
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
+    "validationPassed": 0
+  },
+  "evidence": {
+    "counterfactual": {
+      "probes": 2,
+      "seed": 1417702780
+    }
   },
   "measurement": {
     "trainFailed": [],
@@ -22,9 +21,18 @@
     "validationPassed": 0,
     "validationTotal": 0
   },
-  "reason": "",
-  "schema": 1,
-  "selfSha256": "d0baa0391928e84020cacbae318c74ec9f81cc65547c602fb24ab5c2638be050",
-  "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
-  "setSha256": "ec9746779c53f6733722b1f35c3d621693e0fc172e3e4b8198385abf0a3db473"
+  "policy": {
+    "decision": "perfect",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "evals/skills/skill-manager/comprehension/references-command-details.json",
+    "sha256": "ec9746779c53f6733722b1f35c3d621693e0fc172e3e4b8198385abf0a3db473"
+  },
+  "schema": 2,
+  "selfSha256": "e27c3f64668188001e8e958e4dd048b3c8b8ff4ba52a12fa962f71eb5db03ef8",
+  "subject": {
+    "path": "skills/skill-manager/references/command-details.md",
+    "sha256": "32c67ee115f96f7a43cb2f85841c1b25a17180fe8f52a4f40bd69e534a2a3df6"
+  }
 }

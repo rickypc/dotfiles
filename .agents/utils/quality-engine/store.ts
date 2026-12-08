@@ -61,6 +61,10 @@ export interface EngineStore {
   readonly read: () => Promise<readonly EngineLedgerEntry[]>;
 }
 
+/** Appends one row to JSONL text without touching the rows already there, adding a missing newline. */
+export const appendRowText = (text: string, row: object): string =>
+  `${text}${text === '' || text.endsWith('\n') ? '' : '\n'}${JSON.stringify(row)}\n`;
+
 export const engineStatePathsFor = (agentsRoot: string): EngineStatePaths => {
   const root = join(agentsRoot, 'evals', 'instruction-engine');
   return { ledgerPath: join(root, 'ledger.jsonl'), snapshotRoot: join(root, 'snapshots') };
@@ -137,7 +141,7 @@ export const createEngineStore = (
     await writeText(
       fileSystem,
       paths.ledgerPath,
-      `${existing.map((row) => `${JSON.stringify(row)}\n`).join('')}${JSON.stringify(entry)}\n`,
+      appendRowText(existing.map((row) => `${JSON.stringify(row)}\n`).join(''), entry),
     );
     return entry;
   },

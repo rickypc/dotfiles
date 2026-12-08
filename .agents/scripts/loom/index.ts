@@ -2,9 +2,9 @@
  * The loom engine: the single measurement surface for every instruction document.
  *
  * One entry point owns every verb. The lanes (`measure`, `pin`), the document gate (`record`,
- * `verify`, `calibrate`, `evaluate-batch`, `package-check`), the rewrite channels (`edit`), the
- * Gemma reader runtime (`answer`, `batch`, `suggest`), and the skill and instruction lifecycle
- * (`skill-audit`, `skill-train`, `skill-packet`, and the rest of the `skill-` verbs) all route through
+ * `verify`, `calibrate`), the rewrite channels (`edit`), the
+ * Gemma reader runtime (`reader`), and the skill and instruction lifecycle
+ * (`skill audit`, `skill train`, `skill packet`, and the rest of the `skill` sub-verbs) all route through
  * this one CLI. The reader runtime lives at `./runtime`, the gate at `./gate`, the skill-manager
  * group at `./skill-manager`, and the rewrite boundary at `./boundary`; no other script spawns
  * Gemma4 or owns a rewrite boundary, so this engine is the only process that does.
@@ -23,6 +23,7 @@ import { commandBodyFor } from './commands.js';
 import { editBody } from './edit.js';
 import { buildCommand as buildGateCommand } from './gate/command.js';
 import { defaultDependencies, run } from './gate/index.js';
+import { groupBody } from './group.js';
 import { measureBody } from './measure.js';
 import { pinBody } from './pin.js';
 import { createCommand as createRuntimeCommand } from './runtime/index.js';
@@ -36,7 +37,11 @@ export const createCommand = (): CommandDeclaration<unknown> => {
   return {
     commands: {
       ...(gate.commands ?? {}),
-      ...(runtime.commands ?? {}),
+      reader: groupBody(
+        'reader',
+        'Run the pinned local objective reader: answer, batch, or suggest.',
+        runtime.commands ?? {},
+      ),
       ...(skillManager.commands ?? {}),
       edit: commandBodyFor(
         editBody({
