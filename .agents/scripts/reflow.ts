@@ -27,6 +27,7 @@ import { join } from 'node:path';
 import type { CommandDeclaration } from '../utils/cli/declaration.js';
 import { CliError } from '../utils/cli/errors.js';
 import { runMain } from '../utils/cli/index.js';
+import { optionSet } from '../utils/cli/options.js';
 import {
   classifyFile,
   DEFAULT_OPTIONS,
@@ -221,11 +222,7 @@ export const createCommand = (
       description: 'Reflow every block to greedy max-fill; default is over-limit blocks only.',
       type: 'boolean',
     },
-    report: {
-      description: 'Print residual violations with class and reason.',
-      type: 'boolean',
-    },
-    write: { description: 'Apply refills in place.', type: 'boolean' },
+    ...optionSet(['report', 'write']),
   },
   positionals: '<file-or-dir>...',
   renderText: (data) => data.lines.join('\n'),

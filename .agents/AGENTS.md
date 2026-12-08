@@ -296,6 +296,8 @@ API errors, a tool call fails, or the sandbox denies.
 Read [instruction-gates.md](skills/skill-manager/references/instruction-gates.md) when evaluating
 behavior, diagnosing a gate, or editing instruction documents.
 
+The instruction engine is the single measurement surface.
+
 After the complete implementation batch:
 
 1. Run the focused checks for changed behavior and affected boundaries.

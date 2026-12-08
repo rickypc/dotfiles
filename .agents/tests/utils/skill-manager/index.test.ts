@@ -884,3 +884,34 @@ test('skips directory entries whose names have non-prose extensions', async () =
     prosePaths: [],
   });
 });
+
+test('excludes the loom template namespace from prose review', async () => {
+  const files: Record<string, string> = {
+    '/tmp/.agents/skills/demo/SKILL.md': '# Demo skill',
+    '/tmp/.agents/templates/loom/compress.md': '# Compress channel',
+  };
+  const directories: Record<string, readonly string[]> = {
+    '/tmp/.agents': ['skills', 'templates'],
+    '/tmp/.agents/skills': ['demo'],
+    '/tmp/.agents/skills/demo': ['SKILL.md'],
+    '/tmp/.agents/templates': ['loom'],
+    '/tmp/.agents/templates/loom': ['compress.md'],
+  };
+  const fileSystem = {
+    readdir: async (path: string) =>
+      (directories[path] ?? []).map((name) => ({
+        isDirectory: () => directories[`${path}/${name}`] !== undefined,
+        name,
+      })),
+    readFile: async (path: string): Promise<string> => {
+      const content = files[path];
+      if (content === undefined) {
+        throw new Error(`Missing ${path}`);
+      }
+      return content;
+    },
+  };
+  const receipt = await reviewSkillProse(fileSystem, ['/tmp/.agents']);
+  expect(receipt.prosePaths).toEqual(['/tmp/.agents/skills/demo/SKILL.md']);
+  expect(receipt.ignoredPaths).toContain('/tmp/.agents/templates/loom');
+});

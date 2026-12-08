@@ -41,15 +41,15 @@ test('prints every receipt in the envelope when all commands pass', async () => 
   const { context, out } = makeContext();
   const command = createCommand({ agentsRoot: '/agents', executor });
   expect(await runCommand(command, ['--format', 'json'], context)).toBe(0);
-  expect(executor).toHaveBeenCalledTimes(6);
-  expect(JSON.parse(out[0] ?? '').data).toHaveLength(5);
+  expect(executor).toHaveBeenCalledTimes(7);
+  expect(JSON.parse(out[0] ?? '').data).toHaveLength(6);
 });
 
 test('prints a short human report with --format text, one line per passing command', async () => {
   const { context, out } = makeContext();
   const command = createCommand({ agentsRoot: '/agents', executor: executorFor('never') });
   expect(await runCommand(command, ['--format', 'text'], context)).toBe(0);
-  expect(out[0]?.split('\n')).toHaveLength(5);
+  expect(out[0]?.split('\n')).toHaveLength(6);
   expect(out[0]).not.toContain('"command"');
 });
 
@@ -65,7 +65,7 @@ test('replays diagnostics as text and exits 1 with every receipt after a failed 
   ).toBe(1);
   const envelope = JSON.parse(json.out[0] ?? '');
   expect(envelope.diagnostics).toEqual(['Lint failed: biome.']);
-  expect(envelope.data).toHaveLength(5);
+  expect(envelope.data).toHaveLength(6);
   const text = makeContext();
   await runCommand(
     createCommand({ agentsRoot: '/agents', executor }),
@@ -74,6 +74,21 @@ test('replays diagnostics as text and exits 1 with every receipt after a failed 
   );
   expect(text.err[0]).toContain('bun x biome check . --error-on-warnings');
   expect(text.err[0]).toContain('Lint failed: biome.');
+});
+
+test('fails the gate when the channel template manifest drifts from its templates', async () => {
+  const executor = executorFor('pin templates');
+  const json = makeContext();
+  expect(
+    await runCommand(
+      createCommand({ agentsRoot: '/agents', executor }),
+      ['--format', 'json'],
+      json.context,
+    ),
+  ).toBe(1);
+  const envelope = JSON.parse(json.out[0] ?? '');
+  expect(envelope.diagnostics).toEqual(['Lint failed: loom-templates.']);
+  expect(envelope.data).toHaveLength(6);
 });
 
 test('stops before lint commands when a protected file has worktree changes', async () => {
@@ -120,14 +135,18 @@ test('defines the distinct lint commands under one agents root', () => {
     'atom-maps',
     'biome',
     'declaration-order',
-    'instruction-gate',
+    'loom',
+    'loom-templates',
     'skills',
   ]);
   expect(commands.every(({ spec }) => spec.cwd === '/agents')).toBe(true);
-  expect(commands[0]?.spec.args.join(' ')).toContain('skill-manager/index.ts audit "$PWD" --check');
+  expect(commands[0]?.spec.args.join(' ')).toContain(
+    'scripts/loom/index.ts skill-audit "$PWD" --check',
+  );
   expect(commands[2]?.spec.args.join(' ')).toContain('*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}');
-  expect(commands[3]?.spec.args.join(' ')).toContain('scripts/instruction-gate/index.ts verify');
-  expect(commands[4]?.spec.args.join(' ')).toContain('scripts/validate/skills.ts --format text');
+  expect(commands[3]?.spec.args.join(' ')).toContain('scripts/loom/index.ts verify');
+  expect(commands[4]?.spec.args.join(' ')).toContain('scripts/loom/index.ts pin templates');
+  expect(commands[5]?.spec.args.join(' ')).toContain('scripts/validate/skills.ts --format text');
   expect(commands[2]?.spec.args.join(' ')).toContain('--summary --format text');
 });
 
@@ -142,9 +161,9 @@ test('runs distinct lint commands together and preserves every command result', 
     return args.join(' ').includes('biome') ? biome : { code: 0, stderr: '', stdout: `${started}` };
   });
   const receipts = runLintCommands(executor, '/agents');
-  expect(started).toBe(5);
+  expect(started).toBe(6);
   releaseBiome?.({ code: 0, stderr: '', stdout: 'biome' });
-  await expect(receipts).resolves.toHaveLength(5);
+  await expect(receipts).resolves.toHaveLength(6);
 });
 
 test('replays command output without converting failures into replacement errors', () => {

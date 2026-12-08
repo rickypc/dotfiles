@@ -592,7 +592,7 @@
   "fingerprints": {
     "activationQueriesSha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d",
     "caseRetirementsSha256": "a3436e6895b494401f232b8392aff35727e722c29f1fae2b23e024bc3607ed90",
-    "casesSha256": "e88a65104cc4e185fed44b8d1217118ce29b335855a3390c592d0a34066891c2",
+    "casesSha256": "0a7cbd9473d28d26507b189989ad2ad36f0e552e53084848d80c0e5507a415bd",
     "sourceRubricSha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c"
   },
   "inventory": {
@@ -610,11 +610,11 @@
   "sourceRubric": "evals/skills/skill-manager/rubric.md",
   "sources": [
     {
-      "sha256": "c2aea00169c9a6f48d154fb976732c217a672957493ea1e7aa671fee8e95a0e9",
+      "sha256": "15c5cf6a934488b90d4404b0edcf22d4aa2726bed95a7972163d72bd26ec56d0",
       "sourcePath": "skills/skill-manager/SKILL.md"
     },
     {
-      "sha256": "cecd5ed054370d93e6b69bb36e55d65095c4b159a61ddab2810fc38af07f2941",
+      "sha256": "6ca7ccff40144e4df780aa4292a299a1dc5e7916fb871095cf24abfa74fabceb",
       "sourcePath": "skills/skill-manager/references/instruction-gates.md"
     },
     {
@@ -630,7 +630,7 @@
       "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
     },
     {
-      "sha256": "35cf36cde8b05da2fc4a4cbf2dd29443a5731e49b7e6886a2056c10ff4a49955",
+      "sha256": "fe76597ac6238d7c523ddc9c5d6b59a374c824ac772416b119b58dd09cf790eb",
       "sourcePath": "skills/skill-manager/references/objective-reader.md"
     },
     {
@@ -638,7 +638,7 @@
       "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
     },
     {
-      "sha256": "00613c9b7664bb5d0d20ea09563a6299872b6eb029493162be80a1b491dab4ca",
+      "sha256": "4a0f65d503d810f0bfcecefd13ebf158cc399df7b45df3158ee97efb9717215f",
       "sourcePath": "skills/skill-manager/references/command-details.md"
     },
     {
@@ -646,7 +646,7 @@
       "sourcePath": "skills/skill-manager/references/authoring-rules.md"
     },
     {
-      "sha256": "2ef7824364d5dc99b6734cef4bf97fffedded7ef8dbda78538f9b892cd64111e",
+      "sha256": "6d5bf88b66e546b3bbb84a7154ce92cc659fb0fcdd8ef3ded1983659e2849bf8",
       "sourcePath": "skills/skill-manager/references/atom-maps.md"
     },
     {
@@ -674,7 +674,7 @@
       "sourcePath": "skills/skill-manager/references/skill-template.md"
     },
     {
-      "sha256": "9b245c66f58c9b0a6d66f74f6d5ec6140f8cc7c7e7f7a49e6afb0099c1fe70da",
+      "sha256": "324f3c7fa1beac2bc186d9da79c3361a1f3ea7b62d9f9767c8176475e94380af",
       "sourcePath": "skills/skill-manager/references/train-protocol.md"
     }
   ]

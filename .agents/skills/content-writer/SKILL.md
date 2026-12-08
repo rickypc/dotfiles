@@ -104,14 +104,25 @@ need research, citations, quotation preservation, or refresh verification.
   conflict words, and rewrite them as states of the work or as questions the team answers together.
 - Keep the research ledger separate from reader-facing prose.
 - **Finish every content edit with the owned checks.** Run
-  `bun <agents-root>/scripts/content-writer-finish.ts <path>...`: it drives `prose-cues.ts scan`,
-  the reflow transform, and `sanitize-hidden.ts` over every edited path, then prints its exit code,
-  the measured counts, and each residual class with the reason it is irreducibly exempt. A draft
-  whose closeout checks did not run is not `ready`. Surface uncertainty, do not fill gaps from
-  memory, and ask one focused question when audience, language, refresh state, or evidence standard
-  changes the result.
+  `bun <agents-root>/scripts/content-writer/content-writer-finish.ts finish <path>...`: it measures
+  every edited path through the engine's notice and guard lanes - the prose cues and hidden
+  characters the notice lane reports, and the reflow invariants and line budget the guard lane
+  enforces - then prints its exit code, the measured counts, and each residual class with the reason
+  it is irreducibly exempt. A draft whose closeout checks did not run is not `ready`. Surface
+  uncertainty, do not fill gaps from memory, and ask one focused question when audience, language,
+  refresh state, or evidence standard changes the result.
 - SEO and GEO are one paired mode: enable both or neither. Do not lower the evidence standard to
   satisfy a format, SEO, or deadline request.
+- **Cut AI-writing filler through the engine's deslop channel.** When a draft carries stock filler
+  rather than author voice, run `bun <agents-root>/scripts/loom/index.ts edit <draft-path> --channel deslop --candidate <absolute-candidate-path>`.
+  The channel generates three labeled candidates, filters them through the deslop guards
+  (banned-filler list, number preservation, word bound, protected spans), and returns the surviving
+  set with every guard verdict attached; the caller picks one. The banned-filler list and the
+  number-preservation rule are template content, editable only through the template flow under
+  `templates/loom/`. Never hand-edit a candidate past a guard verdict, and never treat the channel
+  as a substitute for the editorial pass above. The `edit` verb is not landed yet; until it is, read
+  the document through `bun <agents-root>/scripts/loom/index.ts measure <draft-path> --lane deslop`
+  and repair the draft by hand.
 
 ## 4. Input & Context Schema
 
@@ -177,12 +188,12 @@ evidence, then assign one status:
 The verified current fact wins. Reject obsolete and unverified claims; do not preserve them as a
 chronological log. ### Finish the edit
 
-Before the result is returned, run `bun <agents-root>/scripts/content-writer-finish.ts <path>...`
-over every edited path. It drives `prose-cues.ts scan`, the reflow transform in its default
-over-limit mode, and the hidden-character sanitizer as a dry-run preview, then reports the exit
-code, the measured counts, and each residual class with the reason it is irreducibly exempt. A
-repository owner-frozen against band refill keeps its corpus byte-identical, so the finish step
-never passes the band refill flag.
+Before the result is returned, run
+`bun <agents-root>/scripts/content-writer/content-writer-finish.ts finish <path>...` over every
+edited path. It measures the notice lane (prose cues, hidden characters) and the guard lane (reflow
+invariants, line budget) over each path, then reports the exit code, the measured counts, and each
+residual class with the reason it is irreducibly exempt. A repository owner-frozen against band
+refill keeps its corpus byte-identical, so the finish step never passes the band refill flag.
 
 ## 6. Output & Completion Contract
 

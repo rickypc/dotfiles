@@ -72,6 +72,7 @@ import { resolve } from 'node:path';
 import { cwd } from 'node:process';
 import type { CommandDeclaration } from '../utils/cli/declaration.js';
 import { runMain } from '../utils/cli/index.js';
+import { optionSet } from '../utils/cli/options.js';
 import { UsageError } from '../utils/cli/usage-error.js';
 import { hiddenCharacterRipgrepClass, sanitizeText } from '../utils/sanitize/index.js';
 
@@ -382,8 +383,7 @@ export const createCommand = (
     arity: [0, 1],
     options: {
       concurrency: { description: 'Parallel workers (default 16).', type: 'string', value: 'n' },
-      'dry-run': { description: 'Preview changes without writing (default).', type: 'boolean' },
-      write: { description: 'Apply changes in place (required to modify files).', type: 'boolean' },
+      ...optionSet(['dry-run', 'write']),
     },
     positionals: '[directory]',
     renderText: renderReport,

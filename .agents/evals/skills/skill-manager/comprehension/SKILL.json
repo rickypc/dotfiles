@@ -25,10 +25,10 @@
       "split": "train"
     },
     {
-      "evidence": "/skill-manager instructions <file-path> <operation>",
+      "evidence": "/loom instructions <file-path> <operation>",
       "expected": "C",
       "id": "train-03",
-      "query": "Which Usage line maintains one instruction document?\nA) /skill-manager init <file-path> <operation>\nB) /skill-manager review <file-path> <operation>\nC) /skill-manager instructions <file-path> <operation>\nD) /skill-manager validate <file-path> <operation>",
+      "query": "Which Usage line maintains one instruction document?\nA) /loom skill-init <file-path> <operation>\nB) /loom skill-review <file-path> <operation>\nC) /loom instructions <file-path> <operation>\nD) /loom skill-validate <file-path> <operation>",
       "split": "train"
     },
     {
@@ -39,7 +39,7 @@
       "split": "train"
     },
     {
-      "evidence": "Phase sets belong to their route. `evaluate` accepts `baseline`, `candidate`, and `challenge`; `batch` accepts only `baseline` and `candidate`. Never carry `evaluate`'s `challenge` phase into `batch`.",
+      "evidence": "`batch` accepts `baseline` or `candidate` only; `batch` never accepts `challenge`. Phase sets belong to their route: `evaluate` accepts `baseline`, `candidate`, and `challenge`, and that list is not `batch`'s. Never carry `evaluate`'s `challenge` phase into `batch`.",
       "expected": "A",
       "id": "train-05",
       "query": "The agent runs `batch` evaluation. Which phases may it use?\nA) `baseline` or `candidate` only\nB) `baseline`, `candidate`, or `challenge`\nC) `challenge` only\nD) Any phase the matrix names",
@@ -417,35 +417,35 @@
       "split": "train"
     },
     {
-      "evidence": "/skill-manager check <agents-root> <batch-id>",
+      "evidence": "/loom skill-check <agents-root> <batch-id>",
       "expected": "B",
       "id": "train-39",
       "query": "Which route does `/skill-manager check` use to score the candidates?\nA) Offline deterministic checks only\nB) The GPU weak-reader route that `gate record` uses\nC) An in-session child agent\nD) A provider API",
       "split": "train"
     },
     {
-      "evidence": "/skill-manager seal <agents-root> <owner> <case> <capture> <sha>",
+      "evidence": "/loom skill-seal <agents-root> <owner> <case> <capture> <sha>",
       "expected": "A",
       "id": "train-40",
       "query": "A candidate edits a behavioral atom. What must exist before `check` selects it?\nA) A passing seal for each citing behavior case, bound to the candidate hash\nB) A refreshed receipt for the document\nC) A new comprehension probe\nD) Nothing; check selects it directly",
       "split": "train"
     },
     {
-      "evidence": "/skill-manager check <agents-root> <batch-id>",
+      "evidence": "/loom skill-check <agents-root> <batch-id>",
       "expected": "A",
       "id": "train-41",
       "query": "According to the Usage rows, what kind of run does `check` perform?\nA) A GPU reader run\nB) A CPU-only lint\nC) A provider API call\nD) A manual review",
       "split": "train"
     },
     {
-      "evidence": "/skill-manager check <agents-root> <batch-id>",
+      "evidence": "/loom skill-check <agents-root> <batch-id>",
       "expected": "A",
       "id": "train-42",
       "query": "According to the Usage rows, what does `check` need before it selects a behavioral edit?\nA) A passing seal\nB) A new receipt\nC) A GPU token\nD) Nothing",
       "split": "train"
     },
     {
-      "evidence": "Phase sets belong to their route. `evaluate` accepts `baseline`, `candidate`, and `challenge`; `batch` accepts only `baseline` and `candidate`. Never carry `evaluate`'s `challenge` phase into `batch`.",
+      "evidence": "`batch` accepts `baseline` or `candidate` only; `batch` never accepts `challenge`. Phase sets belong to their route: `evaluate` accepts `baseline`, `candidate`, and `challenge`, and that list is not `batch`'s. Never carry `evaluate`'s `challenge` phase into `batch`.",
       "expected": "A",
       "id": "validation-16",
       "query": "Which phases may the `batch` evaluation route use?\nA) `baseline` or `candidate` only\nB) `baseline`, `candidate`, or `challenge`\nC) `challenge` only\nD) `candidate` or `challenge`",
@@ -509,7 +509,7 @@
       "split": "validation"
     },
     {
-      "evidence": "Phase sets belong to their route. `evaluate` accepts `baseline`, `candidate`, and `challenge`; `batch` accepts only `baseline` and `candidate`. Never carry `evaluate`'s `challenge` phase into `batch`.",
+      "evidence": "`batch` accepts `baseline` or `candidate` only; `batch` never accepts `challenge`. Phase sets belong to their route: `evaluate` accepts `baseline`, `candidate`, and `challenge`, and that list is not `batch`'s. Never carry `evaluate`'s `challenge` phase into `batch`.",
       "expected": "A",
       "id": "validation-24",
       "query": "You want to evaluate several skill targets at once with the batch route and run the challenge phase. What happens?\nA) Not allowed; batch accepts only baseline or candidate\nB) Allowed, since batch accepts all three phases\nC) Allowed only when a review id is supplied\nD) Allowed only for instruction documents",
@@ -749,7 +749,7 @@
       "split": "validation"
     },
     {
-      "evidence": "Phase sets belong to their route. `evaluate` accepts `baseline`, `candidate`, and `challenge`; `batch` accepts only `baseline` and `candidate`. Never carry `evaluate`'s `challenge` phase into `batch`.",
+      "evidence": "`batch` accepts `baseline` or `candidate` only; `batch` never accepts `challenge`. Phase sets belong to their route: `evaluate` accepts `baseline`, `candidate`, and `challenge`, and that list is not `batch`'s. Never carry `evaluate`'s `challenge` phase into `batch`.",
       "expected": "A",
       "id": "pool-skill-manager-03",
       "query": "A runner is preparing a batch for the candidate evaluation phase. Which phase set is accepted by `batch`?\nA) baseline and candidate\nB) baseline and challenge\nC) candidate and challenge\nD) baseline, candidate, and challenge",

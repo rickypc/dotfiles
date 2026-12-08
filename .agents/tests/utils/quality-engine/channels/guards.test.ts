@@ -1,0 +1,358 @@
+import { describe, expect, test } from 'bun:test';
+
+import {
+  backtickedSpansOf,
+  bannedFillerIn,
+  COMPRESS_GUARDS,
+  DESLOP_GUARDS,
+  guardFor,
+  guardIdsFor,
+  judgmentWordsIn,
+  MATRIX_GUARDS,
+  missingNumbersOf,
+  modalForces,
+  modalLossesOf,
+  runChannelGuards,
+} from '../../../../utils/quality-engine/channels/guards.js';
+
+const emptyContext = {
+  mustSurvivePhrases: [],
+  protectedSpans: [],
+} as const;
+
+describe('channel guard sets', () => {
+  test('each channel names a distinct guard set', () => {
+    expect(guardIdsFor('compress')).toEqual(COMPRESS_GUARDS);
+    expect(guardIdsFor('deslop')).toEqual(DESLOP_GUARDS);
+    expect(guardIdsFor('matrix')).toEqual(MATRIX_GUARDS);
+  });
+
+  test('every guard in a channel set is registered', () => {
+    for (const id of [...COMPRESS_GUARDS, ...DESLOP_GUARDS, ...MATRIX_GUARDS]) {
+      expect(guardFor(id)?.id).toBe(id);
+    }
+  });
+
+  test('an unknown channel falls back to the matrix guard set', () => {
+    expect(guardIdsFor('unknown')).toEqual(MATRIX_GUARDS);
+  });
+});
+
+describe('protected span helpers', () => {
+  test('extracts every backticked span', () => {
+    expect(backtickedSpansOf('keep `must` and `scripts/x.ts` verbatim')).toEqual([
+      'must',
+      'scripts/x.ts',
+    ]);
+  });
+
+  test('skips a backticked span inside a fenced block', () => {
+    const fenced = ['before `keep` me', '```text', '`not a span`', '```', 'after `real`'].join(
+      '\n',
+    );
+    expect(backtickedSpansOf(fenced)).toEqual(['keep', 'real']);
+  });
+
+  test('reports a fenced occurrence the candidate dropped', () => {
+    const run = runChannelGuards('compress', 'the must rule', {
+      ...emptyContext,
+      protectedSpans: ['must'],
+      source: 'keep `must` in the rule',
+    });
+    expect(run.problems).toContain('Protected span lost 1 of 1 backticked occurrences: must');
+    expect(run.undecided).toEqual([]);
+  });
+
+  test('accepts a span kept inside its backticks', () => {
+    const run = runChannelGuards('compress', 'keep `must` here', {
+      ...emptyContext,
+      protectedSpans: ['must'],
+      source: 'keep `must` here',
+    });
+    expect(run.problems.filter((problem) => problem.startsWith('Protected span'))).toEqual([]);
+  });
+});
+
+describe('must-survive phrases', () => {
+  test('reports a dropped phrase', () => {
+    const run = runChannelGuards('compress', 'gone', {
+      ...emptyContext,
+      mustSurvivePhrases: ['the never-worse gate'],
+    });
+    expect(run.problems).toContain('Must-survive phrase is missing: the never-worse gate');
+  });
+
+  test('accepts a kept phrase', () => {
+    const run = runChannelGuards('compress', 'the never-worse gate holds', {
+      ...emptyContext,
+      mustSurvivePhrases: ['the never-worse gate'],
+    });
+    expect(run.problems).toEqual([]);
+  });
+});
+
+describe('number and modal preservation', () => {
+  test('lists numbers the candidate lost', () => {
+    expect(missingNumbersOf('12 tokens and 4050 probes', '12 tokens')).toEqual(['4050']);
+  });
+
+  test('reports no loss when every number survives', () => {
+    expect(missingNumbersOf('12 tokens', 'the 12 tokens')).toEqual([]);
+  });
+
+  test('lists a modal force that lost occurrences', () => {
+    expect(modalLossesOf('must hold and must never regress', 'must hold')).toEqual([
+      'Modal must lost 1 of 2 occurrences.',
+    ]);
+  });
+
+  test('accepts a candidate that keeps every modal occurrence', () => {
+    expect(
+      modalLossesOf('must hold, should check, may extend', 'must hold, should check, may extend'),
+    ).toEqual([]);
+  });
+
+  test('carries number losses into the guard run', () => {
+    const run = runChannelGuards('compress', '12 tokens', {
+      ...emptyContext,
+      numbers: ['4050'],
+    });
+    expect(run.problems).toContain('Number is lost: 4050');
+  });
+
+  test('escalates a channel whose registry holds no guard for an id', () => {
+    const run = runChannelGuards(
+      'matrix',
+      '| Option | Tokens |\n| --- | --- |\n| A | 1 |',
+      {
+        ...emptyContext,
+      },
+      {},
+    );
+    expect(run.undecided).toContainEqual({
+      id: 'matrix-cell-traceability',
+      reason: 'No guard is registered for matrix-cell-traceability.',
+    });
+  });
+  test('lists every modal force the registry measures', () => {
+    expect([...modalForces]).toEqual(['must', 'should', 'may']);
+  });
+  test('carries modal losses into the guard run', () => {
+    const run = runChannelGuards('compress', 'must hold', {
+      ...emptyContext,
+      modalLosses: ['Modal must lost 1 of 2 occurrences.'],
+    });
+    expect(run.problems).toContain('Modal force changed: Modal must lost 1 of 2 occurrences.');
+  });
+});
+
+describe('compress word reduction and reflow width', () => {
+  test('accepts a shorter candidate', () => {
+    const run = runChannelGuards('compress', 'one short line', {
+      ...emptyContext,
+      source: 'one much longer source passage with many words in it',
+    });
+    expect(run.problems.filter((problem) => problem.startsWith('No word reduction'))).toEqual([]);
+  });
+
+  test('rejects a candidate that is not shorter', () => {
+    const run = runChannelGuards(
+      'compress',
+      'one much longer source passage with many words in it',
+      {
+        ...emptyContext,
+        source: 'one much longer source passage with many words in it',
+      },
+    );
+    expect(run.problems).toContain('No word reduction: 10 words against 10 in the source.');
+  });
+
+  test('escalates when the source passage is missing', () => {
+    const run = runChannelGuards('compress', 'any candidate', emptyContext);
+    expect(run.undecided).toEqual([
+      {
+        id: 'word-reduction',
+        reason: 'Word reduction needs the source passage to compare against.',
+      },
+    ]);
+  });
+
+  test('rejects a line beyond the reflow band', () => {
+    const run = runChannelGuards('compress', 'x'.repeat(101), { ...emptyContext, lineLimit: 100 });
+    expect(run.problems.some((problem) => problem.startsWith('Line exceeds 100 characters'))).toBe(
+      true,
+    );
+  });
+
+  test('accepts a line inside the reflow band', () => {
+    const run = runChannelGuards('compress', 'x'.repeat(100), { ...emptyContext, lineLimit: 100 });
+    expect(run.problems.filter((problem) => problem.startsWith('Line exceeds'))).toEqual([]);
+  });
+});
+
+describe('deslop guards', () => {
+  test('lists banned filler the candidate kept', () => {
+    expect(bannedFillerIn('It is important to note that the gate holds seamlessly.')).toEqual([
+      'it is important to note that',
+      'seamlessly',
+    ]);
+  });
+
+  test('reports banned filler as a problem', () => {
+    const run = runChannelGuards('deslop', 'Furthermore, the gate holds.', emptyContext);
+    expect(run.problems).toContain('Banned filler is present: furthermore');
+  });
+
+  test('keeps a banned phrase that sits inside a protected span', () => {
+    const run = runChannelGuards('deslop', 'the `seamlessly` flag', {
+      ...emptyContext,
+      protectedSpans: ['seamlessly'],
+    });
+    expect(run.problems).toContain('Banned filler is retained because it is protected: seamlessly');
+  });
+
+  test('rejects a candidate that grew past the word bound', () => {
+    const run = runChannelGuards(
+      'deslop',
+      'one two three four five six seven eight nine ten eleven',
+      {
+        ...emptyContext,
+        source: 'one two three four five',
+      },
+    );
+    expect(
+      run.problems.some((problem) => problem.startsWith('The candidate grew by 6 words')),
+    ).toBe(true);
+  });
+
+  test('escalates the word bound without a source passage', () => {
+    const run = runChannelGuards('deslop', 'any candidate', emptyContext);
+    expect(run.undecided).toEqual([
+      { id: 'deslop-word-bound', reason: 'The deslop word bound needs the source passage.' },
+    ]);
+  });
+});
+
+describe('matrix guards', () => {
+  const table = [
+    '| Option | Tokens | Source |',
+    '| --- | --- | --- |',
+    '| A | 12 | none |',
+    '| B | not stated | none |',
+  ].join('\n');
+
+  test('accepts a well-formed table', () => {
+    const run = runChannelGuards('matrix', table, { ...emptyContext, source: 'A 12 tokens' });
+    expect(run.problems).toEqual([]);
+    expect(run.undecided).toEqual([]);
+  });
+
+  test('rejects a table without a separator row', () => {
+    const run = runChannelGuards('matrix', '| Option | Tokens |', emptyContext);
+    expect(run.problems).toContain('A matrix needs a header row and at least one data row.');
+  });
+
+  test('rejects a separator row that is not dashes', () => {
+    const run = runChannelGuards(
+      'matrix',
+      '| Option | Tokens |\n| a | b |\n| A | 1 |',
+      emptyContext,
+    );
+    expect(run.problems).toContain('The matrix separator row must be dashes under every column.');
+  });
+
+  test('rejects a header with a single column', () => {
+    const run = runChannelGuards('matrix', '| Option |\n| --- |\n| A |', emptyContext);
+    expect(run.problems).toContain(
+      'A matrix header needs an Option column and at least one axis column.',
+    );
+  });
+
+  test('rejects a row whose cell count differs', () => {
+    const run = runChannelGuards(
+      'matrix',
+      '| Option | Tokens | Source |\n| --- | --- | --- |\n| A | 12 |',
+      emptyContext,
+    );
+    expect(run.problems).toContain('Row 2 has 2 cells against 3 columns.');
+  });
+
+  test('rejects a cell the evidence document does not support', () => {
+    const twoAxis = [
+      '| Option | Tokens | Loss |',
+      '| --- | --- | --- |',
+      '| A | 12 tokens | none |',
+      '| B | not stated | none |',
+    ].join('\n');
+    const run = runChannelGuards('matrix', twoAxis, {
+      ...emptyContext,
+      source: 'A holds 12 of them',
+    });
+    expect(run.problems).toContain(
+      'Cell states text the evidence document does not contain: 12 tokens',
+    );
+  });
+
+  test('escalates traceability without the evidence document', () => {
+    const run = runChannelGuards('matrix', table, emptyContext);
+    expect(run.undecided).toEqual([
+      { id: 'matrix-cell-traceability', reason: 'Cell traceability needs the evidence document.' },
+    ]);
+  });
+
+  test('rejects a judgment word in a cell', () => {
+    const run = runChannelGuards(
+      'matrix',
+      '| Option | Verdict |\n| --- | --- |\n| A | best |',
+      emptyContext,
+    );
+    expect(run.problems).toContain('Judgment word is present: best');
+  });
+
+  test('lists the judgment words a text carries', () => {
+    expect(judgmentWordsIn('the best and worst options, with the worse one recommended')).toEqual([
+      'best',
+      'worst',
+      'worse',
+      'recommended',
+    ]);
+  });
+
+  test('reports a span that gained a bare occurrence', () => {
+    const run = runChannelGuards('compress', '`must` and must and must again', {
+      ...emptyContext,
+      protectedSpans: ['must'],
+      source: '`must` holds',
+    });
+    expect(run.problems).toContain('Protected span appears outside its backticks: must');
+  });
+
+  test('keeps a judgment word that sits inside a protected span', () => {
+    const run = runChannelGuards('matrix', '| Option | Verdict |\n| --- | --- |\n| A | best |', {
+      ...emptyContext,
+      protectedSpans: ['best option'],
+    });
+    expect(run.problems).toContain('Judgment word is retained because it is protected: best');
+  });
+  test('accepts a deslop candidate inside the word bound', () => {
+    const run = runChannelGuards('deslop', 'the gate holds', {
+      ...emptyContext,
+      source: 'the gate holds today',
+    });
+    expect(run.problems.filter((problem) => problem.startsWith('The candidate grew'))).toEqual([]);
+  });
+
+  test('escalates the traceability guard when the evidence document is absent', () => {
+    const run = runChannelGuards(
+      'matrix',
+      '| Option | Tokens |\n| --- | --- |\n| A | 1 |',
+      emptyContext,
+    );
+    expect(run.undecided).toEqual([
+      {
+        id: 'matrix-cell-traceability',
+        reason: 'Cell traceability needs the evidence document.',
+      },
+    ]);
+  });
+});

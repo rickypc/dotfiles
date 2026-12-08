@@ -359,10 +359,10 @@
       "split": "validation"
     },
     {
-      "evidence": "- **Finish every content edit with the owned checks.** Run `bun <agents-root>/scripts/content-writer-finish.ts <path>...`: it drives `prose-cues.ts scan`, the reflow transform, and `sanitize-hidden.ts` over every edited path, then prints its exit code, the measured counts, and each residual class with the reason it is irreducibly exempt.",
+      "evidence": "- **Finish every content edit with the owned checks.** Run `bun <agents-root>/scripts/content-writer/content-writer-finish.ts finish <path>...`: it measures every edited path through the engine's notice and guard lanes - the prose cues and hidden characters the notice lane reports, and the reflow invariants and line budget the guard lane enforces - then prints its exit code, the measured counts, and each residual class with the reason it is irreducibly exempt.",
       "expected": "A",
       "id": "train-finish-checks",
-      "query": "A content edit is finished and about to be returned to the user. Which set of checks does the owned finish gate drive over every edited path?\nA) `prose-cues.ts scan`, the reflow transform, and `sanitize-hidden.ts`, reporting exit code, measured counts, and residual classes\nB) Only the reflow transform, as a width and indentation audit\nC) The reflow transform and a hidden-character strip, with no count or residual report\nD) Biome and `bun run test`, as the repository quality gate",
+      "query": "A content edit is finished and about to be returned to the user. Which set of checks does the owned finish gate drive over every edited path?\nA) The engine's notice lane (prose cues, hidden characters) and guard lane (reflow invariants, line budget), reporting exit code, measured counts, and residual classes\nB) Only the reflow transform, as a width and indentation audit\nC) The reflow transform and a hidden-character strip, with no count or residual report\nD) Biome and `bun run test`, as the repository quality gate",
       "split": "train"
     }
   ],

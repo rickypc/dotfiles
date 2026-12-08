@@ -1,6 +1,7 @@
 import type { CommandDeclaration } from '../utils/cli/declaration.js';
 import { CliError } from '../utils/cli/errors.js';
 import { runMain } from '../utils/cli/index.js';
+import { optionSet } from '../utils/cli/options.js';
 import { UsageError } from '../utils/cli/usage-error.js';
 import { normalizePaths } from '../utils/contracts.js';
 import {
@@ -87,6 +88,7 @@ export const createCommand = (
       description: 'Execute the emitted safe action packet for exactly one allowed path.',
       type: 'boolean',
     },
+    ...optionSet(['dry-run', 'report']),
     summary: {
       description: 'Print the concise gate summary and only the non-passing checks.',
       type: 'boolean',

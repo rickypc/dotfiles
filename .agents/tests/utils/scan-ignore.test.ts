@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import {
   ignoredSkillDirectoryPrefixes,
+  isIgnoredPath,
   isIgnoredSkillDirectory,
   keptSkillDirectoryNames,
   SCAN_IGNORE_SKILLS_ENV,
@@ -69,5 +70,26 @@ describe('keptSkillDirectoryNames', () => {
     expect(keptSkillDirectoryNames(entries, { [SCAN_IGNORE_SKILLS_ENV]: '' })).toEqual(
       entries.map((entry) => entry.name),
     );
+  });
+});
+
+describe('isIgnoredPath', () => {
+  test('ignores the loom template namespace in every path form', () => {
+    expect(isIgnoredPath('/agents/templates/loom/compress.md')).toBe(true);
+    expect(isIgnoredPath('/agents/templates/loom')).toBe(true);
+    expect(isIgnoredPath('templates/loom/compress.md')).toBe(true);
+    expect(isIgnoredPath('./templates/loom/manifest.json')).toBe(true);
+  });
+
+  test('keeps every path outside the ignored namespace', () => {
+    expect(isIgnoredPath('templates/other-loom/compress.md')).toBe(false);
+    expect(isIgnoredPath('/agents/skills/skill-manager/SKILL.md')).toBe(false);
+    expect(isIgnoredPath('/agents/evals/loom/ledger.jsonl')).toBe(false);
+  });
+
+  test('accepts a custom prefix list', () => {
+    expect(isIgnoredPath('/agents/plans/x/y.md', ['plans'])).toBe(true);
+    expect(isIgnoredPath('/agents/plans', ['plans'])).toBe(true);
+    expect(isIgnoredPath('/agents/plans-and-more/x.md', ['plans'])).toBe(false);
   });
 });

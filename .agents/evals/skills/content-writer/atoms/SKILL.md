@@ -228,7 +228,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-9299588217
+    id: r-cb196dcae7
     placements:
       - headingPath: &ref_5
           - Content Writer
@@ -238,7 +238,7 @@ atoms:
       - train-finish-checks
     status: active
     tags: []
-    textSha256: 92995882170bb78f4e6c879f1e3bde351e6fb047c41a203939b5887018efa3be
+    textSha256: cb196dcae7d712cb4bb1e9890392472ea5c9f9e974ac6e3166f81270e797f1b7
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -267,7 +267,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: d05c2f7f6996af815a9133ad93bfcfabaa45ca0b0eee33fe0747c5f94b9faee5
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-2b93b5e2b7
@@ -419,6 +419,19 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-9299588217
+    placements:
+      - headingPath:
+          - Content Writer
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 92995882170bb78f4e6c879f1e3bde351e6fb047c41a203939b5887018efa3be
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-995ba849ea
     placements:
       - headingPath:
@@ -471,7 +484,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 2b546fe228c2f60fc7e92c30cd325e99db0c05691d380943bb79e99c13bdb2ad
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-cd11e7ee3b
@@ -502,7 +515,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 5dde61f843c37a58b0b7ba8c22df9cce59a6323f08454a724e533228994bcfab
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-a8faa1c58f
@@ -515,7 +528,7 @@ atoms:
     status: retired
     tags: []
     textSha256: a8faa1c58f97bf6c1d58dded02a8b7f38dd7bfd5c84290f456ca4163ab69be28
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-5f1c182b7e
@@ -730,7 +743,7 @@ Atoms for `skills/content-writer/SKILL.md`.
 | `r-402bfde4f3` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
 | `r-07d42d731a` | Content Writer > 3. Immutable Operational Rules                                 | 3      |
 | `r-0e1df84362` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
-| `r-9299588217` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
+| `r-cb196dcae7` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
 | `r-a403e5978d` | Content Writer > 3. Immutable Operational Rules                                 | 1      |
 | `r-d05c2f7f69` | Content Writer > 4. Input & Context Schema                                      | 1      |
 | `r-2b93b5e2b7` | Content Writer > 5. Ordered Execution Chain                                     | 1      |

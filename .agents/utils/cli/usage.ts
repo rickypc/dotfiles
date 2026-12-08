@@ -1,4 +1,5 @@
 import type { CommandBody, CommandDeclaration, OptionDeclaration } from './declaration.js';
+import { laneList } from './lanes.js';
 
 const SHARED_LINES = [
   '  -h, --help, --usage  Print this usage text and exit 0.',
@@ -10,6 +11,11 @@ const invocation = <Data>(script: string, body: CommandBody<Data>, command?: str
   [`bun <agents-root>/${script}`, command, body.positionals, '[options]']
     .filter((part) => part !== undefined && part !== '')
     .join(' ');
+
+const laneSection = <Data>(body: CommandBody<Data>, indent: string): readonly string[] =>
+  body.lanes === undefined || body.lanes.length === 0
+    ? []
+    : [`${indent}Lanes (default: the lanes that need no model call):`, ...laneList(body.lanes)];
 
 const optionLine = (name: string, option: OptionDeclaration): string => {
   const flag = `${option.short ? `-${option.short}, ` : ''}--${name}`;
@@ -26,6 +32,7 @@ export const usageText = <Data>(declaration: CommandDeclaration<Data>): string =
     return [
       `Usage: ${invocation(declaration.script, declaration)}`,
       declaration.summary,
+      ...laneSection(declaration, ''),
       'Options:',
       ...optionLines(declaration),
       ...SHARED_LINES,
@@ -34,6 +41,7 @@ export const usageText = <Data>(declaration: CommandDeclaration<Data>): string =
   const sections = Object.entries(declaration.commands).flatMap(([name, body]) => [
     `  ${invocation(declaration.script, body, name)}`,
     `    ${body.summary}`,
+    ...laneSection(body, '    '),
     ...optionLines(body).map((line) => `  ${line}`),
   ]);
   const note =

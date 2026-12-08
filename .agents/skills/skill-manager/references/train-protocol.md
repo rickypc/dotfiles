@@ -2,9 +2,9 @@
 
 Skill Manager owns this protocol for evaluation training and objective-reader execution across the
 global and supported project-local `.agents` scopes. This reference owns the training loop that
-`/skill-manager train` runs. The invocation grammar stays in the parent Usage section; the scripts
-own every number. The only LLM boundary is the executing agent and the fresh child agents it spawns.
-No provider endpoint, credential, or model identifier is configured, read, or embedded.
+`/loom skill-train` runs. The invocation grammar stays in the parent Usage section; the scripts own
+every number. The only LLM boundary is the executing agent and the fresh child agents it spawns. No
+provider endpoint, credential, or model identifier is configured, read, or embedded.
 
 ## 1. What is trained and what is measured
 
@@ -171,20 +171,26 @@ question with one option letter in an `answer` field.
 
 Read [objective-reader.md](objective-reader.md) when running or debugging the objective reader.
 
-- The gate makes this deterministic. `bun <agents-root>/scripts/instruction-gate/index.ts record`
-  measures each changed instruction document and writes receipts only for a never-worse result. Root
-  instruction receipts stay at `evals/receipts/<document>.json`; global skill-document receipts are
-  at `evals/skills/<skill>/receipts/<source-key>.json`; and aggregate description routing is at
-  `evals/skills/_catalog/receipts/activation.json`. `... instruction-gate/index.ts verify` runs in
-  the final gate with no GPU: it fails when a document or its comprehension set changed after its
-  receipt, when a receipt was edited, or when a recorded result is worse than its baseline.
+- The gate makes this deterministic. `bun <agents-root>/scripts/loom/index.ts record` measures each
+  changed instruction document and writes receipts only for a never-worse result. Root instruction
+  receipts stay at `evals/receipts/<document>.json`; global skill-document receipts are at
+  `evals/skills/<skill>/receipts/<source-key>.json`; and aggregate description routing is at
+  `evals/skills/_catalog/receipts/activation.json`. `... scripts/loom/index.ts verify` runs in the
+  final gate with no GPU: it fails when a document or its comprehension set changed after its
+  receipt, when a receipt was edited, or when a recorded result is worse than its baseline. The
+  instruction engine is the single measurement surface over that corpus:
+  `bun <agents-root>/scripts/loom/index.ts measure <document-path>` writes the static measurement
+  and the ledger row, `gate <document-path>` records the never-worse receipt, and `verify` walks
+  every document the engine measured. Its `pin templates` verb runs in the final gate and fails when
+  a channel template drifted from its manifest. Only `measure` and `pin` are landed today; `gate`
+  and `verify` still run through `bun scripts/loom/index.ts` until the reader runtime is absorbed.
 - A receipt records the document hash, the set hash, and the reader (model revision, runtime hash,
   prompt version). Greedy decoding makes the same inputs give the same answers, so a receipt is
   reproducible. When the reader changes, every receipt needs `record --rebaseline <reason>`.
 - A project-local skill is gated with `--agents-root <project>/.agents`, as in
-  `instruction-gate/index.ts record --agents-root <project>/.agents skills/<name>/SKILL.md`. Its
-  sets and receipts live under that root. The global scripts still run from the package. Use the
-  same flag with `verify`. Skill descriptions are not gated for a project root.
+  `scripts/loom/index.ts record --agents-root <project>/.agents skills/<name>/SKILL.md`. Its sets
+  and receipts live under that root. The global scripts still run from the package. Use the same
+  flag with `verify`. Skill descriptions are not gated for a project root.
 - Skill descriptions are gated as one unit, because the router reads every description.
   `record descriptions` has the reader route every query from each
   `evals/skills/<skill>/trigger-queries.json` through the full catalog and stores one receipt at
@@ -201,10 +207,10 @@ Read [objective-reader.md](objective-reader.md) when running or debugging the ob
   diagnosis and train evidence to make the next source edit, then give the exact command for the
   next run. Do not ask whether to continue, and do not restore the baseline solely because a run
   rejected.
-- Separate retry loop for an `instruction-gate/index.ts record` rejection or a document that still
-  has failing objective-reader probes. This is not the three-attempt `train measure` candidate loop
-  in §5. The agent owns each diagnosis, edit, and retry; whether it runs the gate itself or hands
-  the exact gate command to the user depends on GPU access:
+- Separate retry loop for an `scripts/loom/index.ts record` rejection or a document that still has
+  failing objective-reader probes. This is not the three-attempt `train measure` candidate loop in
+  §5. The agent owns each diagnosis, edit, and retry; whether it runs the gate itself or hands the
+  exact gate command to the user depends on GPU access:
   1. Read the DIAGNOSIS block: each failing probe, its source rule, and the objective reader's own
      view.
   2. Treat the reader's suggested wording as the first candidate. A small model is the audience, so

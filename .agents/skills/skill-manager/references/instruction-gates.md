@@ -48,8 +48,8 @@ Revalidate after reflow. Any later edit or reflow makes the receipt stale and re
 
 Every instruction and skill document has an atom map under `<agents-root>/evals/`, with no exception
 and no opt-out. A new or renamed document is incomplete until it has its comprehension set and its
-atom map: run `/skill-manager atoms <agents-root> --write` and
-`/skill-manager audit <agents-root> --check` before closing the work. `bun run test` fails when a
+atom map: run `/loom skill-atoms <agents-root> --write` and
+`/loom skill-audit <agents-root> --check` before closing the work. `bun run test` fails when a
 document has no atom map or a map fails its audit, and `instruction-gate record` refuses a document
 without one.
 
@@ -62,10 +62,10 @@ by setting `AGENTS_SCAN_IGNORE_SKILLS` to a comma-separated list of prefixes, wh
 default rather than extending it. The list lives in `utils/scan-ignore.ts` and covers
 `validate/skills.ts`, `instruction-gate verify`, and the atom-map lane of `bun run test`.
 
-Edit these documents only through `/skill-manager propose`, `check`, and `commit`; `commit` is the
-only path that writes the instruction file, and it refuses a verdict that selected no candidate or
-is stale for the document, the atom map, or the probe set. A skill description is the one exception:
-it changes only through `instruction-gate record descriptions`. Check each edit once with one
-batched objective-reader run, at most three attempts per target; a third rejected attempt stops with
-the diagnosis for the document owner. A receipt never regresses: `instruction-gate record` rejects
-an edit that loses a passing probe.
+Edit these documents only through `/loom skill-propose`, `skill-check`, and `skill-commit`; `commit`
+is the only path that writes the instruction file, and it refuses a verdict that selected no
+candidate or is stale for the document, the atom map, or the probe set. A skill description is the
+one exception: it changes only through `instruction-gate record descriptions`. Check each edit once
+with one batched objective-reader run, at most three attempts per target; a third rejected attempt
+stops with the diagnosis for the document owner. A receipt never regresses:
+`instruction-gate record` rejects an edit that loses a passing probe.

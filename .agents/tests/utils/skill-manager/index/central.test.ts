@@ -10,7 +10,7 @@ mock.module('node:os', () => ({ ...realOs, homedir: mock(() => mockedHome) }));
 mock.module('gray-matter', () => ({ default: realMatter }));
 
 const { validateSkillEvaluations } = await import('../../../../utils/skill-manager/index.js');
-const { run: runSkillManager } = await import('../../../../scripts/skill-manager/index.js');
+const { run: runSkillManager } = await import('../../../../scripts/loom/skill-manager/index.js');
 
 const sharedRubric = [
   '---',

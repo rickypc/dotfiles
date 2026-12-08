@@ -14,7 +14,7 @@ appears: a rule written twice is one atom with two placements.
   document; the sentences it covers become atoms linked to that probe. A retired probe is skipped.
   Never edit a map by hand.
 - After you edit a document or a probe's `evidence`, run
-  `/skill-manager atoms <agents-root> <owner-id>` to preview, then run it again with `--write`. It
+  `/loom skill-atoms <agents-root> <owner-id>` to preview, then run it again with `--write`. It
   keeps each atom's recorded state by atom id: `tags`, `precedence`, `behavioral`, `helpful`,
   `harmful`, and sensitivity. It also rewrites the manifest lists. For a skill it refreshes the
   `sources` hashes and the rubric fingerprint in the skill manifest, which `validate-skills` rejects
@@ -22,10 +22,10 @@ appears: a rule written twice is one atom with two placements.
   `retirements.json` as a row whose `caseId` is `atom:<id>`. A probe whose evidence no longer
   matches appears under `unresolvedProbes`: correct its `evidence`, or retire the probe (§11).
 - A new `skills/<skill>/references/<name>.md` needs its comprehension set first. Then
-  `/skill-manager register <agents-root> <path> --write` adds its manifest entries, and
-  `/skill-manager balance <agents-root> --write` spreads answer letters so no letter holds more than
+  `/loom skill-register <agents-root> <path> --write` adds its manifest entries, and
+  `/loom skill-balance <agents-root> --write` spreads answer letters so no letter holds more than
   half of a split. Both preview without `--write`.
-- `/skill-manager audit <agents-root> [owner-id]` never writes. For each owner it lists map errors,
+- `/loom skill-audit <agents-root> [owner-id]` never writes. For each owner it lists map errors,
   including a comprehension set with no map, and these findings:
 
   | Finding                 | Meaning                                                             |

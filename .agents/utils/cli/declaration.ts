@@ -1,7 +1,9 @@
 import type { CliContext } from './context.js';
+import type { LaneDeclaration } from './lanes.js';
 
 export interface CommandBody<Data> {
   readonly arity?: readonly [number, number];
+  readonly lanes?: readonly LaneDeclaration[];
   readonly options?: Readonly<Record<string, OptionDeclaration>>;
   readonly positionals?: string;
   readonly renderText?: (data: Data) => string;

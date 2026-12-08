@@ -16,7 +16,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-b0db92092d
+    id: r-9c3878c33e
     placements:
       - headingPath:
           - Skill Manager - Govern Agent Skills and Instructions
@@ -30,7 +30,7 @@ atoms:
       - train-42
     status: active
     tags: []
-    textSha256: b0db92092dd0d65548826f3786973e526509b3c98ea388d7b7fe02f1d062ab24
+    textSha256: 9c3878c33ef44fb28a47c84eeff9017f56009185fdadaa90c8f9dafde36220da
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -49,7 +49,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-cb1b10a91b
+    id: r-8770a35342
     placements:
       - headingPath: &ref_0
           - Skill Manager - Govern Agent Skills and Instructions
@@ -59,11 +59,11 @@ atoms:
       - train-05
     status: active
     tags: []
-    textSha256: cb1b10a91b6563aa583791bb9445a306aa426456be6b3cc62d735520f62b21bb
+    textSha256: 8770a3534281a31e4601788d29c320aef16eb0ae03d73a2c1208508d74befcac
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-9a6effb250
+    id: r-5fc72f5d43
     placements:
       - headingPath: *ref_0
     precedence: 0
@@ -71,7 +71,7 @@ atoms:
       - train-05
     status: active
     tags: []
-    textSha256: 9a6effb2504440e25ae7391f4309d403d3e75dd7b128672edee9d016af7d121b
+    textSha256: 5fc72f5d43f9223418aad2231c0d3b6535b516ac5cb3445ddc21b78948b29148
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -115,7 +115,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: ec598aa87ef92b60b804b583c4b77e017bc3ddce386042304e51069436f3e5d9
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-dabd2ee2a1
@@ -253,7 +253,7 @@ atoms:
     status: active
     tags: []
     textSha256: 7d16a8b220d0aef7c4e1025e4c682d40ee886ebc5782f1f4e11b209ba53222de
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-4a4aec68eb
@@ -265,7 +265,7 @@ atoms:
     status: active
     tags: []
     textSha256: 4a4aec68eb3f89a705b6da07bb642ae6c5f517c88e2a00e5362a1ee8c4c973f7
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-ae0488a7ed
@@ -277,7 +277,7 @@ atoms:
     status: active
     tags: []
     textSha256: ae0488a7ed486ff2157cbdc1074dc33fec4c430564a0cdd8bac3d0cf6216de6f
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-38cdc47f76
@@ -303,6 +303,91 @@ atoms:
     status: active
     tags: []
     textSha256: 1428029f51dd979a2e9f8480e9b29b2a480756676ba0e748ed15edd0f626eb00
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-c3dfa86cfa
+    placements:
+      - headingPath: &ref_3
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: c3dfa86cfa9e5cab60e714ba2abfc67c904589a8a0995496073721eef3eb64f2
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-14cd284a91
+    placements:
+      - headingPath: *ref_3
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 14cd284a9158a21c618594bd82283657ddfe8593c40baccbe745f449cb96521a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8a60a5d402
+    placements:
+      - headingPath: *ref_3
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 8a60a5d4026f75d7318e3d8ab120c5dd6ea710fe0bf9f8ff8f37eeaeb0637eea
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-cb1b10a91b
+    placements:
+      - headingPath: &ref_4
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: cb1b10a91b6563aa583791bb9445a306aa426456be6b3cc62d735520f62b21bb
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9a6effb250
+    placements:
+      - headingPath: *ref_4
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 9a6effb2504440e25ae7391f4309d403d3e75dd7b128672edee9d016af7d121b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-427a98097f
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 427a98097fa6e3e65b6318b05cdc08a9e761ab8c768703853db34d318e7492dd
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b0db92092d
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: b0db92092dd0d65548826f3786973e526509b3c98ea388d7b7fe02f1d062ab24
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -360,7 +445,7 @@ atoms:
     helpful: 0
     id: r-d5e0a50446
     placements:
-      - headingPath: &ref_3
+      - headingPath: &ref_5
           - Skill Manager - Govern Agent Skills and Instructions
           - 2. Usage
     precedence: 0
@@ -374,7 +459,7 @@ atoms:
     helpful: 0
     id: r-780ad391f9
     placements:
-      - headingPath: *ref_3
+      - headingPath: *ref_5
     precedence: 0
     probeIds: []
     status: retired
@@ -385,7 +470,7 @@ atoms:
     helpful: 0
     id: r-52681f7ccb
     placements:
-      - headingPath: *ref_3
+      - headingPath: *ref_5
     precedence: 0
     probeIds: []
     status: retired
@@ -397,7 +482,7 @@ atoms:
     helpful: 0
     id: r-e4d6e0abcd
     placements:
-      - headingPath: *ref_3
+      - headingPath: *ref_5
     precedence: 0
     probeIds: []
     status: retired
@@ -408,7 +493,7 @@ atoms:
     helpful: 0
     id: r-8d008958c8
     placements:
-      - headingPath: *ref_3
+      - headingPath: *ref_5
     precedence: 0
     probeIds: []
     status: retired
@@ -432,7 +517,7 @@ atoms:
     helpful: 0
     id: r-f7e48e98cf
     placements:
-      - headingPath: &ref_4
+      - headingPath: &ref_6
           - Skill Manager - Govern Agent Skills and Instructions
           - 2. Usage
     precedence: 0
@@ -445,7 +530,7 @@ atoms:
     helpful: 0
     id: r-d154eaf1bb
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_6
     precedence: 0
     probeIds: []
     status: retired
@@ -456,7 +541,7 @@ atoms:
     helpful: 0
     id: r-4905d5058c
     placements:
-      - headingPath: *ref_4
+      - headingPath: *ref_6
     precedence: 0
     probeIds: []
     status: retired
@@ -467,7 +552,7 @@ atoms:
     helpful: 0
     id: r-9e94576786
     placements:
-      - headingPath: &ref_5
+      - headingPath: &ref_7
           - Skill Manager - Govern Agent Skills and Instructions
           - 2. Usage
     precedence: 0
@@ -480,7 +565,7 @@ atoms:
     helpful: 0
     id: r-0fe87eead9
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_7
     precedence: 0
     probeIds: []
     status: retired
@@ -491,7 +576,7 @@ atoms:
     helpful: 0
     id: r-2695c7e762
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_7
     precedence: 0
     probeIds: []
     status: retired
@@ -515,7 +600,7 @@ atoms:
     helpful: 0
     id: r-4466202ab5
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_8
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -528,7 +613,7 @@ atoms:
     helpful: 0
     id: r-29b1db8c63
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_8
     precedence: 0
     probeIds: []
     status: retired
@@ -555,7 +640,7 @@ atoms:
     helpful: 0
     id: r-95bab2fec5
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_9
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -568,7 +653,7 @@ atoms:
     helpful: 0
     id: r-9a0bddcfd5
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_9
     precedence: 0
     probeIds: []
     status: retired
@@ -583,7 +668,7 @@ atoms:
     helpful: 0
     id: r-ee9c50d5fc
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_10
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -596,7 +681,7 @@ atoms:
     helpful: 0
     id: r-7c81c7e881
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_10
     precedence: 0
     probeIds: []
     status: retired
@@ -622,7 +707,7 @@ atoms:
     helpful: 0
     id: r-6c5f2cc669
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_11
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -635,7 +720,7 @@ atoms:
     helpful: 0
     id: r-8031a1b7a1
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_11
     precedence: 0
     probeIds: []
     status: retired
@@ -648,7 +733,7 @@ atoms:
     helpful: 0
     id: r-b631ef2151
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_11
     precedence: 0
     probeIds: []
     status: retired
@@ -661,7 +746,7 @@ atoms:
     helpful: 0
     id: r-0666a8fe36
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_11
     precedence: 0
     probeIds: []
     status: retired
@@ -675,7 +760,7 @@ atoms:
     helpful: 0
     id: r-6800a88967
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_11
     precedence: 0
     probeIds: []
     status: retired
@@ -720,7 +805,7 @@ atoms:
     helpful: 0
     id: r-bdb560cdda
     placements:
-      - headingPath: &ref_10
+      - headingPath: &ref_12
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -738,7 +823,7 @@ atoms:
     helpful: 0
     id: r-efeb0ee48c
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -754,7 +839,7 @@ atoms:
     helpful: 0
     id: r-150750ea31
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -770,7 +855,7 @@ atoms:
     helpful: 0
     id: r-9eddcfe84e
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -785,7 +870,7 @@ atoms:
     helpful: 0
     id: r-8219d12455
     placements:
-      - headingPath: &ref_11
+      - headingPath: &ref_13
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -800,7 +885,7 @@ atoms:
     helpful: 0
     id: r-06b0571e17
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_13
     precedence: 0
     probeIds: []
     status: retired
@@ -813,7 +898,7 @@ atoms:
     helpful: 0
     id: r-c2e2405a34
     placements:
-      - headingPath: &ref_12
+      - headingPath: &ref_14
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -830,7 +915,7 @@ atoms:
     helpful: 0
     id: r-197b83f50e
     placements:
-      - headingPath: *ref_12
+      - headingPath: *ref_14
     precedence: 0
     probeIds: []
     status: retired
@@ -843,7 +928,7 @@ atoms:
     helpful: 0
     id: r-e82fa3eb10
     placements:
-      - headingPath: &ref_13
+      - headingPath: &ref_15
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -856,7 +941,7 @@ atoms:
     helpful: 0
     id: r-99d7ecaecb
     placements:
-      - headingPath: *ref_13
+      - headingPath: *ref_15
     precedence: 0
     probeIds: []
     status: retired
@@ -867,7 +952,7 @@ atoms:
     helpful: 0
     id: r-c977dbe785
     placements:
-      - headingPath: &ref_14
+      - headingPath: &ref_16
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
       - headingPath:
@@ -883,7 +968,7 @@ atoms:
     helpful: 0
     id: r-ec27b91cb8
     placements:
-      - headingPath: *ref_14
+      - headingPath: *ref_16
     precedence: 0
     probeIds: []
     status: retired
@@ -894,7 +979,7 @@ atoms:
     helpful: 0
     id: r-542ed596bd
     placements:
-      - headingPath: *ref_14
+      - headingPath: *ref_16
     precedence: 0
     probeIds: []
     status: retired
@@ -905,7 +990,7 @@ atoms:
     helpful: 0
     id: r-6bc54f13be
     placements:
-      - headingPath: &ref_15
+      - headingPath: &ref_17
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
       - headingPath:
@@ -921,7 +1006,7 @@ atoms:
     helpful: 0
     id: r-637b2e6124
     placements:
-      - headingPath: *ref_15
+      - headingPath: *ref_17
     precedence: 0
     probeIds: []
     status: retired
@@ -932,7 +1017,7 @@ atoms:
     helpful: 0
     id: r-b88b22204b
     placements:
-      - headingPath: *ref_15
+      - headingPath: *ref_17
     precedence: 0
     probeIds: []
     status: retired
@@ -943,7 +1028,7 @@ atoms:
     helpful: 0
     id: r-0b91b3a7ab
     placements:
-      - headingPath: &ref_16
+      - headingPath: &ref_18
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -956,7 +1041,7 @@ atoms:
     helpful: 0
     id: r-3bc2b8be33
     placements:
-      - headingPath: *ref_16
+      - headingPath: *ref_18
     precedence: 0
     probeIds: []
     status: retired
@@ -967,7 +1052,7 @@ atoms:
     helpful: 0
     id: r-11ddf98890
     placements:
-      - headingPath: *ref_16
+      - headingPath: *ref_18
     precedence: 0
     probeIds: []
     status: retired
@@ -978,7 +1063,7 @@ atoms:
     helpful: 0
     id: r-df49866e16
     placements:
-      - headingPath: &ref_17
+      - headingPath: &ref_19
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -994,7 +1079,7 @@ atoms:
     helpful: 0
     id: r-92cc184bf9
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds: []
     status: retired
@@ -1005,7 +1090,7 @@ atoms:
     helpful: 0
     id: r-cd1ad880d0
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds: []
     status: retired
@@ -1016,7 +1101,7 @@ atoms:
     helpful: 0
     id: r-aa01239a70
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds: []
     status: retired
@@ -1027,7 +1112,7 @@ atoms:
     helpful: 0
     id: r-9688c2d518
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds: []
     status: retired
@@ -1038,7 +1123,7 @@ atoms:
     helpful: 0
     id: r-a2dc8a3570
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds: []
     status: retired
@@ -1049,7 +1134,7 @@ atoms:
     helpful: 0
     id: r-87f898df7c
     placements:
-      - headingPath: *ref_17
+      - headingPath: *ref_19
     precedence: 0
     probeIds: []
     status: retired
@@ -1090,7 +1175,7 @@ atoms:
     helpful: 0
     id: r-f95ab0a5fc
     placements:
-      - headingPath: &ref_18
+      - headingPath: &ref_20
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
           - "Review scope, prose, and link integrity"
@@ -1104,7 +1189,7 @@ atoms:
     helpful: 0
     id: r-26dbdbf7e4
     placements:
-      - headingPath: *ref_18
+      - headingPath: *ref_20
     precedence: 0
     probeIds: []
     status: retired
@@ -1209,7 +1294,7 @@ atoms:
     helpful: 0
     id: r-ca306b2c3e
     placements:
-      - headingPath: &ref_19
+      - headingPath: &ref_21
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
           - In-session training loop
@@ -1223,7 +1308,7 @@ atoms:
     helpful: 0
     id: r-18c495942d
     placements:
-      - headingPath: *ref_19
+      - headingPath: *ref_21
     precedence: 0
     probeIds: []
     status: retired
@@ -1234,7 +1319,7 @@ atoms:
     helpful: 0
     id: r-ee177ea23e
     placements:
-      - headingPath: *ref_19
+      - headingPath: *ref_21
     precedence: 0
     probeIds: []
     status: retired
@@ -1272,7 +1357,7 @@ atoms:
     helpful: 0
     id: r-111b8fa906
     placements:
-      - headingPath: &ref_20
+      - headingPath: &ref_22
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1285,7 +1370,7 @@ atoms:
     helpful: 0
     id: r-679db0fecc
     placements:
-      - headingPath: *ref_20
+      - headingPath: *ref_22
     precedence: 0
     probeIds: []
     status: retired
@@ -1296,7 +1381,7 @@ atoms:
     helpful: 0
     id: r-823ad665ae
     placements:
-      - headingPath: &ref_21
+      - headingPath: &ref_23
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
     precedence: 0
@@ -1309,7 +1394,7 @@ atoms:
     helpful: 0
     id: r-28a35c9cd8
     placements:
-      - headingPath: *ref_21
+      - headingPath: *ref_23
     precedence: 0
     probeIds: []
     status: retired
@@ -1320,7 +1405,7 @@ atoms:
     helpful: 0
     id: r-b67ca97420
     placements:
-      - headingPath: &ref_22
+      - headingPath: &ref_24
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
           - In-session training loop
@@ -1335,7 +1420,7 @@ atoms:
     helpful: 0
     id: r-aa9d5e38c3
     placements:
-      - headingPath: *ref_22
+      - headingPath: *ref_24
     precedence: 0
     probeIds: []
     status: retired
@@ -1362,7 +1447,7 @@ atoms:
     helpful: 0
     id: r-2ea2c0d973
     placements:
-      - headingPath: &ref_23
+      - headingPath: &ref_25
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
           - In-session training loop
@@ -1379,7 +1464,7 @@ atoms:
     helpful: 0
     id: r-be03a04501
     placements:
-      - headingPath: *ref_23
+      - headingPath: *ref_25
     precedence: 0
     probeIds: []
     status: retired
@@ -1449,7 +1534,7 @@ atoms:
     helpful: 0
     id: r-d98b9d4ea9
     placements:
-      - headingPath: &ref_24
+      - headingPath: &ref_26
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1462,7 +1547,7 @@ atoms:
     helpful: 0
     id: r-b9a318e751
     placements:
-      - headingPath: *ref_24
+      - headingPath: *ref_26
     precedence: 0
     probeIds: []
     status: retired
@@ -1473,7 +1558,7 @@ atoms:
     helpful: 0
     id: r-293d2ac3f4
     placements:
-      - headingPath: &ref_25
+      - headingPath: &ref_27
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1486,7 +1571,7 @@ atoms:
     helpful: 0
     id: r-119ba227bb
     placements:
-      - headingPath: *ref_25
+      - headingPath: *ref_27
     precedence: 0
     probeIds: []
     status: retired
@@ -1497,7 +1582,7 @@ atoms:
     helpful: 0
     id: r-f6df7ff949
     placements:
-      - headingPath: *ref_25
+      - headingPath: *ref_27
     precedence: 0
     probeIds: []
     status: retired
@@ -1508,7 +1593,7 @@ atoms:
     helpful: 0
     id: r-79075575e6
     placements:
-      - headingPath: *ref_25
+      - headingPath: *ref_27
     precedence: 0
     probeIds: []
     status: retired
@@ -1519,7 +1604,7 @@ atoms:
     helpful: 0
     id: r-a42e65b706
     placements:
-      - headingPath: &ref_26
+      - headingPath: &ref_28
           - Skill Manager - Govern Agent Skills and Instructions
           - 5. Ordered Execution Chain
     precedence: 0
@@ -1532,7 +1617,7 @@ atoms:
     helpful: 0
     id: r-c21b5b61ed
     placements:
-      - headingPath: *ref_26
+      - headingPath: *ref_28
     precedence: 0
     probeIds: []
     status: retired
@@ -1545,7 +1630,7 @@ atoms:
     helpful: 0
     id: r-1bece8e427
     placements:
-      - headingPath: *ref_26
+      - headingPath: *ref_28
     precedence: 0
     probeIds: []
     status: retired
@@ -1595,7 +1680,7 @@ atoms:
     helpful: 0
     id: r-fae7515b2e
     placements:
-      - headingPath: &ref_27
+      - headingPath: &ref_29
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1608,7 +1693,7 @@ atoms:
     helpful: 0
     id: r-bbab661ac1
     placements:
-      - headingPath: *ref_27
+      - headingPath: *ref_29
     precedence: 0
     probeIds: []
     status: retired
@@ -1647,7 +1732,7 @@ atoms:
     helpful: 0
     id: r-4708274ad1
     placements:
-      - headingPath: &ref_28
+      - headingPath: &ref_30
           - Skill Manager - Govern Agent Skills and Instructions
           - 2. Usage
     precedence: 0
@@ -1662,7 +1747,7 @@ atoms:
     helpful: 0
     id: r-d23d86baa0
     placements:
-      - headingPath: *ref_28
+      - headingPath: *ref_30
     precedence: 0
     probeIds: []
     status: retired
@@ -1675,7 +1760,7 @@ atoms:
     helpful: 0
     id: r-8b1b771d90
     placements:
-      - headingPath: &ref_29
+      - headingPath: &ref_31
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1688,7 +1773,7 @@ atoms:
     helpful: 0
     id: r-5a99c2e017
     placements:
-      - headingPath: *ref_29
+      - headingPath: *ref_31
     precedence: 0
     probeIds: []
     status: retired
@@ -1699,7 +1784,7 @@ atoms:
     helpful: 0
     id: r-c3e172426d
     placements:
-      - headingPath: *ref_29
+      - headingPath: *ref_31
     precedence: 0
     probeIds: []
     status: retired
@@ -1750,7 +1835,7 @@ atoms:
     helpful: 0
     id: r-4bb6e89824
     placements:
-      - headingPath: &ref_30
+      - headingPath: &ref_32
           - Skill Manager - Govern Agent Skills and Instructions
           - 2. Usage
     precedence: 0
@@ -1763,7 +1848,7 @@ atoms:
     helpful: 0
     id: r-863a993fd1
     placements:
-      - headingPath: *ref_30
+      - headingPath: *ref_32
     precedence: 0
     probeIds: []
     status: retired
@@ -1774,7 +1859,7 @@ atoms:
     helpful: 0
     id: r-c8b33dccd5
     placements:
-      - headingPath: &ref_31
+      - headingPath: &ref_33
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1787,7 +1872,7 @@ atoms:
     helpful: 0
     id: r-585c96c0eb
     placements:
-      - headingPath: *ref_31
+      - headingPath: *ref_33
     precedence: 0
     probeIds: []
     status: retired
@@ -1798,7 +1883,7 @@ atoms:
     helpful: 0
     id: r-fbb000a6c1
     placements:
-      - headingPath: *ref_31
+      - headingPath: *ref_33
     precedence: 0
     probeIds: []
     status: retired
@@ -1839,7 +1924,7 @@ atoms:
     helpful: 0
     id: r-5ec19f9e3e
     placements:
-      - headingPath: &ref_32
+      - headingPath: &ref_34
           - Skill Manager - Govern Agent Skills and Instructions
           - 2. Usage
     precedence: 0
@@ -1852,7 +1937,7 @@ atoms:
     helpful: 0
     id: r-7b6819638c
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1863,7 +1948,7 @@ atoms:
     helpful: 0
     id: r-6957d7b224
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1874,7 +1959,7 @@ atoms:
     helpful: 0
     id: r-d0b015593c
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1885,7 +1970,7 @@ atoms:
     helpful: 0
     id: r-5d30231d88
     placements:
-      - headingPath: *ref_32
+      - headingPath: *ref_34
     precedence: 0
     probeIds: []
     status: retired
@@ -1897,7 +1982,7 @@ atoms:
     helpful: 0
     id: r-0a282f4a01
     placements:
-      - headingPath: &ref_33
+      - headingPath: &ref_35
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1913,7 +1998,7 @@ atoms:
     helpful: 0
     id: r-87797fcf9a
     placements:
-      - headingPath: *ref_33
+      - headingPath: *ref_35
     precedence: 0
     probeIds: []
     status: retired
@@ -1925,7 +2010,7 @@ atoms:
     helpful: 0
     id: r-d446e4fd18
     placements:
-      - headingPath: &ref_34
+      - headingPath: &ref_36
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -1938,7 +2023,7 @@ atoms:
     helpful: 0
     id: r-8713c1c4d6
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -1949,7 +2034,7 @@ atoms:
     helpful: 0
     id: r-deb8a42ed6
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -1960,7 +2045,7 @@ atoms:
     helpful: 0
     id: r-6e8f122830
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -1971,7 +2056,7 @@ atoms:
     helpful: 0
     id: r-67c734393e
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -1982,7 +2067,7 @@ atoms:
     helpful: 0
     id: r-105bd729a4
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -1993,7 +2078,7 @@ atoms:
     helpful: 0
     id: r-21c61cdf8b
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -2004,7 +2089,7 @@ atoms:
     helpful: 0
     id: r-f946c73f32
     placements:
-      - headingPath: *ref_34
+      - headingPath: *ref_36
     precedence: 0
     probeIds: []
     status: retired
@@ -2080,7 +2165,7 @@ atoms:
     helpful: 0
     id: r-3c65f92948
     placements:
-      - headingPath: &ref_35
+      - headingPath: &ref_37
           - Skill Manager - Govern Agent Skills and Instructions
           - 3. Immutable Operational Rules
     precedence: 0
@@ -2093,7 +2178,7 @@ atoms:
     helpful: 0
     id: r-edef4a68e0
     placements:
-      - headingPath: *ref_35
+      - headingPath: *ref_37
     precedence: 0
     probeIds: []
     status: retired
@@ -2369,10 +2454,10 @@ Atoms for `skills/skill-manager/SKILL.md`.
 | Atom           | Placements                                                                             | Probes |
 | -------------- | -------------------------------------------------------------------------------------- | ------ |
 | `r-5fc366dbc2` | frontmatter                                                                            | 1      |
-| `r-b0db92092d` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
+| `r-9c3878c33e` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
 | `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
-| `r-cb1b10a91b` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
-| `r-9a6effb250` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
+| `r-8770a35342` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
+| `r-5fc72f5d43` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-78c28c688d` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-8c84c36e2f` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules  | 1      |
 | `r-ec598aa87e` | Skill Manager - Govern Agent Skills and Instructions > 3. Immutable Operational Rules  | 1      |

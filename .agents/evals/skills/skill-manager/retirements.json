@@ -1007,6 +1007,34 @@
     {
       "caseId": "atom:r-11aa53ddff",
       "reason": "Restructured into one paragraph per rule with plain needs-a-set and needs-no-set lists so the objective reader can apply it; probe evidence follows the same sentences."
+    },
+    {
+      "caseId": "atom:r-427a98097f",
+      "reason": "The Usage table rows were renamed to the loom engine surface, so the atom carrying the old command catalog no longer matches the live rule; the probes that cited it keep their questions and their answers, and the replacement atoms carry the renamed rows."
+    },
+    {
+      "caseId": "atom:r-b0db92092d",
+      "reason": "The Usage table rows were renamed to the loom engine surface, so the atom carrying the old command catalog no longer matches the live rule; the probes that cited it keep their questions and their answers, and the replacement atoms carry the renamed rows."
+    },
+    {
+      "caseId": "atom:r-cb1b10a91b",
+      "reason": "The route-list sentence was rewritten to state each route phase set as its own complete answer, so the reader no longer reads the evaluate phases onto the batch route; the probe keeps its question and its expected answer, and the replacement atom carries the new rule text."
+    },
+    {
+      "caseId": "atom:r-9a6effb250",
+      "reason": "The route-list sentence was rewritten to state each route phase set as its own complete answer, so the reader no longer reads the evaluate phases onto the batch route; the probe keeps its question and its expected answer, and the replacement atom carries the new rule text."
+    },
+    {
+      "caseId": "atom:r-c3dfa86cfa",
+      "reason": "The route phase rule was restructured to state the batch constraint first and in the option phrasing the reader matches, so the weak reader no longer reads the evaluate phase list onto the batch route; the probe keeps its question and its expected answer, and the replacement atom carries the new rule text."
+    },
+    {
+      "caseId": "atom:r-14cd284a91",
+      "reason": "The route phase rule was restructured to state the batch constraint first and in the option phrasing the reader matches, so the weak reader no longer reads the evaluate phase list onto the batch route; the probe keeps its question and its expected answer, and the replacement atom carries the new rule text."
+    },
+    {
+      "caseId": "atom:r-8a60a5d402",
+      "reason": "The route phase rule was restructured to state the batch constraint first and in the option phrasing the reader matches, so the weak reader no longer reads the evaluate phase list onto the batch route; the probe keeps its question and its expected answer, and the replacement atom carries the new rule text."
     }
   ],
   "schemaVersion": 1

@@ -8,7 +8,7 @@ export interface SanitizeFinding {
  * Pure hidden-character logic for the agents-root sanitizer.
  *
  * One owner serves two consumers: `scripts/sanitize-hidden.ts`, which rewrites bytes on disk when
- * `--write` is passed, and `scripts/objective-reader/preflight.ts`, which reports findings and
+ * `--write` is passed, and `scripts/loom/gate/preflight.ts`, which reports findings and
  * writes nothing. Sharing this module is what keeps the record-time check and the byte transform in
  * agreement: a finding exists exactly where the transform would change a byte.
  */

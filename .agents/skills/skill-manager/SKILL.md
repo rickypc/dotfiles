@@ -33,6 +33,11 @@ picks next steps; the user owns project decisions/approvals.
 Training rule: no provider endpoint, credential, or model identifier exists. The local flow uses the
 pinned reader.
 
+Loom templates: `templates/loom/` holds the channel prompt assets the loom engine owns. Skill
+Manager reads them as inputs and never manages them: no atom map, no comprehension set, no receipt,
+and no training lane applies to that namespace, and every deterministic scan skips it through
+`utils/scan-ignore.ts`.
+
 Load only needed references: [train-protocol.md](references/train-protocol.md),
 [skill-lifecycle.md](references/skill-lifecycle.md),
 [skill-template.md](references/skill-template.md),
@@ -46,34 +51,34 @@ training, validation, and repair, and for user-authorized lifecycle work on an a
 document.
 
 ```text
-/skill-manager instructions <file-path> <operation>                  # maintain one instruction document
-/skill-manager init <skill-path> [description]                       # create an Agent Skill scaffold
-/skill-manager validate <skill-path>                                 # validate one Agent Skill package
-/skill-manager review <root> [additional-root]                       # review prose, policy chain, and links
-/skill-manager evaluate <phase> <matrix> <skill-file>                # evaluate one frozen matrix phase
-/skill-manager batch <review-id> <phase> <pairs>                     # evaluate multiple skill targets
-/skill-manager packet <review-id> <state> <path>                     # create the next repair action packet
-/skill-manager validate-skills                                       # validate global Agent Skill packages
-/skill-manager ratchet <previous> <next>                             # prove a matrix or query set only grew
-/skill-manager train bundle <skill-path>                             # emit the blind router bundle
-/skill-manager train measure <skill-path> <responses> [flags]        # score, gate, append ledger
-/skill-manager train read <bundle> <answers>                         # answer a document bundle with the local objective reader
-/skill-manager train suggest <bundle> <failures> <suggestions>       # ask the objective reader how to fix its train misses
-/skill-manager gate record [flags] [<doc-path>...]                   # record a never-worse receipt; flags may add --agents-root <absolute-path>
-/skill-manager gate verify [--agents-root <absolute-path>]           # require a current receipt for every instruction
-/skill-manager gate evaluate-batch <request> [<output>]              # score candidate texts per document in one reader run; no receipt
-/skill-manager gate calibrate <owner-id>... [--write]                # mutate atoms and record which probes flip; --write stores it in the maps
-/skill-manager audit <agents-root> [owner-id]                        # read-only atom-map audit: findings and probe sensitivity per owner
-/skill-manager audit <agents-root> --check                           # fail unless every instruction document has an atom map that audits clean
-/skill-manager atoms <agents-root> [owner-id] [--write]              # preview or rebuild atom maps, manifest lists, and source hashes after an edit
-/skill-manager register <agents-root> <reference-path>... [--write]  # preview or add the manifest entries of a new skill reference document
-/skill-manager balance <agents-root> [--write]                       # preview or rebalance the answer letters of comprehension sets
-/skill-manager propose <agents-root> <proposal-json>                 # snapshot up to 3 candidate deltas for one document; writes no repository file
-/skill-manager check <agents-root> <batch-id>                        # score the batch in one GPU reader run; print one verdict and the selected candidate; a behavioral edit needs a passing seal
-/skill-manager commit <agents-root> <batch-id>                       # write the selected candidate; the only verb that writes an instruction file
-/skill-manager seal <agents-root> <owner> <case> <capture> <sha>     # seal one target run of a behavior case against a candidate text
-/skill-manager train measure <skill-path> --track contract           # score the SKILL.md body from its matrix
-/skill-manager train select <skill-path> [--track contract]          # report winner, live state, next action
+/loom instructions <file-path> <operation>                        maintain one instruction document
+/loom skill-init <skill-path> [description]                       create an Agent Skill scaffold
+/loom skill-validate <skill-path>                                 validate one Agent Skill package
+/loom skill-review <root> [additional-root]                       review prose, policy chain, and links
+/loom skill-evaluate <phase> <matrix> <skill-file>                evaluate one frozen matrix phase
+/loom skill-batch <review-id> <phase> <pairs>                     evaluate multiple skill targets
+/loom skill-packet <review-id> <state> <path>                     create the next repair action packet
+/loom skill-validate-skills                                       validate global Agent Skill packages
+/loom skill-ratchet <previous> <next>                             prove a matrix or query set only grew
+/loom skill-train bundle <skill-path>                             emit the blind router bundle
+/loom skill-train measure <skill-path> <responses> [flags]        score, gate, append ledger
+/loom skill-train read <bundle> <answers>                         answer a document bundle with the local objective reader
+/loom skill-train suggest <bundle> <failures> <suggestions>       ask the objective reader how to fix its train misses
+/loom record [flags] [<doc-path>...]                              record a never-worse receipt; flags may add --agents-root <absolute-path>
+/loom verify [--agents-root <absolute-path>]                      require a current receipt for every instruction
+/loom evaluate-batch <request> [<output>]                         score candidate texts per document in one reader run; no receipt
+/loom calibrate <owner-id>... [--write]                           mutate atoms and record which probes flip; --write stores it in the maps
+/loom skill-audit <agents-root> [owner-id]                        read-only atom-map audit: findings and probe sensitivity per owner
+/loom skill-audit <agents-root> --check                           fail unless every instruction document has an atom map that audits clean
+/loom skill-atoms <agents-root> [owner-id] [--write]              preview or rebuild atom maps, manifest lists, and source hashes after an edit
+/loom skill-register <agents-root> <reference-path>... [--write]  preview or add the manifest entries of a new skill reference document
+/loom skill-balance <agents-root> [--write]                       preview or rebalance the answer letters of comprehension sets
+/loom skill-propose <agents-root> <proposal-json>                 snapshot up to 3 candidate deltas for one document; writes no repository file
+/loom skill-check <agents-root> <batch-id>                        score the batch in one GPU reader run; print one verdict and the selected candidate; a behavioral edit needs a passing seal
+/loom skill-commit <agents-root> <batch-id>                       write the selected candidate; the only verb that writes an instruction file
+/loom skill-seal <agents-root> <owner> <case> <capture> <sha>     seal one target run of a behavior case against a candidate text
+/loom skill-train measure <skill-path> --track contract           score the SKILL.md body from its matrix
+/loom skill-train select <skill-path> [--track contract]          report winner, live state, next action
 # Usage governance: keep required <name> and optional [name] arguments explicit.
 ```
 
@@ -81,13 +86,13 @@ For the `instructions` route, `<operation>` is `create`, `update`, `review`, `re
 `synchronize`, `optimize`, `validate`, or `repair`. `<file-path>` is the exact absolute instruction
 path; `<skill-path>` is the absolute package directory. `[additional-root]` is an optional
 additional static root used when a runtime adapter or neighboring static consumer must be reviewed.
-The `/skill-manager` routes are agent workflows, not terminal commands. Use the owning Bun script
-for each mechanical operation, with only that script's documented flags. The `<phase>` value depends
+The `loom` `skill-*` routes are agent workflows, not terminal commands. Use the engine's CLI verb
+for each mechanical operation, with only that verb's documented flags. The `<phase>` value depends
 on the route:
 
-Phase sets belong to their route. `evaluate` accepts `baseline`, `candidate`, and `challenge`;
-`batch` accepts only `baseline` and `candidate`. Never carry `evaluate`'s `challenge` phase into
-`batch`.
+`batch` accepts `baseline` or `candidate` only; `batch` never accepts `challenge`. Phase sets belong
+to their route: `evaluate` accepts `baseline`, `candidate`, and `challenge`, and that list is not
+`batch`'s. Never carry `evaluate`'s `challenge` phase into `batch`.
 
 Read [command-details.md](references/command-details.md) when you need an argument, flag, or gate
 route detail for a command.
@@ -194,9 +199,15 @@ request -> artifact and active owner -> review state and frozen matrix
      and retry.
    - Run `bun scripts/validate/skills.ts` from `<agents-root>`; require `status: valid` for package
      checks, matrix cases, query-set IDs/counts, and local prose links.
-   - Preview `bun scripts/skill-manager/index.ts atoms <agents-root> <owner-id>`; resolve every
+   - Preview `bun scripts/loom/index.ts skill-atoms <agents-root> <owner-id>`; resolve every
      `unresolvedProbes`, rerun with `--write`, record retirement reasons, refresh the fingerprint,
-     and require `bun scripts/skill-manager/index.ts audit <agents-root> --check`.
+     and require `bun scripts/loom/index.ts skill-audit <agents-root> --check`.
+   - Measure the edited document through the loom engine:
+     `bun <agents-root>/scripts/loom/index.ts measure <document-path>` writes one static measurement
+     and one ledger row carrying the reader pins; `gate <document-path>` records the never-worse
+     receipt against that baseline. The compress, matrix, and deslop channels run guards first and
+     record their candidates and verdicts through `edit <document-path> --channel <compress|matrix|deslop> --candidate <absolute-candidate-path>`.
+     The `measure` and `pin` verbs are landed; `gate`, `verify`, and `edit` are not landed yet.
    - Follow [train-protocol.md](references/train-protocol.md) for retry guidance after a rejection.
    - `train measure --track contract --attempt` is separate capped training, not preflight.
 
@@ -220,7 +231,7 @@ request -> artifact and active owner -> review state and frozen matrix
 
    ```sh
    log_file='<unique-absolute-log-path-known-to-agent>'
-   if bun scripts/instruction-gate/index.ts record '<doc-path>' \
+   if bun scripts/loom/index.ts record '<doc-path>' \
      >"$log_file" 2>&1; then command_status=0; else command_status=$?; fi
    printf 'record exited %s; log: %s\n' "$command_status" "$log_file"
    ```

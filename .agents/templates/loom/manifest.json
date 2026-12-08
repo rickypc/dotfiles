@@ -1,0 +1,20 @@
+{
+  "channels": {
+    "compress": {
+      "path": "templates/loom/compress.md",
+      "sha256": "e8fc2bdbac6f537310ed813f7bb81c7cdfd200a19bae3913232cdf1f5d02ad39",
+      "specVersion": "v4"
+    },
+    "deslop": {
+      "path": "templates/loom/deslop.md",
+      "sha256": "0d60f7ab4cb3c2f35ba816ceed51da216871aaeb51b0ad046a150a4f148b7afb",
+      "specVersion": "v2"
+    },
+    "matrix": {
+      "path": "templates/loom/matrix.md",
+      "sha256": "2f45f05cffe1590ec581421872d52b6e717a3e7768570146e8df7fcf384d0bae",
+      "specVersion": "v2"
+    }
+  },
+  "manifestVersion": 1
+}

@@ -61,3 +61,38 @@ test('notes an omittable default subcommand', () => {
   });
   expect(text).toContain('may be omitted');
 });
+
+const lane = (id: string, cost: 'gpu' | 'static', summary: string) => ({ cost, id, summary });
+
+test('renders the lane section for a command that declares lanes', () => {
+  const text = usageText({
+    lanes: [
+      lane('guard', 'static', 'Quality matrix and never-worse.'),
+      lane('probe', 'gpu', 'Model read.'),
+    ],
+    run: () => 1,
+    script: 'scripts/lanes.ts',
+    summary: 'Lanes.',
+  });
+  expect(text).toContain('Lanes (default: the lanes that need no model call):');
+  expect(text).toContain('  --lane guard  [static] Quality matrix and never-worse.');
+  expect(text).toContain('  --lane probe  [gpu] Model read.');
+});
+
+test('renders one lane section per subcommand that declares lanes', () => {
+  const text = usageText({
+    commands: {
+      measure: {
+        lanes: [lane('guard', 'static', 'Quality matrix.')],
+        run: () => 1,
+        summary: 'Measure.',
+      },
+      verify: { lanes: [], run: () => 1, summary: 'Verify.' },
+    },
+    script: 'scripts/group.ts',
+    summary: 'Group.',
+  });
+  expect(text).toContain('  Lanes');
+  expect(text).toContain('  --lane guard  [static] Quality matrix.');
+  expect(text).not.toContain('Verify.\n    Lanes');
+});

@@ -25,7 +25,7 @@
   },
   "decision": "perfect",
   "document": "skills/skill-manager/references/train-protocol.md",
-  "documentSha256": "9b245c66f58c9b0a6d66f74f6d5ec6140f8cc7c7e7f7a49e6afb0099c1fe70da",
+  "documentSha256": "324f3c7fa1beac2bc186d9da79c3361a1f3ea7b62d9f9767c8176475e94380af",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -60,7 +60,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "856a3913506483e062629c54769b51003630a8eb429d82815fd5f8559eafa9cb",
+  "selfSha256": "c454f19db0c692ba0e683043fc164ef696dc821aea04d3c25c6fc64a00163472",
   "setPath": "evals/skills/skill-manager/comprehension/references-train-protocol.json",
   "setSha256": "82dd40795ef69fd54df48597592629c3d72b8bbce69d72aa491218fbff27434d"
 }

@@ -165,7 +165,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "4f53bdd27f4b0d008c1ecffc3a131542d6f24842fcfffab737237c5bb08afcb1",
-    "casesSha256": "e850b0a89ec0c1faae72b48de53ed95395017b171bf98ca0e8402cf3f1e95c5f",
+    "casesSha256": "c8258f7c30dd7078500f1c82c32e9ec262714f2c828456b03d66d3c0402edd03",
     "sourceRubricSha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a"
   },
   "inventory": {
@@ -183,7 +183,7 @@
   "sourceRubric": "evals/skills/content-writer/rubric.md",
   "sources": [
     {
-      "sha256": "d1060c8cd73c0b1ef9fcf95e55bd775090b3f5f5b103ff13649ab4e786bff5c5",
+      "sha256": "e3dc1efa00b9bc039b1e10a102b1c2864b19483ae20b62c6aae8d3d1779b03d6",
       "sourcePath": "skills/content-writer/SKILL.md"
     },
     {

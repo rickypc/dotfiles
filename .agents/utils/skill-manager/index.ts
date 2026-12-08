@@ -22,7 +22,7 @@ import { createReceipt, failedCheckNames, receiptPasses } from '../quality-engin
 import type { WorkflowState } from '../quality-engine/state.js';
 import { loadTriggerQuerySet, querySetBalanceProblems } from '../quality-engine/train/index.js';
 import { isMatrixVerifierId, runIndependentVerifier } from '../quality-engine/verifier.js';
-import { keptSkillDirectoryNames } from '../scan-ignore.js';
+import { isIgnoredPath, keptSkillDirectoryNames } from '../scan-ignore.js';
 import {
   agentsRootFor,
   isWithin,
@@ -746,6 +746,10 @@ const proseReview = {
     const agentsRoot = agentsRootFor(path);
     const gitignore = agentsRoot ? gitignores.get(agentsRoot) : undefined;
     if (agentsRoot && gitignore && ignoredByAgentsGitignore(agentsRoot, path, gitignore)) {
+      ignoredPaths.add(path);
+      return;
+    }
+    if (isIgnoredPath(path)) {
       ignoredPaths.add(path);
       return;
     }

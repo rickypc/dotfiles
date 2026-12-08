@@ -13,7 +13,7 @@ export interface LintDependencies {
 }
 
 export interface LintReceipt {
-  readonly name: 'atom-maps' | 'biome' | 'declaration-order' | 'instruction-gate' | 'skills';
+  readonly name: 'atom-maps' | 'biome' | 'declaration-order' | 'loom' | 'loom-templates' | 'skills';
   readonly result: CommandResult;
 }
 
@@ -52,7 +52,7 @@ export const lintCommandsFor = (
   {
     name: 'atom-maps',
     spec: shellCommand(
-      'bun scripts/skill-manager/index.ts audit "$PWD" --check --format text',
+      'bun scripts/loom/index.ts skill-audit "$PWD" --check --format text',
       agentsRoot,
     ),
   },
@@ -68,8 +68,12 @@ export const lintCommandsFor = (
     ),
   },
   {
-    name: 'instruction-gate',
-    spec: shellCommand('bun scripts/instruction-gate/index.ts verify --format text', agentsRoot),
+    name: 'loom',
+    spec: shellCommand('bun scripts/loom/index.ts verify --format text', agentsRoot),
+  },
+  {
+    name: 'loom-templates',
+    spec: shellCommand('bun scripts/loom/index.ts pin templates --format text', agentsRoot),
   },
   {
     name: 'skills',
@@ -119,7 +123,7 @@ export const createCommand = (
     },
     script: 'scripts/lint.ts',
     summary:
-      'Run the atom-map audit, Biome, declaration-order, instruction-gate, and skill checks together.',
+      'Run the atom-map audit, Biome, declaration-order, the loom engine, and skill checks together.',
   };
 };
 

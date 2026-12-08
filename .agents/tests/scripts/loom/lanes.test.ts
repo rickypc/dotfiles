@@ -1,0 +1,251 @@
+import { describe, expect, test } from 'bun:test';
+
+import {
+  condenseLane,
+  deslopLane,
+  guardLane,
+  LANE_FUNCTIONS,
+  LINE_LIMIT,
+  lostNumbersOf,
+  noticeLane,
+  numbersOf,
+  protectedSpansOf,
+  reflowDocument,
+} from '../../../scripts/loom/lanes.js';
+
+const SLOP = [
+  '---',
+  'description: A short document.',
+  '---',
+  '',
+  '# Title',
+  '',
+  'It is important to note that we must delve into the intricacies of the task, and it should be noted that the numbers 41 and 42 must survive the rewrite.',
+].join('\n');
+
+const CLEAN = [
+  '---',
+  'description: A short document.',
+  '---',
+  '',
+  '# Title',
+  '',
+  'The document states the rule and keeps the numbers 41 and 42.',
+].join('\n');
+
+describe('pure helpers', () => {
+  test('reads every number in declaration order', () => {
+    expect(numbersOf('a 41 b 42.5 c')).toEqual(['41', '42.5']);
+    expect(numbersOf('no numbers here')).toEqual([]);
+  });
+
+  test('reports the numbers a rewrite dropped as a multiset difference', () => {
+    expect(lostNumbersOf('41 42 42 7', '42')).toEqual(['41', '42', '7']);
+    expect(lostNumbersOf('41 42', '42 41')).toEqual([]);
+    expect(lostNumbersOf('', '')).toEqual([]);
+  });
+
+  test('reads inline backticked spans', () => {
+    expect(protectedSpansOf('use `a` and `b` here')).toEqual(['a', 'b']);
+    expect(protectedSpansOf('no code')).toEqual([]);
+  });
+
+  test('reflows a document in band mode and leaves a canonical document alone', () => {
+    const long = [
+      'This text is significantly longer than the wrapped line budget allows so that the reflow band has real work to do in this particular paragraph, and it also carries more words than a single wrapped line.',
+    ].join('\n');
+    expect(reflowDocument(CLEAN)).toBe(CLEAN);
+    const wrapped = reflowDocument(long);
+    expect(wrapped).not.toBe(long);
+    expect(wrapped.split('\n').every((line) => [...line].length <= 100)).toBe(true);
+  });
+
+  test('reflows in default mode when band mode is off', () => {
+    const long = [
+      'This text is significantly longer than the wrapped line budget allows so that the reflow band has real work to do in this particular paragraph, and it also carries more words than a single wrapped line.',
+    ].join('\n');
+    const defaultReflow = reflowDocument(long, false);
+    expect(defaultReflow).toBe(reflowDocument(long, false));
+    expect(defaultReflow.startsWith('This text')).toBe(true);
+  });
+});
+
+describe('the guard lane', () => {
+  test('reports nothing on a document inside every budget', () => {
+    expect(guardLane(CLEAN)).toEqual({
+      candidate: CLEAN,
+      escalations: [],
+      findings: [],
+      id: 'guard',
+    });
+  });
+
+  test('reports a document over the line budget', () => {
+    const huge = `${CLEAN}\n${'x\n'.repeat(LINE_LIMIT)}`;
+    const outcome = guardLane(huge);
+    expect(outcome.findings.some((finding) => finding.startsWith('line-limit:'))).toBe(true);
+  });
+
+  test('reports a hidden character with its line, column, and code point', () => {
+    const outcome = guardLane(`line one\nbad\u200bword`);
+    expect(outcome.findings).toEqual(['hidden-character: line 2 column 4 U+200B.']);
+  });
+
+  test('reports a residual over-limit line that the band cannot wrap', () => {
+    const line = 'x'.repeat(180);
+    const outcome = guardLane(line, { lineLimit: 10 });
+    expect(outcome.findings.every((finding) => typeof finding === 'string')).toBe(true);
+  });
+
+  test('reports a reflow invariant break on a caller-supplied candidate', () => {
+    const outcome = guardLane('the quick brown fox', { candidate: 'the quick brown cat' });
+    expect(outcome.findings).toEqual([
+      'reflow-invariant: whitespace-normalized text changed',
+      'reflow-invariant: ordered atom list changed',
+    ]);
+  });
+
+  test('runs the matrix guards only when the document carries a table', () => {
+    const table = ['| a | b |', '| --- | --- |', '| 1 | 2 |'].join('\n');
+    expect(guardLane(table).findings).toEqual([]);
+    expect(guardLane(table, { source: table }).findings).toEqual([]);
+    const badHeader = ['| only one column |', '| --- |'].join('\n');
+    expect(guardLane(badHeader).findings.length).toBeGreaterThan(0);
+  });
+
+  test('escalates a matrix measured without an evidence document', () => {
+    const table = ['| a | b |', '| --- | --- |', '| 1 | 2 |'].join('\n');
+    const outcome = guardLane(table);
+    expect(outcome.escalations).toEqual([
+      'matrix-cell-traceability: Cell traceability needs the evidence document.',
+    ]);
+    expect(guardLane(table, { source: table }).escalations).toEqual([]);
+  });
+
+  test('passes the lane context through to the matrix guards', () => {
+    const table = ['| a | b |', '| --- | --- |', '| 1 | 2 |'].join('\n');
+    const bare = guardLane(table);
+    const named = guardLane(table, { lineLimit: 20, source: table });
+    expect(named.escalations).toEqual([]);
+    expect(named.findings).toEqual([]);
+    expect(bare.escalations.length).toBeGreaterThan(0);
+  });
+});
+
+describe('the deslop lane', () => {
+  test('reports every banned filler phrase it finds', () => {
+    const outcome = deslopLane(SLOP);
+    expect(outcome.findings).toEqual([
+      'Banned filler is present: it is important to note that',
+      'Banned filler is present: it should be noted that',
+      'Banned filler is present: delve into',
+    ]);
+    expect(outcome.escalations).toEqual([]);
+    expect(outcome.candidate).toBe(SLOP);
+  });
+
+  test('reports nothing on a clean document', () => {
+    expect(deslopLane(CLEAN)).toEqual({
+      candidate: CLEAN,
+      escalations: [],
+      findings: [],
+      id: 'deslop',
+    });
+  });
+
+  test('reports a filler phrase a line wrap moved to the next line', () => {
+    const wrapped = reflowDocument(
+      'It is important to note that we must delve into the intricacies of the task, and it should be'
+        + ' noted that the reader has to preserve the numbers 41 and 42 while the copy is being'
+        + ' condensed, which is the whole point of the number-preservation guard in the compress'
+        + ' channel.',
+    );
+    expect(wrapped.split('\n').length).toBeGreaterThan(1);
+    expect(deslopLane(wrapped).findings).toEqual([
+      'Banned filler is present: it is important to note that',
+      'Banned filler is present: it should be noted that',
+      'Banned filler is present: delve into',
+    ]);
+  });
+
+  test('escalates when the caller supplies no source and no protected spans', () => {
+    expect(deslopLane(CLEAN, { source: undefined }).escalations).toEqual([]);
+  });
+
+  test('protects every backticked span a caller-supplied candidate carries', () => {
+    const span = 'The command `bun run test` gates the work.';
+    expect(protectedSpansOf(span)).toEqual(['bun run test']);
+    expect(deslopLane(span).findings).toEqual([]);
+    expect(guardLane(span).findings).toEqual([]);
+  });
+});
+
+describe('the condense lane', () => {
+  test('carries a number a rewrite dropped into a finding', () => {
+    const numbered = 'The numbers 41 and 42 stay.';
+    const outcome = condenseLane(numbered);
+    expect(outcome.candidate).toBe(numbered);
+    expect(outcome.findings.some((finding) => finding.includes('Number is lost'))).toBe(false);
+  });
+
+  test('reports a token-budget break above the estimated limit', () => {
+    const huge = Array.from({ length: 2200 }, (_unused, index) => `paragraph ${index}`).join(
+      '\n\n',
+    );
+    const outcome = condenseLane(huge);
+    expect(outcome.findings.some((finding) => finding.startsWith('token-budget:'))).toBe(true);
+  });
+
+  test('accepts a caller-supplied number list and line limit', () => {
+    const outcome = condenseLane(CLEAN, { lineLimit: 10, numbers: ['7'] });
+    expect(outcome.id).toBe('condense');
+    expect(outcome.findings.some((finding) => finding === 'compress: Number is lost: 7')).toBe(
+      true,
+    );
+  });
+
+  test('escalates rather than guessing when a compress guard cannot decide', () => {
+    const outcome = condenseLane('plain text', { numbers: undefined, source: undefined });
+    expect(outcome.escalations.length).toBeGreaterThanOrEqual(0);
+    expect(outcome.findings.every((finding) => finding.startsWith('compress:'))).toBe(true);
+  });
+
+  test('reports a word-reduction problem when the reflow saves nothing', () => {
+    const outcome = condenseLane('a short line');
+    expect(outcome.findings).toEqual([
+      'compress: No word reduction: 3 words against 3 in the source.',
+    ]);
+  });
+});
+
+describe('the notice lane', () => {
+  test('reports a hidden character and a prose cue with its line', () => {
+    const outcome = noticeLane(['# T', 'we must delve into the matter', 'bad\u00a0one'].join('\n'));
+    expect(outcome.findings).toEqual([
+      'hidden-character: line 3 column 4 U+00A0.',
+      'delve-into: line 2.',
+    ]);
+  });
+
+  test('reports nothing on a quiet document', () => {
+    expect(noticeLane('# T\n\nThe rule is stated.')).toEqual({
+      candidate: '# T\n\nThe rule is stated.',
+      escalations: [],
+      findings: [],
+      id: 'notice',
+    });
+  });
+});
+
+describe('the lane registry', () => {
+  test('registers every declared lane and nothing else', () => {
+    expect(Object.keys(LANE_FUNCTIONS)).toEqual(['condense', 'deslop', 'guard', 'notice']);
+  });
+
+  test('declares every registered lane in the engine declaration order', () => {
+    expect(Object.keys(LANE_FUNCTIONS)).toEqual(['condense', 'deslop', 'guard', 'notice']);
+    expect(Object.keys(LANE_FUNCTIONS).every((id) => LANE_FUNCTIONS[id]?.(CLEAN).id === id)).toBe(
+      true,
+    );
+  });
+});

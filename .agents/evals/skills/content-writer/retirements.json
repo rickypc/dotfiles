@@ -13,6 +13,10 @@
       "reason": "The rule names a script path that does not exist under skills/content-writer/scripts, so the owned finish gate must point at the real <agents-root>/scripts/content-writer-finish.ts entrypoint."
     },
     {
+      "caseId": "atom:r-9299588217",
+      "reason": "The finish-checks rule now measures through the loom engine's notice and guard lanes instead of driving prose-cues, reflow, and sanitize as three spawned scripts; the probe keeps its question and its answer, and the replacement atom carries the new rule text."
+    },
+    {
       "caseId": "atom:r-ef232c8543",
       "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
     },
