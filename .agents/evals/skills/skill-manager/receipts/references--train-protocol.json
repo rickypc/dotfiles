@@ -64,9 +64,9 @@
     "sha256": "3873d17293961968219c2fc8f107c960282d7ab50898be663702a27512346548"
   },
   "schema": 2,
-  "selfSha256": "74c788d007186e4c0b6540f8e5abb51c2db75bbc044fa62eaa78200075fa6ada",
+  "selfSha256": "58f4c2832baa5cc2fb31ef8de1b12ac54a22cbcc3a7812de4b0a1cb7fd053a34",
   "subject": {
     "path": "skills/skill-manager/references/train-protocol.md",
-    "sha256": "0aac759d697c625732fb32c2cffc5f9caf106ee88969579c0bd19c9453d10ba5"
+    "sha256": "efcbbc005cdca68e3c1e3dd779dda3b96f2c2a6999c8b971e265d4903488de46"
   }
 }

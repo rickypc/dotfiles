@@ -161,7 +161,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-60982e139d
+    id: r-29ed1a0ece
     placements:
       - headingPath: &ref_2
           - In-session training protocol
@@ -170,10 +170,8 @@ atoms:
     probeIds:
       - train-12
     status: active
-    tags:
-      - combined_pressure
-      - rule_meaning
-    textSha256: 60982e139dd69b155e69fdb305883c42f8ee85869f9bbdaa3719cf71c762d3d8
+    tags: []
+    textSha256: 29ed1a0ece46ce2c0483a77a85be243877191f51fa2481cae43663ffd2693344
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -314,6 +312,21 @@ atoms:
     tags:
       - rule_meaning
     textSha256: d3d7bcd4f8dc6afc9ea7eda929ae99dfe75991b60d1935682870e13114b27c34
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-60982e139d
+    placements:
+      - headingPath:
+          - In-session training protocol
+          - 4. Blind measurement
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - rule_meaning
+    textSha256: 60982e139dd69b155e69fdb305883c42f8ee85869f9bbdaa3719cf71c762d3d8
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -836,7 +849,7 @@ Atoms for `skills/skill-manager/references/train-protocol.md`.
 | `r-d45af544ab` | In-session training protocol > 2. Metric definitions                 | 1      |
 | `r-43d9e6d68f` | In-session training protocol > 4. Blind measurement                  | 1      |
 | `r-3a521302ee` | In-session training protocol > 4. Blind measurement                  | 1      |
-| `r-60982e139d` | In-session training protocol > 4. Blind measurement                  | 1      |
+| `r-29ed1a0ece` | In-session training protocol > 4. Blind measurement                  | 1      |
 | `r-b7255e698f` | In-session training protocol > 4. Blind measurement                  | 1      |
 | `r-06b09c2043` | In-session training protocol > 4. Blind measurement                  | 1      |
 | `r-472554a80a` | In-session training protocol > 5. Loop for one skill                 | 1      |

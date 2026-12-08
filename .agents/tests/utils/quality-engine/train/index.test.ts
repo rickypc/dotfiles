@@ -28,18 +28,15 @@ const {
   decideRollbackGate,
   defaultLedgerRootFor,
   editorMeasurementOf,
-  ledgerPathFor,
   ledgerEntriesForSubject,
   loadResponses,
   loadTriggerQuerySet,
   matrixFingerprintForQuerySet,
   MeasurementError,
   measurementFromRecords,
-  measureTriggerBehavior,
   parseResponses,
   parseTriggerQuerySet,
   plansIndexFor,
-  promptsFor,
   queryRatchetViolations,
   querySetBalanceProblems,
   selectWinningAttempt,
@@ -376,93 +373,6 @@ test('rejects incomplete run sets and an empty split', () => {
   );
 });
 
-test('emits one deterministic router prompt per query and run', () => {
-  const prompts = promptsFor(querySet, [{ description: 'Skill owner.', name: 'skill-manager' }]);
-  expect(prompts).toHaveLength(12);
-  expect(prompts.map(({ queryId, run }) => `${queryId}#${run}`)).toEqual([
-    'train-01#1',
-    'train-01#2',
-    'train-01#3',
-    'train-02#1',
-    'train-02#2',
-    'train-02#3',
-    'validation-01#1',
-    'validation-01#2',
-    'validation-01#3',
-    'validation-02#1',
-    'validation-02#2',
-    'validation-02#3',
-  ]);
-  expect(prompts[0]?.prompt.query).toBe('Create a new Agent Skill.');
-});
-
-test('measures trigger behavior through the injected boundary', async () => {
-  const answers = [
-    'skill-manager',
-    'skill-manager',
-    'skill-manager',
-    'knowledge-base',
-    'knowledge-base',
-    'knowledge-base',
-    'skill-manager',
-    'skill-manager',
-    'skill-manager',
-    'knowledge-base',
-    'knowledge-base',
-    'knowledge-base',
-  ];
-  let call = 0;
-  const outcome = await measureTriggerBehavior(
-    querySet,
-    [
-      { description: 'Skill owner.', name: 'skill-manager' },
-      { description: 'KB owner.', name: 'knowledge-base' },
-    ],
-    async () => answers[call++] ?? 'skill-manager',
-  );
-  expect(outcome.status).toBe('measured');
-  if (outcome.status !== 'measured') {
-    throw new Error('Expected a measured outcome.');
-  }
-  expect(outcome.measurement.train.score).toBe(1);
-  expect(outcome.measurement.validation.score).toBe(1);
-});
-
-test('stops the run with a blocked receipt on an unparseable boundary answer', async () => {
-  const outcome = await measureTriggerBehavior(
-    querySet,
-    [
-      { description: 'Skill owner.', name: 'skill-manager' },
-      { description: 'KB owner.', name: 'knowledge-base' },
-    ],
-    async () => 'not-a-skill',
-  );
-  expect(outcome.status).toBe('blocked');
-  if (outcome.status !== 'blocked') {
-    throw new Error('Expected a blocked outcome.');
-  }
-  expect(outcome.problem).toContain('not one catalog skill name');
-  expect(outcome.nextAction).toContain('re-ask the in-session boundary');
-});
-
-test('stops the run with a blocked receipt on a thrown boundary failure', async () => {
-  const outcome = await measureTriggerBehavior(
-    querySet,
-    [
-      { description: 'Skill owner.', name: 'skill-manager' },
-      { description: 'KB owner.', name: 'knowledge-base' },
-    ],
-    async () => {
-      throw new Error('Session model unavailable.');
-    },
-  );
-  expect(outcome.status).toBe('blocked');
-  if (outcome.status !== 'blocked') {
-    throw new Error('Expected a blocked outcome.');
-  }
-  expect(outcome.problem).toContain('Session model unavailable.');
-});
-
 test('parses router response lines with their field aliases', () => {
   const records = parseResponses(
     [
@@ -521,9 +431,6 @@ test('parses an empty response file without error', () => {
 test('derives the gitignored ledger path from the agents root at run time', () => {
   expect(plansIndexFor('/Users/rhuang/.agents')).toBe('Users-rhuang-.agents');
   expect(plansIndexFor('/Users/demo/.agents')).toBe('Users-demo-.agents');
-  expect(ledgerPathFor('/plans/index/quality', 'skill-manager')).toBe(
-    '/plans/index/quality/skill-manager.json',
-  );
   expect(defaultLedgerRootFor('/Users/rhuang/.agents')).toBe(
     '/Users/rhuang/.agents/plans/Users-rhuang-.agents/quality',
   );
@@ -951,7 +858,6 @@ test('excludes retired queries from prompts and balance, but not from the finger
     ...(index === 0 ? { retired: 'Ambiguous label.' } : {}),
   }));
   const retired = balancedSet({}, retiredQueries);
-  expect(promptsFor(retired, []).length).toBe(promptsFor(live, []).length - 3);
   expect(matrixFingerprintForQuerySet(retired)).not.toBe(matrixFingerprintForQuerySet(live));
   expect(activeQueriesOf(retired)).toHaveLength(live.queries.length - 1);
   expect(queryRatchetViolations(live, retired)).toEqual([]);

@@ -16,7 +16,6 @@ import * as realBuild from '../../../../utils/quality-engine/atom/build.js';
 import * as realDelta from '../../../../utils/quality-engine/atom/delta.js';
 import * as realAtoms from '../../../../utils/quality-engine/atom/index.js';
 import * as realSeal from '../../../../utils/quality-engine/behavior/seal.js';
-import * as realFrontier from '../../../../utils/quality-engine/candidate-frontier.js';
 import * as realController from '../../../../utils/quality-engine/controller.js';
 import { sealRow } from '../../../../utils/quality-engine/ledger.js';
 import * as realReflow from '../../../../utils/reflow/file.js';
@@ -45,7 +44,6 @@ mock.module('../../utils/quality-engine/atom-behavior.js', () => realBehavior);
 mock.module('../../utils/quality-engine/atom-delta.js', () => realDelta);
 mock.module('../../utils/quality-engine/behavior-seal.js', () => realSeal);
 mock.module('../../utils/quality-engine/atoms.js', () => realAtoms);
-mock.module('../../utils/quality-engine/candidate-frontier.js', () => realFrontier);
 mock.module('../../utils/quality-engine/controller.js', () => realController);
 mock.module('../../utils/reflow-file.js', () => realReflow);
 

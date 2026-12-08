@@ -17,8 +17,6 @@ export const failedCheckNames = (receipt: EvidenceReceipt): string[] =>
 export const receiptPasses = (receipt: EvidenceReceipt): boolean =>
   receipt.checks.every((check) => check.status === 'passed' || check.status === 'not-applicable');
 
-export const renderReceipt = (receipt: EvidenceReceipt): string => JSON.stringify(receipt, null, 2);
-
 const validateReceiptChecks = (checks: readonly CheckResult[]): void => {
   const names = new Set<string>();
   for (const check of checks) {

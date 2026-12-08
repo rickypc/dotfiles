@@ -176,6 +176,30 @@ describe('compress word reduction and reflow width', () => {
     expect(run.problems).toContain('No word reduction: 10 words against 10 in the source.');
   });
 
+  test('rejects a candidate that saves fewer than ten percent of the source words', () => {
+    const source = 'one two three four five six seven eight nine ten eleven twelve';
+    const run = runChannelGuards(
+      'compress',
+      'one two three four five six seven eight nine ten eleven',
+      {
+        ...emptyContext,
+        source,
+      },
+    );
+    expect(run.problems).toContain(
+      'Weak reduction: 1 of 12 words saved; at least 10 percent is required.',
+    );
+  });
+
+  test('accepts a candidate that saves ten percent of the source words', () => {
+    const source = 'one two three four five six seven eight nine ten';
+    const run = runChannelGuards('compress', 'one two three four five six seven eight nine', {
+      ...emptyContext,
+      source,
+    });
+    expect(run.problems.filter((problem) => problem.startsWith('Weak reduction'))).toEqual([]);
+  });
+
   test('escalates when the source passage is missing', () => {
     const run = runChannelGuards('compress', 'any candidate', emptyContext);
     expect(run.undecided).toEqual([
@@ -325,6 +349,15 @@ describe('matrix guards', () => {
       'worse',
       'recommended',
     ]);
+  });
+
+  test('ignores a short span that only appears inside longer words', () => {
+    const run = runChannelGuards('compress', '`k` keeps working tracks', {
+      ...emptyContext,
+      protectedSpans: ['k'],
+      source: '`k` holds',
+    });
+    expect(run.problems).not.toContain('Protected span appears outside its backticks: k');
   });
 
   test('reports a span that gained a bare occurrence', () => {

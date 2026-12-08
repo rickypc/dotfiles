@@ -141,8 +141,6 @@ export interface RecordOptions {
   readonly swapReason?: string;
 }
 
-export const ROUTING_BATCH = 4;
-
 const PACKAGE_ROOT = agentsRootOf(path.dirname(fileURLToPath(import.meta.url)));
 
 const activeTrainIds = (set: ProbeSet): readonly string[] =>

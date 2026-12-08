@@ -55,8 +55,6 @@ const registry: Readonly<Record<MatrixVerifierId, MatrixVerifier>> = {
   'source-structure': sourceStructureVerifier,
 };
 
-export const matrixVerifierIds = Object.freeze(Object.keys(registry) as MatrixVerifierId[]);
-
 export const isMatrixVerifierId = (value: string): value is MatrixVerifierId =>
   Object.hasOwn(registry, value);
 

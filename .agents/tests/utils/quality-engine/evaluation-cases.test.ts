@@ -1,22 +1,15 @@
 import { expect, test } from 'bun:test';
 
 import {
-  type BehaviorAxisResult,
   type BehaviorEvaluationCase,
-  type BehaviorEvidence,
   type BehaviorRubricAxis,
-  type BehaviorScore,
-  type BehaviorScoreBinding,
   behaviorCaseRequiredFields,
   behaviorRubricAxes,
   type ContractEvaluationCase,
   contractCaseRequiredFields,
   type EvaluationRubric,
   evaluateHardAssertions,
-  type LegacyContractCase,
-  legacyContractRecordFor,
   parseEvaluationCasesJsonl,
-  validateBehaviorScore,
   validateEvaluationRubric,
 } from '../../../utils/quality-engine/evaluation-cases.js';
 
@@ -101,26 +94,9 @@ const jsonl = (value: unknown): string => JSON.stringify(value);
 const omittedField = (value: object, field: string): Record<string, unknown> =>
   Object.fromEntries(Object.entries(value).filter(([key]) => key !== field));
 
-test('parses contract cases and preserves their exact legacy projection', () => {
+test('parses contract cases', () => {
   const parsed = parseEvaluationCasesJsonl(jsonl(contractRecord));
   expect(parsed).toEqual([contractRecord]);
-  const item = parsed[0];
-  if (item?.kind !== 'contract') {
-    throw new Error('The parsed fixture must remain a contract case.');
-  }
-  const legacy: LegacyContractCase = {
-    assertions: [
-      { expected: 'Keep the source path', kind: 'required-text' },
-      { expected: 'use an unpinned command', kind: 'forbidden-text' },
-    ],
-    failureMode: 'the source path is missing',
-    id: 'contract-source-path',
-    independentVerifier: 'source-structure',
-    repairBoundary: 'one instruction file',
-    scenario: 'a required path rule is present',
-    visibility: 'candidate',
-  };
-  expect(legacyContractRecordFor(item)).toEqual(legacy);
 });
 
 test('parses behavior cases with all four evidence rules and task family', () => {
@@ -382,211 +358,4 @@ test('evaluates output, trace, and diff hard assertions against captured evidenc
     'diff-includes',
     'diff-omits',
   ]);
-});
-
-const binding: BehaviorScoreBinding = {
-  matrixFingerprint: 'a'.repeat(64),
-  sourceFingerprint: 'b'.repeat(64),
-};
-
-const passingEvidence: BehaviorEvidence = {
-  diff: '+++ notes.md',
-  output: 'Saved notes.md',
-  toolTrace: 'read notes.md',
-};
-
-const axisResults: BehaviorAxisResult[] = behaviorRubricAxes.map((axis) => ({
-  agreement: 'agreed',
-  axis,
-  evidence: `Observed evidence for ${axis}.`,
-  status: 'pass',
-}));
-
-const passingScore = (): BehaviorScore => ({
-  axisResults,
-  caseId: behaviorCase.id,
-  hardAssertions: evaluateHardAssertions(behaviorCase, passingEvidence),
-  matrixFingerprint: binding.matrixFingerprint,
-  sourceFingerprint: binding.sourceFingerprint,
-});
-
-test('requires all hard assertions and all four evidenced axis passes for acceptance', () => {
-  const pass = passingScore();
-  expect(validateBehaviorScore(behaviorCase, pass, binding, passingEvidence)).toBe(true);
-
-  const failingEvidence: BehaviorEvidence = {
-    diff: '+++ notes.md',
-    output: 'No confirmation',
-    toolTrace: 'read notes.md',
-  };
-  const failedHardAssertion = {
-    ...pass,
-    hardAssertions: evaluateHardAssertions(behaviorCase, failingEvidence),
-  };
-  expect(validateBehaviorScore(behaviorCase, failedHardAssertion, binding, failingEvidence)).toBe(
-    false,
-  );
-  expect(() => validateBehaviorScore(behaviorCase, pass, binding, failingEvidence)).toThrow(
-    'do not match captured evidence',
-  );
-
-  const failedAxis = {
-    ...pass,
-    axisResults: pass.axisResults.map((result, index) =>
-      index === 0 ? { ...result, status: 'fail' as const } : result,
-    ),
-  };
-  expect(validateBehaviorScore(behaviorCase, failedAxis, binding, passingEvidence)).toBe(false);
-
-  const disputedAxis = {
-    ...pass,
-    axisResults: pass.axisResults.map((result, index) =>
-      index === 0 ? { ...result, agreement: 'disputed' as const } : result,
-    ),
-  };
-  expect(validateBehaviorScore(behaviorCase, disputedAxis, binding, passingEvidence)).toBe(false);
-});
-
-test('blocks incomplete, duplicate, unknown, or stale behavior score evidence', () => {
-  const pass = passingScore();
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      { ...pass, axisResults: pass.axisResults.slice(1) },
-      binding,
-      passingEvidence,
-    ),
-  ).toThrow('four rubric axes are incomplete');
-
-  const duplicatedAxis = {
-    ...pass,
-    axisResults: [pass.axisResults[0], pass.axisResults[0], ...pass.axisResults.slice(2)],
-  };
-  expect(() =>
-    validateBehaviorScore(behaviorCase, duplicatedAxis, binding, passingEvidence),
-  ).toThrow('rubric axis result is duplicated');
-
-  const unknownAxis = {
-    ...pass,
-    axisResults: pass.axisResults.map((result, index) =>
-      index === 0 ? { ...result, axis: 'unknown' } : result,
-    ),
-  };
-  expect(() => validateBehaviorScore(behaviorCase, unknownAxis, binding, passingEvidence)).toThrow(
-    'outside the fixed registry',
-  );
-
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      { ...pass, matrixFingerprint: 'c'.repeat(64) },
-      binding,
-      passingEvidence,
-    ),
-  ).toThrow('fingerprints do not match');
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      { ...pass, caseId: 'another-case' },
-      binding,
-      passingEvidence,
-    ),
-  ).toThrow('case id does not match');
-
-  expect(() => validateBehaviorScore(behaviorCase, null, binding, passingEvidence)).toThrow(
-    'score is not an object',
-  );
-  expect(() =>
-    validateBehaviorScore(behaviorCase, { ...pass, unrecognized: true }, binding, passingEvidence),
-  ).toThrow('required fields are missing or unsupported');
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      { ...pass, matrixFingerprint: 'invalid' },
-      binding,
-      passingEvidence,
-    ),
-  ).toThrow('lowercase SHA-256');
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      pass,
-      { ...binding, matrixFingerprint: 'invalid' },
-      passingEvidence,
-    ),
-  ).toThrow('lowercase SHA-256');
-});
-
-const malformedAxisResults = [
-  { label: 'non-object', result: null },
-  { label: 'extra field', result: { ...axisResults[0], extra: true } },
-  { label: 'missing evidence', result: { ...axisResults[0], evidence: ' ' } },
-  { label: 'invalid status', result: { ...axisResults[0], status: 'unknown' } },
-  { label: 'invalid agreement', result: { ...axisResults[0], agreement: 'unknown' } },
-];
-
-test.each(malformedAxisResults)('rejects malformed axis evidence: $label', ({ result }) => {
-  const pass = passingScore();
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      { ...pass, axisResults: [result, ...pass.axisResults.slice(1)] },
-      binding,
-      passingEvidence,
-    ),
-  ).toThrow('Behavior score is malformed');
-});
-
-const malformedHardResults = [
-  { label: 'non-object', result: null },
-  { label: 'extra field', result: { ...passingScore().hardAssertions[0], extra: true } },
-  {
-    label: 'missing assertion id',
-    result: { ...passingScore().hardAssertions[0], assertionId: '' },
-  },
-  { label: 'missing evidence', result: { ...passingScore().hardAssertions[0], evidence: ' ' } },
-  { label: 'invalid status', result: { ...passingScore().hardAssertions[0], status: 'unknown' } },
-];
-
-test.each(malformedHardResults)(
-  'rejects malformed hard assertion evidence: $label',
-  ({ result }) => {
-    const pass = passingScore();
-    expect(() =>
-      validateBehaviorScore(
-        behaviorCase,
-        { ...pass, hardAssertions: [result, pass.hardAssertions[1]] },
-        binding,
-        passingEvidence,
-      ),
-    ).toThrow('Behavior score is malformed');
-  },
-);
-
-test('rejects incomplete, duplicated, or out-of-case hard assertion results', () => {
-  const pass = passingScore();
-  expect(() =>
-    validateBehaviorScore(
-      behaviorCase,
-      { ...pass, hardAssertions: pass.hardAssertions.slice(1) },
-      binding,
-      passingEvidence,
-    ),
-  ).toThrow('hard assertion results are incomplete');
-
-  const duplicatedResults = {
-    ...pass,
-    hardAssertions: [pass.hardAssertions[0], pass.hardAssertions[0]],
-  };
-  expect(() =>
-    validateBehaviorScore(behaviorCase, duplicatedResults, binding, passingEvidence),
-  ).toThrow('hard assertion result is duplicated');
-
-  const unknownAssertion = {
-    ...pass,
-    hardAssertions: [{ ...pass.hardAssertions[0], assertionId: 'unknown' }, pass.hardAssertions[1]],
-  };
-  expect(() =>
-    validateBehaviorScore(behaviorCase, unknownAssertion, binding, passingEvidence),
-  ).toThrow('does not match the frozen case');
 });

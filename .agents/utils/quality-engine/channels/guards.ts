@@ -39,8 +39,6 @@ export type GuardVerdict =
   | { readonly problems: readonly string[]; readonly status: 'decided' }
   | { readonly reason: string; readonly status: 'undecided' };
 
-export type ModalForce = (typeof modalForces)[number];
-
 const decided = (problems: readonly string[]): GuardVerdict => ({ problems, status: 'decided' });
 
 const ok: GuardVerdict = { problems: [], status: 'decided' };
@@ -74,7 +72,10 @@ const protectedSpansGuard: ChannelGuard = {
   check: (candidate, context) => {
     const problems: string[] = [];
     for (const span of context.protectedSpans) {
-      const pattern = new RegExp(escapeRegExp(span), 'gu');
+      const pattern = new RegExp(
+        `(?<![\\p{L}\\p{N}_])${escapeRegExp(span)}(?![\\p{L}\\p{N}_])`,
+        'gu',
+      );
       const fenced = new RegExp(`\`${escapeRegExp(span)}\``, 'gu');
       const wanted = [...(context.source ?? candidate).matchAll(fenced)].length;
       const kept = [...candidate.matchAll(fenced)].length;
@@ -99,11 +100,13 @@ const protectedSpansGuard: ChannelGuard = {
   },
   id: 'protected-spans',
 };
+const squashed = (text: string): string => text.replace(/\s+/gu, ' ');
+
 /** A candidate may not drop a phrase the caller marked must-survive. */
 const mustSurviveGuard: ChannelGuard = {
   check: (candidate, context) => {
     const problems = context.mustSurvivePhrases
-      .filter((phrase) => !candidate.includes(phrase))
+      .filter((phrase) => !squashed(candidate).includes(squashed(phrase)))
       .map((phrase) => `Must-survive phrase is missing: ${phrase}`);
     return decided(problems);
   },
@@ -177,6 +180,26 @@ const wordReductionGuard: ChannelGuard = {
         ]);
   },
   id: 'word-reduction',
+};
+
+/** The smallest word saving a compression must reach, as a share of the source words. */
+export const MIN_WORD_REDUCTION = 0.1;
+
+/** A compression that trims a few words is a weak result, not a compression. */
+const reductionDepthGuard: ChannelGuard = {
+  check: (candidate, context) => {
+    const sourceWords = wordCountOf(context.source ?? '');
+    const saved = sourceWords - wordCountOf(candidate);
+    if (context.source === undefined || sourceWords === 0 || saved <= 0) {
+      return ok;
+    }
+    return saved / sourceWords >= MIN_WORD_REDUCTION
+      ? ok
+      : decided([
+          `Weak reduction: ${saved} of ${sourceWords} words saved; at least ${MIN_WORD_REDUCTION * 100} percent is required.`,
+        ]);
+  },
+  id: 'reduction-depth',
 };
 
 /** Every prose line must stay inside the reflow band after the rewrite. */
@@ -351,6 +374,7 @@ export const COMPRESS_GUARDS: readonly string[] = [
   'number-preservation',
   'modal-preservation',
   'word-reduction',
+  'reduction-depth',
   'reflow-width',
 ];
 
@@ -379,6 +403,7 @@ export const GUARD_REGISTRY: Readonly<Record<string, ChannelGuard>> = {
   'must-survive-phrases': mustSurviveGuard,
   'number-preservation': numberPreservationGuard,
   'protected-spans': protectedSpansGuard,
+  'reduction-depth': reductionDepthGuard,
   'reflow-width': reflowWidthGuard,
   'word-reduction': wordReductionGuard,
 };

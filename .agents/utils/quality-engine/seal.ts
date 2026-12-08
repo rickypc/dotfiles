@@ -83,8 +83,3 @@ function formatJsonValue(value: unknown, indent: number, lead: number): string {
 
 /** Matches the repository's Biome JSON format: short arrays stay on one line. */
 export const formatRecord = (record: object): string => `${formatJsonValue(record, 0, 0)}\n`;
-
-export const sealMatches = (record: { readonly selfSha256: string }, sha256: Sha256): boolean => {
-  const { selfSha256, ...fields } = record;
-  return selfSha256 === sha256(sealedFields(fields));
-};

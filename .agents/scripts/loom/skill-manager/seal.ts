@@ -6,11 +6,7 @@ import {
   sealCase,
   sealedLineFor,
 } from '../../../utils/quality-engine/behavior/seal.js';
-import {
-  appendRowText,
-  LedgerError,
-  parseLedgerText,
-} from '../../../utils/quality-engine/ledger.js';
+import { appendRowText, parseLedgerText } from '../../../utils/quality-engine/ledger.js';
 import { sha256Hex } from '../../../utils/quality-engine/seal.js';
 
 export interface SealDeps {
@@ -100,9 +96,9 @@ export const runSeal = async (
   const row = sealedLineFor(line, deps.sha256);
   const existing = (await deps.readText(file)) ?? '';
   const held = parseLedgerText(existing, file, deps.sha256);
-  if (held.some(({ id }) => id === row.id)) {
-    throw new LedgerError(`${file} already holds the row ${row.id}.`);
+  // The same capture sealed twice is the same row, so a rerun leaves the ledger as it was.
+  if (!held.some(({ id }) => id === row.id)) {
+    await deps.appendText(file, appendRowText(existing, row).slice(existing.length));
   }
-  await deps.appendText(file, appendRowText(existing, row).slice(existing.length));
   write(JSON.stringify(row, null, 2));
 };

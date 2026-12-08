@@ -175,7 +175,7 @@ const historyPathsFor = async (
       },
       join,
     ),
-    snapshotRoot: snapshotRootFor(root),
+    snapshotRoot: snapshotRootFor(overrideRoot ?? root),
   };
 };
 

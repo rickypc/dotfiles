@@ -3,8 +3,9 @@ import * as realCrypto from 'node:crypto';
 
 mock.module('node:crypto', () => realCrypto);
 
-const { canonicalize, formatRecord, sealedFields, sealMatches, sealRecord, sha256Hex } =
-  await import('../../../utils/quality-engine/seal.js');
+const { canonicalize, formatRecord, sealedFields, sealRecord, sha256Hex } = await import(
+  '../../../utils/quality-engine/seal.js'
+);
 
 const hashOf = (text: string): string => realCrypto.createHash('sha256').update(text).digest('hex');
 
@@ -24,12 +25,6 @@ test('sealRecord seals the canonical fields and ignores key order', () => {
   expect(left).toEqual(right);
   expect(left.selfSha256).toBe(hashOf(sealedFields({ a: 1, b: { x: 2, y: 1 } })));
   expect(Object.keys(left)).toEqual(['a', 'b', 'selfSha256']);
-});
-
-test('sealMatches accepts a sealed record and rejects a hand edit', () => {
-  const sealed = sealRecord({ a: 1 }, sha256Hex);
-  expect(sealMatches(sealed, sha256Hex)).toBe(true);
-  expect(sealMatches({ ...sealed, a: 2 } as typeof sealed, sha256Hex)).toBe(false);
 });
 
 test('formatRecord keeps short scalar arrays inline and expands the rest', () => {

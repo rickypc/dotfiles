@@ -388,3 +388,52 @@ describe('phase flags', () => {
     expect(Object.keys(written)).toEqual([]);
   });
 });
+
+describe('probe evidence kept verbatim', () => {
+  const DOC = '/agents/skills/demo/references/doc.md';
+  const PROBES = '/agents/evals/skills/demo/comprehension/references-doc.json';
+  const SENTENCE = 'we must delve into the matter in 3 steps';
+  const files = (probes?: string): Readonly<Record<string, string>> => ({
+    ...BASE_FILES,
+    [DOC]: PASSAGE,
+    ...(probes === undefined ? {} : { [PROBES]: probes }),
+  });
+  const probeFile = JSON.stringify({
+    queries: [
+      { evidence: SENTENCE },
+      { evidence: 7 },
+      { evidence: 'a sentence the document no longer has' },
+    ],
+  });
+  const answer = (second: string) =>
+    `A: ${second}\nB: Rewrite one in 3 steps with \`bun test\`.\nC: Rewrite two in 3 steps with \`bun test\`.`;
+
+  test('lists the probe evidence in the child context', async () => {
+    const { prompts } = await runEdit([DOC, '--channel', 'compress'], files(probeFile));
+    expect(prompts[0]?.context).toContain(`- ${SENTENCE}`);
+    expect(prompts[0]?.context).not.toContain('no longer has');
+  });
+
+  test('flags a candidate that drops a probe sentence and accepts a rewrapped one', async () => {
+    const kept = `It is important that we must delve\ninto the matter in 3 steps with \`bun test\`.`;
+    const { envelope } = await runEdit(
+      [DOC, '--channel', 'compress', '--candidates', '/abs/answer.txt'],
+      { ...files(probeFile), '/abs/answer.txt': answer(kept) },
+    );
+    const [first, second] = envelope.data.candidates as { findings: string[] }[];
+    expect(first?.findings.some((text) => text.startsWith('Must-survive'))).toBe(false);
+    expect(second?.findings).toContain(`Must-survive phrase is missing: ${SENTENCE}`);
+  });
+
+  test('adds nothing when the document has no probe file or no queries', async () => {
+    const none = await runEdit([DOC, '--channel', 'compress'], files());
+    const empty = await runEdit([DOC, '--channel', 'compress'], files('{}'));
+    expect(none.prompts[0]?.context).toBe(`document: ${DOC}\nchannel: compress`);
+    expect(empty.prompts[0]?.context).toBe(`document: ${DOC}\nchannel: compress`);
+  });
+
+  test('skips the probe lookup for a matrix channel', async () => {
+    const { prompts } = await runEdit([DOC, '--channel', 'matrix'], files(probeFile));
+    expect(prompts[0]?.context).toBe(`document: ${DOC}\nchannel: matrix`);
+  });
+});

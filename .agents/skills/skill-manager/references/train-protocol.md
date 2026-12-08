@@ -1,10 +1,10 @@
 # In-session training protocol
 
 Skill Manager owns this protocol for evaluation training and objective-reader execution across the
-global and supported project-local `.agents` scopes. This reference owns the training loop that
-`/loom skill train` runs. The invocation grammar stays in the parent Usage section; the scripts own
-every number. The only LLM boundary is the executing agent and the fresh child agents it spawns. No
-provider endpoint, credential, or model identifier is configured, read, or embedded.
+global and supported project-local `.agents` scopes, including the `/loom skill train` loop. The
+parent Usage section keeps the invocation grammar; the scripts own every number. The only LLM
+boundary is the executing agent and the fresh child agents it spawns; no provider endpoint,
+credential, or model identifier is configured, read, or embedded.
 
 ## 1. What is trained and what is measured
 
@@ -13,13 +13,12 @@ provider endpoint, credential, or model identifier is configured, read, or embed
 | Activation | `description`, routing text | `evals/skills/<skill>/trigger-queries.json` | `train measure` gate returns `accepted`        |
 | Contract   | `SKILL.md` body, references | `evals/skills/<skill>/cases.jsonl` matrix   | `train measure --track contract` is `accepted` |
 
-Both tracks share the hard checks, which block any candidate: `validate` frontmatter, candidate and
-challenge matrix receipts, a balanced query set named for the skill, at most 500 lines in
-`SKILL.md`, and a description of at most 1,024 characters.
+Both tracks share these blocking hard checks: `validate` frontmatter, candidate and challenge matrix
+receipts, a balanced query set named for the skill, at most 500 lines in `SKILL.md`, and a
+description of at most 1,024 characters.
 
-Activation is the only metric an LLM must produce, so it is the only one trained by sampling. The
-contract track stays deterministic: add a failing case first, then repair, and keep every earlier
-case.
+Activation is the only metric an LLM must produce, so only it is trained by sampling. The contract
+track stays deterministic: add a failing case first, then repair, keeping every earlier case.
 
 ## 2. Metric definitions
 
@@ -46,21 +45,10 @@ be weakened to pass.
 
 ## 3. Why this design
 
-The loop adapts the shared core of open-source prompt optimizers, minus provider calls:
-
-- Held-out selection (DSPy MIPROv2 and GEPA, the skill-creator description loop): edits are guided
-  by the train split; the keep decision never uses train alone.
-- Reflection on failing traces (GEPA, TextGrad, OPRO): the agent reads train failures, names the
-  generalizable cause, and proposes one edit. One edit per attempt keeps attribution clear.
+- Held-out selection (DSPy MIPROv2): train guides edits but never decides the keep alone.
 - Unanimity over repeated runs (five per routing query, three per probe): answers are noisy, so a
   query counts as passed only when every run agrees. A noisy query is flagged `unstable` and fixed
   rather than averaged away, so the never-worse guard rests on stable queries only.
-- Assertion-graded evals (promptfoo, Inspect): the contract track uses typed deterministic
-  assertions rather than a model judge.
-- A ledger with snapshots replaces trust: every attempt's source is stored, so rollback is a copy.
-
-Microsoft SkillOpt was rejected because it depends on a provider boundary this runtime does not
-have.
 
 ## 4. Blind measurement
 
@@ -75,13 +63,13 @@ Read no other file and run no command. Write one JSON object per line to <answer
 `query_id`, `run`, and `skill_name`. Reply `done`.
 ```
 
-Concatenate the answer files into one `.jsonl` and pass it to `train measure`. The measurement
-rejects unknown skill names, duplicates, and missing runs, so a fabricated or partial answer set
-cannot be scored. When one catalog serves several skills, merge their bundles: give every prompt an
-opaque id (`q0001`), keep the id map where children cannot read it, shuffle prompts within a run so
-skill grouping is hidden, chunk to about ninety prompts per child, and split the answers back per
-skill before measuring. Answers for unchanged queries under an unchanged catalog may be reused when
-a query set is extended; any description change invalidates them.
+Concatenate the answer files into one `.jsonl` and pass it to `train measure`. It rejects unknown
+skill names, duplicates, and missing runs, so a fabricated or partial answer set cannot be scored.
+For several skills sharing one catalog, merge their bundles: give every prompt an opaque id
+(`q0001`), keep the id map where children cannot read it, shuffle prompts within a run so skill
+grouping is hidden, chunk to about ninety prompts per child, and split the answers back per skill
+before measuring. Answers for unchanged queries under an unchanged catalog may be reused when a
+query set is extended; any description change invalidates them.
 
 The edit loop sees `trainQueries` detail and only the validation counts. Do not look up validation
 query text; it exists to catch overfitting, not to guide edits.
@@ -89,26 +77,19 @@ query text; it exists to catch overfitting, not to guide edits.
 ## 5. Loop for one skill
 
 1. Confirm `validate` passes and the frozen query set has at least six queries per split with real
-   near-misses (neighbor skills, same verb different owner).
+   near-misses.
 2. Record one baseline with `train bundle`, blind answers, and `train measure --measure-only`. Keep
-   its source snapshot and matrix fingerprint fixed throughout this candidate search.
+   its source snapshot and matrix fingerprint fixed.
 3. Make at most three candidate attempts total, numbered 1 through 3. A blocked measurement counts
    as an attempt. Before each edit, restore the snapshot named by the latest `train select` winner;
-   when there is no winner, restore the baseline. When a candidate is rejected for a
-   source-edit-eligible reason, run `train suggest` on the saved misses before the next attempt. The
-   reader authors the exact text it would write in each miss's `Rewrite` field. Adopt each Rewrite
-   text as the base of the next bounded edit. The unchanged gate keeps final say. Make one bounded
-   edit and use train failures only to diagnose it. Never inspect validation query text.
+   when there is no winner, restore the baseline. After a source-edit-eligible rejection, run
+   `train suggest` on the saved misses and adopt each `Rewrite` field text as the base of the next
+   bounded edit. Use train failures only to diagnose. Never inspect validation query text.
 4. Bundle each candidate, collect blind answers, then run `train measure --attempt <n>`. A candidate
-   is accepted only when the gate says `accepted`. Any failed hard check or hard assertion rejects
-   the candidate even when other scores or axes pass. Keep the assertion and frozen matrix intact;
-   repair the source under those constraints or reject the candidate. Never waive, reinterpret,
-   remove, or bypass a failing assertion or guardrail.
-5. Run `train select` after each measurement. It chooses among accepted snapshots by validation
-   score, then train score, then earliest attempt. An accepted attempt is eligible for selection,
-   not automatically the winner. If train failures remain and fewer than three attempts were
-   measured, revise from train failures and try again. Do not repeat a change listed in
-   `doNotRetry`.
+   is accepted only when the gate says `accepted`. A failed hard check or hard assertion rejects it.
+   Never waive, reinterpret, remove, or bypass a failing assertion or guardrail.
+5. Run `train select` after each measurement. It picks among accepted snapshots by validation score,
+   then train score, then earliest attempt. Do not repeat a change listed in `doNotRetry`.
 6. When no train failures remain or the three-attempt limit is reached, select once more. If there
    is a winner, copy that exact snapshot and record `train measure --status applied`, then record
    the suite's `--status post-change`. If there is no winner, restore the baseline snapshot and
@@ -119,31 +100,24 @@ query text; it exists to catch overfitting, not to guide edits.
 
 ## 6. Suite runs and noise
 
-A description change can steal triggers from neighbors, so a single-skill pass is not enough:
-
 1. Baseline every skill against the unchanged catalog before editing any description.
-2. Train skills one at a time; the bundle substitutes the on-disk candidate description into the
-   catalog, so neighbors are measured against current text.
+2. Train skills one at a time, measuring neighbors against the on-disk candidate text.
 3. After the last edit, remeasure every skill with `--status post-change` against the final catalog.
 4. A `blocked` post-change skill lost a query that every run used to pass, so treat it as a real
    regression; never remeasure just to get a pass. Repair it by editing the blocked skill's
    description from its train failure and remeasuring with `--status post-change` (the hold gate).
-   Keep the rejected candidate as the working source and make a diagnosis-based next edit; a
-   rejected measurement alone is not a reason to restore the baseline. Never inspect held-out query
-   text or tune an edit to a hidden probe. Do not record `rollback` solely because a run rejected.
+   Never inspect held-out query text or tune an edit to a hidden probe. Do not record `rollback`
+   solely because a run rejected.
 5. After the final description edit anywhere, including a repair, repeat step 3 for every skill in
-   the suite against the final catalog. A suite run performed before the latest repair is not final.
-   If that suite run leads to another repair, repeat the suite after that edit as well.
+   the suite against the final catalog.
 
-Expect saturation. With a small, well-separated catalog most skills pass every query at baseline;
-write near-miss queries from the neighbor pairs that actually collide (instruction files versus
-Markdown compression, test repair versus browser tests, planning versus execution) and keep the
-labels unambiguous under the ownership rules in the runtime policy. A mislabeled query trains the
-wrong boundary; if the label is wrong, extend the set rather than editing the query.
+Write near-miss queries from colliding neighbor pairs, with labels unambiguous under the runtime
+policy's ownership rules. A mislabeled query trains the wrong boundary; if the label is wrong,
+extend the set rather than editing the query.
 
 ## 7. Resuming
 
-`train select` is the status command. It reports the ledger generation, every attempt's decision,
+`train select` is the status command, reporting the ledger generation, each attempt's decision,
 `liveState`, and `nextAction`. `measured` means the live file equals a recorded non-baseline entry
 (`liveEntry` names it), such as a repaired description held by `post-change`. `unrecorded` means the
 live file matches no ledger entry: measure it as an attempt or restore the baseline snapshot. Do not
@@ -151,130 +125,111 @@ re-baseline to hide a loss.
 
 ## 8. Documents and the objective reader
 
-Each document has a comprehension set. Where the set lives depends on the document:
+Comprehension sets live at:
 
 - A Markdown file in a global skill package:
-  `<agents-root>/evals/skills/<skill>/comprehension/<source-key>.json`.
-- A Markdown file in a supported project-local skill package:
-  `<project-agents-root>/skills/<skill>/evals/comprehension/<source-key>.json`.
+  `<agents-root>/evals/skills/<skill>/comprehension/<source-key>.json`; in a supported project-local
+  skill package: `<project-agents-root>/skills/<skill>/evals/comprehension/<source-key>.json`.
 - An `AGENTS*`, `CLAUDE*`, or `GEMINI*` root instruction file in the global agents scope:
   `<agents-root>/evals/comprehension/<name>.json`, where `<name>` is the file name without `.md`.
   For example, `CLAUDE.md` uses `CLAUDE.json` in the `comprehension` directory.
 - A project-root instruction file, including `AGENTS.override.md`:
-  `<project-agents-root>/evals/comprehension/<name>.json`, where `<name>` is the file name without
-  `.md`. Its `target` is relative to the set file; for example, use `../../../AGENTS.override.md`.
-  Its `skill_name` is `instructions--<name lowercased>`.
+  `<project-agents-root>/evals/comprehension/<name>.json`, with `<name>` as above without `.md`. Its
+  `target` is relative to the set file, for example `../../../AGENTS.override.md`. Its `skill_name`
+  is `instructions--<name lowercased>`.
 
-The set holds lettered multiple-choice probes about the rules of one document.
-`train bundle <set.json>` prints the live document and the blind questions; the child answers each
-question with one option letter in an `answer` field.
+`train bundle <set.json>` prints the live document and the blind questions from the set's lettered
+multiple-choice probes; the child answers each question with one option letter in an `answer` field.
 
 Read [objective-reader.md](objective-reader.md) when running or debugging the objective reader.
 
-- The gate makes this deterministic. `bun <agents-root>/scripts/loom/index.ts record` measures each
-  changed instruction document and writes receipts only for a never-worse result. Root instruction
-  receipts stay at `evals/receipts/<document>.json`; global skill-document receipts are at
-  `evals/skills/<skill>/receipts/<source-key>.json`; and aggregate description routing is at
+- `bun <agents-root>/scripts/loom/index.ts record` measures each changed instruction document and
+  writes receipts only for a never-worse result: root instruction receipts at
+  `evals/receipts/<document>.json`, global skill-document receipts at
+  `evals/skills/<skill>/receipts/<source-key>.json`, and aggregate description routing at
   `evals/skills/_catalog/receipts/activation.json`. `... scripts/loom/index.ts verify` runs in the
   final gate with no GPU: it fails when a document or its comprehension set changed after its
-  receipt, when a receipt was edited, or when a recorded result is worse than its baseline. The
-  instruction engine is the single measurement surface over that corpus:
+  receipt, a receipt was edited, or a recorded result is worse than its baseline.
   `bun <agents-root>/scripts/loom/index.ts measure <document-path>` writes the static measurement
   and the ledger row, `gate <document-path>` records the never-worse receipt, and `verify` walks
-  every document the engine measured. Its `pin templates` verb runs in the final gate and fails when
-  a channel template drifted from its manifest. Only `measure` and `pin` are landed today; `gate`
-  and `verify` still run through `bun scripts/loom/index.ts` until the reader runtime is absorbed.
+  every document measured. Its `pin templates` verb runs in the final gate and fails when a channel
+  template drifted from its manifest. Only `measure` and `pin` are landed today; `gate` and `verify`
+  still run through `bun scripts/loom/index.ts` until the reader runtime is absorbed.
 - A receipt records the document hash, the set hash, and the reader (model revision, runtime hash,
-  prompt version). Greedy decoding makes the same inputs give the same answers, so a receipt is
-  reproducible. When the reader changes, every receipt needs `record --rebaseline <reason>`.
+  prompt version). When the reader changes, every receipt needs `record --rebaseline <reason>`.
 - A project-local skill is gated with `--agents-root <project>/.agents`, as in
   `scripts/loom/index.ts record --agents-root <project>/.agents skills/<name>/SKILL.md`. Its sets
-  and receipts live under that root. The global scripts still run from the package. Use the same
-  flag with `verify`. Skill descriptions are not gated for a project root.
-- Skill descriptions are gated as one unit, because the router reads every description.
-  `record descriptions` has the reader route every query from each
+  and receipts live under that root. Use the same flag with `verify`. Skill descriptions are not
+  gated for a project root.
+- `record descriptions` has the reader route every query from each
   `evals/skills/<skill>/trigger-queries.json` through the full catalog and stores one receipt at
   `evals/skills/_catalog/receipts/activation.json`. One edit moves other skills' probes, so routing
-  compares score totals instead of single probes: the train total and the held-out validation total
-  must not fall, and a catalog that still has failing queries must gain. The reader accepts a skill
-  name in any case and with `-`, `_`, or a space between words, so `review_changes` counts as
-  review-changes. The retry loop below applies: read the DIAGNOSIS, rewrite the descriptions it
-  names, record again.
-- Run `record` where a GPU adapter exists. When the executing agent has an approved host command
-  route, use it and continue the retry loop without a user handoff. When the sandbox has no adapter
-  and no approved host route is available, finish the edit and local checks, then give the user the
-  exact command and working directory and wait for its output. After a rejection, use the permitted
-  diagnosis and train evidence to make the next source edit, then give the exact command for the
-  next run. Do not ask whether to continue, and do not restore the baseline solely because a run
-  rejected.
-- Separate retry loop for an `scripts/loom/index.ts record` rejection or a document that still has
-  failing objective-reader probes. This is not the three-attempt `train measure` candidate loop in
-  §5. The agent owns each diagnosis, edit, and retry; whether it runs the gate itself or hands the
-  exact gate command to the user depends on GPU access:
+  compares score totals: the train total and the held-out validation total must not fall, and a
+  catalog that still has failing queries must gain. The reader accepts a skill name in any case and
+  with `-`, `_`, or a space between words, so `review_changes` counts as review-changes.
+- Run `record` where a GPU adapter exists. With an approved host command route, use it and continue
+  the retry loop without a user handoff. When the sandbox has no adapter and no approved host route
+  is available, finish the edit and local checks, then give the user the exact command and working
+  directory and wait for its output.
+- Retry loop for an `scripts/loom/index.ts record` rejection or a document with failing
+  objective-reader probes, distinct from the three-attempt `train measure` loop in §5, run by the
+  agent or handed to the user as the exact command, depending on GPU access:
   1. Read the DIAGNOSIS block: each failing probe, its source rule, and the objective reader's own
      view.
-  2. Treat the reader's suggested wording as the first candidate. A small model is the audience, so
-     what confuses it is the signal; but it can misquote the source or invent text, so check each
-     suggestion against the source rule and keep only what is faithful. Then infer the cause. Common
-     causes: the rule sits in a long paragraph; a nearby sentence copies the wording of a wrong
-     option; an unrelated edit moved a probe that passed, so restore the nearby text; the reader
-     finds the rule but picks the wrong letter, so restate the rule in the shape of the question
-     near the end of the document.
+  2. Treat the reader's suggested wording as the first candidate, keeping only what is faithful.
+     Then infer the cause: the rule sits in a long paragraph; a nearby sentence copies a wrong
+     option's wording; an unrelated edit moved a passing probe, so restore the nearby text; the
+     reader picks the wrong letter, so restate the rule in the shape of the question near the end of
+     the document.
   3. Rewrite the source passage as short, direct sentences and run `record` again. Record every
      changed document in one batch.
   4. After 5 rewrites without a new pass, run
      `record --allow-equal "<reason naming the remaining probes>"`. The never-worse rule still
      holds. Report the remaining probes in the closeout.
 - `--allow-equal <reason>` belongs only to the instruction-gate receipt loop. It can record a
-  never-worse equal result while probes remain failing, but it does not make those probes pass. It
-  never turns a blocked `train measure` candidate into an accepted candidate or overrides a failed
-  hard assertion.
+  never-worse equal result while probes remain failing. It never turns a blocked `train measure`
+  candidate into an accepted candidate or overrides a failed hard assertion.
 - Audit every probe label first with a strong reader. A probe the strong reader answers differently
   is wrong or ambiguous: fix it before the first baseline, or retire it afterwards.
 - Write fixes for failing probes as short sentences, one rule per sentence, with numbered lists for
   order and an example for any rule that mixes two conditions.
 - A document is clear when the objective reader answers every probe correctly on every run.
 - **Prose adaptation:** For a governed instruction edit, use verified train misses to draft up to
-  three small, atom-anchored text candidates. Hold the baseline, reader, and probe set fixed while
-  the reader scores comprehension; check labels against the source and actions with deterministic
-  gates. Compare the candidates' train and validation results as separate vectors. Keep every hard
-  gate and select none if no candidate dominates. `check` is provisional: commit the chosen
-  snapshot, then require a fresh never-worse receipt and the required map, structure, link, and
-  behavior checks. This is a single librarian batch, separate from §5's sequential `train measure`
-  attempts; the model weights do not change.
+  three small, atom-anchored text candidates, holding the baseline, reader, and probe set fixed.
+  Compare train and validation results as separate vectors, keep every hard gate, and select none if
+  no candidate dominates. `check` is provisional: commit the chosen snapshot, then require a fresh
+  never-worse receipt and the map, structure, link, and behavior checks. This is one librarian
+  batch, separate from §5's sequential `train measure` attempts.
 
 ## 9. Edit cap and rejected-edit buffer
 
-Each attempt is one bounded edit. The script measures it against the baseline snapshot, not git.
+Each attempt is one bounded edit, measured against the baseline snapshot, not git.
 
 - An attempt changes the description or the body, never both.
 - The description edit changes at most 25 percent of the baseline description characters. Override
   it with `--max-description-change <percent>`.
 - The body edit changes at most 40 lines. Override it with `--max-body-lines <n>`.
-- An attempt over a cap fails before any ledger or snapshot write. Shrink the edit and measure
+- An attempt over a cap fails before any ledger or snapshot write; shrink the edit and measure
   again.
-- A `blocked` attempt stores a `rejected` record on its ledger entry: the reason, the regressed ids,
-  the gained ids, and a change summary.
-- `train select` lists those records as `doNotRetry` for the current generation. Read it before the
-  next edit and do not repeat a listed change.
+- A `blocked` attempt stores a `rejected` record on its ledger entry (reason, regressed ids, gained
+  ids, change summary) that `train select` lists as `doNotRetry` for the current generation; read it
+  before the next edit and do not repeat a listed change.
 - A ledger entry without a `rejected` field still loads.
 
 ## 10. Contract track
 
 - `train measure <skill-path> --track contract` takes no responses file. It checks `SKILL.md`
-  against `<agents-root>/evals/skills/<skill>/cases.jsonl` deterministically, so no child agent
-  runs.
+  against `<agents-root>/evals/skills/<skill>/cases.jsonl` deterministically.
 - Each assertion is one record with the id `<case-id>:<kind>:<index>`. Candidate cases score the
-  train split. Challenge cases score the validation split. One run is one pass or one failure.
-- The ledger is `<skill>-contract.json` under the ledger root, separate from the activation ledger.
-- The gate, snapshot, edit cap, and rejected-edit buffer are those of the activation track.
+  train split; challenge cases score the validation split. One run is one pass or one failure.
+- The ledger is `<skill>-contract.json` under the ledger root. The gate, snapshot, edit cap, and
+  rejected-edit buffer match the activation track.
 - The only hard check is the structural `validate` check, so a failing assertion is a measured
   failure and not a hard failure.
 - The report lists candidate failures in detail and challenge results as counts only. Do not look up
   challenge assertion text.
 - `train select <skill-path> --track contract` reports the winner, the live state, and `doNotRetry`.
-- Record one baseline per frozen matrix with `--measure-only`. Append cases only, then run
-  `ratchet`.
+- Record one baseline per frozen matrix with `--measure-only`. Append cases only, then `ratchet`.
 
 ## 11. Retiring queries
 

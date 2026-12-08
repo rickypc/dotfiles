@@ -9,7 +9,6 @@ export const usage = (): string =>
     '  bun <agents-root>/scripts/loom/index.ts skill check <absolute-agents-root> <batch-id> [--allow-swap <reason>]',
     '  bun <agents-root>/scripts/loom/index.ts skill commit <absolute-agents-root> <batch-id>',
     '  bun <agents-root>/scripts/loom/index.ts skill seal <absolute-agents-root> <owner-id> <case-id> <absolute-capture-json> <document-sha256>',
-    '  bun <agents-root>/scripts/loom/index.ts skill ledger-migrate [--snapshots-from <absolute-snapshot-root>] [--write]',
     '  bun <agents-root>/scripts/loom/index.ts skill init <absolute-skill-path> <description>',
     '  bun <agents-root>/scripts/loom/index.ts skill validate <absolute-skill-path>',
     '  bun <agents-root>/scripts/loom/index.ts skill review <absolute-skill-or-static-root-path> [absolute-additional-static-root-path]',

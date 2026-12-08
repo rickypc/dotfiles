@@ -101,9 +101,6 @@ const duplicatePair = (
   return undefined;
 };
 
-export const renderCandidatePrompt = (prompt: CandidatePrompt): string =>
-  [prompt.spec.trimEnd(), '', '## Passage to rewrite', '', prompt.passage.trimEnd()].join('\n');
-
 const unparseable = (problem: string, expectedInput: string, nextAction: string) => ({
   expectedInput,
   nextAction,

@@ -42,8 +42,6 @@ export interface BehaviorRunAggregateReceipt {
   readonly split: BehaviorRunSplit;
 }
 
-export type BehaviorRunAgreement = 'agreed' | 'disputed';
-
 export interface BehaviorRunAssertion {
   readonly expected: string;
   readonly id: string;

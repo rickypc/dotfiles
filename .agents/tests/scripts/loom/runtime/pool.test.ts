@@ -7,7 +7,6 @@ import type {
 } from '../../../../scripts/loom/runtime/index.js';
 import { EXIT_CODES, kvCapacityFor } from '../../../../scripts/loom/runtime/index.js';
 import {
-  disposeAllReaderSlots,
   type LoadedReader,
   retainReader,
   withReaderSession,
@@ -48,11 +47,6 @@ const loaderFor = (models: ModelHandle[]) => {
 };
 
 describe('objective reader instance pool', () => {
-  test('pool resets between tests', async () => {
-    await disposeAllReaderSlots();
-    expect(true).toBe(true);
-  });
-
   test('first acquire loads once, release disposes at zero refs', async () => {
     const model = modelOf();
     const load = loaderFor([model]);
@@ -91,7 +85,6 @@ describe('objective reader instance pool', () => {
       return loaded;
     });
     const deps = depsOf();
-    await disposeAllReaderSlots();
     await withReaderSession(deps, load, bundleOf(), async () => 1);
     await withReaderSession(deps, load, bundleOf(20000), async () => 2);
     expect(load).toHaveBeenCalledTimes(2);
@@ -100,7 +93,6 @@ describe('objective reader instance pool', () => {
   });
 
   test('a document longer than the capacity refuses with tooLong and disposes the loaded instance', async () => {
-    await disposeAllReaderSlots();
     const model = modelOf(90000);
     const load = loaderFor([model]);
     const deps = depsOf();
@@ -116,7 +108,6 @@ describe('objective reader instance pool', () => {
     const model = modelOf();
     const load = loaderFor([model]);
     const deps = depsOf();
-    await disposeAllReaderSlots();
     const release = await retainReader(deps, load, bundleOf());
     const failure = withReaderSession(deps, load, bundleOf(), async () => {
       throw new Error('session exploded');
@@ -154,7 +145,6 @@ describe('objective reader instance pool', () => {
 
 describe('objective reader instance pool shutdown', () => {
   test('an explicit capacity makes differently sized documents share one instance', async () => {
-    await disposeAllReaderSlots();
     const model = modelOf();
     const load = mock(
       async (_deps: ReaderDependencies, _bundle: ReaderBundle, capacity: number) =>
@@ -168,17 +158,6 @@ describe('objective reader instance pool shutdown', () => {
     expect(load).toHaveBeenCalledTimes(1);
     expect(load.mock.calls[0]?.[2]).toBe(capacity);
     expect(model.dispose).toHaveBeenCalledTimes(0);
-    await release();
-    expect(model.dispose).toHaveBeenCalledTimes(1);
-  });
-
-  test('shutdown disposes every live slot and clears the pool', async () => {
-    const model = modelOf();
-    const load = loaderFor([model]);
-    const deps = depsOf();
-    const release = await retainReader(deps, load, bundleOf());
-    await disposeAllReaderSlots();
-    expect(model.dispose).toHaveBeenCalledTimes(1);
     await release();
     expect(model.dispose).toHaveBeenCalledTimes(1);
   });

@@ -5,7 +5,6 @@ import {
   candidatePromptFor,
   candidateResponseContract,
   parseCandidateSet,
-  renderCandidatePrompt,
 } from '../../../../utils/quality-engine/channels/candidates.js';
 
 const THREE = 'A: first\nB: second\nC: third';
@@ -14,20 +13,6 @@ describe('candidatePromptFor', () => {
   test('carries the channel, the passage, and the template spec verbatim', () => {
     const prompt = candidatePromptFor('deslop', 'the passage', 'the spec text');
     expect(prompt).toEqual({ channel: 'deslop', passage: 'the passage', spec: 'the spec text' });
-  });
-});
-
-describe('renderCandidatePrompt', () => {
-  test('joins the spec and the passage under a passage heading', () => {
-    const text = renderCandidatePrompt(
-      candidatePromptFor('deslop', 'the passage', '# Deslop\n\nA: x\n'),
-    );
-    expect(text).toBe('# Deslop\n\nA: x\n\n## Passage to rewrite\n\nthe passage');
-  });
-
-  test('trims the spec and the passage edges', () => {
-    const text = renderCandidatePrompt(candidatePromptFor('deslop', '  p  ', '  s  \n'));
-    expect(text).toBe('  s\n\n## Passage to rewrite\n\n  p');
   });
 });
 

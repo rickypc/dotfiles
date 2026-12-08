@@ -1039,6 +1039,10 @@
     {
       "caseId": "atom:r-9c3878c33e",
       "reason": "The Usage invocation block now names the collapsed grammar (skill <sub>, reader <sub>, record --dry-run --candidates), so the block text and hash changed; the rebuilt map holds the current block."
+    },
+    {
+      "caseId": "atom:r-60982e139d",
+      "reason": "The compress edit of train-protocol section 4 reworded this sentence, so its text and hash changed; the rebuilt map holds the reworded sentence as atom r-29ed1a0ece."
     }
   ],
   "schemaVersion": 1

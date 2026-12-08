@@ -45,15 +45,6 @@ const capacityError = (needed: number, capacity: number): ReaderError =>
     EXIT_CODES.tooLong,
   );
 
-// Shutdown path: dispose every pooled instance regardless of refcount.
-export const disposeAllReaderSlots = async (): Promise<void> => {
-  const slots = [...readerPool.values()];
-  readerPool.clear();
-  for (const slot of slots) {
-    await slot.model.dispose?.();
-  }
-};
-
 const loadPoolSlot = async (
   deps: ReaderDependencies,
   load: ReaderLoader,

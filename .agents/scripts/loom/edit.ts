@@ -147,12 +147,13 @@ const guardRowsFor = (
   candidates: readonly ParsedCandidate[],
   evidence: string | undefined,
   picked: unknown,
+  mustSurvivePhrases: readonly string[],
 ): readonly CandidateRow[] =>
   candidates.map((candidate) => {
     const source = channel === 'matrix' ? evidence : passage;
     const run = runChannelGuards(channel, candidate.text, {
       modalLosses: modalLossesOf(passage, candidate.text),
-      mustSurvivePhrases: [],
+      mustSurvivePhrases,
       numbers: lostNumbersOf(passage, candidate.text),
       protectedSpans: backtickedSpansOf(passage),
       ...(source === undefined ? {} : { source }),
@@ -180,10 +181,55 @@ const isPreparedData = (data: unknown): data is PreparedData =>
   && typeof (data as { answerPath?: unknown }).answerPath === 'string'
   && typeof (data as { childPrompt?: unknown }).childPrompt === 'string';
 
+/**
+ * The sentences the document's comprehension probes quote as evidence. The gate needs each one to
+ * appear exactly once, so a rewrite must keep them verbatim.
+ */
+const probeEvidenceFor = async (
+  { fileSystem }: EditDependencies,
+  run: EditRun,
+): Promise<readonly string[]> => {
+  const match = /(?:^|\/)skills\/([\w-]+)\/(.+)\.md$/u.exec(
+    nodePath.relative(run.agentsRoot, run.target),
+  );
+  if (match === null || run.channel === 'matrix') {
+    return [];
+  }
+  const probes = nodePath.join(
+    run.agentsRoot,
+    'evals',
+    'skills',
+    match[1] ?? '',
+    'comprehension',
+    `${(match[2] ?? '').replaceAll('/', '-')}.json`,
+  );
+  if (!(await fileSystem.exists(probes))) {
+    return [];
+  }
+  const parsed: { queries?: readonly { evidence?: unknown }[] } = JSON.parse(
+    await fileSystem.readFile(probes, 'utf8'),
+  );
+  const squashed = run.passage.replace(/\s+/gu, ' ');
+  return (parsed.queries ?? []).flatMap(({ evidence }) =>
+    typeof evidence === 'string' && squashed.includes(evidence.replace(/\s+/gu, ' '))
+      ? [evidence]
+      : [],
+  );
+};
+
 /** Phase one: write the child bundle and hand back the prompt the agent passes to the child. */
 const prepareRun = async (dependencies: EditDependencies, run: EditRun): Promise<PreparedData> => {
+  const evidence = await probeEvidenceFor(dependencies, run);
+  const prompt = boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target);
   const bundle = await dependencies.bundleFor(
-    boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target),
+    evidence.length === 0
+      ? prompt
+      : {
+          ...prompt,
+          context: `${prompt.context}\nKeep these sentences verbatim, each exactly once:\n${evidence
+            .map((sentence) => `- ${sentence}`)
+            .join('\n')}`,
+        },
   );
   return {
     answerPath: bundle.answerPath,
@@ -245,7 +291,14 @@ const judgeRun = async (
       ? await dependencies.fileSystem.readFile(evidencePath, 'utf8')
       : undefined;
   const picked = input.values.pick;
-  const rows = guardRowsFor(channel, passage, candidates, evidence, picked);
+  const rows = guardRowsFor(
+    channel,
+    passage,
+    candidates,
+    evidence,
+    picked,
+    await probeEvidenceFor(dependencies, run),
+  );
   if (picked !== undefined && !rows.some((row) => row.selected)) {
     throw new UsageError(`--pick ${String(picked)} is not one of ${CANDIDATE_LABELS.join(', ')}.`);
   }

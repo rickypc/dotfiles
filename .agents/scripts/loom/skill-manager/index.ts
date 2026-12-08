@@ -1,4 +1,3 @@
-import { agentsRootOf } from '../../../utils/agents-root.js';
 import type { CommandDeclaration } from '../../../utils/cli/declaration.js';
 import { runMain } from '../../../utils/cli/index.js';
 import { type FileSystem, nodeFileSystem, readText } from '../../../utils/filesystem.js';
@@ -19,7 +18,6 @@ import { buildCommand, type SkillManagerOverrides } from './command.js';
 import { runSkillManagerEvaluation, runSkillManagerRatchet } from './evaluation.js';
 import { defaultLibrarianDeps, runLibrarian } from './librarian.js';
 import { runBalance, runRegister } from './maintain.js';
-import { runLedgerMigrate } from './migrate.js';
 import { defaultSealDeps, runSeal } from './seal.js';
 import { runTrain } from './train.js';
 import { usage } from './usage.js';
@@ -204,8 +202,6 @@ const ROUTES: Readonly<Record<string, Route>> = {
   commit: librarian,
   evaluate: (args, read, write) => runSkillManagerEvaluation(args, read, write, usage),
   init: (args, _read, write, fileSystem) => runInit(args, write, fileSystem),
-  'ledger-migrate': (args, _read, write, fileSystem) =>
-    runLedgerMigrate(args, write, fileSystem, agentsRootOf(import.meta.dir), usage),
   propose: librarian,
   ratchet: (args, read, write) => runSkillManagerRatchet(args, read, write, usage),
   register: (args, _read, write, fileSystem) => runRegister(args, write, fileSystem, usage),

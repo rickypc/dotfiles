@@ -2,8 +2,8 @@
   "channels": {
     "compress": {
       "path": "templates/loom/compress.md",
-      "sha256": "e8fc2bdbac6f537310ed813f7bb81c7cdfd200a19bae3913232cdf1f5d02ad39",
-      "specVersion": "v4"
+      "sha256": "71454c8867ea282d438afaab1d657f5b7c368dfac24dbde327df7b7afcdfd2d0",
+      "specVersion": "v5"
     },
     "deslop": {
       "path": "templates/loom/deslop.md",

@@ -14,13 +14,6 @@ export interface AxisRubricRule {
   readonly pass: string;
 }
 
-export interface BehaviorAxisResult {
-  readonly agreement: 'agreed' | 'disputed';
-  readonly axis: BehaviorRubricAxis;
-  readonly evidence: string;
-  readonly status: 'fail' | 'pass';
-}
-
 export interface BehaviorEvaluationCase {
   readonly expectedOutcomes: readonly string[];
   readonly failureMode: string;
@@ -58,22 +51,9 @@ export type BehaviorHardAssertionKind =
 
 export type BehaviorRubricAxis = (typeof behaviorRubricAxes)[number];
 
-export interface BehaviorScore {
-  readonly axisResults: readonly BehaviorAxisResult[];
-  readonly caseId: string;
-  readonly hardAssertions: readonly HardAssertionResult[];
-  readonly matrixFingerprint: string;
-  readonly sourceFingerprint: string;
-}
-
-export interface BehaviorScoreBinding {
-  readonly matrixFingerprint: string;
-  readonly sourceFingerprint: string;
-}
-
 export type BehaviorSplit = 'train' | 'validation' | 'challenge';
 
-export interface ContractEvaluationCase extends LegacyContractCase {
+export interface ContractEvaluationCase extends MatrixCase {
   readonly kind: 'contract';
 }
 
@@ -102,10 +82,6 @@ export interface HardAssertionResult {
   readonly evidence: string;
   readonly status: 'failed' | 'passed';
 }
-
-// A contract case is the matrix case; its types live in matrix.ts and are re-exported under the
-// names this module's importers already use.
-export type LegacyContractCase = MatrixCase;
 
 export type MatrixAssertionKind = AssertionKind;
 
@@ -204,7 +180,6 @@ const caseFieldsFor = (value: unknown): EvaluationRubric['requiredCaseFields'] =
 
 const behaviorSplits = new Set<BehaviorSplit>(['challenge', 'train', 'validation']);
 const visibilities = new Set<CaseVisibility>(['candidate', 'challenge']);
-const axisNames = new Set<string>(behaviorRubricAxes);
 
 /** Which captured evidence a hard assertion kind reads; the one place that decides it. */
 export const evidenceNameOf = (kind: string): EvidenceName =>
@@ -226,17 +201,6 @@ export const evaluateHardAssertions = (
     };
   });
 
-const hardAssertionResultsMatch = (
-  claimed: ReadonlyMap<string, HardAssertionResult>,
-  computed: ReadonlyMap<string, HardAssertionResult>,
-): boolean =>
-  [...claimed].every(([id, result]) => {
-    const expected = computed.get(id);
-    return Boolean(
-      expected && result.status === expected.status && result.evidence === expected.evidence,
-    );
-  });
-
 const isBlank = (value: string): boolean => value.trim().length === 0;
 
 const isSupportedRubricPolicy = (value: Record<string, unknown>): boolean =>
@@ -246,143 +210,8 @@ const isSupportedRubricPolicy = (value: Record<string, unknown>): boolean =>
   && value.graderDisagreement === 'block'
   && value.minimumPassRate === 1;
 
-export const legacyContractRecordFor = (
-  evaluationCase: ContractEvaluationCase,
-): LegacyContractCase => ({
-  assertions: evaluationCase.assertions.map(({ expected, kind }) => ({ expected, kind })),
-  failureMode: evaluationCase.failureMode,
-  id: evaluationCase.id,
-  independentVerifier: evaluationCase.independentVerifier,
-  repairBoundary: evaluationCase.repairBoundary,
-  scenario: evaluationCase.scenario,
-  visibility: evaluationCase.visibility,
-});
-
-const malformedBehaviorScore = (detail: string): never => {
-  throw new Error(`Behavior score is malformed: ${detail}`);
-};
-
-const nonblankFingerprint = (value: unknown): value is string =>
-  typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value);
-
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
-
-const axisResultFor = (value: unknown): BehaviorAxisResult => {
-  if (!record(value)) {
-    return malformedBehaviorScore('rubric axis result is not an object');
-  }
-  if (!hasExactKeys(value, ['agreement', 'axis', 'evidence', 'status'])) {
-    return malformedBehaviorScore('rubric axis result has missing or unsupported fields');
-  }
-  if (typeof value.axis !== 'string' || !axisNames.has(value.axis)) {
-    return malformedBehaviorScore('rubric axis result is outside the fixed registry');
-  }
-  if (typeof value.evidence !== 'string' || isBlank(value.evidence)) {
-    return malformedBehaviorScore('rubric axis result has no observable evidence');
-  }
-  if (value.status !== 'pass' && value.status !== 'fail') {
-    return malformedBehaviorScore('rubric axis result has an invalid pass/fail status');
-  }
-  if (value.agreement !== 'agreed' && value.agreement !== 'disputed') {
-    return malformedBehaviorScore('rubric axis result has an invalid agreement status');
-  }
-  return value as unknown as BehaviorAxisResult;
-};
-
-const axisResultsFor = (value: unknown): Map<BehaviorRubricAxis, BehaviorAxisResult> => {
-  if (!Array.isArray(value) || value.length !== behaviorRubricAxes.length) {
-    return malformedBehaviorScore('the four rubric axes are incomplete');
-  }
-  const results = new Map<BehaviorRubricAxis, BehaviorAxisResult>();
-  for (const item of value) {
-    const result = axisResultFor(item);
-    if (results.has(result.axis)) {
-      return malformedBehaviorScore('rubric axis result is duplicated');
-    }
-    results.set(result.axis, result);
-  }
-  return results;
-};
-
-const hardAssertionResultFor = (value: unknown): HardAssertionResult => {
-  if (!record(value)) {
-    return malformedBehaviorScore('hard assertion result is not an object');
-  }
-  if (!hasExactKeys(value, ['assertionId', 'evidence', 'status'])) {
-    return malformedBehaviorScore('hard assertion result has missing or unsupported fields');
-  }
-  if (typeof value.assertionId !== 'string' || isBlank(value.assertionId)) {
-    return malformedBehaviorScore('hard assertion result has no assertion id');
-  }
-  if (typeof value.evidence !== 'string' || isBlank(value.evidence)) {
-    return malformedBehaviorScore('hard assertion result has no observable evidence');
-  }
-  if (value.status !== 'passed' && value.status !== 'failed') {
-    return malformedBehaviorScore('hard assertion result has an invalid status');
-  }
-  return value as unknown as HardAssertionResult;
-};
-
-const hardAssertionResultsFor = (
-  value: unknown,
-  evaluationCase: BehaviorEvaluationCase,
-): Map<string, HardAssertionResult> => {
-  if (!Array.isArray(value) || value.length !== evaluationCase.hardAssertions.length) {
-    return malformedBehaviorScore('hard assertion results are incomplete');
-  }
-  const results = new Map<string, HardAssertionResult>();
-  for (const item of value) {
-    const result = hardAssertionResultFor(item);
-    if (results.has(result.assertionId)) {
-      return malformedBehaviorScore('hard assertion result is duplicated');
-    }
-    results.set(result.assertionId, result);
-  }
-  if (evaluationCase.hardAssertions.some(({ id }) => !results.has(id))) {
-    return malformedBehaviorScore('hard assertion result does not match the frozen case');
-  }
-  return results;
-};
-
-const scoreForExpectedBinding = (
-  score: unknown,
-  evaluationCase: BehaviorEvaluationCase,
-  expectedBinding: BehaviorScoreBinding,
-): Record<string, unknown> => {
-  if (!record(score)) {
-    return malformedBehaviorScore('score is not an object');
-  }
-  if (
-    !hasExactKeys(score, [
-      'axisResults',
-      'caseId',
-      'hardAssertions',
-      'matrixFingerprint',
-      'sourceFingerprint',
-    ])
-  ) {
-    return malformedBehaviorScore('required fields are missing or unsupported');
-  }
-  if (score.caseId !== evaluationCase.id) {
-    return malformedBehaviorScore('case id does not match the evaluated case');
-  }
-  if (
-    !nonblankFingerprint(score.matrixFingerprint)
-    || !nonblankFingerprint(score.sourceFingerprint)
-    || !nonblankFingerprint(expectedBinding.matrixFingerprint)
-    || !nonblankFingerprint(expectedBinding.sourceFingerprint)
-  ) {
-    return malformedBehaviorScore('fingerprints must be lowercase SHA-256 values');
-  }
-  if (
-    score.matrixFingerprint !== expectedBinding.matrixFingerprint
-    || score.sourceFingerprint !== expectedBinding.sourceFingerprint
-  ) {
-    return malformedBehaviorScore('fingerprints do not match the expected candidate and matrix');
-  }
-  return score;
-};
 
 const stringArray = (value: unknown): value is string[] =>
   Array.isArray(value)
@@ -477,29 +306,6 @@ const validateBehaviorCase = (value: Record<string, unknown>): BehaviorEvaluatio
     task: value.task,
     taskFamily: value.taskFamily,
   };
-};
-
-export const validateBehaviorScore = (
-  evaluationCase: BehaviorEvaluationCase,
-  score: unknown,
-  expectedBinding: BehaviorScoreBinding,
-  evidence: BehaviorEvidence,
-): boolean => {
-  const boundScore = scoreForExpectedBinding(score, evaluationCase, expectedBinding);
-  const hardResults = hardAssertionResultsFor(boundScore.hardAssertions, evaluationCase);
-  const computedHardResults = new Map(
-    evaluateHardAssertions(evaluationCase, evidence).map((result) => [result.assertionId, result]),
-  );
-  if (!hardAssertionResultsMatch(hardResults, computedHardResults)) {
-    return malformedBehaviorScore('hard assertion results do not match captured evidence');
-  }
-  const axes = axisResultsFor(boundScore.axisResults);
-  return (
-    [...hardResults.values()].every(({ status }) => status === 'passed')
-    && [...axes.values()].every(
-      ({ agreement, status }) => agreement === 'agreed' && status === 'pass',
-    )
-  );
 };
 
 const validateContractCase = (value: Record<string, unknown>): ContractEvaluationCase => {

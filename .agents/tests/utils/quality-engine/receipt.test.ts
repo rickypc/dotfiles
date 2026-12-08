@@ -4,7 +4,6 @@ import {
   createReceipt,
   failedCheckNames,
   receiptPasses,
-  renderReceipt,
 } from '../../../utils/quality-engine/receipt.js';
 
 test('accepts passing and not-applicable checks', () => {
@@ -19,7 +18,6 @@ test('accepts passing and not-applicable checks', () => {
   };
   expect(receiptPasses(receipt)).toBeTrue();
   expect(failedCheckNames(receipt)).toEqual([]);
-  expect(renderReceipt(receipt)).toContain('candidate_checked');
 });
 
 test('reports failed and blocked checks', () => {

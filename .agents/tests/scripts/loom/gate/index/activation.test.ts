@@ -18,7 +18,6 @@ mock.module('../utils/process.js', () => realProcess);
 mock.module('./runtime.js', () => realObjectiveReader);
 
 const {
-  ROUTING_BATCH,
   ROUTING_RECEIPT,
   ROUTING_TOKEN,
   activationSkills,
@@ -410,7 +409,6 @@ describe('recording the routing receipt', () => {
     const skills = ['a', 'b', 'c', 'd', 'e'];
     const harness = makeDeps({ skills });
 
-    expect(ROUTING_BATCH).toBe(4);
     expect(await record([ROUTING_TOKEN], {}, harness.deps)).toBe(0);
 
     const measured = harness.executor.mock.calls

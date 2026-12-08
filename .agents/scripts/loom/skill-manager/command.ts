@@ -129,14 +129,6 @@ const SPECS: readonly Spec[] = [
     2,
   ],
   [
-    'ledger-migrate',
-    'Preview or write the one-time move of training ledgers onto the sealed core ledger.',
-    '',
-    0,
-    0,
-    { 'snapshots-from': 'string', write: 'boolean' },
-  ],
-  [
     'seal',
     'Seal a behavior capture.',
     '<absolute-agents-root> <owner-id> <case-id> <absolute-capture-json> <document-sha256>',

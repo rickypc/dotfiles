@@ -71,7 +71,7 @@ const entryIdLike = (status: string): RegExp =>
 
 const expectDurableSnapshot = (path: string): void => {
   expect(path).toMatch(/\/\.snapshots\/[0-9a-f]{64}\.snapshot\.md$/u);
-  expect(path).not.toContain(LEDGER_ROOT);
+  expect(path.startsWith(`${LEDGER_ROOT}/.snapshots/`)).toBe(true);
 };
 
 test('renders a deterministic action packet without executing it', async () => {

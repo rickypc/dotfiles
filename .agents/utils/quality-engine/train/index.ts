@@ -8,18 +8,8 @@ import { decide } from '../decide.js';
 import type { SealedRow } from '../ledger.js';
 import type { MatrixCase } from '../matrix.js';
 import { casesFor, evaluateMatrix } from '../matrix.js';
-import type {
-  ResponderProblem,
-  ResponderResult,
-  RouterPrompt,
-  SkillCatalogEntry,
-} from '../provider.js';
-import {
-  askRouter,
-  DOCUMENT_INSTRUCTIONS,
-  ROUTER_INSTRUCTIONS,
-  routerPromptFor,
-} from '../provider.js';
+import type { SkillCatalogEntry } from '../provider.js';
+import { DOCUMENT_INSTRUCTIONS, ROUTER_INSTRUCTIONS } from '../provider.js';
 import { sha256Hex } from '../seal.js';
 import { isRecord } from '../shared.js';
 import { readSnapshot } from '../snapshots.js';
@@ -46,8 +36,6 @@ export interface BlindPrompt {
   readonly query_id: string;
   readonly run: number;
 }
-
-export type BoundaryCall = (prompt: RouterPrompt) => Promise<string>;
 
 export interface EditorMeasurement {
   readonly boundary: string;
@@ -88,10 +76,6 @@ export interface LedgerEntryInput {
 }
 
 export type LedgerStatus = 'applied' | 'attempt' | 'baseline' | 'post-change' | 'rollback';
-
-export type MeasurementOutcome =
-  | { readonly measurement: TriggerMeasurement; readonly status: 'measured' }
-  | ({ readonly status: 'blocked' } & ResponderProblem);
 
 export interface PerQueryRate {
   readonly detail?: string;
@@ -385,9 +369,6 @@ export const ledgerEntriesForSubject = (
 ): readonly LedgerEntry[] =>
   entries.filter(({ measurement }) => measurement.skillName === skillName);
 
-export const ledgerPathFor = (ledgerRoot: string, skillName: string): string =>
-  join(ledgerRoot, `${skillName}.json`);
-
 const letterSpreadProblems = (inSplit: readonly TriggerQuery[], split: string): string[] => {
   const counts = new Map<string, number>();
   for (const { expected } of inSplit) {
@@ -526,15 +507,6 @@ export const decideRollbackGate = (
       fingerprintChanged: false,
       restore: { restored: candidate.sourceFingerprint === baseline.sourceFingerprint },
     }),
-  );
-
-export const promptsFor = (querySet: TriggerQuerySet, catalog: readonly SkillCatalogEntry[]) =>
-  activeQueriesOf(querySet).flatMap((triggerQuery) =>
-    Array.from({ length: querySet.runsPerQuery }, (_, runIndex) => ({
-      prompt: routerPromptFor(triggerQuery.query, catalog),
-      queryId: triggerQuery.id,
-      run: runIndex + 1,
-    })),
   );
 
 const queryDifferencesOf = (
@@ -769,21 +741,6 @@ export const measurementFromMatrix = (
     train: scoreOf(train),
     validation: scoreOf(validation),
   };
-};
-export const measureTriggerBehavior = async (
-  querySet: TriggerQuerySet,
-  catalog: readonly SkillCatalogEntry[],
-  boundary: BoundaryCall,
-): Promise<MeasurementOutcome> => {
-  const records: RouterAnswerRecord[] = [];
-  for (const { prompt, queryId, run } of promptsFor(querySet, catalog)) {
-    const result: ResponderResult = await askRouter(prompt, boundary);
-    if (result.status !== 'answered') {
-      return { ...result, status: 'blocked' as const };
-    }
-    records.push({ queryId, run, skillName: result.skillName });
-  }
-  return { measurement: measurementFromRecords(querySet, records), status: 'measured' };
 };
 
 const scanStringChar = (scanner: StringScanner, character: string): void => {
