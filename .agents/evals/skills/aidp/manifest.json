@@ -163,7 +163,7 @@
   "sourceRubric": "evals/skills/aidp/rubric.md",
   "sources": [
     {
-      "sha256": "c0770d2dfd97e2e889506df290cd80c091de7edf1cdeb5512bef5c33a7ad7e2c",
+      "sha256": "f62e28226364e7dc94aed0427596a6c6129ad55d4ba0d8de84fc9187ae44d02f",
       "sourcePath": "skills/aidp/SKILL.md"
     },
     {
@@ -175,7 +175,7 @@
       "sourcePath": "evals/skills/aidp/rubric.md"
     },
     {
-      "sha256": "206670e3a6f5865ea46af85cbe5a59a614e0a74d2198810d6cb8c2f16f2f4517",
+      "sha256": "f58b63ca89bbfdf2735d0ec0c98933620caf21bb96bae7a959baf3007141fd38",
       "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
     }
   ]

@@ -131,6 +131,10 @@
     {
       "caseId": "atom:r-bc0040d161",
       "reason": "Reworded to make the rule unambiguous for the objective reader; the probe evidence follows the new sentence."
+    },
+    {
+      "caseId": "atom:r-3111019843",
+      "reason": "The step-line rule now names the current one-line step fields and points to the validator template verb."
     }
   ],
   "schemaVersion": 1

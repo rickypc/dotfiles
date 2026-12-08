@@ -6,21 +6,32 @@ import * as realConsistency from '../../../scripts/plans/aidp-consistency.js';
 import type { CliContext } from '../../../utils/cli/context.js';
 import * as realCli from '../../../utils/cli/index.js';
 import { runCommand } from '../../../utils/cli/index.js';
+import * as realSteps from '../../../utils/plans/steps.js';
+import { planPath, stepLine, validPlan } from './plan-fixture.js';
 
 // Importing the SUT as a module keeps its Bun.argv CLI dispatch inert; the run() tests inject
-// read, stat, and write so the process filesystem and console are never touched, and every module
-// the SUT imports is registered below before the dynamic import. The Date boundary is exercised
-// for real but only over fixed fixture strings, so no live clock or fake time source is needed.
+// read and stat so the process filesystem and console are never touched, and every module the SUT
+// imports is registered below before the dynamic import. The Date boundary is exercised for real
+// but only over fixed fixture strings, so no live clock or fake time source is needed.
 mock.module('node:fs/promises', () => realFs);
 mock.module('node:path', () => realPath);
 mock.module('gray-matter', () => ({ default: realMatter }));
 mock.module('../utils/cli.js', () => realCli);
-mock.module('./aidp-plan-consistency.js', () => realConsistency);
+mock.module('./aidp-consistency.js', () => realConsistency);
+mock.module('../../utils/plans/steps.js', () => realSteps);
 
-const { AidpPlanValidationError, createCommand, validateAidpPlan } = await import(
-  '../../../scripts/plans/aidp-validator.js'
-);
+const { AIDP_PLAN_TEMPLATE, AidpPlanValidationError, createCommand, validateAidpPlan } =
+  await import('../../../scripts/plans/aidp-validator.js');
 type Deps = NonNullable<Parameters<typeof createCommand>[0]>;
+
+const issuesOf = (content: string, options?: { readonly resume?: boolean }): string => {
+  try {
+    validateAidpPlan(content, planPath, options);
+  } catch (error) {
+    return error instanceof AidpPlanValidationError ? error.issues.join('\n') : String(error);
+  }
+  return '';
+};
 
 const runPlan = async (args: readonly string[], deps: Deps = {}) => {
   const out: string[] = [];
@@ -35,50 +46,13 @@ const runPlan = async (args: readonly string[], deps: Deps = {}) => {
   return { code, envelope: out[0] === undefined ? undefined : JSON.parse(out[0]) };
 };
 
-const planPath = '/workspace/.agents/plans/Users-demo/valid-plan.md';
-
-const validPlan = `---
-title: "Valid AIDP plan"
-repo_search_index: "Users-demo"
-created_at: "2026-08-09"
-updated_at: "2026-08-09"
-status: "pending"
----
-
-# Valid AIDP plan
-
-## 1. TARGET DIRECTIVES
-Objective: deliver the approved change. Scope covers the named files; exclusions and one owner are explicit.
-
-**Evidence record**: retrieval receipts are cited, and each fact is verified by a command or file read.
-
-**Bounded execution rules**: two repair attempts per step, then escalate; checkpoints stay outside the plan body.
-
-## 2. VARIABLE DEFINITION MATRIX
-- target_path - type: absolute path; required; source: repository evidence.
-- optional_note - type: string; optional; source: user decision.
-
-## 3. CHRONOLOGICAL WORKFLOW
-
-### Phase 1 - Apply
-
-Phase inputs: the parser module and its recorded owner responsibility. Completion criteria: both steps pass their focused tests. Resume point: checkpoint records completed steps, receipts, and the next action.
-
-- [ ] Inspect the target and record the owner responsibility; Target: parser module; Dependency and ordering: first; Reason: establish the baseline; Expected result: verified current behavior and preserved invariant; Proof: focused test; Failure or boundary: stop on ambiguity.
-- [ ] Apply the selected change; Target: parser module; Owner responsibility: implementation owner; Dependency and ordering: after step 1; Reason: satisfy the objective; Expected result: requested behavior; Preserved behavior: existing valid inputs; Proof and check: focused test; Failure or boundary: return to planning.
-
-## 4. TOOL STRATEGY & FALLBACKS
-- Primary method: repository inspection; owner: repo-search; input: approved root and query; fallback: bounded textual search when the primary result is empty or fails.
-
-## 5. SYSTEMATIC VERIFICATION CHECKLIST
-- Check the objective and every variable input.
-- Check each workflow result and preserved behavior.
-- Check exclusions, scope, failure, and stop conditions.
-
-## 6. RIGID OUTPUT SCHEMA
-- Required labels are emitted in order with fixed delimiters and format.
-- Omission rules state what is omitted when optional values are absent.
-`;
+const s1 = stepLine('S1', ' ');
+const s2 = stepLine('S2', ' ', {
+  cmd: 'skill /bun-test-generator utils/parser.ts all',
+  dep: 'S1',
+  expect: 'observed: tests pass',
+  target: 'utils/parser.ts',
+});
 
 test('accepts a complete AIDP plan and returns a compact receipt', () => {
   expect(validateAidpPlan(validPlan, planPath)).toEqual({
@@ -95,6 +69,10 @@ test('accepts a complete AIDP plan and returns a compact receipt', () => {
     status: 'valid',
     title: 'Valid AIDP plan',
   });
+});
+
+test('accepts a plan without a path', () => {
+  expect(validateAidpPlan(validPlan).planPath).toBeUndefined();
 });
 
 test('rejects frontmatter drift, index mismatch, and invalid dates', () => {
@@ -114,16 +92,78 @@ test('rejects heading drift, empty sections, and unresolved placeholders', () =>
     validateAidpPlan(
       validPlan
         .replace('## 4. TOOL STRATEGY & FALLBACKS', '## 4. TOOL STRATEGY')
-        .replace('Scope covers the named files', 'Scope covers [the named files]'),
+        .replace('the parser module only', '[the parser module]'),
       planPath,
     ),
   ).toThrow(AidpPlanValidationError);
 });
 
-test('rejects a workflow step that omits an independently testable proof field', () => {
-  expect(() =>
-    validateAidpPlan(validPlan.replace('Proof and check: focused test; ', ''), planPath),
-  ).toThrow(/step 2.*proof/u);
+test('rejects an unresolved template token', () => {
+  expect(issuesOf(validPlan.replace('the parser module only', '{{scope}}'))).toContain(
+    'unresolved placeholder',
+  );
+});
+
+test.each([
+  [
+    'a missing field',
+    s1.replace(' | exit 0 | dirty tree', ' | dirty tree'),
+    'expected 9 to 11 fields',
+  ],
+  ['an empty field', s1.replace('read the baseline', ''), 'field Do is empty'],
+  ['a bad Cmd kind', s1.replace('run git status', 'execute git status'), 'Cmd must start with'],
+  ['a bad Expect', s1.replace('exit 0', 'fine'), 'Expect of a run step'],
+  ['an allowlist violation', s1.replace('run git status', 'run rm -rf x'), 'not allowlisted'],
+  ['an unresolved Dep', s1.replace('| none', '| S7'), 'Dep S7 does not name an earlier step'],
+  ['a bad Maps entry', s1.replace('| R-1 |', '| X-1 |'), 'Maps entry X-1'],
+])('rejects a step with %s', (_name, replacement, reason) => {
+  expect(issuesOf(validPlan.replace(s1, replacement))).toContain(reason);
+});
+
+test('rejects duplicate and descending step ids', () => {
+  expect(issuesOf(validPlan.replace(s2, stepLine('S1', ' ', { dep: 'none' })))).toContain(
+    'does not ascend',
+  );
+});
+
+test('rejects a manual step that targets a code file but accepts a manual doc step', () => {
+  const manual = (target: string) =>
+    validPlan.replace(
+      s2,
+      stepLine('S2', ' ', { cmd: 'manual read it', dep: 'S1', expect: 'observed: read', target }),
+    );
+  expect(issuesOf(manual('utils/parser.ts'))).toContain('code-file Target needs a run');
+  expect(issuesOf(manual('notes.md'))).toBe('');
+});
+
+test('rejects a plan whose steps are not all unchecked unless resuming', () => {
+  const partly = validPlan
+    .replace(s1, stepLine('S1', 'x'))
+    .replace(
+      s2,
+      `${stepLine('S2', '-', { cmd: 'skill /x', dep: 'S1', expect: 'observed: no' })} | Skipped: not needed`,
+    );
+  expect(issuesOf(partly)).toContain('a pending plan may hold only [ ] steps');
+  expect(issuesOf(partly, { resume: true })).toBe('');
+});
+
+test('rejects an unknown checkbox mark and a skipped step without a reason even when resuming', () => {
+  expect(issuesOf(validPlan.replace(s1, stepLine('S1', '~')), { resume: true })).toContain(
+    'unknown checkbox mark',
+  );
+  expect(issuesOf(validPlan.replace(s1, stepLine('S1', '-')), { resume: true })).toContain(
+    'must end with',
+  );
+});
+
+test('requires a step in each phase in resume mode as well', () => {
+  const emptyPhase = validPlan.replace(
+    '## 4. TOOL STRATEGY & FALLBACKS',
+    '### Phase 3 - Deliver\n\nPhase inputs: the change. Completion criteria: done. Resume point: closeout. Deliverable: report.\n\n## 4. TOOL STRATEGY & FALLBACKS',
+  );
+  expect(issuesOf(emptyPhase, { resume: true })).toContain(
+    'phase 3 must contain at least one `- [ ]`',
+  );
 });
 
 test('rejects a plan without an evidence record or bounded execution rules', () => {
@@ -135,35 +175,34 @@ test('rejects a plan without an evidence record or bounded execution rules', () 
   ).toThrow(/must state Bounded execution rules/u);
   expect(() =>
     validateAidpPlan(
-      validPlan.replace('two repair attempts per step, then escalate; ', ''),
+      validPlan.replace('Repair-attempt cap per step: three, then escalate; ', ''),
       planPath,
     ),
   ).toThrow(/must state attempt or attempts/u);
 });
 
-test('rejects workflow steps without unchecked task markers', () => {
-  expect(() => validateAidpPlan(validPlan.replaceAll('- [ ]', '1.'), planPath)).toThrow(
-    /unchecked Markdown task items/u,
-  );
+test('rejects workflow lines that are not task items', () => {
+  expect(issuesOf(validPlan.replaceAll('- [ ] S', '1. S'))).toContain('may contain only');
+  expect(issuesOf(validPlan.replaceAll('- [ ] S', '1. S'))).toContain('must contain steps');
 });
 
 test('rejects a workflow without phase blocks', () => {
-  const phaseless = validPlan.replace(/^### Phase 1 - Apply\n\nPhase inputs: .+\n\n/gmu, '');
+  const phaseless = validPlan.replace(/^### Phase \d+ - .+\n\nPhase inputs: .+\n\n/gmu, '');
   expect(() => validateAidpPlan(phaseless, planPath)).toThrow(/must decompose/u);
 });
 
 test('rejects a phase block that omits the resume point', () => {
   const noResume = validPlan.replace(
-    ' Resume point: checkpoint records completed steps, receipts, and the next action.',
-    '',
+    ' Resume point: checkpoint names the next step. Deliverable: a baseline.',
+    ' Deliverable: a baseline.',
   );
   expect(() => validateAidpPlan(noResume, planPath)).toThrow(/phase 1 must state resume/u);
 });
 
 test('rejects a task item outside every phase block', () => {
   const strayStep = validPlan.replace(
-    '### Phase 1 - Apply',
-    '- [ ] Stray preamble step; Target: parser module; Owner responsibility: implementation owner; Dependency and ordering: first; Reason: establish the baseline; Expected result: verified behavior; Preserved behavior: existing valid inputs; Proof: focused test; Failure or boundary: stop.\n\n### Phase 1 - Apply',
+    '### Phase 1 - Preflight',
+    `${stepLine('S1', ' ')}\n\n### Phase 1 - Preflight`,
   );
   expect(() => validateAidpPlan(strayStep, planPath)).toThrow(
     /not before the first phase heading/u,
@@ -171,17 +210,17 @@ test('rejects a task item outside every phase block', () => {
 });
 
 test('rejects phase numbering that does not ascend from 1', () => {
-  const renumbered = validPlan.replace('### Phase 1 - Apply', '### Phase 2 - Apply');
+  const renumbered = validPlan.replace('### Phase 1 - Preflight', '### Phase 2 - Preflight');
   expect(() => validateAidpPlan(renumbered, planPath)).toThrow(/ascend from 1/u);
 });
 
 test('rejects a phase block with no unchecked step', () => {
   const emptyPhase = validPlan.replace(
     '## 4. TOOL STRATEGY & FALLBACKS',
-    '### Phase 2 - Deliver\n\nPhase inputs: the applied change. Completion criteria: the final gate passes. Resume point: closeout recorded.\n\n## 4. TOOL STRATEGY & FALLBACKS',
+    '### Phase 3 - Deliver\n\nPhase inputs: the applied change. Completion criteria: the final gate passes. Resume point: closeout recorded. Deliverable: report.\n\n## 4. TOOL STRATEGY & FALLBACKS',
   );
   expect(() => validateAidpPlan(emptyPhase, planPath)).toThrow(
-    /phase 2 must contain at least one unchecked/u,
+    /phase 3 must contain at least one unchecked/u,
   );
 });
 
@@ -201,40 +240,39 @@ test('rejects a plan with no document H1', () => {
   );
 });
 
-test('rejects an unflagged assumption phrase', () => {
-  expect(() =>
-    validateAidpPlan(
+test('rejects an assumption phrase without a marker on the same or next line', () => {
+  const probe = (text: string) => validPlan.replace('read the baseline', text);
+  expect(issuesOf(probe('likely satisfies the objective'))).toContain('unflagged assumption');
+  expect(issuesOf(probe('likely satisfies the objective, evidence: a run'))).toBe('');
+  expect(
+    issuesOf(
       validPlan.replace(
-        'Reason: satisfy the objective;',
-        'Reason: likely satisfies the objective;',
+        '- optional_note - type: string; optional; source: user decision.',
+        '- optional_note - type: string; optional; likely a string.\n  assumption: confirmed by the owner.',
       ),
-      planPath,
     ),
-  ).toThrow(/unflagged assumption/u);
+  ).toBe('');
+  expect(
+    issuesOf(
+      validPlan.replace(
+        '- optional_note - type: string; optional; source: user decision.',
+        '- optional_note - type: string; optional; likely a string.\n\nassumption: too far away.',
+      ),
+    ),
+  ).toContain('unflagged assumption');
 });
 
-test('rejects a workflow step asserting a user decision without a decision or clarified marker', () => {
-  expect(() =>
-    validateAidpPlan(
-      validPlan.replace(
-        'Reason: satisfy the objective;',
-        'Reason: the user authorized the change;',
-      ),
-      planPath,
+test('rejects a step asserting a user decision without a marker or Decision field', () => {
+  const claim = s1.replace('no changes', 'the user authorized the change');
+  expect(issuesOf(validPlan.replace(s1, claim))).toContain('asserts a user decision');
+  expect(
+    issuesOf(
+      validPlan.replace(s1, claim.replace('the user authorized', 'decision: the user authorized')),
     ),
-  ).toThrow(/decision:|clarified:/u);
-});
-
-test('accepts a workflow step that asserts a user decision with a decision marker', () => {
-  expect(() =>
-    validateAidpPlan(
-      validPlan.replace(
-        'Reason: satisfy the objective;',
-        'Reason: decision: the user authorized the change;',
-      ),
-      planPath,
-    ),
-  ).not.toThrow();
+  ).toBe('');
+  expect(issuesOf(validPlan.replace(s1, `${claim} | AIDX | decision recorded by the owner`))).toBe(
+    '',
+  );
 });
 
 test('runs the validator through its absolute-file command boundary', async () => {
@@ -243,6 +281,15 @@ test('runs the validator through its absolute-file command boundary', async () =
   const { code, envelope } = await runPlan([planPath], { checkStat, read });
   expect(code).toBe(0);
   expect(envelope.data.status).toBe('valid');
+  expect(envelope.command).toBe('scripts/plans/aidp-validator.ts validate');
+});
+
+test('passes --resume to the validator through the command boundary', async () => {
+  const partly = validPlan.replace(s1, stepLine('S1', 'x'));
+  const read = (async () => partly) as unknown as Deps['read'];
+  const checkStat = (async () => ({ isFile: () => true })) as unknown as Deps['checkStat'];
+  expect((await runPlan([planPath], { checkStat, read })).code).toBe(1);
+  expect((await runPlan(['--resume', planPath], { checkStat, read })).code).toBe(0);
 });
 
 test('rejects invalid command arguments and non-file paths', async () => {
@@ -253,6 +300,31 @@ test('rejects invalid command arguments and non-file paths', async () => {
   const { code, envelope } = await runPlan([planPath], { checkStat, read });
   expect(code).toBe(1);
   expect(envelope.diagnostics[0]).toContain('not a regular file');
+});
+
+test('prints the template and validates it clean once its placeholders are filled', async () => {
+  const { code, envelope } = await runPlan(['template']);
+  expect(code).toBe(0);
+  expect(envelope.data).toBe(`${AIDP_PLAN_TEMPLATE.join('\n')}\n`);
+  expect(issuesOf(envelope.data)).toContain('unresolved placeholder');
+  const filled = (envelope.data as string)
+    .replace('"{{index}}"', '"Users-demo"')
+    .replaceAll('"{{date}}"', '"2026-08-09"')
+    .replace(/\{\{([^}]+)\}\}/gu, '$1');
+  expect(issuesOf(filled)).toBe('');
+});
+
+test('prints the template as plain text', async () => {
+  const out: string[] = [];
+  const context: CliContext = {
+    listDirectory: async () => [],
+    readStdin: async () => '',
+    setExitCode: () => undefined,
+    write: (message) => out.push(message),
+    writeError: (message) => out.push(message),
+  };
+  await runCommand(createCommand(), ['template', '--format', 'text'], context);
+  expect(out[0]).toContain('## 1. TARGET DIRECTIVES');
 });
 
 test('rejects a non-string frontmatter field', () => {
@@ -298,10 +370,7 @@ test('rejects a variable definition matrix with no item or table row', () => {
 test('rejects a verification checklist with no check', () => {
   expect(() =>
     validateAidpPlan(
-      validPlan.replace(
-        '- Check the objective and every variable input.\n- Check each workflow result and preserved behavior.\n- Check exclusions, scope, failure, and stop conditions.\n',
-        '',
-      ),
+      validPlan.replace(/- Objective: R-1[\s\S]*?S5 failing stops the plan\.\n/u, ''),
       planPath,
     ),
   ).toThrow(/SYSTEMATIC VERIFICATION CHECKLIST must contain at least one check/u);
@@ -348,8 +417,8 @@ test('blocks the handoff with a consistency finding alongside the structural fin
       'Cap: 2 x 3 = 7.\n\n## 2. VARIABLE DEFINITION MATRIX',
     )
     .replace(
-      ' Resume point: checkpoint records completed steps, receipts, and the next action.',
-      '',
+      ' Resume point: checkpoint names the next step. Deliverable: a baseline.',
+      ' Deliverable: a baseline.',
     );
   expect(() => validateAidpPlan(contradictory, planPath)).toThrow(
     /phase 1 must state resume[\s\S]*Cap arithmetic 2 x 3 = 7 is wrong/u,

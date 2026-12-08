@@ -195,7 +195,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "823f3b216ffe9c3bda8e9025dcc910be68ca3076781599bc6066d519d133e688",
-    "casesSha256": "4f1643be4e6234c78f5d558af32d6743f08a810f165dc73a2257fb030c569152",
+    "casesSha256": "b235957551051614d49102dc5684eede3a92d9156cb90964db4edb111f786204",
     "sourceRubricSha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d"
   },
   "inventory": {
@@ -213,7 +213,7 @@
   "sourceRubric": "evals/skills/aidx/rubric.md",
   "sources": [
     {
-      "sha256": "414efe626febeb55c4332cdcfa775ede2f9a412ffdfaf7e39088e2f21ab719af",
+      "sha256": "680a51c35c1112879db8c6606f19835541e85467c17fde99b49cdb5d151a8ab0",
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {
@@ -225,7 +225,7 @@
       "sourcePath": "evals/skills/aidx/rubric.md"
     },
     {
-      "sha256": "98810d55bf884f40bc7e0c1faa3b051b0b60bd8a9b8c1cba560b09bd9258f976",
+      "sha256": "1d89b162992d2a0af86492772c3f787f35c3bb022ddb4553a110951797206696",
       "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
     },
     {

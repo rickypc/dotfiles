@@ -198,10 +198,10 @@
       "split": "train"
     },
     {
-      "evidence": "With one minor gap and one material gap, resolve the minor one and stop for the material one.",
+      "evidence": "Any gap in the plan, a minor path omission or a material omission, is a stop, never a judgment\ncall: report it with the decision needed and never pick the most likely value.",
       "expected": "A",
       "id": "train-21",
-      "query": "One workflow step names `config.ts` without a directory, and only one `config.ts` exists locally. A different step does not say which database to migrate. What does AIDX do?\nA) Resolve the file from local context, and stop for the database\nB) Stop for both omissions\nC) Resolve both from local context\nD) Stop for the file, and pick the most likely database",
+      "query": "A workflow step names `config.ts` with no directory, and only one such file exists locally. What does AIDX do?\nA) Stops and reports the gap with the decision needed\nB) Uses that file and continues\nC) Picks the most likely directory and continues\nD) Skips the step silently",
       "split": "train"
     },
     {

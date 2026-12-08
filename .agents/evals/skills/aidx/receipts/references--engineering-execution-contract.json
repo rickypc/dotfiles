@@ -50,9 +50,9 @@
     "sha256": "6adffe93217261b5b2fa02f0eb12f99e483560634e0faa27cbf5bd936cd4e332"
   },
   "schema": 2,
-  "selfSha256": "fc83abcd46e2ce3dc15e9f51b98d4359405646ba525deeacc31616daca0df82b",
+  "selfSha256": "fcdee636a5729ee4b741592bf23b52055c93b4c0304fe4acdd5ac32b1684b488",
   "subject": {
     "path": "skills/aidx/references/engineering-execution-contract.md",
-    "sha256": "98810d55bf884f40bc7e0c1faa3b051b0b60bd8a9b8c1cba560b09bd9258f976"
+    "sha256": "1d89b162992d2a0af86492772c3f787f35c3bb022ddb4553a110951797206696"
   }
 }

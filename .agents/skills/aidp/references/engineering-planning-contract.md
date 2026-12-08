@@ -40,18 +40,12 @@ If an answer changes a target, owner, scope, behavior, dependency, safety, archi
 strategy, refresh the affected context and continue the clarification loop. Do not infer a default
 or write a plan while any material ambiguity remains.
 
-The request may be only an incomplete sentence. Treat it as a hypothesis to expand, not as a
-complete specification. The command options and arguments for building the evidence set are owned by
-`SKILL.md`; this reference supplies the planning obligations and interpretation rules only.
+The command options and arguments for building the evidence set are owned by `SKILL.md`; this
+reference supplies the planning obligations and interpretation rules only.
 
 The protected command-contract tokens remain `<approved-root>`, `<query>`,
 `<absolute-jsonl-request-path-under-os-tempdir>`, `<private-kb-root>`, and `<repo-search-index>`;
-`<repo-search-index>` remains a plan-folder/metadata value and is not a KB search argument. The
-canonical command strings remain
-`bun <agents-root>/scripts/repo-search.ts "<approved-root>" "<query>"`,
-`bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"`,
-and `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" "<query>"`; their
-caller-facing options table is maintained only in `SKILL.md`.
+`<repo-search-index>` remains a plan-folder/metadata value and is not a KB search argument.
 
 Ask a focused question only when its answer changes scope, behavior, safety, ownership,
 architecture, or verification. State what decision it unlocks and the smallest consequence of each
@@ -143,25 +137,25 @@ A request to analyze an existing plan, implementation, or system and then plan t
 scope. The read-only audit is the evidence intake and the output is still one plan. An audit with no
 plan requested is out of scope.
 
-TARGET DIRECTIVES carries two required blocks so AIDX never rediscovers the research or loops:
+TARGET DIRECTIVES carries these required blocks so AIDX never rediscovers the research or loops:
 
+- `**Requirements**` lists `Requirement R-n | actor/trigger: | result: | must-not: | proof: |` rows;
+  every R-n is named by the Maps field of at least one step.
+- `**Predicted deviations**` is a table of `PD-n` rows with trigger, response, and budget, seeded
+  from `bun <agents-root>/scripts/plans/aidx-delta.ts history <agents-root>`; each cap reads
+  `base x multiplier = cap`, with the multiplier taken from that history.
+- `**Prototype record**` lists `Prototype P-n | cmd: | out: | conclusion:` rows: run each unfamiliar
+  command or contract once on a throwaway input before planning on it.
+- `**Impact map**` lists `Consumer: | risk: | proof:` rows, each naming the step that proves it.
 - `**Evidence record**` lists the retrieval receipts, each verified fact with the command or file
-  that verified it, external sources with what was taken from them, evidence limits, and unknowns.
+  that verified it, external sources with what was taken from them, evidence limits, and unknowns;
+  every bullet carries a verified, receipt, or evidence stamp.
 - `**Bounded execution rules**` lists a repair-attempt cap per step with a named escalation after
   it, no re-measurement of an unchanged target, a cap on every expensive or external job, progress
   checkpoints kept outside the plan body, a plan body that changes only by checkbox state, new
   findings recorded as follow-ups instead of added steps, and a done condition tied to the output
   schema.
+- `**Final gate.**` and `**Working directory.**` state the gate command and the absolute project
+  path, each in backticks.
 
-The plan validator rejects a plan whose TARGET DIRECTIVES omits either block.
-
-## Source migration map
-
-The following source families were reviewed and their reusable contracts are represented above:
-`knowledge/languages/common.md` and `profiles.md`; role guidance for architect, developer, product,
-quality, security, design, and delivery; shared guidance for principles, brownfield discovery, rules
-reading, software-engineering work packets, verification, and upstream adoption; and stage material
-covering intent capture, scope, feasibility, reverse engineering, requirements, UI definition, code
-generation, NFRs, workspace state, and recovery. Runtime scripts, lifecycle frontmatter, duplicated
-stage machinery, and implementation-specific examples are intentionally not copied because this
-skill owns planning contracts, not execution infrastructure.
+The plan validator rejects a plan whose TARGET DIRECTIVES omits any of them.

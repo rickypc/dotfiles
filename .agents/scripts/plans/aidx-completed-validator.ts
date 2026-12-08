@@ -5,6 +5,9 @@ import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { errorMessage } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
+import { type FileSystem, nodeFileSystem } from '../../utils/filesystem.js';
+import { type PlanState, readState, statePathFor } from '../../utils/plans/state.js';
+import { agentsRootOf, normalizedBodyHash, parseWorkflowSteps } from '../../utils/plans/steps.js';
 import { deltaPathFor, parseDeltaRecord } from './aidx-delta.js';
 
 export interface AidxCompletedPlanValidationReceipt {
@@ -19,6 +22,7 @@ export interface AidxCompletedPlanValidationReceipt {
 
 export interface CompletedValidatorDependencies {
   readonly checkStat: typeof stat;
+  readonly fileSystem: FileSystem;
   readonly read: typeof readFile;
 }
 
@@ -156,31 +160,52 @@ const validateSectionShape = (body: string, issues: string[]) => {
   return { headings, sections };
 };
 
+const validateState = (
+  content: string,
+  state: PlanState | undefined,
+  planPath: string | undefined,
+  issues: string[],
+): void => {
+  if (state === undefined) {
+    issues.push(
+      `Completed plan requires the state sidecar${planPath ? ` at ${statePathFor(planPath)}` : ''}; run the plan through aidx-step.`,
+    );
+    return;
+  }
+  if (state.bodyHash !== normalizedBodyHash(content)) {
+    issues.push(
+      'Plan body differs from the hash pinned by the runner; only checkbox state and skipped suffixes may change.',
+    );
+  }
+  const { steps } = parseWorkflowSteps(content);
+  for (const step of steps.filter((entry) => entry.mark !== ' ' && !state.receipts[entry.id])) {
+    issues.push(`${step.id} has no receipt or legacy marker in the state sidecar.`);
+  }
+  for (const cap of state.caps.filter((entry) => entry.used > entry.planned)) {
+    issues.push(`Cap ${cap.id} used ${cap.used} above its planned ${cap.planned}.`);
+  }
+};
+
 const validateWorkflow = (
   workflow: string,
+  agentsRoot: string,
   issues: string[],
 ): { completed: number; skipped: number } => {
-  const lines = workflow.split('\n').map((line) => line.trim());
-  const taskItems = lines.filter((line) => /^- \[[ x-]\] \S/u.test(line));
-  if (taskItems.length === 0) {
+  if (!workflow.split('\n').some((line) => /^\s*- \[/u.test(line))) {
     issues.push('CHRONOLOGICAL WORKFLOW must contain Markdown task items.');
     return { completed: 0, skipped: 0 };
   }
-  const unchecked = taskItems.filter((line) => /^- \[ \]/u.test(line));
+  const { issues: stepIssues, steps } = parseWorkflowSteps(workflow, agentsRoot);
+  issues.push(...stepIssues);
+  const unchecked = steps.filter((step) => step.mark === ' ');
   if (unchecked.length > 0) {
     issues.push(
       `CHRONOLOGICAL WORKFLOW still contains ${unchecked.length} unchecked \`- [ ]\` item(s); a completed plan has no unchecked step.`,
     );
   }
-  const skippedItems = taskItems.filter((line) => /^- \[-\]/u.test(line));
-  for (const item of skippedItems) {
-    if (!/\breason\b/iu.test(item)) {
-      issues.push(`Skipped workflow item lacks a reason: "${item.slice(0, 80)}".`);
-    }
-  }
   return {
-    completed: taskItems.filter((line) => /^- \[x\]/u.test(line)).length,
-    skipped: skippedItems.length,
+    completed: steps.filter((step) => step.mark === 'x').length,
+    skipped: steps.filter((step) => step.mark === '-').length,
   };
 };
 
@@ -235,7 +260,8 @@ const validateFrontmatter = (
 
 export const validateAidxCompletedPlan = (
   content: string,
-  planPath?: string,
+  planPath: string | undefined,
+  state: PlanState | undefined,
 ): AidxCompletedPlanValidationReceipt => {
   const issues: string[] = [];
   let parsed: ReturnType<typeof matter>;
@@ -251,8 +277,10 @@ export const validateAidxCompletedPlan = (
   validateH1MatchesTitle(body, title, issues);
   const workflow = validateWorkflow(
     sections[AIDX_COMPLETED_PLAN_HEADINGS[2] as string] ?? '',
+    agentsRootOf(planPath ?? ''),
     issues,
   );
+  validateState(content, state, planPath, issues);
 
   if (issues.length > 0) {
     throw new AidxCompletedPlanValidationError(issues);
@@ -271,7 +299,12 @@ export const validateAidxCompletedPlan = (
 export const createCommand = (
   overrides: Partial<CompletedValidatorDependencies> = {},
 ): CommandDeclaration<AidxCompletedPlanValidationReceipt> => {
-  const { checkStat, read } = { checkStat: stat, read: readFile, ...overrides };
+  const { checkStat, fileSystem, read } = {
+    checkStat: stat,
+    fileSystem: nodeFileSystem,
+    read: readFile,
+    ...overrides,
+  };
   return {
     arity: [1, 1],
     positionals: '<absolute-plan-path>',
@@ -285,7 +318,12 @@ export const createCommand = (
       if (!metadata.isFile()) {
         throw new Error(`Plan path is not a regular file: ${planPath}`);
       }
-      const receipt = validateAidxCompletedPlan(await read(planPath, 'utf8'), planPath);
+      const state = await readState(fileSystem, planPath).catch((error: unknown) => {
+        throw new AidxCompletedPlanValidationError([
+          `State sidecar is unreadable: ${errorMessage(error)}`,
+        ]);
+      });
+      const receipt = validateAidxCompletedPlan(await read(planPath, 'utf8'), planPath, state);
       const deltaPath = deltaPathFor(planPath);
       try {
         parseDeltaRecord(await read(deltaPath, 'utf8'));

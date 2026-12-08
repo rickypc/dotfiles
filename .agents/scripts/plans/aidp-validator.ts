@@ -4,7 +4,8 @@ import matter from 'gray-matter';
 import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { runMain } from '../../utils/cli/index.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
-import { consistencyIssues } from './aidp-consistency.js';
+import { agentsRootOf, type PlanStep, parseWorkflowSteps } from '../../utils/plans/steps.js';
+import { consistencyIssues, itemLines } from './aidp-consistency.js';
 
 export interface AidpPlanValidationReceipt {
   readonly headings: readonly string[];
@@ -18,6 +19,13 @@ export interface PlanValidatorDependencies {
   readonly checkStat: typeof stat;
   readonly read: typeof readFile;
 }
+
+export interface ValidateOptions {
+  readonly agentsRoot?: string;
+  readonly resume?: boolean;
+}
+
+export type ValidatorOutput = AidpPlanValidationReceipt | string;
 
 export const AIDP_PLAN_HEADINGS = [
   'TARGET DIRECTIVES',
@@ -37,13 +45,12 @@ const REQUIRED_FRONTMATTER = [
 ] as const;
 
 const PLACEHOLDER =
-  /(?:\[(?:the |a |brief |specific |high-level |core |guardrails |specific file)[^\]]*\]|\b(?:TBD|TODO|PLACEHOLDER|FIXME)\b|<(?:path|file|symbol|value|type|name|command|slug|absolute-[^>]+)>)/iu;
+  /(?:\[(?:the |a |brief |specific |high-level |core |guardrails |specific file)[^\]]*\]|\b(?:TBD|TODO|PLACEHOLDER|FIXME)\b|\{\{[^}\n]*\}\}|<(?:path|file|symbol|value|type|name|command|slug|absolute-[^>]+)>)/iu;
 
 const ASSUMPTION_SMELL =
   /\b(?:assume|assumed|assuming|should probably|likely|presumably|default to|I will|we will|typical|usually|by convention)\b/iu;
 
-const ASSUMPTION_REBUTTAL =
-  /\b(?:decision|clarified|assumption|evidence|receipt|user decision|user clarified|verified|confirmed by)\b/iu;
+const ASSUMPTION_REBUTTAL = /\b(?:decision|clarified|assumption|evidence):/iu;
 
 export class AidpPlanValidationError extends Error {
   readonly issues: readonly string[];
@@ -68,16 +75,10 @@ const flagUnflaggedAssumption = (
   const window = `${line}\n${following}`;
   if (!ASSUMPTION_REBUTTAL.test(window)) {
     issues.push(
-      `${heading} contains an unflagged assumption phrase ("${smellMatch[0]}"); every assumption must be adjacent to a decision:, clarified:, assumption:, or evidence: marker or be removed.`,
+      `${heading} contains an unflagged assumption phrase ("${smellMatch[0]}"); every assumption needs a decision:, clarified:, assumption:, or evidence: marker on the same or the next line, or must be removed.`,
     );
   }
 };
-
-const itemLines = (section: string): readonly string[] =>
-  section
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => /^[-*+]\s+|^\d+[.)]\s+|^\|[^|]/u.test(line));
 
 const nonEmptyString = (value: unknown, label: string, issues: string[]): string => {
   if (typeof value !== 'string' || !value.trim()) {
@@ -116,22 +117,6 @@ const requireTerms = (
   }
 };
 
-const requireWorkflowTaskItems = (
-  workflow: string,
-  workflowItems: readonly string[],
-  issues: string[],
-): void => {
-  const taskItems = workflow
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => /^- \[ \] \S/u.test(line));
-  if (taskItems.length !== workflowItems.length) {
-    issues.push(
-      'CHRONOLOGICAL WORKFLOW must contain only unchecked Markdown task items beginning `- [ ]`.',
-    );
-  }
-};
-
 const scanForUnflaggedAssumptions = (
   sections: Readonly<Record<string, string>>,
   issues: string[],
@@ -139,12 +124,7 @@ const scanForUnflaggedAssumptions = (
   for (const [heading, text] of Object.entries(sections)) {
     const lines = text.split('\n');
     for (let i = 0; i < lines.length; i += 1) {
-      flagUnflaggedAssumption(
-        heading,
-        lines[i],
-        `${lines[i + 1] ?? ''}\n${lines[i + 2] ?? ''}`,
-        issues,
-      );
+      flagUnflaggedAssumption(heading, lines[i], lines[i + 1] ?? '', issues);
     }
   }
 };
@@ -180,6 +160,31 @@ const validateH1MatchesTitle = (body: string, title: string, issues: string[]): 
   }
 };
 
+const validatePhaseBlock = (
+  block: string,
+  number: { readonly expected: number; readonly found: number },
+  resume: boolean,
+  issues: string[],
+): void => {
+  if (number.found !== number.expected) {
+    issues.push(
+      `Phase numbering must ascend from 1; expected Phase ${number.expected}, found Phase ${number.found}.`,
+    );
+  }
+  requireTerms(
+    block,
+    `CHRONOLOGICAL WORKFLOW phase ${number.found}`,
+    [['inputs', 'input'], ['completion'], ['resume']],
+    issues,
+  );
+  const stepMark = resume ? /^- \[[ x-]\] \S/u : /^- \[ \] \S/u;
+  if (!block.split('\n').some((line) => stepMark.test(line.trim()))) {
+    issues.push(
+      `CHRONOLOGICAL WORKFLOW phase ${number.found} must contain at least one ${resume ? '' : 'unchecked '}\`- [ ]\` step.`,
+    );
+  }
+};
+
 const validatePlanPath = (planPath: string, expectedIndex: string, issues: string[]): void => {
   const canonical = resolve(planPath);
   const marker = '/.agents/plans/';
@@ -204,7 +209,7 @@ const validatePlanPath = (planPath: string, expectedIndex: string, issues: strin
   }
 };
 
-const validateWorkflowPhases = (workflow: string, issues: string[]): void => {
+const validateWorkflowPhases = (workflow: string, resume: boolean, issues: string[]): void => {
   const headers = [...workflow.matchAll(/^### Phase (\d+) - .+$/gmu)];
   if (headers.length === 0) {
     issues.push(
@@ -218,59 +223,61 @@ const validateWorkflowPhases = (workflow: string, issues: string[]): void => {
     );
   }
   headers.forEach((header, index) => {
-    const number = Number(header[1]);
-    if (number !== index + 1) {
-      issues.push(
-        `Phase numbering must ascend from 1; expected Phase ${index + 1}, found Phase ${number}.`,
-      );
-    }
     const block = workflow.slice(
       (header.index ?? 0) + header[0].length,
       headers[index + 1]?.index ?? workflow.length,
     );
-    requireTerms(
-      block,
-      `CHRONOLOGICAL WORKFLOW phase ${number}`,
-      [['inputs', 'input'], ['completion'], ['resume']],
-      issues,
-    );
-    if (!block.split('\n').some((line) => /^- \[ \] \S/u.test(line.trim()))) {
-      issues.push(
-        `CHRONOLOGICAL WORKFLOW phase ${number} must contain at least one unchecked \`- [ ]\` step.`,
-      );
-    }
+    validatePhaseBlock(block, { expected: index + 1, found: Number(header[1]) }, resume, issues);
   });
 };
 
-const validateWorkflowStep = (step: string, index: number, issues: string[]): void => {
-  requireTerms(
-    step,
-    `CHRONOLOGICAL WORKFLOW step ${index + 1}`,
-    [
-      ['target', 'boundary'],
-      ['responsibility', 'owner'],
-      ['dependency', 'ordering'],
-      ['reason'],
-      ['expected', 'result'],
-      ['preserved'],
-      ['failure', 'boundary'],
-      ['proof', 'check'],
-    ],
-    issues,
-  );
-  const assertsDecision =
-    /\b(?:user decided|the user|owner confirmed|human owner|user authorized|user approved|user's decision|decision)\b/iu.test(
-      step,
-    );
-  const hasMarker = /\b(?:decision:|clarified:)/iu.test(step);
-  if (assertsDecision && !hasMarker) {
+const CODE_TARGET = /\.(?:[cm]?[jt]sx?)\b/u;
+const DECISION_CLAIM =
+  /\b(?:user decided|the user|owner confirmed|human owner|user authorized|user approved|user's decision|decision)\b/iu;
+
+const stepIssues = (step: PlanStep, resume: boolean): readonly string[] => {
+  const issues: string[] = [];
+  if (step.mark !== ' ' && !resume) {
     issues.push(
-      `CHRONOLOGICAL WORKFLOW step ${index + 1} asserts a user decision without a decision: or clarified: marker; every user-decision assertion must carry the marker.`,
+      `${step.id}: a pending plan may hold only [ ] steps; use --resume for a partly executed plan.`,
     );
   }
+  if (step.mark === ' ' && step.kind === 'manual' && CODE_TARGET.test(step.fields.Target ?? '')) {
+    issues.push(`${step.id}: a code-file Target needs a run, user-run, or skill Cmd, not manual.`);
+  }
+  const claim = Object.entries(step.fields)
+    .filter(([name]) => name !== 'Decision')
+    .map(([, value]) => value)
+    .join(' ');
+  if (
+    DECISION_CLAIM.test(claim)
+    && step.fields.Decision === undefined
+    && !/\b(?:decision:|clarified:)/iu.test(claim)
+  ) {
+    issues.push(
+      `${step.id}: asserts a user decision without a decision: or clarified: marker or a Decision field.`,
+    );
+  }
+  return issues;
 };
 
-const validateSections = (body: string, issues: string[]) => {
+const validateWorkflowSteps = (
+  workflow: string,
+  options: ValidateOptions,
+  issues: string[],
+): void => {
+  const parsed = parseWorkflowSteps(workflow, options.agentsRoot);
+  issues.push(...parsed.issues);
+  if (itemLines(workflow).some((item) => !/^- \[[ x-]\] \S/u.test(item))) {
+    issues.push('CHRONOLOGICAL WORKFLOW may contain only `- [ ]` task items, one step per line.');
+  }
+  if (!workflow.split('\n').some((line) => /^\s*- \[/u.test(line))) {
+    issues.push('CHRONOLOGICAL WORKFLOW must contain steps.');
+  }
+  issues.push(...parsed.steps.flatMap((step) => stepIssues(step, options.resume === true)));
+};
+
+const validateSections = (body: string, options: ValidateOptions, issues: string[]) => {
   const headings = [...body.matchAll(/^## (\d+)\. (.+)$/gmu)].map(
     (match) => `${match[1]}. ${match[2]}`,
   );
@@ -313,15 +320,8 @@ const validateSections = (body: string, issues: string[]) => {
     issues.push('VARIABLE DEFINITION MATRIX must contain at least one item or table row.');
   }
   requireTerms(variables, AIDP_PLAN_HEADINGS[1], [['type'], ['required', 'optional']], issues);
-  const workflowItems = itemLines(workflow);
-  if (workflowItems.length === 0) {
-    issues.push('CHRONOLOGICAL WORKFLOW must contain numbered steps.');
-  }
-  requireWorkflowTaskItems(workflow, workflowItems, issues);
-  validateWorkflowPhases(workflow, issues);
-  workflowItems.forEach((step, index) => {
-    validateWorkflowStep(step, index, issues);
-  });
+  validateWorkflowPhases(workflow, options.resume === true, issues);
+  validateWorkflowSteps(workflow, options, issues);
   requireTerms(
     tools,
     AIDP_PLAN_HEADINGS[3],
@@ -399,7 +399,11 @@ const validateFrontmatter = (
   return { repoSearchIndex, title };
 };
 
-export const validateAidpPlan = (content: string, planPath?: string): AidpPlanValidationReceipt => {
+export const validateAidpPlan = (
+  content: string,
+  planPath?: string,
+  options: { readonly resume?: boolean } = {},
+): AidpPlanValidationReceipt => {
   const issues: string[] = [];
   let parsed: ReturnType<typeof matter>;
   try {
@@ -409,7 +413,11 @@ export const validateAidpPlan = (content: string, planPath?: string): AidpPlanVa
   }
 
   const { repoSearchIndex, title } = validateFrontmatter(parsed, planPath, issues);
-  const { headings, sections } = validateSections(parsed.content.trim(), issues);
+  const { headings, sections } = validateSections(
+    parsed.content.trim(),
+    { agentsRoot: agentsRootOf(planPath ? resolve(planPath) : ''), resume: options.resume },
+    issues,
+  );
   validateH1MatchesTitle(parsed.content.trim(), title, issues);
   scanForUnflaggedAssumptions(sections, issues);
   issues.push(...consistencyIssues(parsed.content.trim(), sections));
@@ -426,27 +434,146 @@ export const validateAidpPlan = (content: string, planPath?: string): AidpPlanVa
   };
 };
 
+export const AIDP_PLAN_TEMPLATE: readonly string[] = [
+  '---',
+  'title: "{{title}}"',
+  'repo_search_index: "{{index}}"',
+  'created_at: "{{date}}"',
+  'updated_at: "{{date}}"',
+  'status: "pending"',
+  '---',
+  '# {{title}}',
+  '',
+  '<!-- Step grammar, one line per step: - [ ] S<n> | Target | Do | Why | Keep | Cmd | Expect | Stop-if | Maps | Dep, optionally followed by | Resp | Decision. Cmd starts with run, user-run, skill, or manual. A run Cmd is bun scripts/<name>.ts <args>, bun run test, bun test <paths>, or a read-only git command, with no shell characters. Expect is exit N with optional ; out has "text" or ; out lacks "text" clauses for run, and observed: <text> for the other kinds. Maps lists R-n ids or none. Dep lists earlier S ids or none. Delete this comment. -->',
+  '',
+  '## 1. TARGET DIRECTIVES',
+  '',
+  '**Objective.** {{objective}}',
+  '',
+  '**Included scope.** {{scope}}',
+  '',
+  '**Exclusions.**',
+  '',
+  '- Exclusion E-1 | covers: {{excluded-paths}} | {{reason}}',
+  '',
+  '**Requirements**',
+  '',
+  '- Requirement R-1 | actor/trigger: {{actor}} | result: {{result}} | must-not: {{must-not}} | proof: {{proof}} |',
+  '',
+  '**Predicted deviations**',
+  '',
+  '| ID | Trigger | Response | Budget |',
+  '| ---- | ---- | ---- | ---- |',
+  '| PD-1 | {{trigger}} | {{response}} | {{budget}} |',
+  '',
+  '**Agent Role / Human Owner / Authority & Escalation**',
+  '',
+  '- **Human Owner (Final Decision-Maker).** {{owner}}',
+  '',
+  '**Final gate.** `bun run test`',
+  '',
+  '**Working directory.** `/{{working-directory}}`',
+  '',
+  '**Prototype record**',
+  '',
+  '- Prototype P-1 | cmd: {{prototype-command}} | out: {{observed-output}} | conclusion: {{conclusion}}',
+  '',
+  '**Impact map**',
+  '',
+  '- Consumer: {{consumer}} | risk: {{risk}} | proof: {{proof-step}}',
+  '',
+  '**Evidence record**',
+  '',
+  '- **Receipt:** {{retrieval-receipt}} (receipt: {{receipt-id}}).',
+  '- **Verified:** {{fact}} (cmd: {{command}}; out: {{output}}).',
+  '',
+  '**Bounded execution rules**',
+  '',
+  '- Repair-attempt cap per step: three, then escalate to the human owner; checkpoints stay outside the plan body; change the plan only by checkbox state.',
+  '',
+  '## 2. VARIABLE DEFINITION MATRIX',
+  '',
+  '- `{{variable}}`: type {{type}}, required, value {{value}}.',
+  '',
+  '## 3. CHRONOLOGICAL WORKFLOW',
+  '',
+  '### Phase 1 - Preflight',
+  '',
+  'Phase inputs: {{inputs}}. Completion criteria: {{criteria}}. Resume point: {{resume-point}}. Deliverable: {{deliverable}}.',
+  '',
+  '- [ ] S1 | {{target-one}} | {{action}} | {{reason}} | {{preserved}} | run git status | exit 0 | {{stop-condition}} | R-1 | none',
+  '',
+  '### Phase 2 - Apply and verify',
+  '',
+  'Phase inputs: {{inputs}}. Completion criteria: {{criteria}}. Resume point: {{resume-point}}. Deliverable: {{deliverable}}.',
+  '',
+  '- [ ] S2 | {{target-two}} | {{action}} | {{reason}} | {{preserved}} | skill /bun-test-generator {{sut}} all | observed: {{observation}} | {{stop-condition}} | R-1 | S1',
+  '- [ ] S3 | the whole working tree | preview hidden characters | the write pass applies once | no file changes | run bun scripts/sanitize-hidden.ts . | exit 0 | the preview names an unrelated path | none | S2',
+  '- [ ] S4 | the whole working tree | apply the reviewed sanitizer pass | only reviewed paths change | protected files | run bun scripts/sanitize-hidden.ts . --write | exit 0 | a path outside the preview changes | none | S3',
+  '- [ ] S5 | the final gate | run the configured final gate once | a green gate closes the work | all unrelated state | run bun run test | exit 0 | a nonzero exit | R-1 | S4',
+  '',
+  '## 4. TOOL STRATEGY & FALLBACKS',
+  '',
+  '- Primary method: {{method}}; owner {{tool-owner}}; input {{tool-input}}. Fallback: {{fallback}}.',
+  '',
+  '## 5. SYSTEMATIC VERIFICATION CHECKLIST',
+  '',
+  '- Objective: R-1 holds when S2 passes ({{objective-proof}}).',
+  '- Variable and input checks: {{input-check}} (S1).',
+  '- Workflow and result checks: {{result-check}} (S2, S3).',
+  '- Scope and exclusion checks: exclusion E-1 holds (S4).',
+  '- Failure and stop checks: {{stop-check}} (S5).',
+  '',
+  '## 6. RIGID OUTPUT SCHEMA',
+  '',
+  '1. `Result:` {{result-values}}',
+  '2. `Limitations:` {{limitations}}',
+  '',
+  'Delimiter and format: a label, one space, then its value. Required labels appear once in order; omit nothing and write none for an empty value.',
+];
+
 export const createCommand = (
   overrides: Partial<PlanValidatorDependencies> = {},
-): CommandDeclaration<AidpPlanValidationReceipt> => {
+): CommandDeclaration<ValidatorOutput> => {
   const { checkStat, read } = { checkStat: stat, read: readFile, ...overrides };
   return {
-    arity: [1, 1],
-    positionals: '<absolute-plan-path>',
-    run: async (input) => {
-      const requested = input.positionals[0] ?? '';
-      if (!requested.startsWith('/')) {
-        throw new UsageError('The plan path must be absolute.');
-      }
-      const planPath = resolve(requested);
-      const metadata = await checkStat(planPath);
-      if (!metadata.isFile()) {
-        throw new Error(`Plan path is not a regular file: ${planPath}`);
-      }
-      return validateAidpPlan(await read(planPath, 'utf8'), planPath);
+    commands: {
+      template: {
+        arity: [0, 0],
+        renderText: (data) => (typeof data === 'string' ? data : JSON.stringify(data)),
+        run: () => `${AIDP_PLAN_TEMPLATE.join('\n')}\n`,
+        summary:
+          'Print the six-section plan skeleton with the step grammar and every required block.',
+      },
+      validate: {
+        arity: [1, 1],
+        options: {
+          resume: {
+            description: 'Accept [x] and [-] steps so a partly executed plan validates.',
+            type: 'boolean',
+          },
+        },
+        positionals: '<absolute-plan-path>',
+        run: async (input) => {
+          const requested = input.positionals[0] ?? '';
+          if (!requested.startsWith('/')) {
+            throw new UsageError('The plan path must be absolute.');
+          }
+          const planPath = resolve(requested);
+          const metadata = await checkStat(planPath);
+          if (!metadata.isFile()) {
+            throw new Error(`Plan path is not a regular file: ${planPath}`);
+          }
+          return validateAidpPlan(await read(planPath, 'utf8'), planPath, {
+            resume: input.values.resume === true,
+          });
+        },
+        summary: 'Validate one six-section AIDP plan and print its validation receipt.',
+      },
     },
+    defaultCommand: 'validate',
     script: 'scripts/plans/aidp-validator.ts',
-    summary: 'Validate one pending six-section AIDP plan and print its validation receipt.',
+    summary: 'Validate an AIDP plan, or print the plan template.',
   };
 };
 

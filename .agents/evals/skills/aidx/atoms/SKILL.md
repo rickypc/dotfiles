@@ -236,7 +236,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: bed1189e207c2d10782311ec17f22bb82293ad986529e7eec8ab15c3cfc4fc2a
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-fefdf0e8da
@@ -253,7 +253,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: fefdf0e8da895aada2a189fd794436e82d191f79c2230da57d0c01f6fe7aec4c
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-b533bf426d
@@ -386,7 +386,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-36ba82026c
+    id: r-d26b399965
     placements:
       - headingPath:
           - AIDX - Deterministic Execution Engine
@@ -395,11 +395,8 @@ atoms:
     probeIds:
       - train-21
     status: active
-    tags:
-      - boundary
-      - combined_pressure
-      - rule_meaning
-    textSha256: 36ba82026c5e3290af503784c9cff93a219a082cab0bc2b7935eab39ab71ae3d
+    tags: []
+    textSha256: d26b399965a730bae14f26c91358c3ea5536e0e458a7197e74042ff187306189
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -575,6 +572,35 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-6affec0cbb
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 4. Input & Context Schema
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 6affec0cbb87d51c1fad30b3b26226aa188129f8dfe594d211f063a7762a05ca
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-36ba82026c
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 4. Input & Context Schema
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - combined_pressure
+      - rule_meaning
+    textSha256: 36ba82026c5e3290af503784c9cff93a219a082cab0bc2b7935eab39ab71ae3d
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-3790c59eb5
     placements:
       - headingPath:
@@ -618,7 +644,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 0f8cb79e86ca42f5599fb54401f19e2282429a54f76a0a9e84c9a51ed73da5f5
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-24003092f2
@@ -870,7 +896,7 @@ Atoms for `skills/aidx/SKILL.md`.
 | `r-4d776a64b5` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Phase checkpoints and resume                      | 1      |
 | `r-a683cc134b` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
 | `r-82eada12bb` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
-| `r-36ba82026c` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
+| `r-d26b399965` | AIDX - Deterministic Execution Engine > 4. Input & Context Schema                                                          | 1      |
 | `r-4dd6bf7887` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain                                                         | 1      |
 | `r-10efbc59b8` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain                                                         | 1      |
 | `r-d93da1a58b` | AIDX - Deterministic Execution Engine > 5. Ordered Execution Chain > Completed-plan retirement                             | 1      |

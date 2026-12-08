@@ -1,3 +1,5 @@
+import { type PlanStep, parseWorkflowSteps } from '../../utils/plans/steps.js';
+
 interface Exclusion {
   readonly id: string;
   readonly tokens: readonly string[];
@@ -10,6 +12,12 @@ interface PhaseBlock {
 }
 
 export type PlanSections = Readonly<Record<string, string>>;
+
+export const itemLines = (section: string): readonly string[] =>
+  section
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => ITEM_LINE.test(line));
 
 const NUMBER_WORDS: readonly string[] = [
   'zero',
@@ -42,17 +50,40 @@ const LABEL_CLAIM = new RegExp(
 const OUTPUT_LABEL_ROW = /^\s*\d+\.\s+`[^`]+:`/u;
 const EXCLUSION_ROW = /Exclusion\s+(E-\d+)\s*\|\s*covers:\s*([^|\n]+)\|/giu;
 const INCLUDED_SCOPE = /\*\*Included scope\.?\*\*([\s\S]*?)(?:\n\s*\n|$)/iu;
-const TARGET_FIELD = /Target:\s*([^;\n]+)/iu;
-const TASK_ITEM = /^\s*- \[[ x-]\]/u;
 const READ_ONLY_TARGET = /\b(?:proposed|diff|read-only|report|preview|unchanged|hash)\b/iu;
 const COUNT_ROW = /Count\s+C-\d+`?\s*[|:]\s*([A-Za-z][A-Za-z ]*?)\s*=\s*(\d+)/giu;
 const CAP_ARITHMETIC = /(\d+)\s*x\s*(\d+)\s*=\s*(\d+)/giu;
 const CAP_CLAIM = /\bcap of (\d+)\b/giu;
-const EVIDENCE_RECORD = /\*\*Evidence record[^\n]*\n([\s\S]*?)(?=\n\*\*[^\n]+\*\*|$)/u;
-const EVIDENCE_STAMP = /\b(?:verified|verification|receipt|evidence:)/iu;
+const WORKING_DIRECTORY = /\*\*Working directory\.?\*\*\s*`\/[^`\n]+`/u;
+const FINAL_GATE = /\*\*Final gate\.?\*\*\s*`([^`\n]+)`/u;
+const REPAIR_CAP = /Repair-attempt cap[^:\n]*:\s*([A-Za-z0-9]+)/iu;
+const PROTOTYPE_BULLET =
+  /^- Prototype (?:P-\d+ \|.*\bcmd:.*\bout:.*\bconclusion:|none \| reason: \S)/u;
+const IMPACT_BULLET = /^- Consumer(?::.*\| risk:.*\| proof:|\s+none \| reason: \S)/u;
+const REQUIREMENT_ROW = /Requirement\s+(R-\d+)\s*\|([^\n]*)/gu;
+const REQUIREMENT_CELLS = ['actor/trigger:', 'result:', 'must-not:', 'proof:'] as const;
+const REQUIREMENT_ID = /^R-\d+$/u;
+const VERIFICATION_ID = /\b(?:R-\d+|S[1-9]\d*)\b/gu;
+const SANITIZER = /\bsanitize-hidden\.ts\b/u;
+const WRITE_FLAG = /--write\b/u;
+const FILE_STAMP = /\bfile:[^\s:]+:\d+/iu;
+const ITEM_LINE = /^[-*+]\s+|^\d+[.)]\s+|^\|[^|]/u;
 const REGISTER_ROW = /^\|\s*(PD-\d+)\s*\|([^|]*)\|([^|]*)\|([^|]*)\|\s*$/gmu;
 const REGISTER_REFERENCE = /\bPD-\d+\b/gu;
 const PHASE_HEADER = /^### Phase (\d+) - (.+)$/gmu;
+
+const blockBullets = (target: string, name: string): readonly string[] | undefined => {
+  const block = new RegExp(
+    `\\*\\*${name}[^\\n]*\\n([\\s\\S]*?)(?=\\n\\*\\*[^\\n]+\\*\\*|$)`,
+    'u',
+  ).exec(target);
+  return block === null
+    ? undefined
+    : (block[1] ?? '')
+        .split(/\n(?=- )/u)
+        .map((bullet) => bullet.trim().replace(/\s*\n\s*/gu, ' '))
+        .filter((bullet) => bullet.startsWith('- '));
+};
 
 const capIssues = (body: string, execution: string): readonly string[] => {
   const registered = new Set<number>();
@@ -106,12 +137,24 @@ const coveredToken = (text: string, exclusion: Exclusion): string | undefined =>
     new RegExp(`(?<![A-Za-z0-9_])${escapeRegExp(token)}(?![A-Za-z0-9_])`, 'iu').test(text),
   );
 
+const hasStamp = (bullet: string): boolean =>
+  (/\bcmd:/iu.test(bullet) && /\bout:/iu.test(bullet))
+  || FILE_STAMP.test(bullet)
+  || /\breceipt:/iu.test(bullet);
+
 const evidenceIssues = (target: string): readonly string[] =>
-  (EVIDENCE_RECORD.exec(target)?.[1] ?? '')
-    .split(/\n(?=- )/u)
-    .map((bullet) => bullet.trim())
-    .filter((bullet) => bullet.startsWith('- ') && !EVIDENCE_STAMP.test(bullet))
-    .map((bullet) => `Evidence record bullet lacks a verification stamp: "${bullet.slice(0, 60)}"`);
+  (blockBullets(target, 'Evidence record') ?? [])
+    .filter((bullet) => !hasStamp(bullet))
+    .map(
+      (bullet) =>
+        `Evidence record bullet lacks a cmd: plus out:, file:path:line, or receipt: stamp: "${bullet.slice(0, 60)}"`,
+    );
+
+const listOf = (value: string | undefined): readonly string[] =>
+  (value ?? '').split(',').map((entry) => entry.trim());
+
+const mapsOf = (step: PlanStep): readonly string[] =>
+  listOf(step.fields.Maps).filter((entry) => REQUIREMENT_ID.test(entry));
 
 const outputLabels = (output: string): number =>
   output.split('\n').filter((line) => OUTPUT_LABEL_ROW.test(line)).length;
@@ -125,25 +168,22 @@ const parseExclusions = (target: string): readonly Exclusion[] =>
       .filter((token) => token.length > 0),
   }));
 
-const exclusionIssues = (target: string, workflow: string): readonly string[] => {
+const exclusionIssues = (target: string, steps: readonly PlanStep[]): readonly string[] => {
   const scope = INCLUDED_SCOPE.exec(target)?.[1] ?? '';
-  const fields = workflow
-    .split('\n')
-    .filter((line) => TASK_ITEM.test(line))
-    .map((line) => TARGET_FIELD.exec(line)?.[1] ?? '');
   return parseExclusions(target).flatMap((exclusion) => {
     const scopeToken = coveredToken(scope, exclusion);
     const issues = scopeToken
       ? [`Included scope names "${scopeToken}", which Exclusion ${exclusion.id} excludes.`]
       : [];
-    fields.forEach((field, index) => {
+    for (const step of steps) {
+      const field = step.fields.Target ?? '';
       const token = coveredToken(field, exclusion);
       if (token && !READ_ONLY_TARGET.test(field)) {
         issues.push(
-          `Workflow step ${index + 1} targets "${token}", which Exclusion ${exclusion.id} excludes.`,
+          `Workflow step ${step.id} targets "${token}", which Exclusion ${exclusion.id} excludes.`,
         );
       }
-    });
+    }
     return issues;
   });
 };
@@ -161,9 +201,12 @@ const phaseBlocks = (workflow: string): readonly PhaseBlock[] => {
 };
 
 const phaseIssues = (blocks: readonly PhaseBlock[]): readonly string[] => {
+  if (blocks.length === 0) {
+    return [];
+  }
   const issues = /\bpreflight\b/iu.test(blocks[0].name)
     ? []
-    : ['Phase 1 must be a Preflight phase when the plan has two or more phases.'];
+    : ['Phase 1 must be a Preflight phase.'];
   for (const block of blocks) {
     if (!/\bDeliverable:/u.test(block.text)) {
       issues.push(`Phase ${block.number} completion criteria must state a Deliverable:.`);
@@ -199,6 +242,72 @@ const registerIssues = (body: string, target: string): readonly string[] => {
   return issues;
 };
 
+const requirementIssues = (
+  rows: readonly RegExpExecArray[],
+  steps: readonly PlanStep[],
+): readonly string[] => {
+  if (rows.length === 0) {
+    return ['TARGET DIRECTIVES must list at least one Requirement R-n row.'];
+  }
+  const mapped = new Set(steps.flatMap(mapsOf));
+  const declared = new Set(rows.map((row) => row[1]));
+  return [
+    ...rows.flatMap((row) =>
+      REQUIREMENT_CELLS.filter((cell) => !(row[2] ?? '').includes(cell)).map(
+        (cell) => `Requirement ${row[1]} lacks the ${cell} cell.`,
+      ),
+    ),
+    ...rows
+      .filter((row) => !mapped.has(row[1] ?? ''))
+      .map((row) => `Requirement ${row[1]} is mapped by no workflow step.`),
+    ...steps.flatMap((step) =>
+      mapsOf(step)
+        .filter((id) => !declared.has(id))
+        .map((id) => `${step.id} Maps ${id}, which no Requirement row declares.`),
+    ),
+  ];
+};
+
+const sanitizerIssues = (
+  steps: readonly PlanStep[],
+  finalGate: string | undefined,
+): readonly string[] => {
+  const dry = steps.findIndex(
+    (step) => step.kind === 'run' && SANITIZER.test(step.command) && !WRITE_FLAG.test(step.command),
+  );
+  if (dry < 0) {
+    return ['Workflow must contain the sanitizer dry run as a run step of sanitize-hidden.ts.'];
+  }
+  const write = steps[dry + 1];
+  const gate = steps[dry + 2];
+  const issues: string[] = [];
+  if (write === undefined || !SANITIZER.test(write.command) || !WRITE_FLAG.test(write.command)) {
+    issues.push('The step after the sanitizer dry run must be the sanitizer --write pass.');
+  }
+  if (finalGate !== undefined && gate?.command !== finalGate) {
+    issues.push('The step after the sanitizer write pass must run the Final gate command.');
+  }
+  return issues;
+};
+
+const shapedBlock = (
+  target: string,
+  name: string,
+  shape: RegExp,
+  hint: string,
+): readonly string[] => {
+  const bullets = blockBullets(target, name);
+  if (bullets === undefined) {
+    return [`TARGET DIRECTIVES must contain a **${name}** block.`];
+  }
+  if (bullets.length === 0) {
+    return [`The ${name} block lists no bullet.`];
+  }
+  return bullets
+    .filter((bullet) => !shape.test(bullet))
+    .map((bullet) => `${name} bullet must read ${hint}: "${bullet.slice(0, 60)}"`);
+};
+
 const toCount = (token: string): number => {
   const numeric = Number(token);
   return Number.isInteger(numeric) ? numeric : NUMBER_WORDS.indexOf(token.toLowerCase());
@@ -215,24 +324,88 @@ const labelCountIssues = (body: string, labels: number): readonly string[] => {
     );
 };
 
+const lineIssues = (target: string, finalGate: string | undefined): readonly string[] => {
+  const issues: string[] = [];
+  if (!WORKING_DIRECTORY.test(target)) {
+    issues.push(
+      'TARGET DIRECTIVES must state **Working directory.** as a backticked absolute path.',
+    );
+  }
+  if (finalGate === undefined) {
+    issues.push('TARGET DIRECTIVES must state **Final gate.** as a backticked command.');
+  }
+  const cap = REPAIR_CAP.exec(target)?.[1];
+  if (cap === undefined || !(toCount(cap) > 0)) {
+    issues.push('TARGET DIRECTIVES must state a Repair-attempt cap of at least one attempt.');
+  }
+  return issues;
+};
+
+const blockIssues = (target: string, finalGate: string | undefined): readonly string[] => [
+  ...evidenceIssues(target),
+  ...shapedBlock(
+    target,
+    'Prototype record',
+    PROTOTYPE_BULLET,
+    '"Prototype P-n | cmd: | out: | conclusion:" or "Prototype none | reason:"',
+  ),
+  ...shapedBlock(
+    target,
+    'Impact map',
+    IMPACT_BULLET,
+    '"Consumer: | risk: | proof:" or "Consumer none | reason:"',
+  ),
+  ...lineIssues(target, finalGate),
+];
+
+const verificationIssues = (verification: string, known: ReadonlySet<string>): readonly string[] =>
+  verification
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => ITEM_LINE.test(line))
+    .flatMap((item) => {
+      const ids = [...item.matchAll(VERIFICATION_ID)].map((match) => match[0]);
+      return ids.length === 0
+        ? [`Verification item names no R-n or S-n id: "${item.slice(0, 60)}"`]
+        : ids
+            .filter((id) => !known.has(id))
+            .map((id) => `Verification item names ${id}, which the plan does not declare.`);
+    });
+
+const coverageIssues = (
+  target: string,
+  verification: string,
+  steps: readonly PlanStep[],
+): readonly string[] => {
+  const rows = [...target.matchAll(REQUIREMENT_ROW)];
+  const known = new Set([...rows.map((row) => row[1] ?? ''), ...steps.map((step) => step.id)]);
+  return [...requirementIssues(rows, steps), ...verificationIssues(verification, known)];
+};
+
 export const consistencyIssues = (body: string, sections: PlanSections): readonly string[] => {
   const target = sections['TARGET DIRECTIVES'] ?? '';
   const workflow = sections['CHRONOLOGICAL WORKFLOW'] ?? '';
   const output = sections['RIGID OUTPUT SCHEMA'] ?? '';
+  const verification = sections['SYSTEMATIC VERIFICATION CHECKLIST'] ?? '';
   const execution = [
     workflow,
     sections['TOOL STRATEGY & FALLBACKS'] ?? '',
-    sections['SYSTEMATIC VERIFICATION CHECKLIST'] ?? '',
+    verification,
     output,
   ].join('\n');
   const blocks = phaseBlocks(workflow);
   const labels = outputLabels(output);
+  const steps = parseWorkflowSteps(workflow).steps;
+  const finalGate = FINAL_GATE.exec(target)?.[1];
   return [
     ...labelCountIssues(body, labels),
-    ...exclusionIssues(target, workflow),
+    ...exclusionIssues(target, steps),
     ...countIssues(body, labels, blocks.length),
     ...capIssues(body, execution),
-    ...evidenceIssues(target),
-    ...(blocks.length >= 2 ? [...registerIssues(body, target), ...phaseIssues(blocks)] : []),
+    ...blockIssues(target, finalGate),
+    ...coverageIssues(target, verification, steps),
+    ...sanitizerIssues(steps, finalGate),
+    ...registerIssues(body, target),
+    ...phaseIssues(blocks),
   ];
 };

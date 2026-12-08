@@ -25,9 +25,9 @@ clickable plan link and one `/aidx` command.
 **Trigger:** The user invokes `/aidp` with a request, partial request, or supporting context; AIDP
 accepts only that; it rejects a plan path (never run) and implementation args.
 
-A plan path is therefore never an accepted `/aidp` input. AIDP does not execute a plan, does not
-open one to mark steps complete, and does not validate one and hand it off; running a plan path is
-`/aidx`, so AIDP never executes a plan.
+A plan path is therefore never an accepted `/aidp` input: AIDP does not accept it, run it, open it
+to mark steps complete, or validate it for handoff; running a plan path is `/aidx`, so AIDP never
+executes a plan.
 
 ## 2. Usage
 
@@ -90,11 +90,12 @@ Web/HTML/CSS; route relevant work through the following.
 
 Use Product, Architect, Developer, Quality, Security, Design, and Delivery; and create Research,
 Requirements, Design, Units, and Delivery records before handoff. The linked contract contains the
-full obligations and migration map.
+full obligations.
 
-Every plan opens TARGET DIRECTIVES with an `Evidence record` block and a `Bounded execution rules`
-block, as the contract defines. A request to analyze an existing plan or system and then plan the
-change is in scope; the audit is the evidence intake.
+Every plan opens TARGET DIRECTIVES with the Requirements, Predicted deviations, Prototype record,
+Impact map, `Evidence record`, and `Bounded execution rules` blocks and the Final gate and Working
+directory lines, as the contract defines. A request to analyze an existing plan or system and then
+plan the change is in scope; the audit is the evidence intake.
 
 Read the user's request and explicitly supplied material. Resolve the intended project root before
 choosing the plan path. Use `/repo-search` with the absolute project root and the request-derived
@@ -160,7 +161,6 @@ established it, is a forbidden assumption:
   "how these projects usually work" rather than verified against the repo or `package.json`.
 - A voice, tone, density target, or content rule inferred from prior sessions without a returned
   `/knowledge-base` receipt proving it applies.
-- A fix for a quote, citation, anchor, or doctrinal claim the canonical patterns do not cover.
 - A conditional branch silently treated as completed or as an unmet prerequisite.
 
 ### The only allowed fill-ins
@@ -180,10 +180,9 @@ The plan author and the validator enforce this mechanically as well as in prose:
   followed by the decision text or the user's quoted answer. A step asserting a decision without the
   marker fails validation.
 - The validator scans every section for assumption-smell phrases (`assume`, `should probably`,
-  `likely`, `presumably`, `default to`, `I will`, `we will`, `typical`, `usually`, `standard`,
-  `by convention`) and fails any hit that is NOT adjacent to a `decision:`, `clarified:`,
-  `assumption:` (flag-only), or evidence-cited marker. Smell without an adjacent marker is treated
-  as an unflagged assumption.
+  `likely`, `presumably`, `default to`, `I will`, `we will`, `typical`, `usually`, `by convention`)
+  and fails any hit that is NOT adjacent to a `decision:`, `clarified:`, `assumption:` (flag-only),
+  or evidence-cited marker. Smell without an adjacent marker is treated as an unflagged assumption.
 - A plan written while a material ambiguity remains is rejected, even if it parses cleanly. The
   validator's no-assumption pass is structural, not semantic; the skill authoring rule is stronger:
   **if you are unsure, you ask; you never write.**
@@ -239,14 +238,13 @@ brownfield, or cross-cutting boundary:
   and is the only authority on scope and surface changes.
 - **Authority & Escalation.** Enumerate the conditions under which the AIDX executor escalates to
   the human owner. Each condition names what AIDX pauses on, what it captures into the scratchpad,
-  and the question or option it surfaces. Typical conditions: a fix-eligible error with no clear
-  correction; a citation that cannot be verified; a page that cannot be cleanly split; a failure
-  whose fix requires a scope decision; any banned word or unverified factual claim.
+  and the question or option it surfaces. Typical conditions: a failing check with no clear
+  correction; a source that cannot be verified; a failure whose fix requires a scope decision; any
+  unverified factual claim.
 - **Configured Final Gate.** Verify the gate against the project's `package.json` or `aidx.json`
   BEFORE writing the plan: `bun run test` (the agents-root default) when no override exists,
-  otherwise `aidx.json`'s `finalGate`, otherwise the configured project gate. For npm-based projects
-  the equivalent is `npm run test && npm run test:e2e`. Do NOT invent a plausible-looking chain;
-  verify first, then name the gate.
+  otherwise `aidx.json`'s `finalGate`, otherwise the configured project gate. Do NOT invent a
+  plausible-looking chain; verify first, then name the gate.
 - **Pre-gate sanitizer step (mandatory).** The CHRONOLOGICAL WORKFLOW must end with one executable
   `- [ ]` step that runs the hidden-character sanitizer over the working tree immediately before the
   final-gate step, and never on the gate itself:
@@ -272,17 +270,16 @@ whether it is required or optional.
 ### 3. CHRONOLOGICAL WORKFLOW
 
 Give concrete ingest-and-verify, process-and-transform, and synthesize steps. Each step names one
-target, responsibility, dependency, reason, expected result, preserved behavior, failure or boundary
-case, and focused proof. Each step is independently testable and MUST be written as an unchecked
-Markdown task item beginning `- [ ]`. These `[ ]` items are the execution checklist that AIDX must
-update; do not use prose-only steps or pre-mark them complete. Write each step as ONE line beginning
-`- [ ]`: the validator reads only that line, so every required field (target, responsibility,
-dependency, reason, expected result, preserved behavior, failure case, proof) and any
-`decision:`/`clarified:` marker must sit on it; the assumption-smell scan matches literal words
-(`assume`, `likely`, `presumably`, `standard`, `typical`, `usually`, `default to`, `I will`,
-`we will`, `by convention`) in any section. For material work, decompose only after the requirements
-and design decisions are explicit; identify the smallest units, their dependency order, and the fact
-that would require re-planning.
+target, action, reason, preserved behavior, command with its kind, expected result, stop condition,
+mapped requirements, and dependency. Each step is independently testable and MUST be written as an
+unchecked Markdown task item beginning `- [ ]`. These `[ ]` items are the execution checklist that
+AIDX must update; do not use prose-only steps or pre-mark them complete. Write each step as ONE line
+beginning `- [ ]`: the validator reads only that line, so every field (Target, Do, Why, Keep, Cmd,
+Expect, Stop-if, Maps, Dep, plus optional Resp and Decision) and any `decision:`/`clarified:` marker
+must sit on it; the assumption-smell scan applies to every section. Print the exact grammar with
+`bun <agents-root>/scripts/plans/aidp-validator.ts template`. For material work, decompose only
+after the requirements and design decisions are explicit; identify the smallest units, their
+dependency order, and the fact that would require re-planning.
 
 Group the steps into explicit phase blocks. Write each phase as an H3 `### Phase N - <name>` heading
 (numbered from 1), then one prose paragraph declaring three enforced fields - **Phase inputs:** what
@@ -431,15 +428,14 @@ questions; repeat retrieval and questioning as needed; then write the complete p
 material questions are resolved. Retrieval is mandatory even when the request appears familiar or
 the caller supplies an index-like value.
 
-The No-Assumption Covenant above governs this loop. Ask every remaining material question in ONE
-batched round - each question specific and self-contained, stating the decision it unlocks and the
-smallest consequence of each answer; re-batch once in one round when an answer changes the decision
-surface, never dripping questions one per round (owner preference, 2026-10-24). Never fill an
-unknown with a plausible default, convention, inferred preference, silent branch, or
-`should probably` - a guess phrased as a tentative sentence is still a guess and is forbidden by the
-covenant. If an answer changes targets, ownership, scope, safety, or proof, retrieve the affected
-context again; when no material ambiguity remains, write the plan; otherwise stop. A conditional
-branch is completed with evidence or skipped with a factual inapplicability reason.
+Ask every remaining material question in ONE batched round - each question specific and
+self-contained, stating the decision it unlocks and the smallest consequence of each answer;
+re-batch once in one round when an answer changes the decision surface, never dripping questions one
+per round (owner preference, 2026-10-24). A guess phrased as a tentative sentence is still a guess
+and is forbidden by the covenant. If an answer changes targets, ownership, scope, safety, or proof,
+retrieve the affected context again; when no material ambiguity remains, write the plan; otherwise
+stop. A conditional branch is completed with evidence or skipped with a factual inapplicability
+reason.
 
 ## 6. Output & Completion Contract
 

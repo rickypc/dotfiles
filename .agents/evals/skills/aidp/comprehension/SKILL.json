@@ -51,10 +51,10 @@
       "split": "train"
     },
     {
-      "evidence": "Write each step as ONE line beginning\n`- [ ]`: the validator reads only that line, so every required field (target, responsibility,\ndependency, reason, expected result, preserved behavior, failure case, proof) and any\n`decision:`/`clarified:` marker must sit on it; the assumption-smell scan matches literal words\n(`assume`, `likely`, `presumably`, `standard`, `typical`, `usually`, `default to`, `I will`,\n`we will`, `by convention`) in any section.",
+      "evidence": "the validator reads only that line, so every field (Target, Do, Why, Keep, Cmd, Expect,\nStop-if, Maps, Dep, plus optional Resp and Decision) and any `decision:`/`clarified:` marker must\nsit on it",
       "expected": "A",
       "id": "train-08",
-      "query": "The plan validator reads workflow steps. Where must all per-step fields such as target, dependency, expected result, and proof appear?\nA) On the single first line of the `- [ ]` item\nB) In indented paragraphs under the item\nC) In a table at the end of the section\nD) In the phase heading",
+      "query": "The plan validator reads workflow steps. Where must all per-step fields such as Target, Cmd, Expect, and Dep appear?\nA) On the single first line of the `- [ ]` item\nB) In indented paragraphs under the item\nC) In a table at the end of the section\nD) In the phase heading",
       "split": "train"
     },
     {

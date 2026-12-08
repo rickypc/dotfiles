@@ -134,6 +134,23 @@ const capMaxima = (records: readonly DeltaRecord[]): readonly string[] => {
     .map(([id, value]) => `cap ${id}: max used/planned ${value}`);
 };
 
+const RECENT_NOTES = 5;
+
+const classLines = (records: readonly DeltaRecord[]): readonly string[] =>
+  DEVIATION_CLASSES.map(
+    (name) =>
+      `class ${name}: ${records.flatMap((record) => record.deviations).filter((deviation) => deviation.class === name).length}`,
+  );
+
+const noteLines = (records: readonly DeltaRecord[]): readonly string[] =>
+  records
+    .flatMap((record) =>
+      record.deviations.map(
+        (deviation) => `note ${deviation.class} ${record.plan}: ${deviation.note}`,
+      ),
+    )
+    .slice(-RECENT_NOTES);
+
 const sortedKeys = (_key: string, value: unknown): unknown =>
   isRecord(value)
     ? Object.fromEntries(Object.entries(value).sort(([left], [right]) => left.localeCompare(right)))
@@ -287,6 +304,8 @@ export const deltaHistory = async (
     ...records.map(
       (record) => `run ${record.plan}: unforeseen ${record.unforeseen} score ${record.score}`,
     ),
+    ...classLines(records),
+    ...noteLines(records),
     ...malformed,
   ].join('\n');
 };

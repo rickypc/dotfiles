@@ -2,7 +2,7 @@
 
 This reference is owned by `/aidx`. It is self-contained and retains the useful language, role,
 quality, security, UI, brownfield, and delivery obligations needed to execute a plan after the
-retired lifecycle tree is removed.
+retired lifecycle tree is removed. Runtime scripts and lifecycle state are not copied.
 
 ## Evidence ledger and work packets
 
@@ -17,6 +17,10 @@ research, requirements, design, units, delivery, review, and validation. The ord
 5. delivery;
 6. review (always before validation);
 7. validation (always last).
+
+The plan's phases carry these packets, one step at a time. The review, test-generator, and browser
+routes are plan steps of kind `skill`; a `user-run` step waits for the human owner's observed output
+and a `manual` step records the observation.
 
 Each packet must retain its source, owner, target, expected result, dependency, acceptance mapping,
 proof, and limitation. A missing required field is a stop unless the plan explicitly defines a safe
@@ -105,12 +109,3 @@ preserve unaffected work when evidence changes a requirement, boundary, owner, d
 assumption, architecture, or proof strategy. Do not silently widen scope, rewrite the plan, invent a
 fallback, or claim success from a stale receipt, partial check, coverage number, screenshot, or
 green unrelated gate.
-
-## Source migration map
-
-This contract incorporates the reviewed language common/profile guidance,
-architect/developer/product/quality/security/design/delivery role contracts, shared evidence,
-brownfield, work-packet, verification, and rules-reading guidance, plus the useful construction,
-requirements, UI, NFR, reverse engineering, and recovery obligations. Runtime scripts, lifecycle
-state, duplicated stage machinery, and implementation-specific examples were not copied because
-execution must remain plan-directed and project-owned.

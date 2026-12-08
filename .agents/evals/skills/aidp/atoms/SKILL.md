@@ -144,7 +144,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: b8599a09e6e0b1e6655b530163599b2f12bf66cb4d563b271a62e27c3717e31e
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-6147a004c5
@@ -291,7 +291,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-3111019843
+    id: r-4d31b66695
     placements:
       - headingPath:
           - AIDP - Architect of Execution
@@ -302,7 +302,7 @@ atoms:
       - train-08
     status: active
     tags: []
-    textSha256: 3111019843644331b51677804fbb0aeeefda75d3f5a0b117ef00d57c4c6c53a0
+    textSha256: 4d31b666956bc717913a110797467376e2e5790d794e22cb04b63d5e366d0cef
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -390,7 +390,7 @@ atoms:
     status: active
     tags: []
     textSha256: f7536477305082d3a4af085d61ba6ccda4b5e0cf338d01927f02635d3f9bb237
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-077e65035a
@@ -440,7 +440,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 4210d893e56d0034d50bdbc58964c8a22265227d73e6b294e1a6a3deb7e179fe
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-945b070ebc
@@ -471,7 +471,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 6a471ec0babe4c6e48ad06edf1b3e9d8a2de85694f42af7a1f4ddd50f936b6c4
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-ae557aa9c1
@@ -486,6 +486,20 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: ae557aa9c16a41f6cb9c5e0dd436d0f866fd43b08769dde5f587a5f3b3586209
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-3111019843
+    placements:
+      - headingPath:
+          - AIDP - Architect of Execution
+          - 4. Input & Context Schema
+          - 3. CHRONOLOGICAL WORKFLOW
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 3111019843644331b51677804fbb0aeeefda75d3f5a0b117ef00d57c4c6c53a0
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -916,7 +930,7 @@ Atoms for `skills/aidp/SKILL.md`.
 | `r-05fc238a6b` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
 | `r-c0953c8841` | AIDP - Architect of Execution > 4. Input & Context Schema > 1. TARGET DIRECTIVES                   | 2      |
 | `r-6210b3d8e8` | AIDP - Architect of Execution > 4. Input & Context Schema > 1. TARGET DIRECTIVES                   | 1      |
-| `r-3111019843` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
+| `r-4d31b66695` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
 | `r-0b6a9890db` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
 | `r-d07a7b66c2` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
 | `r-693f3ee108` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |

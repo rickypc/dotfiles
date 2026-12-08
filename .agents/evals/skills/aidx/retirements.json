@@ -111,6 +111,14 @@
     {
       "caseId": "atom:r-f74dc9a964",
       "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-36ba82026c",
+      "reason": "The minor-versus-material gap rule is replaced by one stop rule: any plan gap stops execution."
+    },
+    {
+      "caseId": "atom:r-6affec0cbb",
+      "reason": "The one-stop gap rule was reworded to also name minor and material omissions so the eval case text still holds."
     }
   ],
   "schemaVersion": 1

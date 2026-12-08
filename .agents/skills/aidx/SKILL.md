@@ -77,10 +77,6 @@ TypeScript, React, or Web/HTML/CSS changes through their relevant proof obligati
 Product, Architect, Developer, Quality, Security, Design, and Delivery responsibilities named by the
 plan. Preserve work packets, acceptance mapping, completion proof, and limitations.
 
-The active package is self-contained. Runtime scripts and duplicated lifecycle machinery from the
-source material are not copied. See the Source migration map; reusable execution contracts are
-retained in the owned reference above.
-
 ### Role routing during execution
 
 The plan names the applicable Product, Architect, Developer, Quality, Security, Design, and Delivery
@@ -140,22 +136,19 @@ Finish the named proof for one action before starting the next. Use Section 4 on
 primary path is empty or fails, and retain the fallback result. Run every Section 5 check after the
 work and map the result directly into Section 6.
 
-Do not skip, reorder, batch, or silently broaden steps. Route specialized work only through the
-owner explicitly named by the plan. Treat a gap in the plan by its size:
+Do not skip, reorder, batch, or silently broaden steps. Independent read-only calls inside one step
+may be batched; steps run one at a time. Route specialized work only through the owner explicitly
+named by the plan.
 
-- A minor path omission is resolved from unambiguous local context, and execution continues. If a
-  step names a file without a directory and only one such file exists locally, use that file.
-  Example: a step names `config.ts` with no directory and only one `config.ts` exists locally.
-- A material omission stops execution. Example: a step does not say which database to migrate. A
-  scope change, an unsafe action, or a missing owner is also material.
-- Never pick the most likely value for a material omission.
+Drive the plan with `bun <agents-root>/scripts/plans/aidx-step.ts <verb> <absolute-plan-path>`:
+`start` once, then repeat `next`, do the step, and `done <step-id>`; use `skip`, `retry`,
+`deviation`, and `cap` as their situations arise, and finish with `close`. The runner runs each
+`run` command itself, compares it with Expect, and flips only that step's checkbox.
 
-Resolution order for mixed gaps: a minor gap is resolved from local context and execution continues
-through it before any stop is considered. A material gap is a separate stop condition that applies
-only to itself, so it never blocks the minor resolution around it. Only the material gap stops the
-run.
-
-With one minor gap and one material gap, resolve the minor one and stop for the material one.
+Any gap in the plan, a minor path omission or a material omission, is a stop, never a judgment call:
+report it with the decision needed and never pick the most likely value. Example: a step names
+`config.ts` with no directory, or does not say which database to migrate. A scope change, an unsafe
+action, or a missing owner is also a stop.
 
 Implement the smallest compatible change and reuse verified extension points, types, conventions,
 configuration, and test helpers. Keep persistence, serialization, authorization, public types,
@@ -174,12 +167,11 @@ Do not criticize, negotiate, or pass the plan back merely because execution is i
 add an unlisted fallback or change the plan's objective. If a required input is null, ambiguous,
 unavailable, or unverifiable, stop before mutation and report the exact failure; do not guess. If a
 proof fails, preserve the plan and work, report the target and observed result, and do not claim
-success. At preflight AIDX runs
-`bun <agents-root>/scripts/plans/aidp-validator.ts <absolute-plan-path>` on the pending plan and
-stops on any finding. Every phase checkpoint carries a deviation log: each deviation has a class of
-contradiction, env-fact, scope-change, cap-exceeded, unplanned-step, noise-retry, or stale-evidence,
-and a `registerId` equal to a Predicted deviations id when the plan foresaw it. A contradiction
-inside the plan stops execution with one question to the human owner.
+success. At preflight AIDX runs `start`, which validates the plan in resume mode and pins its body
+hash, and stops on any finding. Every phase checkpoint carries a deviation log: each deviation has a
+class of contradiction, env-fact, scope-change, cap-exceeded, unplanned-step, noise-retry, or
+stale-evidence, and a `registerId` equal to a Predicted deviations id when the plan foresaw it. A
+contradiction inside the plan stops execution with one question to the human owner.
 
 If discovered evidence invalidates a requirement, boundary, owner, dependency, risk assumption,
 architecture, or proof strategy, stop at the named re-plan trigger. Preserve unaffected work and
@@ -221,16 +213,11 @@ enforce completion for the flag (that is AIDX's job), so AIDX must verify the cl
 Never remove a plan selected for distillation before the KB receipt succeeds; the importer moves the
 source only after its own write+receipt succeeds. The closeout output MUST name the exact
 `retiredTo` path returned by the importer (or the `~/.Trash/` destination for the remove-only case);
-a missing `retiredTo` in the closeout is an unfinished retirement, not a soft option. Before the
-completed-plan validator, run:
-
-```text
-bun <agents-root>/scripts/plans/aidx-delta.ts record <absolute-plan-path> <absolute-observations-path>
-```
-
-so the sibling `.delta.json` exists; the validator fails without it, and `import-plan` carries the
-delta into the knowledge base before retirement. The completion report's last block is the suggested
-commit message defined in Section 6; it prints after the `retiredTo` receipt and is advisory only.
+a missing `retiredTo` in the closeout is an unfinished retirement, not a soft option. The runner's
+`close` writes the sibling `.delta.json` from the recorded deviations and caps before it runs the
+completed-plan validator; the validator fails without it, and `import-plan` carries the delta into
+the knowledge base before retirement. The completion report's last block is the suggested commit
+message defined in Section 6; it prints after the `retiredTo` receipt and is advisory only.
 
 ## 6. Output & Completion Contract
 

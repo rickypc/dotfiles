@@ -291,6 +291,15 @@ describe('history', () => {
         'cap repairs: max used/planned 0',
         'run sample-plan.md: unforeseen 1 score 0.25',
         'run two.md: unforeseen 0 score 0',
+        'class contradiction: 1',
+        'class env-fact: 0',
+        'class scope-change: 0',
+        'class cap-exceeded: 0',
+        'class unplanned-step: 0',
+        'class noise-retry: 1',
+        'class stale-evidence: 0',
+        'note noise-retry sample-plan.md: flip',
+        'note contradiction sample-plan.md: label words',
       ].join('\n'),
     ]);
   });
@@ -320,7 +329,19 @@ describe('history', () => {
     const printed: string[] = [];
     printed.push(...(await exec(['history', '/work/.agents'])).out);
     expect(printed[0]).toBe(
-      'runs: 0\nmalformed /work/.agents/plans/Idx-a/bad.delta.json: Delta record must be an object with schemaVersion 1.',
+      [
+        'runs: 0',
+        ...[
+          'contradiction',
+          'env-fact',
+          'scope-change',
+          'cap-exceeded',
+          'unplanned-step',
+          'noise-retry',
+          'stale-evidence',
+        ].map((name) => `class ${name}: 0`),
+        'malformed /work/.agents/plans/Idx-a/bad.delta.json: Delta record must be an object with schemaVersion 1.',
+      ].join('\n'),
     );
   });
 
@@ -334,6 +355,39 @@ describe('history', () => {
     const { code, err } = await exec(['history', '/work/.agents'], broken);
     expect(code).toBe(1);
     expect(err[0]).toMatch(/EACCES/u);
+  });
+});
+
+describe('history notes', () => {
+  const deltaFile = (name: string, value: object): void => {
+    files.set(`/work/.agents/plans/Idx-a/${name}.delta.json`, renderDelta(value as never));
+  };
+
+  test('keeps only the five most recent notes across records, oldest first', async () => {
+    const note = (index: number) => ({ class: 'env-fact', note: `n${index}`, registerId: 'PD-1' });
+    deltaFile('a', {
+      ...record,
+      deviations: [note(1), note(2), note(3)],
+      score: 0,
+      unforeseen: 0,
+    });
+    deltaFile('b', {
+      ...record,
+      deviations: [note(4), note(5), note(6), note(7)],
+      plan: 'b.md',
+      score: 0,
+      unforeseen: 0,
+    });
+    const printed = (await exec(['history', '/work/.agents'])).out[0] ?? '';
+    const notes = printed.split('\n').filter((line) => line.startsWith('note '));
+    expect(notes).toEqual([
+      'note env-fact sample-plan.md: n3',
+      'note env-fact b.md: n4',
+      'note env-fact b.md: n5',
+      'note env-fact b.md: n6',
+      'note env-fact b.md: n7',
+    ]);
+    expect(printed).toContain('class env-fact: 7');
   });
 });
 

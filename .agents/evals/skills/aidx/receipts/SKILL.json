@@ -79,12 +79,12 @@
   },
   "probeSet": {
     "path": "evals/skills/aidx/comprehension/SKILL.json",
-    "sha256": "8cc18d65ce7f243aa79e70594fb29fcbdfc14375d72932535e3111a770b8457c"
+    "sha256": "74839642f318568e61725f9138315782d548af39a6171cbf400396dddd4f5449"
   },
   "schema": 2,
-  "selfSha256": "36291a1f5df2626031efdb59d237a22915b12b8c227192eebaa4d6746042ed85",
+  "selfSha256": "a0c576e97afb9d259058316a3e6b7b489a0a7070f5cb4b31d26cd9e290a2c34a",
   "subject": {
     "path": "skills/aidx/SKILL.md",
-    "sha256": "414efe626febeb55c4332cdcfa775ede2f9a412ffdfaf7e39088e2f21ab719af"
+    "sha256": "680a51c35c1112879db8c6606f19835541e85467c17fde99b49cdb5d151a8ab0"
   }
 }
