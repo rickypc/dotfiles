@@ -86,10 +86,10 @@
       "split": "train"
     },
     {
-      "evidence": "The search never creates an index. If no ready index exists, report the caveat and answer with the local fallback.",
+      "evidence": "If no index exists, `search` creates the first full index with that same job",
       "expected": "A",
       "id": "train-11",
-      "query": "The agent runs a search and no index exists for the root. What does search do?\nA) It never creates an index; the missing index is a caveat and the local fallback answers\nB) It creates an index, then searches\nC) It stops with an error\nD) It asks the user to build an index",
+      "query": "The agent runs a search and no index exists for the root. What does search do?\nA) It creates the first full index with an async job capped at 20 seconds, and answers from the local fallback with a fallbackReason caveat if the job fails or times out\nB) It never creates an index and always answers from the local fallback\nC) It stops with an error\nD) It asks the user to build an index",
       "split": "train"
     },
     {
@@ -233,10 +233,10 @@
       "split": "train"
     },
     {
-      "evidence": "`read` creates an index only when no matching index exists.",
+      "evidence": "`read` creates an index when no matching index exists and refreshes a stale one",
       "expected": "A",
       "id": "train-24",
-      "query": "A ready matching index already exists and the user reads a dotted qualified name. Does the read path create an index?\nA) No, it indexes only when no matching index exists\nB) Yes, it always re-indexes to refresh\nC) Yes, but only the first time per day\nD) No, because read can never use an index",
+      "query": "A ready matching index exists and nothing in git is newer than its indexedAt. Does the read path create or refresh an index?\nA) No, it creates an index only when none matches and refreshes only a stale one\nB) Yes, it always re-indexes to refresh\nC) Yes, but only the first time per day\nD) No, because read can never use an index",
       "split": "train"
     },
     {

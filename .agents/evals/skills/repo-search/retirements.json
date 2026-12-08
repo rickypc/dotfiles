@@ -163,6 +163,30 @@
     {
       "caseId": "atom:r-806cf89966",
       "reason": "The atom lost its only active probe when the validation split was retired in favor of seeded counterfactual probes; the rule text is unchanged."
+    },
+    {
+      "caseId": "atom:r-d88b642651",
+      "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
+    },
+    {
+      "caseId": "atom:r-16e258eca6",
+      "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
+    },
+    {
+      "caseId": "atom:r-90a1df3d74",
+      "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
+    },
+    {
+      "caseId": "atom:r-7547a94632",
+      "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
+    },
+    {
+      "caseId": "atom:r-e68e3ef2fa",
+      "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
+    },
+    {
+      "caseId": "atom:r-e2fb391875",
+      "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
     }
   ],
   "schemaVersion": 1

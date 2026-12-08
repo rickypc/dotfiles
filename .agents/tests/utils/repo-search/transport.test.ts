@@ -51,6 +51,25 @@ const envelopeLine = (text: string, isError = false) =>
 
 const result = (stdout: string, code = 0) => ({ code, stderr: '', stdout });
 
+test('renders a boolean backend argument as flag text in the CLI transport command', () => {
+  const command = repoSearchCliCommand({
+    args: { async: true, repo_path: '/repo', status: false },
+    tool: 'index_repository',
+  });
+  expect(command.args).toEqual([
+    'cli',
+    '--quiet',
+    '--json',
+    'index_repository',
+    '--async',
+    'true',
+    '--repo_path',
+    '/repo',
+    '--status',
+    'false',
+  ]);
+});
+
 test('renders one backend operation as the CLI transport command', () => {
   const previousXdgCacheHome = Bun.env.XDG_CACHE_HOME;
   try {

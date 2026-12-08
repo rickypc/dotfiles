@@ -44,6 +44,12 @@
     ],
     "validationPassed": 0
   },
+  "evidence": {
+    "counterfactual": {
+      "probes": 1,
+      "seed": 1431013550
+    }
+  },
   "measurement": {
     "trainFailed": [],
     "trainPassed": [
@@ -91,12 +97,12 @@
   },
   "probeSet": {
     "path": "evals/skills/repo-search/comprehension/SKILL.json",
-    "sha256": "eb950e741bd70e834f2b103edd4a37486d540fd7dfd3799104f1a1e61695f690"
+    "sha256": "13315635b0e30c28383fa0d129e8428153319dced3a3f729828ed8137afd3fbe"
   },
   "schema": 2,
-  "selfSha256": "a269633edb74e9fdf8e545b55763aae3e71108f81d9f7f3d277b0fcb2d75af13",
+  "selfSha256": "e4cd813fabcdc7996a17034a29cd3db055c74b7b7b50010f6526bdcf8dd281bc",
   "subject": {
     "path": "skills/repo-search/SKILL.md",
-    "sha256": "dc4d02c1915eb0a1222ca38bb1b068cbd164d8c8cb38791f38961f30bdd15dc2"
+    "sha256": "81ec644c1d4c6d376070f3b07d9fa59b87af01ff3b739e69de35d28755ffdaa9"
   }
 }

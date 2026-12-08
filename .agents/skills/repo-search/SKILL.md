@@ -100,14 +100,19 @@ in [usage-patterns.md](references/usage-patterns.md).
   bundled or vendored artifacts when relevant. Absence from an application manifest alone does not
   clear a packaged image. Route located binary candidates through the binary workflow; mark
   unavailable artifact evidence unverified.
-- **Index discipline:** The search never creates an index. If no ready index exists, report the
-  caveat and answer with the local fallback. `read` creates an index only when no matching index
-  exists. `inspect` requires a ready matching index; otherwise it returns an error receipt without
-  indexing. When a symbol `read` creates an index, run `re-check status` and
-  `retry the requested read once`. Treat every indexed path or symbol result as a candidate from the
-  index snapshot, not proof of current working-tree contents. When an answer depends on current file
-  contents, verify the relevant range with a bounded working-tree read and report any
-  index-freshness caveat.
+- **Index discipline:** A git root whose HEAD commit or changed or untracked files are newer than
+  `reliability.indexedAt` is stale, and the wrapper refreshes it with one asynchronous full index
+  job capped at 20 seconds before `search` or `read` answers; mode `fast` is never used. If no index
+  exists, `search` creates the first full index with that same job, and when the job fails or times
+  out it reports the `reliability.fallbackReason` caveat and answers from the old index or the local
+  fallback. `read` creates an index when no matching index exists and refreshes a stale one, the
+  wrapper never runs `allow-root` and reports its command text when a root is refused, and
+  `reliability.refreshed` and `reliability.fallbackReason` are always present. `inspect` requires a
+  ready matching index; otherwise it returns an error receipt without indexing. When a symbol `read`
+  creates an index, run `re-check status` and `retry the requested read once`. Treat every indexed
+  path or symbol result as a candidate from the index snapshot, not proof of current working-tree
+  contents. When an answer depends on current file contents, verify the relevant range with a
+  bounded working-tree read and report any index-freshness caveat.
 - **Query pipeline:** One-token queries make one `search_code` call with `mode: "full"`. The request
   is `search_code --mode full --pattern <pattern> --project <project>` (generic form:
   `search_code --mode full --pattern <query> --project <project>`), with the default 10-line
@@ -228,8 +233,8 @@ request -> enumerate approved root(s) when a bounded set is named
   storage path, a denial read as emptiness, or an answer without the envelope is a stop, not a
   result. A no-transport answer that carries the envelope and states its cause in
   `reliability.caveats` is a sanctioned result; only an answer without the envelope is a stop.
-- **Challenge:** With no matching index the search still answers from the staged fallback,
-  hidden-file-aware and without an index; with no transport at all the envelope says so in
-  `reliability.caveats` instead of failing silently.
+- **Challenge:** When the first index job fails or times out the search still answers from the
+  staged fallback, hidden-file-aware and without an index; with no transport at all the envelope
+  says so in `reliability.caveats` instead of failing silently.
 - **Independent verifier:** Wrapper receipts, the frozen matrix in `evals/`, envelope schema checks,
   and the `/skill-manager` validation chain verify the contract.

@@ -22,8 +22,8 @@
   },
   "evidence": {
     "counterfactual": {
-      "probes": 4,
-      "seed": 1263267595
+      "probes": 3,
+      "seed": 1431124156
     }
   },
   "measurement": {
@@ -49,12 +49,12 @@
   },
   "probeSet": {
     "path": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
-    "sha256": "cf5880372eb2db4ab413725d31392f3a2d11ab0574e07581be78684ba8d7ea15"
+    "sha256": "d48ebf65bc5a458ac7fad6d88a561ea1a7a3caba9ff951d99046ca7331bcc584"
   },
   "schema": 2,
-  "selfSha256": "7d41a2f50d1a2daad69cdf23a634ebe32778adadd682b597eaeea1f005e4a1e4",
+  "selfSha256": "840770a915b96a28da62e6f28d7784fc10048b14330d1779e2292c63d4ed18f8",
   "subject": {
     "path": "skills/repo-search/references/usage-patterns.md",
-    "sha256": "850cb8716a4c640e81f4e8ce9f1f059d7283e61a66c74f45f6dea7e3e6390c0e"
+    "sha256": "8eff8f62e58505bf4b8a39346b8f01b8b20facd0d9094088ce9f3e3fd4ae169f"
   }
 }

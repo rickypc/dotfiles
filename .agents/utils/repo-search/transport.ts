@@ -4,6 +4,9 @@ import type { CommandSpec } from '../contracts.js';
 import { bunExecutor, type CommandExecutor } from '../process.js';
 import { commandText, type SearchAttempt } from '../search-fallback.js';
 
+/** A backend argument value; booleans stay native because the backend rejects their string form. */
+export type BackendArgument = boolean | string;
+
 interface JsonRpcMessage {
   readonly error?: { readonly message?: unknown };
   readonly id?: unknown;
@@ -13,7 +16,7 @@ interface JsonRpcMessage {
 interface McpClientLike {
   readonly callTool: (
     name: string,
-    args: Readonly<Record<string, string>>,
+    args: Readonly<Record<string, BackendArgument>>,
     timeoutMs?: number,
   ) => Promise<RepoSearchBackendResult>;
   readonly close: () => Promise<void>;
@@ -23,7 +26,7 @@ export type McpClientThunk = () => Promise<McpClientLike | undefined>;
 
 /** One backend operation, rendered as MCP tool arguments or CLI flags by the transport. */
 export interface RepoSearchBackendCall {
-  readonly args: Readonly<Record<string, string>>;
+  readonly args: Readonly<Record<string, BackendArgument>>;
   readonly timeoutMs?: number;
   readonly tool: string;
 }
@@ -260,7 +263,7 @@ export const createSdkMcpClient = async (
         options?: { readonly capabilities?: Record<string, unknown> },
       ) => {
         readonly callTool: (request: {
-          readonly arguments?: Record<string, string>;
+          readonly arguments?: Record<string, BackendArgument>;
           readonly name: string;
         }) => Promise<unknown>;
         readonly close: () => Promise<void>;
@@ -357,7 +360,7 @@ export const repoSearchCliCommand = (
     '--quiet',
     '--json',
     call.tool,
-    ...Object.entries(call.args).flatMap(([name, value]) => [`--${name}`, value]),
+    ...Object.entries(call.args).flatMap(([name, value]) => [`--${name}`, String(value)]),
   ],
   command: binary ?? repoSearchBackendBinary(),
   cwd: backendCacheRoot(),

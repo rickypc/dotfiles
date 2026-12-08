@@ -2,10 +2,10 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "`source: \"fallback\"`, `results[].location` as `path:line`, slot-tagged results, caveat notes the missing index",
+      "evidence": "slot-tagged results",
       "expected": "A",
       "id": "train-01",
-      "query": "A caller searches an unindexed root for a literal that exists. What does the envelope show?\nA) source \"fallback\" with path:line locations and a caveat about the missing index\nB) source \"graph\" with identity-field matches\nC) status \"error\" and no results\nD) source \"binary\" with a gate receipt",
+      "query": "A caller searches a root whose index job failed or timed out, for a literal that exists. What does the envelope show?\nA) source \"fallback\" with path:line locations and a reliability.fallbackReason\nB) source \"graph\" with identity-field matches\nC) status \"error\" and no results\nD) source \"binary\" with a gate receipt",
       "split": "train"
     },
     {

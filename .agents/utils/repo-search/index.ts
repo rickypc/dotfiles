@@ -1,5 +1,6 @@
 // biome-ignore-all lint/style/noExcessiveLinesPerFile: the deterministic search and read pipelines stay one cohesive contract module.
 import { createHash } from 'node:crypto';
+import { stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import {
   type BinaryHeadReader,
@@ -19,6 +20,13 @@ import {
   stagedRgSearch,
 } from '../search-fallback.js';
 import {
+  ensureFreshIndex,
+  type FallbackReason,
+  type FreshnessDependencies,
+  reasonFor,
+  runIndexJob,
+} from './freshness.js';
+import {
   type RepoSearchBackendCall,
   type RepoSearchBackendResult,
   type RepoSearchTransport,
@@ -29,6 +37,15 @@ import {
 export interface CondensedSearchAttempt {
   readonly status: string;
   readonly strategy: string;
+}
+
+interface IndexState {
+  readonly attempts: readonly SearchAttempt[];
+  readonly caveats: readonly string[];
+  readonly index: string | null;
+  readonly indexedAt: string | null;
+  readonly listFailed: boolean;
+  readonly usable: boolean;
 }
 
 interface ParsedIndexStatus {
@@ -63,6 +80,7 @@ export interface RepoSearchDiscoverRequest {
   readonly allowedRoots: readonly string[];
   readonly discoveryMode?: 'indexed-project' | 'private-kb-local';
   readonly executor: CommandExecutor;
+  readonly freshness?: FreshnessDependencies;
   readonly indexHint?: string;
   readonly probe?: SearchAttempt;
   readonly query: string;
@@ -93,6 +111,12 @@ export interface RepoSearchEnvelope {
   readonly verb: 'inspect' | 'read' | 'search';
 }
 
+/** An envelope as the pipelines build it: the refresh fields default to a no-refresh receipt. */
+export type RepoSearchEnvelopeInput = Omit<RepoSearchEnvelope, 'reliability'> & {
+  readonly reliability: Omit<RepoSearchReliability, 'fallbackReason' | 'refreshed'> &
+    Partial<Pick<RepoSearchReliability, 'fallbackReason' | 'refreshed'>>;
+};
+
 export interface RepoSearchProject {
   readonly branch: string | null;
   readonly name: string;
@@ -102,6 +126,7 @@ export interface RepoSearchProject {
 export interface RepoSearchReadRequest {
   readonly allowedRoots: readonly string[];
   readonly executor: CommandExecutor;
+  readonly freshness?: FreshnessDependencies;
   readonly headReader?: BinaryHeadReader;
   readonly probe?: SearchAttempt;
   readonly queries: readonly string[];
@@ -116,8 +141,12 @@ export type RepoSearchReadTargetShape = 'file' | 'pid' | 'process' | 'symbol' | 
 export interface RepoSearchReliability {
   readonly backend: string | null;
   readonly caveats: readonly string[];
+  /** Why the call answered without a completed index job, or null when none was needed or it finished. */
+  readonly fallbackReason: FallbackReason | null;
   readonly indexedAt: string | null;
   readonly note: string;
+  /** True only when an index job (refresh or first index) finished during this call. */
+  readonly refreshed: boolean;
   /** Path of the OS-temp spill file carrying the full untruncated fallback output. */
   readonly spillFile?: string | null;
 }
@@ -146,10 +175,15 @@ const searchLimit = 20;
 
 export const backendCall = (
   tool: string,
-  args: Readonly<Record<string, string | number>>,
+  args: Readonly<Record<string, boolean | number | string>>,
   timeoutMs?: number,
 ): RepoSearchBackendCall => ({
-  args: Object.fromEntries(Object.entries(args).map(([key, value]) => [key, String(value)])),
+  args: Object.fromEntries(
+    Object.entries(args).map(([key, value]) => [
+      key,
+      typeof value === 'boolean' ? value : String(value),
+    ]),
+  ),
   ...(timeoutMs ? { timeoutMs } : {}),
   tool,
 });
@@ -345,6 +379,19 @@ const filenameResults = (output: string): readonly RepoSearchResult[] =>
     .slice(0, 20)
     .map((path) => ({ detail: null, kind: 'file' as const, location: path, name: path }));
 
+const freshnessDependencies = (executor: CommandExecutor): FreshnessDependencies => ({
+  executor,
+  now: Date.now,
+  sleep: Bun.sleep,
+  statMtimeMs: async (path) => {
+    try {
+      return (await stat(path)).mtimeMs;
+    } catch {
+      return null;
+    }
+  },
+});
+
 const graphIdentityMatch = (row: ParsedRow, query: string): boolean => {
   const normalized = query.trim().toLowerCase();
   const tokens = normalized.split(/\s+/u).filter((token) => token.length >= 2);
@@ -353,9 +400,6 @@ const graphIdentityMatch = (row: ParsedRow, query: string): boolean => {
     return value.includes(normalized) || tokens.some((token) => value.includes(token));
   });
 };
-
-const indexRepositoryCall = (root: string, project: string): RepoSearchBackendCall =>
-  backendCall('index_repository', { mode: 'full', name: project, repo_path: root }, 10 * 60_000);
 
 const literalLineResults = (output: string): readonly RepoSearchResult[] =>
   output
@@ -458,10 +502,12 @@ const redactResult = (result: RepoSearchResult): RepoSearchResult => ({
 });
 
 /** Applies backend-store redaction to every text field of the unified response contract. */
-export const redactEnvelope = (envelope: RepoSearchEnvelope): RepoSearchEnvelope => ({
+export const redactEnvelope = (envelope: RepoSearchEnvelopeInput): RepoSearchEnvelope => ({
   ...envelope,
   attempts: envelope.attempts.map(redactAttempt),
   reliability: {
+    fallbackReason: null,
+    refreshed: false,
     ...envelope.reliability,
     caveats: envelope.reliability.caveats.map(redactBackendStorePaths),
     note: redactBackendStorePaths(envelope.reliability.note),
@@ -706,6 +752,54 @@ export const parseListProjects = (text: string): readonly RepoSearchProject[] =>
       return [{ branch: tokens[2] ?? null, name, rootPath: tokens[1] ?? null }];
     });
 
+const loadIndexState = async (
+  transport: RepoSearchTransport,
+  root: string,
+): Promise<IndexState> => {
+  const attempts: SearchAttempt[] = [];
+  const listed = await callAttempt(transport, backendCall('list_projects', {}), 'resolve-index');
+  attempts.push(listed.attempt);
+  const empty = { indexedAt: null, usable: false };
+  if (listed.attempt.status === 'error') {
+    return {
+      ...empty,
+      attempts,
+      caveats: ['Backend project list unavailable; answered from the local staged fallback.'],
+      index: null,
+      listFailed: true,
+    };
+  }
+  let index: string;
+  try {
+    index = repoSearchProjectForRoot(root, parseListProjects(listed.result.text));
+  } catch (error) {
+    attempts.push(skippedAttempt('resolve-index', errorMessage(error)));
+    return {
+      ...empty,
+      attempts,
+      caveats: ['No matching project index; answered from the local staged fallback.'],
+      index: null,
+      listFailed: false,
+    };
+  }
+  const status = await callAttempt(
+    transport,
+    backendCall('index_status', { project: index }),
+    'index-status',
+  );
+  attempts.push(status.attempt);
+  const parsed = parseIndexStatus(status.result.text);
+  const usable = status.attempt.status !== 'error' && parsed.ready;
+  return {
+    attempts,
+    caveats: usable ? [] : ['Index not ready; answered from the local staged fallback.'],
+    index,
+    indexedAt: usable ? parsed.indexedAt : null,
+    listFailed: false,
+    usable,
+  };
+};
+
 /** Parses the backend `search_code` result table and its directory cluster. */
 export const parseSearchCode = (text: string): ParsedSearchCode => ({
   directories: sectionRows(text, 'directories')
@@ -778,9 +872,11 @@ export const repoSearchDiscover = async (
   const privateKbLocal = request.discoveryMode === 'private-kb-local';
   const attempts: SearchAttempt[] = privateKbLocal || !request.probe ? [] : [request.probe];
   const caveats: string[] = [];
+  let fallbackReason: FallbackReason | null = null;
   let index: string | null = null;
   let indexedAt: string | null = null;
   let indexUsable = false;
+  let refreshed = false;
   let results: RepoSearchResult[] = [];
   let source: RepoSearchEnvelope['source'] = 'none';
   let spillFile: string | null = null;
@@ -792,37 +888,30 @@ export const repoSearchDiscover = async (
       ),
     );
   } else if (request.transport) {
-    const listed = await callAttempt(
-      request.transport,
-      backendCall('list_projects', {}),
-      'resolve-index',
-    );
-    attempts.push(listed.attempt);
-    if (listed.attempt.status === 'error') {
-      caveats.push('Backend project list unavailable; answered from the local staged fallback.');
-    } else {
-      try {
-        index = repoSearchProjectForRoot(request.root, parseListProjects(listed.result.text));
-      } catch (error) {
-        caveats.push('No matching project index; answered from the local staged fallback.');
-        attempts.push(skippedAttempt('resolve-index', errorMessage(error)));
-      }
-    }
-    if (index) {
-      const status = await callAttempt(
-        request.transport,
-        backendCall('index_status', { project: index }),
-        'index-status',
-      );
-      attempts.push(status.attempt);
-      const parsed = parseIndexStatus(status.result.text);
-      if (status.attempt.status === 'error' || !parsed.ready) {
-        caveats.push('Index not ready; answered from the local staged fallback.');
+    let state = await loadIndexState(request.transport, request.root);
+    attempts.push(...state.attempts);
+    if (!state.listFailed && (state.index === null || state.usable)) {
+      const refresh = await ensureFreshIndex({
+        dependencies: request.freshness ?? freshnessDependencies(request.executor),
+        index: state.index,
+        indexedAt: state.indexedAt,
+        root: request.root,
+        transport: request.transport,
+      });
+      attempts.push(...refresh.attempts);
+      refreshed = refresh.refreshed;
+      fallbackReason = refresh.fallbackReason;
+      if (refresh.refreshed) {
+        state = await loadIndexState(request.transport, request.root);
+        attempts.push(...state.attempts);
       } else {
-        indexUsable = true;
-        indexedAt = parsed.indexedAt;
+        caveats.push(...refresh.caveats);
       }
     }
+    caveats.push(...state.caveats);
+    index = state.index;
+    indexedAt = state.indexedAt;
+    indexUsable = state.usable;
   } else {
     caveats.push('No backend transport answered; answered from the local staged fallback.');
   }
@@ -937,12 +1026,14 @@ export const repoSearchDiscover = async (
           ? `codebase-memory-mcp via ${request.transport.kind}`
           : null,
       caveats,
+      fallbackReason,
       indexedAt,
       note: privateKbLocal
         ? 'Private KB local-only search.'
         : `${indexUsable ? `Index ${index} ready.` : 'No usable project index for this run.'}${
             request.indexHint ? ` (requested index: ${request.indexHint})` : ''
           }`,
+      refreshed,
       ...(spillFile === null ? {} : { spillFile }),
     },
     results,
@@ -1139,14 +1230,14 @@ export const repoSearchRead = async (
   );
   attempts.push(status.attempt);
   let statusText = status.result.text;
+  const freshness = request.freshness ?? freshnessDependencies(request.executor);
+  let refreshed = false;
+  let fallbackReason: FallbackReason | null = null;
+  const refreshCaveats: string[] = [];
   if (status.attempt.status === 'error' || !parseIndexStatus(statusText).ready) {
-    const indexing = await callAttempt(
-      request.transport,
-      indexRepositoryCall(request.root, index),
-      'index-repository',
-    );
-    attempts.push(indexing.attempt);
-    if (indexing.attempt.status === 'error') {
+    const job = await runIndexJob(request.transport, request.root, freshness);
+    attempts.push(...job.attempts);
+    if (job.state !== 'succeeded') {
       return redactEnvelope({
         attempts,
         found: false,
@@ -1155,9 +1246,11 @@ export const repoSearchRead = async (
         query: { index, input: [target], root: request.root },
         reliability: {
           backend: `codebase-memory-mcp via ${request.transport.kind}`,
-          caveats: [capDetail(indexing.attempt.detail)],
+          caveats: [capDetail(job.detail)],
+          fallbackReason: reasonFor(job, false),
           indexedAt: null,
           note: 'Indexing the project failed.',
+          refreshed: false,
         },
         results: [],
         source: 'none',
@@ -1166,6 +1259,7 @@ export const repoSearchRead = async (
         verb: 'read',
       });
     }
+    refreshed = true;
     const rechecked = await callAttempt(
       request.transport,
       backendCall('index_status', { project: index }),
@@ -1185,6 +1279,7 @@ export const repoSearchRead = async (
           caveats: ['Index not ready after indexing and the readiness re-check.'],
           indexedAt: null,
           note: 'The project index is not ready for a symbol read.',
+          refreshed,
         },
         results: [],
         source: 'none',
@@ -1192,6 +1287,29 @@ export const repoSearchRead = async (
         transport: transportKind(request.transport),
         verb: 'read',
       });
+    }
+  } else {
+    const refresh = await ensureFreshIndex({
+      dependencies: freshness,
+      index,
+      indexedAt: parseIndexStatus(statusText).indexedAt,
+      root: request.root,
+      transport: request.transport,
+    });
+    attempts.push(...refresh.attempts);
+    refreshed = refresh.refreshed;
+    fallbackReason = refresh.fallbackReason;
+    refreshCaveats.push(...refresh.caveats);
+    if (refresh.refreshed) {
+      const rechecked = await callAttempt(
+        request.transport,
+        backendCall('index_status', { project: index }),
+        'index-status',
+      );
+      attempts.push(rechecked.attempt);
+      if (rechecked.attempt.status !== 'error' && parseIndexStatus(rechecked.result.text).ready) {
+        statusText = rechecked.result.text;
+      }
     }
   }
   const snippet = await callAttempt(
@@ -1210,8 +1328,10 @@ export const repoSearchRead = async (
       reliability: {
         backend: `codebase-memory-mcp via ${request.transport.kind}`,
         caveats: [capDetail(snippet.result.error ?? snippet.attempt.detail)],
+        fallbackReason,
         indexedAt: parseIndexStatus(statusText).indexedAt,
         note: 'The backend returned no snippet for the qualified name.',
+        refreshed,
       },
       results: [],
       source: 'none',
@@ -1228,9 +1348,11 @@ export const repoSearchRead = async (
     query: { index, input: [target], root: request.root },
     reliability: {
       backend: `codebase-memory-mcp via ${request.transport.kind}`,
-      caveats: ['The indexed snapshot may differ from the working tree.'],
+      caveats: ['The indexed snapshot may differ from the working tree.', ...refreshCaveats],
+      fallbackReason,
       indexedAt: parseIndexStatus(statusText).indexedAt,
       note: `Snippet read from index ${index}.`,
+      refreshed,
     },
     results: [
       {

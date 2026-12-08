@@ -16,10 +16,10 @@
       "split": "train"
     },
     {
-      "evidence": "index discipline (search never creates an index; symbol reads index once and retry; inspect requires a ready matching index)",
+      "evidence": "index discipline (a stale or missing index is refreshed by one async full index job capped at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index)",
       "expected": "C",
       "id": "train-03",
-      "query": "Which index rule do the candidate checks cover for the search verb?\nA) Search always creates an index first\nB) Search creates an index only for symbol queries\nC) Search never creates an index\nD) Search creates an index when the user approves it",
+      "query": "Which index rule do the candidate checks cover for the search verb?\nA) Search always creates an index first\nB) Search creates an index only for symbol queries\nC) Search refreshes a stale or missing index with one async full index job capped at 20 seconds\nD) Search creates an index when the user approves it",
       "split": "train"
     },
     {
@@ -68,10 +68,10 @@
       "split": "train"
     },
     {
-      "evidence": "index discipline (search never creates an index; symbol reads index once and retry; inspect requires a ready matching index)",
+      "evidence": "index discipline (a stale or missing index is refreshed by one async full index job capped at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index)",
       "expected": "B",
       "id": "train-07",
-      "query": "Which statement matches the index discipline the candidate checks cover?\nA) search creates an index when none exists; symbol reads never index; inspect indexes once and retries\nB) search never creates an index; symbol reads index once and retry; inspect requires a ready matching index\nC) search never creates an index; inspect indexes once and retries; symbol reads require a ready matching index\nD) search creates an index once and retries; symbol reads never index; inspect requires a ready matching index",
+      "query": "Which statement matches the index discipline the candidate checks cover?\nA) search creates an index when none exists; symbol reads never index; inspect indexes once and retries\nB) a stale or missing index is refreshed by one async full index job capped at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index\nC) a stale or missing index is refreshed by one async full index job capped at 20 seconds; inspect indexes once and retries; symbol reads require a ready matching index\nD) search creates an index once and retries; symbol reads never index; inspect requires a ready matching index",
       "split": "train"
     },
     {

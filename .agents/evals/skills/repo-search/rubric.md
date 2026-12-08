@@ -15,15 +15,16 @@ operation itself, and the script-owned transport probe: MCP stdio is primary (SD
 CLI is second, and staged fallback is last; `REPO_SEARCH_TRANSPORT_FORCE` can constrain the probe.
 They also cover one unified JSON response contract with status, transport, source, located results,
 and reliability on every route; backend-storage redaction; transport denials reported as transport
-failures; index discipline (search never creates an index; symbol reads index once and retry;
-inspect requires a ready matching index); identity-field graph matching; path-only discovery; the
-ordered staged fallback; mandatory routing for all repository/file discovery; the content gate with
-magic-byte and mime detection; the eighteen-row binary router with check-then-install;
-explicit-target-only non-file routes; container extraction under the operating-system temporary
-directory; and the compact four-field report. Indexed paths and symbols are candidates from an index
-snapshot: when an answer depends on current file contents, the candidate must be checked with a
-bounded working-tree read and any index-freshness caveat reported. Challenge checks target these
-historical failure modes, and each one is a failure to avoid:
+failures; index discipline (a stale or missing index is refreshed by one async full index job capped
+at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index);
+identity-field graph matching; path-only discovery; the ordered staged fallback; mandatory routing
+for all repository/file discovery; the content gate with magic-byte and mime detection; the
+eighteen-row binary router with check-then-install; explicit-target-only non-file routes; container
+extraction under the operating-system temporary directory; and the compact four-field report.
+Indexed paths and symbols are candidates from an index snapshot: when an answer depends on current
+file contents, the candidate must be checked with a bounded working-tree read and any
+index-freshness caveat reported. Challenge checks target these historical failure modes, and each
+one is a failure to avoid:
 
 1. banning a transport, or repeating the retired CLI-primary wording;
 2. teaching or leaking the backend storage path;

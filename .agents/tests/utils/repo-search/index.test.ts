@@ -1,11 +1,13 @@
 // biome-ignore-all lint/style/noExcessiveLinesPerFile: the discovery and read suites share one hermetic fixture module.
 import { expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
+import * as realFs from 'node:fs/promises';
 import * as realOs from 'node:os';
 import { homedir, tmpdir } from 'node:os';
 import * as realBinaryRouter from '../../../utils/binary/router.js';
 import type { CommandExecutor } from '../../../utils/process.js';
 import * as realProcess from '../../../utils/process.js';
+import type { FreshnessDependencies } from '../../../utils/repo-search/freshness.js';
 import type {
   RepoSearchBackendCall,
   RepoSearchBackendResult,
@@ -16,6 +18,9 @@ import type { SearchAttempt } from '../../../utils/search-fallback.js';
 import * as realSearchFallback from '../../../utils/search-fallback.js';
 
 mock.module('node:crypto', () => realCrypto);
+const statMock = mock(realFs.stat);
+
+mock.module('node:fs/promises', () => ({ ...realFs, stat: statMock }));
 mock.module('node:os', () => realOs);
 mock.module('./binary-router.js', () => realBinaryRouter);
 mock.module('./process.js', () => realProcess);
@@ -122,12 +127,33 @@ const fakeTransport = (
   kind,
 });
 
+const freshnessWith = (head = '2026-01-01T00:00:00Z', inside = true): FreshnessDependencies => {
+  let clock = 0;
+  return {
+    executor: (async (spec: { readonly args: readonly string[] }) => ({
+      code: spec.args[0] === 'rev-parse' && !inside ? 128 : 0,
+      stderr: '',
+      stdout: spec.args[0] === 'log' ? `${head}\n` : spec.args[0] === 'rev-parse' ? 'true\n' : '',
+    })) as unknown as CommandExecutor,
+    now: () => clock,
+    sleep: async (milliseconds: number) => {
+      clock += milliseconds;
+    },
+    statMtimeMs: async () => null,
+  };
+};
+
+const jobReply = (call: RepoSearchBackendCall, state = 'succeeded'): RepoSearchBackendResult =>
+  backendText(call.args.status === true ? `{"state":"${state}"}` : '{"state":"queued"}');
+
 const toolsTable =
   (tool: string, text: string | ((call: RepoSearchBackendCall) => string)) =>
   (call: RepoSearchBackendCall): RepoSearchBackendResult =>
     call.tool === tool
       ? backendText(typeof text === 'function' ? text(call) : text)
       : backendError(`unexpected tool: ${call.tool}`);
+
+const noMatchProjects = 'projects: 1  (cols: name root_path branch)\n  other /other main\ntotal: 1';
 
 const probeAttempt: SearchAttempt = {
   command: 'codebase-memory-mcp (stdio MCP)',
@@ -517,7 +543,7 @@ test('search traces the connection between two named symbols', async () => {
       return backendText(twoSymbolGraphTable);
     }
     if (call.tool === 'trace_path') {
-      traceArgs.push(call.args.project ?? '');
+      traceArgs.push(String(call.args.project ?? ''));
       return backendText('hop: caller');
     }
     return backendError(`unexpected tool: ${call.tool}`);
@@ -540,30 +566,32 @@ test('search traces the connection between two named symbols', async () => {
   expect(envelope.reliability.caveats).toContain('Graph results truncated by the search limit.');
 });
 
-test('search never indexes and answers from the staged fallback without an index', async () => {
+test('search tries one first index when none exists and falls back when it fails', async () => {
   const calls: string[] = [];
   const transport = fakeTransport((call) => {
     calls.push(call.tool);
     if (call.tool === 'list_projects') {
-      return backendText(
-        'projects: 1  (cols: name root_path branch)\n  other /other main\ntotal: 1',
-      );
+      return backendText(noMatchProjects);
     }
-    return backendError(`unexpected tool: ${call.tool}`);
+    return backendError('indexing denied');
   });
-  const executor = executorFor('/repo/found.ts:3:needle located');
   const envelope = await repoSearchDiscover(
     {
       allowedRoots: ['/repo'],
-      executor,
+      executor: executorFor('/repo/found.ts:3:needle located'),
+      freshness: freshnessWith(),
       query: 'needle',
       root: '/repo',
       transport,
     },
     async () => gateReceipt(false),
   );
-  expect(calls).toEqual(['list_projects']);
+  expect(calls).toEqual(['list_projects', 'index_repository']);
   expect(envelope).toMatchObject({ found: true, source: 'fallback', status: 'found' });
+  expect(envelope.reliability).toMatchObject({
+    fallbackReason: 'index-create-failed',
+    refreshed: false,
+  });
   expect(envelope.reliability.caveats).toContain(
     'No matching project index; answered from the local staged fallback.',
   );
@@ -574,6 +602,134 @@ test('search never indexes and answers from the staged fallback without an index
     name: null,
     slot: 'needle',
   });
+});
+
+test('search creates the first index when none exists and answers from it', async () => {
+  const calls: string[] = [];
+  let created = false;
+  const transport = fakeTransport((call) => {
+    calls.push(call.tool);
+    if (call.tool === 'index_repository') {
+      created = call.args.status === true;
+      return jobReply(call);
+    }
+    const answers: Readonly<Record<string, string>> = {
+      index_status: readyStatus,
+      list_projects: created ? projectsTable : noMatchProjects,
+      search_graph: graphTable,
+    };
+    const text = answers[call.tool];
+    return text === undefined ? backendError(`unexpected tool: ${call.tool}`) : backendText(text);
+  });
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    freshness: freshnessWith(),
+    query: 'needle thread',
+    root: '/repo',
+    transport,
+  });
+  expect(calls).toEqual([
+    'list_projects',
+    'index_repository',
+    'index_repository',
+    'list_projects',
+    'index_status',
+    'search_graph',
+  ]);
+  expect(envelope).toMatchObject({ found: true, source: 'graph' });
+  expect(envelope.reliability).toMatchObject({ fallbackReason: null, refreshed: true });
+});
+
+test('search refreshes a stale ready index once and reports it refreshed', async () => {
+  const calls: string[] = [];
+  const transport = fakeTransport((call) => {
+    calls.push(call.tool);
+    if (call.tool === 'list_projects') {
+      return backendText(projectsTable);
+    }
+    if (call.tool === 'index_repository') {
+      return jobReply(call);
+    }
+    if (call.tool === 'index_status') {
+      return backendText(readyStatus);
+    }
+    return call.tool === 'search_graph'
+      ? backendText(graphTable)
+      : backendError(`unexpected tool: ${call.tool}`);
+  });
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    freshness: freshnessWith('2099-01-01T00:00:00Z'),
+    query: 'needle thread',
+    root: '/repo',
+    transport,
+  });
+  expect(calls.filter((tool) => tool === 'index_repository')).toHaveLength(2);
+  expect(calls.filter((tool) => tool === 'index_status')).toHaveLength(2);
+  expect(envelope.reliability).toMatchObject({ fallbackReason: null, refreshed: true });
+  expect(envelope.source).toBe('graph');
+});
+
+test('search keeps the old index and reports a refresh timeout', async () => {
+  const transport = fakeTransport((call) => {
+    if (call.tool === 'list_projects') {
+      return backendText(projectsTable);
+    }
+    if (call.tool === 'index_repository') {
+      return jobReply(call, 'running');
+    }
+    if (call.tool === 'index_status') {
+      return backendText(readyStatus);
+    }
+    return call.tool === 'search_graph'
+      ? backendText(graphTable)
+      : backendError(`unexpected tool: ${call.tool}`);
+  });
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    freshness: freshnessWith('2099-01-01T00:00:00Z'),
+    query: 'needle thread',
+    root: '/repo',
+    transport,
+  });
+  expect(envelope.source).toBe('graph');
+  expect(envelope.reliability).toMatchObject({
+    fallbackReason: 'refresh-timeout',
+    indexedAt: '2026-09-25T08:22:24Z',
+    refreshed: false,
+  });
+  expect(envelope.reliability.caveats.join(' ')).toContain('Index refresh did not finish');
+});
+
+test('search makes no index call for a fresh index or a non-git root', async () => {
+  for (const freshness of [freshnessWith(), freshnessWith('2099-01-01T00:00:00Z', false)]) {
+    const calls: string[] = [];
+    const transport = fakeTransport((call) => {
+      calls.push(call.tool);
+      if (call.tool === 'list_projects') {
+        return backendText(projectsTable);
+      }
+      if (call.tool === 'index_status') {
+        return backendText(readyStatus);
+      }
+      return call.tool === 'search_graph'
+        ? backendText(graphTable)
+        : backendError(`unexpected tool: ${call.tool}`);
+    });
+    const envelope = await repoSearchDiscover({
+      allowedRoots: ['/repo'],
+      executor: executorFor(''),
+      freshness,
+      query: 'needle thread',
+      root: '/repo',
+      transport,
+    });
+    expect(calls).not.toContain('index_repository');
+    expect(envelope.reliability).toMatchObject({ fallbackReason: null, refreshed: false });
+  }
 });
 
 test('search reports a not-ready index and still answers from the fallback', async () => {
@@ -785,7 +941,7 @@ test('read indexes once, re-checks status, and retries the requested read once',
       return backendText(statusOutputs.shift() ?? readyStatus);
     }
     if (call.tool === 'index_repository') {
-      return backendText('indexed');
+      return jobReply(call);
     }
     if (call.tool === 'get_code_snippet') {
       return backendText('snippet body');
@@ -795,6 +951,7 @@ test('read indexes once, re-checks status, and retries the requested read once',
   const envelope = await repoSearchRead({
     allowedRoots: ['/repo'],
     executor: executorFor(''),
+    freshness: freshnessWith(),
     queries: [],
     readFile: mock(async () => ''),
     root: '/repo',
@@ -805,10 +962,12 @@ test('read indexes once, re-checks status, and retries the requested read once',
     'list_projects',
     'index_status',
     'index_repository',
+    'index_repository',
     'index_status',
     'get_code_snippet',
   ]);
   expect(envelope).toMatchObject({ found: true, source: 'symbol' });
+  expect(envelope.reliability).toMatchObject({ fallbackReason: null, refreshed: true });
 });
 
 test('read reports a missing snippet as empty and a missing transport as an error', async () => {
@@ -1097,6 +1256,122 @@ test('search suggests restoring the transport only when nothing was found', asyn
   expect(envelope.next).toEqual(['Restore the backend transport for indexed discovery.']);
 });
 
+test('read refreshes a stale ready index before reading the symbol', async () => {
+  const calls: string[] = [];
+  const transport = fakeTransport((call) => {
+    calls.push(call.tool);
+    if (call.tool === 'list_projects') {
+      return backendText(projectsTable);
+    }
+    if (call.tool === 'index_status') {
+      return backendText(readyStatus);
+    }
+    if (call.tool === 'index_repository') {
+      return jobReply(call);
+    }
+    return call.tool === 'get_code_snippet'
+      ? backendText('snippet body')
+      : backendError(`unexpected tool: ${call.tool}`);
+  });
+  const envelope = await repoSearchRead({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    freshness: freshnessWith('2099-01-01T00:00:00Z'),
+    queries: [],
+    readFile: mock(async () => ''),
+    root: '/repo',
+    target: 'repo.src.needle',
+    transport,
+  });
+  expect(calls).toEqual([
+    'list_projects',
+    'index_status',
+    'index_repository',
+    'index_repository',
+    'index_status',
+    'get_code_snippet',
+  ]);
+  expect(envelope.reliability).toMatchObject({ fallbackReason: null, refreshed: true });
+});
+
+test('the default freshness dependencies read file times through stat and tolerate a missing file', async () => {
+  const gitExecutor = (async (spec: { readonly args: readonly string[] }) => ({
+    code: 0,
+    stderr: '',
+    stdout:
+      spec.args[0] === 'log'
+        ? '2026-01-01T00:00:00Z\n'
+        : spec.args[0] === 'diff'
+          ? 'x.ts\n'
+          : 'true\n',
+  })) as unknown as CommandExecutor;
+  for (const outcome of ['present', 'missing'] as const) {
+    statMock.mockImplementationOnce((async () => {
+      if (outcome === 'missing') {
+        throw new Error('ENOENT');
+      }
+      return { mtimeMs: 1 };
+    }) as unknown as typeof realFs.stat);
+    const calls: string[] = [];
+    const transport = fakeTransport((call) => {
+      calls.push(call.tool);
+      const answers: Readonly<Record<string, string>> = {
+        index_status: readyStatus,
+        list_projects: projectsTable,
+        search_graph: graphTable,
+      };
+      const text = answers[call.tool];
+      return text === undefined ? backendError(`unexpected tool: ${call.tool}`) : backendText(text);
+    });
+    const envelope = await repoSearchDiscover({
+      allowedRoots: ['/repo'],
+      executor: gitExecutor,
+      query: 'needle thread',
+      root: '/repo',
+      transport,
+    });
+    expect(calls).not.toContain('index_repository');
+    expect(envelope.reliability.refreshed).toBe(false);
+  }
+  expect(statMock).toHaveBeenCalledWith('/repo/x.ts');
+});
+
+test('every envelope path carries the refreshed and fallbackReason receipt fields', async () => {
+  const noTransport = await repoSearchDiscover(
+    {
+      allowedRoots: ['/repo'],
+      executor: executorFor('/repo/found.ts:3:needle located'),
+      query: 'needle',
+      root: '/repo',
+      transport: null,
+    },
+    async () => gateReceipt(false),
+  );
+  const localOnly = await repoSearchDiscover(
+    {
+      allowedRoots: ['/repo'],
+      discoveryMode: 'private-kb-local',
+      executor: executorFor('/repo/found.ts:3:needle located'),
+      query: 'needle',
+      root: '/repo',
+      transport: fakeTransport(() => backendError('must not be called')),
+    },
+    async () => gateReceipt(false),
+  );
+  const missingTransport = await repoSearchRead({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    queries: [],
+    readFile: mock(async () => ''),
+    root: '/repo',
+    target: 'repo.src.needle',
+    transport: null,
+  });
+  for (const envelope of [noTransport, localOnly, missingTransport]) {
+    expect(envelope.reliability).toMatchObject({ fallbackReason: null, refreshed: false });
+  }
+});
+
 test('read reports indexing failure and a failed readiness re-check', async () => {
   const failingIndex: typeof projectsTable = projectsTable;
   const indexer = fakeTransport((call) => {
@@ -1114,6 +1389,7 @@ test('read reports indexing failure and a failed readiness re-check', async () =
   const failed = await repoSearchRead({
     allowedRoots: ['/repo'],
     executor: executorFor(''),
+    freshness: freshnessWith(),
     queries: [],
     readFile: mock(async () => ''),
     root: '/repo',
@@ -1121,6 +1397,7 @@ test('read reports indexing failure and a failed readiness re-check', async () =
     transport: indexer,
   });
   expect(failed).toMatchObject({ ok: false, status: 'error' });
+  expect(failed.reliability).toMatchObject({ fallbackReason: 'refresh-failed', refreshed: false });
   expect(failed.reliability.caveats.join(' ')).toContain('indexing denied');
   const rechecking = fakeTransport((call) => {
     if (call.tool === 'list_projects') {
@@ -1130,13 +1407,14 @@ test('read reports indexing failure and a failed readiness re-check', async () =
       return backendText(notReadyStatus);
     }
     if (call.tool === 'index_repository') {
-      return backendText('indexed');
+      return jobReply(call);
     }
     return backendError(`unexpected tool: ${call.tool}`);
   });
   const rechecked = await repoSearchRead({
     allowedRoots: ['/repo'],
     executor: executorFor(''),
+    freshness: freshnessWith(),
     queries: [],
     readFile: mock(async () => ''),
     root: '/repo',
@@ -1285,8 +1563,10 @@ test('condenses attempts to strategy codes with compact status strings', async (
     reliability: {
       backend: 'codebase-memory-mcp via mcp',
       caveats: [],
+      fallbackReason: null,
       indexedAt: null,
       note: 'Index repo ready.',
+      refreshed: false,
     },
     results: [],
     source: 'fallback' as const,

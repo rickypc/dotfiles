@@ -53,8 +53,10 @@ const errorEnvelope = (
   reliability: {
     backend: null,
     caveats: [message],
+    fallbackReason: null,
     indexedAt: null,
     note: 'The wrapper rejected the request.',
+    refreshed: false,
   },
   results: [],
   source: 'none',
@@ -95,8 +97,10 @@ const runInspect = async (
       reliability: {
         backend: `codebase-memory-mcp via ${transport.kind}`,
         caveats: [resolved.attempt.detail],
+        fallbackReason: null,
         indexedAt: null,
         note: 'No matching project index for the inspection.',
+        refreshed: false,
       },
       results: [],
       source: 'none',

@@ -15,8 +15,8 @@ atoms:
     textSha256: 7b475fab98d4f04888b2b051b2e1d7ba9fd9a2c07365d29b34e2eae9f51ca284
   - behavioral: false
     harmful: 0
-    helpful: 0
-    id: r-e68e3ef2fa
+    helpful: 1
+    id: r-10d36796c6
     placements:
       - headingPath:
           - Repo Search Usage Patterns
@@ -25,10 +25,8 @@ atoms:
     probeIds:
       - train-01
     status: active
-    tags:
-      - exception_failure
-      - rule_meaning
-    textSha256: e68e3ef2fa79eee668a23f5fb75a91125803df5fa04288650c7c13e06c05d7f8
+    tags: []
+    textSha256: 10d36796c63509d080e3e51e0ecaf18ba03745242f2421c43f5327465cd96ff0
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -163,6 +161,21 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-e68e3ef2fa
+    placements:
+      - headingPath:
+          - Repo Search Usage Patterns
+          - Scenario patterns
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - exception_failure
+      - rule_meaning
+    textSha256: e68e3ef2fa79eee668a23f5fb75a91125803df5fa04288650c7c13e06c05d7f8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-c125a2d36a
     placements:
       - headingPath:
@@ -258,7 +271,7 @@ Atoms for `skills/repo-search/references/usage-patterns.md`.
 | Atom           | Placements                                                                      | Probes |
 | -------------- | ------------------------------------------------------------------------------- | ------ |
 | `r-7b475fab98` | Repo Search Usage Patterns                                                      | 1      |
-| `r-e68e3ef2fa` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
+| `r-10d36796c6` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
 | `r-5148e124b6` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
 | `r-e2f654a489` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |
 | `r-742d3fadce` | Repo Search Usage Patterns > Scenario patterns                                  | 1      |

@@ -258,9 +258,9 @@ test('rejects an inspection when no project index matches the root', async () =>
 
 test('the default output condenses attempts and --verbose restores commands', async () => {
   const transport: RepoSearchTransport = {
-    call: mock(async () => ({
-      error: null,
-      isError: false,
+    call: mock(async (call: { readonly tool: string }) => ({
+      error: call.tool === 'index_repository' ? 'indexing denied' : null,
+      isError: call.tool === 'index_repository',
       text: 'projects: 1  (cols: name root_path branch)\n  other /other main\ntotal: 1',
     })),
     close: mock(async () => undefined),
