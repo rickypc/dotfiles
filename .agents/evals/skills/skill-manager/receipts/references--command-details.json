@@ -7,9 +7,9 @@
     "probes": 2,
     "seed": 1391709653
   },
-  "decision": "perfect",
+  "decision": "guard-only",
   "document": "skills/skill-manager/references/command-details.md",
-  "documentSha256": "4a0f65d503d810f0bfcecefd13ebf158cc399df7b45df3158ee97efb9717215f",
+  "documentSha256": "3d075380c8f4e3f6f584698cf2477558a395423f7fc4d1252c13f5eac7cddbcd",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -24,7 +24,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "78b6a6c39cfc8727e53e93cef8114558ac187d758da44e7229ef9040215652fc",
+  "selfSha256": "d0baa0391928e84020cacbae318c74ec9f81cc65547c602fb24ab5c2638be050",
   "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
   "setSha256": "ec9746779c53f6733722b1f35c3d621693e0fc172e3e4b8198385abf0a3db473"
 }

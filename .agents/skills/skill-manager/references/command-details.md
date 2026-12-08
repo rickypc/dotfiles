@@ -24,18 +24,16 @@ exit code is 0 when answered and 1 on any failure, and the failure envelope `dat
 The pinned Gemma reader is required and answers saved probes.
 
 The loom engine is the single measurement surface over every instruction document class. Read
-`bun <agents-root>/scripts/loom/index.ts --help` for the authoritative grammar; its legacy verb set
-was `measure <document-path>`,
-`edit <document-path> --channel <compress|matrix|deslop> --candidate <absolute-candidate-path>`,
-`gate <document-path> [--allow-equal <reason>] [--rebaseline <reason>]`, `verify`, and
-`templates hash [--write]`. Every verb takes `--agents-root <absolute-path>` before its arguments,
-exactly as the gate routes do. The engine writes one ledger under `evals/instruction-gate/` with
-before and after snapshots, and each row carries `readerVersion`, `modelRevision`, and
-`runtimeBundleSha256` so two measurements are compared under one instrument. The channel prompt
-assets live at `templates/loom/` with a sha256-per-file manifest written only by
-`pin templates --write`; every deterministic scan skips that namespace, and `loom pin templates`
-runs in `bun run test` as the drift gate. The landed verbs are `measure` and `pin`; `gate`,
-`verify`, and the absorbed reader runtime are not landed yet.
+`bun <agents-root>/scripts/loom/index.ts --help` for the authoritative grammar; its verbs include
+`measure <document-path>`,
+`edit <document-path> --channel <compress|matrix|deslop> [--candidates <answer-path>] [--pick <label>]`,
+`record [--guard-only] <document-path>`, `verify`, and `pin templates [--write]`. Every verb takes
+`--agents-root <absolute-path>` before its arguments, exactly as the gate routes do. The engine
+writes one ledger under `evals/instruction-engine/` with before and after snapshots, and each row
+carries `readerVersion`, `modelRevision`, and `runtimeBundleSha256` so two measurements are compared
+under one instrument. The channel prompt assets live at `templates/loom/` with a sha256-per-file
+manifest written only by `pin templates --write`; every deterministic scan skips that namespace, and
+`loom pin templates` runs in `bun run test` as the drift gate.
 
 For training, in-session child agents may answer blind bundles.
 

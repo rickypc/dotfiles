@@ -1,22 +1,22 @@
 /**
- * The `edit` verb: run one channel over a passage and return its labeled candidate set.
+ * The `edit` verb: the candidate-first rewrite loop in two phases a single process never waits on.
  *
- * The channel owns the rewrite strategy through its template asset; the engine owns the boundary. The
- * verb builds the prompt from the template and the passage, hands it to the injected boundary, parses
- * the labeled set, and runs every channel guard over every candidate. It never rewrites a passage
- * itself, never picks a winner, and never writes a file: the caller picks one candidate and the guard
- * verdicts come attached.
+ * Phase one (no `--candidates`) prepares: the verb builds the channel prompt from the template and
+ * the passage, writes the bundle a child session reads, and prints the child prompt and the answer
+ * path. The executing agent spawns the child, which writes three labeled candidates to that path.
  *
- * The boundary is the in-session model of the executing session, or a child that session spawns. The
- * verb hands the boundary a prompt it built from the channel template and the passage; the boundary
- * returns the labeled candidate set; the verb parses it, runs every guard, and returns the set with
- * the verdicts attached. It never rewrites a passage itself and never picks a winner. No endpoint,
- * credential, model identifier, or vendor literal is configured, read, or embedded here.
+ * Phase two (`--candidates <path>`) judges: the verb parses the candidate set, runs every channel
+ * guard over every candidate, appends one ledger row, and returns the set with every verdict
+ * attached. It never rewrites a passage, never writes the document, and never picks a winner: the
+ * caller picks one candidate with `--pick`. Generation belongs to the child and judgment belongs to
+ * the guards, so the filter is never the thing being filtered.
+ *
+ * No endpoint, credential, model identifier, or vendor literal is configured, read, or embedded.
  */
 
 import * as nodePath from 'node:path';
 import type { CommandBody, ParsedInput } from '../../utils/cli/declaration.js';
-import { CliError, errorMessage } from '../../utils/cli/errors.js';
+import { CliError } from '../../utils/cli/errors.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
 import type { FileSystem } from '../../utils/filesystem.js';
 import {
@@ -25,12 +25,17 @@ import {
   candidateResponseContract,
   type ParsedCandidate,
   parseCandidateSet,
-  renderCandidatePrompt,
 } from '../../utils/quality-engine/channels/candidates.js';
-import { runChannelGuards } from '../../utils/quality-engine/channels/guards.js';
+import {
+  backtickedSpansOf,
+  lostNumbersOf,
+  modalLossesOf,
+  runChannelGuards,
+} from '../../utils/quality-engine/channels/guards.js';
 import type { ChannelId } from '../../utils/quality-engine/channels/spec-loader.js';
 import { isChannelId, readChannelSpec } from '../../utils/quality-engine/channels/spec-loader.js';
-import type { BoundaryAnswer, BoundaryPrompt } from './boundary.js';
+import { createEngineStore, engineStatePathsFor } from '../../utils/quality-engine/store.js';
+import { type BoundaryBundle, type BoundaryPrompt, boundaryChildPrompt } from './boundary.js';
 
 export interface CandidateRow {
   readonly findings: readonly string[];
@@ -47,39 +52,43 @@ export interface EditData {
 
 export interface EditDependencies {
   readonly agentsRoot: string;
-  readonly boundary: BoundaryAnswer;
+  /** Writes the bundle a child session reads and names the file the child answers into. */
+  readonly bundleFor: (prompt: BoundaryPrompt) => Promise<BoundaryBundle>;
   readonly fileSystem: FileSystem;
-  /**
-   * The evidence document a candidate is measured against. When it is absent the channel guards that
-   * need it escalate instead of guessing, which is the honest answer for a matrix channel run without
-   * one; the caller reads the escalation and supplies the evidence.
-   */
-  readonly source?: string;
 }
 
-export type { BoundaryAnswer };
+interface EditRun {
+  readonly agentsRoot: string;
+  readonly channel: ChannelId;
+  readonly input: ParsedInput;
+  readonly passage: string;
+  readonly spec: Awaited<ReturnType<typeof readChannelSpec>>;
+  readonly target: string;
+}
 
-/**
- * The labeled set the boundary returned.
- *
- * The rendered prompt travels with a boundary failure so the caller can hand the same prompt to a
- * fresh boundary without rebuilding it.
- */
-const answerFor = async (
+export interface PreparedData {
+  readonly answerPath: string;
+  readonly bundlePath: string;
+  readonly channel: string;
+  readonly childPrompt: string;
+  readonly path: string;
+}
+
+/** The candidate set the child wrote, or the failure that names why it is not three candidates. */
+const candidatesFrom = async (
   dependencies: EditDependencies,
+  answer: string,
   channel: ChannelId,
-  prompt: BoundaryPrompt,
-  passage: string,
-  spec: string,
-  report: (message: string) => void,
-): Promise<string> => {
-  try {
-    return await dependencies.boundary(prompt, report);
-  } catch (error) {
-    throw new CliError(`The ${channel} channel boundary failed: ${errorMessage(error)}`, 1, {
-      prompt: renderCandidatePrompt(candidatePromptFor(channel, passage, spec)),
-    });
+): Promise<readonly ParsedCandidate[]> => {
+  const parsed = parseCandidateSet(await dependencies.fileSystem.readFile(answer, 'utf8'));
+  if (parsed.status !== 'parsed') {
+    throw new CliError(
+      `The ${channel} channel answer is not three distinct labeled candidates: ${parsed.problem}`,
+      1,
+      parsed,
+    );
   }
+  return parsed.candidates;
 };
 
 /** The channel the caller named, or the usage failure that names the three legal ids. */
@@ -92,59 +101,58 @@ const channelOf = (input: ParsedInput): ChannelId => {
 };
 
 /**
- * The surrounding document context handed to the boundary with the passage.
+ * The surrounding document context handed to the child with the passage.
  *
  * The in-session agent supplies the context, so `--context` is the caller's own text. When the
- * caller supplies none, the engine states the facts it already holds - the document it read, the
- * channel it is running, and whether an evidence document was named - and never invents prose the
+ * caller supplies none, the engine states the facts it already holds and never invents prose the
  * caller did not give it.
  */
-const contextOf = (
-  input: ParsedInput,
-  target: string,
-  channel: string,
-  source: string | undefined,
-): string => {
+const contextOf = (input: ParsedInput, target: string, channel: string): string => {
   const given = input.values.context;
   if (typeof given === 'string' && given.trim() !== '') {
     return given;
   }
-  return [
-    `document: ${target}`,
-    `channel: ${channel}`,
-    `evidence document: ${source ?? 'none supplied'}`,
-  ].join('\n');
+  return [`document: ${target}`, `channel: ${channel}`].join('\n');
 };
 
-/** The prompt the boundary receives: the template, the passage, the context, and the reply shape. */
+/** The prompt the child receives: the template, the passage, the context, and the reply shape. */
 const boundaryPromptFor = (
   input: ParsedInput,
   channel: ChannelId,
   passage: string,
   spec: string,
-  source: string | undefined,
   target: string,
 ): BoundaryPrompt => {
   const candidate = candidatePromptFor(channel, passage, spec);
   return {
-    context: contextOf(input, target, channel, source),
+    context: contextOf(input, target, channel),
     passage: candidate.passage,
     responseContract: candidateResponseContract(CANDIDATE_LABELS),
     spec: candidate.spec,
   };
 };
 
-/** Every candidate with its guard verdicts, and the one the caller picked flagged. */
+/**
+ * Every candidate with its guard verdicts, and the one the caller picked flagged.
+ *
+ * Protected spans, lost numbers, and lost modal force are derived from the passage the candidate
+ * rewrites, so the guards protect exactly what the passage carries. The evidence document is the
+ * passage itself for the compress and deslop channels, and the named evidence file for a matrix.
+ */
 const guardRowsFor = (
   channel: ChannelId,
+  passage: string,
   candidates: readonly ParsedCandidate[],
-  source: string | undefined,
+  evidence: string | undefined,
   picked: unknown,
 ): readonly CandidateRow[] =>
   candidates.map((candidate) => {
+    const source = channel === 'matrix' ? evidence : passage;
     const run = runChannelGuards(channel, candidate.text, {
+      modalLosses: modalLossesOf(passage, candidate.text),
       mustSurvivePhrases: [],
-      protectedSpans: [],
+      numbers: lostNumbersOf(passage, candidate.text),
+      protectedSpans: backtickedSpansOf(passage),
       ...(source === undefined ? {} : { source }),
     });
     return {
@@ -155,7 +163,7 @@ const guardRowsFor = (
     };
   });
 
-/** Whether a value is a candidate set this verb produced, rather than an error payload. */
+/** Whether a value is a judged candidate set this verb produced, rather than another payload. */
 const isEditData = (data: unknown): data is EditData =>
   typeof data === 'object'
   && data !== null
@@ -163,14 +171,77 @@ const isEditData = (data: unknown): data is EditData =>
   && typeof (data as { channel?: unknown }).channel === 'string'
   && typeof (data as { path?: unknown }).path === 'string';
 
+/** Whether a value is the prepare-phase handoff this verb produced. */
+const isPreparedData = (data: unknown): data is PreparedData =>
+  typeof data === 'object'
+  && data !== null
+  && typeof (data as { answerPath?: unknown }).answerPath === 'string'
+  && typeof (data as { childPrompt?: unknown }).childPrompt === 'string';
+
+/** Phase two: judge every candidate with the channel guards and record one ledger row. */
+const judgeRun = async (
+  dependencies: EditDependencies,
+  run: EditRun,
+  answer: string,
+): Promise<EditData> => {
+  const { channel, input, passage } = run;
+  const candidates = await candidatesFrom(dependencies, answer, channel);
+  const evidencePath = input.values.evidence;
+  const evidence =
+    typeof evidencePath === 'string'
+      ? await dependencies.fileSystem.readFile(evidencePath, 'utf8')
+      : undefined;
+  const picked = input.values.pick;
+  const rows = guardRowsFor(channel, passage, candidates, evidence, picked);
+  if (picked !== undefined && !rows.some((row) => row.selected)) {
+    throw new UsageError(`--pick ${String(picked)} is not one of ${CANDIDATE_LABELS.join(', ')}.`);
+  }
+  const chosen = rows.find((row) => row.selected);
+  await createEngineStore(dependencies.fileSystem, engineStatePathsFor(run.agentsRoot)).append({
+    after: chosen?.text ?? null,
+    before: passage,
+    document: nodePath.relative(run.agentsRoot, run.target),
+    kind: 'edit',
+    measurement: {
+      candidates: rows.map((row) => ({ findings: row.findings.length, label: row.label })),
+      channel,
+    },
+    reason: chosen === undefined ? 'judged without a pick' : `picked ${chosen.label}`,
+    specSha256: run.spec.sha256,
+  });
+  return { candidates: rows, channel, path: run.target };
+};
+
+/** Phase one: write the child bundle and hand back the prompt the agent passes to the child. */
+const prepareRun = async (dependencies: EditDependencies, run: EditRun): Promise<PreparedData> => {
+  const bundle = await dependencies.bundleFor(
+    boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target),
+  );
+  return {
+    answerPath: bundle.answerPath,
+    bundlePath: bundle.bundlePath,
+    channel: run.channel,
+    childPrompt: boundaryChildPrompt(bundle),
+    path: run.target,
+  };
+};
+
 /**
  * The text rendering of an edit result.
  *
  * The envelope also calls a renderer on the failure path, where the data is the error payload rather
- * than an edit result, so a result that is not a candidate set renders as the JSON payload instead of
+ * than an edit result, so a result that is neither phase renders as the JSON payload instead of
  * reaching for fields it does not have.
  */
-export const renderEdit = (data: EditData): string => {
+export const renderEdit = (data: EditData | PreparedData): string => {
+  if (isPreparedData(data)) {
+    return [
+      `${data.path}: ${data.channel} channel prepared`,
+      data.childPrompt,
+      `answer file: ${data.answerPath}`,
+      'next: after the child answers, run edit again with --candidates <answer file>.',
+    ].join('\n');
+  }
   if (!isEditData(data)) {
     return JSON.stringify(data, null, 2);
   }
@@ -200,13 +271,13 @@ export const renderEdit = (data: EditData): string => {
 const resolvePath = (agentsRoot: string | undefined, target: string): string =>
   nodePath.isAbsolute(target) ? target : nodePath.join(agentsRoot ?? process.cwd(), target);
 
-export const editBody = (dependencies: EditDependencies): CommandBody<EditData> => ({
+export const editBody = (dependencies: EditDependencies): CommandBody<EditData | PreparedData> => ({
   arity: [1, 1],
   options: {
-    candidate: {
-      description: 'The label of the candidate the caller picked.',
+    candidates: {
+      description: 'The answer file a child wrote; its presence selects the judge phase.',
       type: 'string',
-      value: 'label',
+      value: 'path',
     },
     channel: {
       description: 'The channel to run over the passage.',
@@ -219,48 +290,42 @@ export const editBody = (dependencies: EditDependencies): CommandBody<EditData> 
       type: 'string',
       value: 'text',
     },
+    evidence: {
+      description: 'The evidence document a matrix candidate is measured against.',
+      type: 'string',
+      value: 'path',
+    },
+    pick: {
+      description: 'The label of the candidate the caller picked.',
+      type: 'string',
+      value: 'label',
+    },
   },
   positionals: '<document-path>',
   renderText: renderEdit,
-  run: async (input, context) => {
+  run: async (input) => {
     const channel = channelOf(input);
     const agentsRoot = input.agentsRoot ?? dependencies.agentsRoot;
     const target = resolvePath(agentsRoot, input.positionals[0] ?? '');
-    const passage = await dependencies.fileSystem.readFile(target, 'utf8');
-    const spec = await readChannelSpec(dependencies.fileSystem, agentsRoot, channel);
-    const prompt = boundaryPromptFor(
+    const run: EditRun = {
+      agentsRoot,
+      channel,
       input,
-      channel,
-      passage,
-      spec.text,
-      dependencies.source,
+      passage: await dependencies.fileSystem.readFile(target, 'utf8'),
+      spec: await readChannelSpec(dependencies.fileSystem, agentsRoot, channel),
       target,
-    );
-    const raw = await answerFor(
-      dependencies,
-      channel,
-      prompt,
-      passage,
-      spec.text,
-      context.writeError,
-    );
-    const parsed = parseCandidateSet(raw);
-    if (parsed.status !== 'parsed') {
-      throw new CliError(
-        `The ${channel} channel returned a candidate set that is not three distinct labeled candidates: ${parsed.problem}`,
-        1,
-        parsed,
-      );
+    };
+    const answer = input.values.candidates;
+    if (
+      typeof answer !== 'string'
+      && (input.values.pick !== undefined || input.values.evidence !== undefined)
+    ) {
+      throw new UsageError('--pick and --evidence need --candidates.');
     }
-    const picked = input.values.candidate;
-    const rows = guardRowsFor(channel, parsed.candidates, dependencies.source, picked);
-    if (picked !== undefined && !rows.some((row) => row.selected)) {
-      throw new UsageError(
-        `--candidate ${String(picked)} is not one of ${CANDIDATE_LABELS.join(', ')}.`,
-      );
-    }
-    return { candidates: rows, channel, path: target };
+    return typeof answer === 'string'
+      ? judgeRun(dependencies, run, answer)
+      : prepareRun(dependencies, run);
   },
   summary:
-    'Run one channel over a passage and return its labeled candidate set with guard verdicts.',
+    'Prepare a channel prompt for a child, or judge the child answer with --candidates and the channel guards.',
 });

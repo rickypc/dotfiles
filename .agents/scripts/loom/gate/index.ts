@@ -23,6 +23,7 @@ import {
 import { evaluateBatch } from './batch.js';
 import { calibrateOwners } from './calibrate.js';
 import { buildCommand } from './command.js';
+import { recordGuardOnly } from './guard-only.js';
 import {
   CATALOG_ROUTING_RECEIPT,
   DESCRIPTION_PREFIX,
@@ -87,6 +88,7 @@ interface DecideOptions extends RecordOptions {
 export type Decision =
   | 'allowed-equal'
   | 'baseline'
+  | 'guard-only'
   | 'improved'
   | 'perfect'
   | 'rebaseline'
@@ -180,6 +182,7 @@ export interface Receipt {
 
 export interface RecordOptions {
   readonly allowEqualReason?: string;
+  readonly guardOnly?: boolean;
   readonly rebaselineReason?: string;
   readonly swapReason?: string;
 }
@@ -469,7 +472,7 @@ export const decide = (
 };
 
 const comparisonProblems = (receipt: Receipt, aggregate: boolean): string[] => {
-  if (receipt.baseline === null || ['baseline', 'rebaseline', 'swap'].includes(receipt.decision)) {
+  if (!receipt.baseline || /^(baseline|guard-only|rebaseline|swap)$/u.test(receipt.decision)) {
     return [];
   }
   const verdict = decide(receipt.measurement, receipt.baseline, {
@@ -726,6 +729,7 @@ export const usage = (): string =>
   'Usage: bun <agents-root>/scripts/loom/index.ts verify [--agents-root <absolute-path>]; '
   + 'bun <agents-root>/scripts/loom/index.ts record [--agents-root <absolute-path>] '
   + '[--allow-equal <reason>] [--rebaseline <reason>] [--allow-swap <reason>] '
+  + '[--guard-only] '
   + '[<instruction-path> | descriptions]...; '
   + 'bun <agents-root>/scripts/loom/index.ts evaluate-batch <absolute-request-json> [<absolute-output-json>] '
   + '(score up to 3 candidate sources per document in one reader run; writes no receipt); '
@@ -743,6 +747,7 @@ export const parseRecordArguments = (
 ): { readonly documents: readonly string[]; readonly options: RecordOptions } => {
   const options: RecordOptions = {
     allowEqualReason: optionValue(args, '--allow-equal'),
+    guardOnly: args.includes('--guard-only'),
     rebaselineReason: optionValue(args, '--rebaseline'),
     swapReason: optionValue(args, '--allow-swap'),
   };
@@ -876,9 +881,13 @@ const recordSafely = async (
   deps: GateDependencies,
 ): Promise<boolean> => {
   try {
-    return token === ROUTING_TOKEN
-      ? await recordRouting(options, deps)
-      : await recordTarget(targetOf(token, deps), options, deps);
+    if (token === ROUTING_TOKEN) {
+      return await recordRouting(options, deps);
+    }
+    const target = targetOf(token, deps);
+    return await (options.guardOnly === true
+      ? recordGuardOnly(target, deps, { ...routingRuntime, parse: parseReceipt })
+      : recordTarget(target, options, deps));
   } catch (error) {
     deps.write(`FAILED ${token}: ${errorMessage(error)}\n`);
     return false;

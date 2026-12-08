@@ -5,13 +5,14 @@ import {
   bannedFillerIn,
   COMPRESS_GUARDS,
   DESLOP_GUARDS,
-  guardFor,
+  GUARD_REGISTRY,
   guardIdsFor,
   judgmentWordsIn,
+  lostNumbersOf,
   MATRIX_GUARDS,
-  missingNumbersOf,
   modalForces,
   modalLossesOf,
+  numbersOf,
   runChannelGuards,
 } from '../../../../utils/quality-engine/channels/guards.js';
 
@@ -29,7 +30,7 @@ describe('channel guard sets', () => {
 
   test('every guard in a channel set is registered', () => {
     for (const id of [...COMPRESS_GUARDS, ...DESLOP_GUARDS, ...MATRIX_GUARDS]) {
-      expect(guardFor(id)?.id).toBe(id);
+      expect(GUARD_REGISTRY[id]?.id).toBe(id);
     }
   });
 
@@ -92,12 +93,20 @@ describe('must-survive phrases', () => {
 });
 
 describe('number and modal preservation', () => {
-  test('lists numbers the candidate lost', () => {
-    expect(missingNumbersOf('12 tokens and 4050 probes', '12 tokens')).toEqual(['4050']);
+  test('reads every number in declaration order, repeats included', () => {
+    expect(numbersOf('a 41 b 42.5 c 41')).toEqual(['41', '42.5', '41']);
+    expect(numbersOf('no numbers here')).toEqual([]);
+  });
+
+  test('lists numbers the candidate lost as a multiset difference', () => {
+    expect(lostNumbersOf('12 tokens and 4050 probes', '12 tokens')).toEqual(['4050']);
+    expect(lostNumbersOf('41 42 42 7', '42')).toEqual(['41', '42', '7']);
+    expect(lostNumbersOf('', '')).toEqual([]);
   });
 
   test('reports no loss when every number survives', () => {
-    expect(missingNumbersOf('12 tokens', 'the 12 tokens')).toEqual([]);
+    expect(lostNumbersOf('12 tokens', 'the 12 tokens')).toEqual([]);
+    expect(lostNumbersOf('41 42', '42 41')).toEqual([]);
   });
 
   test('lists a modal force that lost occurrences', () => {
@@ -354,5 +363,57 @@ describe('matrix guards', () => {
         reason: 'Cell traceability needs the evidence document.',
       },
     ]);
+  });
+});
+
+describe('reflow width over a whole document', () => {
+  const long = 'x'.repeat(150);
+
+  test('ignores a fenced line, a frontmatter line, and an inline code span', () => {
+    const text = ['---', `key: ${long}`, '---', '```text', long, '```', `run \`${long}\` now`].join(
+      '\n',
+    );
+    const run = runChannelGuards('compress', text, { ...emptyContext, lineLimit: 100 });
+    expect(run.problems.filter((problem) => problem.startsWith('Line exceeds'))).toEqual([]);
+  });
+
+  test('rejects a long prose line that follows a frontmatter block and a fence', () => {
+    const text = ['---', 'key: v', '---', '```text', 'code', '```', 'y'.repeat(120)].join('\n');
+    const run = runChannelGuards('compress', text, { ...emptyContext, lineLimit: 100 });
+    expect(run.problems).toEqual([`Line exceeds 100 characters: ${'y'.repeat(60)}`]);
+  });
+});
+
+describe('table parsing over a whole document', () => {
+  test('ignores a table inside a code fence', () => {
+    const table = ['| Option | Axis |', '| --- | --- |', '| a | x |'].join('\n');
+    const fenced = ['```', '| lone | row |', '```'].join('\n');
+    const text = [table, '', fenced, ''].join('\n');
+    expect(runChannelGuards('matrix', text, emptyContext).problems).toEqual([]);
+  });
+
+  test('keeps an escaped pipe and a code-span pipe inside their cell', () => {
+    const table = ['| Option | Axis |', '| --- | --- |', '| `a|b` | x\\|y |', '| c | d |'].join(
+      '\n',
+    );
+    expect(runChannelGuards('matrix', table, emptyContext).problems).toEqual([]);
+  });
+
+  test('judges each table of a document against its own width', () => {
+    const text = [
+      '| A | B |',
+      '| --- | --- |',
+      '| 1 | 2 |',
+      '',
+      'text',
+      '',
+      '| X | Y | Z |',
+      '| --- | --- | --- |',
+      '| 1 | 2 |',
+    ].join('\n');
+    const rows = runChannelGuards('matrix', text, emptyContext).problems.filter((problem) =>
+      problem.startsWith('Row'),
+    );
+    expect(rows).toEqual(['Row 2 has 2 cells against 3 columns.']);
   });
 });

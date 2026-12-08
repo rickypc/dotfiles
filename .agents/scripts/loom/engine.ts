@@ -1,10 +1,10 @@
 /**
  * The loom engine: one registry, one runner, one measurement shape.
  *
- * `measureDocument` runs the selected lanes in declaration order over one document and threads each
- * lane's candidate into the next, so `condense` shrinks the text that `deslop` and `guard` then
- * read. Every lane returns the same shape, so a caller that renders a measurement never needs to
- * know which lane produced it.
+ * `measureDocument` runs the selected lanes over one document. Every lane reads the same source text,
+ * so a lane reports the same findings whichever other lanes were selected; the measurement's
+ * `candidate` is the rewrite a lane produced, when one did. Every lane returns the same shape, so a
+ * caller that renders a measurement never needs to know which lane produced it.
  */
 
 import type { LaneDeclaration } from '../../utils/cli/lanes.js';
@@ -63,9 +63,11 @@ export const measureDocument = (
       lanes.push({ escalations: [], findings: [`Unknown lane "${id}".`], id });
       continue;
     }
-    const outcome = lane(candidate, context);
+    const outcome = lane(text, context);
     lanes.push({ escalations: outcome.escalations, findings: outcome.findings, id });
-    candidate = outcome.candidate;
+    if (outcome.candidate !== text) {
+      candidate = outcome.candidate;
+    }
   }
   return { candidate, lanes, source: text };
 };

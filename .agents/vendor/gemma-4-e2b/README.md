@@ -1,6 +1,6 @@
 # Gemma 4 E2B WebGPU runtime bundle
 
-`gemma-4-e2b.js.gz` is the gzip-compressed browser runtime that `scripts/objective-reader.ts` runs
+`gemma-4-e2b.js.gz` is the gzip-compressed browser runtime that `scripts/loom/runtime/index.ts` runs
 on the local GPU. It is a single minified module that exports `Gemma4Mobile`. The model weights are
 not here: the reader downloads only those into the Hugging Face cache.
 
@@ -51,5 +51,5 @@ check the vendored sha256, and gzip the result.
 The file is 550 KB of minified code with shader sources and generated names. A faithful rewrite
 would be a new inference engine, so it is kept byte-for-byte apart from the two edits. Compression
 keeps the repository's linters, declaration-order check, and hidden-character sanitizer from
-touching third-party minified code. `tests/scripts/objective-reader-vendor.test.ts` pins the hash
+touching third-party minified code. `tests/scripts/loom/runtime/index/vendor.test.ts` pins the hash
 and the two edits.

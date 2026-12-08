@@ -59,20 +59,3 @@ export const staticMetricsOf = (text: string): DocumentStaticMetrics => {
       .length,
   };
 };
-
-const sumOf = <Key extends keyof DocumentStaticMetrics>(
-  metrics: readonly DocumentStaticMetrics[],
-  key: Key,
-): number => metrics.reduce((total, row) => total + (Number(row[key]) || 0), 0);
-
-export const staticMetricsTotals = (
-  metrics: readonly DocumentStaticMetrics[],
-): Omit<DocumentStaticMetrics, 'cjkRatio' | 'descriptionLength'> => ({
-  bytes: sumOf(metrics, 'bytes'),
-  characters: sumOf(metrics, 'characters'),
-  cjkCharacters: sumOf(metrics, 'cjkCharacters'),
-  estimatedTokens: sumOf(metrics, 'estimatedTokens'),
-  fenceBlocks: sumOf(metrics, 'fenceBlocks'),
-  links: sumOf(metrics, 'links'),
-  overWidthLines: sumOf(metrics, 'overWidthLines'),
-});

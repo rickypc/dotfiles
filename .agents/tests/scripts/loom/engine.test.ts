@@ -47,15 +47,20 @@ describe('measureDocument', () => {
     expect(escalationsOf(measureDocument(CLEAN, ['guard', 'deslop', 'notice']))).toEqual([]);
   });
 
-  test('condenses the text the later lanes read', () => {
+  test('reports a lane the same findings whichever other lanes are selected', () => {
     const long = [
       'This text is significantly longer than the wrapped line budget allows so that the reflow band has real work to do in this particular paragraph, and it also carries more words than a single wrapped line.',
     ].join('\n');
-    const measurement = measureDocument(long, ['condense', 'guard']);
-    expect(measurement.candidate).not.toBe(long);
-    expect(measurement.lanes[0]?.id).toBe('condense');
-    expect(findingsOf(measurement)).toContain(
-      'compress: No word reduction: 36 words against 36 in the source.',
+    const alone = findingsOf(measureDocument(long, ['guard']));
+    const together = measureDocument(long, ['condense', 'guard']);
+    expect(findingsOf(measureDocument(long, ['condense', 'guard']))).toEqual([
+      ...findingsOf(measureDocument(long, ['condense'])),
+      ...alone,
+    ]);
+    expect(together.candidate).not.toBe(long);
+    expect(together.lanes[0]?.id).toBe('condense');
+    expect(findingsOf(together).some((finding) => finding.includes('No word reduction'))).toBe(
+      false,
     );
   });
 

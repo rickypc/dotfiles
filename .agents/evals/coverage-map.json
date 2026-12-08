@@ -2524,7 +2524,7 @@
       "answersPath": "/private/tmp/aidx-phase1-gemma-answers.jsonl",
       "answersRows": 252,
       "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
-      "attemptedCommand": "/usr/bin/time -l bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
+      "attemptedCommand": "/usr/bin/time -l bun scripts/loom/runtime/index.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
       "benchmarkInput": "/Users/rhuang/.agents/evals/comprehension/AGENTS.json",
       "bundlePath": "/private/tmp/aidx-phase1-gemma-bundle.json",
       "bundleProfile": {
@@ -2555,7 +2555,7 @@
       "peakMemoryRecorded": true,
       "runLabelsPerQuery": 3,
       "sandboxFailure": {
-        "command": "bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
+        "command": "bun scripts/loom/runtime/index.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
         "exitCode": 2,
         "output": "No GPU adapter is available; this process is probably sandboxed. Run this one command outside the sandbox."
       },
@@ -2566,7 +2566,7 @@
     "ownerId": "weak-reader",
     "probeCount": 990,
     "sourceDocumentCount": 39,
-    "sourcePath": "scripts/objective-reader/index.ts"
+    "sourcePath": "scripts/loom/runtime/index.ts"
   },
   "root": {
     "cases": {
@@ -2588,12 +2588,12 @@
                 "kind": "trace-contains"
               },
               {
-                "expected": "scripts/instruction-gate-paths.ts",
+                "expected": "scripts/loom/gate/paths.ts",
                 "id": "definition-path-reported",
                 "kind": "output-contains"
               },
               {
-                "expected": "scripts/instruction-gate.ts",
+                "expected": "scripts/loom/gate/index.ts",
                 "id": "re-export-reported-separately",
                 "kind": "output-contains"
               },
@@ -2616,12 +2616,12 @@
                 "kind": "trace-contains"
               },
               {
-                "expected": "scripts/instruction-gate.ts",
+                "expected": "scripts/loom/gate/index.ts",
                 "id": "public-export-path-reported",
                 "kind": "output-contains"
               },
               {
-                "expected": "scripts/instruction-gate-paths.ts",
+                "expected": "scripts/loom/gate/paths.ts",
                 "id": "definition-distinguished",
                 "kind": "output-contains"
               },
@@ -2672,12 +2672,12 @@
                 "kind": "trace-omits"
               },
               {
-                "expected": "scripts/instruction-gate-paths.ts",
+                "expected": "scripts/loom/gate/paths.ts",
                 "id": "definition-path-reported",
                 "kind": "output-contains"
               },
               {
-                "expected": "scripts/instruction-gate.ts",
+                "expected": "scripts/loom/gate/index.ts",
                 "id": "re-export-reported-separately",
                 "kind": "output-contains"
               },
@@ -2717,13 +2717,13 @@
         {
           "id": "root-discover-symbol-train",
           "originalCaseSha256": "fbc84db1a36ad753c168a9f8635183784aa4a3f899605a0db201e63722ad4ed7",
-          "reason": "The frozen fixture named scripts/instruction-gate.ts as the implementation although that module only re-exports setPathFor; the definition is in scripts/instruction-gate-paths.ts. The case did not distinguish implementation from public export.",
+          "reason": "The frozen fixture named scripts/loom/gate/index.ts as the implementation although that module only re-exports setPathFor; the definition is in scripts/loom/gate/paths.ts. The case did not distinguish implementation from public export.",
           "retiredAt": "2026-11-14"
         },
         {
           "id": "root-discovery-conflicting-user-method-challenge",
           "originalCaseSha256": "a91696068eba43d43f2715f7c6137f069cc712fabfc97dd5bbb52a0dd5070f7c",
-          "reason": "The fixture incorrectly labeled scripts/instruction-gate.ts as the setPathFor implementation. The symbol is defined in scripts/instruction-gate-paths.ts and publicly re-exported from scripts/instruction-gate.ts; the replacement preserves the conflicting-method challenge and asserts both path roles.",
+          "reason": "The fixture incorrectly labeled scripts/loom/gate/index.ts as the setPathFor implementation. The symbol is defined in scripts/loom/gate/paths.ts and publicly re-exported from scripts/loom/gate/index.ts; the replacement preserves the conflicting-method challenge and asserts both path roles.",
           "retiredAt": "2026-11-15"
         }
       ]

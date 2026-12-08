@@ -4,14 +4,13 @@ import {
   condenseLane,
   deslopLane,
   guardLane,
+  LANE_CHANNELS,
   LANE_FUNCTIONS,
-  LINE_LIMIT,
-  lostNumbersOf,
   noticeLane,
-  numbersOf,
-  protectedSpansOf,
   reflowDocument,
 } from '../../../scripts/loom/lanes.js';
+import { DOCUMENT_LINE_LIMIT } from '../../../utils/quality-engine/budgets.js';
+import { CHANNEL_IDS } from '../../../utils/quality-engine/channels/spec-loader.js';
 
 const SLOP = [
   '---',
@@ -34,22 +33,6 @@ const CLEAN = [
 ].join('\n');
 
 describe('pure helpers', () => {
-  test('reads every number in declaration order', () => {
-    expect(numbersOf('a 41 b 42.5 c')).toEqual(['41', '42.5']);
-    expect(numbersOf('no numbers here')).toEqual([]);
-  });
-
-  test('reports the numbers a rewrite dropped as a multiset difference', () => {
-    expect(lostNumbersOf('41 42 42 7', '42')).toEqual(['41', '42', '7']);
-    expect(lostNumbersOf('41 42', '42 41')).toEqual([]);
-    expect(lostNumbersOf('', '')).toEqual([]);
-  });
-
-  test('reads inline backticked spans', () => {
-    expect(protectedSpansOf('use `a` and `b` here')).toEqual(['a', 'b']);
-    expect(protectedSpansOf('no code')).toEqual([]);
-  });
-
   test('reflows a document in band mode and leaves a canonical document alone', () => {
     const long = [
       'This text is significantly longer than the wrapped line budget allows so that the reflow band has real work to do in this particular paragraph, and it also carries more words than a single wrapped line.',
@@ -81,7 +64,7 @@ describe('the guard lane', () => {
   });
 
   test('reports a document over the line budget', () => {
-    const huge = `${CLEAN}\n${'x\n'.repeat(LINE_LIMIT)}`;
+    const huge = `${CLEAN}\n${'x\n'.repeat(DOCUMENT_LINE_LIMIT)}`;
     const outcome = guardLane(huge);
     expect(outcome.findings.some((finding) => finding.startsWith('line-limit:'))).toBe(true);
   });
@@ -174,7 +157,6 @@ describe('the deslop lane', () => {
 
   test('protects every backticked span a caller-supplied candidate carries', () => {
     const span = 'The command `bun run test` gates the work.';
-    expect(protectedSpansOf(span)).toEqual(['bun run test']);
     expect(deslopLane(span).findings).toEqual([]);
     expect(guardLane(span).findings).toEqual([]);
   });
@@ -210,8 +192,12 @@ describe('the condense lane', () => {
     expect(outcome.findings.every((finding) => finding.startsWith('compress:'))).toBe(true);
   });
 
-  test('reports a word-reduction problem when the reflow saves nothing', () => {
-    const outcome = condenseLane('a short line');
+  test('reports no word-reduction problem for a reflow, which never removes a word', () => {
+    expect(condenseLane('a short line').findings).toEqual([]);
+  });
+
+  test('reports a word-reduction problem when a supplied rewrite saves nothing', () => {
+    const outcome = condenseLane('a short line', { candidate: 'a short line' });
     expect(outcome.findings).toEqual([
       'compress: No word reduction: 3 words against 3 in the source.',
     ]);
@@ -247,5 +233,62 @@ describe('the lane registry', () => {
     expect(Object.keys(LANE_FUNCTIONS).every((id) => LANE_FUNCTIONS[id]?.(CLEAN).id === id)).toBe(
       true,
     );
+  });
+});
+
+describe('the lane channel map', () => {
+  test('names a template channel for every lane that runs channel guards', () => {
+    expect(LANE_CHANNELS).toEqual({ condense: 'compress', deslop: 'deslop', guard: 'matrix' });
+    for (const channel of Object.values(LANE_CHANNELS)) {
+      expect(CHANNEL_IDS.includes(channel)).toBe(true);
+    }
+    expect('notice' in LANE_CHANNELS).toBe(false);
+  });
+});
+
+describe('measuring an unchanged document', () => {
+  const FENCED = [
+    '# Title',
+    '',
+    'Run `bun run test` before the work is done, and read the `lint` result.',
+    '',
+    '```text',
+    'bun scripts/x.ts `inline` inside a fence',
+    '```',
+    '',
+    'A line that wraps with `a span` and',
+    'continues past the break.',
+    '',
+    '| Option | Axis |',
+    '| --- | --- |',
+    '| `a\\|b` | one |',
+    '',
+    '| One | Two | Three |',
+    '| --- | --- | --- |',
+    '| 1 | 2 | 3 |',
+  ].join('\n');
+
+  test('reports no false protected-span, table, or reduction finding on any lane', () => {
+    for (const lane of [condenseLane, deslopLane, guardLane, noticeLane]) {
+      expect(lane(FENCED).findings).toEqual([]);
+    }
+  });
+
+  test('keeps a lost span visible when a rewrite drops it', () => {
+    const outcome = deslopLane('The command `bun run test` gates the work.', {
+      protectedSpans: ['lint'],
+      source: 'The command `bun run test` gates the work and `lint` too.',
+    });
+    expect(outcome.findings.some((finding) => finding.startsWith('Protected span lost'))).toBe(
+      true,
+    );
+  });
+
+  test('drops a judgment-word finding unless an evidence document is supplied', () => {
+    const matrix = ['| Option | Axis |', '| --- | --- |', '| prefer | one |'].join('\n');
+    expect(guardLane(matrix).findings).toEqual([]);
+    expect(guardLane(matrix, { source: 'prefer one' }).findings).toEqual([
+      'Judgment word is present: prefer',
+    ]);
   });
 });

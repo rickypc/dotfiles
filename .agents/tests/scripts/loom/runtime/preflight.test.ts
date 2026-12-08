@@ -3,8 +3,8 @@ import {
   type PreflightDeps,
   type PreflightSpec,
   preflight,
-  SKILL_LINE_LIMIT,
 } from '../../../../scripts/loom/runtime/preflight.js';
+import { SKILL_LINE_LIMIT } from '../../../../utils/quality-engine/budgets.js';
 
 const CLEAN = 'Rule one holds.\n\nRule two holds.\n';
 

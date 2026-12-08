@@ -110,11 +110,26 @@ const mustSurviveGuard: ChannelGuard = {
   id: 'must-survive-phrases',
 };
 
-/** Every number in the source must still be present in the candidate. */
-export const missingNumbersOf = (before: string, after: string): readonly string[] => {
-  const numbers = new Set([...before.matchAll(/\d+(?:\.\d+)?/gu)].map((match) => match[0] ?? ''));
-  const kept = new Set([...after.matchAll(/\d+(?:\.\d+)?/gu)].map((match) => match[0] ?? ''));
-  return [...numbers].filter((value) => !kept.has(value));
+/** Every number in a text, in order, repeats included. */
+export const numbersOf = (text: string): readonly string[] =>
+  [...text.matchAll(/\d+(?:\.\d+)?/gu)].map((match) => match[0] ?? '');
+
+/** The numbers the source carried that the candidate dropped, as a multiset difference. */
+export const lostNumbersOf = (before: string, after: string): readonly string[] => {
+  const kept = new Map<string, number>();
+  for (const value of numbersOf(after)) {
+    kept.set(value, (kept.get(value) ?? 0) + 1);
+  }
+  const lost: string[] = [];
+  for (const value of numbersOf(before)) {
+    const remaining = kept.get(value) ?? 0;
+    if (remaining > 0) {
+      kept.set(value, remaining - 1);
+      continue;
+    }
+    lost.push(value);
+  }
+  return lost;
 };
 
 const numberPreservationGuard: ChannelGuard = {
@@ -168,10 +183,9 @@ const wordReductionGuard: ChannelGuard = {
 const reflowWidthGuard: ChannelGuard = {
   check: (candidate, context) => {
     const limit = context.lineLimit ?? 100;
-    const wide = candidate
-      .split('\n')
+    const wide = proseLinesOf(candidate)
       .filter((line) => !line.trim().startsWith('|'))
-      .filter((line) => [...line].length > limit)
+      .filter((line) => [...line.replace(/`[^`]+`/gu, '`')].length > limit)
       .map((line) => `Line exceeds ${limit} characters: ${line.slice(0, 60)}`);
     return decided(wide);
   },
@@ -317,17 +331,15 @@ const matrixTraceabilityGuard: ChannelGuard = {
 /** Every data row must fill every column. */
 const matrixCompletenessGuard: ChannelGuard = {
   check: (candidate, _context) => {
-    const rows = candidate
-      .split('\n')
-      .map((line) => line.trim())
-      .filter((line) => line.startsWith('|'));
-    const width = rows.length === 0 ? 0 : cellsOf(rows[0] ?? '').length;
-    const problems = rows
-      .map((row, index) => ({ cells: cellsOf(row), index }))
-      .filter(({ cells }) => cells.length !== width)
-      .map(
-        ({ index, cells }) => `Row ${index} has ${cells.length} cells against ${width} columns.`,
-      );
+    const problems = tableBlocksOf(candidate).flatMap((rows) => {
+      const width = cellsOf(rows[0] ?? '').length;
+      return rows
+        .map((row, index) => ({ cells: cellsOf(row), index }))
+        .filter(({ cells }) => cells.length !== width)
+        .map(
+          ({ index, cells }) => `Row ${index} has ${cells.length} cells against ${width} columns.`,
+        );
+    });
     return decided(problems);
   },
   id: 'matrix-column-completeness',
@@ -371,16 +383,37 @@ export const GUARD_REGISTRY: Readonly<Record<string, ChannelGuard>> = {
   'word-reduction': wordReductionGuard,
 };
 
-const cellsOf = (row: string): readonly string[] =>
-  row
+/** The cells of a table row; an escaped pipe or a pipe inside a code span is cell text. */
+const cellsOf = (row: string): readonly string[] => {
+  const body = row
+    .trim()
     .replace(/^\|/u, '')
-    .replace(/\|$/u, '')
-    .split('|')
-    .map((cell) => cell.trim());
+    .replace(/(?<!\\)\|$/u, '');
+  const cells: string[] = [];
+  let current = '';
+  let code = false;
+  for (let index = 0; index < body.length; index += 1) {
+    const char = body[index] ?? '';
+    if (char === '\\' && body[index + 1] === '|') {
+      current += '|';
+      index += 1;
+      continue;
+    }
+    if (char === '`') {
+      code = !code;
+    }
+    if (char === '|' && !code) {
+      cells.push(current.trim());
+      current = '';
+      continue;
+    }
+    current += char;
+  }
+  cells.push(current.trim());
+  return cells;
+};
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
-
-export const guardFor = (id: string): ChannelGuard | undefined => GUARD_REGISTRY[id];
 
 export const guardIdsFor = (channel: string): readonly string[] => {
   if (channel === 'compress') {
@@ -392,13 +425,21 @@ export const guardIdsFor = (channel: string): readonly string[] => {
   return MATRIX_GUARDS;
 };
 
-/** Every data row of a matrix: the table lines after the header and separator. */
-const matrixDataRowsOf = (candidate: string): readonly string[] =>
-  candidate
+/** The lines outside a fenced block: a fenced line is code and the reflow band never wraps it. */
+const proseLinesOf = (text: string): readonly string[] => {
+  let fence = false;
+  const frontmatter = /^---\n[\s\S]*?\n---(?:\n|$)/u.exec(text)?.[0].split('\n').length ?? 1;
+  return text
     .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.startsWith('|'))
-    .slice(2);
+    .slice(frontmatter - 1)
+    .filter((line) => {
+      if (/^\s*```/u.test(line)) {
+        fence = !fence;
+        return false;
+      }
+      return !fence;
+    });
+};
 
 /** Runs a channel's guards in registry order and collects problems and escalations. */
 export const runChannelGuards = (
@@ -424,6 +465,31 @@ export const runChannelGuards = (
   }
   return { problems, undecided };
 };
+
+/** Each run of consecutive table lines, so two tables in one document are judged apart. */
+const tableBlocksOf = (text: string): readonly (readonly string[])[] => {
+  const blocks: string[][] = [];
+  let current: string[] = [];
+  const lines = proseLinesOf(text).map((value) => value.trim());
+  for (const line of lines) {
+    if (line.startsWith('|')) {
+      current.push(line);
+      continue;
+    }
+    if (current.length > 0) {
+      blocks.push(current);
+      current = [];
+    }
+  }
+  if (current.length > 0) {
+    blocks.push(current);
+  }
+  return blocks;
+};
+
+/** Every data row of every table: the table lines after each header and separator. */
+const matrixDataRowsOf = (candidate: string): readonly string[] =>
+  tableBlocksOf(candidate).flatMap((rows) => rows.slice(2));
 
 const wordCountOf = (text: string): number =>
   text.split(/\s+/u).filter((word) => word.trim() !== '').length;

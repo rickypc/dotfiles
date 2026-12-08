@@ -4,6 +4,7 @@ import * as realPaths from '../../../../scripts/loom/gate/paths.js';
 import * as realPolicy from '../../../../scripts/loom/gate/policy.js';
 import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js';
 import * as realAtoms from '../../../../utils/quality-engine/atom/index.js';
+import { DOCUMENT_TOKEN_LIMIT } from '../../../../utils/quality-engine/budgets.js';
 
 // Real implementations are registered so no divergent double leaks into other same-process files.
 mock.module('node:path', () => ({ ...realPath, default: realPath }));
@@ -14,7 +15,6 @@ mock.module('../../../utils/quality-engine/atom/index.js', () => realAtoms);
 const {
   RATCHET_FILE,
   TOKEN_CHECK,
-  TOKEN_LIMIT,
   TOKENIZER_REPO,
   budgetProblems,
   growthProblems,
@@ -130,16 +130,16 @@ describe('parseRatchet', () => {
 
 describe('budgetProblems', () => {
   test('a document within the limit passes unless a stale ratchet entry remains', () => {
-    expect(budgetProblems('a.md', TOKEN_LIMIT, {})).toEqual([]);
+    expect(budgetProblems('a.md', DOCUMENT_TOKEN_LIMIT, {})).toEqual([]);
     expect(budgetProblems('a.md', 100, { 'b.md': 9000 })).toEqual([]);
     expect(budgetProblems('a.md', 4000, { 'a.md': 6000 })).toEqual([
-      `a.md is 4000 Gemma tokens, within the ${TOKEN_LIMIT} limit; remove its ratchet entry (6000) from ${RATCHET_FILE}.`,
+      `a.md is 4000 Gemma tokens, within the ${DOCUMENT_TOKEN_LIMIT} limit; remove its ratchet entry (6000) from ${RATCHET_FILE}.`,
     ]);
   });
 
   test('an over-limit document needs a ratchet entry and may only shrink', () => {
     expect(budgetProblems('a.md', 5001, {})).toEqual([
-      `a.md is 5001 Gemma tokens; the limit is ${TOKEN_LIMIT} and ${RATCHET_FILE} has no entry for it.`,
+      `a.md is 5001 Gemma tokens; the limit is ${DOCUMENT_TOKEN_LIMIT} and ${RATCHET_FILE} has no entry for it.`,
     ]);
     expect(budgetProblems('a.md', 6001, { 'a.md': 6000 })).toEqual([
       'a.md is 6001 Gemma tokens, above its ratchet of 6000; an over-limit document may only shrink.',
@@ -177,7 +177,7 @@ describe('tokenChecks', () => {
   });
 
   test('only documents with a budget problem are returned and a missing document counts as empty', async () => {
-    const big = Array.from({ length: TOKEN_LIMIT + 1 }, () => 'w').join(' ');
+    const big = Array.from({ length: DOCUMENT_TOKEN_LIMIT + 1 }, () => 'w').join(' ');
     const checks = await tokenChecks(['big.md', 'ok.md', 'gone.md'], {
       agentsRoot: ROOT,
       readText: read({ [`${ROOT}/big.md`]: big, [`${ROOT}/ok.md`]: 'small text' }),
@@ -188,7 +188,7 @@ describe('tokenChecks', () => {
       [
         'big.md',
         [
-          `big.md is ${TOKEN_LIMIT + 1} Gemma tokens; the limit is ${TOKEN_LIMIT} and ${RATCHET_FILE} has no entry for it.`,
+          `big.md is ${DOCUMENT_TOKEN_LIMIT + 1} Gemma tokens; the limit is ${DOCUMENT_TOKEN_LIMIT} and ${RATCHET_FILE} has no entry for it.`,
         ],
       ],
     ]);

@@ -7,6 +7,7 @@ import {
   sha256Hex,
   sourceUnits,
 } from '../../../utils/quality-engine/atom/index.js';
+import { DOCUMENT_TOKEN_LIMIT } from '../../../utils/quality-engine/budgets.js';
 import { isGlobalAgentsRoot, setPathFor } from './paths.js';
 import { atomMapPathOf } from './policy.js';
 
@@ -14,6 +15,12 @@ interface Collected {
   readonly afterTexts: ReadonlyMap<string, string>;
   readonly beforeMaps: ReadonlyMap<string, AtomMap>;
   readonly beforeTexts: ReadonlyMap<string, string>;
+}
+
+export interface HeadDeps {
+  readonly agentsRoot: string;
+  readonly executor: CommandExecutor;
+  readonly readText: (file: string) => Promise<string | undefined>;
 }
 
 export interface PackageDeps extends TokenDeps {
@@ -54,7 +61,6 @@ export interface TokenizerLoader {
   readonly revision: string;
 }
 
-export const TOKEN_LIMIT = 5000;
 export const TOKEN_CHECK = 'token-budget';
 export const RATCHET_FILE = path.join('evals', 'token-ratchet.json');
 export const TOKENIZER_REPO = 'models--google--gemma-4-E2B-it-qat-mobile-transformers';
@@ -65,16 +71,16 @@ export const budgetProblems = (
   ratchet: Readonly<Record<string, number>>,
 ): readonly string[] => {
   const allowed = ratchet[document];
-  if (tokens <= TOKEN_LIMIT) {
+  if (tokens <= DOCUMENT_TOKEN_LIMIT) {
     return allowed === undefined
       ? []
       : [
-          `${document} is ${tokens} Gemma tokens, within the ${TOKEN_LIMIT} limit; remove its ratchet entry (${allowed}) from ${RATCHET_FILE}.`,
+          `${document} is ${tokens} Gemma tokens, within the ${DOCUMENT_TOKEN_LIMIT} limit; remove its ratchet entry (${allowed}) from ${RATCHET_FILE}.`,
         ];
   }
   if (allowed === undefined) {
     return [
-      `${document} is ${tokens} Gemma tokens; the limit is ${TOKEN_LIMIT} and ${RATCHET_FILE} has no entry for it.`,
+      `${document} is ${tokens} Gemma tokens; the limit is ${DOCUMENT_TOKEN_LIMIT} and ${RATCHET_FILE} has no entry for it.`,
     ];
   }
   return tokens > allowed
@@ -93,16 +99,13 @@ const gitShow = async (
   return result.code === 0 ? result.stdout : undefined;
 };
 
-const atomMapOf = async (document: string, deps: PackageDeps): Promise<AtomMap | undefined> => {
+const atomMapOf = async (document: string, deps: HeadDeps): Promise<AtomMap | undefined> => {
   const setPath = setPathFor(document, isGlobalAgentsRoot(deps.agentsRoot));
   const text = await gitShow(deps.executor, deps.agentsRoot, atomMapPathOf(setPath));
   return text === undefined ? undefined : parseAtomMap(text);
 };
 
-const collectTexts = async (
-  documents: readonly string[],
-  deps: PackageDeps,
-): Promise<Collected> => {
+const collectTexts = async (documents: readonly string[], deps: HeadDeps): Promise<Collected> => {
   const afterTexts = new Map<string, string>();
   const beforeTexts = new Map<string, string>();
   const beforeMaps = new Map<string, AtomMap>();
@@ -174,7 +177,7 @@ const linkedDocuments = (document: string, text: string): readonly string[] =>
 
 const linkedReferences = async (
   afterTexts: ReadonlyMap<string, string>,
-  deps: PackageDeps,
+  deps: HeadDeps,
 ): Promise<ReadonlyMap<string, string>> => {
   const linked = new Map<string, string>();
   for (const [document, text] of afterTexts) {
@@ -311,6 +314,28 @@ export const lostAtomProblems = (input: {
           source,
         }),
       );
+  });
+};
+
+/**
+ * The reasons a text-only rewrite of one document cannot reuse its prior measurement: the document
+ * has no HEAD atom map to prove nothing was lost against, or it lost or relocated an atom.
+ */
+export const guardOnlyProblems = async (
+  document: string,
+  deps: HeadDeps,
+): Promise<readonly string[]> => {
+  const { afterTexts, beforeMaps, beforeTexts } = await collectTexts([document], deps);
+  if (!beforeMaps.has(document)) {
+    return [
+      `${document} has no atom map at HEAD, so a guard-only receipt cannot prove no atom was lost.`,
+    ];
+  }
+  return lostAtomProblems({
+    after: afterTexts,
+    beforeMaps,
+    beforeTexts,
+    linked: await linkedReferences(afterTexts, deps),
   });
 };
 

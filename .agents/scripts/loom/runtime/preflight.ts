@@ -1,3 +1,4 @@
+import { SKILL_LINE_LIMIT } from '../../../utils/quality-engine/budgets.js';
 import { BAND_OPTIONS } from '../../../utils/reflow/band.js';
 import { reflowText, residualOverLimitLines } from '../../../utils/reflow/file.js';
 import { sanitizeFindings } from '../../../utils/sanitize/index.js';
@@ -7,7 +8,6 @@ import { budgetProblems, parseRatchet, type TokenCounterResult } from '../gate/t
 // Deterministic checks of one candidate document, run before any model loads. A candidate that
 // fails any of them is rejected with the check that rejected it and the reason, so the GPU only
 // ever judges a clean candidate.
-export const SKILL_LINE_LIMIT = 500;
 
 type Check = (text: string, spec: PreflightSpec, deps: PreflightDeps) => Promise<readonly string[]>;
 

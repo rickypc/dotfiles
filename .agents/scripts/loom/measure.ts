@@ -7,6 +7,7 @@
 
 import * as nodePath from 'node:path';
 import type { CommandBody } from '../../utils/cli/declaration.js';
+import { CliError } from '../../utils/cli/errors.js';
 import { selectedLanes } from '../../utils/cli/lanes.js';
 import { optionSet } from '../../utils/cli/options.js';
 import {
@@ -18,7 +19,7 @@ import {
 } from './engine.js';
 
 /** The switches every lane-running verb composes from the shared standard catalog. */
-const LANE_SWITCHES = optionSet(['all', 'lane']);
+const LANE_SWITCHES = optionSet(['all', 'check', 'lane']);
 
 export interface MeasureDependencies {
   readonly readText: (path: string) => Promise<string>;
@@ -68,6 +69,10 @@ export const measureBody = (
         findings: findingsOf(measurement),
         path,
       });
+    }
+    const dirty = rows.filter((row) => row.findings.length > 0);
+    if (input.values.check === true && dirty.length > 0) {
+      throw new CliError(`${dirty.length} document(s) carry findings.`, 1, rows);
     }
     return rows;
   },

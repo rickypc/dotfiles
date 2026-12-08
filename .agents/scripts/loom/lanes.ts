@@ -12,8 +12,11 @@
  */
 
 import { scanText } from '../../utils/prose-cues.js';
+import { DOCUMENT_LINE_LIMIT, DOCUMENT_TOKEN_LIMIT } from '../../utils/quality-engine/budgets.js';
 import {
+  backtickedSpansOf,
   type GuardContext,
+  lostNumbersOf,
   modalLossesOf,
   runChannelGuards,
 } from '../../utils/quality-engine/channels/guards.js';
@@ -25,11 +28,15 @@ import { BAND_OPTIONS } from '../../utils/reflow/band.js';
 import { reflowText, verifyInvariants } from '../../utils/reflow/file.js';
 import { sanitizeFindings } from '../../utils/sanitize/index.js';
 
-/** The document line budget every instruction document must stay inside. */
-export const LINE_LIMIT = 1000;
-
-/** The estimated-token budget every instruction document must stay inside. */
-export const TOKEN_LIMIT = 5000;
+/**
+ * The channel whose guards each lane runs: one vocabulary for the lanes and the three channel
+ * templates. The notice lane reads prose cues and hidden characters, so it has no channel.
+ */
+export const LANE_CHANNELS = {
+  condense: 'compress',
+  deslop: 'deslop',
+  guard: 'matrix',
+} as const;
 
 export interface LaneContext {
   /** A rewritten text the guard re-measures; without it the guard measures its own reflow. */
@@ -48,8 +55,6 @@ export interface LaneOutcome {
   readonly id: string;
 }
 
-const NUMBER_PATTERN = /\d+(?:\.\d+)?/gu;
-
 /** Whether a document carries a matrix table the matrix guards can judge. */
 const carriesMatrix = (text: string): boolean =>
   text.split('\n').some((line) => line.trim().startsWith('|'));
@@ -60,6 +65,23 @@ const collected = (run: {
 }) => ({
   escalations: run.undecided.map((entry) => `${entry.id}: ${entry.reason}`),
   findings: [...run.problems],
+});
+
+/**
+ * The guard context a lane hands to the channel guards.
+ *
+ * `source` is never defaulted: a guard that needs the passage a candidate was measured against
+ * escalates when the caller did not supply it, and that escalation is the honest answer. The deslop
+ * lane supplies the document itself as its own source because a voice check compares the candidate
+ * against the text it came from; the guard lane supplies only an explicitly named evidence
+ * document, so a matrix measured without one escalates instead of guessing.
+ */
+const guardContextOf = (text: string, context: LaneContext): GuardContext => ({
+  ...(context.lineLimit === undefined ? {} : { lineLimit: context.lineLimit }),
+  mustSurvivePhrases: context.mustSurvivePhrases ?? [],
+  ...(context.numbers === undefined ? {} : { numbers: context.numbers }),
+  protectedSpans: context.protectedSpans ?? backtickedSpansOf(text),
+  ...(context.source === undefined ? {} : { source: context.source }),
 });
 
 const hiddenFindings = (text: string): readonly string[] =>
@@ -81,47 +103,6 @@ export const noticeLane = (text: string): LaneOutcome => ({
   id: 'notice',
 });
 
-export const numbersOf = (text: string): readonly string[] =>
-  [...text.matchAll(NUMBER_PATTERN)].map((match) => match[0] ?? '');
-
-/** The numbers the source carried that the candidate dropped, as a multiset difference. */
-export const lostNumbersOf = (before: string, after: string): readonly string[] => {
-  const kept = new Map<string, number>();
-  for (const value of numbersOf(after)) {
-    kept.set(value, (kept.get(value) ?? 0) + 1);
-  }
-  const lost: string[] = [];
-  for (const value of numbersOf(before)) {
-    const remaining = kept.get(value) ?? 0;
-    if (remaining > 0) {
-      kept.set(value, remaining - 1);
-      continue;
-    }
-    lost.push(value);
-  }
-  return lost;
-};
-
-export const protectedSpansOf = (text: string): readonly string[] =>
-  [...text.matchAll(/`([^`]+)`/gu)].map((match) => match[1] ?? '');
-
-/**
- * The guard context a lane hands to the channel guards.
- *
- * `source` is never defaulted: a guard that needs the passage a candidate was measured against
- * escalates when the caller did not supply it, and that escalation is the honest answer. The deslop
- * lane supplies the document itself as its own source because a voice check compares the candidate
- * against the text it came from; the guard lane supplies only an explicitly named evidence
- * document, so a matrix measured without one escalates instead of guessing.
- */
-const guardContextOf = (text: string, context: LaneContext): GuardContext => ({
-  ...(context.lineLimit === undefined ? {} : { lineLimit: context.lineLimit }),
-  mustSurvivePhrases: context.mustSurvivePhrases ?? [],
-  ...(context.numbers === undefined ? {} : { numbers: context.numbers }),
-  protectedSpans: context.protectedSpans ?? protectedSpansOf(text),
-  ...(context.source === undefined ? {} : { source: context.source }),
-});
-
 /**
  * The reflow of a document. Band mode is the default because band mode is what every receipted
  * document is measured against; `reflowText` normalizes the frontmatter itself, so a caller never
@@ -137,17 +118,22 @@ export const condenseLane = (text: string, context: LaneContext = {}): LaneOutco
   const candidate = reflowDocument(text);
   const after = staticMetricsOf(candidate);
   const run = collected(
-    runChannelGuards('compress', candidate, {
+    runChannelGuards(LANE_CHANNELS.condense, candidate, {
       ...guardContextOf(text, context),
       modalLosses: modalLossesOf(text, candidate),
       numbers: context.numbers ?? lostNumbersOf(text, candidate),
       source: context.source ?? text,
     }),
   );
-  const findings = [...run.findings.map((problem) => `compress: ${problem}`)];
-  if (after.estimatedTokens > TOKEN_LIMIT) {
+  // Reflow never removes a word, so a reduction finding is meaningful only against a supplied rewrite.
+  const findings = run.findings
+    .filter(
+      (problem) => context.candidate !== undefined || !problem.startsWith('No word reduction'),
+    )
+    .map((problem) => `compress: ${problem}`);
+  if (after.estimatedTokens > DOCUMENT_TOKEN_LIMIT) {
     findings.push(
-      `token-budget: ${after.estimatedTokens} estimated tokens exceeds the ${TOKEN_LIMIT} budget.`,
+      `token-budget: ${after.estimatedTokens} estimated tokens exceeds the ${DOCUMENT_TOKEN_LIMIT} budget.`,
     );
   }
   return { candidate, escalations: run.escalations, findings, id: 'condense' };
@@ -157,8 +143,8 @@ export const condenseLane = (text: string, context: LaneContext = {}): LaneOutco
 export const guardLane = (text: string, context: LaneContext = {}): LaneOutcome => {
   const findings: string[] = [];
   const lines = lineCountOf(text);
-  if (lines > LINE_LIMIT) {
-    findings.push(`line-limit: ${lines} lines exceeds the ${LINE_LIMIT} line budget.`);
+  if (lines > DOCUMENT_LINE_LIMIT) {
+    findings.push(`line-limit: ${lines} lines exceeds the ${DOCUMENT_LINE_LIMIT} line budget.`);
   }
   findings.push(...hiddenFindings(text));
   const rewritten = context.candidate ?? reflowDocument(text);
@@ -168,11 +154,17 @@ export const guardLane = (text: string, context: LaneContext = {}): LaneOutcome 
   if (!carriesMatrix(text)) {
     return { candidate: text, escalations: [], findings, id: 'guard' };
   }
-  const run = collected(runChannelGuards('matrix', text, guardContextOf(text, context)));
+  const run = collected(runChannelGuards(LANE_CHANNELS.guard, text, guardContextOf(text, context)));
   return {
     candidate: text,
     escalations: run.escalations,
-    findings: [...findings, ...run.findings],
+    // A judgment word is a claim in a comparison matrix; it is a finding only against evidence.
+    findings: [
+      ...findings,
+      ...run.findings.filter(
+        (problem) => context.source !== undefined || !problem.startsWith('Judgment word'),
+      ),
+    ],
     id: 'guard',
   };
 };
@@ -190,10 +182,10 @@ const unwrapForVoiceCheck = (text: string): string => text.replaceAll('\n', ' ')
 export const deslopLane = (text: string, context: LaneContext = {}): LaneOutcome => {
   const candidate = unwrapForVoiceCheck(text);
   const run = collected(
-    runChannelGuards('deslop', candidate, {
+    runChannelGuards(LANE_CHANNELS.deslop, candidate, {
       ...guardContextOf(text, context),
-      protectedSpans: context.protectedSpans ?? protectedSpansOf(text),
-      source: context.source ?? text,
+      protectedSpans: context.protectedSpans ?? backtickedSpansOf(text),
+      source: unwrapForVoiceCheck(context.source ?? text),
     }),
   );
   return { candidate: text, escalations: run.escalations, findings: run.findings, id: 'deslop' };

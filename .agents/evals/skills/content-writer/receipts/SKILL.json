@@ -36,9 +36,9 @@
     "probes": 3,
     "seed": 1390761203
   },
-  "decision": "perfect",
+  "decision": "guard-only",
   "document": "skills/content-writer/SKILL.md",
-  "documentSha256": "e3dc1efa00b9bc039b1e10a102b1c2864b19483ae20b62c6aae8d3d1779b03d6",
+  "documentSha256": "9b78360d139edab4313e27cdabc914ea7ee04f74d991f5dd5d088d12fb269cb5",
   "fingerprint": {
     "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
     "maxNewTokens": 16,
@@ -82,7 +82,7 @@
   },
   "reason": "",
   "schema": 1,
-  "selfSha256": "9dfd3277ba06cf84f62c9bc356ade335771bf957648b4af7fda912fab03c844a",
+  "selfSha256": "8ef480ec40d5df21d4af041e291ba2c7d2dee440a7bf0b4f92622a155e78bf4d",
   "setPath": "evals/skills/content-writer/comprehension/SKILL.json",
   "setSha256": "374ce80dd9ed6818d89c2d6268a8a46100694881b6c9d7f5c9ccf921ae913734"
 }

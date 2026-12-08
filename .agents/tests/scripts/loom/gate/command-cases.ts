@@ -54,12 +54,16 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
     test('parses paths and reasons', () => {
       expect(parseRecordArguments(['a.md', '--allow-equal', 'typo fix', 'b.md'])).toEqual({
         documents: ['a.md', 'b.md'],
-        options: { allowEqualReason: 'typo fix', rebaselineReason: undefined },
+        options: { allowEqualReason: 'typo fix', guardOnly: false, rebaselineReason: undefined },
       });
       expect(parseRecordArguments(['--rebaseline', 'new model']).options.rebaselineReason).toBe(
         'new model',
       );
       expect(parseRecordArguments([]).documents).toEqual([]);
+      expect(parseRecordArguments(['--guard-only', 'a.md'])).toEqual({
+        documents: ['a.md'],
+        options: { guardOnly: true },
+      });
     });
 
     test.each<[readonly string[]]>([
@@ -75,6 +79,7 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
 
       expect(await run(['verify'], harness.deps)).toBe(1);
       expect(await run(['record', DOCUMENT], harness.deps)).toBe(0);
+      expect(await run(['record', '--guard-only', DOCUMENT], harness.deps)).toBe(1);
       for (const bad of [[], ['verify', 'extra'], ['unknown']]) {
         await expect(run(bad, harness.deps)).rejects.toThrow('Usage:');
       }
@@ -94,6 +99,8 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
       const text = await exec(['verify', '--format', 'text']);
       expect(text.out[0]).toContain('instruction-gate:');
       expect((await exec(['record', '--allow-equal', ' ', DOCUMENT])).code).toBe(1);
+      const guarded = await exec(['record', '--guard-only', DOCUMENT]);
+      expect(guarded.code).toBe(1);
       for (const bad of [[], ['verify', 'extra'], ['unknown'], ['calibrate']]) {
         expect((await exec(bad)).code).toBe(2);
       }
@@ -529,6 +536,7 @@ const registerPolicyRecordCases = (context: GateCommandContext): void => {
         documents: ['a.md'],
         options: {
           allowEqualReason: undefined,
+          guardOnly: false,
           rebaselineReason: undefined,
           swapReason: 'reorder',
         },

@@ -81,6 +81,7 @@ export const buildCommand = (
       'Record receipts for instruction documents or descriptions (descriptions only for the default root).',
       ['[<instruction-path> | descriptions]...', 0, Number.POSITIVE_INFINITY],
       (input) => [
+        ...(input.values['guard-only'] === true ? ['--guard-only'] : []),
         ...RECORD_FLAGS.flatMap((flag) => {
           const value = input.values[flag];
           return typeof value === 'string' ? [`--${flag}`, value] : [];
@@ -89,9 +90,19 @@ export const buildCommand = (
       ],
       runGate,
       makeDeps,
-      Object.fromEntries(
-        RECORD_FLAGS.map((flag) => [flag, { description: `Value for --${flag}.`, type: 'string' }]),
-      ) as Options,
+      {
+        ...(Object.fromEntries(
+          RECORD_FLAGS.map((flag) => [
+            flag,
+            { description: `Value for --${flag}.`, type: 'string' },
+          ]),
+        ) as Options),
+        'guard-only': {
+          description:
+            'Reseal the prior measurement over a rewrite that lost no atom; runs no reader.',
+          type: 'boolean',
+        },
+      },
     ),
     verify: gateBody(
       'verify',

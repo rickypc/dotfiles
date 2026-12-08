@@ -15,7 +15,7 @@ const matterDouble = mock((text: string) =>
 
 mock.module('gray-matter', () => ({ default: matterDouble }));
 
-const { INSTRUCTION_LINE_WIDTH, staticMetricsOf, staticMetricsTotals } = await import(
+const { INSTRUCTION_LINE_WIDTH, staticMetricsOf } = await import(
   '../../../utils/quality-engine/static-metrics.js'
 );
 
@@ -102,39 +102,6 @@ describe('staticMetricsOf', () => {
   test('reports a null description length when the parser returns no data object', () => {
     expect(staticMetricsOf(NULL_DATA_MARKER).descriptionLength).toBeNull();
     expect(matterDouble).toHaveBeenCalledWith(NULL_DATA_MARKER);
-  });
-});
-
-describe('staticMetricsTotals', () => {
-  test('sums every numeric metric and omits the ratio and description fields', () => {
-    const totals = staticMetricsTotals([
-      staticMetricsOf('line one\n```\nfence\n```'),
-      staticMetricsOf('你好[a](b.md)'),
-    ]);
-
-    expect(totals).toEqual({
-      bytes: 37,
-      characters: 33,
-      cjkCharacters: 2,
-      estimatedTokens: 9,
-      fenceBlocks: 1,
-      links: 1,
-      overWidthLines: 0,
-    });
-    expect(Object.keys(totals)).not.toContain('cjkRatio');
-    expect(Object.keys(totals)).not.toContain('descriptionLength');
-  });
-
-  test('returns zero totals for an empty metric list', () => {
-    expect(staticMetricsTotals([])).toEqual({
-      bytes: 0,
-      characters: 0,
-      cjkCharacters: 0,
-      estimatedTokens: 0,
-      fenceBlocks: 0,
-      links: 0,
-      overWidthLines: 0,
-    });
   });
 });
 

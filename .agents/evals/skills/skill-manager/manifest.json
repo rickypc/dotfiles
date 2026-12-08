@@ -610,7 +610,7 @@
   "sourceRubric": "evals/skills/skill-manager/rubric.md",
   "sources": [
     {
-      "sha256": "15c5cf6a934488b90d4404b0edcf22d4aa2726bed95a7972163d72bd26ec56d0",
+      "sha256": "4a4563feff80d8c1daaa12f5c6579f440fc2c9fb134ec2aa22cb4c3b77cea4c4",
       "sourcePath": "skills/skill-manager/SKILL.md"
     },
     {
@@ -638,7 +638,7 @@
       "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
     },
     {
-      "sha256": "4a0f65d503d810f0bfcecefd13ebf158cc399df7b45df3158ee97efb9717215f",
+      "sha256": "3d075380c8f4e3f6f584698cf2477558a395423f7fc4d1252c13f5eac7cddbcd",
       "sourcePath": "skills/skill-manager/references/command-details.md"
     },
     {

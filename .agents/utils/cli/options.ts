@@ -8,11 +8,15 @@
  * than silently accepted and ignored.
  */
 
-import type { CommandBody, GroupCommand, OptionDeclaration } from './declaration.js';
+import type { OptionDeclaration } from './declaration.js';
 
 export const STANDARD_SWITCHES = {
   all: {
     description: 'Select every declared lane, including lanes that cost a model call.',
+    type: 'boolean',
+  },
+  check: {
+    description: 'Exit nonzero when the report carries any finding.',
     type: 'boolean',
   },
   'dry-run': {
@@ -37,28 +41,7 @@ export const STANDARD_SWITCHES = {
 
 export type StandardSwitchName = keyof typeof STANDARD_SWITCHES;
 
-export const standardSwitch = (name: StandardSwitchName): OptionDeclaration =>
-  STANDARD_SWITCHES[name];
-
 export const optionSet = (
   names: readonly StandardSwitchName[],
 ): Readonly<Record<string, OptionDeclaration>> =>
-  Object.fromEntries(names.map((name) => [name, standardSwitch(name)]));
-
-export const withStandardOptions = <Data>(
-  body: CommandBody<Data>,
-  names: readonly StandardSwitchName[],
-): CommandBody<Data> => ({ ...body, options: { ...optionSet(names), ...body.options } });
-
-export const withStandardCommandOptions = <Data>(
-  declaration: GroupCommand<Data>,
-  names: readonly StandardSwitchName[],
-): GroupCommand<Data> => ({
-  ...declaration,
-  commands: Object.fromEntries(
-    Object.entries(declaration.commands).map(([name, body]) => [
-      name,
-      withStandardOptions(body, names),
-    ]),
-  ),
-});
+  Object.fromEntries(names.map((name) => [name, STANDARD_SWITCHES[name]]));

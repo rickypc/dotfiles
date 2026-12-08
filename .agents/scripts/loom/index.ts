@@ -18,7 +18,7 @@ import { agentsRootOf } from '../../utils/agents-root.js';
 import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { runMain } from '../../utils/cli/index.js';
 import { nodeFileSystem } from '../../utils/filesystem.js';
-import { type BoundaryAnswer, boundaryAnswer } from './boundary.js';
+import { boundaryBundleFor } from './boundary.js';
 import { commandBodyFor } from './commands.js';
 import { editBody } from './edit.js';
 import { buildCommand as buildGateCommand } from './gate/command.js';
@@ -28,13 +28,6 @@ import { pinBody } from './pin.js';
 import { createCommand as createRuntimeCommand } from './runtime/index.js';
 import { buildCommand as buildSkillCommand } from './skill-manager/command.js';
 import { run as runSkillManager } from './skill-manager/index.js';
-
-/**
- * The default `edit` boundary. No provider endpoint, credential, or model identifier is configured or
- * embedded: the executing session already owns them, and the boundary module in `./boundary.ts` writes
- * the bundle the child reads and hands the handoff prompt back through the caller's own error stream.
- */
-const editBoundary: BoundaryAnswer = boundaryAnswer;
 
 export const createCommand = (): CommandDeclaration<unknown> => {
   const gate = buildGateCommand(run, () => defaultDependencies());
@@ -48,7 +41,7 @@ export const createCommand = (): CommandDeclaration<unknown> => {
       edit: commandBodyFor(
         editBody({
           agentsRoot: agentsRootOf(import.meta.dir),
-          boundary: editBoundary,
+          bundleFor: boundaryBundleFor,
           fileSystem: nodeFileSystem,
         }),
       ),

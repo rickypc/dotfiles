@@ -204,10 +204,12 @@ request -> artifact and active owner -> review state and frozen matrix
      and require `bun scripts/loom/index.ts skill-audit <agents-root> --check`.
    - Measure the edited document through the loom engine:
      `bun <agents-root>/scripts/loom/index.ts measure <document-path>` writes one static measurement
-     and one ledger row carrying the reader pins; `gate <document-path>` records the never-worse
-     receipt against that baseline. The compress, matrix, and deslop channels run guards first and
-     record their candidates and verdicts through `edit <document-path> --channel <compress|matrix|deslop> --candidate <absolute-candidate-path>`.
-     The `measure` and `pin` verbs are landed; `gate`, `verify`, and `edit` are not landed yet.
+     and one ledger row carrying the reader pins; `record <document-path>` records the never-worse
+     receipt against that baseline; `record --guard-only` reseals the prior measurement over a
+     rewrite that lost no atom, without a reader run. The compress, matrix, and deslop channels run
+     guards first and generate candidates in two steps:
+     `edit <document-path> --channel <compress|matrix|deslop>` prepares a child prompt, and
+     `edit ... --candidates <answer-path> [--pick <label>]` judges the child's answer.
    - Follow [train-protocol.md](references/train-protocol.md) for retry guidance after a rejection.
    - `train measure --track contract --attempt` is separate capped training, not preflight.
 

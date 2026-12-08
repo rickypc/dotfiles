@@ -118,9 +118,40 @@ describe('the measure verb', () => {
       context,
     );
     const envelope = JSON.parse(out[0] ?? '');
-    expect(envelope.data[0].findings).toEqual([
-      'compress: No word reduction: 4 words against 4 in the source.',
-    ]);
+    expect(envelope.data[0].findings).toEqual([]);
+  });
+});
+
+describe('the measure verb under --check', () => {
+  test('exits nonzero under --check when a document carries a finding', async () => {
+    const readText = mock(async () => SLOP);
+    const { context, out } = makeContext();
+    const code = await runCommand(
+      {
+        commands: { measure: measureBody({ readText }) },
+        script: 'scripts/loom/index.ts',
+        summary: 'Measure.',
+      },
+      ['measure', '/abs/slop.md', '--lane', 'deslop', '--check', '--format', 'json'],
+      context,
+    );
+    expect(code).toBe(1);
+    expect(out.join('')).toContain('1 document(s) carry findings.');
+  });
+
+  test('exits zero under --check when no document carries a finding', async () => {
+    const readText = mock(async () => CLEAN);
+    const { context } = makeContext();
+    const code = await runCommand(
+      {
+        commands: { measure: measureBody({ readText }) },
+        script: 'scripts/loom/index.ts',
+        summary: 'Measure.',
+      },
+      ['measure', '/abs/clean.md', '--lane', 'notice', '--check', '--format', 'json'],
+      context,
+    );
+    expect(code).toBe(0);
   });
 
   test('resolves a relative document against the agents root', async () => {

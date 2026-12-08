@@ -70,9 +70,9 @@ describe('the loom group declaration', () => {
     });
   });
 
-  test('composes the standard lane switches on the measure verb', () => {
+  test('composes the standard lane options on the measure verb', () => {
     const options = command.commands?.measure?.options ?? {};
-    expect(Object.keys(options)).toEqual(['all', 'lane']);
+    expect(Object.keys(options)).toEqual(['all', 'check', 'lane']);
   });
 
   test('reads a measured document through Bun.file', async () => {
@@ -88,7 +88,7 @@ describe('the loom group declaration', () => {
 
   test('declares edit with its channel, candidate, and context switches', () => {
     const options = command.commands?.edit?.options ?? {};
-    expect(Object.keys(options)).toEqual(['candidate', 'channel', 'context']);
+    expect(Object.keys(options)).toEqual(['candidates', 'channel', 'context', 'evidence', 'pick']);
     expect(command.commands?.edit?.positionals).toBe('<document-path>');
   });
 
@@ -113,7 +113,7 @@ describe('the loom group declaration', () => {
     expect([0, 1]).toContain(envelope.exitCode);
   });
 
-  test('writes the boundary handoff and reports the missing answer', async () => {
+  test('prepares the child handoff without waiting for an answer', async () => {
     const out: string[] = [];
     const err: string[] = [];
     const context = {
@@ -128,12 +128,10 @@ describe('the loom group declaration', () => {
       ['edit', 'AGENTS.md', '--channel', 'deslop', '--format', 'json'],
       context,
     );
-    // The boundary wrote its bundle and asked the executing session to spawn a child that answers it.
-    // With no answer file present the verb fails, and the handoff prompt carries the bundle path.
     const envelope = JSON.parse(out[0] ?? '');
-    expect(envelope.exitCode).toBe(1);
-    expect(err.join('')).toContain('loom-boundary-');
-    expect(err.join('')).toContain('Read ');
-    expect(envelope.diagnostics[0]?.length).toBeGreaterThan(0);
+    expect(envelope.exitCode).toBe(0);
+    expect(envelope.data.childPrompt).toContain('Read ');
+    expect(envelope.data.answerPath).toContain('loom-boundary-');
+    expect(err).toEqual([]);
   });
 });
