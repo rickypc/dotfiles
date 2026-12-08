@@ -18,6 +18,7 @@ const {
   TOKENIZER_REPO,
   budgetProblems,
   growthProblems,
+  guardOnlyProblems,
   loadTokenCounter,
   lostAtomProblems,
   mergeChecks,
@@ -476,5 +477,62 @@ describe('packageCheck documents', () => {
 
     expect(code).toBe(1);
     expect(reads.filter((file) => file.endsWith('references/b.md'))).toHaveLength(1);
+  });
+});
+
+describe('guardOnlyProblems', () => {
+  const check = (
+    after: string,
+    options: {
+      readonly counter?: Awaited<
+        ReturnType<NonNullable<Parameters<typeof packageCheck>[1]['tokenCounter']>>
+      > | null;
+      readonly heads?: Record<string, string>;
+    } = {},
+  ) => {
+    const counter = options.counter === undefined ? words : options.counter;
+    return guardOnlyProblems('a.md', {
+      agentsRoot: ROOT,
+      executor: executorFor(
+        options.heads ?? { 'a.md': before, 'evals/atoms/a.md': atomMapFor('a.md', before) },
+      ),
+      readText: async (file) => (file === `${ROOT}/a.md` ? after : undefined),
+      ...(counter === null ? {} : { tokenCounter: async () => counter }),
+    });
+  };
+
+  test('an equal or shrinking rewrite that keeps every atom has no problem', async () => {
+    expect(await check(`${before}\n`)).toEqual([]);
+    expect(await check(before, { counter: (text) => (text === before ? 1 : 2) })).toEqual([]);
+  });
+
+  test('a rewrite that keeps every atom but adds tokens is refused', async () => {
+    expect(await check(`${before}\nGamma rule adds more words.\n`)).toEqual([
+      'The package grows by 5 Gemma tokens (10 before, 15 after); an edit must not add tokens.',
+    ]);
+  });
+
+  test('a missing counter or a counter that failed to load is refused', async () => {
+    expect(await check(before, { counter: null })).toEqual([
+      'a.md cannot be checked for token growth: no token counter is configured.',
+    ]);
+    expect(await check(before, { counter: 'no tokenizer' })).toEqual([
+      'a.md cannot be checked for token growth: no tokenizer',
+    ]);
+  });
+
+  test('a document with no atom map at HEAD is refused before any token check', async () => {
+    expect(await check(before, { heads: { 'a.md': before } })).toEqual([
+      'a.md has no atom map at HEAD, so a guard-only receipt cannot prove no atom was lost.',
+    ]);
+  });
+
+  test('a lost atom is reported together with growth', async () => {
+    const problems = await check(
+      'Alpha rule applies always here.\n\nBrand new words fill this up.\n',
+    );
+    expect(problems).toHaveLength(2);
+    expect(problems[0]).toContain('a.md lost atom');
+    expect(problems[1]).toContain('The package grows by');
   });
 });

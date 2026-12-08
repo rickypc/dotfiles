@@ -6,7 +6,7 @@ atoms:
     id: r-d5e0a50446
     placements:
       - headingPath: &ref_0
-          - "Command arguments, flags, and gate routes"
+          - "Command arguments, flags, and routes"
     precedence: 0
     probeIds:
       - train-02
@@ -55,7 +55,7 @@ atoms:
     id: r-c77c812790
     placements:
       - headingPath:
-          - "Command arguments, flags, and gate routes"
+          - "Command arguments, flags, and routes"
     precedence: 0
     probeIds:
       - train-06
@@ -68,7 +68,7 @@ atoms:
     id: r-0fe87eead9
     placements:
       - headingPath: &ref_1
-          - "Command arguments, flags, and gate routes"
+          - "Command arguments, flags, and routes"
     precedence: 0
     probeIds:
       - train-05
@@ -78,13 +78,25 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-2695c7e762
+    id: r-34ba98b800
     placements:
       - headingPath: *ref_1
     precedence: 0
     probeIds:
       - train-05
     status: active
+    tags: []
+    textSha256: 34ba98b800d94af1d4420852350c8919d7c76e14aeb8652441d6db5d25963f4e
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-2695c7e762
+    placements:
+      - headingPath:
+          - "Command arguments, flags, and gate routes"
+    precedence: 0
+    probeIds: []
+    status: retired
     tags: []
     textSha256: 2695c7e762565dfd886b88d7941bc9aba19fbe0b5360176e398a8d7576ca35f6
 description: >-
@@ -119,12 +131,12 @@ type: atom-map
 
 Atoms for `skills/skill-manager/references/command-details.md`.
 
-| Atom           | Placements                                | Probes |
-| -------------- | ----------------------------------------- | ------ |
-| `r-d5e0a50446` | Command arguments, flags, and gate routes | 1      |
-| `r-52681f7ccb` | Command arguments, flags, and gate routes | 1      |
-| `r-e4d6e0abcd` | Command arguments, flags, and gate routes | 1      |
-| `r-8d008958c8` | Command arguments, flags, and gate routes | 1      |
-| `r-c77c812790` | Command arguments, flags, and gate routes | 1      |
-| `r-0fe87eead9` | Command arguments, flags, and gate routes | 1      |
-| `r-2695c7e762` | Command arguments, flags, and gate routes | 1      |
+| Atom           | Placements                           | Probes |
+| -------------- | ------------------------------------ | ------ |
+| `r-d5e0a50446` | Command arguments, flags, and routes | 1      |
+| `r-52681f7ccb` | Command arguments, flags, and routes | 1      |
+| `r-e4d6e0abcd` | Command arguments, flags, and routes | 1      |
+| `r-8d008958c8` | Command arguments, flags, and routes | 1      |
+| `r-c77c812790` | Command arguments, flags, and routes | 1      |
+| `r-0fe87eead9` | Command arguments, flags, and routes | 1      |
+| `r-34ba98b800` | Command arguments, flags, and routes | 1      |

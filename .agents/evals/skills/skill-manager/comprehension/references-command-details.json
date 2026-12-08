@@ -30,10 +30,10 @@
       "split": "train"
     },
     {
-      "evidence": "`commit` writes the selected candidate\nbut does not refresh its instruction-gate receipt. After commit, run `gate record`; the old receipt\nis stale until that command accepts the new text.",
+      "evidence": "`commit` writes the selected candidate but does not refresh its instruction-gate receipt. After commit, run `record`; the old receipt is stale until that command accepts the new text.",
       "expected": "B",
       "id": "train-05",
-      "query": "After `/skill-manager commit` writes the selected candidate, what state is the receipt of that document in?\nA) Current, because commit seals it\nB) Stale until `gate record` seals the new text\nC) Deleted by commit\nD) Rebaselined automatically",
+      "query": "After `/skill-manager commit` writes the selected candidate, what state is the receipt of that document in?\nA) Current, because commit seals it\nB) Stale until `record` seals the new text\nC) Deleted by commit\nD) Rebaselined automatically",
       "split": "train"
     },
     {

@@ -202,6 +202,36 @@ describe('the condense lane', () => {
       'compress: No word reduction: 3 words against 3 in the source.',
     ]);
   });
+
+  test('judges a supplied rewrite that reduces words against the original text', () => {
+    const outcome = condenseLane('a longer line of words here', { candidate: 'a short line' });
+    expect(outcome.candidate).toBe('a short line');
+    expect(outcome.findings).toEqual([]);
+  });
+
+  test('reports a supplied rewrite that grows against the original text', () => {
+    const outcome = condenseLane('a short line', { candidate: 'a short line plus more' });
+    expect(outcome.findings).toEqual([
+      'compress: No word reduction: 5 words against 3 in the source.',
+    ]);
+  });
+
+  test('guards the reflow of the supplied rewrite with the original text as source', () => {
+    const long = Array.from({ length: 80 }, () => 'alpha').join(' ');
+    const outcome = condenseLane('Keep 41 here with some padding words.', {
+      candidate: `Keep here. ${long}`,
+    });
+    expect(outcome.candidate).toBe(reflowDocument(`Keep here. ${long}`));
+    expect(outcome.candidate).not.toBe(reflowDocument('Keep 41 here with some padding words.'));
+    expect(outcome.findings).toContain('compress: Number is lost: 41');
+  });
+
+  test('reflows the text itself when no rewrite is supplied', () => {
+    const text = 'Keep 41 here with some padding words.';
+    const outcome = condenseLane(text);
+    expect(outcome.candidate).toBe(reflowDocument(text));
+    expect(outcome.findings).toEqual([]);
+  });
 });
 
 describe('the notice lane', () => {

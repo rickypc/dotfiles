@@ -62,9 +62,9 @@
     "sha256": "a28ee751a249b65b4d64cbd68dca4f35182773a55555d29a7ab3d4dcc04ab1e1"
   },
   "schema": 2,
-  "selfSha256": "360246102be92bc83c3fd119ea5942771b662962266beba5c40107a349737c39",
+  "selfSha256": "1cde880eb455d030cb2a40bdd8b56363d262f3c9e9a95e91c7edd420e4d1793a",
   "subject": {
     "path": "skills/skill-manager/SKILL.md",
-    "sha256": "80cf54f5afc97f504e5dbd988eb4f9fd0d3302e51b56032d3ef0f83b7e70d0a3"
+    "sha256": "02a95d4179fd6de8d00fca8101f6c7da722ee912bcbc99bb907d27a1ac02138e"
   }
 }

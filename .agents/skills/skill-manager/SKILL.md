@@ -203,13 +203,13 @@ request -> artifact and active owner -> review state and frozen matrix
      `unresolvedProbes`, rerun with `--write`, record retirement reasons, refresh the fingerprint,
      and require `bun scripts/loom/index.ts skill audit <agents-root> --check`.
    - Measure the edited document through the loom engine:
-     `bun <agents-root>/scripts/loom/index.ts measure <document-path>` writes one static measurement
-     and one ledger row carrying the reader pins; `record <document-path>` records the never-worse
-     receipt against that baseline; `record --guard-only` reseals the prior measurement over a
-     rewrite that lost no atom, without a reader run. The compress, matrix, and deslop channels run
-     guards first and generate candidates in two steps:
-     `edit <document-path> --channel <compress|matrix|deslop>` prepares a child prompt, and
-     `edit ... --candidates <answer-path> [--pick <label>]` judges the child's answer.
+     `bun <agents-root>/scripts/loom/index.ts measure <document-path>` reports lane findings, writes
+     nothing (`--check` exits 1 on a finding); `record <document-path>` writes the never-worse
+     receipt; `record --guard-only` reseals the prior measurement over a rewrite that lost no atom.
+     The compress, matrix, and deslop channels run guards first and generate candidates in two
+     steps: `edit <document-path> --channel <compress|matrix|deslop>` prepares a child prompt, and
+     `edit ... --candidates <answer-path> [--pick <label>]` judges the answer, appending one ledger
+     row.
    - Follow [train-protocol.md](references/train-protocol.md) for retry guidance after a rejection.
    - `train measure --track contract --attempt` is separate capped training, not preflight.
 

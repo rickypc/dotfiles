@@ -450,3 +450,75 @@ describe('table parsing over a whole document', () => {
     expect(rows).toEqual(['Row 2 has 2 cells against 3 columns.']);
   });
 });
+
+describe('fence-aware matrix guards', () => {
+  const real = ['| Option | Axis |', '| --- | --- |', '| a | x |'];
+  const problemsOf = (
+    lines: readonly string[],
+    context: Parameters<typeof runChannelGuards>[2] = emptyContext,
+  ) => runChannelGuards('matrix', lines.join('\n'), context).problems;
+
+  test('a table that exists only inside a tilde fence is not a matrix', () => {
+    expect(problemsOf(['~~~', ...real, '~~~'])).toEqual([
+      'A matrix needs a header row and at least one data row.',
+    ]);
+  });
+
+  test('a backtick fence of four closes only on a run of four or more', () => {
+    const lines = [...real, '````', '```', '| p | q |', '| r |', '```', '````'];
+    expect(problemsOf(lines)).toEqual([]);
+  });
+
+  test('a tilde fence is not closed by a backtick fence and ignores its pipe rows', () => {
+    const lines = [...real, '~~~', '```', '| p | q |', '| r |', '```', '~~~'];
+    expect(problemsOf(lines)).toEqual([]);
+  });
+
+  test('a fence closes on a longer run of its own character and no other text', () => {
+    const lines = [...real, '~~~', '| p | q |', '| r |', '~~~~~', 'after'];
+    expect(problemsOf(lines)).toEqual([]);
+    const open = [...real, '```', '``` not a close', '| p | q |', '| r |', '```'];
+    expect(problemsOf(open)).toEqual([]);
+  });
+
+  test('fenced rows never reach the traceability guard', () => {
+    const lines = [
+      ...real,
+      '~~~',
+      '| Option | Axis | Extra |',
+      '| --- | --- | --- |',
+      '| z | invented | w |',
+      '~~~',
+    ];
+    expect(problemsOf(lines, { ...emptyContext, source: 'x' })).toEqual([]);
+  });
+
+  test('a long line inside a tilde fence is not a reflow finding', () => {
+    const text = ['~~~text', 'x'.repeat(150), '~~~', '````', '```', 'y'.repeat(150), '```', '````'];
+    const run = runChannelGuards('compress', text.join('\n'), { ...emptyContext, lineLimit: 100 });
+    expect(run.problems.filter((problem) => problem.startsWith('Line exceeds'))).toEqual([]);
+  });
+});
+
+describe('matrix cells and code spans', () => {
+  const table = (row: string): string => ['| Option | Axis |', '| --- | --- |', row].join('\n');
+
+  test('a double-backtick span holding a pipe stays one cell', () => {
+    expect(runChannelGuards('matrix', table('| ``a|b`` | x |'), emptyContext).problems).toEqual([]);
+  });
+
+  test('a single backtick inside a double-backtick span does not close it', () => {
+    expect(runChannelGuards('matrix', table('| ``a`|b`` | x |'), emptyContext).problems).toEqual(
+      [],
+    );
+  });
+
+  test('a pipe after a closed span still separates cells', () => {
+    const run = runChannelGuards('matrix', table('| ``a`` | `b` | x |'), emptyContext);
+    expect(run.problems).toEqual(['Row 2 has 3 cells against 2 columns.']);
+  });
+
+  test('a single-backtick span holding a pipe stays one cell', () => {
+    expect(runChannelGuards('matrix', table('| `a|b` | x |'), emptyContext).problems).toEqual([]);
+  });
+});

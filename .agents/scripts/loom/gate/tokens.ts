@@ -319,11 +319,12 @@ export const lostAtomProblems = (input: {
 
 /**
  * The reasons a text-only rewrite of one document cannot reuse its prior measurement: the document
- * has no HEAD atom map to prove nothing was lost against, or it lost or relocated an atom.
+ * has no HEAD atom map to prove nothing was lost against, it lost or relocated an atom, it adds
+ * Gemma tokens relative to HEAD, or no token counter can prove it does not.
  */
 export const guardOnlyProblems = async (
   document: string,
-  deps: HeadDeps,
+  deps: HeadDeps & Pick<TokenDeps, 'tokenCounter'>,
 ): Promise<readonly string[]> => {
   const { afterTexts, beforeMaps, beforeTexts } = await collectTexts([document], deps);
   if (!beforeMaps.has(document)) {
@@ -331,12 +332,29 @@ export const guardOnlyProblems = async (
       `${document} has no atom map at HEAD, so a guard-only receipt cannot prove no atom was lost.`,
     ];
   }
-  return lostAtomProblems({
+  const lost = lostAtomProblems({
     after: afterTexts,
     beforeMaps,
     beforeTexts,
     linked: await linkedReferences(afterTexts, deps),
   });
+  const counter = deps.tokenCounter === undefined ? undefined : await deps.tokenCounter();
+  if (counter === undefined || typeof counter === 'string') {
+    return [
+      ...lost,
+      `${document} cannot be checked for token growth: ${counter ?? 'no token counter is configured.'}`,
+    ];
+  }
+  return [
+    ...lost,
+    ...growthProblems([
+      {
+        after: counter(afterTexts.get(document) ?? ''),
+        before: counter(beforeTexts.get(document) ?? ''),
+        document,
+      },
+    ]),
+  ];
 };
 
 export const packageCheck = async (args: readonly string[], deps: PackageDeps): Promise<number> => {

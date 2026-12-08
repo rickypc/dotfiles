@@ -278,8 +278,7 @@ const deslopWordBoundGuard: ChannelGuard = {
 
 const matrixHeaderGuard: ChannelGuard = {
   check: (candidate, _context) => {
-    const rows = candidate
-      .split('\n')
+    const rows = linesOutsideFences(candidate.split('\n'))
       .map((line) => line.trim())
       .filter((line) => line.startsWith('|'));
     if (rows.length < 2) {
@@ -408,37 +407,17 @@ export const GUARD_REGISTRY: Readonly<Record<string, ChannelGuard>> = {
   'word-reduction': wordReductionGuard,
 };
 
-/** The cells of a table row; an escaped pipe or a pipe inside a code span is cell text. */
-const cellsOf = (row: string): readonly string[] => {
-  const body = row
-    .trim()
-    .replace(/^\|/u, '')
-    .replace(/(?<!\\)\|$/u, '');
-  const cells: string[] = [];
-  let current = '';
-  let code = false;
-  for (let index = 0; index < body.length; index += 1) {
-    const char = body[index] ?? '';
-    if (char === '\\' && body[index + 1] === '|') {
-      current += '|';
-      index += 1;
-      continue;
-    }
-    if (char === '`') {
-      code = !code;
-    }
-    if (char === '|' && !code) {
-      cells.push(current.trim());
-      current = '';
-      continue;
-    }
-    current += char;
-  }
-  cells.push(current.trim());
-  return cells;
-};
-
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
+
+/** A fence line: the character and length of its run, and the text after the run. */
+const fenceOf = (
+  line: string,
+): { readonly char: string; readonly length: number; readonly rest: string } | undefined => {
+  const run = /^\s*(`{3,}|~{3,})(.*)$/u.exec(line);
+  return run === null
+    ? undefined
+    : { char: run[1]?.[0] ?? '', length: run[1]?.length ?? 0, rest: run[2] ?? '' };
+};
 
 export const guardIdsFor = (channel: string): readonly string[] => {
   if (channel === 'compress') {
@@ -450,20 +429,29 @@ export const guardIdsFor = (channel: string): readonly string[] => {
   return MATRIX_GUARDS;
 };
 
-/** The lines outside a fenced block: a fenced line is code and the reflow band never wraps it. */
+/**
+ * The lines outside a fenced block: a fenced line is code and no guard reads it. A fence opens on a
+ * run of three or more backticks or tildes and closes on a run of the same character at least as
+ * long with nothing after it, so a shorter or different run inside the block stays code.
+ */
+const linesOutsideFences = (lines: readonly string[]): readonly string[] => {
+  let open: { readonly char: string; readonly length: number } | undefined;
+  return lines.filter((line) => {
+    const fence = fenceOf(line);
+    if (open === undefined) {
+      open = fence;
+      return fence === undefined;
+    }
+    const closes =
+      fence?.char === open.char && fence.length >= open.length && fence.rest.trim() === '';
+    open = closes ? undefined : open;
+    return false;
+  });
+};
+
 const proseLinesOf = (text: string): readonly string[] => {
-  let fence = false;
   const frontmatter = /^---\n[\s\S]*?\n---(?:\n|$)/u.exec(text)?.[0].split('\n').length ?? 1;
-  return text
-    .split('\n')
-    .slice(frontmatter - 1)
-    .filter((line) => {
-      if (/^\s*```/u.test(line)) {
-        fence = !fence;
-        return false;
-      }
-      return !fence;
-    });
+  return linesOutsideFences(text.split('\n').slice(frontmatter - 1));
 };
 
 /** Runs a channel's guards in registry order and collects problems and escalations. */
@@ -489,6 +477,38 @@ export const runChannelGuards = (
     problems.push(...verdict.problems);
   }
   return { problems, undecided };
+};
+
+/** The code-span state after a backtick run: a run opens a span and only an equal run closes it. */
+const spanAfter = (open: number, length: number): number => {
+  if (open === 0) {
+    return length;
+  }
+  return open === length ? 0 : open;
+};
+
+/** The cells of a table row; an escaped pipe or a pipe inside a code span is cell text. */
+const cellsOf = (row: string): readonly string[] => {
+  const body = row
+    .trim()
+    .replace(/^\|/u, '')
+    .replace(/(?<!\\)\|$/u, '');
+  const cells: string[] = [];
+  let current = '';
+  let code = 0;
+  for (const [token] of body.matchAll(/\\\||`+|\||[^\\`|]+|\\/gu)) {
+    if (token === '|' && code === 0) {
+      cells.push(current.trim());
+      current = '';
+      continue;
+    }
+    if (token.startsWith('`')) {
+      code = spanAfter(code, token.length);
+    }
+    current += token === '\\|' ? '|' : token;
+  }
+  cells.push(current.trim());
+  return cells;
 };
 
 /** Each run of consecutive table lines, so two tables in one document are judged apart. */

@@ -113,9 +113,12 @@ export const reflowDocument = (text: string, band = true): string => {
   return reflowText(text, options).output;
 };
 
-/** The condense lane: shrink the text to the band and report what it cost. */
+/**
+ * The condense lane: shrink the text to the band and report what it cost. A supplied rewrite is the
+ * text under judgment, so its reflow is guarded with the original text as the source.
+ */
 export const condenseLane = (text: string, context: LaneContext = {}): LaneOutcome => {
-  const candidate = reflowDocument(text);
+  const candidate = reflowDocument(context.candidate ?? text);
   const after = staticMetricsOf(candidate);
   const run = collected(
     runChannelGuards(LANE_CHANNELS.condense, candidate, {

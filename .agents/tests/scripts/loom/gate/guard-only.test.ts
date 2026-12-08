@@ -14,6 +14,7 @@ import {
   type Receipt,
   receiptSealed,
   receiptText,
+  sealReceipt,
 } from '../../../../utils/quality-engine/target.js';
 
 const fingerprintOf = (version: string): Fingerprint => ({
@@ -54,7 +55,7 @@ const atomMapFor = (text: string): string =>
 
 const sha = (text: string): string => `sha:${text.length}:${text.slice(0, 8)}`;
 
-const previousReceipt = {
+const previousFields = {
   baseline: null,
   decision: 'improved',
   document: 'a.md',
@@ -68,22 +69,30 @@ const previousReceipt = {
   },
   reason: '',
   schema: 2,
-  selfSha256: 'seal',
   setPath: 'evals/sets/a.json',
   setSha256: sha(SET_TEXT),
 } as const;
 
+const sealedWith = (fields: object): Receipt =>
+  sealReceipt(fields as unknown as Parameters<typeof sealReceipt>[0], sha);
+
+const previousReceipt = sealedWith(previousFields);
+
+const wordCount = (text: string): number => text.split(/\s+/u).filter((word) => word !== '').length;
+
 const attempt = async (
   options: {
+    readonly counter?: ((text: string) => number) | string | null;
     readonly document?: string;
     readonly files?: Record<string, string>;
     readonly heads?: Record<string, string>;
     readonly parse?: (content: string) => Receipt | undefined;
-    readonly previous?: typeof previousReceipt | null;
+    readonly previous?: Receipt | null;
     readonly reader?: string;
     readonly set?: string | null;
   } = {},
 ) => {
+  const counter = options.counter === undefined ? wordCount : options.counter;
   const written: Record<string, string> = {};
   const out: string[] = [];
   const files: Record<string, string> = {
@@ -91,11 +100,7 @@ const attempt = async (
     ...(options.set === null ? {} : { [`${ROOT}/evals/sets/a.json`]: options.set ?? SET_TEXT }),
     ...(options.previous === null
       ? {}
-      : {
-          [`${ROOT}/evals/receipts/a.json`]: receiptText(
-            (options.previous ?? previousReceipt) as unknown as Receipt,
-          ),
-        }),
+      : { [`${ROOT}/evals/receipts/a.json`]: receiptText(options.previous ?? previousReceipt) }),
     ...options.files,
   };
   const heads = options.heads ?? {
@@ -115,6 +120,7 @@ const attempt = async (
       executor,
       readText: async (file) => files[file],
       sha256: sha,
+      ...(counter === null ? {} : { tokenCounter: async () => counter }),
       write: (message) => out.push(message),
       writeText: async (file, content) => {
         written[file] = content;
@@ -190,6 +196,54 @@ describe('recordGuardOnly', () => {
       set: '{}',
     });
     expect(out.split('\n').filter((line) => line.startsWith('  - '))).toHaveLength(3);
+  });
+
+  test('refuses a prior receipt whose seal does not verify and writes no receipt', async () => {
+    const { accepted, out, written } = await attempt({
+      previous: { ...previousReceipt, selfSha256: 'forged' },
+    });
+    expect(accepted).toBe(false);
+    expect(out).toContain('The prior receipt was edited by hand: its seal does not match.');
+    expect(written).toEqual({});
+  });
+
+  test('refuses a prior receipt recorded for another document and writes no receipt', async () => {
+    const { accepted, out, written } = await attempt({
+      previous: sealedWith({ ...previousFields, document: 'b.md' }),
+    });
+    expect(accepted).toBe(false);
+    expect(out).toContain('The prior receipt is for b.md, not a.md.');
+    expect(written).toEqual({});
+  });
+
+  test('refuses a rewrite that grows Gemma tokens and writes no receipt', async () => {
+    const { accepted, out, written } = await attempt({
+      document: `${BEFORE}\nGamma rule adds more words.\n`,
+    });
+    expect(accepted).toBe(false);
+    expect(out).toContain('grows by 5 Gemma tokens');
+    expect(written).toEqual({});
+  });
+
+  test('accepts a rewrite that shrinks while keeping every atom', async () => {
+    const { accepted } = await attempt({
+      counter: (text) => (text.endsWith('\n\n') ? 1 : 2),
+      document: 'Alpha rule applies always here.\n\nBeta rule applies never there.\n\n',
+    });
+    expect(accepted).toBe(true);
+  });
+
+  test('refuses a rewrite when no token counter is configured', async () => {
+    const { accepted, out, written } = await attempt({ counter: null });
+    expect(accepted).toBe(false);
+    expect(out).toContain('no token counter is configured');
+    expect(written).toEqual({});
+  });
+
+  test('refuses a rewrite when the token counter cannot load', async () => {
+    const { accepted, out } = await attempt({ counter: 'The Gemma tokenizer files are missing.' });
+    expect(accepted).toBe(false);
+    expect(out).toContain('The Gemma tokenizer files are missing.');
   });
 
   test('refuses a document or comprehension set that is missing', async () => {

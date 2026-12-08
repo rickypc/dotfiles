@@ -68,6 +68,8 @@ interface EditRun {
   readonly target: string;
 }
 
+type InputHashes = Readonly<Record<keyof typeof INPUT_NAMES, string>>;
+
 export interface PreparedData {
   readonly answerPath: string;
   readonly bundlePath: string;
@@ -217,28 +219,18 @@ const probeEvidenceFor = async (
   );
 };
 
-/** Phase one: write the child bundle and hand back the prompt the agent passes to the child. */
-const prepareRun = async (dependencies: EditDependencies, run: EditRun): Promise<PreparedData> => {
-  const evidence = await probeEvidenceFor(dependencies, run);
-  const prompt = boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target);
-  const bundle = await dependencies.bundleFor(
-    evidence.length === 0
-      ? prompt
-      : {
-          ...prompt,
-          context: `${prompt.context}\nKeep these sentences verbatim, each exactly once:\n${evidence
-            .map((sentence) => `- ${sentence}`)
-            .join('\n')}`,
-        },
-  );
-  return {
-    answerPath: bundle.answerPath,
-    bundlePath: bundle.bundlePath,
-    channel: run.channel,
-    childPrompt: boundaryChildPrompt(bundle),
-    path: run.target,
-  };
-};
+/** The sha256 of each input a candidate set was generated for, named as the judge reports them. */
+const INPUT_NAMES = {
+  evidenceSha256: 'evidence',
+  passageSha256: 'passage',
+  specSha256: 'spec',
+} as const;
+
+const inputHashesOf = (run: EditRun, evidence: readonly string[]): InputHashes => ({
+  evidenceSha256: sha256Hex(JSON.stringify(evidence)),
+  passageSha256: sha256Hex(run.passage),
+  specSha256: sha256Hex(run.spec.text),
+});
 
 // A pick equal to the passage changes nothing and is recorded as rejected.
 const recordEdit = async (
@@ -275,36 +267,6 @@ const recordEdit = async (
     },
     sha256Hex,
   );
-};
-
-/** Phase two: judge every candidate with the channel guards and record one ledger row. */
-const judgeRun = async (
-  dependencies: EditDependencies,
-  run: EditRun,
-  answer: string,
-): Promise<EditData> => {
-  const { channel, input, passage } = run;
-  const candidates = await candidatesFrom(dependencies, answer, channel);
-  const evidencePath = input.values.evidence;
-  const evidence =
-    typeof evidencePath === 'string'
-      ? await dependencies.fileSystem.readFile(evidencePath, 'utf8')
-      : undefined;
-  const picked = input.values.pick;
-  const rows = guardRowsFor(
-    channel,
-    passage,
-    candidates,
-    evidence,
-    picked,
-    await probeEvidenceFor(dependencies, run),
-  );
-  if (picked !== undefined && !rows.some((row) => row.selected)) {
-    throw new UsageError(`--pick ${String(picked)} is not one of ${CANDIDATE_LABELS.join(', ')}.`);
-  }
-  const chosen = rows.find((row) => row.selected);
-  await recordEdit(dependencies, run, rows, chosen);
-  return { candidates: rows, channel, path: run.target };
 };
 
 /**
@@ -351,6 +313,103 @@ export const renderEdit = (data: EditData | PreparedData): string => {
 
 const resolvePath = (agentsRoot: string | undefined, target: string): string =>
   nodePath.isAbsolute(target) ? target : nodePath.join(agentsRoot ?? process.cwd(), target);
+
+const sidecarPathOf = (answer: string): string => `${answer}.inputs.json`;
+
+/** Phase one: write the child bundle and hand back the prompt the agent passes to the child. */
+const prepareRun = async (dependencies: EditDependencies, run: EditRun): Promise<PreparedData> => {
+  const evidence = await probeEvidenceFor(dependencies, run);
+  const prompt = boundaryPromptFor(run.input, run.channel, run.passage, run.spec.text, run.target);
+  const bundle = await dependencies.bundleFor(
+    evidence.length === 0
+      ? prompt
+      : {
+          ...prompt,
+          context: `${prompt.context}\nKeep these sentences verbatim, each exactly once:\n${evidence
+            .map((sentence) => `- ${sentence}`)
+            .join('\n')}`,
+        },
+  );
+  await dependencies.fileSystem.writeFile(
+    sidecarPathOf(bundle.answerPath),
+    `${JSON.stringify(inputHashesOf(run, evidence))}\n`,
+    'utf8',
+  );
+  return {
+    answerPath: bundle.answerPath,
+    bundlePath: bundle.bundlePath,
+    channel: run.channel,
+    childPrompt: boundaryChildPrompt(bundle),
+    path: run.target,
+  };
+};
+
+/** The hashes the prepare phase stored beside the answer, or undefined when absent or unreadable. */
+const storedHashesOf = async (
+  { fileSystem }: EditDependencies,
+  sidecar: string,
+): Promise<Partial<InputHashes> | undefined> => {
+  if (!(await fileSystem.exists(sidecar))) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(await fileSystem.readFile(sidecar, 'utf8')) as Partial<InputHashes>;
+  } catch {
+    return undefined;
+  }
+};
+
+/** Rejects an answer whose inputs differ from the ones the prepare phase bound it to. */
+const requireBoundInputs = async (
+  dependencies: EditDependencies,
+  run: EditRun,
+  answer: string,
+  evidence: readonly string[],
+): Promise<void> => {
+  const sidecar = sidecarPathOf(answer);
+  const stored = await storedHashesOf(dependencies, sidecar);
+  if (!stored) {
+    throw new CliError(
+      `The candidates in ${answer} have no readable inputs file at ${sidecar}; run edit again without --candidates.`,
+      1,
+    );
+  }
+  const current = inputHashesOf(run, evidence);
+  const changed = (Object.keys(INPUT_NAMES) as (keyof InputHashes)[])
+    .filter((key) => stored[key] !== current[key])
+    .map((key) => INPUT_NAMES[key]);
+  if (changed.length > 0) {
+    throw new CliError(
+      `The candidates in ${answer} were generated for other inputs (${changed.join(', ')} changed since edit prepared them); run edit again without --candidates.`,
+      1,
+    );
+  }
+};
+
+/** Phase two: judge every candidate with the channel guards and record one ledger row. */
+const judgeRun = async (
+  dependencies: EditDependencies,
+  run: EditRun,
+  answer: string,
+): Promise<EditData> => {
+  const { channel, input, passage } = run;
+  const probeEvidence = await probeEvidenceFor(dependencies, run);
+  await requireBoundInputs(dependencies, run, answer, probeEvidence);
+  const candidates = await candidatesFrom(dependencies, answer, channel);
+  const evidencePath = input.values.evidence;
+  const evidence =
+    typeof evidencePath === 'string'
+      ? await dependencies.fileSystem.readFile(evidencePath, 'utf8')
+      : undefined;
+  const picked = input.values.pick;
+  const rows = guardRowsFor(channel, passage, candidates, evidence, picked, probeEvidence);
+  if (picked !== undefined && !rows.some((row) => row.selected)) {
+    throw new UsageError(`--pick ${String(picked)} is not one of ${CANDIDATE_LABELS.join(', ')}.`);
+  }
+  const chosen = rows.find((row) => row.selected);
+  await recordEdit(dependencies, run, rows, chosen);
+  return { candidates: rows, channel, path: run.target };
+};
 
 export const editBody = (dependencies: EditDependencies): CommandBody<EditData | PreparedData> => ({
   arity: [1, 1],

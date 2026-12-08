@@ -83,10 +83,7 @@ const makeFileSystem = (files: Readonly<Record<string, string>>) => {
   return { fileSystem, written };
 };
 
-const runEdit = async (
-  args: readonly string[],
-  files: Readonly<Record<string, string>> = BASE_FILES,
-) => {
+const runPlain = async (args: readonly string[], files: Readonly<Record<string, string>>) => {
   const { fileSystem, written } = makeFileSystem(files);
   const prompts: BoundaryPrompt[] = [];
   const bundleFor = mock(async (prompt: BoundaryPrompt) => {
@@ -104,6 +101,37 @@ const runEdit = async (
     context,
   );
   return { bundleFor, envelope: JSON.parse(out[0] ?? ''), prompts, written };
+};
+
+const SIDECAR = `${BUNDLE.answerPath}.inputs.json`;
+
+/** The sidecar the prepare phase writes for a document, as the judge phase reads it back. */
+const preparedSidecar = async (
+  args: readonly string[],
+  files: Readonly<Record<string, string>>,
+): Promise<string> => {
+  const channel = args[args.indexOf('--channel') + 1] ?? '';
+  const { written } = await runPlain([args[0] ?? '', '--channel', channel], files);
+  return written[SIDECAR] ?? '';
+};
+
+/**
+ * Runs the verb. A judge run reads the sidecar a prepare run wrote for `sidecarFiles`, so a test that
+ * changes an input between the phases passes the inputs the child saw as `sidecarFiles`; `null`
+ * leaves the sidecar missing.
+ */
+const runEdit = async (
+  args: readonly string[],
+  files: Readonly<Record<string, string>> = BASE_FILES,
+  sidecarFiles: Readonly<Record<string, string>> | null = files,
+) => {
+  const answerAt = args.indexOf('--candidates');
+  const answer = answerAt === -1 ? undefined : args[answerAt + 1];
+  if (answer === undefined || sidecarFiles === null || `${answer}.inputs.json` in files) {
+    return runPlain(args, files);
+  }
+  const sidecar = await preparedSidecar(args, sidecarFiles);
+  return runPlain(args, { ...files, [`${answer}.inputs.json`]: sidecar });
 };
 
 describe('renderEdit', () => {
@@ -164,7 +192,29 @@ describe('the prepare phase', () => {
     expect(envelope.data.bundlePath).toBe('/tmp/loom/bundle.json');
     expect(envelope.data.childPrompt).toContain('Read /tmp/loom/bundle.json and nothing else.');
     expect(envelope.data.path).toBe('/abs/doc.md');
-    expect(Object.keys(written)).toEqual([]);
+    expect(Object.keys(written)).toEqual([SIDECAR]);
+  });
+
+  test('writes the sidecar next to the answer path with one sha256 per input', async () => {
+    const { written } = await runEdit(['/abs/doc.md', '--channel', 'deslop']);
+    const sidecar = JSON.parse(written[SIDECAR] ?? '');
+    expect(Object.keys(sidecar)).toEqual(['evidenceSha256', 'passageSha256', 'specSha256']);
+    for (const value of Object.values(sidecar)) {
+      expect(value).toMatch(/^[0-9a-f]{64}$/u);
+    }
+  });
+
+  test('writes a different sidecar when the document, the spec, or the probe evidence differs', async () => {
+    const base = await preparedSidecar(['/abs/doc.md', '--channel', 'deslop'], BASE_FILES);
+    const changedDocument = await preparedSidecar(['/abs/doc.md', '--channel', 'deslop'], {
+      ...BASE_FILES,
+      '/abs/doc.md': `${PASSAGE}More.\n`,
+    });
+    const changedSpec = await preparedSidecar(['/abs/doc.md', '--channel', 'deslop'], {
+      ...BASE_FILES,
+      '/agents/templates/loom/deslop.md': SPEC('v9'),
+    });
+    expect(new Set([base, changedDocument, changedSpec]).size).toBe(3);
   });
 
   test('hands the child the template, the passage, the reply shape, and a context', async () => {
@@ -323,6 +373,84 @@ describe('the judge phase', () => {
     ]);
     expect(envelope.exitCode).toBe(1);
     expect(envelope.diagnostics[0]).toContain('no file /abs/missing.txt');
+  });
+});
+
+describe('the judge phase input binding', () => {
+  const rejected = async (
+    files: Readonly<Record<string, string>>,
+    sidecarFiles: Readonly<Record<string, string>> | null,
+  ) => {
+    const { envelope, written } = await runEdit(judge('--pick', 'A'), files, sidecarFiles);
+    expect(envelope.exitCode).toBe(1);
+    expect(Object.keys(written)).toEqual([]);
+    return envelope.diagnostics[0] as string;
+  };
+
+  test('accepts candidates generated for the unchanged inputs', async () => {
+    const { envelope } = await runEdit(judge(), BASE_FILES, BASE_FILES);
+    expect(envelope.exitCode).toBe(0);
+    expect(envelope.data.candidates).toHaveLength(3);
+  });
+
+  test('rejects candidates generated for an older document', async () => {
+    const changed = { ...BASE_FILES, '/abs/doc.md': `${PASSAGE}A new line.\n` };
+    expect(await rejected(changed, BASE_FILES)).toContain('passage');
+  });
+
+  test('rejects candidates generated for an older template spec', async () => {
+    const changed = { ...BASE_FILES, '/agents/templates/loom/deslop.md': SPEC('v9') };
+    expect(await rejected(changed, BASE_FILES)).toContain('spec');
+  });
+
+  test('rejects candidates generated for other probe evidence', async () => {
+    const doc = '/agents/skills/demo/references/doc.md';
+    const probes = '/agents/evals/skills/demo/comprehension/references-doc.json';
+    const withDoc = { ...BASE_FILES, [doc]: PASSAGE };
+    const before = { ...withDoc, [probes]: JSON.stringify({ queries: [{ evidence: 'we must' }] }) };
+    const after = {
+      ...withDoc,
+      [probes]: JSON.stringify({ queries: [{ evidence: 'in 3 steps' }] }),
+    };
+    const args = [doc, '--channel', 'compress', '--candidates', '/abs/answer.txt'];
+    const { envelope, written } = await runEdit(args, after, before);
+    expect(envelope.exitCode).toBe(1);
+    expect(envelope.diagnostics[0]).toContain('evidence');
+    expect(Object.keys(written)).toEqual([]);
+  });
+
+  test('names every input that changed', async () => {
+    const changed = {
+      ...BASE_FILES,
+      '/abs/doc.md': `${PASSAGE}A new line.\n`,
+      '/agents/templates/loom/deslop.md': SPEC('v9'),
+    };
+    const message = await rejected(changed, BASE_FILES);
+    expect(message).toContain('passage');
+    expect(message).toContain('spec');
+    expect(message).not.toContain('evidence');
+  });
+
+  test('rejects a run whose sidecar is missing before it reads any candidate', async () => {
+    const { envelope, written } = await runEdit(
+      ['/abs/doc.md', '--channel', 'deslop', '--candidates', '/abs/missing.txt'],
+      BASE_FILES,
+      null,
+    );
+    expect(envelope.exitCode).toBe(1);
+    expect(envelope.diagnostics[0]).toContain('/abs/missing.txt.inputs.json');
+    expect(envelope.diagnostics[0]).not.toContain('no file');
+    expect(Object.keys(written)).toEqual([]);
+  });
+
+  test('rejects a sidecar that is not the JSON the prepare phase wrote', async () => {
+    const { envelope } = await runEdit(
+      judge(),
+      { ...BASE_FILES, '/abs/answer.txt.inputs.json': 'not json' },
+      BASE_FILES,
+    );
+    expect(envelope.exitCode).toBe(1);
+    expect(envelope.diagnostics[0]).toContain('/abs/answer.txt.inputs.json');
   });
 });
 

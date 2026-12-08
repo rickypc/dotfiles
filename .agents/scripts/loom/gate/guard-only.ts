@@ -6,16 +6,36 @@ import {
   carryProblems,
   type Fingerprint,
   type Receipt,
+  receiptSealed,
   receiptText,
 } from '../../../utils/quality-engine/target.js';
 import type { GateTarget } from './paths.js';
-import { guardOnlyProblems, type HeadDeps } from './tokens.js';
+import { guardOnlyProblems, type HeadDeps, type TokenDeps } from './tokens.js';
 
-export interface GuardOnlyDeps extends HeadDeps {
+export interface GuardOnlyDeps extends HeadDeps, Pick<TokenDeps, 'tokenCounter'> {
   readonly sha256: (text: string) => string;
   readonly write: (message: string) => void;
   readonly writeText: (file: string, content: string) => Promise<void>;
 }
+
+/** A carried receipt must be the owner's own: its seal verifies and it names this document. */
+const provenanceProblems = (
+  previous: Receipt | undefined,
+  document: string,
+  sha256: (text: string) => string,
+): readonly string[] => {
+  if (previous === undefined) {
+    return [];
+  }
+  return [
+    ...(receiptSealed(previous, sha256)
+      ? []
+      : ['The prior receipt was edited by hand: its seal does not match.']),
+    ...(previous.document === document
+      ? []
+      : [`The prior receipt is for ${previous.document}, not ${document}.`]),
+  ];
+};
 
 /**
  * A text-only rewrite reuses its prior measurement when the probe set and the reader are unchanged
@@ -42,7 +62,10 @@ export const recordGuardOnly = async (
     return false;
   }
   const previous = previousText === undefined ? undefined : parse(previousText);
-  const prior = carryProblems(previous, deps.sha256(setText), answerer);
+  const prior = [
+    ...carryProblems(previous, deps.sha256(setText), answerer),
+    ...provenanceProblems(previous, target.document, deps.sha256),
+  ];
   const problems =
     previous === undefined
       ? prior

@@ -592,7 +592,7 @@
   "fingerprints": {
     "activationQueriesSha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d",
     "caseRetirementsSha256": "a3436e6895b494401f232b8392aff35727e722c29f1fae2b23e024bc3607ed90",
-    "casesSha256": "9d5c81dd0033f27c600403290f3de2e4c4a1d424480601f689fc3c10f1b3f4d3",
+    "casesSha256": "8740e339cbc722f785fec527be39887c182a2a93fcb1a72576764d45354f2f5c",
     "sourceRubricSha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c"
   },
   "inventory": {
@@ -610,7 +610,7 @@
   "sourceRubric": "evals/skills/skill-manager/rubric.md",
   "sources": [
     {
-      "sha256": "80cf54f5afc97f504e5dbd988eb4f9fd0d3302e51b56032d3ef0f83b7e70d0a3",
+      "sha256": "02a95d4179fd6de8d00fca8101f6c7da722ee912bcbc99bb907d27a1ac02138e",
       "sourcePath": "skills/skill-manager/SKILL.md"
     },
     {
@@ -638,7 +638,7 @@
       "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
     },
     {
-      "sha256": "32c67ee115f96f7a43cb2f85841c1b25a17180fe8f52a4f40bd69e534a2a3df6",
+      "sha256": "017b941eab7e9746b77547b5aaf80c4f2415ba76b4e7418c0b3a7a61a079af55",
       "sourcePath": "skills/skill-manager/references/command-details.md"
     },
     {
