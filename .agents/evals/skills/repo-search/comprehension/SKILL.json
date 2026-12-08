@@ -2,10 +2,10 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "The full-mode payload differs from compact rows; preserve it in `results[].detail` and extract returned file, line range, and snippet there, even when `results[].location` is null.",
+      "evidence": "Keep the backend rank order with no identity-field filter, and map each row to a `symbol` result, or to a `section` result when the row label is `Section`, with `path:line` in `results[].location` and the rank in `results[].detail`.",
       "expected": "B",
       "id": "train-28",
-      "query": "A one-token search returns a full-mode payload with a source excerpt, but its outer result has no compact symbol location. What should the caller do?\nA) Discard the detail and run grep over the repository.\nB) Use the returned full-mode source and its file/line evidence from results[].detail; do not repeat discovery for that range.\nC) Treat it as empty and run another search with the same token.\nD) Assume the index is fresh and report the whole file.",
+      "query": "A search result for a Markdown heading arrives with the row label Section. How does the wrapper report it?\nA) As a `symbol` result with no location.\nB) As a `section` result with `path:line` in results[].location and the rank in results[].detail.\nC) It drops the row because a heading is not a code symbol.\nD) It runs a second search with a Section label.",
       "split": "train"
     },
     {
@@ -100,10 +100,10 @@
       "split": "train"
     },
     {
-      "evidence": "Multi-token queries run graph search first and accept identity fields only (`name`, `qualified_name`, `file_path`, `path`).",
+      "evidence": "Keep the backend rank order with no identity-field filter",
       "expected": "D",
       "id": "train-13",
-      "query": "Which graph matches does the script accept?\nA) Any match in any graph field\nB) Only matches in the label field\nC) Only matches in the detail text\nD) Only matches in the identity fields: name, qualified_name, file_path, and path",
+      "query": "A graph row returned for a search holds the query in neither its name nor its path. What does the wrapper do with it?\nA) It drops the row, since only identity-field matches count.\nB) It re-sorts the row alphabetically.\nC) It repeats the search without the limit.\nD) It keeps the row in the backend BM25 order, with no identity-field filter.",
       "split": "train"
     },
     {
@@ -145,10 +145,10 @@
       "split": "validation"
     },
     {
-      "evidence": "stopping at the first exact match",
+      "evidence": "split the query on camelCase, snake_case, and kebab-case into unique lowercase tokens of three or more characters, run one case-insensitive `rg` per token",
       "expected": "D",
       "id": "validation-04",
-      "query": "The staged fallback finds an exact literal match. What does it do next?\nA) It keeps searching all files\nB) It repeats the pass with a new case\nC) It starts a new index\nD) It stops at the first exact literal match, and the caller never repeats a listed attempt",
+      "query": "A caller searches an unindexed root for activateCreditCardOffer. How does the staged fallback find files?\nA) One whole-query literal pass that stops at the first match.\nB) A single regex over the camelCase text.\nC) A fresh index build.\nD) One case-insensitive rg per identifier token of three or more characters, then files scored by token rarity and file-name match.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -169,10 +169,10 @@
       "split": "validation"
     },
     {
-      "evidence": "Multi-token queries run graph search first and accept identity fields only (`name`, `qualified_name`, `file_path`, `path`). If none remain, compact code search runs and merges its results with the directory cluster.",
+      "evidence": "Every ready-index search makes one `search_graph` call with the query and `limit` 8, and the backend ranks the rows by BM25.",
       "expected": "A",
       "id": "validation-07",
-      "query": "The script finds nothing for a keyword that appears in a code file. Which pipeline step runs first?\nA) Graph search first, then code search when no graph identity-field match remains\nB) The staged rg literal search\nC) Code search before graph search\nD) The binary router",
+      "query": "A ready-index search for a keyword runs. Which call runs first?\nA) search_graph with the query and limit 8.\nB) The staged rg search.\nC) search_code before search_graph.\nD) The binary router.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -198,10 +198,10 @@
       "split": "train"
     },
     {
-      "evidence": "Multi-token queries run graph search first and accept identity fields only (`name`, `qualified_name`, `file_path`, `path`). If none remain, compact code search runs and merges its results with the directory cluster.",
+      "evidence": "Only when the graph answers nothing, run one compact `search_code` call with `limit` 8.",
       "expected": "D",
       "id": "train-19",
-      "query": "A ready index exists and graph search returns rows, but none matches in name, qualified_name, file_path, or path. What runs next?\nA) The staged literal fallback immediately\nB) The caller reports an empty result at once\nC) A new index is created for the root\nD) Code search, merging its results including the directory cluster",
+      "query": "The graph answers nothing for a ready-index search. What runs next?\nA) The staged literal fallback immediately.\nB) A new index is created for the root.\nC) The same graph search with a larger limit.\nD) One compact search_code call with limit 8.",
       "split": "train"
     },
     {
@@ -269,10 +269,10 @@
       "split": "validation"
     },
     {
-      "evidence": "It runs whole- query literal slots (case-sensitive, then insensitive), stopping at the first exact match; then unique lowercase tokens of three or more characters, sub-3-character tokens only when earlier slots return zero results, then file names.",
+      "evidence": "score each file as the sum of 1 over the number of files that match each token plus 2 for each token in its file name",
       "expected": "B",
       "id": "validation-09",
-      "query": "In which order does the staged fallback run its slots?\nA) File names, tokens, whole-query literal\nB) Whole-query literal slots, then token slots of three or more characters, then sub-3-character tokens, then file names\nC) Token slots first, then whole-query literal\nD) All slots run simultaneously in parallel",
+      "query": "How does the ranked staged fallback score a file?\nA) By the number of lines that match.\nB) By the sum of 1 over the number of files matching each token plus 2 for each token in its file name.\nC) Alphabetically by path.\nD) By file size.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -339,10 +339,10 @@
       "split": "validation"
     },
     {
-      "evidence": "Slot results are budgeted to at most 8 results per slot with 200-character details; when budgets cut output, the full output spills to one operating-system temporary file carried in `reliability.spillFile`.",
+      "evidence": "Fallback results are budgeted to at most 8 files with 200-character details; when budgets cut output, the full output spills to one operating-system temporary file carried in `reliability.spillFile`.",
       "expected": "B",
       "id": "holdout-SKILL-02",
-      "query": "A staged-fallback slot returns more matches than the budget allows and the output is cut. Where does the caller retrieve the full output?\nA) Re-run the same search with --verbose, which restores the full slot output.\nB) In the one operating-system temporary file carried in reliability.spillFile.\nC) In the detail strings of the attempts array.\nD) Nowhere; the cut output is discarded.",
+      "query": "A fallback answer is cut by the budget. Where does the caller retrieve the full output?\nA) By re-running the search with a larger limit.\nB) In the one operating-system temporary file carried in reliability.spillFile.\nC) In the detail strings of the attempts array.\nD) Nowhere; the cut output is discarded.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -368,10 +368,10 @@
       "split": "train"
     },
     {
-      "evidence": "Multi-token queries run graph search first and accept identity fields only (`name`, `qualified_name`, `file_path`, `path`). If none remain, compact code search runs and merges its results with the directory cluster.",
+      "evidence": "Use staged fallback only when indexed discovery finds nothing.",
       "expected": "A",
       "id": "pool-repo-search-01",
-      "query": "A multi-token search has no accepted graph identity matches, and compact code search also returns no results. Which stage follows?\nA) The staged local fallback, using its defined search order.\nB) A fresh index build, regardless of the current index status.\nC) The same graph search repeated with the unchanged query.\nD) An empty answer immediately, without the remaining fallback.",
+      "query": "A ready-index search finds nothing in the graph and nothing in the compact code search. Which stage follows?\nA) The staged local fallback, using its defined search order.\nB) A fresh index build, regardless of the current index status.\nC) The same graph search repeated with the unchanged query.\nD) An empty answer immediately, without the remaining fallback.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -422,6 +422,69 @@
       "query": "Which caller-side discovery method does the document forbid?\nA) Calling the wrapper's `read` verb for a bounded line range inside one file.\nB) Running one wrapper search per approved repository root in a multi-root question.\nC) Using `find`, `rg`, `grep`, shell globs, or ad-hoc reads as a caller-side substitute for the wrapper.\nD) Using the snippets and ranges already returned by `search` before asking for more context.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
+    },
+    {
+      "evidence": "The default output keeps at most 8 results, cuts each detail to one line of 160 characters, and names the omitted count in `reliability.caveats`; `--verbose` returns the full envelope.",
+      "expected": "C",
+      "id": "train-35",
+      "query": "A search would return twelve results. What does the default output show?\nA) All twelve results with full details.\nB) Eight results, with the omitted count in a separate file.\nC) Eight results, each detail cut to one line of 160 characters, and the omitted count in reliability.caveats.\nD) Twelve results with details cut to 160 characters.",
+      "split": "train"
+    },
+    {
+      "evidence": "Trace connections when two symbols are named.",
+      "expected": "B",
+      "id": "train-43",
+      "query": "When does the wrapper trace a connection?\nA) Whenever a query has two or more words.\nB) Only when the query names two symbols whose names both match a returned row.\nC) Whenever the graph returns two rows.\nD) Only after the staged fallback ran.",
+      "split": "train"
+    },
+    {
+      "evidence": "Ranked identifier-aware staged fallback with excludes, an 8-file budget, and a spill file",
+      "expected": "C",
+      "id": "train-36",
+      "query": "What does the fallback capability of the skill description promise?\nA) A tokenized literal search with no budgets.\nB) A whole-query literal search that never spills.\nC) A ranked identifier-aware staged fallback with excludes, an 8-file budget, and a spill file.\nD) A graph search that needs a ready index.",
+      "split": "train"
+    },
+    {
+      "evidence": "Every ready-index search makes one `search_graph` call with the query and `limit` 8, and the backend ranks the rows by BM25.",
+      "expected": "A",
+      "id": "train-37",
+      "query": "A search runs against a ready index. Which call does the wrapper make first?\nA) One `search_graph` call with the query and `limit` 8, ranked by BM25.\nB) One `search_code` call with `mode: \"full\"`.\nC) One `rg` call per token.\nD) One `index_repository` call.",
+      "split": "train"
+    },
+    {
+      "evidence": "Record each token call as the receipt `rg-token:<token>`; never repeat a listed attempt.",
+      "expected": "D",
+      "id": "train-38",
+      "query": "The ranked fallback ran a token search. How is each token call recorded?\nA) In `results[].slot` as the keyword slot.\nB) Not at all, because tokens are merged.\nC) As the receipt `rg-literal`.\nD) As the receipt `rg-token:<token>`, and a listed attempt is never repeated.",
+      "split": "train"
+    },
+    {
+      "evidence": "score each file as the sum of 1 over the number of files that match each token plus 2 for each token in its file name",
+      "expected": "B",
+      "id": "train-41",
+      "query": "How does the ranked fallback order its files?\nA) By whole-query literal slots, stopping at the first exact match.\nB) By scoring each file with 1 over the number of files matching each token, plus 2 for each token in its file name, and returning the top 8.\nC) Alphabetically by path.\nD) By file size.",
+      "split": "train"
+    },
+    {
+      "evidence": "`search_graph <project> --query <query> --limit 8`",
+      "expected": "C",
+      "id": "train-40",
+      "query": "Which command does the `search-graph` strategy code represent?\nA) `search_graph <project> <query>` with no limit.\nB) `search_code <project> <query>` with `mode: \"full\"`.\nC) `search_graph <project> --query <query> --limit 8`, which keeps the BM25 rank order.\nD) `rg --fixed-strings <query> <root>`.",
+      "split": "train"
+    },
+    {
+      "evidence": "runs only when the graph answered nothing; compact rows",
+      "expected": "D",
+      "id": "train-42",
+      "query": "When does the `search-code` strategy code appear?\nA) On every search, before the graph stage.\nB) Only for one-token queries, with `mode: \"full\"`.\nC) Only after the staged fallback ran.\nD) Only when the graph answered nothing, as one compact `search_code` call with `limit` 8.",
+      "split": "train"
+    },
+    {
+      "evidence": "Each envelope states what happened (`status`), how it ran (`transport`, `source`),",
+      "expected": "A",
+      "id": "train-39",
+      "query": "Which envelope field states what happened in a search?\nA) `status`.\nB) `transport`.\nC) `source`.\nD) `next`.",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

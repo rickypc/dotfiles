@@ -134,6 +134,10 @@
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+      "targetPath": "evals/skills/repo-search/comprehension/references-engine.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
       "targetPath": "evals/skills/repo-search/comprehension/references-command-catalog.json"
     },
     {
@@ -479,6 +483,10 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
       "targetPath": "evals/skills/repo-search/receipts/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
+      "targetPath": "evals/skills/repo-search/receipts/references--engine.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
@@ -1867,29 +1875,29 @@
       "artifacts": {
         "atoms": [
           "evals/skills/repo-search/atoms/SKILL.md",
+          "evals/skills/repo-search/atoms/references-engine.md",
           "evals/skills/repo-search/atoms/evals-rubric.md",
           "evals/skills/repo-search/atoms/references-binary-router.md",
           "evals/skills/repo-search/atoms/references-command-catalog.md",
-          "evals/skills/repo-search/atoms/references-engine.md",
           "evals/skills/repo-search/atoms/references-usage-patterns.md"
         ],
         "cases": "evals/skills/repo-search/cases.jsonl",
         "comprehension": [
           "evals/skills/repo-search/comprehension/SKILL.json",
+          "evals/skills/repo-search/comprehension/references-engine.json",
           "evals/skills/repo-search/comprehension/references-command-catalog.json",
           "evals/skills/repo-search/comprehension/evals-rubric.json",
           "evals/skills/repo-search/comprehension/references-binary-router.json",
-          "evals/skills/repo-search/comprehension/references-engine.json",
           "evals/skills/repo-search/comprehension/references-usage-patterns.json"
         ],
         "ledger": "evals/skills/repo-search/ledger.jsonl",
         "manifest": "evals/skills/repo-search/manifest.json",
         "receipts": [
           "evals/skills/repo-search/receipts/SKILL.json",
+          "evals/skills/repo-search/receipts/references--engine.json",
           "evals/skills/repo-search/receipts/references--command-catalog.json",
           "evals/skills/repo-search/receipts/rubric.json",
           "evals/skills/repo-search/receipts/references--binary-router.json",
-          "evals/skills/repo-search/receipts/references--engine.json",
           "evals/skills/repo-search/receipts/references--usage-patterns.json"
         ],
         "rubricRef": "evals/rubric.md",
@@ -1902,10 +1910,10 @@
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/repo-search/SKILL.md",
+        "skills/repo-search/references/engine.md",
         "skills/repo-search/references/command-catalog.md",
         "evals/skills/repo-search/rubric.md",
         "skills/repo-search/references/binary-router.md",
-        "skills/repo-search/references/engine.md",
         "skills/repo-search/references/usage-patterns.md"
       ]
     },

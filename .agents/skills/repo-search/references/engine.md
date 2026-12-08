@@ -88,9 +88,8 @@ deterministically instead of trusting raw output:
   `status: ready`. Any other status, such as `status: indexing`, means not ready, even when
   `indexed_at` is present. `indexed_at` reports freshness only.
 - `search_graph` and `search_code`: rows after the `results:` header with
-  `qn label file lines [rank|matches...]`; `search_code` also yields the `directories:` cluster used
-  for keyword-surrounding results. Graph rows count only when the query appears in the identity
-  fields (`qn` or `file`).
+  `qn label file lines [rank|matches...]`; the graph rank column is the BM25 rank. Graph rows keep
+  the backend BM25 order and are never filtered by their identity fields (`qn` or `file`).
 - Error envelopes (`isError: true` with `structuredContent.error`) become attempt receipts and
   hints, never silent emptiness.
 
@@ -98,17 +97,19 @@ deterministically instead of trusting raw output:
 
 1. Resolve the index from the project list by explicit root containment (never by parent-directory
    guessing); no match or a not-ready index becomes a caveat and the run continues on the local
-   fallback. Search never indexes.
-2. Run `search_graph`, then `search_code` when graph found nothing; merge parsed rows into `symbol`
-   results plus the `directories` cluster.
+   fallback. A stale index is refreshed, and a missing index is created, by one capped asynchronous
+   index job before the search runs.
+2. Run one `search_graph` call with the query and `limit` 8 and keep the BM25 order as `symbol`
+   results, or as `section` results for `Section` rows; run one compact `search_code` call with
+   `limit` 8 only when the graph found nothing.
 3. When the query has two or more tokens and two distinct symbols matched, trace both qualified
    names inbound and outbound at depth one and merge a `connection` result.
-4. Only when indexed discovery found nothing, run the staged local search (`rg-literal`,
-   case-insensitive literal, then file names), parse `path:line` locations, and gate the located
-   candidates through the binary content gate. Every staged pass runs `rg` with
-   `--hidden --no-ignore`, so dotfiles and a parent repository's ignore rules cannot blind the
-   fallback to the approved root; the `!**/.git/**` and `!**/node_modules/**` exclusions still
-   apply.
+4. Only when indexed discovery found nothing, run the ranked staged local search (one
+   case-insensitive `rg` per identifier token, files scored by token rarity and file-name match,
+   then file names), parse `path:line` locations, and gate the located candidates through the binary
+   content gate. Every staged pass runs `rg` with `--hidden --no-ignore`, so dotfiles and a parent
+   repository's ignore rules cannot blind the fallback to the approved root; the `!**/.git/**` and
+   `!**/node_modules/**` exclusions still apply.
 
 ## Read classification
 

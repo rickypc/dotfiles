@@ -4,8 +4,12 @@ import type { CommandSpec } from '../../utils/contracts.js';
 import {
   commandText,
   fallbackQueryTokens,
+  identifierTokens,
+  rankedRgSearch,
+  rankFallbackFiles,
   rgFilesCommand,
   rgLiteralCommand,
+  rgRankedCommand,
   skippedRgAttempts,
   stagedRgSearch,
 } from '../../utils/search-fallback.js';
@@ -289,4 +293,162 @@ test('every tier-one token slot runs and each hit carries its own keyword', asyn
     'rg-token:custom',
     'rg-token:module',
   ]);
+});
+
+const executorOf = (answers: Record<string, { code: number; stdout: string }>) =>
+  mock(async (spec: CommandSpec) => {
+    const key = spec.args.includes('--files') ? '--files' : (spec.args.at(-2) ?? '');
+    const answer = answers[key] ?? { code: 1, stdout: '' };
+    return { code: answer.code, stderr: '', stdout: answer.stdout };
+  });
+
+test('splits identifiers on camelCase, snake_case, kebab-case, and short words', () => {
+  expect(identifierTokens('activateCreditCardOffer')).toEqual([
+    'activate',
+    'credit',
+    'card',
+    'offer',
+  ]);
+  expect(identifierTokens('HTTPServer_start-up of it')).toEqual(['http', 'server', 'start']);
+  expect(identifierTokens('card Card CARD')).toEqual(['card']);
+  expect(identifierTokens('a b')).toEqual([]);
+});
+
+test('ranks rare tokens above common ones and adds the file-name bonus', () => {
+  const ranked = rankFallbackFiles([
+    {
+      hits: [
+        { line: 1, path: '/r/a.ts', text: 'common a' },
+        { line: 2, path: '/r/b.ts', text: 'common b' },
+        { line: 3, path: '/r/rare.ts', text: 'common rare' },
+        { line: 4, path: '/r/d.ts', text: 'common d' },
+      ],
+      token: 'common',
+    },
+    { hits: [{ line: 9, path: '/r/rare.ts', text: 'rare line' }], token: 'rare' },
+  ]);
+  expect(ranked.map((file) => file.path)).toEqual(['/r/rare.ts', '/r/a.ts', '/r/b.ts', '/r/d.ts']);
+  expect(ranked[0]).toEqual({
+    line: 9,
+    path: '/r/rare.ts',
+    score: 0.25 + 1 + 2,
+    text: 'rare line',
+  });
+  const bonus = rankFallbackFiles([
+    {
+      hits: [
+        { line: 1, path: '/r/plain.ts', text: 'x' },
+        { line: 1, path: '/r/needle.ts', text: 'x' },
+      ],
+      token: 'needle',
+    },
+  ]);
+  expect(bonus.map((file) => file.path)).toEqual(['/r/needle.ts', '/r/plain.ts']);
+});
+
+test('equal scores order by path and an empty hit list ranks nothing', () => {
+  const ranked = rankFallbackFiles([
+    {
+      hits: [
+        { line: 1, path: '/r/b.ts', text: 'b' },
+        { line: 1, path: '/r/a.ts', text: 'a' },
+      ],
+      token: 'tie',
+    },
+  ]);
+  expect(ranked.map((file) => file.path)).toEqual(['/r/a.ts', '/r/b.ts']);
+  expect(rankFallbackFiles([])).toEqual([]);
+});
+
+test('the ranked rg command takes the first line per file with no context', () => {
+  expect(rgRankedCommand('/repo', 'needle').args).toEqual([
+    '--color',
+    'never',
+    '--line-number',
+    '--with-filename',
+    '--no-heading',
+    '--max-count',
+    '1',
+    '--fixed-strings',
+    '--ignore-case',
+    '--hidden',
+    '--glob',
+    '!**/.git/**',
+    '--glob',
+    '!**/node_modules/**',
+    '--glob',
+    '!**/build/**',
+    '--glob',
+    '!**/coverage/**',
+    '--glob',
+    '!**/dist/**',
+    'needle',
+    '/repo',
+  ]);
+  expect(rgRankedCommand('/repo', 'needle', true).args).toContain('--no-ignore');
+});
+
+test('the ranked search answers with one ranked slot and a receipt per token', async () => {
+  const executor = executorOf({
+    card: { code: 0, stdout: '/repo/a.ts:3:card a\n/repo/card.ts:1:card here\nnoise line' },
+    offer: { code: 0, stdout: '/repo/card.ts:9:offer here' },
+  });
+  const receipt = await rankedRgSearch(executor, '/repo', 'cardOffer');
+  expect(receipt.found).toBeTrue();
+  expect(receipt.attempts.map((attempt) => [attempt.strategy, attempt.status])).toEqual([
+    ['rg-token:card', 'found'],
+    ['rg-token:offer', 'found'],
+  ]);
+  expect(receipt.slots).toEqual([
+    { keyword: 'cardOffer', output: '/repo/card.ts:9:offer here\n/repo/a.ts:3:card a' },
+  ]);
+  expect(receipt.output).toBe(receipt.slots[0]?.output);
+  expect(executor).toHaveBeenCalledTimes(2);
+});
+
+test('the ranked search passes the raw escape and a short query as one token', async () => {
+  const executor = executorOf({ ab: { code: 0, stdout: '/repo/ab.ts:1:ab' } });
+  const receipt = await rankedRgSearch(executor, '/repo', 'AB', { raw: true });
+  expect(receipt.attempts.map((attempt) => attempt.strategy)).toEqual(['rg-token:ab']);
+  expect(executor.mock.calls[0]?.[0].args).toContain('--no-ignore');
+  expect(receipt.found).toBeTrue();
+});
+
+test('the ranked search falls back to file names, then to an empty receipt', async () => {
+  const named = await rankedRgSearch(
+    executorOf({ '--files': { code: 0, stdout: '/repo/needle-file.ts\n/repo/other.ts' } }),
+    '/repo',
+    'needle',
+  );
+  expect(named.found).toBeTrue();
+  expect(named.output).toBe('/repo/needle-file.ts');
+  expect(named.slots).toEqual([]);
+  expect(named.attempts.map((attempt) => attempt.strategy)).toEqual([
+    'rg-token:needle',
+    'rg-files',
+  ]);
+  const none = await rankedRgSearch(
+    executorOf({ '--files': { code: 0, stdout: '/repo/other.ts' } }),
+    '/repo',
+    'needle',
+  );
+  expect(none.found).toBeFalse();
+  expect(none.attempts.at(-1)).toMatchObject({
+    detail: 'No matching file paths.',
+    status: 'not-found',
+  });
+  const failed = await rankedRgSearch(
+    executorOf({ '--files': { code: 2, stdout: '' } }),
+    '/repo',
+    'needle',
+  );
+  expect(failed.found).toBeFalse();
+  expect(failed.attempts.at(-1)?.status).toBe('error');
+});
+
+test('the ranked search rejects a relative root and a blank query', async () => {
+  const executor = executorOf({});
+  await expect(rankedRgSearch(executor, 'repo', 'needle')).rejects.toThrow('absolute path');
+  await expect(rankedRgSearch(executor, '/repo', '  ')).rejects.toThrow('query is required');
+  expect(executor).not.toHaveBeenCalled();
 });

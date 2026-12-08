@@ -2,10 +2,10 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "slot-tagged results",
+      "evidence": "ranked files with the best line each",
       "expected": "A",
       "id": "train-01",
-      "query": "A caller searches a root whose index job failed or timed out, for a literal that exists. What does the envelope show?\nA) source \"fallback\" with path:line locations and a reliability.fallbackReason\nB) source \"graph\" with identity-field matches\nC) status \"error\" and no results\nD) source \"binary\" with a gate receipt",
+      "query": "A caller searches a root whose index job failed or timed out, for a literal that exists. What does the envelope show?\nA) source \"fallback\" with path:line locations, ranked files with the best line each, and a reliability.fallbackReason\nB) source \"graph\" with BM25 rank rows\nC) status \"error\" and no results\nD) source \"binary\" with a gate receipt",
       "split": "train"
     },
     {
@@ -97,10 +97,10 @@
       "split": "validation"
     },
     {
-      "evidence": "merged `symbol` results plus the `directories` cluster",
+      "evidence": "an empty graph answer, then one compact `search_code` call with `limit` 8; `source: \"code\"`",
       "expected": "D",
       "id": "validation-05",
-      "query": "A caller searches an indexed root for a code literal that is absent from symbol names and file paths. What does the envelope show?\nA) `source: \"graph\"` with identity-field matches\nB) One `connection` result\nC) Only `path:line` fallback locations\nD) Merged `symbol` results plus the `directories` cluster",
+      "query": "A caller searches an indexed root for a code literal that is absent from symbol names and file paths. What does the envelope show?\nA) One `connection` result\nB) Only `path:line` fallback locations\nC) source \"graph\" with a section result\nD) An empty graph answer, then one compact `search_code` call with `limit` 8 and `source: \"code\"`",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -109,6 +109,48 @@
       "expected": "B",
       "id": "train-10",
       "query": "Why does the repo-search response contract never change between scenarios?\nA) Each scenario has its own schema\nB) Every route prints the one unified envelope in the `data` of the shared CLI envelope\nC) Only `search` returns an envelope\nD) The contract changes only with `--verbose`",
+      "split": "train"
+    },
+    {
+      "evidence": "BM25 rank order, `reliability.indexedAt`",
+      "expected": "B",
+      "id": "train-11",
+      "query": "A search names one function on an indexed root. What does the envelope show?\nA) Identity-field matches only, with no rank.\nB) `source: \"graph\"` results in BM25 rank order, with `reliability.indexedAt`.\nC) A `directories` cluster.\nD) A staged fallback result.",
+      "split": "train"
+    },
+    {
+      "evidence": "an empty graph answer, then one compact `search_code` call with `limit` 8; `source: \"code\"`",
+      "expected": "D",
+      "id": "train-12",
+      "query": "A keyword matches no symbol name on an indexed root. What does the wrapper return?\nA) Merged `symbol` results plus a `directories` cluster.\nB) An empty answer with no next step.\nC) The whole-query literal slots.\nD) The compact `search_code` rows, with `source: \"code\"`, after the empty graph answer.",
+      "split": "train"
+    },
+    {
+      "evidence": "transport receipt in `attempts[0]`; the staged fallback answers or the caveat says no transport",
+      "expected": "A",
+      "id": "train-13",
+      "query": "The backend is down. What does the envelope carry?\nA) A transport receipt in `attempts[0]`, and the ranked fallback answers or the caveat says no transport.\nB) A thrown error.\nC) An empty `results` list with no receipt.\nD) A retry of the graph stage.",
+      "split": "train"
+    },
+    {
+      "evidence": "at most 8 files ranked by token rarity and file-name match, one best line each",
+      "expected": "C",
+      "id": "train-14",
+      "query": "An unindexed root is searched with several keywords. What does the result look like?\nA) One tagged result group per answered token slot.\nB) Whole-query literal slots, then token slots.\nC) At most 8 files ranked by token rarity and file-name match, with one `rg-token:<token>` receipt per token.\nD) A single graph result.",
+      "split": "train"
+    },
+    {
+      "evidence": "`results[].location` and `results[].detail` (the located evidence and its rank or best line)",
+      "expected": "B",
+      "id": "train-15",
+      "query": "Which field holds the rank or best line of a located result?\nA) `results[].slot`.\nB) `results[].detail`.\nC) `reliability.caveats`.\nD) `next`.",
+      "split": "train"
+    },
+    {
+      "evidence": "Fallback results are budgeted to at most 8 files with 200-character details",
+      "expected": "D",
+      "id": "train-16",
+      "query": "What do the fallback budgets cap?\nA) 8 results per slot.\nB) 8 results per token and 160-character details.\nC) 200 files per search.\nD) At most 8 files with 200-character details, spilling the full output to a temporary file.",
       "split": "train"
     }
   ],

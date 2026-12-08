@@ -22,8 +22,8 @@
   },
   "evidence": {
     "counterfactual": {
-      "probes": 3,
-      "seed": 1431124156
+      "probes": 4,
+      "seed": 1436123382
     }
   },
   "measurement": {
@@ -38,23 +38,29 @@
       "train-07",
       "train-08",
       "train-09",
-      "train-10"
+      "train-10",
+      "train-11",
+      "train-12",
+      "train-13",
+      "train-14",
+      "train-15",
+      "train-16"
     ],
     "validationPassed": 0,
     "validationTotal": 0
   },
   "policy": {
-    "decision": "perfect",
+    "decision": "improved",
     "reason": ""
   },
   "probeSet": {
     "path": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
-    "sha256": "d48ebf65bc5a458ac7fad6d88a561ea1a7a3caba9ff951d99046ca7331bcc584"
+    "sha256": "37452b5a4d8ce9a8ec5c47669eb6c81470df28696ac65de92e3d1c3a6e4c1d4b"
   },
   "schema": 2,
-  "selfSha256": "840770a915b96a28da62e6f28d7784fc10048b14330d1779e2292c63d4ed18f8",
+  "selfSha256": "e43596063c8556eff821d75ca05de9b5605592ea7b5ac3983c0459c54dfe6e4c",
   "subject": {
     "path": "skills/repo-search/references/usage-patterns.md",
-    "sha256": "8eff8f62e58505bf4b8a39346b8f01b8b20facd0d9094088ce9f3e3fd4ae169f"
+    "sha256": "f486eef260ee930be9dd97e540114fca8f83c9b16f62f496068c21a3fc8addbf"
   }
 }

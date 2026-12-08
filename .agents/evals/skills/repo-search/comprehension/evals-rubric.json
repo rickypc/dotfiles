@@ -103,6 +103,13 @@
       "query": "Which three verbs make up the caller grammar the candidate checks cover?\nA) search, read, inspect\nB) search, read, index\nC) find, read, inspect\nD) search, inspect, route",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
+    },
+    {
+      "evidence": "BM25 graph-first routing with a limit of 8, compact top-8 default output, and `section` results for Markdown sections",
+      "expected": "B",
+      "id": "train-10",
+      "query": "Which routing and output behavior does the rubric require?\nA) Identity-field graph matches with the full envelope by default.\nB) BM25 graph-first routing with a limit of 8, compact top-8 default output, and `section` results for Markdown sections.\nC) One whole-query literal search with no graph stage.\nD) Code search first, then the graph, with an unbounded result list.",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

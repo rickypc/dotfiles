@@ -11,22 +11,22 @@
   },
   "measurement": {
     "trainFailed": [],
-    "trainPassed": ["train-01", "train-02"],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05"],
     "validationPassed": 0,
     "validationTotal": 0
   },
   "policy": {
-    "decision": "perfect",
+    "decision": "improved",
     "reason": ""
   },
   "probeSet": {
     "path": "evals/skills/repo-search/comprehension/references-command-catalog.json",
-    "sha256": "7b7099f1b716e80225c5a48822ab88999757302879da37ae3959ef4b1ba7b64a"
+    "sha256": "a1179679b53e5df5efc3bc145a03d1c290e9fe93f75a3337c0eb6ad0f6ca6e59"
   },
   "schema": 2,
-  "selfSha256": "01c8a3f1ef705a6512fc347fd1e33a836ab30517de48c477fa26b9767efdc01c",
+  "selfSha256": "7c84d40afd703b09ebd6e88b2f2004d19bdcb213cc77438554b68ceaee6a7f6b",
   "subject": {
     "path": "skills/repo-search/references/command-catalog.md",
-    "sha256": "067202d3514a9d64bcb0ae3a68c2b165a8fc7dc5ee13237120c9f25479f2923c"
+    "sha256": "6759a742c1bd53f33e0ba79e2ba2c5a5f0469730ec133ee40522b6a3fdb638d6"
   }
 }

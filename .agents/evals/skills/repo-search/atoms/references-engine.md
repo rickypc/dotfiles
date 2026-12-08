@@ -8,7 +8,7 @@ atoms:
       - headingPath: &ref_0
           - Repo Search Engine Reference
           - Transport probe
-      - headingPath:
+      - headingPath: &ref_6
           - Repo Search Engine Reference
           - Search pipeline
     precedence: 0
@@ -41,7 +41,7 @@ atoms:
       - headingPath: &ref_1
           - Repo Search Engine Reference
           - Transport probe
-      - headingPath:
+      - headingPath: &ref_7
           - Repo Search Engine Reference
           - Search pipeline
     precedence: 0
@@ -181,20 +181,54 @@ atoms:
     textSha256: e966032b4bb152c2b4982620fc3b64ee3afc03b79288f27f2d1ebc20c4c6f769
   - behavioral: false
     harmful: 0
-    helpful: 0
-    id: r-68ed29451c
+    helpful: 1
+    id: r-f11a1e4552
     placements:
-      - headingPath:
+      - headingPath: &ref_5
           - Repo Search Engine Reference
           - Backend table parsing
     precedence: 0
     probeIds:
+      - train-16
+    status: active
+    tags: []
+    textSha256: f11a1e45524dbc866a4f35f898e19b58e412039793409bbfdb58e1041dae89be
+  - behavioral: false
+    harmful: 0
+    helpful: 1
+    id: r-f50c6b1281
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
       - train-03
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 68ed29451c029508723b2f9efb943c30eadaedef89a24f74f75b85983f589a10
+    tags: []
+    textSha256: f50c6b1281c45a7fd14b1272dbc4b59cf756972e5240e370a46482a6d5e792c5
+  - behavioral: false
+    harmful: 0
+    helpful: 1
+    id: r-9b83fd3731
+    placements:
+      - headingPath: *ref_6
+    precedence: 0
+    probeIds:
+      - train-17
+    status: active
+    tags: []
+    textSha256: 9b83fd37318258e9099e5d466c3d1bccfc9f1f25eb391533318699b2b76b530e
+  - behavioral: false
+    harmful: 0
+    helpful: 1
+    id: r-ef9ba45d84
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds:
+      - train-18
+    status: active
+    tags: []
+    textSha256: ef9ba45d8473c7abb48c0f5456ae16401f409283ceb143be36240676ba1b1a14
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -214,26 +248,24 @@ atoms:
     textSha256: 403c8f8100bac52b542726899d10c7b91ff5bcc73191908724e4ec036faffee2
   - behavioral: false
     harmful: 0
-    helpful: 0
-    id: r-775ffecce8
+    helpful: 1
+    id: r-4ce239c17d
     placements:
-      - headingPath: &ref_5
+      - headingPath: &ref_8
           - Repo Search Engine Reference
           - Search pipeline
     precedence: 0
     probeIds:
       - train-04
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 775ffecce808aaff0178e132e03e2f2808675d1ec786594fb8bf45e3acf33264
+    tags: []
+    textSha256: 4ce239c17d7bf566fe8bf818202d43e5ca0455298042ad264ec6fe3a33ff5eb9
   - behavioral: false
     harmful: 0
     helpful: 0
     id: r-4588874b21
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_8
     precedence: 0
     probeIds:
       - train-10
@@ -262,9 +294,76 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-60e661546e
+    placements:
+      - headingPath: &ref_9
+          - Repo Search Engine Reference
+          - Backend table parsing
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 60e661546ea418049bd391850764379253a86560634581488c535d1b75596e6c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-68ed29451c
+    placements:
+      - headingPath: *ref_9
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 68ed29451c029508723b2f9efb943c30eadaedef89a24f74f75b85983f589a10
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-d9cc1464e0
+    placements:
+      - headingPath:
+          - Repo Search Engine Reference
+          - Search pipeline
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: d9cc1464e0d3dc6dce2a17071f3d0fc18c03e61e291547c226fbd6dff67ee3cc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a2307be508
+    placements:
+      - headingPath:
+          - Repo Search Engine Reference
+          - Search pipeline
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: a2307be508040ea144c6871f77731fc883b6c8b8aab9115060be945b95a358b6
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-775ffecce8
+    placements:
+      - headingPath:
+          - Repo Search Engine Reference
+          - Search pipeline
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 775ffecce808aaff0178e132e03e2f2808675d1ec786594fb8bf45e3acf33264
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-5e434542ac
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_10
           - Repo Search Engine Reference
           - Transport probe
     precedence: 0
@@ -280,7 +379,7 @@ atoms:
     helpful: 0
     id: r-9f4d41a110
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_10
     precedence: 0
     probeIds: []
     status: retired
@@ -294,7 +393,7 @@ atoms:
     helpful: 0
     id: r-ff4c08a5b2
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_11
           - Repo Search Engine Reference
           - Transport probe
     precedence: 0
@@ -307,7 +406,7 @@ atoms:
     helpful: 0
     id: r-053fbf0b73
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_11
     precedence: 0
     probeIds: []
     status: retired
@@ -318,7 +417,7 @@ atoms:
     helpful: 0
     id: r-a5524e63e3
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_12
           - Repo Search Engine Reference
           - Transport probe
     precedence: 0
@@ -331,7 +430,7 @@ atoms:
     helpful: 0
     id: r-ee1d404d5f
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -342,7 +441,7 @@ atoms:
     helpful: 0
     id: r-67a30d34e3
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -369,7 +468,7 @@ atoms:
     helpful: 0
     id: r-27210b76b3
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_13
           - Repo Search Engine Reference
           - Read classification
     precedence: 0
@@ -383,7 +482,7 @@ atoms:
     helpful: 0
     id: r-dfec6d527a
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_13
     precedence: 0
     probeIds: []
     status: retired
@@ -473,8 +572,11 @@ Atoms for `skills/repo-search/references/engine.md`.
 | `r-2d169fa46d` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
 | `r-4902616f29` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
 | `r-e966032b4b` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
-| `r-68ed29451c` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-f11a1e4552` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-f50c6b1281` | Repo Search Engine Reference > Backend table parsing                                           | 1      |
+| `r-9b83fd3731` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
+| `r-ef9ba45d84` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
 | `r-403c8f8100` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
-| `r-775ffecce8` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
+| `r-4ce239c17d` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
 | `r-4588874b21` | Repo Search Engine Reference > Search pipeline                                                 | 1      |
 | `r-fbf360cb47` | Repo Search Engine Reference > Read classification                                             | 1      |

@@ -2,6 +2,19 @@
 atoms:
   - behavioral: false
     harmful: 0
+    helpful: 1
+    id: r-7183f35f9d
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds:
+      - train-36
+    status: active
+    tags: []
+    textSha256: 7183f35f9d1d1b079c7154ebae2853c2c8eddac8caea56629746a34109fa1092
+  - behavioral: false
+    harmful: 0
     helpful: 0
     id: r-68917268f3
     placements:
@@ -328,49 +341,93 @@ atoms:
     textSha256: 435d0f137d0bd0afdb1db4abcdfcb2cf98afbe03a04e14500c51acfc6294c7b2
   - behavioral: false
     harmful: 0
-    helpful: 0
-    id: r-eaed68213a
+    helpful: 1
+    id: r-0a0258587e
     placements:
       - headingPath: &ref_5
           - Repo Search
           - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
-      - train-28
+      - train-37
     status: active
-    tags:
-      - rule_meaning
-    textSha256: eaed68213a14f9bf7dddf6ca33e189b029c51f0a3784eeba0b5e3e41ead980cc
+    tags: []
+    textSha256: 0a0258587e9559437a71b1efc7f6644d40900fb1b2cb81f5919b3b1b3c06114d
   - behavioral: false
     harmful: 0
-    helpful: 0
-    id: r-bbf858bf74
+    helpful: 1
+    id: r-c8d22afa73
     placements:
       - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-13
-      - train-19
+      - train-28
     status: active
-    tags:
-      - boundary
-      - precedence_order
-      - rule_meaning
-    textSha256: bbf858bf742b26c76c1ec8dfea1485c5f82ddbcc2f727cc0e6c7a72393a94948
+    tags: []
+    textSha256: c8d22afa73b272f7d7673c58ea1e5cb4803f3e865257537dd18a5b841335bc12
   - behavioral: false
     harmful: 0
-    helpful: 0
-    id: r-1ea9591430
+    helpful: 1
+    id: r-b7246f2f98
     placements:
       - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-19
     status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 1ea95914302d1abd84d227a3037e0b1befb5cc59156ec41d184d1ce4d4d39b5b
+    tags: []
+    textSha256: b7246f2f9852c4d6a31254e8ca0b89e6cbea342337f9a722930493202eac5a46
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-d18a14c9f0
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
+      - train-43
+    status: active
+    tags: []
+    textSha256: d18a14c9f00b6573c47ce55ed6a6f2223d81812ef4f76e370986c948a194b917
+  - behavioral: false
+    harmful: 0
+    helpful: 1
+    id: r-a5d1f701ea
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
+      - train-41
+    status: active
+    tags: []
+    textSha256: a5d1f701ea07d0eefa39a5c7a4c41e6d784c8e2fd589ef3d13fa7f682502bc6c
+  - behavioral: false
+    harmful: 0
+    helpful: 1
+    id: r-2938c338c2
+    placements:
+      - headingPath: *ref_5
+    precedence: 0
+    probeIds:
+      - train-38
+    status: active
+    tags: []
+    textSha256: 2938c338c24ca47899cdc0aadb21eb825ed2ea1b16006a65402fac5514621f81
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8bc2773676
+    placements:
+      - headingPath:
+          - Repo Search
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds:
+      - train-35
+    status: active
+    tags: []
+    textSha256: 8bc27736767cb8f4ce32c10e75ce96483cbf42bdfdc98e4d4f0a0f2a1bf2a83d
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -444,7 +501,7 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: 8929c7fb97bc0b4a402fd6b91d533da9eb75499d292deb5e633f4079197a09c9
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-a090a46bb5
@@ -463,6 +520,20 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-0d5512d08f
+    placements:
+      - headingPath:
+          - Repo Search
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds:
+      - train-39
+    status: active
+    tags: []
+    textSha256: 0d5512d08fa24b5b6f79758042603ec1fec31cc2f9e78b6c665aa35ad4aec539
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-5ed1c78561
     placements:
       - headingPath:
@@ -476,6 +547,21 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 5ed1c7856175841df8f5d9def7b1e0f1e91df5764331e84d47fd50214248084f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-b1e10dcddb
+    placements:
+      - headingPath:
+          - Repo Search
+          - 6. Output & Completion Contract
+    precedence: 0
+    probeIds:
+      - train-40
+      - train-42
+    status: active
+    tags: []
+    textSha256: b1e10dcddb483409b63b268726cd99cdcf7b4ada9bf1a47dcdef382b6bef47cc
   - behavioral: true
     harmful: 0
     helpful: 0
@@ -541,9 +627,123 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-d88b642651
+    id: r-d86f3066a3
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: d86f3066a304d7d38efcd1839e21849922731412706555da5f5ee27bfb0677e5
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-54777b8b48
     placements:
       - headingPath: &ref_7
+          - Repo Search
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 54777b8b48ab00e19dba17ab6ec96756f5eba6602bebfdb6aa96e9716c8a6bf5
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-eaed68213a
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: eaed68213a14f9bf7dddf6ca33e189b029c51f0a3784eeba0b5e3e41ead980cc
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-bbf858bf74
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - precedence_order
+      - rule_meaning
+    textSha256: bbf858bf742b26c76c1ec8dfea1485c5f82ddbcc2f727cc0e6c7a72393a94948
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-1ea9591430
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 1ea95914302d1abd84d227a3037e0b1befb5cc59156ec41d184d1ce4d4d39b5b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-fe5882ef74
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: fe5882ef74aaa0c15ac3517113ca3fcb5d32114365039c69b13bc2214eee28ec
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-eff4702c37
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: eff4702c371b80b03d22c8343970da47cc7fc77953f10420570a1fec4b6dc7a0
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-77b52fae58
+    placements:
+      - headingPath:
+          - Repo Search
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 77b52fae5803b62cc457c8b59ba778fbc21814f90f2477fe68fe415d1b15136c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ae7d60087b
+    placements:
+      - headingPath:
+          - Repo Search
+          - 6. Output & Completion Contract
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: ae7d60087bd295fd8ad0f419338e60ab6a58c58d1732246bf0659d0bcca0b4c7
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-d88b642651
+    placements:
+      - headingPath: &ref_8
           - Repo Search
           - 3. Immutable Operational Rules
     precedence: 0
@@ -559,7 +759,7 @@ atoms:
     helpful: 0
     id: r-16e258eca6
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_8
     precedence: 0
     probeIds: []
     status: retired
@@ -573,7 +773,7 @@ atoms:
     helpful: 0
     id: r-90a1df3d74
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_8
     precedence: 0
     probeIds: []
     status: retired
@@ -601,7 +801,7 @@ atoms:
     helpful: 0
     id: r-4a25ef611f
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_9
           - Repo Search
           - 3. Immutable Operational Rules
     precedence: 0
@@ -617,7 +817,7 @@ atoms:
     helpful: 0
     id: r-b98f7d36c3
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_9
     precedence: 0
     probeIds: []
     status: retired
@@ -652,34 +852,6 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 39377d41a138280e62ea8415e955f6e3f7f58edc039845214a35cb3bb29eb86b
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-fe5882ef74
-    placements:
-      - headingPath:
-          - Repo Search
-          - 3. Immutable Operational Rules
-    precedence: 0
-    probeIds: []
-    status: retired
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: fe5882ef74aaa0c15ac3517113ca3fcb5d32114365039c69b13bc2214eee28ec
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-77b52fae58
-    placements:
-      - headingPath:
-          - Repo Search
-          - 3. Immutable Operational Rules
-    precedence: 0
-    probeIds: []
-    status: retired
-    tags: []
-    textSha256: 77b52fae5803b62cc457c8b59ba778fbc21814f90f2477fe68fe415d1b15136c
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -743,7 +915,7 @@ atoms:
     helpful: 0
     id: r-338424597a
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_10
           - Repo Search
           - 3. Immutable Operational Rules
     precedence: 0
@@ -760,7 +932,7 @@ atoms:
       - headingPath:
           - Repo Search
           - 3. Immutable Operational Rules
-      - headingPath: *ref_9
+      - headingPath: *ref_10
     precedence: 0
     probeIds: []
     status: retired
@@ -810,6 +982,7 @@ Atoms for `skills/repo-search/SKILL.md`.
 
 | Atom           | Placements                                    | Probes |
 | -------------- | --------------------------------------------- | ------ |
+| `r-7183f35f9d` | frontmatter                                   | 1      |
 | `r-68917268f3` | Repo Search                                   | 1      |
 | `r-2d21336c1a` | Repo Search > 1. Role & Scope                 | 1      |
 | `r-402da4359e` | Repo Search > 1. Role & Scope                 | 1      |
@@ -833,16 +1006,22 @@ Atoms for `skills/repo-search/SKILL.md`.
 | `r-f813c531cb` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-93b8e8df24` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-435d0f137d` | Repo Search > 3. Immutable Operational Rules  | 1      |
-| `r-eaed68213a` | Repo Search > 3. Immutable Operational Rules  | 1      |
-| `r-bbf858bf74` | Repo Search > 3. Immutable Operational Rules  | 2      |
-| `r-1ea9591430` | Repo Search > 3. Immutable Operational Rules  | 1      |
+| `r-0a0258587e` | Repo Search > 3. Immutable Operational Rules  | 1      |
+| `r-c8d22afa73` | Repo Search > 3. Immutable Operational Rules  | 2      |
+| `r-b7246f2f98` | Repo Search > 3. Immutable Operational Rules  | 1      |
+| `r-d18a14c9f0` | Repo Search > 3. Immutable Operational Rules  | 1      |
+| `r-a5d1f701ea` | Repo Search > 3. Immutable Operational Rules  | 1      |
+| `r-2938c338c2` | Repo Search > 3. Immutable Operational Rules  | 1      |
+| `r-8bc2773676` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-1f049a21cd` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-93513f0b74` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-800ce23a34` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-373315192a` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-8929c7fb97` | Repo Search > 3. Immutable Operational Rules  | 1      |
 | `r-a090a46bb5` | Repo Search > 4. Input & Context Schema       | 1      |
+| `r-0d5512d08f` | Repo Search > 5. Ordered Execution Chain      | 1      |
 | `r-5ed1c78561` | Repo Search > 5. Ordered Execution Chain      | 1      |
+| `r-b1e10dcddb` | Repo Search > 6. Output & Completion Contract | 2      |
 | `r-9300262545` | Repo Search > 6. Output & Completion Contract | 1      |
 | `r-85bfd1be83` | Repo Search > 6. Output & Completion Contract | 1      |
 | `r-74b6aeeb1b` | Repo Search > 7. Evaluation Anchors           | 1      |

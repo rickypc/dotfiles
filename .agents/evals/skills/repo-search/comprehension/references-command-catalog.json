@@ -14,6 +14,27 @@
       "id": "train-02",
       "query": "A repo-search call returns a cache-private or sandbox denial. How should the agent interpret it?\nA) As an empty result: nothing was found.\nB) As a transport failure, never an empty result.\nC) As proof the file does not exist.\nD) As a cue to access the backend storage directly.",
       "split": "train"
+    },
+    {
+      "evidence": "One BM25 graph search with `limit` 8, one compact code search when the graph is empty, connection traces for two named symbols, the binary content gate, then the ranked staged fallback",
+      "expected": "C",
+      "id": "train-03",
+      "query": "What does `search` run, in order?\nA) Code search, graph search, then the literal fallback.\nB) The literal fallback only.\nC) One BM25 graph call, compact code search only when the graph is empty, a connection trace for two named symbols, the binary content gate, then the ranked fallback.\nD) An index job, then graph search.",
+      "split": "train"
+    },
+    {
+      "evidence": "`compare <absolute-before-json> <absolute-after-json>` accepts only when hit at 3 is not lower for any language group and the median default bytes fall.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "When does the benchmark runner accept a comparison?\nA) Whenever the median default bytes rise.\nB) Only when hit at 3 is not lower for any language group and the median default bytes fall.\nC) Only when every query hits at rank 1.\nD) Whenever the after file is newer.",
+      "split": "train"
+    },
+    {
+      "evidence": "Every envelope carries `ok`, `status`, `transport`, `source`, `query`, `results`, `reliability`, `attempts`, and `next` with the same schema regardless of transport.",
+      "expected": "C",
+      "id": "train-05",
+      "query": "Which fields does every envelope carry, whatever the transport?\nA) Only `status` and `results`.\nB) `ok`, `status`, and `results`, with a transport-specific schema.\nC) `ok`, `status`, `transport`, `source`, `query`, `results`, `reliability`, `attempts`, and `next`.\nD) Only `results` and `next`.",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

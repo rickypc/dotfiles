@@ -30,23 +30,24 @@
       "train-06",
       "train-07",
       "train-08",
-      "train-09"
+      "train-09",
+      "train-10"
     ],
     "validationPassed": 0,
     "validationTotal": 0
   },
   "policy": {
-    "decision": "perfect",
+    "decision": "improved",
     "reason": ""
   },
   "probeSet": {
     "path": "evals/skills/repo-search/comprehension/evals-rubric.json",
-    "sha256": "8e46a1a9be9aa3fb983bb68fade4a4032e8293fbe3699f8d3b57de3e465829c1"
+    "sha256": "73fcf640d6dcea05830ef610b045804db74a3105b0dd4cd7f83074085e36db43"
   },
   "schema": 2,
-  "selfSha256": "3301d90f8b96e7571db5f3fbaa889fdfa06b0bdbf83956afbf3b38b8736a5c00",
+  "selfSha256": "38435330bc51a0423bc2b4f551926b148e5ca2b000b74c300b7d1035286b1ce3",
   "subject": {
     "path": "evals/skills/repo-search/rubric.md",
-    "sha256": "768bbaa6fa2a54c122aef8952a79c8ca04ec4536294407d814b8197f649dd7d1"
+    "sha256": "5c5723053e8a596561db987e3f7e4d75503e11a26204f951b1ac43c192e62047"
   }
 }

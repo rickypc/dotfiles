@@ -30,7 +30,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-278c96c45c
+    id: r-2fff9e05a4
     placements:
       - headingPath: *ref_0
     precedence: 0
@@ -39,9 +39,10 @@ atoms:
       - train-04
       - train-07
       - train-09
+      - train-10
     status: active
     tags: []
-    textSha256: 278c96c45c8bbd27eb971694aa2a8af289643f23d0eac925644330ae7227dd88
+    textSha256: 2fff9e05a428b6416442a15a26232ed4016d8d4b8a982637b805d5bb5a92962c
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -73,6 +74,18 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: daa9703d2657de31d538d3f1c4fcfc6dede0ced63173ed524ed50887cf7cd08b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-278c96c45c
+    placements:
+      - headingPath:
+          - Repo Search Evaluation Rubric
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 278c96c45c8bbd27eb971694aa2a8af289643f23d0eac925644330ae7227dd88
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -186,6 +199,6 @@ Atoms for `evals/skills/repo-search/rubric.md`.
 | -------------- | ----------------------------- | ------ |
 | `r-8ee3ed35dd` | frontmatter                   | 1      |
 | `r-daa0b1e4c1` | Repo Search Evaluation Rubric | 1      |
-| `r-278c96c45c` | Repo Search Evaluation Rubric | 4      |
+| `r-2fff9e05a4` | Repo Search Evaluation Rubric | 5      |
 | `r-3f85d49571` | Repo Search Evaluation Rubric | 2      |
 | `r-daa9703d26` | Repo Search Evaluation Rubric | 1      |

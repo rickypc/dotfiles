@@ -187,6 +187,82 @@
     {
       "caseId": "atom:r-e2fb391875",
       "reason": "The wrapper now refreshes a stale index and creates the first one, so the old never-index rule is wrong."
+    },
+    {
+      "caseId": "atom:r-60e661546e",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-68ed29451c",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-d9cc1464e0",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-a2307be508",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-775ffecce8",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-278c96c45c",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-10d36796c6",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-d671b9e156",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-392b09a8b4",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-024c3d50dd",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-2fb4e6d2b9",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-92fceb240c",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-d86f3066a3",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-54777b8b48",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-eaed68213a",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-bbf858bf74",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-1ea9591430",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-eff4702c37",
+      "reason": "Routing is now BM25 graph first with a compact top-8 answer and a ranked fallback."
+    },
+    {
+      "caseId": "atom:r-ae7d60087b",
+      "reason": "The strategy table now maps search-graph, search-code, index-repository, rg-literal rows and rg-token to the BM25 graph-first routing."
     }
   ],
   "schemaVersion": 1

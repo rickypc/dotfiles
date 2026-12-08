@@ -77,6 +77,14 @@ const graphTable = [
   '',
 ].join('\n');
 
+const rankedOrder = (output: string): string =>
+  output
+    .split('\n')
+    .sort((left, right) => left.localeCompare(right))
+    .join('\n');
+
+const emptyGraphTable = 'results: 0  (cols: qn label file lines rank)\ntotal: 0\nhas_more: false\n';
+
 const twoSymbolGraphTable = [
   'results: 2  (cols: qn label file lines rank)',
   '  repo.src.needle Function src/needle.ts 10-20 -1.0',
@@ -201,18 +209,34 @@ test('parses the project list, index status, and result tables', () => {
   expect(parseSearchGraph(graphTable)).toEqual({
     hasMore: false,
     rows: [
-      { file: 'src/needle.ts', lines: '10-20', qn: 'repo.src.needle' },
-      { file: 'src/unrelated.ts', lines: '1-2', qn: 'repo.src.unrelated' },
+      {
+        file: 'src/needle.ts',
+        label: 'Function',
+        lines: '10-20',
+        qn: 'repo.src.needle',
+        rank: '-1.0',
+      },
+      {
+        file: 'src/unrelated.ts',
+        label: 'Function',
+        lines: '1-2',
+        qn: 'repo.src.unrelated',
+        rank: '-2.0',
+      },
     ],
   });
   expect(parseSearchGraph(twoSymbolGraphTable).hasMore).toBeTrue();
   expect(parseSearchCode(codeTable)).toEqual({
-    directories: [
-      { dir: 'src/', hits: '3' },
-      { dir: 'tests/', hits: '1' },
-    ],
     hasMore: false,
-    rows: [{ file: 'src/needle.ts', lines: '10-20', qn: 'repo.src.needle' }],
+    rows: [
+      {
+        file: 'src/needle.ts',
+        label: 'Function',
+        lines: '10-20',
+        qn: 'repo.src.needle',
+        rank: '',
+      },
+    ],
   });
 });
 
@@ -265,10 +289,16 @@ test('search answers from the graph stage with located results and reliability',
   );
   expect(envelope.results).toEqual([
     {
-      detail: 'repo.src.needle',
+      detail: 'Function rank -1.0',
       kind: 'symbol',
       location: 'src/needle.ts:10-20',
       name: 'repo.src.needle',
+    },
+    {
+      detail: 'Function rank -2.0',
+      kind: 'symbol',
+      location: 'src/unrelated.ts:1-2',
+      name: 'repo.src.unrelated',
     },
   ]);
   expect(envelope.attempts.map((attempt) => attempt.strategy)).toEqual([
@@ -322,8 +352,10 @@ test('private KB local-only mode searches files without resolving a project inde
   expect(gateRunner).toHaveBeenCalledTimes(1);
 });
 
-test('search falls through to compact code results and clusters after a graph miss', async () => {
+test('search falls through to one compact code search after an empty graph answer', async () => {
+  const calls: RepoSearchBackendCall[] = [];
   const transport = fakeTransport((call) => {
+    calls.push(call);
     if (call.tool === 'list_projects') {
       return backendText(projectsTable);
     }
@@ -331,7 +363,7 @@ test('search falls through to compact code results and clusters after a graph mi
       return backendText(readyStatus);
     }
     if (call.tool === 'search_graph') {
-      return backendText(graphTable);
+      return backendText(emptyGraphTable);
     }
     if (call.tool === 'search_code') {
       return backendText(codeTable);
@@ -346,114 +378,27 @@ test('search falls through to compact code results and clusters after a graph mi
     transport,
   });
   expect(envelope.source).toBe('code');
-  expect(envelope.results[0]).toMatchObject({ kind: 'symbol', location: 'src/needle.ts:10-20' });
-  expect(envelope.results).toContainEqual({
-    detail: '3 matches',
-    kind: 'cluster',
-    location: 'src/',
-    name: 'src/',
-  });
+  expect(envelope.results).toEqual([
+    {
+      detail: 'Function',
+      kind: 'symbol',
+      location: 'src/needle.ts:10-20',
+      name: 'repo.src.needle',
+    },
+  ]);
+  expect(calls.filter((call) => call.tool === 'search_graph')).toHaveLength(1);
+  expect(calls.filter((call) => call.tool === 'search_code')).toEqual([
+    {
+      args: { limit: 8, mode: 'compact', pattern: 'zebra animal', project: 'repo' },
+      tool: 'search_code',
+    },
+  ]);
 });
 
 test.each([
-  {
-    expectedCaveat: null,
-    expectedDetail: 'line 8|needle snippet',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: {
-      ...backendText('ignored text fallback'),
-      structuredContent: 'rows: 1\nsource: line 8|needle snippet',
-    },
-    title: 'string structured content',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: 'line 9|needle snippet',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: {
-      ...backendText('ignored text fallback'),
-      structuredContent: 'total_results: 1\nsource: line 9|needle snippet',
-    },
-    title: 'string structured total count',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: '"results":[{"file":"src/needle.ts"',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: {
-      ...backendText('ignored text fallback'),
-      structuredContent: {
-        results: [{ file: 'src/needle.ts', lines: '8-10', source: 'line 8|needle' }],
-      },
-    },
-    title: 'structured results array',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: '"total_results":1',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: {
-      ...backendText('ignored text fallback'),
-      structuredContent: { total_results: 1 },
-    },
-    title: 'structured result count',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: '"result":[{"file":"src/needle.ts"',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: {
-      ...backendText('ignored text fallback'),
-      structuredContent: {
-        data: { metadata: true },
-        result: [{ file: 'src/needle.ts', lines: '8-10' }],
-      },
-    },
-    title: 'nested structured result array',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: '"matches":[{}]',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: backendText('{"data":{"matches":[{}]}}'),
-    title: 'JSON text result',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: 'opaque full response',
-    expectedGateCalls: 0,
-    expectedSource: 'code',
-    result: backendText('opaque full response'),
-    title: 'non-JSON full response text',
-  },
-  {
-    expectedCaveat: null,
-    expectedDetail: 'needle from fallback',
-    expectedGateCalls: 1,
-    expectedSource: 'fallback',
-    result: {
-      ...backendText('ignored text fallback'),
-      structuredContent: { results: [] },
-    },
-    title: 'empty structured results',
-  },
-  {
-    expectedCaveat: 'Indexed discovery errored; answered from the local staged fallback.',
-    expectedDetail: 'needle from fallback',
-    expectedGateCalls: 1,
-    expectedSource: 'fallback',
-    result: backendError('full search failed'),
-    title: 'full search backend error',
-  },
-])('full code search preserves each response without a second lookup', async (scenario) => {
-  const { expectedCaveat, expectedDetail, expectedGateCalls, expectedSource, result, title } =
-    scenario;
+  { query: 'needle', title: 'a single token' },
+  { query: 'needle thread', title: 'several tokens' },
+])('$title goes to one graph search with the query and a native limit of 8', async ({ query }) => {
   const calls: RepoSearchBackendCall[] = [];
   const transport = fakeTransport((call) => {
     calls.push(call);
@@ -463,40 +408,62 @@ test.each([
     if (call.tool === 'index_status') {
       return backendText(readyStatus);
     }
-    if (call.tool === 'search_code') {
-      return result;
-    }
-    return backendError(`unexpected tool: ${call.tool}`);
+    return call.tool === 'search_graph'
+      ? backendText(graphTable)
+      : backendError(`unexpected tool: ${call.tool}`);
   });
-  const executor = executorFor(
-    expectedSource === 'code' ? '' : '/repo/fallback.ts:1:needle from fallback',
-  );
-  const gateRunner = mock(async () => ({ attempts: [], found: false, output: '' }));
-  const envelope = await repoSearchDiscover(
-    {
-      allowedRoots: ['/repo'],
-      executor,
-      query: 'needle',
-      root: '/repo',
-      transport,
-    },
-    gateRunner,
-  );
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    query,
+    root: '/repo',
+    transport,
+  });
+  expect(calls.filter((call) => call.tool === 'search_graph')).toEqual([
+    { args: { limit: 8, project: 'repo', query }, tool: 'search_graph' },
+  ]);
+  expect(calls.some((call) => call.tool === 'search_code')).toBeFalse();
+  expect(envelope.source).toBe('graph');
+  expect(envelope.results.map((result) => result.name)).toEqual([
+    'repo.src.needle',
+    'repo.src.unrelated',
+  ]);
+});
 
-  expect(envelope.source, title).toBe(expectedSource);
-  expect(
-    calls.filter((call) => call.tool === 'search_code'),
-    title,
-  ).toHaveLength(1);
-  expect(
-    calls.some((call) => call.tool === 'search_graph' || call.tool === 'get_code_snippet'),
-    title,
-  ).toBeFalse();
-  expect(envelope.results[0]?.detail, title).toContain(expectedDetail);
-  expect(gateRunner, title).toHaveBeenCalledTimes(expectedGateCalls);
-  expect(envelope.reliability.caveats.includes(expectedCaveat ?? ''), title).toBe(
-    expectedCaveat !== null,
-  );
+test('markdown section rows become section results with a path and line range', async () => {
+  const sectionTable = [
+    'results: 1  (cols: qn label file lines rank)',
+    '  repo.docs.guide.Install Section docs/guide.md 12-30 -3.5',
+    'total: 1',
+    'has_more: false',
+    '',
+  ].join('\n');
+  const transport = fakeTransport((call) => {
+    if (call.tool === 'list_projects') {
+      return backendText(projectsTable);
+    }
+    if (call.tool === 'index_status') {
+      return backendText(readyStatus);
+    }
+    return call.tool === 'search_graph'
+      ? backendText(sectionTable)
+      : backendError(`unexpected tool: ${call.tool}`);
+  });
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    query: 'install guide',
+    root: '/repo',
+    transport,
+  });
+  expect(envelope.results).toEqual([
+    {
+      detail: 'Section rank -3.5',
+      kind: 'section',
+      location: 'docs/guide.md:12-30',
+      name: 'repo.docs.guide.Install',
+    },
+  ]);
 });
 
 test('indexed graph and code errors fall back with an error caveat', async () => {
@@ -1067,9 +1034,8 @@ test('search reports indexed errors and answers from the fallback', async () => 
     'index-status',
     'search-graph',
     'search-code',
-    'rg-literal',
-    'rg-literal-ignore-case',
-    'rg-files',
+    'rg-token:needle',
+    'rg-token:thread',
     'binary-gate:classify',
   ]);
   expect(envelope.reliability.caveats).toContain(
@@ -1078,7 +1044,20 @@ test('search reports indexed errors and answers from the fallback', async () => 
   expect(envelope.source).toBe('fallback');
 });
 
-test('search records truncation caveats from both indexed stages', async () => {
+test.each([
+  {
+    caveat: 'Graph results truncated by the search limit.',
+    graph: twoSymbolGraphTable,
+    source: 'graph',
+    title: 'graph stage',
+  },
+  {
+    caveat: 'Code results truncated by the search limit.',
+    graph: emptyGraphTable,
+    source: 'code',
+    title: 'code stage',
+  },
+])('search records the truncation caveat of the $title', async ({ caveat, graph, source }) => {
   const truncatedCode = codeTable.replace('has_more: false', 'has_more: true');
   const transport = fakeTransport((call) => {
     if (call.tool === 'list_projects') {
@@ -1088,7 +1067,7 @@ test('search records truncation caveats from both indexed stages', async () => {
       return backendText(readyStatus);
     }
     if (call.tool === 'search_graph') {
-      return backendText(graphTable);
+      return backendText(graph);
     }
     if (call.tool === 'search_code') {
       return backendText(truncatedCode);
@@ -1102,8 +1081,8 @@ test('search records truncation caveats from both indexed stages', async () => {
     root: '/repo',
     transport,
   });
-  expect(envelope.source).toBe('code');
-  expect(envelope.reliability.caveats).toContain('Code results truncated by the search limit.');
+  expect(envelope.source).toBe(source);
+  expect(envelope.reliability.caveats).toContain(caveat);
 });
 
 test('search keeps the connection receipt empty when every trace errors', async () => {
@@ -1162,9 +1141,8 @@ test('search falls back locally when a ready index has zero hits', async () => {
     'index-status',
     'search-graph',
     'search-code',
-    'rg-literal',
-    'rg-literal-ignore-case',
-    'rg-files',
+    'rg-token:needle',
+    'rg-token:thread',
     'binary-gate:classify',
   ]);
 });
@@ -1230,12 +1208,12 @@ test('parsers skip malformed rows instead of trusting partial tokens', () => {
   expect(parseListProjects('projects: 1  (cols: name root_path branch)\n  ""\ntotal: 0')).toEqual(
     [],
   );
+  expect(parseSearchGraph('no table in this answer')).toEqual({ hasMore: false, rows: [] });
   expect(parseSearchGraph('results: 1  (cols: qn label file lines rank)\n  a b\n')).toEqual({
     hasMore: false,
     rows: [],
   });
-  expect(parseSearchCode('directories: 1  (cols: dir hits)\n  src/\n')).toEqual({
-    directories: [],
+  expect(parseSearchCode('results: 1  (cols: qn label file lines)\n  a b\n')).toEqual({
     hasMore: false,
     rows: [],
   });
@@ -1460,7 +1438,7 @@ test('the staged fallback enforces slot budgets and spills the full output', asy
   }
   expect(spillWrites).toHaveLength(1);
   expect(spillWrites[0]?.path).toBe(stagedSpillPath('/repo', 'needle'));
-  expect(spillWrites[0]?.content).toBe(output);
+  expect(spillWrites[0]?.content).toBe(rankedOrder(output));
   expect(envelope.reliability.spillFile).toBe(stagedSpillPath('/repo', 'needle'));
 });
 
@@ -1521,7 +1499,9 @@ test('the default spill writer writes the full output through Bun.write', async 
       async () => gateReceipt(false),
     );
     expect(envelope.reliability.spillFile).toBe(stagedSpillPath('/repo', 'needle'));
-    expect(writes).toEqual([{ content: output, path: stagedSpillPath('/repo', 'needle') }]);
+    expect(writes).toEqual([
+      { content: rankedOrder(output), path: stagedSpillPath('/repo', 'needle') },
+    ]);
   } finally {
     bunGlobal.write = realWrite;
   }
@@ -1637,4 +1617,174 @@ test('the fallback answers from file names when every content slot misses', asyn
   expect(envelope.source).toBe('fallback');
   expect(envelope.results[0]).toMatchObject({ kind: 'file', location: '/repo/needle-file.ts' });
   expect(envelope.results[0].slot).toBeUndefined();
+});
+
+test('the default search output keeps eight compact results and names the omitted count', async () => {
+  const { condenseRepoSearchEnvelope } = await import('../../../utils/repo-search/index.js');
+  const results = Array.from({ length: 10 }, (_, index) => ({
+    detail: `first line ${index}\nsecond line ${'y'.repeat(300)}`,
+    kind: 'location' as const,
+    location: `/repo/file-${index}.ts:${index + 1}`,
+    name: null,
+    slot: 'needle',
+  }));
+  const connection = {
+    detail: `${'a'.repeat(160)}\n${'b'.repeat(160)}`,
+    kind: 'connection' as const,
+    location: null,
+    name: 'a <-> b',
+  };
+  const envelope = {
+    attempts: [],
+    found: true,
+    next: [],
+    ok: true,
+    query: { index: null, input: ['needle'], root: '/repo' },
+    reliability: {
+      backend: null,
+      caveats: ['kept caveat'],
+      fallbackReason: null,
+      indexedAt: null,
+      note: '',
+      refreshed: false,
+    },
+    results: [connection, ...results],
+    source: 'fallback' as const,
+    status: 'found' as const,
+    transport: 'none' as const,
+    verb: 'search' as const,
+  };
+  const condensed = condenseRepoSearchEnvelope(envelope);
+  expect(condensed.results).toHaveLength(8);
+  expect(condensed.results[0]).toEqual(connection);
+  expect(condensed.results[1]).toEqual({
+    detail: 'first line 0',
+    kind: 'location',
+    location: '/repo/file-0.ts:1',
+    name: null,
+  });
+  expect(condensed.reliability.caveats).toEqual([
+    'kept caveat',
+    '3 more results omitted; rerun with --verbose for all.',
+  ]);
+  const long = condenseRepoSearchEnvelope({
+    ...envelope,
+    results: [{ ...results[0], detail: 'z'.repeat(400) }],
+  });
+  expect(long.results[0]?.detail).toHaveLength(160);
+  expect(long.reliability.caveats).toEqual(['kept caveat']);
+  const empty = condenseRepoSearchEnvelope({
+    ...envelope,
+    results: [{ ...results[0], detail: null }],
+  });
+  expect(empty.results[0]?.detail).toBeNull();
+});
+
+test('read envelopes keep every result and every detail line in the default output', async () => {
+  const { condenseRepoSearchEnvelope } = await import('../../../utils/repo-search/index.js');
+  const fragment = Array.from({ length: 12 }, (_, index) => `${index + 1}|line`).join('\n');
+  const results = Array.from({ length: 10 }, (_, index) => ({
+    detail: fragment,
+    kind: 'text' as const,
+    location: `/repo/a.ts:${index + 1}-${index + 12}`,
+    name: '/repo/a.ts',
+  }));
+  const condensed = condenseRepoSearchEnvelope({
+    attempts: [],
+    found: true,
+    next: [],
+    ok: true,
+    query: { index: null, input: [], root: '/repo' },
+    reliability: {
+      backend: null,
+      caveats: [],
+      fallbackReason: null,
+      indexedAt: null,
+      note: '',
+      refreshed: false,
+    },
+    results,
+    source: 'file',
+    status: 'found',
+    transport: 'none',
+    verb: 'read',
+  });
+  expect(condensed.results).toEqual(results);
+  expect(condensed.reliability.caveats).toEqual([]);
+});
+
+test('a connection needs two named symbols that match the query', async () => {
+  const calls: RepoSearchBackendCall[] = [];
+  const mixed = [
+    'results: 3  (cols: qn label file lines rank)',
+    '  repo.docs.Needle Section docs/needle.md 1-5 -1.0',
+    '  repo.src.needle Function src/needle.ts 10-20 -2.0',
+    '  repo.src.other Function src/other.ts 1-2 -3.0',
+    'total: 3',
+    'has_more: false',
+    '',
+  ].join('\n');
+  const transport = fakeTransport((call) => {
+    calls.push(call);
+    if (call.tool === 'list_projects') {
+      return backendText(projectsTable);
+    }
+    if (call.tool === 'index_status') {
+      return backendText(readyStatus);
+    }
+    return call.tool === 'search_graph' ? backendText(mixed) : backendError('no trace');
+  });
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    query: 'needle thread',
+    root: '/repo',
+    transport,
+  });
+  expect(calls.some((call) => call.tool === 'trace_path')).toBeFalse();
+  expect(envelope.results.map((result) => result.kind)).toEqual(['section', 'symbol', 'symbol']);
+});
+
+test('the connection result keeps one compact line per traced direction', async () => {
+  const transport = fakeTransport((call) => {
+    if (call.tool === 'list_projects') {
+      return backendText(projectsTable);
+    }
+    if (call.tool === 'index_status') {
+      return backendText(readyStatus);
+    }
+    if (call.tool === 'search_graph') {
+      return backendText(twoSymbolGraphTable);
+    }
+    return backendText(`callers:\n  ${'z'.repeat(400)}\n`);
+  });
+  const envelope = await repoSearchDiscover({
+    allowedRoots: ['/repo'],
+    executor: executorFor(''),
+    query: 'needle thread',
+    root: '/repo',
+    transport,
+  });
+  const connection = envelope.results.find((result) => result.kind === 'connection');
+  const lines = (connection?.detail ?? '').split('\n');
+  expect(lines).toHaveLength(4);
+  for (const line of lines) {
+    expect(line.length).toBeLessThanOrEqual(160);
+  }
+  expect(lines[0]).toStartWith('repo.src.needle inbound: callers: zzz');
+  expect(envelope.results).toHaveLength(3);
+});
+
+test('a ranked line without an absolute path stays out of the budgeted results', async () => {
+  const envelope = await repoSearchDiscover(
+    {
+      allowedRoots: ['/repo'],
+      executor: executorFor('rel/path.ts:3:needle here\n/repo/abs.ts:4:needle there'),
+      query: 'needle',
+      root: '/repo',
+      transport: fakeTransport(() => backendError('no backend')),
+    },
+    async () => gateReceipt(false),
+  );
+  expect(envelope.results.map((result) => result.location)).toEqual(['/repo/abs.ts:4']);
 });

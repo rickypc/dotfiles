@@ -4,8 +4,8 @@ import type { CommandSpec } from '../contracts.js';
 import { bunExecutor, type CommandExecutor } from '../process.js';
 import { commandText, type SearchAttempt } from '../search-fallback.js';
 
-/** A backend argument value; booleans stay native because the backend rejects their string form. */
-export type BackendArgument = boolean | string;
+/** A backend argument value; booleans and numbers stay native because the MCP backend ignores or rejects their string form. */
+export type BackendArgument = boolean | number | string;
 
 interface JsonRpcMessage {
   readonly error?: { readonly message?: unknown };

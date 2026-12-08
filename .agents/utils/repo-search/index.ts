@@ -13,11 +13,11 @@ import { errorMessage } from '../cli/errors.js';
 import type { CommandExecutor } from '../process.js';
 import {
   detailMaxChars,
+  rankedRgSearch,
   resultsPerSlot,
   type SearchAttempt,
   type SearchFallbackReceipt,
   skippedRgAttempts,
-  stagedRgSearch,
 } from '../search-fallback.js';
 import {
   ensureFreshIndex,
@@ -56,12 +56,14 @@ interface ParsedIndexStatus {
 
 interface ParsedRow {
   readonly file: string;
+  readonly label: string;
   readonly lines: string;
   readonly qn: string;
+  /** The backend BM25 rank column; empty for code-search rows, which carry none. */
+  readonly rank: string;
 }
 
 interface ParsedSearchCode {
-  readonly directories: readonly { readonly dir: string; readonly hits: string }[];
   readonly hasMore: boolean;
   readonly rows: readonly ParsedRow[];
 }
@@ -154,49 +156,29 @@ export interface RepoSearchReliability {
 /** One located answer item inside the unified response contract. */
 export interface RepoSearchResult {
   readonly detail: string | null;
-  readonly kind: 'binary' | 'cluster' | 'connection' | 'file' | 'location' | 'symbol' | 'text';
+  readonly kind: 'binary' | 'connection' | 'file' | 'location' | 'section' | 'symbol' | 'text';
   readonly location: string | null;
   readonly name: string | null;
   /** The staged-fallback slot keyword that produced this result (token slots only). */
   readonly slot?: string | null;
 }
 
-/** The repo-search graph fields whose values identify a returned node or source path. */
-export const repoSearchGraphIdentityFields = [
-  'name',
-  'qualified_name',
-  'file_path',
-  'path',
-] as const;
-
 const attemptDetailCap = 20_000;
+const compactDetailChars = 160;
+const connectionLineChars = 160;
 const fileFragmentCapLines = 200;
-const searchLimit = 20;
+/** The result count of one default answer, and the backend limit of the search calls. */
+export const searchLimit = 8;
 
 export const backendCall = (
   tool: string,
   args: Readonly<Record<string, boolean | number | string>>,
   timeoutMs?: number,
 ): RepoSearchBackendCall => ({
-  args: Object.fromEntries(
-    Object.entries(args).map(([key, value]) => [
-      key,
-      typeof value === 'boolean' ? value : String(value),
-    ]),
-  ),
+  args,
   ...(timeoutMs ? { timeoutMs } : {}),
   tool,
 });
-
-const backendResultText = (result: RepoSearchBackendResult): string => {
-  if (typeof result.structuredContent === 'string') {
-    return result.structuredContent;
-  }
-  if (result.structuredContent !== undefined) {
-    return JSON.stringify(result.structuredContent) ?? '';
-  }
-  return result.text;
-};
 
 /** Candidate file paths for the binary content gate, from literal and filename output. */
 const binaryGateCandidates = (output: string): readonly string[] => {
@@ -278,14 +260,6 @@ export const callAttempt = async (
   }
 };
 
-const clusterResults = (code: ParsedSearchCode): readonly RepoSearchResult[] =>
-  code.directories.slice(0, 5).map((directory) => ({
-    detail: `${directory.hits} matches`,
-    kind: 'cluster',
-    location: directory.dir,
-    name: directory.dir,
-  }));
-
 const compactExitDetail = (detail: string): string => {
   const exitMatch = /^\s*Exit code (\d+)\.\s*$/u.exec(detail);
   if (exitMatch) {
@@ -294,26 +268,55 @@ const compactExitDetail = (detail: string): string => {
   return detail.replace(/\s+/gu, ' ').trim().slice(0, 120);
 };
 
+/** One result in default form: no slot tag, and a single detail line except for connections. */
+const compactResult = (result: RepoSearchResult): RepoSearchResult => {
+  const { slot: _slot, ...rest } = result;
+  return {
+    ...rest,
+    detail:
+      result.detail === null || result.kind === 'connection'
+        ? result.detail
+        : (result.detail.split('\n')[0] ?? '').trim().slice(0, compactDetailChars),
+  };
+};
+
 /**
- * Condenses the envelope attempts to strategy codes with compact status strings for the
- * default output; the strategy-to-command lookup lives in the repo-search SKILL.md, and
- * `--verbose` restores the full command strings and details.
+ * Condenses a search envelope for the default output: attempts become strategy codes with
+ * compact status strings, and the results become at most eight compact entries with a caveat
+ * naming the omitted count. The strategy-to-command lookup lives in the repo-search SKILL.md,
+ * and `--verbose` restores the full envelope. Read and inspect envelopes keep their results.
  */
 export const condenseRepoSearchEnvelope = (
   envelope: RepoSearchEnvelope,
-): RepoSearchCondensedEnvelope => ({
-  ...envelope,
-  attempts: envelope.attempts.map((attempt): CondensedSearchAttempt => {
-    if (attempt.status === 'found') {
-      return { status: 'found', strategy: attempt.strategy };
-    }
-    const compact = compactExitDetail(attempt.detail);
-    return {
-      status: compact ? `${attempt.status} (${compact})` : attempt.status,
-      strategy: attempt.strategy,
-    };
-  }),
-});
+): RepoSearchCondensedEnvelope => {
+  const searching = envelope.verb === 'search';
+  const kept = searching ? envelope.results.slice(0, searchLimit) : envelope.results;
+  const omitted = envelope.results.length - kept.length;
+  return {
+    ...envelope,
+    attempts: envelope.attempts.map((attempt): CondensedSearchAttempt => {
+      if (attempt.status === 'found') {
+        return { status: 'found', strategy: attempt.strategy };
+      }
+      const compact = compactExitDetail(attempt.detail);
+      return {
+        status: compact ? `${attempt.status} (${compact})` : attempt.status,
+        strategy: attempt.strategy,
+      };
+    }),
+    reliability:
+      omitted > 0
+        ? {
+            ...envelope.reliability,
+            caveats: [
+              ...envelope.reliability.caveats,
+              `${omitted} more results omitted; rerun with --verbose for all.`,
+            ],
+          }
+        : envelope.reliability,
+    results: searching ? kept.map(compactResult) : kept,
+  };
+};
 
 const connectStage = async (
   transport: RepoSearchTransport,
@@ -324,8 +327,22 @@ const connectStage = async (
   readonly attempts: readonly SearchAttempt[];
   readonly results: readonly RepoSearchResult[];
 }> => {
-  const tokens = query.split(/\s+/u).filter((token) => token.length >= 2);
-  const qualifiedNames = [...new Set(rows.map((row) => row.qn))].slice(0, 2);
+  const tokens = query
+    .toLowerCase()
+    .split(/\s+/u)
+    .filter((token) => token.length >= 3);
+  const named = (qualifiedName: string): boolean =>
+    tokens.some((token) =>
+      qualifiedName
+        .slice(qualifiedName.lastIndexOf('.') + 1)
+        .toLowerCase()
+        .includes(token),
+    );
+  const qualifiedNames = [
+    ...new Set(rows.filter((row) => row.label !== 'Section').map((row) => row.qn)),
+  ]
+    .filter(named)
+    .slice(0, 2);
   if (tokens.length < 2 || qualifiedNames.length < 2) {
     return { attempts: [], results: [] };
   }
@@ -345,8 +362,9 @@ const connectStage = async (
         `connect:${direction}`,
       );
       attempts.push(traced.attempt);
-      if (!traced.result.isError && traced.result.text.trim()) {
-        details.push(`${qualifiedName} ${direction}:\n${traced.result.text.trim()}`);
+      const line = traced.result.text.replace(/\s+/gu, ' ').trim();
+      if (!traced.result.isError && line) {
+        details.push(`${qualifiedName} ${direction}: ${line}`.slice(0, connectionLineChars));
       }
     }
   }
@@ -357,7 +375,7 @@ const connectStage = async (
     attempts,
     results: [
       {
-        detail: capDetail(details.join('\n\n')),
+        detail: details.join('\n'),
         kind: 'connection',
         location: null,
         name: qualifiedNames.join(' <-> '),
@@ -391,15 +409,6 @@ const freshnessDependencies = (executor: CommandExecutor): FreshnessDependencies
     }
   },
 });
-
-const graphIdentityMatch = (row: ParsedRow, query: string): boolean => {
-  const normalized = query.trim().toLowerCase();
-  const tokens = normalized.split(/\s+/u).filter((token) => token.length >= 2);
-  return [row.qn, row.file].some((field) => {
-    const value = field.toLowerCase();
-    return value.includes(normalized) || tokens.some((token) => value.includes(token));
-  });
-};
 
 const literalLineResults = (output: string): readonly RepoSearchResult[] =>
   output
@@ -450,9 +459,15 @@ const budgetedFallbackResults = (
   };
 };
 
-const parsedRow = (tokens: readonly string[]): ParsedRow | undefined =>
+const parsedRow = (tokens: readonly string[], ranked: boolean): ParsedRow | undefined =>
   tokens.length >= 4
-    ? { file: tokens[2] ?? '', lines: tokens[3] ?? '', qn: tokens[0] ?? '' }
+    ? {
+        file: tokens[2] ?? '',
+        label: tokens[1] ?? '',
+        lines: tokens[3] ?? '',
+        qn: tokens[0] ?? '',
+        rank: ranked ? (tokens[4] ?? '') : '',
+      }
     : undefined;
 
 /** Parses the backend `index_status` key-value report. */
@@ -550,58 +565,7 @@ export const repoSearchProjectForRoot = (
   return best.name;
 };
 
-const searchCodePayloadHasMatches = (payload: unknown): boolean | undefined => {
-  if (Array.isArray(payload)) {
-    return payload.length > 0;
-  }
-  if (!payload || typeof payload !== 'object') {
-    return undefined;
-  }
-  const record = payload as Record<string, unknown>;
-  const results = [record.results, record.rows, record.matches].find(Array.isArray);
-  if (Array.isArray(results)) {
-    return results.length > 0;
-  }
-  const resultCount = [
-    record.total_results,
-    record.total_matches,
-    record.results_returned,
-    record.raw_match_count,
-  ].find((value) => typeof value === 'number');
-  if (typeof resultCount === 'number') {
-    return resultCount > 0;
-  }
-  return searchCodePayloadHasMatches(record.data) ?? searchCodePayloadHasMatches(record.result);
-};
-
-const hasFullSearchCodeMatches = (result: RepoSearchBackendResult, detail: string): boolean => {
-  const structured = searchCodePayloadHasMatches(result.structuredContent);
-  if (structured !== undefined) {
-    return structured;
-  }
-  try {
-    const parsed = searchCodePayloadHasMatches(JSON.parse(detail));
-    if (parsed !== undefined) {
-      return parsed;
-    }
-  } catch {
-    // Full mode can return a readable text envelope rather than JSON text.
-  }
-  const rows = /(?:^|\n)rows:\s*(\d+)\b/u.exec(detail);
-  if (rows) {
-    return Number(rows[1]) > 0;
-  }
-  const totalResults = /(?:^|\n)total_results:\s*(\d+)\b/u.exec(detail);
-  if (totalResults) {
-    return Number(totalResults[1]) > 0;
-  }
-  return detail.length > 0;
-};
-
-const sectionRows = (
-  text: string,
-  section: 'directories' | 'projects' | 'results',
-): readonly string[] => {
+const sectionRows = (text: string, section: 'projects' | 'results'): readonly string[] => {
   const lines = text.split('\n');
   const start = lines.findIndex((line) => line.trim().startsWith(`${section}: `));
   if (start < 0) {
@@ -655,7 +619,7 @@ const localFallback = async (
   readonly results: readonly RepoSearchResult[];
   readonly spillFile: string | null;
 }> => {
-  const fallback = await stagedRgSearch(executor, root, query, { raw: options.raw === true });
+  const fallback = await rankedRgSearch(executor, root, query, { raw: options.raw === true });
   const { results, truncated } = budgetedFallbackResults(fallback);
   let spillFile: string | null = null;
   const caveats: string[] = [];
@@ -688,8 +652,8 @@ const localFallback = async (
 };
 
 const symbolResult = (row: ParsedRow): RepoSearchResult => ({
-  detail: row.qn,
-  kind: 'symbol',
+  detail: row.rank ? `${row.label} rank ${row.rank}` : row.label,
+  kind: row.label === 'Section' ? 'section' : 'symbol',
   location: `${row.file}:${row.lines}`,
   name: row.qn,
 });
@@ -800,18 +764,13 @@ const loadIndexState = async (
   };
 };
 
-/** Parses the backend `search_code` result table and its directory cluster. */
+/** Parses the backend `search_code` result table. */
 export const parseSearchCode = (text: string): ParsedSearchCode => ({
-  directories: sectionRows(text, 'directories')
-    .map(tokenizeBackendRow)
-    .flatMap((tokens) =>
-      tokens.length >= 2 ? [{ dir: tokens[0] ?? '', hits: tokens[1] ?? '' }] : [],
-    ),
   hasMore: /^has_more:\s*true$/mu.test(text),
   rows: sectionRows(text, 'results')
     .map(tokenizeBackendRow)
     .flatMap((tokens) => {
-      const row = parsedRow(tokens);
+      const row = parsedRow(tokens, false);
       return row ? [row] : [];
     }),
 });
@@ -822,7 +781,7 @@ export const parseSearchGraph = (text: string): ParsedSearchGraph => ({
   rows: sectionRows(text, 'results')
     .map(tokenizeBackendRow)
     .flatMap((tokens) => {
-      const row = parsedRow(tokens);
+      const row = parsedRow(tokens, true);
       return row ? [row] : [];
     }),
 });
@@ -916,71 +875,51 @@ export const repoSearchDiscover = async (
     caveats.push('No backend transport answered; answered from the local staged fallback.');
   }
   if (indexUsable && request.transport && index) {
-    if (!/\s/u.test(query)) {
+    const graph = await callAttempt(
+      request.transport,
+      backendCall('search_graph', { limit: searchLimit, project: index, query }),
+      'search-graph',
+    );
+    attempts.push(graph.attempt);
+    const graphParsed =
+      graph.attempt.status === 'error' ? undefined : parseSearchGraph(graph.result.text);
+    if (graphParsed && graphParsed.rows.length > 0) {
+      source = 'graph';
+      if (graphParsed.hasMore) {
+        caveats.push('Graph results truncated by the search limit.');
+      }
+      caveats.push('The indexed snapshot may differ from the working tree.');
+      attempts.push(skippedAttempt('search-code', 'Skipped because search-graph found a match.'));
+      const connected = await connectStage(request.transport, index, query, graphParsed.rows);
+      attempts.push(...connected.attempts);
+      results = [
+        ...graphParsed.rows.slice(0, searchLimit - connected.results.length).map(symbolResult),
+        ...connected.results,
+      ];
+    } else {
       const code = await callAttempt(
         request.transport,
-        backendCall('search_code', { mode: 'full', pattern: query, project: index }),
+        backendCall('search_code', {
+          limit: searchLimit,
+          mode: 'compact',
+          pattern: query,
+          project: index,
+        }),
         'search-code',
       );
       attempts.push(code.attempt);
-      const detail = code.attempt.status === 'error' ? '' : backendResultText(code.result).trim();
-      if (hasFullSearchCodeMatches(code.result, detail)) {
-        source = 'code';
-        results = [{ detail: capDetail(detail), kind: 'text', location: null, name: query }];
-        caveats.push('The indexed snapshot may differ from the working tree.');
-      } else if (code.attempt.status === 'error') {
+      const codeParsed =
+        code.attempt.status === 'error' ? undefined : parseSearchCode(code.result.text);
+      if (graph.attempt.status === 'error' && code.attempt.status === 'error') {
         caveats.push('Indexed discovery errored; answered from the local staged fallback.');
       }
-    } else {
-      const graph = await callAttempt(
-        request.transport,
-        backendCall('search_graph', { limit: searchLimit, project: index, query }),
-        'search-graph',
-      );
-      attempts.push(graph.attempt);
-      const graphRows =
-        graph.attempt.status === 'error'
-          ? []
-          : parseSearchGraph(graph.result.text).rows.filter((row) =>
-              graphIdentityMatch(row, query),
-            );
-      if (graphRows.length > 0) {
-        source = 'graph';
-        results = graphRows.map(symbolResult);
-        if (parseSearchGraph(graph.result.text).hasMore) {
-          caveats.push('Graph results truncated by the search limit.');
+      if (codeParsed && codeParsed.rows.length > 0) {
+        source = 'code';
+        results = codeParsed.rows.map(symbolResult);
+        if (codeParsed.hasMore) {
+          caveats.push('Code results truncated by the search limit.');
         }
         caveats.push('The indexed snapshot may differ from the working tree.');
-        attempts.push(skippedAttempt('search-code', 'Skipped because search-graph found a match.'));
-        const connected = await connectStage(request.transport, index, query, graphRows);
-        attempts.push(...connected.attempts);
-        results.push(...connected.results);
-      } else {
-        const code = await callAttempt(
-          request.transport,
-          backendCall('search_code', {
-            limit: searchLimit,
-            mode: 'compact',
-            pattern: query,
-            project: index,
-          }),
-          'search-code',
-        );
-        attempts.push(code.attempt);
-        const codeParsed =
-          code.attempt.status === 'error' ? undefined : parseSearchCode(code.result.text);
-        if (graph.attempt.status === 'error' && code.attempt.status === 'error') {
-          caveats.push('Indexed discovery errored; answered from the local staged fallback.');
-        }
-        if (codeParsed && codeParsed.rows.length > 0) {
-          source = 'code';
-          results = codeParsed.rows.map(symbolResult);
-          results.push(...clusterResults(codeParsed));
-          if (codeParsed.hasMore) {
-            caveats.push('Code results truncated by the search limit.');
-          }
-          caveats.push('The indexed snapshot may differ from the working tree.');
-        }
       }
     }
   }

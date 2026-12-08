@@ -14,11 +14,13 @@ capabilities:
     "Script-owned transport probe (MCP stdio primary via the SDK, CLI second; REPO_SEARCH_TRANSPORT_FORCE overrides)",
     One unified JSON response contract on every route,
     Deterministic three-verb caller grammar,
-    Condensed envelope attempts (strategy codes; --verbose restores full command strings),
+    Compact default output (top 8 results,
+    one-line details,
+    strategy-code attempts; --verbose restores the full envelope),
     Backend-store redaction (<backend-store>),
     Content-based binary gate plus eighteen-row binary router,
-    Tokenized staged fallback with excludes,
-    per-slot budgets,
+    Ranked identifier-aware staged fallback with excludes,
+    an 8-file budget,
     and a spill file,
   ]
 ---
@@ -113,26 +115,31 @@ in [usage-patterns.md](references/usage-patterns.md).
   path or symbol result as a candidate from the index snapshot, not proof of current working-tree
   contents. When an answer depends on current file contents, verify the relevant range with a
   bounded working-tree read and report any index-freshness caveat.
-- **Query pipeline:** One-token queries make one `search_code` call with `mode: "full"`. The request
-  is `search_code --mode full --pattern <pattern> --project <project>` (generic form:
+- **Query pipeline:** Every ready-index search makes one `search_graph` call with the query and
+  `limit` 8, and the backend ranks the rows by BM25. The request is
+  `search_code --mode full --pattern <pattern> --project <project>` (generic form:
   `search_code --mode full --pattern <query> --project <project>`), with the default 10-line
-  excerpt. The full-mode payload differs from compact rows; preserve it in `results[].detail` and
-  extract returned file, line range, and snippet there, even when `results[].location` is null.
-  Report the snippet with any stale-index caveat. Use `read` only for more lines or current
-  working-tree context. Multi-token queries run graph search first and accept identity fields only
-  (`name`, `qualified_name`, `file_path`, `path`). If none remain, compact code search runs and
-  merges its results with the directory cluster. Trace connections when two symbols are named. Use
-  staged fallback only when indexed discovery finds nothing. It runs whole- query literal slots
-  (case-sensitive, then insensitive), stopping at the first exact match; then unique lowercase
-  tokens of three or more characters, sub-3-character tokens only when earlier slots return zero
-  results, then file names. Tag each answered slot in `results[].slot` and receipts as
-  `rg-token:<keyword>`; never repeat a listed attempt.
+  excerpt. Keep the backend rank order with no identity-field filter, and map each row to a `symbol`
+  result, or to a `section` result when the row label is `Section`, with `path:line` in
+  `results[].location` and the rank in `results[].detail`. Report the snippet with any stale-index
+  caveat. Use `read` only for more lines or current working-tree context. Only when the graph
+  answers nothing, run one compact `search_code` call with `limit` 8. Trace connections only when
+  the query names two symbols whose names both match a returned row. Trace connections when two
+  symbols are named. Use staged fallback only when indexed discovery finds nothing. It is ranked and
+  identifier-aware: split the query on camelCase, snake_case, and kebab-case into unique lowercase
+  tokens of three or more characters, run one case-insensitive `rg` per token, score each file as
+  the sum of 1 over the number of files that match each token plus 2 for each token in its file
+  name, and return the top 8 files with the best line of each; when no token matches content, answer
+  from file names. Record each token call as the receipt `rg-token:<token>`; never repeat a listed
+  attempt.
 - **Fallback sweep scope and budgets:** The default staged sweep keeps `--hidden`, respects ignore
   files, and excludes `coverage/`, `dist/`, and `build/` alongside `.git/` and `node_modules/`; the
   `--raw` search flag restores the unfiltered ignore-transparent sweep when a truly unfiltered
-  search is required. Slot results are budgeted to at most 8 results per slot with 200-character
-  details; when budgets cut output, the full output spills to one operating-system temporary file
-  carried in `reliability.spillFile`.
+  search is required. Fallback results are budgeted to at most 8 files with 200-character details;
+  when budgets cut output, the full output spills to one operating-system temporary file carried in
+  `reliability.spillFile`. The default output keeps at most 8 results, cuts each detail to one line
+  of 160 characters, and names the omitted count in `reliability.caveats`; `--verbose` returns the
+  full envelope.
 - **Binary rules:** The content gate classifies every located candidate by bytes. It is never
   extension-only. A NUL byte, or invalid UTF-8 plus magic bytes, identifies a binary candidate. Use
   `file` mime as corroboration. Apply this rule: classify always, decode as needed. The
@@ -189,26 +196,26 @@ request -> enumerate approved root(s) when a bounded set is named
   as `not-found (EXIT:1)`; the table below is the 1:1 lookup from each strategy code to the command
   it represents, and the `--verbose` flag restores the full command strings and details.
 
-  | Strategy code            | Command it represents                                                                                      | When it appears                        | Additional information                                   |
-  | ------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------- |
-  | `transport-probe`        | `list_projects` over MCP stdio (SDK first, built-in second) or CLI                                         | first attempt of every run             | the probe itself is the availability receipt             |
-  | `resolve-index`          | `list_projects` plus explicit indexed-root resolution                                                      | indexed routes                         | a miss yields the staged fallback, never a guessed index |
-  | `index-status`           | `index_status <project>`                                                                                   | indexed routes                         | readiness gates graph, code, and symbol work             |
-  | `search-graph`           | `search_graph <project> <query>`                                                                           | graph stage                            | identity-field matches only                              |
-  | `search-code`            | `search_code <project> <query>`                                                                            | code search stage                      | compact rows merge the directory cluster                 |
-  | `connect:<direction>`    | `trace_path <symbol> --direction <inbound\|outbound>`                                                      | two-symbol queries                     | depth one, both directions                               |
-  | `index-repository`       | `index_repository <root> --mode full`                                                                      | deliberate reads without a ready index | search never indexes                                     |
-  | `rg-literal`             | `rg --fixed-strings <query> <root>`                                                                        | staged fallback, whole-query slot      | stops at the first exact literal match                   |
-  | `rg-literal-ignore-case` | `rg --fixed-strings --ignore-case <query> <root>`                                                          | staged fallback, whole-query slot      | runs only after the case-sensitive slot misses           |
-  | `rg-token:<token>`       | `rg --fixed-strings --ignore-case <token> <root>`                                                          | staged fallback, per-token slots       | `results[].slot` carries the keyword                     |
-  | `rg-files`               | `rg --files <root>`                                                                                        | staged fallback, last                  | file-name matches only                                   |
-  | `read:file`              | direct bounded text read                                                                                   | `read` on an absolute file             | `:start` / `:start-end` ranges honored                   |
-  | `read:symbol`            | `get_code_snippet <qualified-name>`                                                                        | `read` on a dotted qualified name      | requires a ready matching index                          |
-  | `inspect:<operation>`    | `get_architecture`, `get_graph_schema`, `search_graph`, `search_code`, `get_code_snippet`, or `trace_path` | `inspect` verb                         | one receipt per declared operation                       |
-  | `binary-gate:classify`   | content-based byte classification                                                                          | located binary candidates              | never extension-only                                     |
-  | `binary-tool-check`      | `command -v <executable>`                                                                                  | a routed tool is missing               | check-then-install, once                                 |
-  | `binary-tool-install`    | the row's install command                                                                                  | after a failed tool check              | owned by the binary router                               |
-  | `binary-route:<route>`   | the matched router row's extraction commands                                                               | routed binary targets                  | see the binary router reference                          |
+  | Strategy code            | Command it represents                                                                                      | When it appears                                  | Additional information                                                           |
+  | ------------------------ | ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------- |
+  | `transport-probe`        | `list_projects` over MCP stdio (SDK first, built-in second) or CLI                                         | first attempt of every run                       | the probe itself is the availability receipt                                     |
+  | `resolve-index`          | `list_projects` plus explicit indexed-root resolution                                                      | indexed routes                                   | a miss yields the staged fallback, never a guessed index                         |
+  | `index-status`           | `index_status <project>`                                                                                   | indexed routes                                   | readiness gates graph, code, and symbol work                                     |
+  | `search-graph`           | `search_graph <project> --query <query> --limit 8`                                                         | graph stage, every ready-index search            | BM25 rank order with no identity filter; `Section` rows become `section` results |
+  | `search-code`            | `search_code <project> <query> --limit 8`                                                                  | code search stage                                | runs only when the graph answered nothing; compact rows                          |
+  | `connect:<direction>`    | `trace_path <symbol> --direction <inbound\|outbound>`                                                      | two-symbol queries                               | depth one, both directions                                                       |
+  | `index-repository`       | `index_repository <root> --mode full`                                                                      | `read` without a ready index                     | `search` refreshes through its own capped index job                              |
+  | `rg-literal`             | `rg --fixed-strings <query> <root>`                                                                        | listed as skipped when an indexed search answers | never runs in the ranked fallback                                                |
+  | `rg-literal-ignore-case` | `rg --fixed-strings --ignore-case <query> <root>`                                                          | listed as skipped when an indexed search answers | never runs in the ranked fallback                                                |
+  | `rg-token:<token>`       | `rg --fixed-strings --ignore-case --max-count 1 <token> <root>`                                            | ranked staged fallback, one per identifier token | files are ranked by token rarity and file-name match                             |
+  | `rg-files`               | `rg --files <root>`                                                                                        | staged fallback, last                            | file-name matches only                                                           |
+  | `read:file`              | direct bounded text read                                                                                   | `read` on an absolute file                       | `:start` / `:start-end` ranges honored                                           |
+  | `read:symbol`            | `get_code_snippet <qualified-name>`                                                                        | `read` on a dotted qualified name                | requires a ready matching index                                                  |
+  | `inspect:<operation>`    | `get_architecture`, `get_graph_schema`, `search_graph`, `search_code`, `get_code_snippet`, or `trace_path` | `inspect` verb                                   | one receipt per declared operation                                               |
+  | `binary-gate:classify`   | content-based byte classification                                                                          | located binary candidates                        | never extension-only                                                             |
+  | `binary-tool-check`      | `command -v <executable>`                                                                                  | a routed tool is missing                         | check-then-install, once                                                         |
+  | `binary-tool-install`    | the row's install command                                                                                  | after a failed tool check                        | owned by the binary router                                                       |
+  | `binary-route:<route>`   | the matched router row's extraction commands                                                               | routed binary targets                            | see the binary router reference                                                  |
 - **Success:** Answer with these four fields:
 
   ```text

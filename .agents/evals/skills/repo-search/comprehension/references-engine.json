@@ -17,14 +17,14 @@
       "split": "train"
     },
     {
-      "evidence": "Graph rows count only when the query appears in the identity fields (`qn` or `file`).",
+      "evidence": "Graph rows keep the backend BM25 order and are never filtered by their identity fields (`qn` or `file`).",
       "expected": "C",
       "id": "train-03",
-      "query": "A graph row matches the query only in its label or detail text, not in its qn or file. Does it count?\nA) Yes, any graph row counts\nB) Yes, if the label matches\nC) No. Graph rows count only when the query appears in qn or file\nD) Only when the index is older than a day",
+      "query": "A graph row matches the query only in its label or detail text, not in its qn or file. Does the wrapper keep it?\nA) No, only identity-field matches count.\nB) Only when the index is older than a day.\nC) Yes. Graph rows keep the backend BM25 order and are never filtered by their identity fields.\nD) Only when the label matches.",
       "split": "train"
     },
     {
-      "evidence": "Only when indexed discovery found nothing, run the staged local search",
+      "evidence": "Only when indexed discovery found nothing, run the ranked staged local search",
       "expected": "D",
       "id": "train-04",
       "query": "Indexed discovery found a good match. Does the staged local search also run?\nA) Yes, always, to double check\nB) Yes, but only for file names\nC) Yes, whenever there are two or more tokens\nD) No. It runs only when indexed discovery found nothing",
@@ -187,6 +187,27 @@
       "query": "A sandbox-policy patch grants the backend's canonical cache directory to the session as an additional writable root. When does the grant take effect?\nA) Immediately, including for already-running sessions.\nB) After the backend daemon is restarted.\nC) It is deployment configuration for the composition's sessions and needs a fresh boot before it takes effect.\nD) After the wrapper's next transport probe completes.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
+    },
+    {
+      "evidence": "the graph rank column is the BM25 rank",
+      "expected": "D",
+      "id": "train-16",
+      "query": "Which backend rows carry a rank column that the wrapper parses?\nA) `search_code` compact rows.\nB) Every row of both tools.\nC) No row carries a rank.\nD) Only `search_graph` BM25 rows; `search_code` compact rows use different columns.",
+      "split": "train"
+    },
+    {
+      "evidence": "A stale index is refreshed, and a missing index is created, by one capped asynchronous index job before the search runs.",
+      "expected": "C",
+      "id": "train-17",
+      "query": "A search finds a stale or missing index. What does the engine do?\nA) It never indexes and answers through the fallback.\nB) It asks the caller to run an index job.\nC) It refreshes or creates the index with one capped asynchronous index job before the search runs.\nD) It indexes inside every search call without a cap.",
+      "split": "train"
+    },
+    {
+      "evidence": "run one compact `search_code` call with `limit` 8 only when the graph found nothing",
+      "expected": "C",
+      "id": "train-18",
+      "query": "How does the engine combine the graph and code stages?\nA) It always runs both and merges the rows.\nB) It runs `search_code` first and the graph second.\nC) It runs one `search_graph` call and runs one compact `search_code` call only when the graph returned nothing.\nD) It runs the graph stage only for one-token queries.",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

@@ -504,3 +504,22 @@ test('the SDK transport receives the canonical cache root as its spawn cwd', asy
   expect(options.cwd).toBe(`${realOs.homedir()}/.cache/codebase-memory-mcp`);
   await client.close();
 });
+
+test('renders a numeric backend argument as flag text in the CLI transport command', () => {
+  const command = repoSearchCliCommand({
+    args: { limit: 8, project: 'repo', query: 'needle' },
+    tool: 'search_graph',
+  });
+  expect(command.args).toEqual([
+    'cli',
+    '--quiet',
+    '--json',
+    'search_graph',
+    '--limit',
+    '8',
+    '--project',
+    'repo',
+    '--query',
+    'needle',
+  ]);
+});

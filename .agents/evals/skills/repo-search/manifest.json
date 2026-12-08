@@ -57,16 +57,16 @@
     "activationQueries": "evals/skills/repo-search/trigger-queries.json",
     "atoms": [
       "evals/skills/repo-search/atoms/SKILL.md",
+      "evals/skills/repo-search/atoms/references-engine.md",
       "evals/skills/repo-search/atoms/evals-rubric.md",
       "evals/skills/repo-search/atoms/references-binary-router.md",
       "evals/skills/repo-search/atoms/references-command-catalog.md",
-      "evals/skills/repo-search/atoms/references-engine.md",
       "evals/skills/repo-search/atoms/references-usage-patterns.md"
     ],
     "cases": "evals/skills/repo-search/cases.jsonl",
     "comprehension": [
       {
-        "queryCount": 57,
+        "queryCount": 66,
         "queryIds": [
           "train-28",
           "train-29",
@@ -124,19 +124,63 @@
           "pool-repo-search-04",
           "pool-repo-search-05",
           "pool-repo-search-06",
-          "pool-repo-search-07"
+          "pool-repo-search-07",
+          "train-35",
+          "train-43",
+          "train-36",
+          "train-37",
+          "train-38",
+          "train-41",
+          "train-40",
+          "train-42",
+          "train-39"
         ],
         "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
         "sourcePath": "skills/repo-search/SKILL.md"
       },
       {
-        "queryCount": 2,
-        "queryIds": ["train-01", "train-02"],
+        "queryCount": 28,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "validation-04",
+          "validation-06",
+          "validation-05",
+          "train-13",
+          "train-14",
+          "validation-07",
+          "train-15",
+          "validation-08",
+          "holdout-references-engine-01",
+          "holdout-references-engine-02",
+          "train-16",
+          "train-17",
+          "train-18"
+        ],
+        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
+        "sourcePath": "skills/repo-search/references/engine.md"
+      },
+      {
+        "queryCount": 5,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05"],
         "setPath": "evals/skills/repo-search/comprehension/references-command-catalog.json",
         "sourcePath": "skills/repo-search/references/command-catalog.md"
       },
       {
-        "queryCount": 14,
+        "queryCount": 15,
         "queryIds": [
           "train-01",
           "train-02",
@@ -151,7 +195,8 @@
           "train-08",
           "train-09",
           "validation-04",
-          "validation-05"
+          "validation-05",
+          "train-10"
         ],
         "setPath": "evals/skills/repo-search/comprehension/evals-rubric.json",
         "sourcePath": "evals/skills/repo-search/rubric.md"
@@ -190,55 +235,29 @@
         "sourcePath": "skills/repo-search/references/binary-router.md"
       },
       {
-        "queryCount": 25,
+        "queryCount": 21,
         "queryIds": [
           "train-01",
           "train-02",
           "train-03",
           "train-04",
           "train-05",
-          "train-06",
           "validation-01",
           "validation-02",
           "validation-03",
+          "train-06",
           "train-07",
           "train-08",
           "train-09",
+          "validation-04",
+          "validation-05",
           "train-10",
           "train-11",
           "train-12",
-          "validation-04",
-          "validation-06",
-          "validation-05",
           "train-13",
           "train-14",
-          "validation-07",
           "train-15",
-          "validation-08",
-          "holdout-references-engine-01",
-          "holdout-references-engine-02"
-        ],
-        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
-        "sourcePath": "skills/repo-search/references/engine.md"
-      },
-      {
-        "queryCount": 15,
-        "queryIds": [
-          "train-01",
-          "train-02",
-          "train-03",
-          "train-04",
-          "train-05",
-          "validation-01",
-          "validation-02",
-          "validation-03",
-          "train-06",
-          "train-07",
-          "train-08",
-          "train-09",
-          "validation-04",
-          "validation-05",
-          "train-10"
+          "train-16"
         ],
         "setPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
         "sourcePath": "skills/repo-search/references/usage-patterns.md"
@@ -250,6 +269,11 @@
         "path": "evals/skills/repo-search/receipts/SKILL.json",
         "setPath": "evals/skills/repo-search/comprehension/SKILL.json",
         "sourcePath": "skills/repo-search/SKILL.md"
+      },
+      {
+        "path": "evals/skills/repo-search/receipts/references--engine.json",
+        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
+        "sourcePath": "skills/repo-search/references/engine.md"
       },
       {
         "path": "evals/skills/repo-search/receipts/references--command-catalog.json",
@@ -267,11 +291,6 @@
         "sourcePath": "skills/repo-search/references/binary-router.md"
       },
       {
-        "path": "evals/skills/repo-search/receipts/references--engine.json",
-        "setPath": "evals/skills/repo-search/comprehension/references-engine.json",
-        "sourcePath": "skills/repo-search/references/engine.md"
-      },
-      {
         "path": "evals/skills/repo-search/receipts/references--usage-patterns.json",
         "setPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
         "sourcePath": "skills/repo-search/references/usage-patterns.md"
@@ -284,8 +303,8 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b",
-    "casesSha256": "dbbb3ed0f47465b2e0be4bda423b96bba994a19e251866a10091e1bc17c804c1",
-    "sourceRubricSha256": "768bbaa6fa2a54c122aef8952a79c8ca04ec4536294407d814b8197f649dd7d1"
+    "casesSha256": "f95143873980c738d9cc95d890f0f2b6a775173e87b586e77d094e4c02eed72e",
+    "sourceRubricSha256": "5c5723053e8a596561db987e3f7e4d75503e11a26204f951b1ac43c192e62047"
   },
   "inventory": {
     "activationQueries": 62,
@@ -302,15 +321,19 @@
   "sourceRubric": "evals/skills/repo-search/rubric.md",
   "sources": [
     {
-      "sha256": "81ec644c1d4c6d376070f3b07d9fa59b87af01ff3b739e69de35d28755ffdaa9",
+      "sha256": "21520279b2069a08d442474fa0ece0ba56569764cf5d087a4be40a84047bd9f1",
       "sourcePath": "skills/repo-search/SKILL.md"
     },
     {
-      "sha256": "067202d3514a9d64bcb0ae3a68c2b165a8fc7dc5ee13237120c9f25479f2923c",
+      "sha256": "e77b8abec15d5ee52d0cb95e9fa07ff007e0c2fa3111cdaf5c7eaf40964544b2",
+      "sourcePath": "skills/repo-search/references/engine.md"
+    },
+    {
+      "sha256": "6759a742c1bd53f33e0ba79e2ba2c5a5f0469730ec133ee40522b6a3fdb638d6",
       "sourcePath": "skills/repo-search/references/command-catalog.md"
     },
     {
-      "sha256": "768bbaa6fa2a54c122aef8952a79c8ca04ec4536294407d814b8197f649dd7d1",
+      "sha256": "5c5723053e8a596561db987e3f7e4d75503e11a26204f951b1ac43c192e62047",
       "sourcePath": "evals/skills/repo-search/rubric.md"
     },
     {
@@ -318,11 +341,7 @@
       "sourcePath": "skills/repo-search/references/binary-router.md"
     },
     {
-      "sha256": "4411b1ce919ac8b4a8d35cf7675825bf5905f3f6ac1c0b7e6fb2be1aba1d21ef",
-      "sourcePath": "skills/repo-search/references/engine.md"
-    },
-    {
-      "sha256": "8eff8f62e58505bf4b8a39346b8f01b8b20facd0d9094088ce9f3e3fd4ae169f",
+      "sha256": "f486eef260ee930be9dd97e540114fca8f83c9b16f62f496068c21a3fc8addbf",
       "sourcePath": "skills/repo-search/references/usage-patterns.md"
     }
   ]

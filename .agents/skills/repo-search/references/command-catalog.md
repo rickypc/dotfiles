@@ -13,16 +13,19 @@ bun <agents-root>/scripts/repo-search.ts read "<approved-root>" "<file-or-URL-or
 bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"
 ```
 
-| Command   | Arguments                             | When to use                                                                                      | Additional information                                                                                                               |
-| --------- | ------------------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `search`  | `<approved-root> <query...>`          | Any code, symbol, call-path, architecture, connection, keyword-cluster, or literal-text question | Graph then code search, connection traces, the binary content gate, then the staged literal fallback; search never creates an index. |
-| `read`    | `<approved-root> <target> [query...]` | One file fragment, symbol snippet, URL, PID, or process target                                   | Classifies the target by content and shape; binary targets route through the eighteen-row binary router.                             |
-| `inspect` | `<approved-root> <jsonl-path>`        | Several independent indexed reads for one decision                                               | One readiness check, then every declared read concurrently; the inspect route never indexes.                                         |
+| Command   | Arguments                             | When to use                                                                                       | Additional information                                                                                                                                                                                                                                                          |
+| --------- | ------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `search`  | `<approved-root> <query...>`          | Any code, symbol, call-path, architecture, connection, Markdown section, or literal-text question | One BM25 graph search with `limit` 8, one compact code search when the graph is empty, connection traces for two named symbols, the binary content gate, then the ranked staged fallback; the default output keeps at most 8 results and `--verbose` returns the full envelope. |
+| `read`    | `<approved-root> <target> [query...]` | One file fragment, symbol snippet, URL, PID, or process target                                    | Classifies the target by content and shape; binary targets route through the eighteen-row binary router.                                                                                                                                                                        |
+| `inspect` | `<approved-root> <jsonl-path>`        | Several independent indexed reads for one decision                                                | One readiness check, then every declared read concurrently; the inspect route never indexes.                                                                                                                                                                                    |
 
 Every envelope carries `ok`, `status`, `transport`, `source`, `query`, `results`, `reliability`,
-`attempts`, and `next` with the same schema regardless of transport. Backend storage paths are
-redacted as `<backend-store>`; never access the backend storage directly. A cache-private or sandbox
-denial is a transport failure, never an empty result.
+`attempts`, and `next` with the same schema regardless of transport. The benchmark runner is a
+separate entrypoint, `bun <agents-root>/scripts/repo-search-bench.ts run <absolute-queries-jsonl> <absolute-output-json> [--fallback-root <root>]`,
+which writes one result file, and `compare <absolute-before-json> <absolute-after-json>` accepts
+only when hit at 3 is not lower for any language group and the median default bytes fall. Backend
+storage paths are redacted as `<backend-store>`; never access the backend storage directly. A
+cache-private or sandbox denial is a transport failure, never an empty result.
 
 Inspection JSONL operations:
 
