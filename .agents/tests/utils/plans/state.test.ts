@@ -183,6 +183,6 @@ describe('readState and writeState', () => {
     [JSON.stringify({ ...seedFromPlan(PLAN), receipts: [] }), 'schemaVersion 1'],
   ])('rejects the malformed sidecar %p', async (content, reason) => {
     const { fileSystem } = createFileSystem({ '/root/.agents/plans/idx/demo.state.json': content });
-    await expect(readState(fileSystem, PLAN_PATH)).rejects.toThrow(reason);
+    expect(readState(fileSystem, PLAN_PATH)).rejects.toThrow(reason);
   });
 });

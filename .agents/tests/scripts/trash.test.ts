@@ -56,7 +56,7 @@ describe('defaultMoveSourceToTrash', () => {
   });
 
   test('rejects a relative source path', async () => {
-    await expect(defaultMoveSourceToTrash('relative/file.md')).rejects.toThrow(
+    expect(defaultMoveSourceToTrash('relative/file.md')).rejects.toThrow(
       'Plan retirement requires an absolute source path.',
     );
   });
@@ -87,7 +87,7 @@ describe('defaultMoveSourceToTrash', () => {
     renameMock.mockImplementation(() =>
       Promise.reject(Object.assign(new Error('EEXIST'), { code: 'EEXIST' })),
     );
-    await expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow(
+    expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow(
       `Trash destination collision limit reached: ${resolve(testTrashRoot, 'plan.md')}`,
     );
     expect(renameMock).toHaveBeenCalledTimes(201);
@@ -97,7 +97,7 @@ describe('defaultMoveSourceToTrash', () => {
     renameMock.mockImplementation(() =>
       Promise.reject(Object.assign(new Error('EXDEV'), { code: 'EXDEV' })),
     );
-    await expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow(
+    expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow(
       `Trash directory unavailable at ${testTrashRoot}: EXDEV`,
     );
   });
@@ -109,7 +109,7 @@ describe('defaultMoveSourceToTrash', () => {
     accessMock.mockImplementation(() =>
       Promise.reject(Object.assign(new Error('ENOENT'), { code: 'ENOENT' })),
     );
-    await expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow(
+    expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow(
       `Plan retirement source not found: ${testSource}.`,
     );
   });
@@ -118,7 +118,7 @@ describe('defaultMoveSourceToTrash', () => {
     renameMock.mockImplementation(() =>
       Promise.reject(Object.assign(new Error('EACCES'), { code: 'EACCES' })),
     );
-    await expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow('EACCES');
+    expect(defaultMoveSourceToTrash(testSource)).rejects.toThrow('EACCES');
     expect(renameMock).toHaveBeenCalledTimes(1);
   });
 

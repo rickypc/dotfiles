@@ -121,11 +121,11 @@ test('builds default dependencies from injected external boundaries', async () =
 });
 
 test('rejects invalid command shapes and lost protected tokens', async () => {
-  await expect(run([])).rejects.toThrow('Expected one of: begin, finalize, guard');
-  await expect(run(['begin'])).rejects.toThrow('<markdown-path>');
+  expect(run([])).rejects.toThrow('Expected one of: begin, finalize, guard');
+  expect(run(['begin'])).rejects.toThrow('<markdown-path>');
   const { dependencies: injected, writes } = dependencies('Candidate text.');
   writes.set('/tmp/md-compress/hash/plan.md.original', 'Original `token`.');
-  await expect(run(['finalize', '/docs/plan.md'], mock(), injected)).rejects.toThrow(
+  expect(run(['finalize', '/docs/plan.md'], mock(), injected)).rejects.toThrow(
     'Compression lost protected Markdown tokens',
   );
 });
@@ -166,7 +166,7 @@ test('rejects an authorization manifest that does not account for every removal'
       sourcePath: '/docs/other.md',
     }),
   );
-  await expect(
+  expect(
     run(['finalize', '/docs/plan.md', '/docs/removals.json'], mock(), injected),
   ).rejects.toThrow('source path');
 });
@@ -211,7 +211,7 @@ test('rejects invalid removal authorization JSON', async () => {
   const { dependencies: injected, writes } = dependencies();
   writes.set('/tmp/md-compress/hash/plan.md.original', 'Original `token`.');
   writes.set('/docs/removals.json', '{invalid');
-  await expect(
+  expect(
     run(['finalize', '/docs/plan.md', '/docs/removals.json'], mock(), injected),
   ).rejects.toThrow('valid JSON');
 });
@@ -220,7 +220,7 @@ test('rejects a non-object removal authorization', async () => {
   const { dependencies: injected, writes } = dependencies();
   writes.set('/tmp/md-compress/hash/plan.md.original', 'Original `token`.');
   writes.set('/docs/removals.json', 'null');
-  await expect(
+  expect(
     run(['finalize', '/docs/plan.md', '/docs/removals.json'], mock(), injected),
   ).rejects.toThrow('JSON object');
 });
@@ -302,9 +302,7 @@ test('resumes a guarded transaction from the original backup', async () => {
     rm: mock(async () => undefined),
     writeFile: mock(async () => undefined),
   };
-  await expect(
-    resumeCompressionGuard(fileSystem, '/backup', '/docs/plan.md', digest),
-  ).resolves.toEqual({
+  expect(resumeCompressionGuard(fileSystem, '/backup', '/docs/plan.md', digest)).resolves.toEqual({
     backupPath: '/backup/hash/plan.md.original',
     lockPath: '/backup/hash/plan.md.original.lock',
     original: 'Original `token`.',
@@ -338,12 +336,8 @@ test('claims a new or stale compression lock and rejects an active one', async (
   await claimCompressionLock(fileSystem, guard, { now: () => 100 }, 10);
   expect(writes).toEqual(['100']);
   const active = { ...fileSystem, readFile: async () => '95' };
-  await expect(claimCompressionLock(active, guard, { now: () => 100 }, 10)).rejects.toThrow(
-    'already',
-  );
+  expect(claimCompressionLock(active, guard, { now: () => 100 }, 10)).rejects.toThrow('already');
   const stale = { ...fileSystem, readFile: async () => '50' };
-  await expect(claimCompressionLock(stale, guard, { now: () => 100 }, 10)).resolves.toBeUndefined();
-  await expect(claimCompressionLock(stale, guard, { now: () => 100 }, 0)).rejects.toThrow(
-    'positive',
-  );
+  expect(claimCompressionLock(stale, guard, { now: () => 100 }, 10)).resolves.toBeUndefined();
+  expect(claimCompressionLock(stale, guard, { now: () => 100 }, 0)).rejects.toThrow('positive');
 });

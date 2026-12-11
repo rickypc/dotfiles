@@ -83,18 +83,18 @@ test('resolves the JSON config or the default command', async () => {
 });
 
 test('reports invalid project roots and invalid JSON config values', async () => {
-  await expect(resolveFinalGate('relative')).rejects.toThrow('absolute project root');
+  expect(resolveFinalGate('relative')).rejects.toThrow('absolute project root');
   const projectRoot = mkdtempSync(join(tmpdir(), 'aidx-invalid-gate-'));
   try {
     writeFileSync(join(projectRoot, 'aidx.json'), '[]\n');
-    await expect(resolveFinalGate(projectRoot)).rejects.toThrow('must contain an object');
+    expect(resolveFinalGate(projectRoot)).rejects.toThrow('must contain an object');
   } finally {
     rmSync(projectRoot, { force: true, recursive: true });
   }
   const loadErrorRoot = mkdtempSync(join(tmpdir(), 'aidx-invalid-json-'));
   try {
     writeFileSync(join(loadErrorRoot, 'aidx.json'), '{\n');
-    await expect(resolveFinalGate(loadErrorRoot)).rejects.toThrow('file could not be loaded');
+    expect(resolveFinalGate(loadErrorRoot)).rejects.toThrow('file could not be loaded');
   } finally {
     rmSync(loadErrorRoot, { force: true, recursive: true });
   }

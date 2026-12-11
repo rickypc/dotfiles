@@ -113,7 +113,7 @@ describe('registerDocuments', () => {
 
   test('rejects a path that is not a skill reference', async () => {
     const memory = memoryFileSystem(files());
-    await expect(
+    expect(
       registerDocuments(memory.fileSystem, ROOT, ['skills/demo/SKILL.md'], { write: true }),
     ).rejects.toThrow('Register takes skills/<skill>/references/<name>.md paths');
   });
@@ -121,8 +121,8 @@ describe('registerDocuments', () => {
   test('requires the document and its comprehension set', async () => {
     const memory = memoryFileSystem(files());
     memory.files.delete(`${ROOT}/evals/skills/demo/comprehension/references-extra.json`);
-    await expect(
-      registerDocuments(memory.fileSystem, ROOT, [DOC], { write: true }),
-    ).rejects.toThrow('Register needs evals/skills/demo/comprehension/references-extra.json');
+    expect(registerDocuments(memory.fileSystem, ROOT, [DOC], { write: true })).rejects.toThrow(
+      'Register needs evals/skills/demo/comprehension/references-extra.json',
+    );
   });
 });

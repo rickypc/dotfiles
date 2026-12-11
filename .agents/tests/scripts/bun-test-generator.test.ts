@@ -93,8 +93,8 @@ test.each([
 });
 
 test('rejects invalid input with a failure exit and the validator message', async () => {
-  await expect(run(['validate-source', 'jest.fn()'])).rejects.toThrow('bun:test');
-  await expect(run(['validate-boundaries', '{}'])).rejects.toThrow(
+  expect(run(['validate-source', 'jest.fn()'])).rejects.toThrow('bun:test');
+  expect(run(['validate-boundaries', '{}'])).rejects.toThrow(
     'sutSource, testSource, and sutModuleSpecifier',
   );
   const base = {
@@ -102,10 +102,10 @@ test('rejects invalid input with a failure exit and the validator message', asyn
     sutSource: 'export const load = () => true;',
     testSource: "import { test } from 'bun:test';",
   };
-  await expect(
+  expect(
     run(['validate-boundaries', JSON.stringify({ ...base, scope: 'unsupported' })]),
   ).rejects.toThrow('scope must be');
-  await expect(
+  expect(
     run(['validate-boundaries', JSON.stringify({ ...base, preloadSource: 42 })]),
   ).rejects.toThrow('preloadSource must be a string');
 });

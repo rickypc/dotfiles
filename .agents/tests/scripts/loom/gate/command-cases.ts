@@ -86,7 +86,7 @@ const registerGateArgumentCases = (context: GateCommandContext): void => {
       expect(await run(['record', DOCUMENT], harness.deps)).toBe(0);
       expect(await run(['record', '--guard-only', DOCUMENT], harness.deps)).toBe(1);
       for (const bad of [[], ['verify', 'extra'], ['unknown']]) {
-        await expect(run(bad, harness.deps)).rejects.toThrow('Usage:');
+        expect(run(bad, harness.deps)).rejects.toThrow('Usage:');
       }
       expect(usage()).toContain('loom/index.ts verify');
     });
@@ -302,14 +302,14 @@ const registerAgentRootValidationCases = (context: GateCommandContext): void => 
         }),
       };
 
-      await expect(run(['record', '--agents-root', ...value], deps)).rejects.toThrow(message);
+      expect(run(['record', '--agents-root', ...value], deps)).rejects.toThrow(message);
       expect(harness.executor).not.toHaveBeenCalled();
     });
 
     test('descriptions are rejected for a non-default root and documented in the usage', async () => {
       const harness = projectHarness(context);
 
-      await expect(
+      expect(
         run(['record', '--agents-root', PROJECT, 'descriptions'], harness.deps),
       ).rejects.toThrow('gated only for the default root');
       expect(harness.executor).not.toHaveBeenCalled();
@@ -451,7 +451,7 @@ const registerCalibrateCases = (context: GateCommandContext): void => {
       [['calibrate', '--write']],
       [['calibrate', 'skill:demo', '--write', '--write']],
     ])('refuses the arguments %p with the usage text', async (args) => {
-      await expect(run(args, calibrateHarness().deps)).rejects.toThrow(usage());
+      expect(run(args, calibrateHarness().deps)).rejects.toThrow(usage());
     });
   });
 };
@@ -538,11 +538,11 @@ const registerEvaluateBatchCases = (context: GateCommandContext): void => {
       [['evaluate-batch', '/req.json', 'out.json']],
       [['evaluate-batch', '/req.json', '/out.json', 'extra']],
     ])('refuses the arguments %p with the usage text', async (args) => {
-      await expect(run(args, batchHarness().deps)).rejects.toThrow(usage());
+      expect(run(args, batchHarness().deps)).rejects.toThrow(usage());
     });
 
     test('reports a missing request file', async () => {
-      await expect(run(['evaluate-batch', '/absent.json'], batchHarness().deps)).rejects.toThrow(
+      expect(run(['evaluate-batch', '/absent.json'], batchHarness().deps)).rejects.toThrow(
         'Missing evaluate-batch request: /absent.json',
       );
     });

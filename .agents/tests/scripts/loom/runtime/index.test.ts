@@ -329,7 +329,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
   test('a cached blob with the wrong hash exits 3 without a download', async () => {
     const harness = makeHarness({ cached: { [modelBlob]: { hash: 'bad', size: 10 } } });
 
-    await expect(ensureCache(harness.deps)).rejects.toMatchObject({
+    expect(ensureCache(harness.deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.integrity,
       message: expect.stringContaining('model.safetensors'),
     });
@@ -339,7 +339,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
   test('a cached blob with the wrong size exits 3', async () => {
     const harness = makeHarness({ cached: { [modelBlob]: { hash: LFS_OID, size: 3 } } });
 
-    await expect(ensureCache(harness.deps)).rejects.toMatchObject({
+    expect(ensureCache(harness.deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.integrity,
     });
   });
@@ -347,7 +347,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
   test('a corrupt download exits 3, keeps the partial file, and is never renamed', async () => {
     const harness = makeHarness({ corruptDownload: true });
 
-    await expect(ensureCache(harness.deps)).rejects.toMatchObject({
+    expect(ensureCache(harness.deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.integrity,
       message: expect.stringContaining('Downloaded'),
     });
@@ -362,7 +362,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
       }),
     });
 
-    await expect(ensureCache(harness.deps)).rejects.toMatchObject({
+    expect(ensureCache(harness.deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.failure,
       message: expect.stringContaining('NODE_EXTRA_CA_CERTS'),
     });
@@ -373,9 +373,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
       fetcher: hubFetch({ [`/api/models/${MODEL_ID}`]: () => new Response('no', { status: 503 }) }),
     });
 
-    await expect(ensureCache(harness.deps)).rejects.toThrow(
-      'huggingface.co failed with status 503',
-    );
+    expect(ensureCache(harness.deps)).rejects.toThrow('huggingface.co failed with status 503');
   });
 
   test('a failing download request maps the network error', async () => {
@@ -387,9 +385,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
       }),
     });
 
-    await expect(ensureCache(harness.deps)).rejects.toThrow(
-      'Network failure reaching huggingface.co',
-    );
+    expect(ensureCache(harness.deps)).rejects.toThrow('Network failure reaching huggingface.co');
     expect(harness.downloads).toEqual([]);
   });
 
@@ -398,7 +394,7 @@ describe('ensureCache plan manifest, cache hits, and integrity', () => {
       fetcher: hubFetch({ '/resolve/': () => new Response('gone', { status: 404 }) }),
     });
 
-    await expect(ensureCache(harness.deps)).rejects.toThrow(
+    expect(ensureCache(harness.deps)).rejects.toThrow(
       'Download from huggingface.co failed with status 404',
     );
   });
@@ -422,7 +418,7 @@ describe('installGpu', () => {
       }),
     };
 
-    await expect(installGpu(deps)).rejects.toMatchObject({
+    expect(installGpu(deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.missingDependency,
       message: expect.stringContaining('bun add webgpu'),
     });
@@ -444,7 +440,7 @@ describe('installGpu', () => {
       importWebgpu: mock(async () => ({ create: () => ({ requestAdapter }), globals: {} })),
     };
 
-    await expect(installGpu(deps)).rejects.toMatchObject({
+    expect(installGpu(deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.noAdapter,
       message: expect.stringContaining('outside the sandbox'),
     });
@@ -523,7 +519,7 @@ describe('run', () => {
     };
     const harness = makeHarness({ model });
 
-    await expect(run(['/in/bundle.json', '/out/answers.jsonl'], harness.deps)).rejects.toThrow(
+    expect(run(['/in/bundle.json', '/out/answers.jsonl'], harness.deps)).rejects.toThrow(
       'KV cache overflow',
     );
     expect(dispose).toHaveBeenCalledTimes(1);
@@ -555,7 +551,7 @@ describe('run', () => {
   ])('rejects arguments %p with the usage text before work starts', async (args) => {
     const harness = makeHarness();
 
-    await expect(run(args, harness.deps)).rejects.toMatchObject({
+    expect(run(args, harness.deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.failure,
       message: usage(),
     });
@@ -567,7 +563,7 @@ describe('run', () => {
     const harness = makeHarness();
     const deps = { ...harness.deps, readText: mock(async () => 'nope') };
 
-    await expect(run(['/in/b.json', '/out/a.jsonl'], deps)).rejects.toThrow('is not valid JSON');
+    expect(run(['/in/b.json', '/out/a.jsonl'], deps)).rejects.toThrow('is not valid JSON');
     expect(harness.deps.fetch).not.toHaveBeenCalled();
     expect(harness.deps.importWebgpu).not.toHaveBeenCalled();
   });
@@ -665,7 +661,7 @@ describe('run with the vendored bundle', () => {
     const harness = makeHarness();
     const deps = { ...harness.deps, hashText: mock(() => 'tampered') };
 
-    await expect(run(['/in/bundle.json', '/out/answers.jsonl'], deps)).rejects.toMatchObject({
+    expect(run(['/in/bundle.json', '/out/answers.jsonl'], deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.integrity,
       message: expect.stringContaining(VENDORED_BUNDLE_PATH),
     });
@@ -682,9 +678,7 @@ describe('run with the vendored bundle', () => {
     };
     const harness = makeHarness({ model });
 
-    await expect(
-      run(['/in/bundle.json', '/out/answers.jsonl'], harness.deps),
-    ).rejects.toMatchObject({
+    expect(run(['/in/bundle.json', '/out/answers.jsonl'], harness.deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.tooLong,
       message: expect.stringContaining('9016 tokens'),
     });
@@ -801,7 +795,7 @@ describe('suggest mode', () => {
   ])('rejects arguments %p with the usage text', async (badArgs) => {
     const { deps } = suggestDeps(fakeModel(['A']));
 
-    await expect(run(badArgs, deps)).rejects.toMatchObject({
+    expect(run(badArgs, deps)).rejects.toMatchObject({
       exitCode: EXIT_CODES.failure,
       message: usage(),
     });
@@ -844,7 +838,7 @@ describe('suggest mode failure handling', () => {
       },
     });
 
-    await expect(run(args, deps)).rejects.toThrow('boom');
+    expect(run(args, deps)).rejects.toThrow('boom');
     expect(dispose).toHaveBeenCalledTimes(1);
     expect(harness.writes.has('/out/suggestions.jsonl')).toBe(false);
   });

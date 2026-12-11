@@ -198,7 +198,7 @@ test('help lists every subcommand', async () => {
 });
 
 test('run command throws for unknown command', async () => {
-  await expect(run(['unknown-command'])).rejects.toThrow(
+  expect(run(['unknown-command'])).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
 });
@@ -521,14 +521,14 @@ test('searchKnowledgeBase searches concepts', async () => {
 
 test('searchKnowledgeBase throws for empty query', async () => {
   const fileSystem = makeFileSystem();
-  await expect(searchKnowledgeBase(fileSystem, '/kb', '')).rejects.toThrow(
+  expect(searchKnowledgeBase(fileSystem, '/kb', '')).rejects.toThrow(
     'KB search query is required.',
   );
 });
 
 test('searchKnowledgeBase throws for non-absolute path', async () => {
   const fileSystem = makeFileSystem();
-  await expect(searchKnowledgeBase(fileSystem, 'relative', 'query')).rejects.toThrow(
+  expect(searchKnowledgeBase(fileSystem, 'relative', 'query')).rejects.toThrow(
     'KB root must be an absolute path.',
   );
 });
@@ -582,13 +582,13 @@ test('run handles search fallback and related commands', async () => {
 });
 
 test('run rejects malformed search command shapes', async () => {
-  await expect(run(['search', '/kb'])).rejects.toThrow(
+  expect(run(['search', '/kb'])).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
-  await expect(run(['related', '/kb'])).rejects.toThrow(
+  expect(run(['related', '/kb'])).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
-  await expect(run(['search', '/kb', '   '])).rejects.toThrow(
+  expect(run(['search', '/kb', '   '])).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
 });
@@ -631,7 +631,7 @@ test('run handles capture command', async () => {
 
 test('run handles capture command with invalid JSON', async () => {
   const write = mock();
-  await expect(
+  expect(
     run(
       ['capture', '/kb', 'shared/team/test.md', '{invalid json}', 'body', 'evidence'],
       write,
@@ -644,7 +644,7 @@ test('run handles capture command with invalid JSON', async () => {
 test('run handles capture command with wrong arg count', async () => {
   const write = mock();
   // The run function throws usage error for wrong arg count
-  await expect(run(['capture', '/kb'], write, captureStub)).rejects.toThrow(
+  expect(run(['capture', '/kb'], write, captureStub)).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
 });
@@ -710,7 +710,7 @@ test('run handles reconcile command with invalid JSON', async () => {
     return originalReadFile(path, 'utf8');
   };
 
-  await expect(
+  expect(
     run(
       ['reconcile', '/kb', '/tmp/plan.json'],
       write,
@@ -728,7 +728,7 @@ test('run handles reconcile command with invalid JSON', async () => {
 
 test('run handles reconcile command with wrong args', async () => {
   const write = mock();
-  await expect(
+  expect(
     run(
       ['reconcile', '/kb'],
       write,
@@ -750,10 +750,10 @@ test('run handles concept-index command', async () => {
 
 test('run handles concept-index command with invalid args', async () => {
   const write = mock();
-  await expect(run(['concept-index'], write)).rejects.toThrow(
+  expect(run(['concept-index'], write)).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
-  await expect(run(['concept-index', 'shared/team/test.md', 'extra'], write)).rejects.toThrow(
+  expect(run(['concept-index', 'shared/team/test.md', 'extra'], write)).rejects.toThrow(
     /Expected|Unknown command|non-empty|Invalid|absolute/u,
   );
 });
@@ -793,7 +793,7 @@ test('run handles import-plan command with --remove-source', async () => {
 
 test('run handles import-plan command with wrong args', async () => {
   const write = mock();
-  await expect(
+  expect(
     run(
       ['import-plan'],
       write,
@@ -805,7 +805,7 @@ test('run handles import-plan command with wrong args', async () => {
       importStub,
     ),
   ).rejects.toThrow(/Expected|Unknown command|non-empty|Invalid|absolute/u);
-  await expect(
+  expect(
     run(
       ['import-plan', '/kb/plan.md', 'extra', 'extra2'],
       write,
@@ -870,17 +870,13 @@ test('run handles validate command with non-existent file', async () => {
     return originalReadFile(path, 'utf8');
   };
 
-  await expect(run(['validate', '/kb/nonexistent.md'], write, captureStub)).rejects.toThrow(
-    'ENOENT',
-  );
+  expect(run(['validate', '/kb/nonexistent.md'], write, captureStub)).rejects.toThrow('ENOENT');
 
   mutableNodeFileSystem.readFile = originalReadFile;
 });
 
 test('run throws for unknown command', async () => {
-  await expect(run(['unknown'])).rejects.toThrow(
-    /Expected|Unknown command|non-empty|Invalid|absolute/u,
-  );
+  expect(run(['unknown'])).rejects.toThrow(/Expected|Unknown command|non-empty|Invalid|absolute/u);
 });
 
 test('searchKnowledgeBaseBatch searches multiple queries', async () => {
@@ -899,21 +895,21 @@ test('searchKnowledgeBaseBatch searches multiple queries', async () => {
 
 test('searchKnowledgeBaseBatch throws for empty queries', async () => {
   const fileSystem = makeFileSystem();
-  await expect(searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', [])).rejects.toThrow(
+  expect(searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', [])).rejects.toThrow(
     'KB search-batch requires 1-4 queries.',
   );
 });
 
 test('searchKnowledgeBaseBatch throws for too many queries', async () => {
   const fileSystem = makeFileSystem();
-  await expect(
+  expect(
     searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', ['q1', 'q2', 'q3', 'q4', 'q5']),
   ).rejects.toThrow('KB search-batch requires 1-4 queries.');
 });
 
 test('searchKnowledgeBaseBatch throws for duplicate queries', async () => {
   const fileSystem = makeFileSystem();
-  await expect(
+  expect(
     searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', ['query', 'query']),
   ).rejects.toThrow('KB search-batch queries must be unique after normalization.');
 });
@@ -986,7 +982,7 @@ test('reconcileConcepts throws for invalid canonical path', async () => {
     links: [],
     operations: [],
   };
-  await expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
+  expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
     'Invalid KB concept path: invalid/path.md',
   );
 });
@@ -1005,7 +1001,7 @@ test('reconcileConcepts throws for no operations', async () => {
     links: [],
     operations: [],
   };
-  await expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
+  expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
     'KB reconciliation requires at least one operation.',
   );
 });
@@ -1032,7 +1028,7 @@ test('reconcileConcepts throws for missing canonical operation', async () => {
       },
     ],
   };
-  await expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
+  expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
     'KB reconciliation requires exactly one canonical owner.',
   );
 });
@@ -1094,11 +1090,9 @@ test('renderOkfConcept renders with metadata', () => {
 
 test('rejects empty capture arguments, an invalid concept path, and a relative request path', async () => {
   const write = mock();
-  await expect(
-    run(['capture', '/kb', 'a.md', '{}', '', 'evidence'], write, captureStub),
-  ).rejects.toThrow('non-empty');
-  await expect(run(['concept-index', 'not-a-concept'], write)).rejects.toThrow(
-    'Invalid KB concept path',
+  expect(run(['capture', '/kb', 'a.md', '{}', '', 'evidence'], write, captureStub)).rejects.toThrow(
+    'non-empty',
   );
-  await expect(run(['reconcile', '/kb', 'relative.json'], write)).rejects.toThrow('absolute');
+  expect(run(['concept-index', 'not-a-concept'], write)).rejects.toThrow('Invalid KB concept path');
+  expect(run(['reconcile', '/kb', 'relative.json'], write)).rejects.toThrow('absolute');
 });

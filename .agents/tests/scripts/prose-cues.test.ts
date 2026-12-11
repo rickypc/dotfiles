@@ -103,7 +103,7 @@ test('reads stdin once when multiple positions refer to stdin', async () => {
 test('adds input context and recovery guidance when a file read fails', async () => {
   readError = new Error('permission denied');
 
-  await expect(runScan(['private.md'], makeContext('unused'))).rejects.toThrow(
+  expect(runScan(['private.md'], makeContext('unused'))).rejects.toThrow(
     'Cannot read UTF-8 input private.md: permission denied. Check that the file exists and is readable.',
   );
 });

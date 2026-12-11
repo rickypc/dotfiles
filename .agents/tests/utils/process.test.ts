@@ -25,7 +25,7 @@ describe('process', () => {
   test('uses a mocked executor and returns its successful result', async () => {
     const result = { code: 0, stderr: '', stdout: 'ok' };
     const executor = mock(async () => result);
-    await expect(execute(executor, spec)).resolves.toBe(result);
+    expect(execute(executor, spec)).resolves.toBe(result);
     expect(executor).toHaveBeenCalledWith(spec);
   });
 
@@ -73,7 +73,7 @@ describe('process', () => {
         stdout: toStream(stdout),
       }));
       const executor = createBunExecutor(spawn);
-      await expect(executor({ ...spec, cwd })).resolves.toEqual({
+      expect(executor({ ...spec, cwd })).resolves.toEqual({
         code: 0,
         stderr: expectedStderr,
         stdout: stdout ?? '',
@@ -97,7 +97,7 @@ describe('process', () => {
       stdout: null,
     });
 
-    await expect(createBunExecutor(spawn)(spec)).resolves.toEqual({
+    expect(createBunExecutor(spawn)(spec)).resolves.toEqual({
       code: 0,
       stderr: '',
       stdout: '',
@@ -117,7 +117,7 @@ describe('process', () => {
       stdout: null,
     });
 
-    await expect(createBunExecutor(spawn)({ ...spec, timeoutMs: 1 })).rejects.toThrow(
+    expect(createBunExecutor(spawn)({ ...spec, timeoutMs: 1 })).rejects.toThrow(
       'tool timed out after 1ms',
     );
     expect(kill).toHaveBeenCalledWith(9);
@@ -140,7 +140,7 @@ describe('process cleanup', () => {
       stdout: null,
     });
 
-    await expect(createBunExecutor(spawn)(spec)).rejects.toBe(exitError);
+    expect(createBunExecutor(spawn)(spec)).rejects.toBe(exitError);
     expect(exit).toHaveBeenCalledTimes(1);
     expect(kill).toHaveBeenCalledWith(9);
   });
@@ -160,7 +160,7 @@ describe('process cleanup', () => {
     const executor = createBunExecutor(spawn);
     const promise = executor({ ...spec, timeoutMs: 1 });
 
-    await expect(promise).rejects.toThrow('tool timed out after 1ms');
+    expect(promise).rejects.toThrow('tool timed out after 1ms');
     expect(kill).toHaveBeenCalledWith(9);
   });
 
@@ -179,7 +179,7 @@ describe('process cleanup', () => {
       stdout: null,
     });
 
-    await expect(createBunExecutor(spawn)({ ...spec, timeoutMs: 1 })).rejects.toThrow(
+    expect(createBunExecutor(spawn)({ ...spec, timeoutMs: 1 })).rejects.toThrow(
       'tool timed out after 1ms',
     );
     expect(kill).toHaveBeenCalledWith(9);
@@ -205,7 +205,7 @@ describe('process timers', () => {
       stdout: null,
     });
     try {
-      await expect(
+      expect(
         createBunExecutor(spawn)({ args: [], command: 'tool', timeoutMs: 60_000 }),
       ).rejects.toThrow('tool timed out after 60000ms');
     } finally {

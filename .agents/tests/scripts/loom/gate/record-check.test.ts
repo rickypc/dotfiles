@@ -168,17 +168,15 @@ describe('recordCounterfactual', () => {
       readerCode: 2,
       stdout: '{"data":{"reason":"no-adapter"}}',
     });
-    await expect(recordCounterfactual(input(`${BASE}\nX.`), adapter.deps)).rejects.toThrow(
+    expect(recordCounterfactual(input(`${BASE}\nX.`), adapter.deps)).rejects.toThrow(
       'no GPU adapter',
     );
     const plain = setup({ head: BASE, readerCode: 1, stderr: ' boom ' });
-    await expect(recordCounterfactual(input(`${BASE}\nX.`), plain.deps)).rejects.toThrow(
+    expect(recordCounterfactual(input(`${BASE}\nX.`), plain.deps)).rejects.toThrow(
       'during the counterfactual check: boom',
     );
     const silent = setup({ head: BASE, readerCode: 1, stdout: 'only stdout' });
-    await expect(recordCounterfactual(input(`${BASE}\nX.`), silent.deps)).rejects.toThrow(
-      'only stdout',
-    );
+    expect(recordCounterfactual(input(`${BASE}\nX.`), silent.deps)).rejects.toThrow('only stdout');
   });
 
   test('throws when the reader wrote no answers', async () => {
@@ -189,7 +187,7 @@ describe('recordCounterfactual', () => {
       files.delete('/w/cf-after.answers.jsonl');
       return result;
     });
-    await expect(recordCounterfactual(input(`${BASE}\nX.`), deps)).rejects.toThrow(
+    expect(recordCounterfactual(input(`${BASE}\nX.`), deps)).rejects.toThrow(
       'no counterfactual answers',
     );
   });

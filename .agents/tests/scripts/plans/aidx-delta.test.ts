@@ -214,13 +214,13 @@ describe('record', () => {
     ['a non-object observations value', ['x'], /Observations must be a JSON object/u],
   ])('rejects %s and writes nothing', async (_name, observed, message) => {
     seed(plan, observed);
-    await expect(recordDelta(fakeFileSystem, planPath, observationsPath)).rejects.toThrow(message);
+    expect(recordDelta(fakeFileSystem, planPath, observationsPath)).rejects.toThrow(message);
     expect(writes).toEqual([]);
   });
 
   test('rejects a plan with no workflow steps and writes nothing', async () => {
     seed('# Empty\n\n## 1. TARGET DIRECTIVES\n');
-    await expect(recordDelta(fakeFileSystem, planPath, observationsPath)).rejects.toThrow(
+    expect(recordDelta(fakeFileSystem, planPath, observationsPath)).rejects.toThrow(
       /no workflow steps/u,
     );
     expect(writes).toEqual([]);
@@ -238,7 +238,7 @@ describe('record', () => {
   test('rejects observations that are not valid JSON', async () => {
     files.set(planPath, plan);
     files.set(observationsPath, '{not json');
-    await expect(recordDelta(fakeFileSystem, planPath, observationsPath)).rejects.toThrow(
+    expect(recordDelta(fakeFileSystem, planPath, observationsPath)).rejects.toThrow(
       /Observations file must be valid JSON/u,
     );
   });
@@ -249,7 +249,7 @@ describe('record', () => {
     ['plan outside .agents/plans', '/work/other/x.md', observationsPath],
     ['relative observations path', planPath, 'obs.json'],
   ])('rejects a %s', async (_name, candidatePlan, candidateObservations) => {
-    await expect(recordDelta(fakeFileSystem, candidatePlan, candidateObservations)).rejects.toThrow(
+    expect(recordDelta(fakeFileSystem, candidatePlan, candidateObservations)).rejects.toThrow(
       /absolute Markdown file under \.agents\/plans/u,
     );
     expect(writes).toEqual([]);

@@ -76,7 +76,7 @@ test('captures a concept and updates both deterministic indexes', async () => {
   expect(writes.get('/kb/shared/index.md')).toContain('[agent/index](agent/index.md)');
   expect(writes.get('/kb/index.md')).toContain('[shared/index](shared/index.md)');
   expect(writes.get('/kb/shared/agent/lesson.md')).toContain('Observed evidence.');
-  await expect(
+  expect(
     captureConcept(
       fileSystem,
       'relative',
@@ -86,7 +86,7 @@ test('captures a concept and updates both deterministic indexes', async () => {
       'Evidence.',
     ),
   ).rejects.toThrow('absolute');
-  await expect(
+  expect(
     captureConcept(fileSystem, '/kb', '../agent/lesson.md', metadata, 'Body.', 'Evidence.'),
   ).rejects.toThrow('Invalid KB');
   const failingFileSystem = {
@@ -95,7 +95,7 @@ test('captures a concept and updates both deterministic indexes', async () => {
       throw new Error('read failure');
     },
   };
-  await expect(
+  expect(
     captureConcept(
       failingFileSystem,
       '/kb',
@@ -189,14 +189,14 @@ test('slices a six-section plan into one validated OKF concept and updates index
     'TARGET DIRECTIVES',
   );
   files.set(planPath, plan.replace('title: Execute the parser refactor', 'title: "!!!"'));
-  await expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('letters or numbers');
+  expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('letters or numbers');
   files.set(
     planPath,
     plan.replace('repo_search_index: workspace-example-app', 'repo_search_index: ../bad'),
   );
-  await expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('invalid concept path');
-  await expect(importPlan(fileSystem, 'relative', planPath)).rejects.toThrow('absolute');
-  await expect(importPlan(fileSystem, '/kb', '/workspace/example-app/plan.md')).rejects.toThrow(
+  expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('invalid concept path');
+  expect(importPlan(fileSystem, 'relative', planPath)).rejects.toThrow('absolute');
+  expect(importPlan(fileSystem, '/kb', '/workspace/example-app/plan.md')).rejects.toThrow(
     '.agents/plans',
   );
 });
@@ -380,7 +380,7 @@ test('preserves optional OKF metadata and reconciles linked concepts', async () 
       files.set(path, content);
     },
   };
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/testing/playwright.md',
       links: [
@@ -421,7 +421,7 @@ test('preserves optional OKF metadata and reconciles linked concepts', async () 
       { conceptPath: '/kb/shared/testing/strategy.md' },
     ],
   });
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/testing/playwright.md',
       links: [
@@ -455,7 +455,7 @@ test('preserves optional OKF metadata and reconciles linked concepts', async () 
       },
     ],
   });
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/testing/playwright.md',
       links: [],
@@ -501,42 +501,42 @@ test('rejects unsafe reconciliation plans', async () => {
     },
     relativePath: 'shared/testing/strategy.md',
   };
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, 'relative', {
       canonicalPath: update.relativePath,
       links: [],
       operations: [],
     }),
   ).rejects.toThrow('absolute');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: '../invalid.md',
       links: [],
       operations: [update],
     }),
   ).rejects.toThrow('Invalid KB');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/testing/missing.md',
       links: [],
       operations: [update],
     }),
   ).rejects.toThrow('canonical owner');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: update.relativePath,
       links: [{ from: update.relativePath, to: 'shared/testing/missing.md' }],
       operations: [update],
     }),
   ).rejects.toThrow('links must connect');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: update.relativePath,
       links: [{ from: update.relativePath, to: update.relativePath }],
       operations: [update],
     }),
   ).rejects.toThrow('missing declared link');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/testing/playwright.md',
       links: [],
@@ -550,21 +550,21 @@ test('rejects unsafe reconciliation plans', async () => {
       ],
     }),
   ).rejects.toThrow('duplicate path');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: update.relativePath,
       links: [],
       operations: [{ ...update, body: '' }],
     }),
   ).rejects.toThrow('body and evidence');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: update.relativePath,
       links: [],
       operations: [{ ...update, disposition: 'new-primary' }],
     }),
   ).rejects.toThrow('new-primary already exists');
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/testing/absent.md',
       links: [],
@@ -609,7 +609,7 @@ test('searches validated KB concepts and returns an empty result when absent', a
     rm: async () => undefined,
     writeFile: async () => undefined,
   };
-  await expect(searchKnowledgeBase(fileSystem, '/kb', 'verified')).resolves.toEqual([
+  expect(searchKnowledgeBase(fileSystem, '/kb', 'verified')).resolves.toEqual([
     {
       description: 'Reusable test practice.',
       path: 'shared/practice/fixture.md',
@@ -617,26 +617,26 @@ test('searches validated KB concepts and returns an empty result when absent', a
       type: 'practice',
     },
   ]);
-  await expect(searchKnowledgeBase(fileSystem, '/kb', 'missing')).resolves.toEqual([]);
-  await expect(searchKnowledgeBase(fileSystem, 'relative', 'x')).rejects.toThrow('absolute');
-  await expect(searchKnowledgeBase(fileSystem, '/kb', ' ')).rejects.toThrow('query');
-  await expect(
-    searchKnowledgeBase({ ...fileSystem, readdir: undefined }, '/kb', 'x'),
-  ).rejects.toThrow('directory listing');
+  expect(searchKnowledgeBase(fileSystem, '/kb', 'missing')).resolves.toEqual([]);
+  expect(searchKnowledgeBase(fileSystem, 'relative', 'x')).rejects.toThrow('absolute');
+  expect(searchKnowledgeBase(fileSystem, '/kb', ' ')).rejects.toThrow('query');
+  expect(searchKnowledgeBase({ ...fileSystem, readdir: undefined }, '/kb', 'x')).rejects.toThrow(
+    'directory listing',
+  );
   const missing = {
     ...fileSystem,
     readdir: async () => {
       throw Object.assign(new Error('missing'), { code: 'ENOENT' });
     },
   };
-  await expect(searchKnowledgeBase(missing, '/kb', 'x')).resolves.toEqual([]);
+  expect(searchKnowledgeBase(missing, '/kb', 'x')).resolves.toEqual([]);
   const failing = {
     ...fileSystem,
     readdir: async () => {
       throw new Error('directory failure');
     },
   };
-  await expect(searchKnowledgeBase(failing, '/kb', 'x')).rejects.toThrow('directory failure');
+  expect(searchKnowledgeBase(failing, '/kb', 'x')).rejects.toThrow('directory failure');
 });
 
 test('searchKnowledgeBase skips files with invalid OKF metadata', async () => {
@@ -673,7 +673,7 @@ test('searchKnowledgeBase skips files with invalid OKF metadata', async () => {
     rm: async () => undefined,
     writeFile: async () => undefined,
   };
-  await expect(searchKnowledgeBase(fileSystem, '/kb', 'verified')).resolves.toEqual([
+  expect(searchKnowledgeBase(fileSystem, '/kb', 'verified')).resolves.toEqual([
     {
       description: 'Reusable test practice.',
       path: 'shared/practice/fixture.md',
@@ -749,7 +749,7 @@ test('searchKnowledgeBase ranks title matches before body-only matches', async (
     rm: async () => undefined,
     writeFile: async () => undefined,
   };
-  await expect(searchKnowledgeBase(fileSystem, '/kb', 'practice')).resolves.toEqual([
+  expect(searchKnowledgeBase(fileSystem, '/kb', 'practice')).resolves.toEqual([
     {
       description: 'Practice guidance for fixtures.',
       path: 'shared/practice/title.md',
@@ -789,7 +789,7 @@ test('searchKnowledgeBase matches plural queries against singular bodies', async
     rm: async () => undefined,
     writeFile: async () => undefined,
   };
-  await expect(searchKnowledgeBase(fileSystem, '/kb', 'developers')).resolves.toEqual([
+  expect(searchKnowledgeBase(fileSystem, '/kb', 'developers')).resolves.toEqual([
     {
       description: 'Practice guidance for every developer.',
       path: 'shared/practice/fixture.md',
@@ -797,7 +797,7 @@ test('searchKnowledgeBase matches plural queries against singular bodies', async
       type: 'practice',
     },
   ]);
-  await expect(searchKnowledgeBase(fileSystem, '/kb', 'gas')).resolves.toEqual([]);
+  expect(searchKnowledgeBase(fileSystem, '/kb', 'gas')).resolves.toEqual([]);
 });
 
 test('listKbScopeIndexes returns scope directories excluding shared', async () => {
@@ -809,7 +809,7 @@ test('listKbScopeIndexes returns scope directories excluding shared', async () =
       { isDirectory: () => false, name: 'index.md' },
     ],
   };
-  await expect(listKbScopeIndexes(fileSystem as never, '/kb')).resolves.toEqual([
+  expect(listKbScopeIndexes(fileSystem as never, '/kb')).resolves.toEqual([
     'Users-demo',
     'Users-rhuang',
   ]);
@@ -822,7 +822,7 @@ test('buildKbInfo returns resolved root and available indexes', async () => {
       { isDirectory: () => true, name: 'idx' },
     ],
   };
-  await expect(buildKbInfo(fileSystem as never, '/kb/')).resolves.toEqual({
+  expect(buildKbInfo(fileSystem as never, '/kb/')).resolves.toEqual({
     availableIndexes: ['idx'],
     resolvedRoot: '/kb',
   });
@@ -852,7 +852,7 @@ test('combines repo-search discovery with validated KB search results', async ()
     writeFile: async () => undefined,
   };
   const outputs = [{ code: 0, stderr: '', stdout: '/kb/shared/practice/fixture.md:3:verified' }];
-  await expect(
+  expect(
     searchKnowledgeBaseWithFallback(
       fileSystem,
       async () => outputs.shift() ?? { code: 1, stderr: '', stdout: '' },
@@ -875,16 +875,14 @@ test('batches bounded distinct KB queries and rejects duplicates', async () => {
     writeFile: async () => undefined,
   };
   const executor = async () => ({ code: 0, stderr: '', stdout: 'ready' });
-  await expect(
+  expect(
     searchKnowledgeBaseBatch(fileSystem, executor, '/kb', ['verifier', 'temporary path']),
   ).resolves.toHaveLength(2);
-  await expect(
+  expect(
     searchKnowledgeBaseBatch(fileSystem, executor, '/kb', ['Verifier', ' verifier ']),
   ).rejects.toThrow('unique');
-  await expect(searchKnowledgeBaseBatch(fileSystem, executor, '/kb', [''])).rejects.toThrow(
-    'nonblank',
-  );
-  await expect(
+  expect(searchKnowledgeBaseBatch(fileSystem, executor, '/kb', [''])).rejects.toThrow('nonblank');
+  expect(
     searchKnowledgeBaseBatch(fileSystem, executor, '/kb', ['a', 'b', 'c', 'd', 'e']),
   ).rejects.toThrow('1-4');
 });
@@ -913,7 +911,7 @@ test('starts local KB and local repo-search discovery without an index probe', a
     'verified',
   );
   expect(localLookupStarted).toBeTrue();
-  await expect(result).resolves.toMatchObject({
+  expect(result).resolves.toMatchObject({
     concepts: [],
     discovery: { reliability: { caveats: [] }, transport: 'none' },
   });

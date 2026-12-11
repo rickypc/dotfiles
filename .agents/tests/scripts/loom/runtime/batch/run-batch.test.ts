@@ -167,10 +167,10 @@ test('run batch reports a document over the context capacity and invalid input',
     '/in/a.json': bundle('Rule one.'),
     '/in/batch.json': batch,
   });
-  await expect(run(['batch', '/in/batch.json'], deps)).rejects.toMatchObject({
+  expect(run(['batch', '/in/batch.json'], deps)).rejects.toMatchObject({
     exitCode: EXIT_CODES.tooLong,
   });
-  await expect(run(['batch'], deps)).rejects.toMatchObject({
+  expect(run(['batch'], deps)).rejects.toMatchObject({
     exitCode: EXIT_CODES.failure,
     message: expect.stringContaining('loom/runtime/index.ts batch <absolute-batch-json-path>'),
   });
@@ -288,7 +288,7 @@ describe('the answer verb preflight flags', () => {
     });
     const logs: string[] = [];
     const logged = { ...withTokenizer(deps), log: (message: string) => logs.push(message) };
-    await expect(run([...flags, '/in/a.json', '/o/a'], logged)).rejects.toMatchObject({
+    expect(run([...flags, '/in/a.json', '/o/a'], logged)).rejects.toMatchObject({
       exitCode: EXIT_CODES.rejected,
       message: 'REJECTED by line-limit: skills/x/SKILL.md has 501 lines; the limit is 500.',
     });
@@ -318,7 +318,7 @@ describe('the answer verb preflight flags', () => {
       }),
     };
     const args = [...flags, '/in/a.json', '/o/a'];
-    await expect(run(args, unreadable)).rejects.toMatchObject({
+    expect(run(args, unreadable)).rejects.toMatchObject({
       exitCode: EXIT_CODES.rejected,
       message: expect.stringContaining('/s.json is missing'),
     });
@@ -334,6 +334,6 @@ describe('the answer verb preflight flags', () => {
     ['a relative bundle', ['/in/a.json', 'out']],
   ])('refuses %s with the usage text', async (_name, args) => {
     const { deps } = setup(modelOf(), { '/in/a.json': bundle('Rule one.') });
-    await expect(run(args, deps)).rejects.toMatchObject({ exitCode: EXIT_CODES.failure });
+    expect(run(args, deps)).rejects.toMatchObject({ exitCode: EXIT_CODES.failure });
   });
 });

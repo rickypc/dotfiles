@@ -76,7 +76,7 @@ describe('writeJson', () => {
 
   test('rejects invalid JSON before a write', async () => {
     const writes: string[] = [];
-    await expect(writeJson('/tmp/r.json', '{bad', makeDependencies(writes))).rejects.toThrow(
+    expect(writeJson('/tmp/r.json', '{bad', makeDependencies(writes))).rejects.toThrow(
       'JSON input is invalid',
     );
     expect(writes).toHaveLength(0);
@@ -85,8 +85,8 @@ describe('writeJson', () => {
   test('rejects relative and outside-temporary output paths before a write', async () => {
     const writes: string[] = [];
     const dependencies = makeDependencies(writes);
-    await expect(writeJson('r.json', '{}', dependencies)).rejects.toThrow('must be absolute');
-    await expect(writeJson('/var/r.json', '{}', dependencies)).rejects.toThrow(
+    expect(writeJson('r.json', '{}', dependencies)).rejects.toThrow('must be absolute');
+    expect(writeJson('/var/r.json', '{}', dependencies)).rejects.toThrow(
       'inside the operating-system temporary directory',
     );
     expect(writes).toHaveLength(0);

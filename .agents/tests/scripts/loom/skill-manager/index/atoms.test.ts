@@ -73,7 +73,7 @@ test.each([
   [['atoms', '/agents', 'a', 'b']],
   [['atoms', '/agents', '--write', '--write']],
 ])('atoms rejects the arguments %j with the usage text', async (args) => {
-  await expect(run(args)).rejects.toThrow(usage());
+  expect(run(args)).rejects.toThrow(usage());
 });
 
 test('audit --check passes for a custom root, which has no central atom lane', async () => {
@@ -103,18 +103,18 @@ test('audit --check fails the run when the global runtime cannot be audited', as
   const { fileSystem } = world();
   const empty = { ...fileSystem, readdir: async () => [] };
   const home = `${process.env.HOME ?? ''}/.agents`;
-  await expect(run(['audit', home, '--check'], undefined, () => undefined, empty)).rejects.toThrow(
+  expect(run(['audit', home, '--check'], undefined, () => undefined, empty)).rejects.toThrow(
     'Atom gate failed',
   );
 });
 
 test('audit --check takes no owner id', async () => {
-  await expect(run(['audit', '/agents', 'skill:demo', '--check'])).rejects.toThrow(usage());
+  expect(run(['audit', '/agents', 'skill:demo', '--check'])).rejects.toThrow(usage());
 });
 
 test('the librarian and seal routes reach their owning commands', async () => {
-  await expect(run(['propose'])).rejects.toThrow('Usage');
-  await expect(run(['check'])).rejects.toThrow('Usage');
-  await expect(run(['commit'])).rejects.toThrow('Usage');
-  await expect(run(['seal'])).rejects.toThrow('Usage');
+  expect(run(['propose'])).rejects.toThrow('Usage');
+  expect(run(['check'])).rejects.toThrow('Usage');
+  expect(run(['commit'])).rejects.toThrow('Usage');
+  expect(run(['seal'])).rejects.toThrow('Usage');
 });

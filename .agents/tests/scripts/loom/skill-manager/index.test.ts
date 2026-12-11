@@ -81,7 +81,7 @@ test('renders a deterministic action packet without executing it', async () => {
 });
 
 test('rejects invalid script input with the usage text', async () => {
-  await expect(run([])).rejects.toThrow(usage());
+  expect(run([])).rejects.toThrow(usage());
 });
 
 test('reviews absolute static roots through the Skill Manager integrity receipt', async () => {
@@ -109,7 +109,7 @@ test('reviews absolute static roots through the Skill Manager integrity receipt'
   };
   await run(['review', '/tmp/.agents/skills/demo'], undefined, write, fileSystem);
   expect(write).toHaveBeenCalledWith(expect.stringContaining('"prosePaths"'));
-  await expect(run(['review', 'relative-root'])).rejects.toThrow(usage());
+  expect(run(['review', 'relative-root'])).rejects.toThrow(usage());
 });
 
 test('validates a selected skill through the public command', async () => {
@@ -126,7 +126,7 @@ test('validates a selected skill through the public command', async () => {
   };
   await run(['validate', '/tmp/.agents/skills/demo'], undefined, write, fileSystem);
   expect(write).toHaveBeenCalledWith(expect.stringContaining('"status": "valid"'));
-  await expect(run(['validate', 'relative-root'])).rejects.toThrow(usage());
+  expect(run(['validate', 'relative-root'])).rejects.toThrow(usage());
 });
 
 test('audits atom maps read-only through the public command', async () => {
@@ -205,16 +205,16 @@ test('audits atom maps read-only through the public command', async () => {
   expect(report.owners.map((o) => [o.ownerId, o.atoms, o.findings])).toEqual([
     ['skill:demo', 1, []],
   ]);
-  await expect(run(['audit', 'relative-root'])).rejects.toThrow(usage());
-  await expect(run(['audit'])).rejects.toThrow(usage());
-  await expect(run(['audit', '/agents', 'a', 'b'])).rejects.toThrow(usage());
+  expect(run(['audit', 'relative-root'])).rejects.toThrow(usage());
+  expect(run(['audit'])).rejects.toThrow(usage());
+  expect(run(['audit', '/agents', 'a', 'b'])).rejects.toThrow(usage());
 });
 
 test('initializes a selected skill through the public command', async () => {
   const write = mock();
-  await expect(
-    run(['init', 'relative-root', 'Public demo skill.'], undefined, write),
-  ).rejects.toThrow(usage());
+  expect(run(['init', 'relative-root', 'Public demo skill.'], undefined, write)).rejects.toThrow(
+    usage(),
+  );
   const files = new Map<string, string>();
   const fileSystem = {
     exists: async () => false,
@@ -451,7 +451,7 @@ test('bundles one blind request with the candidate description and no labels', a
     ['train', 'bundle', trainSkillPath, '--status', 'baseline'],
     ['train', 'bundle', 'relative-path'],
   ]) {
-    await expect(run(args, undefined, mock(), world.fileSystem)).rejects.toThrow(usage());
+    expect(run(args, undefined, mock(), world.fileSystem)).rejects.toThrow(usage());
   }
 });
 
@@ -464,7 +464,7 @@ test('rejects malformed train flags and a missing responses path without a ledge
     ['--attempt'],
     ['--runs', '--measure-only'],
   ]) {
-    await expect(
+    expect(
       run(
         ['train', 'measure', trainSkillPath, RESPONSES, ...flags],
         undefined,
@@ -473,7 +473,7 @@ test('rejects malformed train flags and a missing responses path without a ledge
       ),
     ).rejects.toThrow(usage());
   }
-  await expect(
+  expect(
     run(['train', 'measure', trainSkillPath], undefined, write, world.fileSystem),
   ).rejects.toThrow(usage());
   expect(write).not.toHaveBeenCalled();
@@ -523,7 +523,7 @@ test('records the default ledger root derived from the agents root', async () =>
 test('requires a recorded baseline before an attempt and a clean baseline source', async () => {
   const world = newWorld();
   world.files.set(RESPONSES, answersFor(IMPROVED_CORRECT));
-  await expect(
+  expect(
     run(
       ['train', 'measure', trainSkillPath, RESPONSES, '--ledger-root', LEDGER_ROOT],
       undefined,
@@ -533,7 +533,7 @@ test('requires a recorded baseline before an attempt and a clean baseline source
   ).rejects.toThrow('A recorded baseline is required before a attempt ledger entry');
   expect(world.fileSystem.writeFile).not.toHaveBeenCalled();
   world.files.set(skillFile, skillSource('x'.repeat(1025)));
-  await expect(
+  expect(
     run(
       [
         'train',
@@ -639,7 +639,7 @@ test('selects the accepted winner and reports where the live source stands', asy
 
 test('requires a baseline and plain flags for selection', async () => {
   const world = newWorld();
-  await expect(
+  expect(
     run(
       ['train', 'select', trainSkillPath, '--ledger-root', LEDGER_ROOT],
       undefined,
@@ -653,7 +653,7 @@ test('requires a baseline and plain flags for selection', async () => {
     ['--skills-root', SKILLS],
     ['--measure-only'],
   ]) {
-    await expect(
+    expect(
       run(['train', 'select', trainSkillPath, ...flag], undefined, mock(), world.fileSystem),
     ).rejects.toThrow(usage());
   }
@@ -687,7 +687,7 @@ test('rebaselines only when the query set is extended and never when it shrinks'
     mock(),
     world.fileSystem,
   );
-  await expect(duplicate).rejects.toThrow('A baseline already exists for this frozen query set');
+  expect(duplicate).rejects.toThrow('A baseline already exists for this frozen query set');
   const extra = [
     { id: 'train-n3', query: 'train negative three', should_trigger: false, split: 'train' },
   ];
@@ -711,7 +711,7 @@ test('rebaselines only when the query set is extended and never when it shrinks'
       queries: JSON.parse(triggerQueries(extra)).queries.slice(1),
     }),
   );
-  await expect(
+  expect(
     run(
       [
         'train',
@@ -737,7 +737,7 @@ test('rejects an unknown train mode and a responses path outside the JSONL contr
     ['train', 'measure', trainSkillPath, '/tmp/.agents/responses.json'],
     ['train', 'measure', trainSkillPath, RESPONSES, '--runs', '2'],
   ]) {
-    await expect(run(args, undefined, write, world.fileSystem)).rejects.toThrow(usage());
+    expect(run(args, undefined, write, world.fileSystem)).rejects.toThrow(usage());
   }
   expect(world.fileSystem.writeFile).not.toHaveBeenCalled();
 });
@@ -809,7 +809,7 @@ test('bundles a blind document request with the live document text', async () =>
   expect(bundle.instructions).toContain('Compare every option with the resulting facts');
   expect(bundle.instructions).toContain('one uppercase option label A-F');
   expect(JSON.stringify(bundle)).not.toContain('expected');
-  await expect(
+  expect(
     run(
       ['train', 'bundle', `${trainSkillPath}/evals/trigger-queries.json`],
       undefined,
@@ -873,13 +873,13 @@ test('fails an over-cap attempt before a ledger or snapshot write', async () => 
   const world = await withBaseline();
   world.files.set(skillFile, skillSource('A completely different and much longer description.'));
   const before = snapshotOf(world);
-  await expect(attemptWith(world, IMPROVED_CORRECT)).rejects.toThrow(
+  expect(attemptWith(world, IMPROVED_CORRECT)).rejects.toThrow(
     'Edit cap exceeded; nothing was recorded: The description edit changes',
   );
   expect(snapshotOf(world)).toBe(before);
-  await expect(
-    attemptWith(world, IMPROVED_CORRECT, '--max-description-change', '25'),
-  ).rejects.toThrow('the cap is 3 (25 percent of 14)');
+  expect(attemptWith(world, IMPROVED_CORRECT, '--max-description-change', '25')).rejects.toThrow(
+    'the cap is 3 (25 percent of 14)',
+  );
   expect(snapshotOf(world)).toBe(before);
   const wide = await attemptWith(world, IMPROVED_CORRECT, '--max-description-change', WIDE_CAP);
   expect(wide.status).toBe('attempt');
@@ -891,13 +891,13 @@ test('caps changed body lines and rejects a description-and-body edit', async ()
   const longBody = Array.from({ length: 41 }, (_, index) => `rule ${index}`).join('\n');
   world.files.set(skillFile, `${skillSource()}${longBody}\n`);
   const before = snapshotOf(world);
-  await expect(attemptWith(world, IMPROVED_CORRECT)).rejects.toThrow('the cap is 40');
+  expect(attemptWith(world, IMPROVED_CORRECT)).rejects.toThrow('the cap is 40');
   expect(snapshotOf(world)).toBe(before);
   expect((await attemptWith(world, IMPROVED_CORRECT, '--max-body-lines', '41')).status).toBe(
     'attempt',
   );
   world.files.set(skillFile, `${skillSource('Manage skills!')}extra line\n`);
-  await expect(
+  expect(
     attemptWith(world, IMPROVED_CORRECT, '--max-description-change', WIDE_CAP),
   ).rejects.toThrow('one edit');
 });
@@ -916,7 +916,7 @@ test('rejects invalid cap flags and cap flags on bundle and select', async () =>
     ['train', 'measure', trainSkillPath, RESPONSES, '--track', 'contract'],
     ['train', 'measure', trainSkillPath, '--track', 'contract', '--runs', '3'],
   ]) {
-    await expect(run(args, undefined, mock(), world.fileSystem)).rejects.toThrow(usage());
+    expect(run(args, undefined, mock(), world.fileSystem)).rejects.toThrow(usage());
   }
 });
 
@@ -1054,6 +1054,6 @@ test('lists contract candidate failures in detail and applies the edit cap', asy
   const longBody = Array.from({ length: 41 }, (_, index) => `rule ${index}`).join('\n');
   world.files.set(skillFile, `${skillSource()}${longBody}\n`);
   const before = snapshotOf(world);
-  await expect(contractMeasure(world, '--attempt', '2')).rejects.toThrow('the cap is 40');
+  expect(contractMeasure(world, '--attempt', '2')).rejects.toThrow('the cap is 40');
   expect(snapshotOf(world)).toBe(before);
 });

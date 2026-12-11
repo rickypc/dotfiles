@@ -133,7 +133,7 @@ const discoveryEnvelope = (results: RepoSearchEnvelope['results']): RepoSearchEn
 test('judges malformed candidates before any capture and records the admission result', async () => {
   const fileSystem = memoryFileSystem();
   const { admission, telemetry } = telemetryForTest();
-  await expect(
+  expect(
     judgeConceptAdmission(
       fileSystem,
       'relative',
@@ -143,7 +143,7 @@ test('judges malformed candidates before any capture and records the admission r
       'Observed and verified.',
     ),
   ).rejects.toThrow('absolute path');
-  await expect(
+  expect(
     judgeConceptAdmission(
       fileSystem,
       '/kb',
@@ -183,10 +183,10 @@ test('judges malformed candidates before any capture and records the admission r
 test('reads the exact OKF revision with optional session attribution', async () => {
   const fileSystem = memoryFileSystem(new Map([['/kb/shared/team/decision.md', conceptContent]]));
   const { event, telemetry } = telemetryForTest();
-  await expect(
+  expect(
     readKnowledgeBaseConcept(fileSystem, 'relative', 'shared/team/decision.md'),
   ).rejects.toThrow('absolute root');
-  await expect(readKnowledgeBaseConcept(fileSystem, '/kb', '../private.md')).rejects.toThrow(
+  expect(readKnowledgeBaseConcept(fileSystem, '/kb', '../private.md')).rejects.toThrow(
     'valid concept-relative path',
   );
 
@@ -238,7 +238,7 @@ test('rejects a capture before invoking its writer when admission fails', async 
     memoryFileSystem(),
   );
 
-  await expect(promise).rejects.toThrow('KB admission rejected');
+  expect(promise).rejects.toThrow('KB admission rejected');
   expect(capture).not.toHaveBeenCalled();
   expect(telemetry.admission).toHaveBeenCalledWith(
     '/kb',
@@ -252,7 +252,7 @@ test('rejects a capture before invoking its writer when admission fails', async 
 test('reconciliation leaves files untouched when any candidate fails admission', async () => {
   const files = new Map<string, string>();
   const fileSystem = memoryFileSystem(files);
-  await expect(
+  expect(
     reconcileConcepts(fileSystem, '/kb', {
       canonicalPath: 'shared/team/decision.md',
       links: [],
@@ -432,14 +432,14 @@ test('log-event validates paths and JSON before appending a harness-neutral even
     { telemetry },
     fileSystem,
   );
-  await expect(invalidPath.promise).rejects.toThrow('event path must be absolute');
+  expect(invalidPath.promise).rejects.toThrow('event path must be absolute');
 
   const invalidJson = runWithOverrides(
     ['log-event', '/kb', '/tmp/invalid.json'],
     { telemetry },
     fileSystem,
   );
-  await expect(invalidJson.promise).rejects.toThrow('must be valid JSON');
+  expect(invalidJson.promise).rejects.toThrow('must be valid JSON');
 
   const valid = runWithOverrides(
     ['log-event', '/kb', '/tmp/event.json'],

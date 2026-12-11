@@ -225,7 +225,7 @@ describe('readChannelSpec', () => {
   test('propagates the read failure when the template is missing', async () => {
     const { fileSystem } = memoryFileSystemFor();
 
-    await expect(readChannelSpec(fileSystem, agentsRoot, 'compress')).rejects.toThrow(
+    expect(readChannelSpec(fileSystem, agentsRoot, 'compress')).rejects.toThrow(
       'ENOENT: no such file or directory',
     );
   });

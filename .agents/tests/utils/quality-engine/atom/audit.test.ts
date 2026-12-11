@@ -216,17 +216,17 @@ test('tolerates a malformed comprehension set and a non-string failure', async (
 });
 
 test('rejects an unknown owner, a malformed manifest, and an invalid policy', async () => {
-  await expect(audit(filesFor(), 'skill:none')).rejects.toThrow('No owner with the atoms lane');
+  expect(audit(filesFor(), 'skill:none')).rejects.toThrow('No owner with the atoms lane');
   for (const text of [
     JSON.stringify(['x']),
     JSON.stringify({ owners: [] }),
     JSON.stringify({ policy: {} }),
   ]) {
-    await expect(audit(filesFor({ [`${root}/evals/manifest.json`]: text }))).rejects.toThrow(
+    expect(audit(filesFor({ [`${root}/evals/manifest.json`]: text }))).rejects.toThrow(
       'no policy or owners',
     );
   }
-  await expect(
+  expect(
     audit(filesFor({ [`${root}/evals/manifest.json`]: manifestText([], { maxDocumentChars: 1 }) })),
   ).rejects.toThrow('Atom check policy fields');
 });

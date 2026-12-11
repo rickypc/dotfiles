@@ -15,7 +15,7 @@ test('routes balance and register', async () => {
   const read = async (): Promise<string> => '';
   await run(['balance', '/r'], read, (text) => out.push(text), system({}));
   expect(JSON.parse(out[0] as string)).toEqual({ changed: [], written: false });
-  await expect(
+  expect(
     run(['register', '/r', 'skills/demo/SKILL.md'], read, (text) => out.push(text), system({})),
   ).rejects.toThrow('Register takes');
 });

@@ -194,13 +194,11 @@ test('the SDK MCP client speaks the fixture protocol directly', async () => {
 });
 
 test('both MCP clients return undefined for unavailable servers', async () => {
-  await expect(
-    createSdkMcpClient('definitely-missing-repo-search-binary', []),
-  ).resolves.toBeUndefined();
-  await expect(
+  expect(createSdkMcpClient('definitely-missing-repo-search-binary', [])).resolves.toBeUndefined();
+  expect(
     createBuiltinMcpClient('definitely-missing-repo-search-binary', []),
   ).resolves.toBeUndefined();
-  await expect(createBuiltinMcpClient('bun', ['-e', 'Bun.exit(0)'])).resolves.toBeUndefined();
+  expect(createBuiltinMcpClient('bun', ['-e', 'Bun.exit(0)'])).resolves.toBeUndefined();
 });
 
 test('the mcp transport settles its close even when the client close fails', async () => {
@@ -217,7 +215,7 @@ test('the mcp transport settles its close even when the client close fails', asy
     ],
   });
   expect(probe.transport?.kind).toBe('mcp');
-  await expect(probe.transport?.close()).resolves.toBeUndefined();
+  expect(probe.transport?.close()).resolves.toBeUndefined();
 });
 
 test('a forced MCP probe moves past failing and throwing clients, then reports unavailable', async () => {
@@ -357,7 +355,7 @@ test('the CLI transport maps exit codes and backend errors onto the envelope', a
     throw new Error('spawn failed');
   });
   const failing = (await probeRepoSearchTransport({ executor: throwing, force: 'cli' })).transport;
-  await expect(failing?.call({ args: {}, tool: 'list_projects' })).resolves.toMatchObject({
+  expect(failing?.call({ args: {}, tool: 'list_projects' })).resolves.toMatchObject({
     error: 'spawn failed',
     isError: true,
   });
@@ -406,7 +404,7 @@ test('the built-in client rejects a server error response after ignoring noise',
     // biome-ignore lint/security/noSecrets: deterministic test or regex fixture content, not a credential
     'Bun.stdout.write(\'{"jsonrpc":"2.0","id":1,"error":{"message":"boom"}}\\n\');',
   ].join('');
-  await expect(createBuiltinMcpClient('bun', ['-e', noisyServer])).resolves.toBeUndefined();
+  expect(createBuiltinMcpClient('bun', ['-e', noisyServer])).resolves.toBeUndefined();
 });
 
 test('the built-in client times out a hanging tool call', async () => {
@@ -414,7 +412,7 @@ test('the built-in client times out a hanging tool call', async () => {
   if (!client) {
     throw new Error('Expected the built-in MCP client to connect.');
   }
-  await expect(client.callTool('hang', {}, 50)).rejects.toThrow('timed out');
+  expect(client.callTool('hang', {}, 50)).rejects.toThrow('timed out');
   await client.close();
 });
 
@@ -424,7 +422,7 @@ test('the built-in client ignores non-JSON server output while settling initiali
     // biome-ignore lint/security/noSecrets: deterministic test or regex fixture content, not a credential
     'Bun.stdout.write(\'{"jsonrpc":"2.0","id":1,"error":{"message":"boom"}}\\n\');',
   ].join('');
-  await expect(createBuiltinMcpClient('bun', ['-e', junkServer])).resolves.toBeUndefined();
+  expect(createBuiltinMcpClient('bun', ['-e', junkServer])).resolves.toBeUndefined();
 });
 
 test('parseBackendEnvelope keeps scanning past a JSON object without a content key', () => {
@@ -480,7 +478,7 @@ test('the built-in client rejects pending waiters when the stdout read stream fa
         }),
       };
     }) as unknown as typeof Bun.spawn;
-    await expect(createBuiltinMcpClient('bun', ['-e', ''])).resolves.toBeUndefined();
+    expect(createBuiltinMcpClient('bun', ['-e', ''])).resolves.toBeUndefined();
   } finally {
     bunGlobal.spawn = realSpawn;
     if (previousXdgCacheHome === undefined) {

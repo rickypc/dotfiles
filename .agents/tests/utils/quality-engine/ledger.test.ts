@@ -106,7 +106,7 @@ describe('readLedgerRows and appendLedgerRow', () => {
     const { fileSystem, files } = memory();
     await appendLedgerRow(fileSystem, '/l.jsonl', 'x', { n: 1 }, sha);
     const before = files.get('/l.jsonl');
-    await expect(appendLedgerRow(fileSystem, '/l.jsonl', 'x', { n: 1 }, sha)).rejects.toThrow(
+    expect(appendLedgerRow(fileSystem, '/l.jsonl', 'x', { n: 1 }, sha)).rejects.toThrow(
       'already holds the row',
     );
     expect(files.get('/l.jsonl')).toBe(before);
@@ -114,7 +114,7 @@ describe('readLedgerRows and appendLedgerRow', () => {
 
   test('refuses to append to a ledger that holds an unsealed row', async () => {
     const { fileSystem } = memory({ '/l.jsonl': '{"id":"old-1"}\n' });
-    await expect(appendLedgerRow(fileSystem, '/l.jsonl', 'x', { n: 1 }, sha)).rejects.toThrow(
+    expect(appendLedgerRow(fileSystem, '/l.jsonl', 'x', { n: 1 }, sha)).rejects.toThrow(
       'not sealed',
     );
   });

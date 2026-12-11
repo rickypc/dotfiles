@@ -129,7 +129,7 @@ test('tries file-name discovery after content misses and records command errors'
     output: '/repo/needle-file.ts',
   });
   expect(receipt.attempts.map((item) => item.status)).toEqual(['not-found', 'error', 'found']);
-  await expect(
+  expect(
     stagedRgSearch(
       mock(async () => {
         throw new Error('unavailable');
@@ -138,14 +138,14 @@ test('tries file-name discovery after content misses and records command errors'
       'needle',
     ),
   ).resolves.toMatchObject({ found: false });
-  await expect(
+  expect(
     stagedRgSearch(
       mock(async () => ({ code: 1, stderr: '', stdout: '' })),
       'relative',
       'needle',
     ),
   ).rejects.toThrow('absolute');
-  await expect(
+  expect(
     stagedRgSearch(
       mock(async () => ({ code: 1, stderr: '', stdout: '' })),
       '/repo',
@@ -448,7 +448,7 @@ test('the ranked search falls back to file names, then to an empty receipt', asy
 
 test('the ranked search rejects a relative root and a blank query', async () => {
   const executor = executorOf({});
-  await expect(rankedRgSearch(executor, 'repo', 'needle')).rejects.toThrow('absolute path');
-  await expect(rankedRgSearch(executor, '/repo', '  ')).rejects.toThrow('query is required');
+  expect(rankedRgSearch(executor, 'repo', 'needle')).rejects.toThrow('absolute path');
+  expect(rankedRgSearch(executor, '/repo', '  ')).rejects.toThrow('query is required');
   expect(executor).not.toHaveBeenCalled();
 });

@@ -30,8 +30,8 @@ test('evaluates a matrix in one deterministic script phase', async () => {
   expect(write).toHaveBeenCalledWith(expect.stringContaining('passed'));
   await run(['evaluate', 'baseline', '/matrix', '/target'], read, write);
   await run(['evaluate', 'challenge', '/matrix', '/target'], read, write);
-  await expect(run(['evaluate', 'candidate', '/matrix'])).rejects.toThrow(usage());
-  await expect(run(['evaluate', 'invalid', '/matrix', '/target'], read)).rejects.toThrow(usage());
+  expect(run(['evaluate', 'candidate', '/matrix'])).rejects.toThrow(usage());
+  expect(run(['evaluate', 'invalid', '/matrix', '/target'], read)).rejects.toThrow(usage());
 });
 
 test('batches independent matrix and skill-file pairs into one receipt', async () => {
@@ -61,10 +61,10 @@ test('batches independent matrix and skill-file pairs into one receipt', async (
   );
   expect(read).toHaveBeenCalledTimes(4);
   expect(write).toHaveBeenCalledWith(expect.stringContaining('"phase": "candidate"'));
-  await expect(
-    run(['batch', 'intent', 'baseline', '/matrix.jsonl', '/skills/a'], read),
-  ).rejects.toThrow('ending in /SKILL.md');
-  await expect(run(['batch', 'intent', 'baseline'], read)).rejects.toThrow(usage());
+  expect(run(['batch', 'intent', 'baseline', '/matrix.jsonl', '/skills/a'], read)).rejects.toThrow(
+    'ending in /SKILL.md',
+  );
+  expect(run(['batch', 'intent', 'baseline'], read)).rejects.toThrow(usage());
 });
 
 test('dispatches the public ratchet command with its read and output adapters', async () => {

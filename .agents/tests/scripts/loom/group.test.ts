@@ -71,11 +71,11 @@ describe('groupBody', () => {
     [['alpha', '1', '2', '3'], 'grp alpha takes <a> [b].'],
     [['beta', 'extra'], 'grp beta takes no arguments.'],
   ])('refuses the arguments %j', async (positionals, message) => {
-    await expect(group.run(inputOf(positionals), context)).rejects.toThrow(message);
+    expect(group.run(inputOf(positionals), context)).rejects.toThrow(message);
   });
 
   test('refuses a flag the chosen sub-verb does not declare but accepts its own', async () => {
-    await expect(group.run(inputOf(['alpha', 'x'], { mode: 'fast' }), context)).rejects.toThrow(
+    expect(group.run(inputOf(['alpha', 'x'], { mode: 'fast' }), context)).rejects.toThrow(
       'grp alpha does not take --mode.',
     );
     expect(

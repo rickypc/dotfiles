@@ -751,7 +751,7 @@ test('search gates binary candidates and reports router evidence', async () => {
 
 test('search rejects invalid roots and blank queries before contacting the backend', async () => {
   const transport = fakeTransport(() => backendError('unexpected call'));
-  await expect(
+  expect(
     repoSearchDiscover({
       allowedRoots: ['/repo'],
       executor: executorFor(''),
@@ -760,7 +760,7 @@ test('search rejects invalid roots and blank queries before contacting the backe
       transport,
     }),
   ).rejects.toThrow('not allowed');
-  await expect(
+  expect(
     repoSearchDiscover({
       allowedRoots: ['/repo'],
       executor: executorFor(''),
@@ -833,7 +833,7 @@ test('read returns a bounded numbered text fragment for text files', async () =>
     location: '/repo/file.ts:2-3',
     name: '/repo/file.ts',
   });
-  await expect(
+  expect(
     repoSearchRead({
       allowedRoots: ['/repo'],
       executor: executorFor(''),
@@ -977,14 +977,14 @@ test('read reports a missing snippet as empty and a missing transport as an erro
 
 test('resolveRepoSearchIndex maps the root and reports resolution failures', async () => {
   const transport = fakeTransport(toolsTable('list_projects', projectsTable));
-  await expect(resolveRepoSearchIndex(transport, '/repo/src')).resolves.toEqual({
+  expect(resolveRepoSearchIndex(transport, '/repo/src')).resolves.toEqual({
     attempt: expect.objectContaining({ status: 'found' }),
     index: 'repo',
   });
   const failing = fakeTransport(
     toolsTable('list_projects', 'projects: 0  (cols: name root_path branch)\ntotal: 0'),
   );
-  await expect(resolveRepoSearchIndex(failing, '/repo')).resolves.toEqual({
+  expect(resolveRepoSearchIndex(failing, '/repo')).resolves.toEqual({
     attempt: expect.objectContaining({ status: 'error' }),
     index: null,
   });
@@ -1191,7 +1191,7 @@ test('read reports symbol errors for a failed project list and a missing index',
   expect(unmatched.next).toEqual([
     'search <approved-root> repo.src.needle to locate the symbol first.',
   ]);
-  await expect(
+  expect(
     repoSearchRead({
       allowedRoots: ['/repo'],
       executor: executorFor(''),

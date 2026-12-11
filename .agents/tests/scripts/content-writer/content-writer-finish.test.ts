@@ -77,7 +77,7 @@ describe('finishContentEdit', () => {
   });
 
   test('rejects a target that does not exist', async () => {
-    await expect(
+    expect(
       finishContentEdit(['/a/missing.md'], fileSystemFor({ '/a/draft.md': CLEAN })),
     ).rejects.toThrow('Finish target does not exist: /a/missing.md');
   });

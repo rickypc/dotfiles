@@ -303,7 +303,7 @@ test('fails when the reader wrote no intent answers', async () => {
     }
     return result;
   });
-  await expect(
+  expect(
     evaluateBatch(
       request([{ candidates: [{ id: 'edit', intents, source: 'NEW rule' }], document: 'doc.md' }]),
       deps,
@@ -314,13 +314,13 @@ test('fails when the reader wrote no intent answers', async () => {
 
 test('reports a failed reader with the sandbox hint only for a no-adapter envelope', async () => {
   const request1 = request([{ candidates: [{ id: 'c' }], document: 'doc.md' }]);
-  await expect(evaluateBatch(request1, readerSetup({}, 2).deps, hooks)).rejects.toThrow(
+  expect(evaluateBatch(request1, readerSetup({}, 2).deps, hooks)).rejects.toThrow(
     'objective reader exited 1 (no GPU adapter: run this command outside the sandbox): boom',
   );
-  await expect(evaluateBatch(request1, readerSetup({}, 1).deps, hooks)).rejects.toThrow(
+  expect(evaluateBatch(request1, readerSetup({}, 1).deps, hooks)).rejects.toThrow(
     'objective reader exited 1: boom',
   );
-  await expect(evaluateBatch(request1, readerSetup({}, 3).deps, hooks)).rejects.toThrow(
+  expect(evaluateBatch(request1, readerSetup({}, 3).deps, hooks)).rejects.toThrow(
     'objective reader exited 1: {"data":{"reason":"integrity"}}',
   );
 });
@@ -328,7 +328,7 @@ test('reports a failed reader with the sandbox hint only for a no-adapter envelo
 test('fails when the reader wrote no answers for a candidate', async () => {
   const { deps, executor } = readerSetup();
   executor.mockImplementation(async () => ({ code: 0, stderr: '', stdout: '' }));
-  await expect(
+  expect(
     evaluateBatch(request([{ candidates: [{ id: 'c' }], document: 'doc.md' }]), deps, hooks),
   ).rejects.toThrow('The reader wrote no answers for doc.md (c).');
 });
@@ -352,7 +352,7 @@ test.each([
   ],
 ])('rejects %s before the reader runs', async (_name, files, document, message) => {
   const setup = readerSetup(files);
-  await expect(
+  expect(
     evaluateBatch(request([{ candidates: [{ id: 'c' }], document }]), setup.deps, hooks),
   ).rejects.toThrow(message);
   expect(setup.executor).not.toHaveBeenCalled();
@@ -542,7 +542,7 @@ test('fails when the reader wrote no counterfactual answers', async () => {
     }
     return result;
   });
-  await expect(
+  expect(
     evaluateBatch(request([{ candidates: [{ id: 'current' }], document: 'doc.md' }]), deps, hooks),
   ).rejects.toThrow('no counterfactual answers');
 });

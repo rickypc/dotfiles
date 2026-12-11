@@ -125,7 +125,7 @@ describe('certificate retry', () => {
     const network = mock(async () => {
       throw new Error('socket closed');
     });
-    await expect(createRetryingFetch(network, () => [])('https://x.test/')).rejects.toThrow(
+    expect(createRetryingFetch(network, () => [])('https://x.test/')).rejects.toThrow(
       'socket closed',
     );
     expect(network).toHaveBeenCalledTimes(1);
@@ -133,7 +133,7 @@ describe('certificate retry', () => {
     const persistent = mock(async () => {
       throw certificateError;
     });
-    await expect(createRetryingFetch(persistent, () => [])('https://x.test/')).rejects.toBe(
+    expect(createRetryingFetch(persistent, () => [])('https://x.test/')).rejects.toBe(
       certificateError,
     );
     expect(persistent).toHaveBeenCalledTimes(2);

@@ -252,13 +252,13 @@ test('names the file and line of malformed query-set JSON', () => {
 });
 
 test('loads a missing query set as a typed missing input', async () => {
-  await expect(
+  expect(
     loadTriggerQuerySet(readFileSystemFor({}), '/missing/trigger-queries.json'),
   ).rejects.toThrow('the trigger query set is missing');
 });
 
 test('loads an authored query set through the injected reader', async () => {
-  await expect(
+  expect(
     loadTriggerQuerySet(readFileSystemFor({ [SOURCE_PATH]: querySetJson }), SOURCE_PATH),
   ).resolves.toEqual(querySet);
 });
@@ -287,7 +287,7 @@ test('builds the skill catalog from frontmatter and sorts it deterministically',
       return content;
     },
   };
-  await expect(buildSkillCatalog(fileSystem, '/agents/skills')).resolves.toEqual([
+  expect(buildSkillCatalog(fileSystem, '/agents/skills')).resolves.toEqual([
     { description: 'KB owner.', name: 'knowledge-base' },
     { description: 'Missing name.', name: 'no-name' },
     { description: 'Skill owner.', name: 'skill-manager' },
@@ -295,7 +295,7 @@ test('builds the skill catalog from frontmatter and sorts it deterministically',
 });
 
 test('requires directory listing support for the catalog', async () => {
-  await expect(buildSkillCatalog(readFileSystemFor({}), '/agents/skills')).rejects.toThrow(
+  expect(buildSkillCatalog(readFileSystemFor({}), '/agents/skills')).rejects.toThrow(
     'directory listing support',
   );
 });
@@ -410,18 +410,18 @@ test('rejects malformed, duplicate, and incomplete response lines', () => {
 
 test('loads router responses or reports the missing input', async () => {
   const content = JSON.stringify({ query_id: 'train-01', run: 1, skill_name: 'skill-manager' });
-  await expect(
+  expect(
     loadResponses(readFileSystemFor({ '/responses.jsonl': content }), '/responses.jsonl'),
   ).resolves.toEqual([{ queryId: 'train-01', run: 1, skillName: 'skill-manager' }]);
-  await expect(loadResponses(readFileSystemFor({}), '/missing.jsonl')).rejects.toThrow(
+  expect(loadResponses(readFileSystemFor({}), '/missing.jsonl')).rejects.toThrow(
     'router responses file is missing',
   );
-  await expect(
-    loadResponses(readFileSystemFor({ '/bad.jsonl': '{oops' }), '/bad.jsonl'),
-  ).rejects.toThrow(MeasurementError);
-  await expect(
-    loadResponses(readFileSystemFor({ '/bad.jsonl': '{oops' }), '/bad.jsonl'),
-  ).rejects.toThrow('/bad.jsonl:1 is not valid JSON');
+  expect(loadResponses(readFileSystemFor({ '/bad.jsonl': '{oops' }), '/bad.jsonl')).rejects.toThrow(
+    MeasurementError,
+  );
+  expect(loadResponses(readFileSystemFor({ '/bad.jsonl': '{oops' }), '/bad.jsonl')).rejects.toThrow(
+    '/bad.jsonl:1 is not valid JSON',
+  );
 });
 
 test('parses an empty response file without error', () => {

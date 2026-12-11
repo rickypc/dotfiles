@@ -275,7 +275,7 @@ test('central training commands reject stale activation and case fingerprints', 
     );
     const activationPath = `${path.resolve(import.meta.dir, '../../../..')}/evals/skills/demo/trigger-queries.json`;
     fixture.files.set(activationPath, `${fixture.files.get(activationPath)} `);
-    await expect(
+    expect(
       runSkillManager(
         ['train', 'bundle', fixture.skillPath],
         undefined,
@@ -287,7 +287,7 @@ test('central training commands reject stale activation and case fingerprints', 
     const root = path.resolve(import.meta.dir, '../../../..');
     const casePath = `${root}/evals/skills/demo/cases.jsonl`;
     fixture.files.set(casePath, `${fixture.files.get(casePath)} `);
-    await expect(
+    expect(
       runSkillManager(
         ['train', 'measure', fixture.skillPath, '--track', 'contract', '--measure-only'],
         undefined,
@@ -437,9 +437,7 @@ test.each([
     (manifest.artifacts as Record<string, unknown>).atoms = maps;
   }
   fixture.files.set(fixture.manifestPath, JSON.stringify(manifest));
-  await expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
-    message,
-  );
+  expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(message);
 });
 
 test.each([[[]], [['evals/skills/demo/atoms/SKILL.md']]])(
@@ -459,7 +457,7 @@ test.each([[[]], [['evals/skills/demo/atoms/SKILL.md']]])(
 
 test('fails closed when a global skill manifest is missing despite complete legacy evals', async () => {
   const fixture = centralSkillFixtureFor(null);
-  await expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
+  expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
     'central evaluation manifest is missing',
   );
   expect(fixture.reads).not.toContain('/test-home/.agents/skills/demo/evals/cases.jsonl');
@@ -480,7 +478,7 @@ test('rejects a central skill artifact path that escapes its owner scope', async
     sourceRubric: 'evals/skills/demo/rubric.md',
     sources: [],
   });
-  await expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
+  expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
     'cases path must stay inside the central skill scope',
   );
   expect(fixture.reads).not.toContain('/test-home/outside.jsonl');
@@ -568,10 +566,9 @@ test('rejects malformed central artifact and comprehension mappings', async () =
     const manifest = JSON.parse(manifestText ?? '') as Record<string, unknown>;
     update(manifest);
     fixture.files.set(fixture.manifestPath, JSON.stringify(manifest));
-    await expect(
-      validateSkillEvaluations(fixture.fileSystem, fixture.skillPath),
-      label,
-    ).rejects.toThrow(expectedMessage);
+    expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath), label).rejects.toThrow(
+      expectedMessage,
+    );
   }
 });
 
@@ -645,10 +642,9 @@ test('rejects malformed central source inventories and owner metadata', async ()
     const manifest = JSON.parse(manifestText ?? '') as Record<string, unknown>;
     update(manifest);
     fixture.files.set(fixture.manifestPath, JSON.stringify(manifest));
-    await expect(
-      validateSkillEvaluations(fixture.fileSystem, fixture.skillPath),
-      label,
-    ).rejects.toThrow(expectedMessage);
+    expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath), label).rejects.toThrow(
+      expectedMessage,
+    );
   }
 });
 
@@ -659,7 +655,7 @@ test('rejects non-object and invalid JSON central manifests', async () => {
   ]) {
     const fixture = centralSkillFixtureFor();
     fixture.files.set(fixture.manifestPath, content);
-    await expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
+    expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
       expectedMessage,
     );
   }
@@ -671,7 +667,7 @@ test('rejects stale central activation, case, and comprehension inputs', async (
     '/test-home/.agents/evals/skills/demo/trigger-queries.json',
     `${triggerQueriesFor()} `,
   );
-  await expect(
+  expect(
     validateSkillEvaluations(triggerFixture.fileSystem, triggerFixture.skillPath),
   ).rejects.toThrow('activation-query fingerprint is stale');
 
@@ -680,9 +676,9 @@ test('rejects stale central activation, case, and comprehension inputs', async (
     '/test-home/.agents/evals/skills/demo/cases.jsonl',
     `${evaluationCasesFor()} `,
   );
-  await expect(
-    validateSkillEvaluations(caseFixture.fileSystem, caseFixture.skillPath),
-  ).rejects.toThrow('case-matrix fingerprint is stale');
+  expect(validateSkillEvaluations(caseFixture.fileSystem, caseFixture.skillPath)).rejects.toThrow(
+    'case-matrix fingerprint is stale',
+  );
 
   const comprehensionFixture = centralSkillFixtureFor();
   const comprehensionPath = '/test-home/.agents/evals/skills/demo/comprehension/SKILL.json';
@@ -694,7 +690,7 @@ test('rejects stale central activation, case, and comprehension inputs', async (
     firstQuery.id = 'changed-id';
   }
   comprehensionFixture.files.set(comprehensionPath, JSON.stringify(set));
-  await expect(
+  expect(
     validateSkillEvaluations(comprehensionFixture.fileSystem, comprehensionFixture.skillPath),
   ).rejects.toThrow('comprehension IDs or count are stale');
 });
@@ -702,7 +698,7 @@ test('rejects stale central activation, case, and comprehension inputs', async (
 test('requires a nonblank shared rubric for central skill evaluation', async () => {
   const fixture = centralSkillFixtureFor();
   fixture.files.set('/test-home/.agents/evals/rubric.md', '  \n');
-  await expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
+  expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
     'nonblank evaluation rubric',
   );
 });

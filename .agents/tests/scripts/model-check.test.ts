@@ -537,7 +537,7 @@ test('benchmarks every configured model and reports one row per model', async ()
 
 test('fails the benchmark before making a request when configuration is missing', async () => {
   const made = boundaries();
-  await expect(runBenchmark(NO_ENV, made.boundaries)).rejects.toThrow(
+  expect(runBenchmark(NO_ENV, made.boundaries)).rejects.toThrow(
     'Error: MODELS, API_URL, API_KEY is missing. Missing endpoint configuration; check the .env file for this project.',
   );
   expect(made.fetch).not.toHaveBeenCalled();

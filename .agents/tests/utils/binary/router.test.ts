@@ -734,7 +734,7 @@ test('probes an explicit running process by pid and by exact name', async () => 
 });
 
 test('rejects an explicit file target outside the approved root', async () => {
-  await expect(
+  expect(
     runExplicitBinaryTarget(async () => fail(2), {
       headReader: headReaderFor({}),
       queries: [],

@@ -90,7 +90,7 @@ test('importPlan without a delta record keeps the concept free of a delta sectio
 });
 
 test('importPlan rejects a malformed delta record before writing the concept', async () => {
-  await expect(importWith('{oops')).rejects.toThrow(/Delta record must be valid JSON/u);
+  expect(importWith('{oops')).rejects.toThrow(/Delta record must be valid JSON/u);
 });
 
 test('the import-plan command carries the delta concept through the CLI receipt', async () => {

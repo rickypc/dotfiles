@@ -236,7 +236,7 @@ export const createBuiltinMcpClient = async (
     );
     writer.flush();
   } catch {
-    await process.kill(9);
+    process.kill(9);
     return undefined;
   }
   return {
@@ -245,7 +245,7 @@ export const createBuiltinMcpClient = async (
         await request('tools/call', { arguments: args, name }, timeoutMs ?? defaultCallTimeoutMs),
       ),
     close: async () => {
-      await process.kill(9);
+      process.kill(9);
       await pump;
     },
   };

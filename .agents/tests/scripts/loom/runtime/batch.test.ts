@@ -232,9 +232,9 @@ test('releases the model of a failing document and stops the batch', async () =>
     }
     return hooks.answerAll(model, bundle, readerDeps);
   };
-  await expect(
-    runBatch(['/in/batch.json'], deps, { ...hooks, answerAll: failOnSecond }),
-  ).rejects.toThrow('reader failed');
+  expect(runBatch(['/in/batch.json'], deps, { ...hooks, answerAll: failOnSecond })).rejects.toThrow(
+    'reader failed',
+  );
   expect(writes.has('/o/a')).toBe(true);
   expect(writes.has('/o/b')).toBe(false);
   expect(writes.has('/o/c')).toBe(false);
@@ -283,7 +283,7 @@ test.each([[[]], [['relative.json']], [['/a.json', '/b.json']]])(
   'runBatch rejects arguments %j with the usage text',
   async (args) => {
     const { deps, hooks } = setup({}, [modelOf()]);
-    await expect(runBatch(args, deps, hooks)).rejects.toThrow('fail: USAGE');
+    expect(runBatch(args, deps, hooks)).rejects.toThrow('fail: USAGE');
   },
 );
 

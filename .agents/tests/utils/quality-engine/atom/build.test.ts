@@ -263,9 +263,7 @@ test.each([
   ],
 ])('rebuild rejects %s', async (_name, ownerId, extra, message) => {
   const { fileSystem } = world(extra);
-  await expect(rebuildAtomMaps(fileSystem, '/r', { ownerId, write: true })).rejects.toThrow(
-    message,
-  );
+  expect(rebuildAtomMaps(fileSystem, '/r', { ownerId, write: true })).rejects.toThrow(message);
 });
 
 test('rebuild accepts and preserves canonical CRLF manifest formatting', async () => {

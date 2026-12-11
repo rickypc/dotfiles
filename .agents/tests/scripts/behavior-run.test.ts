@@ -246,12 +246,12 @@ test('CLI binds expected cases to the root manifest', async () => {
     '/metadata.json',
     JSON.stringify({ ...metadata, evaluationId: '22222222-2222-4222-8222-222222222222' }),
   );
-  await expect(
+  expect(
     run(['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl']),
   ).rejects.toThrow('does not match evals/manifest.json');
   files.set('/metadata.json', JSON.stringify(metadata));
   files.set(BEHAVIOR_RUN_ROOT_MANIFEST_PATH, JSON.stringify({}));
-  await expect(
+  expect(
     run(['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl']),
   ).rejects.toThrow('Root evaluation manifest must contain a nonblank evaluationId');
 });
@@ -276,14 +276,14 @@ test('CLI prepares blind versioned target bundles', async () => {
     `runId: \`run-${metadata.runIndex}-${metadata.runId}\``,
   );
   files.set('/metadata.json', JSON.stringify({ ...metadata, outputReferenceVersion: 1 }));
-  await expect(
+  expect(
     run(['target', '/cases.jsonl', '/source.md', evaluationCase.id, '/metadata.json']),
   ).rejects.toThrow('Versioned target metadata requires outputReferenceVersion 2');
   files.set(
     '/metadata.json',
     JSON.stringify({ ...metadata, outputReferenceVersion: 2, runIndex: 0 }),
   );
-  await expect(
+  expect(
     run(['target', '/cases.jsonl', '/source.md', evaluationCase.id, '/metadata.json']),
   ).rejects.toThrow('Versioned target metadata requires outputReferenceVersion 2');
   files.set('/metadata.json', JSON.stringify(metadata));
@@ -334,7 +334,7 @@ test('CLI seals runId-linked captures as provisional receipts', async () => {
       metadata: { ...metadata, evaluationId: '22222222-2222-4222-8222-222222222222' },
     }),
   );
-  await expect(
+  expect(
     run(['seal', '/cases.jsonl', '/expected.json', '/target.jsonl', '/grader.jsonl']),
   ).rejects.toThrow('does not match evals/manifest.json');
   files.set('/expected.json', expectedText);
@@ -453,16 +453,16 @@ test('CLI aggregates the manifest-required run count and links each case to its 
       })
       .join('\n'),
   );
-  await expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
     'owner, split, or matrix fingerprint does not match',
   );
 
   files.set('/run-receipts.jsonl', '\n');
-  await expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
     'one nonblank receipt per line',
   );
   files.set('/run-receipts.jsonl', '{\n');
-  await expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
     'line 1 is not valid JSON',
   );
 
@@ -481,14 +481,14 @@ test('CLI aggregates the manifest-required run count and links each case to its 
       )
       .join('\n'),
   );
-  await expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
     'manifestFingerprint does not match',
   );
   files.set(
     BEHAVIOR_RUN_ROOT_MANIFEST_PATH,
     JSON.stringify({ evaluationId: metadata.evaluationId, policy: { behaviorRunsPerCase: 2 } }),
   );
-  await expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
     `exactly ${BEHAVIOR_RUNS_PER_CASE} behavior runs per case`,
   );
 
@@ -499,7 +499,7 @@ test('CLI aggregates the manifest-required run count and links each case to its 
       policy: { behaviorRunsPerCase: BEHAVIOR_RUNS_PER_CASE + 1 },
     }),
   );
-  await expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCli(aggregateArgs, dependencies)).rejects.toThrow(
     `exactly ${BEHAVIOR_RUNS_PER_CASE} behavior runs per case`,
   );
 });
@@ -558,13 +558,13 @@ test('CLI requires one manifest-owned behavior case matrix for aggregation', asy
     return runBehaviorRunCli(['aggregate', ownerId, split, '/run-receipts.jsonl'], dependencies);
   };
 
-  await expect(
+  expect(
     run({ evaluationId: metadata.evaluationId, policy: { behaviorRunsPerCase: 3 } }),
   ).rejects.toThrow('must declare owner-bound case paths');
-  await expect(run(JSON.parse(rootManifestText) as unknown, 'missing')).rejects.toThrow(
+  expect(run(JSON.parse(rootManifestText) as unknown, 'missing')).rejects.toThrow(
     'exactly one owner named missing',
   );
-  await expect(
+  expect(
     run({
       evaluationId: metadata.evaluationId,
       owners: [
@@ -574,14 +574,14 @@ test('CLI requires one manifest-owned behavior case matrix for aggregation', asy
       policy: { behaviorRunsPerCase: 3 },
     }),
   ).rejects.toThrow('exactly one owner named root');
-  await expect(
+  expect(
     run({
       evaluationId: metadata.evaluationId,
       owners: [{ artifacts: { cases: 'evals/cases.jsonl' }, id: 'root', requiredLanes: [] }],
       policy: { behaviorRunsPerCase: 3 },
     }),
   ).rejects.toThrow('no behavior lane or case artifact');
-  await expect(
+  expect(
     run({
       evaluationId: metadata.evaluationId,
       owners: [
@@ -590,7 +590,7 @@ test('CLI requires one manifest-owned behavior case matrix for aggregation', asy
       policy: { behaviorRunsPerCase: 3 },
     }),
   ).rejects.toThrow('unsafe case artifact path');
-  await expect(run(JSON.parse(rootManifestText) as unknown, 'root', 'validation')).rejects.toThrow(
+  expect(run(JSON.parse(rootManifestText) as unknown, 'root', 'validation')).rejects.toThrow(
     'no frozen validation behavior cases',
   );
 });
@@ -619,21 +619,19 @@ test('CLI binds the manifest fingerprint and run index before preparing a run', 
       dependencies,
     );
 
-  await expect(run()).rejects.toThrow('runIndex must be between 1 and 3');
+  expect(run()).rejects.toThrow('runIndex must be between 1 and 3');
   files.set('/metadata.json', JSON.stringify({ ...metadata, manifestFingerprint: 'f'.repeat(64) }));
-  await expect(run()).rejects.toThrow('manifestFingerprint does not match');
+  expect(run()).rejects.toThrow('manifestFingerprint does not match');
   files.set('/metadata.json', JSON.stringify({ ...metadata, matrixFingerprint: '5'.repeat(64) }));
-  await expect(run()).rejects.toThrow('does not match the evaluation case matrix');
+  expect(run()).rejects.toThrow('does not match the evaluation case matrix');
   files.set('/metadata.json', JSON.stringify(metadata));
   digestOverride = 'invalid';
   try {
-    await expect(run()).rejects.toThrow(
+    expect(run()).rejects.toThrow(
       'Root evaluation manifest fingerprint must be a lowercase SHA-256',
     );
     digestOverride = (content) => (content.startsWith('[') ? 'invalid' : digestFor(content));
-    await expect(run()).rejects.toThrow(
-      'Evaluation case matrix fingerprint must be a lowercase SHA-256',
-    );
+    expect(run()).rejects.toThrow('Evaluation case matrix fingerprint must be a lowercase SHA-256');
   } finally {
     digestOverride = undefined;
   }
@@ -644,19 +642,19 @@ test('CLI rejects relative or wrongly suffixed artifact paths before reading', a
     throw new Error('must not read');
   };
   const write = () => undefined;
-  await expect(
+  expect(
     runBehaviorRunCli(['expected', 'cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl'], {
       readText,
       write,
     }),
   ).rejects.toThrow('Invalid arguments');
-  await expect(
+  expect(
     runBehaviorRunCli(['target', '/cases.jsonl', '/source.txt', 'case', '/metadata.json'], {
       readText,
       write,
     }),
   ).rejects.toThrow('Invalid arguments');
-  await expect(
+  expect(
     runBehaviorRunCli(['expected', 'cases.jsonl', '/metadata.json', 'train'], { readText, write }),
   ).rejects.toThrow('Expected positional arguments');
 });
@@ -676,46 +674,46 @@ test('CLI rejects missing cases, malformed sessions, and incomplete run metadata
     write: () => undefined,
   };
 
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['target', '/cases.jsonl', '/source.md', 'unknown', '/metadata.json'],
       dependencies,
     ),
   ).rejects.toThrow('No behavior case has id unknown');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['target', '/cases.jsonl', '/source.md', evaluationCase.id, '/null-metadata.json'],
       dependencies,
     ),
   ).rejects.toThrow('must contain a UUIDv4 runId');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['target', '/cases.jsonl', '/source.md', evaluationCase.id, '/invalid-run-id.json'],
       dependencies,
     ),
   ).rejects.toThrow('must contain a UUIDv4 runId');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('one nonblank row per case');
   files.set('/sessions.jsonl', '\n');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('one nonblank row per case');
   files.set('/sessions.jsonl', '{');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('line 1 is not valid JSON');
   files.set('/sessions.jsonl', '{}');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl'],
       dependencies,
@@ -731,33 +729,33 @@ test('CLI rejects missing cases, malformed sessions, and incomplete run metadata
       targetSessionId: 'target-session-1',
     }),
   );
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('Run metadata must be a JSON object');
   files.set('/metadata.json', JSON.stringify(metadata));
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['seal', '/cases.jsonl', '/expected.json', '/target.jsonl', '/grader.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('frozen behavior cases and per-case sessions');
   files.set('/expected.json', JSON.stringify({ metadata, split: 'train' }));
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['seal', '/cases.jsonl', '/expected.json', '/target.jsonl', '/grader.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('Expected run file must contain cases and run metadata');
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['expected', '/cases.jsonl', '/metadata.json', 'unknown', '/sessions.jsonl'],
       dependencies,
     ),
   ).rejects.toThrow('Split must be');
-  await expect(runBehaviorRunCommand(['unknown'], dependencies)).rejects.toThrow(
+  expect(runBehaviorRunCommand(['unknown'], dependencies)).rejects.toThrow(
     'Unknown behavior-run command',
   );
 });
@@ -776,7 +774,7 @@ test('grader input must contain exactly the captured evidence strings', async ()
     readText: async (path: string) => files.get(path) ?? '',
     write: () => undefined,
   };
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['grader', '/cases.jsonl', '/rubric.md', evaluationCase.id, '/target.json', '/metadata.json'],
       dependencies,
@@ -791,7 +789,7 @@ test('grader input must contain exactly the captured evidence strings', async ()
       toolTrace: '',
     }),
   );
-  await expect(
+  expect(
     runBehaviorRunCli(
       ['grader', '/cases.jsonl', '/rubric.md', evaluationCase.id, '/target.json', '/metadata.json'],
       dependencies,

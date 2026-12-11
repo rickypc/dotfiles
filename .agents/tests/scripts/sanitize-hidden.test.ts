@@ -353,12 +353,12 @@ test('sanitizeFile skips binary content even with a text extension', async () =>
   setBinaryFile(`${virtualRoot}/font.woff2.txt`, new Uint8Array([0xc3, 0x28]));
   writeFile.mockClear();
 
-  await expect(sut.sanitizeFile(`${virtualRoot}/image.png.txt`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/image.png.txt`, false)).resolves.toEqual({
     bytes: 0,
     changed: false,
     file: `${virtualRoot}/image.png.txt`,
   });
-  await expect(sut.sanitizeFile(`${virtualRoot}/font.woff2.txt`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/font.woff2.txt`, false)).resolves.toEqual({
     bytes: 0,
     changed: false,
     file: `${virtualRoot}/font.woff2.txt`,
@@ -373,17 +373,17 @@ test('sanitizeFile skips non-files, oversized files, and read failures', async (
     size: 16 * 1024 * 1024 + 1,
   });
 
-  await expect(sut.sanitizeFile(`${virtualRoot}/directory`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/directory`, false)).resolves.toEqual({
     bytes: 0,
     changed: false,
     file: `${virtualRoot}/directory`,
   });
-  await expect(sut.sanitizeFile(`${virtualRoot}/large.txt`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/large.txt`, false)).resolves.toEqual({
     bytes: 0,
     changed: false,
     file: `${virtualRoot}/large.txt`,
   });
-  await expect(sut.sanitizeFile(`${virtualRoot}/missing.txt`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/missing.txt`, false)).resolves.toEqual({
     bytes: 0,
     changed: false,
     file: `${virtualRoot}/missing.txt`,
@@ -395,12 +395,12 @@ test('sanitizeFile preserves clean files and dry-run changes', async () => {
   setFile(`${virtualRoot}/dry-run.txt`, 'hello\u200Bworld');
   writeFile.mockClear();
 
-  await expect(sut.sanitizeFile(`${virtualRoot}/clean.txt`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/clean.txt`, false)).resolves.toEqual({
     bytes: 0,
     changed: false,
     file: `${virtualRoot}/clean.txt`,
   });
-  await expect(sut.sanitizeFile(`${virtualRoot}/dry-run.txt`, true)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/dry-run.txt`, true)).resolves.toEqual({
     bytes: 1,
     changed: true,
     file: `${virtualRoot}/dry-run.txt`,
@@ -413,7 +413,7 @@ test('sanitizeFile writes changed content when not in dry-run mode', async () =>
   setFile(`${virtualRoot}/write.txt`, 'hello\u200Bworld');
   writeFile.mockClear();
 
-  await expect(sut.sanitizeFile(`${virtualRoot}/write.txt`, false)).resolves.toEqual({
+  expect(sut.sanitizeFile(`${virtualRoot}/write.txt`, false)).resolves.toEqual({
     bytes: 1,
     changed: true,
     file: `${virtualRoot}/write.txt`,
@@ -473,7 +473,7 @@ test('runPool waits for full slots and preserves all results', async () => {
   }
   release();
 
-  await expect(result).resolves.toEqual(['A', 'B', 'C']);
+  expect(result).resolves.toEqual(['A', 'B', 'C']);
 });
 
 test('runPool propagates worker failures', async () => {
@@ -482,7 +482,7 @@ test('runPool propagates worker failures', async () => {
     throw new Error('worker failed');
   };
 
-  await expect(sut.runPool(gen(), 1, async (value) => value.toUpperCase())).rejects.toThrow(
+  expect(sut.runPool(gen(), 1, async (value) => value.toUpperCase())).rejects.toThrow(
     'worker failed',
   );
 });

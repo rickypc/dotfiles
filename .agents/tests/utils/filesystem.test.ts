@@ -38,8 +38,8 @@ describe('filesystem', () => {
       rm: mock(async () => undefined),
       writeFile: mock(async () => undefined),
     });
-    await expect(fileSystem.readdir?.('/directory', { withFileTypes: true })).resolves.toEqual([]);
-    await expect(readText(fileSystem, '/file.txt')).resolves.toBe('content');
+    expect(fileSystem.readdir?.('/directory', { withFileTypes: true })).resolves.toEqual([]);
+    expect(readText(fileSystem, '/file.txt')).resolves.toBe('content');
     expect(readDirectory).toHaveBeenCalledWith('/directory', {
       withFileTypes: true,
     });
@@ -66,7 +66,7 @@ describe('filesystem', () => {
       rm: mock(),
       writeFile: mock(),
     };
-    await expect(readText(fileSystem, '/one.txt')).resolves.toBe('content');
+    expect(readText(fileSystem, '/one.txt')).resolves.toBe('content');
     expect(readFile).toHaveBeenCalledWith('/one.txt', 'utf8');
   });
 
@@ -100,10 +100,10 @@ describe('filesystem', () => {
 
   test('the node adapter exists probe answers for present and missing paths', async () => {
     const path = '/memory/exists.txt';
-    await expect(nodeFileSystem.exists(path)).resolves.toBeFalse();
+    expect(nodeFileSystem.exists(path)).resolves.toBeFalse();
     present.add(path);
-    await expect(nodeFileSystem.exists(path)).resolves.toBeTrue();
+    expect(nodeFileSystem.exists(path)).resolves.toBeTrue();
     present.delete(path);
-    await expect(nodeFileSystem.exists('/definitely/missing/real-path.txt')).resolves.toBeFalse();
+    expect(nodeFileSystem.exists('/definitely/missing/real-path.txt')).resolves.toBeFalse();
   });
 });

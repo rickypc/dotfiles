@@ -329,28 +329,15 @@ export async function runPool<T>(
   fn: (f: string) => Promise<T>,
 ): Promise<T[]> {
   const results: T[] = [];
-  const slots: Promise<void>[] = [];
-
-  async function dispatch(value: string): Promise<void> {
-    results.push(await fn(value));
-  }
-
-  let next = gen.next();
-  while (true) {
-    const { value, done } = await next;
-    if (done) {
-      break;
+  let next = await gen.next();
+  while (!next.done) {
+    const batch: string[] = [];
+    while (!next.done && batch.length < concurrency) {
+      batch.push(next.value);
+      next = await gen.next();
     }
-    if (slots.length >= concurrency) {
-      await Promise.race(slots);
-    }
-    const task = dispatch(value as string).then(() => {
-      slots.splice(slots.indexOf(task), 1);
-    });
-    slots.push(task);
-    next = gen.next();
+    results.push(...(await Promise.all(batch.map((value) => fn(value)))));
   }
-  await Promise.all(slots);
   return results;
 }
 

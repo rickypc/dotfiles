@@ -38,13 +38,11 @@ describe('runBalance', () => {
   test('rejects a relative root, extra arguments, and a file system without readdir', async () => {
     const memory = memoryFileSystem({});
     const system = asFileSystem(memory);
-    await expect(runBalance(['balance', 'r'], () => {}, system, usage)).rejects.toThrow(
+    expect(runBalance(['balance', 'r'], () => {}, system, usage)).rejects.toThrow('usage text');
+    expect(runBalance(['balance', '/r', 'x'], () => {}, system, usage)).rejects.toThrow(
       'usage text',
     );
-    await expect(runBalance(['balance', '/r', 'x'], () => {}, system, usage)).rejects.toThrow(
-      'usage text',
-    );
-    await expect(
+    expect(
       runBalance(['balance', '/r'], () => {}, { ...system, readdir: undefined }, usage),
     ).rejects.toThrow('cannot list directories');
   });
@@ -66,8 +64,8 @@ describe('runRegister', () => {
       usage,
     );
     expect(JSON.parse(out[0] as string).written).toBe(true);
-    await expect(
-      runRegister(['register', '/r'], () => {}, asFileSystem(memory), usage),
-    ).rejects.toThrow('usage text');
+    expect(runRegister(['register', '/r'], () => {}, asFileSystem(memory), usage)).rejects.toThrow(
+      'usage text',
+    );
   });
 });

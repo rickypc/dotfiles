@@ -189,10 +189,10 @@ test('calibrates every listed owner in order', async () => {
 });
 
 test('reports a failed reader with the sandbox hint only for a no-adapter envelope', async () => {
-  await expect(calibrateOwners(world({}, 2).deps, ['skill:demo'], false)).rejects.toThrow(
+  expect(calibrateOwners(world({}, 2).deps, ['skill:demo'], false)).rejects.toThrow(
     'objective reader exited 1 (no GPU adapter: run this command outside the sandbox): boom',
   );
-  await expect(calibrateOwners(world({}, 1).deps, ['skill:demo'], false)).rejects.toThrow(
+  expect(calibrateOwners(world({}, 1).deps, ['skill:demo'], false)).rejects.toThrow(
     'objective reader exited 1: boom',
   );
 });
@@ -200,7 +200,7 @@ test('reports a failed reader with the sandbox hint only for a no-adapter envelo
 test('fails when the reader wrote no answers', async () => {
   const { deps, executor } = world();
   executor.mockImplementation(async () => ({ code: 0, stderr: '', stdout: '' }));
-  await expect(calibrateOwners(deps, ['skill:demo'], false)).rejects.toThrow(
+  expect(calibrateOwners(deps, ['skill:demo'], false)).rejects.toThrow(
     'The reader wrote no answers: /work/0-0.answers.jsonl',
   );
 });
@@ -221,14 +221,14 @@ test.each([
   ],
 ])('rejects %s before the reader runs', async (_name, owners, extra, message) => {
   const setup = world(extra);
-  await expect(calibrateOwners(setup.deps, owners, false)).rejects.toThrow(message);
+  expect(calibrateOwners(setup.deps, owners, false)).rejects.toThrow(message);
   expect(setup.executor).not.toHaveBeenCalled();
 });
 
 test('rejects a missing source file', async () => {
   const setup = world();
   setup.files.delete('/r/skills/demo/SKILL.md');
-  await expect(calibrateOwners(setup.deps, ['skill:demo'], false)).rejects.toThrow(
+  expect(calibrateOwners(setup.deps, ['skill:demo'], false)).rejects.toThrow(
     'Missing file: /r/skills/demo/SKILL.md',
   );
 });

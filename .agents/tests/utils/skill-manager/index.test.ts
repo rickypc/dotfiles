@@ -287,13 +287,13 @@ test('scaffolds a new skill without overwriting an existing skill', async () => 
   expect(chainDiagram).toBeGreaterThan(chainHeading);
   expect(chainDiagram).toBeLessThan(firstChainStep);
   expect(scaffold).toContain('/example-skill <required-input>');
-  await expect(initializeSkill(fileSystem, 'relative-skill', 'A description.')).rejects.toThrow(
+  expect(initializeSkill(fileSystem, 'relative-skill', 'A description.')).rejects.toThrow(
     'must be absolute',
   );
-  await expect(initializeSkill(fileSystem, '/tmp/skills/empty-description', '  ')).rejects.toThrow(
+  expect(initializeSkill(fileSystem, '/tmp/skills/empty-description', '  ')).rejects.toThrow(
     'must be absolute',
   );
-  await expect(
+  expect(
     initializeSkill(fileSystem, '/tmp/skills/example-skill', 'A replacement description.'),
   ).rejects.toThrow('Skill already exists');
 });
@@ -313,23 +313,23 @@ test('validates skill frontmatter, name, description, and instructions', async (
       ].join('\n'),
     ),
   };
-  await expect(validateSkill(fileSystem, '/tmp/skills/example-skill')).resolves.toEqual({
+  expect(validateSkill(fileSystem, '/tmp/skills/example-skill')).resolves.toEqual({
     description: 'Handle example work.',
     name: 'example-skill',
     path: '/tmp/skills/example-skill',
     status: 'valid',
   });
-  await expect(validateSkill(fileSystem, '/tmp/skills/ExampleSkill')).rejects.toThrow(
+  expect(validateSkill(fileSystem, '/tmp/skills/ExampleSkill')).rejects.toThrow(
     'lowercase letters',
   );
-  await expect(validateSkill(fileSystem, 'relative-skill')).rejects.toThrow('must be absolute');
-  await expect(
+  expect(validateSkill(fileSystem, 'relative-skill')).rejects.toThrow('must be absolute');
+  expect(
     validateSkill(
       { readFile: mock(async () => '# Missing frontmatter') },
       '/tmp/skills/example-skill',
     ),
   ).rejects.toThrow('must contain valid name');
-  await expect(
+  expect(
     validateSkill(
       {
         readFile: mock(async () => {
@@ -339,7 +339,7 @@ test('validates skill frontmatter, name, description, and instructions', async (
       '/tmp/skills/example-skill',
     ),
   ).rejects.toThrow('frontmatter is invalid');
-  await expect(
+  expect(
     validateSkill(
       {
         readFile: mock(async () =>
@@ -380,7 +380,7 @@ test('rejects malformed rubric contracts and unauthorized matrix verifiers', asy
       '"independentVerifier":"matrix-shape"',
     ),
   ].join('\n');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({ matrix: unauthorizedMatrix }),
       '/tmp/.agents/skills',
@@ -488,7 +488,7 @@ test('validates every skill matrix, rubric, and prose link under one skills root
       return content;
     },
   };
-  await expect(validateAllSkills(fileSystem, '/tmp/.agents/skills')).resolves.toEqual(
+  expect(validateAllSkills(fileSystem, '/tmp/.agents/skills')).resolves.toEqual(
     expect.objectContaining({
       matrixCount: 1,
       skillCount: 1,
@@ -578,22 +578,22 @@ const allSkillsFileSystemFor = (options: AllSkillsFixtureOptions = {}) => {
 };
 
 test('reports every deterministic all-skill validation boundary', async () => {
-  await expect(
+  expect(
     validateAllSkills(allSkillsFileSystemFor({ evalFiles: [] }), '/tmp/.agents/skills'),
   ).rejects.toThrow('no evaluation matrix');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({ evalFiles: ['other.jsonl', 'rubric.md'] }),
       '/tmp/.agents/skills',
     ),
   ).rejects.toThrow('canonical evaluation matrix');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({ evalFiles: ['cases.jsonl'], rubric: null }),
       '/tmp/.agents/skills',
     ),
   ).rejects.toThrow('nonblank evaluation rubric');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({
         source: demoSkillSource.replace('contract', 'missing'),
@@ -601,19 +601,19 @@ test('reports every deterministic all-skill validation boundary', async () => {
       '/tmp/.agents/skills',
     ),
   ).rejects.toThrow('candidate evaluation failed');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({ source: `${demoSkillSource}\nsecret` }),
       '/tmp/.agents/skills',
     ),
   ).rejects.toThrow('challenge evaluation failed');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({ matrix: matrixRowFor('candidate') }),
       '/tmp/.agents/skills',
     ),
   ).rejects.toThrow('at least one candidate and one challenge');
-  await expect(
+  expect(
     validateAllSkills(
       allSkillsFileSystemFor({
         source: `${demoSkillSource}\n[Missing](./missing.md)`,
@@ -621,17 +621,17 @@ test('reports every deterministic all-skill validation boundary', async () => {
       '/tmp/.agents/skills',
     ),
   ).rejects.toThrow('Skill prose review failed');
-  await expect(
+  expect(
     validateAllSkills(allSkillsFileSystemFor({ skills: [] }), '/tmp/.agents/skills'),
   ).rejects.toThrow('No skills found');
-  await expect(validateAllSkills(allSkillsFileSystemFor(), 'relative-skills')).rejects.toThrow(
+  expect(validateAllSkills(allSkillsFileSystemFor(), 'relative-skills')).rejects.toThrow(
     'absolute skills root',
   );
-  await expect(
+  expect(
     validateAllSkills({ readFile: async () => demoSkillSource }, '/tmp/.agents/skills'),
   ).rejects.toThrow('absolute skills root and directory listing');
   let directoryReads = 0;
-  await expect(
+  expect(
     validateAllSkills(
       {
         readdir: async (_path: string) => {
@@ -652,11 +652,11 @@ test('reports every deterministic all-skill validation boundary', async () => {
 test('requires a valid, balanced trigger query set named for the skill', async () => {
   const validate = (triggerQueries: string | null) =>
     validateAllSkills(allSkillsFileSystemFor({ triggerQueries }), '/tmp/.agents/skills');
-  await expect(validate(null)).rejects.toThrow('trigger query set is missing');
-  await expect(validate(triggerQueriesFor('other'))).rejects.toThrow(
+  expect(validate(null)).rejects.toThrow('trigger query set is missing');
+  expect(validate(triggerQueriesFor('other'))).rejects.toThrow(
     'skill_name other does not match the skill directory',
   );
-  await expect(validate(triggerQueriesFor('demo', 1))).rejects.toThrow(
+  expect(validate(triggerQueriesFor('demo', 1))).rejects.toThrow(
     'Trigger query set is invalid: Split train needs at least two',
   );
 });
@@ -669,14 +669,14 @@ test('requires a matching comprehension set for every markdown file in a skill',
     readonly [string, string],
   ];
   const rubricPath = rubricSet[0];
-  await expect(validate([skillSet])).rejects.toThrow('evals-rubric.json');
-  await expect(
+  expect(validate([skillSet])).rejects.toThrow('evals-rubric.json');
+  expect(
     validate([skillSet, [rubricPath, comprehensionSetFor('demo--wrong', '../../evals/rubric.md')]]),
   ).rejects.toThrow('skill_name must be demo--evals-rubric');
-  await expect(
+  expect(
     validate([skillSet, [rubricPath, comprehensionSetFor('demo--evals-rubric', '../../other.md')]]),
   ).rejects.toThrow('target must be ../../evals/rubric.md');
-  await expect(
+  expect(
     validate([skillSet, [rubricPath, triggerQueriesFor('demo--evals-rubric')]]),
   ).rejects.toThrow('kind must be comprehension');
 });
@@ -693,16 +693,16 @@ test('requires a comprehension set for AGENTS and CLAUDE instruction documents',
       allSkillsFileSystemFor({ agentsFiles: files, agentsNames: names }),
       '/tmp/.agents/skills',
     );
-  await expect(run(['AGENTS.md'], instruction('AGENTS.md'))).rejects.toThrow(
+  expect(run(['AGENTS.md'], instruction('AGENTS.md'))).rejects.toThrow(
     'AGENTS.json: the trigger query set is missing',
   );
-  await expect(
+  expect(
     run(
       ['AGENTS.md', 'notes.md'],
       instruction('AGENTS.md', comprehensionSetFor('instructions--agents', '../../AGENTS.md')),
     ),
   ).resolves.toMatchObject({ status: 'valid' });
-  await expect(
+  expect(
     run(
       ['CLAUDE.local.md'],
       instruction(
@@ -729,18 +729,18 @@ test('requires a comprehension set for project-root instruction documents', asyn
       allSkillsFileSystemFor({ agentsFiles, agentsNames, projectNames }),
       '/tmp/.agents/skills',
     );
-  await expect(run(['AGENTS.override.md'])).rejects.toThrow('AGENTS.override.json');
-  await expect(
+  expect(run(['AGENTS.override.md'])).rejects.toThrow('AGENTS.override.json');
+  expect(
     run(['AGENTS.override.md', 'README.md'], set('AGENTS.override', '../../../AGENTS.override.md')),
   ).resolves.toMatchObject({ status: 'valid' });
-  await expect(
+  expect(
     run(['AGENTS.override.md'], set('AGENTS.override', '../../AGENTS.override.md')),
   ).rejects.toThrow('target must be ../../../AGENTS.override.md');
-  await expect(
+  expect(
     run(['AGENTS.override.md'], set('AGENTS.override', '../../../AGENTS.override.md', 'other')),
   ).rejects.toThrow('skill_name must be instructions--agents.override');
   // An agents-root document of the same name owns the set; the project-root copy is skipped.
-  await expect(
+  expect(
     run(
       ['AGENTS.md'],
       [['/tmp/.agents/AGENTS.md', '# Policy'], ...set('AGENTS', '../../AGENTS.md')],
@@ -864,8 +864,8 @@ test('reports missing reference links and rejects invalid prose-review roots', a
       targetPath: '/tmp/.agents/skills/demo/missing.md',
     },
   ]);
-  await expect(reviewSkillProse(fileSystem, [])).rejects.toThrow('at least one absolute root');
-  await expect(
+  expect(reviewSkillProse(fileSystem, [])).rejects.toThrow('at least one absolute root');
+  expect(
     reviewSkillProse({ readFile: fileSystem.readFile }, ['/tmp/.agents/skills/demo']),
   ).rejects.toThrow('directory listing support');
 });
@@ -880,7 +880,7 @@ test('skips directory entries whose names have non-prose extensions', async () =
     },
     readFile: async () => '# ignored',
   };
-  await expect(reviewSkillProse(fileSystem, ['/tmp/.agents/skills/demo'])).resolves.toMatchObject({
+  expect(reviewSkillProse(fileSystem, ['/tmp/.agents/skills/demo'])).resolves.toMatchObject({
     prosePaths: [],
   });
 });

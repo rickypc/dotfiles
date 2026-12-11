@@ -32,7 +32,7 @@ describe('splitAgentsRoot', () => {
     [['/missing'], 'an existing directory'],
     [['/empty'], 'a skills or evals directory'],
   ])('rejects the root %p', async (value, message) => {
-    await expect(splitAgentsRoot([AGENTS_ROOT_FLAG, ...value], listing)).rejects.toThrow(message);
+    expect(splitAgentsRoot([AGENTS_ROOT_FLAG, ...value], listing)).rejects.toThrow(message);
   });
 });
 

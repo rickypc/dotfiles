@@ -1,5 +1,9 @@
 import { afterAll, describe, expect, mock, test } from 'bun:test';
 
+// The namespace import keeps the CommonJS interop explicit: the double delegates to the real
+// parser through `default`, which the default-import form would shadow.
+// biome-ignore lint/suspicious/noTsIgnore: deliberate namespace import for the CommonJS interop.
+// @ts-ignore
 import * as grayMatter from 'gray-matter';
 
 // The parser is the one external boundary of this module: the real parser is captured

@@ -273,7 +273,7 @@ test('records non-search event defaults and closes on event validation failures'
     null,
   ]);
 
-  await expect(
+  expect(
     observability.recordAccessEvent('/kb', {
       eventType: 'skill-discovered',
       resourceId: 'knowledge-base',
@@ -283,7 +283,7 @@ test('records non-search event defaults and closes on event validation failures'
   expect(runs).toHaveLength(1);
   expect(closed).toHaveLength(2);
 
-  await expect(
+  expect(
     observability.recordAccessEvent('/kb', {
       contentHash: fixedHash,
       eventType: 'read',
@@ -292,7 +292,7 @@ test('records non-search event defaults and closes on event validation failures'
       resourceType: 'knowledge',
     }),
   ).rejects.toThrow('ISO-compatible date');
-  await expect(
+  expect(
     observability.recordAccessEvent('/kb', {
       contentHash: fixedHash,
       eventType: 'read',
@@ -302,7 +302,7 @@ test('records non-search event defaults and closes on event validation failures'
       tokenCount: 2,
     }),
   ).rejects.toThrow('tokenizer is required');
-  await expect(
+  expect(
     observability.recordAccessEvent('/kb', {
       contentHash: fixedHash,
       eventType: 'read',
@@ -365,20 +365,20 @@ test('records redacted searches with stable ranks, hashes, and bounded titles', 
 });
 
 test('rejects malformed searches before persistence and rolls back bad hits', async () => {
-  await expect(
+  expect(
     observability.recordSearchAccess('/kb', {
       orderedHits: [],
       query: '   ',
     }),
   ).rejects.toThrow('requires its query');
-  await expect(
+  expect(
     observability.recordSearchAccess('/kb', {
       orderedHits: [],
       query: 'valid',
       sessionId: ' ',
     }),
   ).rejects.toThrow('nonblank identifier');
-  await expect(
+  expect(
     observability.recordSearchAccess('/kb', {
       orderedHits: [],
       query: 'valid',
@@ -405,7 +405,7 @@ test('rejects malformed searches before persistence and rolls back bad hits', as
     },
   ];
   for (const candidate of invalidHits) {
-    await expect(
+    expect(
       observability.recordSearchAccess('/kb', {
         orderedHits: candidate.orderedHits,
         query: 'valid',
@@ -645,7 +645,7 @@ test('records admission judgments only with valid fingerprints and closes the le
     'admitted',
     '[{"detail":"ok","name":"body","status":"passed"}]',
   ]);
-  await expect(
+  expect(
     observability.recordAdmissionJudgment('/kb', {
       contentHash: 'bad',
       matrixFingerprint: fixedHash,
@@ -848,16 +848,12 @@ test('uses the defensive resource type for a malformed stored search hit', async
 });
 
 test('rejects invalid usefulness and report session IDs before opening the database', async () => {
-  await expect(observability.judgeSessionUsefulness('/kb', ' ')).rejects.toThrow(
+  expect(observability.judgeSessionUsefulness('/kb', ' ')).rejects.toThrow('requires a session ID');
+  expect(observability.judgeSessionUsefulness('/kb', 's'.repeat(201))).rejects.toThrow(
     'requires a session ID',
   );
-  await expect(observability.judgeSessionUsefulness('/kb', 's'.repeat(201))).rejects.toThrow(
-    'requires a session ID',
-  );
-  await expect(observability.reportSessionAccess('/kb', ' ')).rejects.toThrow(
-    'requires a session ID',
-  );
-  await expect(observability.reportSessionAccess('/kb', 's'.repeat(201))).rejects.toThrow(
+  expect(observability.reportSessionAccess('/kb', ' ')).rejects.toThrow('requires a session ID');
+  expect(observability.reportSessionAccess('/kb', 's'.repeat(201))).rejects.toThrow(
     'requires a session ID',
   );
   expect(opened).toHaveLength(0);

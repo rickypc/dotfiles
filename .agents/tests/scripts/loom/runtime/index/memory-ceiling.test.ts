@@ -100,7 +100,7 @@ const setup = (options: {
 
 test('refuses before loading weights when one instance would pass the ceiling', async () => {
   const { deps, load } = setup({ totalMemory: 20, weights: WEIGHTS });
-  await expect(run(ARGS, deps)).rejects.toMatchObject({
+  expect(run(ARGS, deps)).rejects.toMatchObject({
     exitCode: EXIT_CODES.tooLong,
     message: expect.stringContaining('exceed its memory ceiling'),
   });
@@ -128,6 +128,6 @@ test.each([
   ['an incomplete config', WEIGHTS, '{}'],
 ])('stops when %s hide the instance size', async (_name, weights, config) => {
   const { deps, load } = setup({ config, totalMemory: 38_654_705_664, weights });
-  await expect(run(ARGS, deps)).rejects.toMatchObject({ exitCode: EXIT_CODES.failure });
+  expect(run(ARGS, deps)).rejects.toMatchObject({ exitCode: EXIT_CODES.failure });
   expect(load).not.toHaveBeenCalled();
 });

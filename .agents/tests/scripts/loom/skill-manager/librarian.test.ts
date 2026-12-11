@@ -242,7 +242,7 @@ test('propose counts rounds per document text and probe set, including legacy ro
   files.set(roundsPath, `${JSON.stringify(legacy)}\n`);
   expect((await run(texts[1] as string)).round).toBe(2);
   expect((await run(texts[2] as string)).round).toBe(3);
-  await expect(run(texts[3] as string)).rejects.toThrow('round budget');
+  expect(run(texts[3] as string)).rejects.toThrow('round budget');
   files.set(`${ROOT}/evals/comprehension/AGENTS.json`, '{"queries":[{"id":"fresh-probe"}]}');
   const fresh = await run(texts[4] as string);
   expect(fresh.round).toBe(1);
@@ -254,12 +254,10 @@ test('propose fails closed when prior round history cannot be verified', async (
   const roundsPath = `${STORE}/rounds.jsonl`;
   const request = proposal([tighten]);
   files.set(roundsPath, '{broken\n');
-  await expect(sut.propose(deps, request)).rejects.toThrow('round ledger contains invalid JSON');
+  expect(sut.propose(deps, request)).rejects.toThrow('round ledger contains invalid JSON');
 
   files.set(roundsPath, `${JSON.stringify({})}\n`);
-  await expect(sut.propose(deps, request)).rejects.toThrow(
-    'round ledger contains an invalid entry',
-  );
+  expect(sut.propose(deps, request)).rejects.toThrow('round ledger contains an invalid entry');
 
   const legacy = {
     baselineSha256: sha(DOC),
@@ -267,12 +265,12 @@ test('propose fails closed when prior round history cannot be verified', async (
     document: 'AGENTS.md',
   };
   files.set(roundsPath, `${JSON.stringify(legacy)}\n`);
-  await expect(sut.propose(deps, request)).rejects.toThrow('invalid batch id');
+  expect(sut.propose(deps, request)).rejects.toThrow('invalid batch id');
 
   legacy.batchId = '1111111111111111';
   files.set(roundsPath, `${JSON.stringify(legacy)}\n`);
   files.set(`${STORE}/${legacy.batchId}/manifest.json`, '{broken');
-  await expect(sut.propose(deps, request)).rejects.toThrow('unreadable manifest');
+  expect(sut.propose(deps, request)).rejects.toThrow('unreadable manifest');
 
   files.set(
     `${STORE}/${legacy.batchId}/manifest.json`,
@@ -282,48 +280,46 @@ test('propose fails closed when prior round history cannot be verified', async (
       document: legacy.document,
     }),
   );
-  await expect(sut.propose(deps, request)).rejects.toThrow('no verifiable probe-set fingerprint');
+  expect(sut.propose(deps, request)).rejects.toThrow('no verifiable probe-set fingerprint');
 });
 
 test('propose rejects malformed, oversized, duplicated, and cross-document proposals', async () => {
   const { deps } = harness();
-  await expect(sut.propose(deps, 'not json')).rejects.toThrow('not valid JSON');
-  await expect(sut.propose(deps, proposal([]))).rejects.toThrow('1 to 3 candidates');
-  await expect(
+  expect(sut.propose(deps, 'not json')).rejects.toThrow('not valid JSON');
+  expect(sut.propose(deps, proposal([]))).rejects.toThrow('1 to 3 candidates');
+  expect(
     sut.propose(deps, proposal([tighten, drop, extra, { ...tighten, id: 'fourth' }])),
   ).rejects.toThrow('1 to 3 candidates');
-  await expect(sut.propose(deps, proposal([tighten, { ...drop, id: 'tighten' }]))).rejects.toThrow(
+  expect(sut.propose(deps, proposal([tighten, { ...drop, id: 'tighten' }]))).rejects.toThrow(
     'unique',
   );
   const other = { ...drop, delta: { ...drop.delta, document: 'OTHER.md' } };
-  await expect(sut.propose(deps, proposal([tighten, other]))).rejects.toThrow('same document');
+  expect(sut.propose(deps, proposal([tighten, other]))).rejects.toThrow('same document');
   const absolute = { ...drop, delta: { ...drop.delta, document: '/etc/passwd' } };
-  await expect(sut.propose(deps, proposal([absolute]))).rejects.toThrow('relative path');
+  expect(sut.propose(deps, proposal([absolute]))).rejects.toThrow('relative path');
   const parent = { ...drop, delta: { ...drop.delta, document: '../x.md' } };
-  await expect(sut.propose(deps, proposal([parent]))).rejects.toThrow('relative path');
+  expect(sut.propose(deps, proposal([parent]))).rejects.toThrow('relative path');
 });
 
 test('propose rejects a bad candidate id, intents, and expectedBehavior', async () => {
   const { deps } = harness();
-  await expect(sut.propose(deps, proposal([{ ...drop, id: 'Bad Id' }]))).rejects.toThrow(
-    'lowercase',
-  );
-  await expect(sut.propose(deps, proposal([{ ...drop, intents: [{ id: 1 }] }]))).rejects.toThrow(
+  expect(sut.propose(deps, proposal([{ ...drop, id: 'Bad Id' }]))).rejects.toThrow('lowercase');
+  expect(sut.propose(deps, proposal([{ ...drop, intents: [{ id: 1 }] }]))).rejects.toThrow(
     'malformed intents',
   );
-  await expect(sut.propose(deps, proposal([{ ...drop, intents: 'x' }]))).rejects.toThrow(
+  expect(sut.propose(deps, proposal([{ ...drop, intents: 'x' }]))).rejects.toThrow(
     'malformed intents',
   );
-  await expect(sut.propose(deps, proposal([{ ...drop, expectedBehavior: 4 }]))).rejects.toThrow(
+  expect(sut.propose(deps, proposal([{ ...drop, expectedBehavior: 4 }]))).rejects.toThrow(
     'expectedBehavior',
   );
-  await expect(sut.propose(deps, '{}')).rejects.toThrow('1 to 3 candidates');
+  expect(sut.propose(deps, '{}')).rejects.toThrow('1 to 3 candidates');
 });
 
 test('propose rejects a missing atom map and a candidate that leaves the text unchanged', async () => {
   const missing = harness();
   missing.files.delete(`${ROOT}/evals/atoms/AGENTS.md`);
-  await expect(sut.propose(missing.deps, proposal([drop]))).rejects.toThrow('must all exist');
+  expect(sut.propose(missing.deps, proposal([drop]))).rejects.toThrow('must all exist');
   const { deps } = harness();
   const same = {
     delta: {
@@ -339,12 +335,12 @@ test('propose rejects a missing atom map and a candidate that leaves the text un
     },
     id: 'same',
   };
-  await expect(sut.propose(deps, proposal([same]))).rejects.toThrow('does not change');
+  expect(sut.propose(deps, proposal([same]))).rejects.toThrow('does not change');
 });
 
 test('propose rejects a candidate that changes reflow-sensitive text or the description', async () => {
   const { deps, files } = harness();
-  await expect(
+  expect(
     sut.propose({ ...deps, reflow: (text: string) => text.toUpperCase() }, proposal([drop])),
   ).rejects.toThrow('more than whitespace');
   const skill = ['---', 'name: demo', 'description: Use for demos.', '---', '', DOC].join('\n');
@@ -392,12 +388,12 @@ test('propose rejects a candidate that changes reflow-sensitive text or the desc
     },
     id: 'rename',
   };
-  await expect(sut.propose(deps, proposal([rename]))).rejects.toThrow('skill description');
+  expect(sut.propose(deps, proposal([rename]))).rejects.toThrow('skill description');
 });
 
 test('propose rejects two candidates that produce the same text', async () => {
   const { deps } = harness();
-  await expect(sut.propose(deps, proposal([drop, { ...drop, id: 'drop-again' }]))).rejects.toThrow(
+  expect(sut.propose(deps, proposal([drop, { ...drop, id: 'drop-again' }]))).rejects.toThrow(
     'same document text',
   );
 });
@@ -491,37 +487,35 @@ test('check reports a structural failure without calling the reader', async () =
 test('check fails closed on a missing batch, snapshot, hash, row, or receipt', async () => {
   let current: unknown[] = [row('drop', ['t1'])];
   const { deps, files, proposed } = await proposeAndCheck(() => current, [drop]);
-  await expect(sut.check(deps, 'nobatch')).rejects.toThrow('Missing snapshot payload');
+  expect(sut.check(deps, 'nobatch')).rejects.toThrow('Missing snapshot payload');
   files.set(`${STORE}/bad/manifest.json`, '{"batchId":"other","candidates":[]}');
-  await expect(sut.check(deps, 'bad')).rejects.toThrow('manifest is malformed');
+  expect(sut.check(deps, 'bad')).rejects.toThrow('manifest is malformed');
   const snapshotFile = `${STORE}/${proposed.batchId}/drop.json`;
   const snapshot = files.get(snapshotFile) as string;
   files.set(snapshotFile, '{"id":"drop"}');
-  await expect(sut.check(deps, proposed.batchId)).rejects.toThrow('snapshot is malformed');
+  expect(sut.check(deps, proposed.batchId)).rejects.toThrow('snapshot is malformed');
   files.set(snapshotFile, snapshot.replace('Never skip', 'Always skip'));
-  await expect(sut.check(deps, proposed.batchId)).rejects.toThrow(
-    'does not match its recorded hash',
-  );
+  expect(sut.check(deps, proposed.batchId)).rejects.toThrow('does not match its recorded hash');
   files.set(snapshotFile, snapshot);
   current = [];
-  await expect(sut.check(deps, proposed.batchId)).rejects.toThrow('no row for candidate drop');
+  expect(sut.check(deps, proposed.batchId)).rejects.toThrow('no row for candidate drop');
   current = [row('drop', ['t1'])];
   files.set(`${ROOT}/evals/receipts/AGENTS.json`, '{}');
-  await expect(sut.check(deps, proposed.batchId)).rejects.toThrow('accepted receipt');
+  expect(sut.check(deps, proposed.batchId)).rejects.toThrow('accepted receipt');
   files.delete(`${ROOT}/evals/receipts/AGENTS.json`);
-  await expect(sut.check(deps, proposed.batchId)).rejects.toThrow('accepted receipt');
+  expect(sut.check(deps, proposed.batchId)).rejects.toThrow('accepted receipt');
 });
 
 test('check refuses a stale batch after the document, map, or set changes', async () => {
   const { deps, files, proposed } = await proposeAndCheck(() => [], [drop]);
   files.set(`${ROOT}/AGENTS.md`, `${DOC}\nEdited.\n`);
-  await expect(sut.check(deps, proposed.batchId)).rejects.toThrow('Stale batch');
+  expect(sut.check(deps, proposed.batchId)).rejects.toThrow('Stale batch');
 });
 
 test('check treats a document with no calibrated core as all-core', async () => {
   const h = harness(() => [row('drop', ['t1', 't2', 't4'])]);
   h.files.set(`${ROOT}/evals/atoms/AGENTS.md`, 'not an atom map');
-  await expect(sut.propose(h.deps, proposal([drop]))).rejects.toThrow();
+  expect(sut.propose(h.deps, proposal([drop]))).rejects.toThrow();
 });
 
 const checked = async (rows: () => unknown[], mapExtra = {}) => {
@@ -596,16 +590,14 @@ test('commit refuses with no selection, no verdict, or a stale input', async () 
     row('tighten', ['t1', 't2', 't3'], 5, false),
     row('extra', ['t1'], 5, false),
   ]);
-  await expect(sut.commit(none.deps, none.proposed.batchId)).rejects.toThrow(
-    'selected no candidate',
-  );
+  expect(sut.commit(none.deps, none.proposed.batchId)).rejects.toThrow('selected no candidate');
   const unchecked = await proposeAndCheck(WINNER, [tighten, extra]);
-  await expect(sut.commit(unchecked.deps, unchecked.proposed.batchId)).rejects.toThrow(
+  expect(sut.commit(unchecked.deps, unchecked.proposed.batchId)).rejects.toThrow(
     'Missing snapshot payload',
   );
   const stale = await checked(WINNER);
   stale.files.set(`${ROOT}/evals/comprehension/AGENTS.json`, '{"queries":[1]}');
-  await expect(sut.commit(stale.deps, stale.proposed.batchId)).rejects.toThrow('stale');
+  expect(sut.commit(stale.deps, stale.proposed.batchId)).rejects.toThrow('stale');
 });
 
 const COVERAGE = JSON.stringify({
@@ -660,7 +652,7 @@ test('a sealed candidate is selected and committed; a failed or foreign seal is 
   h.files.set(sealsFile, sealLine('case-b', h.tightenSha));
   expect((await sut.check(h.deps, h.proposed.batchId)).selected).toBe('tighten');
   h.files.delete(sealsFile);
-  await expect(sut.commit(h.deps, h.proposed.batchId)).rejects.toThrow('no passing seal');
+  expect(sut.commit(h.deps, h.proposed.batchId)).rejects.toThrow('no passing seal');
   h.files.set(sealsFile, sealLine('case-b', h.tightenSha));
   const result = await sut.commit(h.deps, h.proposed.batchId);
   expect(result.document).toBe('AGENTS.md');
@@ -674,7 +666,7 @@ test('commit refuses a verdict bound to another candidate', async () => {
     verdictFile,
     JSON.stringify({ ...verdict, bound: { ...verdict.bound, candidateSha256: 'x' } }),
   );
-  await expect(sut.commit(deps, proposed.batchId)).rejects.toThrow('not bound');
+  expect(sut.commit(deps, proposed.batchId)).rejects.toThrow('not bound');
 });
 
 test('commit skips counters when the map vanished after the rebuild', async () => {
@@ -707,11 +699,11 @@ test('runLibrarian routes each verb and rejects bad arguments', async () => {
   const out: string[] = [];
   const write = (message: string) => out.push(message);
   const make = () => h.deps;
-  await expect(sut.runLibrarian(['propose'], write, make)).rejects.toThrow('Usage');
-  await expect(sut.runLibrarian(['propose', 'rel', 'x'], write, make)).rejects.toThrow('Usage');
-  await expect(sut.runLibrarian(['propose', ROOT, 'x', 'y'], write, make)).rejects.toThrow('Usage');
-  await expect(sut.runLibrarian(['nope', ROOT, 'x'], write, make)).rejects.toThrow('Usage');
-  await expect(sut.runLibrarian(['propose', ROOT, '/missing.json'], write, make)).rejects.toThrow(
+  expect(sut.runLibrarian(['propose'], write, make)).rejects.toThrow('Usage');
+  expect(sut.runLibrarian(['propose', 'rel', 'x'], write, make)).rejects.toThrow('Usage');
+  expect(sut.runLibrarian(['propose', ROOT, 'x', 'y'], write, make)).rejects.toThrow('Usage');
+  expect(sut.runLibrarian(['nope', ROOT, 'x'], write, make)).rejects.toThrow('Usage');
+  expect(sut.runLibrarian(['propose', ROOT, '/missing.json'], write, make)).rejects.toThrow(
     'Missing proposal file',
   );
   h.files.set('/proposal.json', proposal([tighten, extra]));
@@ -735,8 +727,8 @@ test('the default dependencies read, hash, reflow, and write on the real filesys
   expect(deps.sha256('hello')).toBe(sha('hello'));
   expect(deps.reflow('Short line.\n')).toBe('Short line.\n');
   expect(deps.targetOf('AGENTS.md').setPath).toBe('evals/comprehension/AGENTS.json');
-  await expect(deps.evaluate('{}')).rejects.toThrow();
-  await expect(deps.rebuild('root')).rejects.toThrow();
+  expect(deps.evaluate('{}')).rejects.toThrow();
+  expect(deps.rebuild('root')).rejects.toThrow();
 });
 
 test('the store root follows INSTRUCTION_LIBRARIAN_STORE when it is set', () => {
@@ -809,16 +801,14 @@ test('the check verb reads --allow-swap and rejects a dangling flag', async () =
     make,
   );
   expect(JSON.parse(out[0] as string).selected).toBe('drop');
-  await expect(
+  expect(
     sut.runLibrarian(['check', ROOT, h.proposed.batchId, '--allow-swap'], () => undefined, make),
   ).rejects.toThrow('Usage');
 });
 
 test('propose rejects the reserved baseline candidate id', async () => {
   const { deps } = harness();
-  await expect(sut.propose(deps, proposal([{ ...drop, id: 'baseline' }]))).rejects.toThrow(
-    'lowercase',
-  );
+  expect(sut.propose(deps, proposal([{ ...drop, id: 'baseline' }]))).rejects.toThrow('lowercase');
 });
 
 test('check rejects a candidate whose counterfactual probes regressed', async () => {

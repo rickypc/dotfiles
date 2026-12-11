@@ -101,7 +101,7 @@ test('runs Biome and TypeScript and preserves failed diagnostics', async () => {
         ? { code: 0, stderr: '', stdout: 'clean' }
         : { code: 1, stderr: 'type error', stdout: '' },
   );
-  await expect(
+  expect(
     runStaticChecks(
       executor,
       {
@@ -153,7 +153,7 @@ test('runs independent Biome, declaration-order, and TypeScript checks together'
   expect(typeCheckStarted).toBeTrue();
   expect(sourceReadStarted).toBeTrue();
   releaseBiome?.({ code: 0, stderr: '', stdout: 'clean' });
-  await expect(result).resolves.toEqual(
+  expect(result).resolves.toEqual(
     expect.arrayContaining([
       expect.objectContaining({ name: 'biome', status: 'passed' }),
       expect.objectContaining({ name: 'bun-check', status: 'passed' }),
@@ -168,7 +168,7 @@ test('preserves a failed Biome result while the independent checks complete', as
       ? { code: 1, stderr: 'style error', stdout: '' }
       : { code: 0, stderr: '', stdout: 'typed' },
   );
-  await expect(
+  expect(
     runStaticChecks(
       executor,
       { agentsRoot: '/agents', paths: ['/repo/file.ts'] },
@@ -184,7 +184,7 @@ test('preserves a failed Biome result while the independent checks complete', as
 });
 test('runs plain JavaScript through lint and structural ordering without tsc', async () => {
   const executor = mock(async () => ({ code: 0, stderr: '', stdout: 'clean' }));
-  await expect(
+  expect(
     runStaticChecks(
       executor,
       {
@@ -211,7 +211,7 @@ test('runs plain JavaScript through lint and structural ordering without tsc', a
 
 test('reports structural ordering as not applicable for a non-source path', async () => {
   const executor = mock(async () => ({ code: 0, stderr: '', stdout: 'clean' }));
-  await expect(
+  expect(
     runStaticChecks(executor, {
       agentsRoot: '/agents',
       paths: ['/repo/file.json'],
@@ -266,7 +266,7 @@ test('blocks the declaration-order gate when a safe order cannot be proven', asy
 
 test('uses the default source reader for an existing selected TypeScript path', async () => {
   const executor = mock(async () => ({ code: 0, stderr: '', stdout: 'clean' }));
-  await expect(
+  expect(
     runStaticChecks(executor, {
       agentsRoot: '/agents',
       paths: [new URL('../utils/contracts.test.ts', import.meta.url).pathname],

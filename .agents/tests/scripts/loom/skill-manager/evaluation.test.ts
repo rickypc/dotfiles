@@ -107,24 +107,24 @@ test('preserves legacy matrix and query-set ratchets', async () => {
     ['/retirements.json', JSON.stringify({ retirements: [], schemaVersion: 1 })],
   ]);
 
-  await expect(
+  expect(
     runRatchet(['ratchet', '/previous.jsonl', '/same.jsonl'], contents),
   ).resolves.toMatchObject({ status: 'ratchet-ok' });
-  await expect(
+  expect(
     runRatchet(['ratchet', '/blank-legacy.jsonl', '/same.jsonl'], contents),
   ).resolves.toMatchObject({ status: 'ratchet-ok' });
-  await expect(
+  expect(
     runRatchet(['ratchet', '/previous.jsonl', '/same.jsonl', '/retirements.json'], contents),
   ).rejects.toThrow('Retirement manifests require versioned evaluation case records.');
-  await expect(
-    runRatchet(['ratchet', '/queries.json', '/grown.json'], contents),
-  ).resolves.toMatchObject({ status: 'ratchet-ok' });
-  await expect(
-    runRatchet(['ratchet', '/previous.jsonl', '/weakened.jsonl'], contents),
-  ).rejects.toThrow('Case challenge was removed.');
-  await expect(
-    runRatchet(['ratchet', '/queries.json', '/queries.jsonl'], contents),
-  ).rejects.toThrow('usage');
+  expect(runRatchet(['ratchet', '/queries.json', '/grown.json'], contents)).resolves.toMatchObject({
+    status: 'ratchet-ok',
+  });
+  expect(runRatchet(['ratchet', '/previous.jsonl', '/weakened.jsonl'], contents)).rejects.toThrow(
+    'Case challenge was removed.',
+  );
+  expect(runRatchet(['ratchet', '/queries.json', '/queries.jsonl'], contents)).rejects.toThrow(
+    'usage',
+  );
 });
 
 test('migrates archived contract-only rows into versioned mixed case sets', async () => {
@@ -141,7 +141,7 @@ test('migrates archived contract-only rows into versioned mixed case sets', asyn
     ['/central.jsonl', next],
   ]);
 
-  await expect(
+  expect(
     runRatchet(['ratchet', '/archived.jsonl', '/central.jsonl'], contents),
   ).resolves.toMatchObject({
     addedCaseIds: ['behavior-row'],
@@ -161,9 +161,9 @@ test('rejects malformed legacy rows while reading a versioned case set', async (
       ['/previous.jsonl', previous],
       ['/next.jsonl', next],
     ]);
-    await expect(
-      runRatchet(['ratchet', '/previous.jsonl', '/next.jsonl'], contents),
-    ).rejects.toThrow(error);
+    expect(runRatchet(['ratchet', '/previous.jsonl', '/next.jsonl'], contents)).rejects.toThrow(
+      error,
+    );
   }
 });
 
@@ -217,7 +217,7 @@ test('ratchets mixed versioned cases and requires explicit reasons for retiremen
     ['/changed-kind.jsonl', changedKind],
   ]);
 
-  await expect(
+  expect(
     runRatchet(['ratchet', '/previous.jsonl', '/next.jsonl'], contents),
   ).resolves.toMatchObject({
     addedCaseIds: ['another-new-behavior-row', 'new-behavior-row'],
@@ -225,19 +225,19 @@ test('ratchets mixed versioned cases and requires explicit reasons for retiremen
     schemaVersion: 2,
     status: 'ratchet-ok',
   });
-  await expect(
+  expect(
     runRatchet(['ratchet', '/previous.jsonl', '/changed-kind.jsonl'], contents),
   ).rejects.toThrow('Case behavior-row changed kind.');
-  await expect(
-    runRatchet(['ratchet', '/previous.jsonl', '/reduced.jsonl'], contents),
-  ).rejects.toThrow('dropped required-text assertion: required rule two');
-  await expect(
-    runRatchet(['ratchet', '/previous.jsonl', '/changed.jsonl'], contents),
-  ).rejects.toThrow('Behavior case behavior-row changed its frozen record.');
-  await expect(
-    runRatchet(['ratchet', '/previous.jsonl', '/removed.jsonl'], contents),
-  ).rejects.toThrow('Case behavior-row was removed without an owner-local retirement record.');
-  await expect(
+  expect(runRatchet(['ratchet', '/previous.jsonl', '/reduced.jsonl'], contents)).rejects.toThrow(
+    'dropped required-text assertion: required rule two',
+  );
+  expect(runRatchet(['ratchet', '/previous.jsonl', '/changed.jsonl'], contents)).rejects.toThrow(
+    'Behavior case behavior-row changed its frozen record.',
+  );
+  expect(runRatchet(['ratchet', '/previous.jsonl', '/removed.jsonl'], contents)).rejects.toThrow(
+    'Case behavior-row was removed without an owner-local retirement record.',
+  );
+  expect(
     runRatchet(
       ['ratchet', '/previous.jsonl', '/removed.jsonl', '/valid-retirement.json'],
       contents,
@@ -246,31 +246,31 @@ test('ratchets mixed versioned cases and requires explicit reasons for retiremen
     retiredCaseIds: ['behavior-row'],
     status: 'ratchet-ok',
   });
-  await expect(
+  expect(
     runRatchet(
       ['ratchet', '/previous.jsonl', '/removed.jsonl', '/stale-retirement.json'],
       contents,
     ),
   ).rejects.toThrow('Retirement missing-row does not match a previous case.');
-  await expect(
+  expect(
     runRatchet(
       ['ratchet', '/previous.jsonl', '/removed.jsonl', '/invalid-retirement.json'],
       contents,
     ),
   ).rejects.toThrow('Retirement manifest is not valid JSON.');
-  await expect(
+  expect(
     runRatchet(
       ['ratchet', '/previous.jsonl', '/removed.jsonl', '/malformed-retirement.json'],
       contents,
     ),
   ).rejects.toThrow('Retirement manifest must contain schemaVersion 1 and a retirements array.');
-  await expect(
+  expect(
     runRatchet(
       ['ratchet', '/previous.jsonl', '/removed.jsonl', '/duplicate-retirement.json'],
       contents,
     ),
   ).rejects.toThrow('Retirement record 2 is malformed or duplicated.');
-  await expect(
+  expect(
     runRatchet(
       ['ratchet', '/previous.jsonl', '/removed.jsonl', '/valid-retirement.json'],
       contents,

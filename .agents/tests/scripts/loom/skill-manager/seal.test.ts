@@ -83,16 +83,16 @@ test('seals a passing run and appends one line to the owner seal file', async ()
 test('rejects bad arguments, unknown owners, and missing inputs', async () => {
   const { deps, files } = harness();
   const run = (list: string[]) => sut.runSeal(list, () => undefined, deps);
-  await expect(run(['seal'])).rejects.toThrow('Usage');
-  await expect(run([...args(), 'extra'])).rejects.toThrow('Usage');
-  await expect(run(['seal', '/r', 'skill:demo', 'case-1', '/cap.json', 'short'])).rejects.toThrow(
+  expect(run(['seal'])).rejects.toThrow('Usage');
+  expect(run([...args(), 'extra'])).rejects.toThrow('Usage');
+  expect(run(['seal', '/r', 'skill:demo', 'case-1', '/cap.json', 'short'])).rejects.toThrow(
     'Usage',
   );
-  await expect(run(args('weird'))).rejects.toThrow('Unknown owner');
-  await expect(run(args('skill:demo', 'no-assertions'))).rejects.toThrow('no behavior case');
-  await expect(run(args('skill:demo', 'missing'))).rejects.toThrow('no behavior case');
+  expect(run(args('weird'))).rejects.toThrow('Unknown owner');
+  expect(run(args('skill:demo', 'no-assertions'))).rejects.toThrow('no behavior case');
+  expect(run(args('skill:demo', 'missing'))).rejects.toThrow('no behavior case');
   files.delete('/cap.json');
-  await expect(run(args())).rejects.toThrow('must both exist');
+  expect(run(args())).rejects.toThrow('must both exist');
   expect(sut.sealUsage()).toContain('seal <absolute-agents-root>');
 });
 

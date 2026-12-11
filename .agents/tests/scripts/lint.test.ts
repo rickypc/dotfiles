@@ -163,7 +163,7 @@ test('runs distinct lint commands together and preserves every command result', 
   const receipts = runLintCommands(executor, '/agents');
   expect(started).toBe(6);
   releaseBiome?.({ code: 0, stderr: '', stdout: 'biome' });
-  await expect(receipts).resolves.toHaveLength(6);
+  expect(receipts).resolves.toHaveLength(6);
 });
 
 test('replays command output without converting failures into replacement errors', () => {

@@ -152,8 +152,8 @@ test('reads the baseline snapshot or names its missing path', async () => {
   const path = `${root}/${stored.sourceFingerprint}.snapshot.md`;
   const fileSystem = readFileSystemFor({ [path]: 'snapshot text' });
   expect(await readBaselineSnapshot(fileSystem, root, stored)).toBe('snapshot text');
-  await expect(readBaselineSnapshot(readFileSystemFor({}), root, stored)).rejects.toThrow(path);
-  await expect(
+  expect(readBaselineSnapshot(readFileSystemFor({}), root, stored)).rejects.toThrow(path);
+  expect(
     readBaselineSnapshot(readFileSystemFor({ [path]: 'edited' }), root, stored),
   ).rejects.toThrow('does not match its hash');
 });

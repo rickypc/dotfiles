@@ -48,7 +48,7 @@ describe('snapshot store', () => {
 
   test('a missing snapshot is an error and never an empty baseline', async () => {
     const { fileSystem } = memory();
-    await expect(readSnapshot(fileSystem, '/s', 'sha-none', sha)).rejects.toThrow(
+    expect(readSnapshot(fileSystem, '/s', 'sha-none', sha)).rejects.toThrow(
       new SnapshotError('The snapshot is missing: /s/sha-none.snapshot.md'),
     );
   });
@@ -56,7 +56,7 @@ describe('snapshot store', () => {
   test('a snapshot whose text no longer matches its hash is refused', async () => {
     const { fileSystem, files } = memory();
     files.set('/s/sha-body.snapshot.md', 'edited');
-    await expect(readSnapshot(fileSystem, '/s', 'sha-body', sha)).rejects.toThrow(
+    expect(readSnapshot(fileSystem, '/s', 'sha-body', sha)).rejects.toThrow(
       'The snapshot does not match its hash: /s/sha-body.snapshot.md',
     );
   });

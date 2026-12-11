@@ -12,7 +12,7 @@ test('runs read-only tasks before exclusive tasks and preserves group order', as
     events.push('write');
     return 'write';
   });
-  await expect(
+  expect(
     runBatched([
       { id: 'write', mode: 'exclusive', run: write },
       { id: 'read', mode: 'read-only', run: read },
@@ -25,13 +25,13 @@ test('runs read-only tasks before exclusive tasks and preserves group order', as
 });
 
 test('rejects duplicate or empty task IDs', async () => {
-  await expect(
+  expect(
     runBatched([
       { id: 'same', mode: 'read-only', run: async () => 'a' },
       { id: 'same', mode: 'exclusive', run: async () => 'b' },
     ]),
   ).rejects.toThrow('unique');
-  await expect(runBatched([{ id: '', mode: 'read-only', run: async () => 'a' }])).rejects.toThrow(
+  expect(runBatched([{ id: '', mode: 'read-only', run: async () => 'a' }])).rejects.toThrow(
     'unique',
   );
 });

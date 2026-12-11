@@ -497,9 +497,7 @@ const registerCatalogGenerationRunCountTests = (context: CentralTestContext): vo
     harness.output.push('reader record failed');
     const failingContext = { ...context, record: async () => 1 };
 
-    await expect(recordFreshCatalogRun(failingContext, harness)).rejects.toThrow(
-      'reader record failed',
-    );
+    expect(recordFreshCatalogRun(failingContext, harness)).rejects.toThrow('reader record failed');
   });
 
   test('rewriteCatalogRun rejects an id without a ledger row', () => {
