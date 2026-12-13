@@ -61,6 +61,7 @@
     "activationQueries": "evals/skills/skill-manager/trigger-queries.json",
     "atoms": [
       "evals/skills/skill-manager/atoms/SKILL.md",
+      "evals/skills/skill-manager/atoms/references-skill-routing-catalog.md",
       "evals/skills/skill-manager/atoms/evals-rubric.md",
       "evals/skills/skill-manager/atoms/references-agent-skills-guidance.md",
       "evals/skills/skill-manager/atoms/references-atom-maps.md",
@@ -196,8 +197,21 @@
         "sourcePath": "skills/skill-manager/SKILL.md"
       },
       {
-        "queryCount": 2,
-        "queryIds": ["train-01", "train-02"],
+        "queryCount": 6,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "validation-01",
+          "validation-02",
+          "validation-03"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
+        "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
+      },
+      {
+        "queryCount": 5,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05"],
         "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
         "sourcePath": "skills/skill-manager/references/instruction-gates.md"
       },
@@ -504,6 +518,11 @@
         "sourcePath": "skills/skill-manager/SKILL.md"
       },
       {
+        "path": "evals/skills/skill-manager/receipts/references--skill-routing-catalog.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
+        "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
+      },
+      {
         "path": "evals/skills/skill-manager/receipts/references--instruction-gates.json",
         "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
         "sourcePath": "skills/skill-manager/references/instruction-gates.md"
@@ -610,11 +629,15 @@
   "sourceRubric": "evals/skills/skill-manager/rubric.md",
   "sources": [
     {
-      "sha256": "02a95d4179fd6de8d00fca8101f6c7da722ee912bcbc99bb907d27a1ac02138e",
+      "sha256": "5c9abbd8792d9613b3eea33d0072a5f63ee32cd8d01f3d68babadc0e54a778fc",
       "sourcePath": "skills/skill-manager/SKILL.md"
     },
     {
-      "sha256": "5a55ec57bc36c7859954d4dad955107f8706eb12273d66ad582128b88601e6cf",
+      "sha256": "7b9a17a72b3cca8393afbc324b4f8e05c849707ab6dfcd8f8b5f8b81ac70fc4e",
+      "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
+    },
+    {
+      "sha256": "eac64a3d434538ea7d0a09d36c077d0924dde42b85dc71832ba1920649c1fe4c",
       "sourcePath": "skills/skill-manager/references/instruction-gates.md"
     },
     {
@@ -646,7 +669,7 @@
       "sourcePath": "skills/skill-manager/references/authoring-rules.md"
     },
     {
-      "sha256": "bb0de5dae801dfd43dc196eac98936b2eaba5ce079cc02eda7a565a344219918",
+      "sha256": "73b33cbabc77c2d2190b709be0472af60e7a1c0bd584c644febb575bec01cb26",
       "sourcePath": "skills/skill-manager/references/atom-maps.md"
     },
     {

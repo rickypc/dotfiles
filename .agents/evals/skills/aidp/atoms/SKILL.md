@@ -193,7 +193,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: ae940dacf72677599f726d628068bd4e4d2b13206657723918bc3581be4349b1
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-922f62d964
@@ -209,7 +209,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 922f62d964d6257fb8a2f34405be416a43df000976991ff545d4ef3cdaee7a2f
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-d5ebdc6aab
@@ -223,7 +223,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: d5ebdc6aab0f82d1346cb1bc2160090f503735bbb00c76ee7a54f89e573b8eb3
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-cd48329577
@@ -237,7 +237,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: cd48329577641f3aca3b5be204c48586d3b6920fb22c93778331c454cb4f76b6
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-05fc238a6b
@@ -251,7 +251,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 05fc238a6b36c15c4c4f5d8c3afef097e7cddd59ec4e6a858ff324f5f09c89e3
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-c0953c8841

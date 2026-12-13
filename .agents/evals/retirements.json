@@ -587,6 +587,150 @@
     {
       "caseId": "atom:r-ac9d6f6547",
       "reason": "Removing the preceding duplicated sentence changed this sentence's unit boundary and hash; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-29506d4b0e",
+      "reason": "Hard rule 3 was rewritten to state that /repo-search covers every repository and file-tree discovery request, including a runtime root, a configuration tree, a documentation directory, the plans folder, and one named file, so the rule unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-016ab28bfd",
+      "reason": "The skill routing table row for /repo-search was reworded to add file-tree and directory-listing discovery, so the row unit text and hash changed; the rebuilt map holds the current row."
+    },
+    {
+      "caseId": "atom:r-5a738eb5a6",
+      "reason": "The skill routing table gained the /mandatory-task-log row for the pre-/aidp in-flight phase, which renumbered the surrounding rows and retired the previous row units."
+    },
+    {
+      "caseId": "atom:r-026e6f9b10",
+      "reason": "A new /mandatory-task-log row was inserted into the skill routing table, retiring the superseded row unit that occupied that position."
+    },
+    {
+      "caseId": "atom:r-901280fa73",
+      "reason": "A new /mandatory-task-log row was inserted into the skill routing table, retiring the superseded row unit that occupied that position."
+    },
+    {
+      "caseId": "atom:r-7892c11a27",
+      "reason": "A new /mandatory-task-log row was inserted into the skill routing table, retiring the superseded row unit that occupied that position."
+    },
+    {
+      "caseId": "atom:r-88b8779cd4",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-4bd719d09c",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-c4f6a74508",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-dc1cf90ea8",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-5e37c71b52",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-76f542558a",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-e757329bcb",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-7160fc9d11",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-df4a754ee3",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-1519baeadc",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-55338f51e8",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-5b4cceba0d",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-4d35ec5f64",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-a043fba975",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-9c0642679e",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-15d12abdaa",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-e8d9634b8f",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-60155438a3",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-1c72c756b6",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-a2fb43a443",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-0fb262925f",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-cb684dff73",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-d8efc48b0b",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-dafb68a52a",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-652a3f0e6e",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-c949df8d4f",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-cbf3a032bf",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-1446fe02b4",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-23f663630e",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
+    },
+    {
+      "caseId": "atom:r-d0898ecdee",
+      "reason": "Unit sentence no longer appears in AGENTS.md after the 2026-12-12 routing-catalog and closeout-batch move into skills/skill-manager/references/; the rebuilt map retires it."
     }
   ],
   "schemaVersion": 1

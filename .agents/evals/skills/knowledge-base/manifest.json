@@ -167,7 +167,7 @@
   "sourceRubric": "evals/skills/knowledge-base/rubric.md",
   "sources": [
     {
-      "sha256": "79b08d099a1a8e493de422f8cd78366d0d44a94dc235cf7034714bbca48884fe",
+      "sha256": "716cb958ba1cbda43abcd9cf4c5b71f798595bf7987f319b371adfe9a4471ced",
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {

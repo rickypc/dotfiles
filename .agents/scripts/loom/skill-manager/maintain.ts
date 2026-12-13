@@ -1,5 +1,6 @@
 import type { FileSystem } from '../../../utils/filesystem.js';
 import { balanceSets } from '../../../utils/skill-manager/balance.js';
+import { draftComprehensionSet } from '../../../utils/skill-manager/comprehension.js';
 import { registerDocuments } from '../../../utils/skill-manager/register.js';
 
 type Writer = (message: string) => void;
@@ -23,6 +24,13 @@ const split = (
   }
   return { paths, root, write: rest.includes('--write') };
 };
+
+const DOCUMENT = /^skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(?:SKILL\.md|references\/[^/]+\.md)$/u;
+
+const keyFor = (documentPath: string): string =>
+  documentPath.endsWith('/SKILL.md')
+    ? 'SKILL'
+    : `references-${documentPath.split('/').at(-1)?.replace(/\.md$/u, '')}`;
 
 export const runBalance = async (
   args: readonly string[],
@@ -49,5 +57,60 @@ export const runRegister = async (
   }
   write(
     JSON.stringify(await registerDocuments(fileSystem, root, paths, { write: apply }), null, 2),
+  );
+};
+
+const setPathFor = (documentPath: string, central: boolean): string => {
+  const skill = DOCUMENT.exec(documentPath)?.[1] ?? '';
+  return central
+    ? `evals/skills/${skill}/comprehension/${keyFor(documentPath)}.json`
+    : `skills/${skill}/evals/comprehension/${keyFor(documentPath)}.json`;
+};
+
+export const runComprehension = async (
+  args: readonly string[],
+  write: Writer,
+  fileSystem: FileSystem,
+  usage: () => string,
+): Promise<void> => {
+  const { paths, root, write: apply } = split(args, usage);
+  const documentPath = paths[0] ?? '';
+  if (paths.length !== 1 || DOCUMENT.test(documentPath) === false) {
+    throw new Error(usage());
+  }
+  const setPath = setPathFor(
+    documentPath,
+    await fileSystem.exists(
+      `${root}/evals/skills/${DOCUMENT.exec(documentPath)?.[1] ?? ''}/manifest.json`,
+    ),
+  );
+  const documentText = await fileSystem.readFile(`${root}/${documentPath}`, 'utf8');
+  const draft = draftComprehensionSet({
+    documentPath,
+    documentText: String(documentText),
+    setPath,
+  });
+  const exists = await fileSystem.exists(`${root}/${setPath}`);
+  if (exists) {
+    throw new Error(`A comprehension set already exists; keeping it: ${setPath}`);
+  }
+  if (apply) {
+    await fileSystem.mkdir(`${root}/${setPath.split('/').slice(0, -1).join('/')}`, {
+      recursive: true,
+    });
+    await fileSystem.writeFile(`${root}/${setPath}`, draft.text, 'utf8');
+  }
+  write(
+    JSON.stringify(
+      {
+        documentPath,
+        probeCount: draft.probeCount,
+        setPath,
+        skillName: draft.skillName,
+        status: apply ? 'written' : 'drafted',
+      },
+      null,
+      2,
+    ),
   );
 };

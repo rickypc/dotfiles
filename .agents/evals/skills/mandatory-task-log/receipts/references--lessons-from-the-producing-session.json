@@ -1,0 +1,29 @@
+{
+  "answerer": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "baseline": null,
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04"],
+    "validationPassed": 2,
+    "validationTotal": 2
+  },
+  "policy": {
+    "decision": "baseline",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "evals/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
+    "sha256": "9d147066f30efaf618018e8dccf5a16c85615b8ddc62b71f849f3e6d69a4486b"
+  },
+  "schema": 2,
+  "selfSha256": "494b9bcf687b9d150c7b645e6df8511c2f2a32b4efc1bb95f512c279d8947352",
+  "subject": {
+    "path": "skills/mandatory-task-log/references/lessons-from-the-producing-session.md",
+    "sha256": "320a13ec0b4cf4c833b93fe6a01f0112385e48242beb974aff5516e5cc2698e9"
+  }
+}

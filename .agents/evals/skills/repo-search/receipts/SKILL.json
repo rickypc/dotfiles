@@ -8,14 +8,11 @@
   "baseline": {
     "trainPassed": [
       "train-28",
-      "train-29",
-      "train-01",
       "train-02",
       "train-03",
       "train-04",
       "train-05",
       "train-06",
-      "train-07",
       "train-08",
       "train-09",
       "train-10",
@@ -40,28 +37,34 @@
       "train-31",
       "train-32",
       "train-33",
-      "train-34"
+      "train-34",
+      "train-35",
+      "train-43",
+      "train-36",
+      "train-37",
+      "train-38",
+      "train-41",
+      "train-40",
+      "train-42",
+      "train-39"
     ],
     "validationPassed": 0
   },
   "evidence": {
     "counterfactual": {
       "probes": 1,
-      "seed": 1436069616
+      "seed": 1839097970
     }
   },
   "measurement": {
     "trainFailed": [],
     "trainPassed": [
       "train-28",
-      "train-29",
-      "train-01",
       "train-02",
       "train-03",
       "train-04",
       "train-05",
       "train-06",
-      "train-07",
       "train-08",
       "train-09",
       "train-10",
@@ -101,17 +104,17 @@
     "validationTotal": 0
   },
   "policy": {
-    "decision": "improved",
+    "decision": "perfect",
     "reason": ""
   },
   "probeSet": {
     "path": "evals/skills/repo-search/comprehension/SKILL.json",
-    "sha256": "4287ff2b4acdfeaacaceb6a5c3b95abeaccb00c9223c6718fab26bebc7337df3"
+    "sha256": "5ecfd344fe122d920cb777911e36bf9ba8eb9b3ff4cef0d5ce3c5d6d027edf07"
   },
   "schema": 2,
-  "selfSha256": "97801f75379012d374f3ac5942fe7de8a7ac3fc12b159321f0f44c36ab35ca96",
+  "selfSha256": "ae5d75651f91787fd83cd1d37154160cbdd8b57d5304c0a30b7785aa073235af",
   "subject": {
     "path": "skills/repo-search/SKILL.md",
-    "sha256": "21520279b2069a08d442474fa0ece0ba56569764cf5d087a4be40a84047bd9f1"
+    "sha256": "f45772722203fb9fcc3aa0457fafe2629d890a02f48c80116d78a0dc424a1342"
   }
 }

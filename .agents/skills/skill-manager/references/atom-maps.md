@@ -21,10 +21,11 @@ appears: a rule written twice is one atom with two placements.
   when stale. An atom whose text left the document becomes `retired`. Record that in the owner's
   `retirements.json` as a row whose `caseId` is `atom:<id>`. A probe whose evidence no longer
   matches appears under `unresolvedProbes`: correct its `evidence`, or retire the probe (§11).
-- A new `skills/<skill>/references/<name>.md` needs its comprehension set first. Then
-  `/loom skill register <agents-root> <path> --write` adds its manifest entries, and
-  `/loom skill balance <agents-root> --write` spreads answer letters so no letter holds more than
-  half of a split. Both preview without `--write`.
+- A new `skills/<skill>/references/<name>.md` needs its comprehension set first. Draft it with
+  `/loom skill comprehension <agents-root> <doc-path>`, which is deterministic and refuses to
+  overwrite an existing set. Then `/loom skill register <agents-root> <path> --write` adds its
+  manifest entries, and `/loom skill balance <agents-root> --write` spreads answer letters so no
+  letter holds more than half of a split. Both preview without `--write`.
 - `/loom skill audit <agents-root> [owner-id]` never writes. For each owner it lists map errors,
   including a comprehension set with no map, and these findings:
 

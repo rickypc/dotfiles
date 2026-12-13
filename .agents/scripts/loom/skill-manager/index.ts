@@ -17,7 +17,7 @@ import { atomGateDeps, atomGateProblems } from './atom-gate.js';
 import { buildCommand, type SkillManagerOverrides } from './command.js';
 import { runSkillManagerEvaluation, runSkillManagerRatchet } from './evaluation.js';
 import { defaultLibrarianDeps, runLibrarian } from './librarian.js';
-import { runBalance, runRegister } from './maintain.js';
+import { runBalance, runComprehension, runRegister } from './maintain.js';
 import { defaultSealDeps, runSeal } from './seal.js';
 import { runTrain } from './train.js';
 import { usage } from './usage.js';
@@ -200,6 +200,8 @@ const ROUTES: Readonly<Record<string, Route>> = {
   batch: (args, read, write) => runBatch(args, read, write),
   check: librarian,
   commit: librarian,
+  comprehension: (args, _read, write, fileSystem) =>
+    runComprehension(args, write, fileSystem, usage),
   evaluate: (args, read, write) => runSkillManagerEvaluation(args, read, write, usage),
   init: (args, _read, write, fileSystem) => runInit(args, write, fileSystem),
   propose: librarian,

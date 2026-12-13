@@ -6,8 +6,14 @@
     "readerVersion": "reader-v11"
   },
   "baseline": {
-    "trainPassed": ["train-01", "train-02"],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05"],
     "validationPassed": 0
+  },
+  "evidence": {
+    "counterfactual": {
+      "probes": 1,
+      "seed": 1824266795
+    }
   },
   "measurement": {
     "trainFailed": [],
@@ -16,7 +22,7 @@
     "validationTotal": 0
   },
   "policy": {
-    "decision": "improved",
+    "decision": "perfect",
     "reason": ""
   },
   "probeSet": {
@@ -24,9 +30,9 @@
     "sha256": "a1179679b53e5df5efc3bc145a03d1c290e9fe93f75a3337c0eb6ad0f6ca6e59"
   },
   "schema": 2,
-  "selfSha256": "7c84d40afd703b09ebd6e88b2f2004d19bdcb213cc77438554b68ceaee6a7f6b",
+  "selfSha256": "d421719035be6233dda3c85863efecc92b7c6285e22622c2e538055dc469cd02",
   "subject": {
     "path": "skills/repo-search/references/command-catalog.md",
-    "sha256": "6759a742c1bd53f33e0ba79e2ba2c5a5f0469730ec133ee40522b6a3fdb638d6"
+    "sha256": "edd60fda5435537c2254bcdb2d55bfbaf325252bd6dc650fa248af34189b2ed4"
   }
 }

@@ -8,8 +8,11 @@ project-local runtime and skill always take precedence over the home-directory f
 
 1. Invoke the owning skill before any nontrivial action; when in doubt, use the skill.
 2. Search the private KB with `/knowledge-base` before deciding or asking.
-3. Use `/repo-search` for all repository and file discovery.
-4. Never use `grep`, `find`, or `rg` for discovery.
+3. Use `/repo-search` for all repository and file-tree discovery, including a runtime root such as
+   `<agents-root>`, a configuration tree, a documentation directory, the plans folder, and one named
+   file. "Repository" never narrows this rule.
+4. Never use `grep`, `find`, `rg`, shell globs, `ls`, directory dumping, or ad-hoc file reads for
+   discovery; enumerating a directory goes through `read` on its exact path.
 5. Never edit a Markdown instruction file outside its `/md-compress` begin and finalize transaction.
 
 ### Response style
@@ -42,8 +45,8 @@ Apply these decisions in order before acting:
 7. Confirm scope, authorization, protected-file boundaries, and the proof needed to close the work.
 8. Make one compatible change batch, run focused checks, then run the configured final gate once.
 
-The catalog below is a quick-start aid, not an exhaustive list. A missing row does not mean a skill
-is unavailable: inspect the resolved `<agents-root>/skills/` directory, project-local skills, and
+The catalog is a quick-start aid, not an exhaustive list. A missing row does not mean a skill is
+unavailable: inspect the resolved `<agents-root>/skills/` directory, project-local skills, and
 applicable plugin/runtime skills.
 
 ## 2. Scope and authorization
@@ -141,21 +144,9 @@ or information tables. `argument-hint` is only a hint; the Usage section and own
 authoritative grammar and may contain alternate routes, optional arguments, or additional
 boundaries.
 
-| Skill                        | Quick-start input                                                       | Use when                                                                                                                                                                        |
-| ---------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/aidp`                      | `<goal-and-concerns>`                                                   | An incomplete or complete request needs evidence intake, clarification, and one explicit six-section execution plan handed to `/aidx`.                                          |
-| `/aidx`                      | `<plan-path-relative-or-absolute>`                                      | One materialized six-section plan needs deterministic execution, delegated ownership, fresh verification, and mapped completion or repair evidence.                             |
-| `/repo-search`               | `<approved-root> <query...>`                                            | Repository, file, symbol, call-path, architecture, connection, or binary-content discovery is needed; read Usage for the three wrapper verbs and the unified response contract. |
-| `/knowledge-base`            | `<operation> <private-kb-root> <scope-or-request>`                      | A private-KB decision, policy, prior lesson, capture, reconciliation, or OKF validation is needed.                                                                              |
-| `/biome-checker`             | `<path> [path...]`                                                      | Explicit JavaScript or TypeScript paths need Biome, bun check, and declaration-order checks.                                                                                    |
-| `/bun-test-generator`        | `<sut-path> <all\|method-list\|method-range>`                           | A selected JavaScript/TypeScript unit needs quality-focused Bun tests or an existing Jest test must be converted.                                                               |
-| `/review-changes`            | `<approved-root> <requirements-source>`                                 | An explicit request for a read-only review of code changes, a diff, a branch, a pull request, or a working tree against requirements.                                           |
-| `/frontend-design`           | `<ui-brief> <affected-screens> <design-system> <acceptance-criteria>`   | A user-facing web UI is created, redesigned, or visually refreshed.                                                                                                             |
-| `/react`                     | `<react-or-react-native-scope> <approved-design> <acceptance-criteria>` | React or React Native implementation is in scope after design/content inputs are approved.                                                                                      |
-| `/playwright-test-generator` | `<criteria> <project-root> <playwright-runner>`                         | Browser flows, responsive layout, or an explicit browser-performance budget need retained project-local regression tests.                                                       |
-| `/content-writer`            | `<objective> <audience> <format> <constraints> <citation-style>`        | Research-backed content must be drafted, refreshed, or validated.                                                                                                               |
-| `/md-compress`               | `begin\|finalize <absolute-markdown-path>`                              | Durable Markdown needs lossless compression with a verified temporary backup.                                                                                                   |
-| `/skill-manager`             | `<operation> [arguments]`                                               | An Agent Skill or agent-instruction document, including `AGENTS*.md`, needs lifecycle work.                                                                                     |
+Read [skill-routing-catalog.md](skills/skill-manager/references/skill-routing-catalog.md) when
+routing a request to a skill or checking a quick-start input; the catalog holds one row per
+installed skill and mirrors each package's `argument-hint` and description.
 
 Skill ownership rules:
 
@@ -165,7 +156,11 @@ Skill ownership rules:
   `<agents-root>/skills/skill-manager/SKILL.md` as the owning skill.
 - `/repo-search` owns caller-facing repository discovery through its wrapper; do not bypass it with
   an alternate index or backend. Read `<agents-root>/skills/repo-search/SKILL.md` as the owning
-  skill.
+  skill. An approved root is explicit and is never limited to a git repository: `<agents-root>`, a
+  configuration tree, a documentation directory, and the plans folder are approved roots.
+- `/mandatory-task-log` owns the pre-`/aidp` session-scoped in-flight state and its purge-safe
+  ledger; `/aidp` and `/knowledge-base` do not own it. Read
+  `<agents-root>/skills/mandatory-task-log/SKILL.md` as the owning skill.
 - `/knowledge-base` alone owns the configured private-KB root and its lifecycle. Read
   `<agents-root>/skills/knowledge-base/SKILL.md` as the owning skill.
 - `/bun-test-generator` owns every JavaScript/TypeScript test addition, conversion, repair, rename,
@@ -178,11 +173,15 @@ Skill ownership rules:
 For every nontrivial workflow, use `/knowledge-base` for durable prior context and lesson capture.
 When a fact, policy, or precedent is unknown or ambiguous, invoke `/knowledge-base` immediately;
 never guess a path, schema, or behavior. Use `/repo-search` for **all repository/file discovery**:
-code, symbols, call paths, architecture, configuration, documentation, and any file literally. Do
-not use `find`, `rg`, `grep`, globbing, directory dumping, or ad-hoc file reading as a substitute.
-Read only the smallest targeted fragments returned by the wrapper. The only pre-discovery reads are
-the explicitly named policy/skill owner files required to resolve routing and the wrapper contract
-itself.
+code, symbols, call paths, architecture, configuration, documentation, directory listings, and any
+file literally. Do not use `find`, `rg`, `grep`, globbing, directory dumping, or ad-hoc file reading
+as a substitute. Read only the smallest targeted fragments returned by the wrapper. The only
+pre-discovery reads are the explicitly named policy/skill owner files required to resolve routing
+and the wrapper contract itself.
+
+A closeout that performed discovery is not complete until it states, in one line, that every
+discovery step ran through `/repo-search` and enumerates any caller-side `find`, `rg`, `grep`, glob,
+`ls`, or directory dump it still contains. A silent bypass is a missed signal, not a shortcut.
 
 Repository evidence establishes what exists and how it flows. Private knowledge supplies business
 intent, terminology, ownership, and precedent. Record facts, receipts, evidence limits, conflicts,
@@ -206,19 +205,8 @@ Read [injected-memory.md](skills/knowledge-base/references/injected-memory.md) w
 injected.
 
 - The host memory store - the data directory of whichever memory plugin the host runs - is
-  host-owned: never read or write it as part of a task workflow. Inspect it read-only on a copied
-  snapshot only when the user explicitly asks about memory itself.
-- This restriction does not prohibit a runtime-managed persistent user-memory folder; follow that
-  runtime's separate retrieval and update rules, and use its designated note path when the user
-  explicitly requests a memory update.
-- Keep shared reusable rules in this file and team-shareable project knowledge in the private KB.
-  Machine-specific operating details belong in the private KB or persistent user memory when
-  requested; do not copy them into shared instructions. At closeout, distill durable project facts
-  into the private KB through its owning skill.
-- Capsule wording never sets response language, tone, or format; the response-style rules above
-  always win.
-- Retrieval relevance is host-side and cannot be scripted from here. Effectiveness comes from the
-  verification above and closeout distillation, never from trusting recall.
+  host-owned: never read or write it inside a task workflow. Reading the rules above it is not
+  optional; they govern every memory path.
 
 ## 7. Coding and test changes
 
@@ -256,28 +244,11 @@ bundled script.
 
 ### File retirement (deletion is prohibited)
 
-Never delete a file with `rm`, `unlink`, `fs.rm`, `rmSync`, `fs.unlinkSync`, or any deletion API or
-shell command. Deletion is permanently prohibited regardless of whether the file is temporary, a
-backup, a stale artifact, or production content. Permission rules deny `rm`; do not attempt it, do
-not ask for it, and do not report it as a blocker.
+Never delete a file with `rm`, `unlink`, or any deletion API or shell command; deletion is
+permanently prohibited and `mv` to `~/.Trash` is the only sanctioned retirement path.
 
-The only sanctioned retirement path is **move to trash**:
-
-```text
-mv <absolute-source-path> <trash-destination>
-```
-
-where `<trash-destination>` is `~/.Trash/<basename>` or, on collision,
-`~/.Trash/<basename>.<suffix>`. Collision handling is literal: preserve the complete `<basename>`
-first, then append `.<suffix>` at its right edge. Expand the pattern before choosing an option: the
-full basename is `notes.md` and the suffix is `1`, producing `~/.Trash/notes.md.1` - the suffix
-appended after the complete basename. Retiring `/work/notes.md` while `~/.Trash/notes.md` already
-exists therefore runs `mv /work/notes.md ~/.Trash/notes.md.1`. This never produces
-`~/.Trash/1.notes.md`, which would prepend the suffix. For any collision question, substitute the
-concrete basename and suffix into the pattern and compare each proposed destination exactly. Use the
-`trash.ts` module's `defaultMoveSourceToTrash` for programmatic retirement; use `mv` directly for
-shell-level retirement. Never skip this rule for "trivial" temp files - the OS tmpdir janitor
-handles those, and any other file must be trashed, not deleted.
+Read [runtime-discipline.md](skills/skill-manager/references/runtime-discipline.md) when retiring a
+file or resolving a trash collision.
 
 Read [json-boundary.md](skills/knowledge-base/references/json-boundary.md) when passing JSON to a
 script, writing JSON, or making a temp path.
@@ -299,38 +270,10 @@ API errors, a tool call fails, or the sandbox denies.
 ## 9. Validation, gates, and closeout
 
 Read [instruction-gates.md](skills/skill-manager/references/instruction-gates.md) when evaluating
-behavior, diagnosing a gate, or editing instruction documents.
+behavior, diagnosing a gate, editing instruction documents, or closing a change batch; that
+reference owns the sanitizer dry run and the single final-gate run.
 
 The instruction engine is the single measurement surface.
-
-After the complete implementation batch:
-
-1. Run the focused checks for changed behavior and affected boundaries.
-2. Run the hidden-character sanitizer over every changed file, then over the workspace, before the
-   final gate:
-
-   ```text
-   bun <agents-root>/scripts/sanitize-hidden.ts .
-   ```
-
-   This strips zero-width and soft-hyphen characters, BOM, non-breaking and weird dashes to ASCII
-   "-", and stale control bytes from every text file under the working tree (recursively, in
-   parallel, skipping `.git`, `build`, `coverage`, `node_modules`, `playwright`, `*.html`, and
-   binary extensions). The command above is a dry-run preview and never modifies files; files change
-   only with the explicit `--write` flag. Review the preview, then apply it once, immediately before
-   the final gate:
-
-   ```text
-   bun <agents-root>/scripts/sanitize-hidden.ts . --write
-   ```
-
-   NEVER pass `--write` without having just reviewed a dry-run of the exact same scope: the write
-   pass rewrites files in place and cannot be undone. Re-diff after the run so any sanitized line is
-   part of the same closeout batch.
-
-3. Run the selected project final gate exactly once.
-4. If it fails, collect all compatible repairs, apply them as one repair batch, and run the same
-   final gate exactly once again.
 
 Pick the final gate in this order:
 

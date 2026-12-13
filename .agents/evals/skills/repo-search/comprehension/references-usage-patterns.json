@@ -33,7 +33,7 @@
       "evidence": "`source: \"symbol\"`, snippet lines; indexes once when no index matches",
       "expected": "A",
       "id": "train-05",
-      "query": "A caller reads a dotted qualified name from an indexed root. Which source value does the envelope show?\nA) source \"symbol\", with snippet lines\nB) source \"file\"\nC) source \"graph\"\nD) source \"binary\"",
+      "query": "A caller reads a dotted qualified name from an indexed root. Which source value does the envelope show?\nA) source: \"symbol\", with snippet lines\nB) source \"file\"\nC) source \"graph\"\nD) source \"binary\"",
       "split": "train"
     },
     {

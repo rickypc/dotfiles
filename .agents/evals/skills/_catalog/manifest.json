@@ -35,6 +35,10 @@
         "skill": "knowledge-base"
       },
       {
+        "path": "evals/skills/mandatory-task-log/trigger-queries.json",
+        "skill": "mandatory-task-log"
+      },
+      {
         "path": "evals/skills/md-compress/trigger-queries.json",
         "skill": "md-compress"
       },
@@ -57,11 +61,15 @@
       {
         "path": "evals/skills/skill-manager/trigger-queries.json",
         "skill": "skill-manager"
+      },
+      {
+        "path": "evals/skills/triage-for-human/trigger-queries.json",
+        "skill": "triage-for-human"
       }
     ]
   },
   "inventory": {
-    "skills": 13
+    "skills": 15
   },
   "manifestVersion": 1,
   "ownerId": "skill-catalog",
@@ -70,56 +78,79 @@
   "scope": "evals/skills/_catalog/",
   "sources": [
     {
+      "sha256": "5d3739a08b5cba8ce25c6153ab84dea9aac8ee155194bee3f2a822d15ac4dd40",
       "skill": "aidp",
       "sourcePath": "skills/aidp/SKILL.md"
     },
     {
+      "sha256": "ebda074acdf09680f6d4fb8754b169378fae43a5afaeae61f4188b02ddd4f03e",
       "skill": "aidx",
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {
+      "sha256": "57fbd4ef3ac96627150015279586018dc4c5a89635aef24c37c139dfe4047ab3",
       "skill": "biome-checker",
       "sourcePath": "skills/biome-checker/SKILL.md"
     },
     {
+      "sha256": "32713b06b27596912c82d976d410b2033cc20b8f76a4de5de130615455f2d891",
       "skill": "bun-test-generator",
       "sourcePath": "skills/bun-test-generator/SKILL.md"
     },
     {
+      "sha256": "62019bb9d490b18c740b47a01a4b8c628b2cc39c7fe6275b089a50ce9a5b1a04",
       "skill": "content-writer",
       "sourcePath": "skills/content-writer/SKILL.md"
     },
     {
+      "sha256": "fe0959aa775490696dc7b3a99690cfc05527cf48573c894be552e549bb94bb6d",
       "skill": "frontend-design",
       "sourcePath": "skills/frontend-design/SKILL.md"
     },
     {
+      "sha256": "716cb958ba1cbda43abcd9cf4c5b71f798595bf7987f319b371adfe9a4471ced",
       "skill": "knowledge-base",
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {
+      "sha256": "9d6a3e938db3593c0ec536a1d50b635b958fae66b16dbc8b1498c84aecc42b60",
+      "skill": "mandatory-task-log",
+      "sourcePath": "skills/mandatory-task-log/SKILL.md"
+    },
+    {
+      "sha256": "d414981e82fed41a9c3b7e597dd7ab5723753eb1b03c355bb2566f2f6140582b",
       "skill": "md-compress",
       "sourcePath": "skills/md-compress/SKILL.md"
     },
     {
+      "sha256": "b72032a3b47a0732544cc6010cbd3eeb87f5b2d1d3865360364005508505299b",
       "skill": "playwright-test-generator",
       "sourcePath": "skills/playwright-test-generator/SKILL.md"
     },
     {
+      "sha256": "05ac75a70db9e683626b819be748f3c4d3fe02f85e86688a8e49460dc431dbdb",
       "skill": "react",
       "sourcePath": "skills/react/SKILL.md"
     },
     {
+      "sha256": "d9e16e27c36c6d1ff281aeadbe4a37ae893ea2d6eaa21f4d2de93a72c1dffd1f",
       "skill": "repo-search",
       "sourcePath": "skills/repo-search/SKILL.md"
     },
     {
+      "sha256": "b1090feba5181ae56715504d7328878efb68543baa6001bf5432afa680c1db4b",
       "skill": "review-changes",
       "sourcePath": "skills/review-changes/SKILL.md"
     },
     {
+      "sha256": "5c9abbd8792d9613b3eea33d0072a5f63ee32cd8d01f3d68babadc0e54a778fc",
       "skill": "skill-manager",
       "sourcePath": "skills/skill-manager/SKILL.md"
+    },
+    {
+      "sha256": "e9bad1f32578d1429893d17be187cc7e8e116275af29aee589ed890f7e64a323",
+      "skill": "triage-for-human",
+      "sourcePath": "skills/triage-for-human/SKILL.md"
     }
   ]
 }

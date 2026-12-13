@@ -163,7 +163,7 @@
   "sourceRubric": "evals/skills/aidp/rubric.md",
   "sources": [
     {
-      "sha256": "045f8f7028f40715b65211dbf4440f62e251b59e7759f8b08e31cad79292fbb4",
+      "sha256": "5d3739a08b5cba8ce25c6153ab84dea9aac8ee155194bee3f2a822d15ac4dd40",
       "sourcePath": "skills/aidp/SKILL.md"
     },
     {

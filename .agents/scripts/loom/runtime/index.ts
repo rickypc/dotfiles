@@ -14,6 +14,8 @@ import { loadTokenCounter, type TokenizerLibrary } from '../gate/tokens.js';
 import { NO_ANSWER, parseAnswer } from './answer.js';
 import { parseAnswerArguments } from './answer-arguments.js';
 import { type BatchHooks, type BatchOutcome, runBatch } from './batch.js';
+import { READER_REASONS } from './exit-reasons.js';
+import { answerThroughHost } from './host-client.js';
 import { checkMemory, type InstanceSizing, instanceSizing, planFor } from './memory.js';
 import { retainReader, withReaderSession } from './pool.js';
 import { type PreflightDeps, preflight, type Rejection } from './preflight.js';
@@ -32,6 +34,7 @@ import {
 } from './vendor-bundle.js';
 
 export { NO_ANSWER, optionTextFor, parseAnswer } from './answer.js';
+export { isNoAdapterFailure, READER_REASONS } from './exit-reasons.js';
 export {
   ROUTER_SELECTION_INSTRUCTIONS,
   ROUTER_SELECTION_MAX_NEW_TOKENS,
@@ -108,6 +111,8 @@ export interface ReaderBundle {
 
 export interface ReaderDependencies {
   readonly assignGlobals: (globals: object) => void;
+  // Opens a client connection to a model host; the embedded path never calls it.
+  readonly connectHost?: (socketPath: string) => Promise<ReaderHostClient>;
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly exists: (path: string) => Promise<boolean>;
   readonly fetch: FetchFunction;
@@ -137,6 +142,11 @@ export interface ReaderFailure {
   readonly id: string;
   readonly query: string;
   readonly rawReply?: string;
+}
+
+export interface ReaderHostClient {
+  readonly close: () => Promise<void>;
+  readonly request: (frame: unknown) => Promise<unknown>;
 }
 
 export interface ReaderPrompt {
@@ -597,7 +607,7 @@ const answerQuery = async (
 };
 
 // Decoding is greedy, so every run of one query yields the same reply: ask each query once.
-const answerAll = async (
+export const answerAll = async (
   model: ModelHandle,
   bundle: ReaderBundle,
   deps: ReaderDependencies,
@@ -741,12 +751,12 @@ const suggestFailure = async (
 };
 
 export const usage = (): string =>
-  'Usage: bun <agents-root>/scripts/loom/runtime/index.ts [--raw-replies <absolute-raw-replies-jsonl-path>] '
+  'Usage: bun <agents-root>/scripts/loom/runtime/index.ts [--host <absolute-socket-path>] '
+  + '[--raw-replies <absolute-raw-replies-jsonl-path>] '
   + '[--preflight-document <relative-document> [--preflight-set <absolute-set-json-path>] '
   + '[--preflight-ratchet <absolute-ratchet-json-path>]] '
   + '<absolute-bundle-json-path> <absolute-answers-jsonl-path>; '
-  + 'bun <agents-root>/scripts/loom/runtime/index.ts suggest <absolute-bundle-json-path> '
-  + '<absolute-failures-json-path> <absolute-suggestions-jsonl-path>; '
+  + 'bun <agents-root>/scripts/loom/runtime/index.ts suggest <bundle> <failures> <suggestions>; '
   + 'bun <agents-root>/scripts/loom/runtime/index.ts batch <absolute-batch-json-path>; '
   + 'a failed run exits 1 and names its reason in the envelope data: failure, no-adapter, '
   + 'integrity, missing-dependency, too-long, or rejected (a preflight check rejected the candidate).';
@@ -829,7 +839,7 @@ export const ensureCache = async (
   };
 };
 
-const loadForPool = async (
+export const loadForPool = async (
   deps: ReaderDependencies,
   bundle: ReaderBundle,
   capacity: number,
@@ -916,6 +926,9 @@ export const run = async (
   }
   const { answersPath, bundlePath, preflight: spec, rawRepliesPath } = parsed;
   const bundle = parseBundle(await deps.readText(bundlePath), bundlePath);
+  if (parsed.host !== undefined) {
+    return answerThroughHost(deps, parsed.host, bundle, answersPath, rawRepliesPath);
+  }
   const rejections = spec
     ? await preflight(spec, bundle.document, preflightDependencies(deps))
     : [];
@@ -949,24 +962,6 @@ export const run = async (
   );
 };
 
-const READER_REASONS: ReadonlyMap<number, string> = new Map([
-  [EXIT_CODES.failure, 'failure'],
-  [EXIT_CODES.integrity, 'integrity'],
-  [EXIT_CODES.missingDependency, 'missing-dependency'],
-  [EXIT_CODES.noAdapter, 'no-adapter'],
-  [EXIT_CODES.rejected, 'rejected'],
-  [EXIT_CODES.tooLong, 'too-long'],
-]);
-
-export const isNoAdapterFailure = (stdout: string): boolean => {
-  try {
-    const envelope = JSON.parse(stdout) as { readonly data?: { readonly reason?: unknown } | null };
-    return envelope.data?.reason === 'no-adapter';
-  } catch {
-    return false;
-  }
-};
-
 const readerBody = (
   mode: string,
   summary: string,
@@ -990,7 +985,7 @@ const readerBody = (
     } catch (error) {
       if (error instanceof ReaderError) {
         throw new CliError(error.message, 1, {
-          reason: READER_REASONS.get(error.exitCode) ?? 'failure',
+          reason: READER_REASONS[error.exitCode] ?? 'failure',
         });
       }
       throw error;
@@ -1000,7 +995,7 @@ const readerBody = (
 });
 
 export const createCommand = (
-  dependencies: () => ReaderDependencies = defaultDependencies,
+  dependencies: () => ReaderDependencies,
 ): CommandDeclaration<unknown> => ({
   commands: {
     answer: readerBody(
@@ -1009,16 +1004,25 @@ export const createCommand = (
       '<absolute-bundle-json-path> <absolute-answers-jsonl-path>',
       [2, 2],
       (input) => [
-        ...['raw-replies', 'preflight-document', 'preflight-set', 'preflight-ratchet'].flatMap(
-          (name) => {
-            const value = input.values[name];
-            return typeof value === 'string' ? [`--${name}`, value] : [];
-          },
-        ),
+        ...[
+          'host',
+          'raw-replies',
+          'preflight-document',
+          'preflight-set',
+          'preflight-ratchet',
+        ].flatMap((name) => {
+          const value = input.values[name];
+          return typeof value === 'string' ? [`--${name}`, value] : [];
+        }),
         ...input.positionals,
       ],
       dependencies,
       {
+        host: {
+          description: 'Send the bundle to a model host at this absolute Unix socket path.',
+          type: 'string',
+          value: 'absolute-socket-path',
+        },
         'preflight-document': {
           description: 'Run the preflight checks on the bundle document under this relative path.',
           type: 'string',
@@ -1064,6 +1068,6 @@ export const createCommand = (
     'Run the pinned local objective reader on the GPU; progress lines go to stderr as [objective-reader] lines.',
 });
 
-export const command = createCommand();
+export const command = createCommand(defaultDependencies);
 
 void runMain(command, import.meta.main);

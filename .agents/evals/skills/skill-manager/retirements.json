@@ -1043,6 +1043,10 @@
     {
       "caseId": "atom:r-60982e139d",
       "reason": "The compress edit of train-protocol section 4 reworded this sentence, so its text and hash changed; the rebuilt map holds the reworded sentence as atom r-29ed1a0ece."
+    },
+    {
+      "caseId": "atom:r-f47d498b10",
+      "reason": "The Usage invocation catalog gained the skill comprehension route, so its text and hash changed; the rebuilt map holds the extended catalog as a new atom."
     }
   ],
   "schemaVersion": 1

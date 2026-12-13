@@ -5,12 +5,19 @@ import type { PreflightSpec } from './preflight.js';
 export interface AnswerArguments {
   readonly answersPath: string;
   readonly bundlePath: string;
+  readonly host?: string;
   readonly preflight?: PreflightSpec;
   readonly rawRepliesPath?: string;
 }
 
-const FLAGS = ['--raw-replies', '--preflight-document', '--preflight-set', '--preflight-ratchet'];
-const ABSOLUTE = ['--raw-replies', '--preflight-set', '--preflight-ratchet'];
+const FLAGS = [
+  '--host',
+  '--raw-replies',
+  '--preflight-document',
+  '--preflight-set',
+  '--preflight-ratchet',
+];
+const ABSOLUTE = ['--host', '--raw-replies', '--preflight-set', '--preflight-ratchet'];
 
 const specOf = (flags: ReadonlyMap<string, string>): PreflightSpec | undefined => {
   const document = flags.get('--preflight-document');
@@ -46,6 +53,7 @@ export const parseAnswerArguments = (args: readonly string[]): AnswerArguments |
     answersPath: positionals[1] as string,
     bundlePath: positionals[0] as string,
     ...(preflight === undefined ? {} : { preflight }),
+    host: flags.get('--host'),
     rawRepliesPath: flags.get('--raw-replies'),
   };
 };

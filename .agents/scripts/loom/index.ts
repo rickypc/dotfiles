@@ -26,13 +26,16 @@ import { defaultDependencies, run } from './gate/index.js';
 import { groupBody } from './group.js';
 import { measureBody } from './measure.js';
 import { pinBody } from './pin.js';
-import { createCommand as createRuntimeCommand } from './runtime/index.js';
+import {
+  createCommand as createRuntimeCommand,
+  defaultDependencies as defaultRuntimeDependencies,
+} from './runtime/index.js';
 import { buildCommand as buildSkillCommand } from './skill-manager/command.js';
 import { run as runSkillManager } from './skill-manager/index.js';
 
 export const createCommand = (): CommandDeclaration<unknown> => {
   const gate = buildGateCommand(run, () => defaultDependencies());
-  const runtime = createRuntimeCommand();
+  const runtime = createRuntimeCommand(defaultRuntimeDependencies);
   const skillManager = buildSkillCommand(runSkillManager, {});
   return {
     commands: {

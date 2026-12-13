@@ -72,6 +72,7 @@ bun scripts/validate/skills.ts                                     validate glob
 /loom skill audit <agents-root> --check                            fail unless every instruction document has an atom map that audits clean
 /loom skill atoms <agents-root> [owner-id] [--write]               preview or rebuild atom maps, manifest lists, and source hashes after an edit
 /loom skill register <agents-root> <reference-path>... [--write]   preview or add the manifest entries of a new skill reference document
+/loom skill comprehension <agents-root> <skills/<skill>/<doc>.md>  draft a new comprehension set for one skill document; --write saves it
 /loom skill balance <agents-root> [--write]                        preview or rebalance the answer letters of comprehension sets
 /loom skill propose <agents-root> <proposal-json>                  snapshot up to 3 candidate deltas for one document; writes no repository file
 /loom skill check <agents-root> <batch-id>                         score the batch in one GPU reader run; print one verdict and the selected candidate; a behavioral edit needs a passing seal

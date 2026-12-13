@@ -263,6 +263,30 @@
     {
       "caseId": "atom:r-ae7d60087b",
       "reason": "The strategy table now maps search-graph, search-code, index-repository, rg-literal rows and rg-token to the BM25 graph-first routing."
+    },
+    {
+      "caseId": "atom:r-2d21336c1a",
+      "reason": "The repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change: the trigger now names repository or file-tree discovery, non-repository approved roots, and directory enumeration, so the superseded rule unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-6385934215",
+      "reason": "The repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change: the trigger now names repository or file-tree discovery, non-repository approved roots, and directory enumeration, so the superseded rule unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-f12a14aada",
+      "reason": "The repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change: the trigger now names repository or file-tree discovery, non-repository approved roots, and directory enumeration, so the superseded rule unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-f640462441",
+      "reason": "The repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change: the trigger now names repository or file-tree discovery, non-repository approved roots, and directory enumeration, so the superseded rule unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-b1e10dcddb",
+      "reason": "The repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change: the trigger now names repository or file-tree discovery, non-repository approved roots, and directory enumeration, so the superseded rule unit text and hash changed; the rebuilt map holds the current unit."
+    },
+    {
+      "caseId": "atom:r-0d5512d08f",
+      "reason": "The bounded multi-repository restatement in section 5 was compressed because section 3 already states the multi-root rule; the rebuilt map retires the duplicate unit."
     }
   ],
   "schemaVersion": 1

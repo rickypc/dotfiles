@@ -16,7 +16,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-f47d498b10
+    id: r-0f8f38ae3b
     placements:
       - headingPath:
           - Skill Manager - Govern Agent Skills and Instructions
@@ -30,7 +30,7 @@ atoms:
       - train-42
     status: active
     tags: []
-    textSha256: f47d498b100ac12f0fe75dc1dc09304ddf78e2f40ca086da3e9bc3b0e95067b8
+    textSha256: 0f8f38ae3b3a0de05bd5a828112575e834cca51edc4bf3b3053c0cc8e86bed43
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -203,7 +203,7 @@ atoms:
     status: active
     tags: []
     textSha256: 9c0e5186873248bc21d4be07e43adf75b3f76c76f45556543829c4277b20b51a
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-addd37a082
@@ -217,7 +217,7 @@ atoms:
     status: active
     tags: []
     textSha256: addd37a0821622b1365c0094b2db42f95643155c066f376d6ddd2c69ae8e1afe
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-59e29ed765
@@ -303,6 +303,19 @@ atoms:
     status: active
     tags: []
     textSha256: 1428029f51dd979a2e9f8480e9b29b2a480756676ba0e748ed15edd0f626eb00
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-f47d498b10
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: f47d498b100ac12f0fe75dc1dc09304ddf78e2f40ca086da3e9bc3b0e95067b8
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -2467,7 +2480,7 @@ Atoms for `skills/skill-manager/SKILL.md`.
 | Atom           | Placements                                                                             | Probes |
 | -------------- | -------------------------------------------------------------------------------------- | ------ |
 | `r-5fc366dbc2` | frontmatter                                                                            | 1      |
-| `r-f47d498b10` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
+| `r-0f8f38ae3b` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
 | `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-8770a35342` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-5fc72f5d43` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |

@@ -1,12 +1,12 @@
 ---
 name: review-changes
 description: >-
-  Use only when the user explicitly asks for findings or an assessment of the correctness,
-  compliance, or quality of already-written code changes in a diff, branch, pull request, or working
-  tree. A mention of a PR, diff, or review is not by itself a review request. Do NOT use to explain
-  or summarize changes, implement review comments, write PR text, approve, merge, or rebase a PR, or
-  run tests. Do NOT use for Agent Skill or AGENTS.md policy review or maintenance; use
-  skill-manager.
+  Use only when explicitly asked for findings or an assessment of correctness, compliance, or
+  quality on existing code changes (in a diff, branch, PR, or working tree) or to self-audit changes
+  against a plan and requirements; mentioning a PR, diff, or review alone does not trigger this
+  skill. Do NOT use to summarize or explain changes, prepare human-triage output, address review
+  comments, write PR descriptions, approve/merge/rebase PRs, run tests, or review Agent Skills and
+  AGENTS.md policies (use skill-manager instead).
 argument-hint: >-
   [diff-scope] [requirements-source] [context]
 ---
@@ -242,10 +242,12 @@ user report unless requested.
 
 Within each lens, sort by file path in ascending A-to-Z order. Within one path, sort by ascending
 line number. Do not rerank across the two lenses. So a.ts:12 precedes a.ts:90, and a.ts precedes
-z.ts whatever the category. Emit a consecutive finding index before details. Each index line
-contains only its file path, line number, and category label; put the problem, consequence, and
-concrete correction in its matching numbered Details entry. Keep both lists in the same order. The
-index is a locator only; each item maps to one complete numbered Details entry.
+z.ts whatever the category. A category label such as `[Risk]` or `[Bug]` never changes this order:
+only the file path and the line number rank a finding. Emit a consecutive finding index before
+details. Each index line contains only its file path, line number, and category label; put the
+problem, consequence, and concrete correction in its matching numbered Details entry. Keep both
+lists in the same order. The index is a locator only; each item maps to one complete numbered
+Details entry.
 
 Review output: return only review feedback and any scope limitation. Do not claim that tests passed
 or approve a change. Return all supported findings from every applicable category together in one

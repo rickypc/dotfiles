@@ -1,6 +1,6 @@
 // biome-ignore-all lint/style/noExcessiveLinesPerFile: the deterministic search and read pipelines stay one cohesive contract module.
 import { createHash } from 'node:crypto';
-import { stat } from 'node:fs/promises';
+import { readdir, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import {
   type BinaryHeadReader,
@@ -37,6 +37,11 @@ import {
 export interface CondensedSearchAttempt {
   readonly status: string;
   readonly strategy: string;
+}
+
+interface DirectoryListing {
+  readonly caveats: readonly string[];
+  readonly results: readonly RepoSearchResult[];
 }
 
 interface IndexState {
@@ -503,6 +508,9 @@ export const readTargetShape = (target: string): RepoSearchReadTargetShape => {
   return target.includes('.') ? 'symbol' : 'process';
 };
 
+/** The entry budget of one directory listing; the full tree is never assumed. */
+export const directoryEntryLimit = 200;
+
 const redactAttempt = (attempt: SearchAttempt): SearchAttempt => ({
   ...attempt,
   command: redactBackendStorePaths(attempt.command),
@@ -651,6 +659,53 @@ const localFallback = async (
   };
 };
 
+const statSafe = async (
+  path: string,
+): Promise<{ isDirectory: boolean; mtimeMs: number; size: number } | null> => {
+  try {
+    const stats = await stat(path);
+    return { isDirectory: stats.isDirectory(), mtimeMs: stats.mtimeMs, size: stats.size };
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Enumerates one directory through the wrapper. `search` answers ranked symbols and never a
+ * listing, so `read` on an exact directory path is the only sanctioned enumeration route; it
+ * reports which entries exist instead of leaving the caller to glob the tree.
+ */
+const directoryListingOf = async (directoryPath: string): Promise<DirectoryListing> => {
+  const entries = await readdir(directoryPath, { withFileTypes: true });
+  const caveats: string[] = [];
+  const listed = entries
+    .map((entry) => entry.name)
+    .sort((left, right) => left.localeCompare(right, 'en'))
+    .slice(0, directoryEntryLimit);
+  if (entries.length > listed.length) {
+    caveats.push(
+      `Directory listing truncated to ${directoryEntryLimit} of ${entries.length} entries.`,
+    );
+  }
+  const results = await Promise.all(
+    listed.map(async (name) => {
+      const entryPath = `${directoryPath.replace(/\/+$/u, '')}/${name}`;
+      const stats = await statSafe(entryPath);
+      return {
+        detail: stats
+          ? `${stats.isDirectory ? 'directory' : 'file'} ${stats.size} bytes, modified ${new Date(
+              stats.mtimeMs,
+            ).toISOString()}`
+          : 'entry metadata unavailable',
+        kind: 'file' as const,
+        location: entryPath,
+        name,
+      };
+    }),
+  );
+  return { caveats, results };
+};
+
 const symbolResult = (row: ParsedRow): RepoSearchResult => ({
   detail: row.rank ? `${row.label} rank ${row.rank}` : row.label,
   kind: row.label === 'Section' ? 'section' : 'symbol',
@@ -658,11 +713,20 @@ const symbolResult = (row: ParsedRow): RepoSearchResult => ({
   name: row.qn,
 });
 
+/**
+ * The bounded fragment plus its position in the file, so a read receipt can state which lines of
+ * how many it returned: a caller verifying a working-tree edit reads the range and the total.
+ */
 const textFragmentResult = async (
   readFile: (path: string) => Promise<string | Buffer>,
   path: string,
   range?: RegExpExecArray | null,
-): Promise<RepoSearchResult> => {
+): Promise<{
+  readonly from: number;
+  readonly result: RepoSearchResult;
+  readonly to: number;
+  readonly total: number;
+}> => {
   const start = range ? Number(range[1]) : 1;
   const end = range?.[2] ? Number(range[2]) : start + fileFragmentCapLines - 1;
   const content = String(await readFile(path));
@@ -674,10 +738,15 @@ const textFragmentResult = async (
     .map((line, offset) => `${from + offset}|${line}`)
     .join('\n');
   return {
-    detail: capDetail(fragment),
-    kind: 'text',
-    location: `${path}:${from}-${to}`,
-    name: path,
+    from,
+    result: {
+      detail: capDetail(fragment),
+      kind: 'text',
+      location: `${path}:${from}-${to}`,
+      name: path,
+    },
+    to,
+    total: lines.length,
   };
 };
 
@@ -1034,15 +1103,48 @@ export const repoSearchRead = async (
     }
     const range = /:(\d+)(?:-(\d+))?$/u.exec(target);
     const filePath = range ? target.slice(0, range.index) : target;
-    const head = await headReader(filePath, 4096);
-    if (head && !isBinaryContent(head)) {
-      const result = await textFragmentResult(request.readFile, filePath, range);
+    const directory = await statSafe(filePath);
+    if (directory?.isDirectory === true) {
+      const listing = await directoryListingOf(filePath);
+      const listed = listing.results.length > 0;
       return redactEnvelope({
         attempts: [
           ...attempts,
           {
-            command: `read ${result.location}`,
-            detail: 'Bounded text fragment read from the working tree.',
+            command: `readdir ${filePath}`,
+            detail: `Directory listing of ${listing.results.length} entries from the working tree.`,
+            status: listed ? 'found' : 'not-found',
+            strategy: 'read:directory',
+          },
+        ],
+        found: listed,
+        next: [],
+        ok: true,
+        query: { index: null, input: [target, ...request.queries], root: request.root },
+        reliability: {
+          backend: null,
+          caveats: listing.caveats,
+          indexedAt: null,
+          note: 'Directory enumeration from the working tree; search never answers a listing.',
+        },
+        results: listing.results,
+        source: 'file',
+        status: listed ? 'found' : 'empty',
+        transport: transportKind(request.transport),
+        verb: 'read',
+      });
+    }
+    const head = await headReader(filePath, 4096);
+    if (head && !isBinaryContent(head)) {
+      const fragment = await textFragmentResult(request.readFile, filePath, range);
+      return redactEnvelope({
+        attempts: [
+          ...attempts,
+          {
+            command: `read ${fragment.result.location}`,
+            detail:
+              `Bounded text fragment read from the working tree `
+              + `(${fragment.from}-${fragment.to} of ${fragment.total} lines).`,
             status: 'found',
             strategy: 'read:file',
           },
@@ -1057,7 +1159,7 @@ export const repoSearchRead = async (
           indexedAt: null,
           note: 'Direct bounded text read from the working tree.',
         },
-        results: [result],
+        results: [fragment.result],
         source: 'file',
         status: 'found',
         transport: transportKind(request.transport),

@@ -170,6 +170,10 @@
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
       "targetPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
     },
     {
@@ -527,6 +531,10 @@
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
       "targetPath": "evals/skills/skill-manager/receipts/SKILL.json"
+    },
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "evals/skills/skill-manager/receipts/references--skill-routing-catalog.json"
     },
     {
       "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
@@ -1303,6 +1311,11 @@
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
+      "path": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json"
+    },
+    {
+      "lane": "comprehension",
+      "ownerId": "skill:skill-manager",
       "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
     },
     {
@@ -1955,6 +1968,70 @@
       "sourcePaths": ["skills/review-changes/SKILL.md", "evals/skills/review-changes/rubric.md"]
     },
     {
+      "artifacts": {
+        "atoms": [
+          "evals/skills/mandatory-task-log/atoms/SKILL.md",
+          "evals/skills/mandatory-task-log/atoms/evals-rubric.md",
+          "evals/skills/mandatory-task-log/atoms/references-lessons-from-the-producing-session.md"
+        ],
+        "cases": "evals/skills/mandatory-task-log/cases.jsonl",
+        "comprehension": [
+          "evals/skills/mandatory-task-log/comprehension/SKILL.json",
+          "evals/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
+          "evals/skills/mandatory-task-log/comprehension/evals-rubric.json"
+        ],
+        "ledger": "evals/skills/mandatory-task-log/ledger.jsonl",
+        "manifest": "evals/skills/mandatory-task-log/manifest.json",
+        "receipts": [],
+        "rubricRef": "evals/rubric.md",
+        "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
+        "triggerQueries": "evals/skills/mandatory-task-log/trigger-queries.json"
+      },
+      "directory": "evals/skills/mandatory-task-log/",
+      "id": "skill:mandatory-task-log",
+      "kind": "skill",
+      "requiredLanes": ["contract", "comprehension", "activation", "atoms"],
+      "sourcePaths": [
+        "skills/mandatory-task-log/SKILL.md",
+        "skills/mandatory-task-log/references/lessons-from-the-producing-session.md",
+        "evals/skills/mandatory-task-log/rubric.md"
+      ]
+    },
+    {
+      "artifacts": {
+        "atoms": [
+          "evals/skills/triage-for-human/atoms/SKILL.md",
+          "evals/skills/triage-for-human/atoms/evals-rubric.md",
+          "evals/skills/triage-for-human/atoms/references-review-surface-lessons.md"
+        ],
+        "cases": "evals/skills/triage-for-human/cases.jsonl",
+        "comprehension": [
+          "evals/skills/triage-for-human/comprehension/SKILL.json",
+          "evals/skills/triage-for-human/comprehension/references-review-surface-lessons.json",
+          "evals/skills/triage-for-human/comprehension/evals-rubric.json"
+        ],
+        "ledger": "evals/skills/triage-for-human/ledger.jsonl",
+        "manifest": "evals/skills/triage-for-human/manifest.json",
+        "receipts": [
+          "evals/skills/triage-for-human/receipts/SKILL.json",
+          "evals/skills/triage-for-human/receipts/references-review-surface-lessons.json",
+          "evals/skills/triage-for-human/receipts/rubric.json"
+        ],
+        "rubricRef": "evals/rubric.md",
+        "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
+        "triggerQueries": "evals/skills/triage-for-human/trigger-queries.json"
+      },
+      "directory": "evals/skills/triage-for-human/",
+      "id": "skill:triage-for-human",
+      "kind": "skill",
+      "requiredLanes": ["contract", "comprehension", "activation", "atoms"],
+      "sourcePaths": [
+        "skills/triage-for-human/SKILL.md",
+        "evals/skills/triage-for-human/rubric.md",
+        "skills/triage-for-human/references/review-surface-lessons.md"
+      ]
+    },
+    {
       "archivedArtifacts": [
         "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
         "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
@@ -1978,6 +2055,7 @@
       "artifacts": {
         "atoms": [
           "evals/skills/skill-manager/atoms/SKILL.md",
+          "evals/skills/skill-manager/atoms/references-skill-routing-catalog.md",
           "evals/skills/skill-manager/atoms/evals-rubric.md",
           "evals/skills/skill-manager/atoms/references-agent-skills-guidance.md",
           "evals/skills/skill-manager/atoms/references-atom-maps.md",
@@ -1998,6 +2076,7 @@
         "cases": "evals/skills/skill-manager/cases.jsonl",
         "comprehension": [
           "evals/skills/skill-manager/comprehension/SKILL.json",
+          "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
           "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
           "evals/skills/skill-manager/comprehension/references-training-rules.json",
           "evals/skills/skill-manager/comprehension/references-script-contracts.json",
@@ -2019,6 +2098,7 @@
         "manifest": "evals/skills/skill-manager/manifest.json",
         "receipts": [
           "evals/skills/skill-manager/receipts/SKILL.json",
+          "evals/skills/skill-manager/receipts/references--skill-routing-catalog.json",
           "evals/skills/skill-manager/receipts/references--instruction-gates.json",
           "evals/skills/skill-manager/receipts/references--training-rules.json",
           "evals/skills/skill-manager/receipts/references--script-contracts.json",
@@ -2046,6 +2126,7 @@
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/skill-manager/SKILL.md",
+        "skills/skill-manager/references/skill-routing-catalog.md",
         "skills/skill-manager/references/instruction-gates.md",
         "skills/skill-manager/references/training-rules.md",
         "skills/skill-manager/references/script-contracts.md",
@@ -2472,6 +2553,10 @@
     {
       "ownerId": "skill:skill-manager",
       "sourcePath": "skills/skill-manager/SKILL.md"
+    },
+    {
+      "ownerId": "skill:skill-manager",
+      "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
     },
     {
       "ownerId": "skill:skill-manager",

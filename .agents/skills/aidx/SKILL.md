@@ -17,7 +17,10 @@ AIDX executes one already-materialized six-section plan. It owns ordered executi
 routing, fresh verification, completion-state recording, and the final output mapping. It does not
 author or redesign plans, ask the planner's requirements questions, maintain a parallel state
 machine, or turn free-form Markdown into a shell script. It may update the executed plan's checklist
-and terminal status during mandatory closeout. Its work always runs in this order:
+and terminal status during mandatory closeout. Before it executes, AIDX checks the
+`/mandatory-task-log` ledger's referenced artifacts for staleness: an artifact whose payload
+predates its generator is rebuilt or swept before that artifact is trusted. AIDX does not own the
+ledger and does not write it. Its work always runs in this order:
 
 1. ingest and verify,
 2. process and transform,
@@ -105,6 +108,14 @@ Do not create a separate checklist that can diverge from the plan. Distinguish u
 instructions, retrieved evidence, decisions, and assumptions. For brownfield work, confirm the plan
 states the current behavior, consumer or contract boundaries, preservation obligations, and existing
 proof.
+
+### Human acceptance through a review surface
+
+When the plan names `/triage-for-human` for acceptance, execute the review loop rather than dumping
+its output into chat: start the surface for the plan session id, wait for the human verdicts, read
+the state file, and apply each note as a decision. Never substitute a chat summary for the surface,
+never truncate a payload, and never mark an item accepted the human has not verified. Stop the
+surface when the human says the review is done.
 
 ### Phase checkpoints and resume
 

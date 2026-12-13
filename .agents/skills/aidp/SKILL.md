@@ -19,6 +19,11 @@ implementation evidence, business context, and explicit user decisions before it
 does not implement source changes, execute the plan, or maintain a second workflow. Its handoff is
 one durable Markdown plan followed by a clickable plan link and one `/aidx` command.
 
+AIDP runs after the pre-`/aidp` phase. When the request carries findings, measurements, decisions,
+or open questions that no plan file owns yet, AIDP requires a `/mandatory-task-log` ledger to exist
+before planning, and it consumes that ledger's evidence as intake rather than re-deriving it. AIDP
+does not own the ledger, does not write it, and does not promote it into the plan.
+
 ### Trigger and accepted input
 
 **Trigger:** The user invokes `/aidp` with a request, partial request, or supporting context; AIDP
@@ -126,6 +131,14 @@ that the absolute destination is below `<agents-root>/plans/` before writing. If
 `.agents` directory, or destination relationship cannot be established, stop instead of deriving a
 project path from the index or writing a partial plan. If a requirement could change scope,
 ownership, safety, architecture, or acceptance, stop for a focused clarification; do not guess.
+
+### Sensory and many-item acceptance
+
+When the deliverable a human must accept needs sight, hearing, or muscle memory - or when more than
+about three independent items await judgement - the plan must name `/triage-for-human` as the
+acceptance mechanism and make its review surface a deliverable: one served surface, a verdict per
+item, and the state file the agent reads. A plan that answers such acceptance by dumping output into
+chat, or by asking one question per item, is invalid.
 
 ### No-Assumption Covenant
 

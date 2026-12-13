@@ -6,6 +6,7 @@ export const usage = (): string =>
     '  bun <agents-root>/scripts/loom/index.ts skill balance <absolute-agents-root> [--write]',
     '  bun <agents-root>/scripts/loom/index.ts skill register <absolute-agents-root> <skills/<skill>/references/<name>.md>... [--write]',
     '  bun <agents-root>/scripts/loom/index.ts skill propose <absolute-agents-root> <absolute-proposal-json>',
+    '  bun <agents-root>/scripts/loom/index.ts skill comprehension <agents-root> <skills/<skill>/SKILL.md|references/<name>.md> [--write]',
     '  bun <agents-root>/scripts/loom/index.ts skill check <absolute-agents-root> <batch-id> [--allow-swap <reason>]',
     '  bun <agents-root>/scripts/loom/index.ts skill commit <absolute-agents-root> <batch-id>',
     '  bun <agents-root>/scripts/loom/index.ts skill seal <absolute-agents-root> <owner-id> <case-id> <absolute-capture-json> <document-sha256>',

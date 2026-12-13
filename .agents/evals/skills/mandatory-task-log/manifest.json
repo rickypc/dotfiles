@@ -1,0 +1,94 @@
+{
+  "artifacts": {
+    "activationQueries": "evals/skills/mandatory-task-log/trigger-queries.json",
+    "atoms": [
+      "evals/skills/mandatory-task-log/atoms/SKILL.md",
+      "evals/skills/mandatory-task-log/atoms/evals-rubric.md",
+      "evals/skills/mandatory-task-log/atoms/references-lessons-from-the-producing-session.md"
+    ],
+    "cases": "evals/skills/mandatory-task-log/cases.jsonl",
+    "comprehension": [
+      {
+        "queryCount": 10,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04"
+        ],
+        "setPath": "evals/skills/mandatory-task-log/comprehension/SKILL.json",
+        "sourcePath": "skills/mandatory-task-log/SKILL.md"
+      },
+      {
+        "queryCount": 6,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "validation-01",
+          "validation-02"
+        ],
+        "setPath": "evals/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
+        "sourcePath": "skills/mandatory-task-log/references/lessons-from-the-producing-session.md"
+      },
+      {
+        "queryCount": 6,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "validation-01",
+          "validation-02"
+        ],
+        "setPath": "evals/skills/mandatory-task-log/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/mandatory-task-log/rubric.md"
+      }
+    ],
+    "ledger": "evals/skills/mandatory-task-log/ledger.jsonl",
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
+  },
+  "deferredLanes": {
+    "behavior": "Behavior cases are not authored yet; they need fresh isolated target/grader sessions and fixture execution. The contract lane carries this release acceptance evidence."
+  },
+  "fingerprints": {
+    "activationQueriesSha256": "c9cf913cbd964f74d92d3b0f16bac7f3bc48d23024509084f0b6477b98123fa0",
+    "casesSha256": "34e42cdcc7110a0df974c38c5648ccddb50f264a98f47a9d72fbdbcee66474b9",
+    "sourceRubricSha256": "ec1e65a1305a90f71ccbc89e92d8a0de4f2621c47e6e31aada8f4d9a6f2a779b"
+  },
+  "inventory": {
+    "activationQueries": 20,
+    "atoms": 3,
+    "behaviorCases": 0,
+    "comprehensionQueries": 22,
+    "contractCases": 10
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:mandatory-task-log",
+  "requiredLanes": ["contract", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/mandatory-task-log/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/mandatory-task-log/rubric.md",
+  "sources": [
+    {
+      "sha256": "ec1e65a1305a90f71ccbc89e92d8a0de4f2621c47e6e31aada8f4d9a6f2a779b",
+      "sourcePath": "evals/skills/mandatory-task-log/rubric.md"
+    },
+    {
+      "sha256": "9d6a3e938db3593c0ec536a1d50b635b958fae66b16dbc8b1498c84aecc42b60",
+      "sourcePath": "skills/mandatory-task-log/SKILL.md"
+    },
+    {
+      "sha256": "320a13ec0b4cf4c833b93fe6a01f0112385e48242beb974aff5516e5cc2698e9",
+      "sourcePath": "skills/mandatory-task-log/references/lessons-from-the-producing-session.md"
+    }
+  ]
+}

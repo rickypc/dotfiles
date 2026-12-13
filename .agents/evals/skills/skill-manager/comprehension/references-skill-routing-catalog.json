@@ -1,0 +1,54 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "An explicit request for a read-only review of code changes, a diff, a branch, a pull request, or a working tree against requirements.",
+      "expected": "A",
+      "id": "train-01",
+      "query": "A user requests a read-only review of a pull request against requirements. Which route is correct?\nA) Use `/review-changes` and keep the target unchanged.\nB) Edit the pull request as part of the review.\nC) Run implementation checks in place of the review.\nD) Review without a requirements source.",
+      "split": "train"
+    },
+    {
+      "evidence": "| `/knowledge-base` | `<operation> <private-kb-root> <scope-or-request>` | A private-KB decision, policy, prior lesson, capture, reconciliation, or OKF validation is needed. | | `/biome-checker` | `<path> [path...]` | Explicit JavaScript or TypeScript paths need Biome, bun check, and declaration-order checks. | | `/bun-test-generator` | `<sut-path> <all\\|method-list\\|method-range>` | A selected JavaScript/TypeScript unit needs quality-focused Bun tests or an existing Jest test must be converted. | | `/review-changes` | `<approved-root> <requirements-source>` | An explicit request for a read-only review of code changes, a diff, a branch, a pull request, or a working tree against requirements. | | `/triage-for-human` | `<session-id> [items-manifest]` | Many agent-generated items, or any item needing sight, hearing, or muscle memory, need human triage: more than about three items, or one item beyond text. | | `/frontend-design` | `<ui-brief> <affected-screens> <design-system> <acceptance-criteria>` | A user-facing web UI is created, redesigned, or visually refreshed. |",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A skill is not listed in the runtime policy's quick-start catalog. What does that mean?\nA) The skill is unavailable and must not be used.\nB) Nothing about availability: the catalog is a quick-start aid, not an exhaustive list - inspect the resolved `<agents-root>/skills/` directory, project-local skills, and applicable plugin/runtime skills.\nC) Only cataloged skills may ever be invoked.\nD) The skill must be reinstalled.",
+      "split": "train"
+    },
+    {
+      "evidence": "| `/react` | `<react-or-react-native-scope> <approved-design> <acceptance-criteria>` | React or React Native implementation is in scope after design/content inputs are approved. | | `/playwright-test-generator` | `<criteria> <project-root> <playwright-runner>` | Browser flows, responsive layout, or an explicit browser-performance budget need retained project-local regression tests. | | `/content-writer` | `<objective> <audience> <format> <constraints> <citation-style>` | Research-backed content must be drafted, refreshed, or validated. | | `/md-compress` | `begin\\|finalize <absolute-markdown-path>` | Durable Markdown needs lossless compression with a verified temporary backup. | | `/skill-manager` | `<operation> [arguments]` | An Agent Skill or agent-instruction document, including `AGENTS*.md`, needs lifecycle work. |",
+      "expected": "C",
+      "id": "train-03",
+      "query": "Which source decides a skill's routing (when it should be used)?\nA) The runtime policy's catalog table is the router.\nB) The user's phrasing alone.\nC) The skill's own `SKILL.md` description decides loading; the policy's catalog table is only a quick-start aid, not the activation source.\nD) The harness build version.",
+      "split": "train"
+    },
+    {
+      "evidence": "`Skill Manager` owns this catalog; the rows mirror each package's `argument-hint` and description, and the owning `SKILL.md` remains the authoritative grammar.",
+      "expected": "B",
+      "id": "validation-01",
+      "query": "Who owns the skill routing catalog, and what is authoritative when a row and a package disagree?\nA) Each skill package owns the row text; the catalog overrides the package description.\nB) `Skill Manager` owns the catalog; the rows mirror each package's `argument-hint` and description, and the owning `SKILL.md` remains the authoritative grammar.\nC) The runtime policy owns the rows; the packages are advisory only.\nD) The catalog is authoritative and replaces every package description.",
+      "split": "validation"
+    },
+    {
+      "evidence": "A row is a quick-start aid, not an activation source: a skill's own `SKILL.md` description decides loading, and a missing row never proves a skill is unavailable.",
+      "expected": "C",
+      "id": "validation-02",
+      "query": "A skill the catalog does not list is needed. What follows?\nA) The skill must not be used because no row exists.\nB) The catalog must be edited before the skill may be invoked.\nC) Nothing about availability: a missing row never proves a skill is unavailable, and the skill's own description decides loading.\nD) The skill is unreachable and the request must be refused.",
+      "split": "validation"
+    },
+    {
+      "evidence": "Resolve project-local skills first, then the global fallback, then an installed runtime or plugin skill when neither has an owner.",
+      "expected": "D",
+      "id": "validation-03",
+      "query": "A request matches both a project-local skill and a global skill of the same name. Which resolves first?\nA) The global skill, because it is installed.\nB) Whichever the caller names first.\nC) Neither; both must be invoked together.\nD) The project-local skill first, then the global fallback, then an installed runtime or plugin skill when neither has an owner.",
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-skill-routing-catalog",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/skill-routing-catalog.md"
+}

@@ -443,7 +443,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 1ea3657c68c2c5c74a66c1e7f2b80716fa00a416d056f199daed587e0fcc1dd7
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-12c5a05268

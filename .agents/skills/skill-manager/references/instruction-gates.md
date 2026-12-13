@@ -44,14 +44,45 @@ Complete all required Markdown reflow before refreshing a manifest source hash o
 `instruction-gate record`. Reflow changes the document fingerprint even when it only wraps lines.
 Revalidate after reflow. Any later edit or reflow makes the receipt stale and requires a new record.
 
+### Closeout batch and hidden-character sanitizer
+
+After the complete implementation batch:
+
+1. Run the focused checks for changed behavior and affected boundaries.
+2. Run the hidden-character sanitizer over every changed file, then over the workspace, before the
+   final gate:
+
+   ```text
+   bun <agents-root>/scripts/sanitize-hidden.ts .
+   ```
+
+   This strips zero-width and soft-hyphen characters, BOM, non-breaking and weird dashes to ASCII
+   "-", and stale control bytes from every text file under the working tree (recursively, in
+   parallel, skipping `.git`, `build`, `coverage`, `node_modules`, `playwright`, `*.html`, and
+   binary extensions). The command above is a dry-run preview and never modifies files; files change
+   only with the explicit `--write` flag. Review the preview, then apply it once, immediately before
+   the final gate:
+
+   ```text
+   bun <agents-root>/scripts/sanitize-hidden.ts . --write
+   ```
+
+   NEVER pass `--write` without having just reviewed a dry-run of the exact same scope: the write
+   pass rewrites files in place and cannot be undone. Re-diff after the run so any sanitized line is
+   part of the same closeout batch.
+
+3. Run the selected project final gate exactly once.
+4. If it fails, collect all compatible repairs, apply them as one repair batch, and run the same
+   final gate exactly once again.
+
 ### Atom maps
 
 Every instruction and skill document has an atom map under `<agents-root>/evals/`, with no exception
 and no opt-out. A new or renamed document is incomplete until it has its comprehension set and its
-atom map: run `/loom skill atoms <agents-root> --write` and
-`/loom skill audit <agents-root> --check` before closing the work. `bun run test` fails when a
-document has no atom map or a map fails its audit, and `instruction-gate record` refuses a document
-without one.
+atom map: draft the set with `/loom skill comprehension <agents-root> <doc-path>`, run
+`/loom skill atoms <agents-root> --write`, and run `/loom skill audit <agents-root> --check` before
+closing the work. `bun run test` fails when a document has no atom map or a map fails its audit, and
+`instruction-gate record` refuses a document without one.
 
 Generated skill packages are the one carve-out from "no opt-out". An installed runtime plugin writes
 skills into the skills directory and treats its own central store as the source of truth, so no

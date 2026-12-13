@@ -2,7 +2,7 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "Keep the backend rank order with no identity-field filter, and map each row to a `symbol` result, or to a `section` result when the row label is `Section`, with `path:line` in `results[].location` and the rank in `results[].detail`.",
+      "evidence": "Keep the backend rank order with no identity-field filter, and map each row to a `symbol` result,\n  or to a `section` result when the row label is `Section`, with `path:line` in `results[].location`\n  and the rank in `results[].detail`.",
       "expected": "B",
       "id": "train-28",
       "query": "A search result for a Markdown heading arrives with the row label Section. How does the wrapper report it?\nA) As a `symbol` result with no location.\nB) As a `section` result with `path:line` in results[].location and the rank in results[].detail.\nC) It drops the row because a heading is not a code symbol.\nD) It runs a second search with a Section label.",
@@ -13,6 +13,7 @@
       "expected": "D",
       "id": "train-29",
       "query": "A returned snippet identifies the relevant function, but the user asks for two more surrounding lines. What is the next step?\nA) Open the file directly with a shell command.\nB) Glob the repository for the symbol again.\nC) Repeat the same search with the same pattern.\nD) Call /repo-search read with the approved root and the file's absolute path plus the needed line range.",
+      "retired": "Retired because the repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change; the probe asked about the previous wording.",
       "split": "train"
     },
     {
@@ -20,6 +21,7 @@
       "expected": "C",
       "id": "train-01",
       "query": "The user asks to locate one single named file in the repository. What must the agent do?\nA) Use find directly because it is a single file\nB) Skip the skill when the file name is obvious\nC) Route it through repo-search, because the route is mandatory even for one file\nD) Ask the user whether to use the skill",
+      "retired": "Retired because the repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change; the probe asked about the previous wording.",
       "split": "train"
     },
     {
@@ -30,28 +32,28 @@
       "split": "train"
     },
     {
-      "evidence": "`/knowledge-base` owns durable private-KB records",
+      "evidence": "`/knowledge-base` owns durable\nprivate-KB records",
       "expected": "D",
       "id": "train-03",
       "query": "The user wants a durable private-KB record saved. Which skill owns that?\nA) /repo-search\nB) /skill-manager\nC) The wrapper script\nD) /knowledge-base",
       "split": "train"
     },
     {
-      "evidence": "`inspect` request files must live under the operating-system temporary directory",
+      "evidence": "`inspect` request files must live under the operating-system\ntemporary directory",
       "expected": "B",
       "id": "train-04",
       "query": "Where must an inspect request file live?\nA) Inside the approved root\nB) Under the operating-system temporary directory\nC) In the agents-root scripts folder\nD) Anywhere the caller likes",
       "split": "train"
     },
     {
-      "evidence": "never claims the backend is unavailable without the script's transport receipt",
+      "evidence": "never claims the backend is\n  unavailable without the script's transport receipt",
       "expected": "D",
       "id": "train-05",
       "query": "The agent wants to know if the backend is down. May it say so on its own?\nA) Yes, if its own command fails\nB) Yes, if the first search is empty\nC) Yes, after running the backend CLI by hand\nD) No. It needs the script transport receipt before claiming the backend is unavailable",
       "split": "train"
     },
     {
-      "evidence": "A cache-private or sandbox denial is a transport failure",
+      "evidence": "A cache-private\n  or sandbox denial is a transport failure",
       "expected": "A",
       "id": "train-06",
       "query": "A sandbox cache-private denial shows up during a search. How is it treated?\nA) As a transport failure inside the transport receipt, never as an empty result\nB) As an empty result\nC) As proof there is no matching file\nD) As backend unavailability",
@@ -62,6 +64,7 @@
       "expected": "C",
       "id": "train-07",
       "query": "The agent wants a quick answer and thinks of running grep on the repository itself. What does the skill say?\nA) Grep is fine for short queries\nB) Grep is fine when the wrapper is slow\nC) Do not use find, rg, grep, shell globs, or ad-hoc reads as a substitute for the wrapper\nD) Use rg but never find",
+      "retired": "Retired because the repo-search trigger and wrapper-only rules were rewritten under an authorized instruction change; the probe asked about the previous wording.",
       "split": "train"
     },
     {
@@ -72,28 +75,28 @@
       "split": "train"
     },
     {
-      "evidence": "A parent-root search, one matching repository, or the first empty result does not establish coverage for the set.",
+      "evidence": "A\n  parent-root search, one matching repository, or the first empty result does not establish coverage\n  for the set.",
       "expected": "D",
       "id": "train-09",
       "query": "The user names five repositories and the first search returns a match. What must the agent do?\nA) Stop at the first match\nB) Search only the parent root\nC) Report the first match as the status for all roots\nD) Run one wrapper search per repository root and give one status for each; one match does not cover the set",
       "split": "train"
     },
     {
-      "evidence": "Absence from an application manifest alone does not clear a packaged image.",
+      "evidence": "Absence from an application manifest alone does not clear a\n  packaged image.",
       "expected": "C",
       "id": "train-10",
       "query": "A dependency package is absent from the application manifest of a root. What follows?\nA) The root is cleared\nB) Only the manifest of the next root is checked\nC) It does not clear a packaged image; lockfiles, Dockerfiles, and base-image sources must be checked too\nD) The root is marked affected",
       "split": "train"
     },
     {
-      "evidence": "If no index exists, `search` creates the first full index with that same job",
+      "evidence": "If no index\n  exists, `search` creates the first full index with that same job",
       "expected": "A",
       "id": "train-11",
       "query": "The agent runs a search and no index exists for the root. What does search do?\nA) It creates the first full index with an async job capped at 20 seconds, and answers from the local fallback with a fallbackReason caveat if the job fails or times out\nB) It never creates an index and always answers from the local fallback\nC) It stops with an error\nD) It asks the user to build an index",
       "split": "train"
     },
     {
-      "evidence": "When a symbol `read` creates an index, run `re-check status` and `retry the requested read once`.",
+      "evidence": "When a symbol `read`\n  creates an index, run `re-check status` and `retry the requested read once`.",
       "expected": "B",
       "id": "train-12",
       "query": "A symbol read just created an index because none matched. What comes next?\nA) Retry the read three times\nB) Re-check status and retry the requested read once\nC) Report an empty result\nD) Run a second search without checking status",
@@ -107,14 +110,14 @@
       "split": "train"
     },
     {
-      "evidence": "The content gate classifies every located candidate by bytes. It is never extension-only.",
+      "evidence": "The content gate classifies every located candidate by bytes. It is never\n  extension-only.",
       "expected": "A",
       "id": "train-14",
       "query": "How does the content gate decide that a file is binary?\nA) By bytes (a NUL byte or invalid UTF-8 plus magic bytes) with file mime corroboration, never by extension alone\nB) By the file extension\nC) By file size\nD) By the folder name",
       "split": "train"
     },
     {
-      "evidence": "The website and running-app rows fire only on an explicitly provided target.",
+      "evidence": "The\n  website and running-app rows fire only on an explicitly provided target.",
       "expected": "B",
       "id": "train-15",
       "query": "The user mentions a website name and a running app but gives no URL or PID. What happens to those router rows?\nA) The script infers the URL and PID\nB) They do not fire, because those rows fire only on an explicitly provided target\nC) They fire after the staged fallback\nD) They fire if the search is empty",
@@ -177,7 +180,7 @@
       "split": "validation"
     },
     {
-      "evidence": "the bare two-argument form is an alias for `search`",
+      "evidence": "the bare\ntwo-argument form is an alias for `search`",
       "expected": "A",
       "id": "train-16",
       "query": "The caller runs the wrapper with only two arguments, an approved root and a query, and no verb. What does the wrapper do?\nA) Treats it as `search`\nB) Treats it as `read`\nC) Treats it as `inspect`\nD) Rejects it as missing a verb",
@@ -191,21 +194,21 @@
       "split": "train"
     },
     {
-      "evidence": "Treat missing roots as unverified; mark failed or uninspected roots and artifacts unverified.",
+      "evidence": "Treat missing roots as\n   unverified; mark failed or uninspected roots and artifacts unverified.",
       "expected": "C",
       "id": "train-18",
       "query": "The user names five repositories. The wrapper searches succeeded for four and the fifth root errored. What is the correct report?\nA) Report the four and omit the fifth\nB) Report all five as found\nC) Report a status for each of the four and mark the failed root unverified\nD) Search the parent directory to cover the fifth",
       "split": "train"
     },
     {
-      "evidence": "Only when the graph answers nothing, run one compact `search_code` call with `limit` 8.",
+      "evidence": "Only when the graph answers nothing, run one\n  compact `search_code` call with `limit` 8.",
       "expected": "D",
       "id": "train-19",
       "query": "The graph answers nothing for a ready-index search. What runs next?\nA) The staged literal fallback immediately.\nB) A new index is created for the root.\nC) The same graph search with a larger limit.\nD) One compact search_code call with limit 8.",
       "split": "train"
     },
     {
-      "evidence": "It also owns receipt strategies: `binary-gate:classify`, `binary-tool-check`, `binary-tool-install`, and `binary-route:*`.",
+      "evidence": "It also owns receipt strategies:\n  `binary-gate:classify`, `binary-tool-check`, `binary-tool-install`, and `binary-route:*`.",
       "expected": "A",
       "id": "train-20",
       "query": "Which receipt strategy name records an attempt to install a missing routed tool?\nA) `binary-tool-install`\nB) `binary-tool-check`\nC) `binary-gate:classify`\nD) `binary-route:*`",
@@ -219,14 +222,14 @@
       "split": "train"
     },
     {
-      "evidence": "an unredacted storage path, a denial read as emptiness, or an answer without the envelope is a stop, not a result.",
+      "evidence": "an unredacted\n  storage path, a denial read as emptiness, or an answer without the envelope is a stop, not a\n  result.",
       "expected": "C",
       "id": "train-22",
       "query": "Which of these is a stop rather than a result?\nA) An empty envelope that reports a missing-index caveat\nB) An answer from the staged fallback with no index\nC) An answer given without the envelope\nD) A no-transport envelope that says so in its caveats",
       "split": "train"
     },
     {
-      "evidence": "with no transport at all the envelope says so in `reliability.caveats` instead of failing silently.",
+      "evidence": "with no transport at all the envelope\n  says so in `reliability.caveats` instead of failing silently.",
       "expected": "D",
       "id": "train-23",
       "query": "Neither transport answers at all. What must the envelope show?\nA) Empty results with no explanation\nB) Status error and no staged search\nC) A guessed backend-unavailable message from the caller\nD) The missing transport stated in `reliability.caveats`, not a silent failure",
@@ -240,7 +243,7 @@
       "split": "train"
     },
     {
-      "evidence": "mark unavailable artifact evidence unverified.",
+      "evidence": "mark unavailable\n  artifact evidence unverified.",
       "expected": "B",
       "id": "train-25",
       "query": "A bundled artifact that a dependency question needs cannot be accessed. How is its evidence marked?\nA) As clear, since it is absent\nB) As unverified\nC) As found in the manifest\nD) As not applicable",
@@ -316,7 +319,7 @@
       "split": "train"
     },
     {
-      "evidence": "Run the wrapper where the cache root lies inside the writable workspace, or recover a nested workspace by granting the backend's canonical cache directory to the session sandbox as an explicit additional writable root.",
+      "evidence": "Run the wrapper where the cache root lies inside the writable\n  workspace, or recover a nested workspace by granting the backend's canonical cache directory to\n  the session sandbox as an explicit additional writable root.",
       "expected": "A",
       "id": "train-31",
       "query": "A repo-search wrapper run from a nested workspace fails with `could not load saved runtime settings` while the backend cache exists. What does the skill direct?\nA) Grant the backend's canonical cache directory to the session sandbox as an explicit additional writable root.\nB) Relocate the backend cache into the workspace and rerun.\nC) Restart the daemon and clear the cache.\nD) Reinstall the backend binary.",
@@ -347,21 +350,21 @@
       "split": "validation"
     },
     {
-      "evidence": "Every backend child process is spawned with its working directory pinned to the backend's own cache root, so the caller's workspace cwd can no longer break the backend's runtime-settings load.",
+      "evidence": "Every backend child process is spawned with its working directory pinned to the backend's own\n  cache root, so the caller's workspace cwd can no longer break the backend's runtime-settings load.",
       "expected": "B",
       "id": "train-32",
       "query": "What does the skill state about the backend child's working directory and the runtime-settings load?\nA) The child cwd is unpinned; callers must export CBM_CACHE_DIR.\nB) Every backend child process is spawned with its working directory pinned to the backend's own cache root.\nC) The child runs in the caller's workspace with a relocated cache.\nD) The pin applies only to the CLI transport.",
       "split": "train"
     },
     {
-      "evidence": "The pin fixes cache resolution, not the caller's write boundary: a caller workspace that cannot write the backend cache root still breaks the backend's runtime-settings load.",
+      "evidence": "The pin fixes cache resolution, not the\n  caller's write boundary: a caller workspace that cannot write the backend cache root still breaks\n  the backend's runtime-settings load.",
       "expected": "A",
       "id": "train-33",
       "query": "Per the skill, what does the backend child's pinned working directory actually fix?\nA) Cache resolution only; it does not authorize the caller's sandbox to write that cache root.\nB) Both cache resolution and the caller's sandbox write boundary.\nC) Nothing; the pin is advisory only.\nD) It authorizes writes but not reads.",
       "split": "train"
     },
     {
-      "evidence": "Treat every indexed path or symbol result as a candidate from the index snapshot, not proof of current working-tree contents. When an answer depends on current file contents, verify the relevant range with a bounded working-tree read and report any index-freshness caveat.",
+      "evidence": "Treat every indexed\n  path or symbol result as a candidate from the index snapshot, not proof of current working-tree\n  contents. When an answer depends on current file contents, verify the relevant range with a\n  bounded working-tree read and report any index-freshness caveat.",
       "expected": "A",
       "id": "train-34",
       "query": "An indexed symbol result points to a file, but the answer depends on what the file contains now. What should the agent do?\nA) Treat the result as a candidate, verify the relevant range with a bounded working-tree read, and report any index-freshness caveat.\nB) Treat the index as proof of current contents.\nC) Search the backend's private storage for a newer copy.\nD) Repeat the same indexed query until the result changes.",
@@ -424,7 +427,7 @@
       "split": "validation"
     },
     {
-      "evidence": "The default output keeps at most 8 results, cuts each detail to one line of 160 characters, and names the omitted count in `reliability.caveats`; `--verbose` returns the full envelope.",
+      "evidence": "The default output keeps at most 8 results, cuts each detail to one line\n  of 160 characters, and names the omitted count in `reliability.caveats`; `--verbose` returns the\n  full envelope.",
       "expected": "C",
       "id": "train-35",
       "query": "A search would return twelve results. What does the default output show?\nA) All twelve results with full details.\nB) Eight results, with the omitted count in a separate file.\nC) Eight results, each detail cut to one line of 160 characters, and the omitted count in reliability.caveats.\nD) Twelve results with details cut to 160 characters.",
@@ -438,28 +441,28 @@
       "split": "train"
     },
     {
-      "evidence": "Ranked identifier-aware staged fallback with excludes, an 8-file budget, and a spill file",
+      "evidence": "Ranked identifier-aware staged fallback with excludes,\n    an 8-file budget,\n    and a spill file",
       "expected": "C",
       "id": "train-36",
       "query": "What does the fallback capability of the skill description promise?\nA) A tokenized literal search with no budgets.\nB) A whole-query literal search that never spills.\nC) A ranked identifier-aware staged fallback with excludes, an 8-file budget, and a spill file.\nD) A graph search that needs a ready index.",
       "split": "train"
     },
     {
-      "evidence": "Every ready-index search makes one `search_graph` call with the query and `limit` 8, and the backend ranks the rows by BM25.",
+      "evidence": "Every ready-index search makes one `search_graph` call with the query and\n  `limit` 8, and the backend ranks the rows by BM25.",
       "expected": "A",
       "id": "train-37",
       "query": "A search runs against a ready index. Which call does the wrapper make first?\nA) One `search_graph` call with the query and `limit` 8, ranked by BM25.\nB) One `search_code` call with `mode: \"full\"`.\nC) One `rg` call per token.\nD) One `index_repository` call.",
       "split": "train"
     },
     {
-      "evidence": "Record each token call as the receipt `rg-token:<token>`; never repeat a listed attempt.",
+      "evidence": "Record\n  each token call as the receipt `rg-token:<token>`; never repeat a listed attempt.",
       "expected": "D",
       "id": "train-38",
       "query": "The ranked fallback ran a token search. How is each token call recorded?\nA) In `results[].slot` as the keyword slot.\nB) Not at all, because tokens are merged.\nC) As the receipt `rg-literal`.\nD) As the receipt `rg-token:<token>`, and a listed attempt is never repeated.",
       "split": "train"
     },
     {
-      "evidence": "score each file as the sum of 1 over the number of files that match each token plus 2 for each token in its file name",
+      "evidence": "score each file as the sum of 1 over the\n  number of files that match each token plus 2 for each token in its file name",
       "expected": "B",
       "id": "train-41",
       "query": "How does the ranked fallback order its files?\nA) By whole-query literal slots, stopping at the first exact match.\nB) By scoring each file with 1 over the number of files matching each token, plus 2 for each token in its file name, and returning the top 8.\nC) Alphabetically by path.\nD) By file size.",
@@ -480,7 +483,7 @@
       "split": "train"
     },
     {
-      "evidence": "Each envelope states what happened (`status`), how it ran (`transport`, `source`),",
+      "evidence": "Each envelope states what happened (`status`), how it ran (`transport`,\n   `source`),",
       "expected": "A",
       "id": "train-39",
       "query": "Which envelope field states what happened in a search?\nA) `status`.\nB) `transport`.\nC) `source`.\nD) `next`.",

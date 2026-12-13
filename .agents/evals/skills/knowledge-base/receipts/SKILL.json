@@ -38,6 +38,12 @@
     ],
     "validationPassed": 0
   },
+  "evidence": {
+    "counterfactual": {
+      "probes": 3,
+      "seed": 1797527331
+    }
+  },
   "measurement": {
     "trainFailed": [],
     "trainPassed": [
@@ -82,9 +88,9 @@
     "sha256": "afc466425d50d4b3afbbb2b2d71e5b11647f954873a8371715206fa485b9d9a0"
   },
   "schema": 2,
-  "selfSha256": "db7afcd71ff4e24b54da6f22655f8ed60eb6d9cf93d6f90a98fa3e6640e7bae5",
+  "selfSha256": "10aeb051b67a349b02416ca65b4562b55bdc9cc714ee41b205a56ec5e018d3ed",
   "subject": {
     "path": "skills/knowledge-base/SKILL.md",
-    "sha256": "79b08d099a1a8e493de422f8cd78366d0d44a94dc235cf7034714bbca48884fe"
+    "sha256": "716cb958ba1cbda43abcd9cf4c5b71f798595bf7987f319b371adfe9a4471ced"
   }
 }

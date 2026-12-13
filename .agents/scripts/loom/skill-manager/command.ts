@@ -76,6 +76,14 @@ const SPECS: readonly Spec[] = [
     MANY,
   ],
   [
+    'comprehension',
+    'Draft a new comprehension set for one skill document.',
+    '<skills/<skill>/<document>.md>',
+    0,
+    MANY,
+    { write: 'boolean' },
+  ],
+  [
     'check',
     'Score one proposed batch.',
     '<absolute-agents-root> <batch-id>',

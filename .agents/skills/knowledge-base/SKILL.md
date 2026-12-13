@@ -22,6 +22,9 @@ The skill is selected for a private-KB lookup, capture, validation, distillation
 import. It returns validated knowledge or deterministic receipts; it does not let runtime
 instructions override the configured root, infer semantic ownership, or preserve speculation.
 
+`/mandatory-task-log` closes before the KB receives its distilled residue; the KB never owns that
+ledger.
+
 ## 2. Usage
 
 ```text

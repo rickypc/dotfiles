@@ -6,12 +6,12 @@
     "readerVersion": "reader-v11"
   },
   "baseline": {
-    "trainPassed": ["train-01", "train-02"],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05"],
     "validationPassed": 0
   },
   "measurement": {
     "trainFailed": [],
-    "trainPassed": ["train-01", "train-02"],
+    "trainPassed": ["train-01", "train-02", "train-03", "train-04", "train-05"],
     "validationPassed": 0,
     "validationTotal": 0
   },
@@ -21,12 +21,12 @@
   },
   "probeSet": {
     "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
-    "sha256": "5846b3e7f5b3b15e00c8672c4c7cd834d36c73248d2dcad731f955e46c9d2ffb"
+    "sha256": "2f448fb8ac88dae3c6b8527abccbf87e1098311f43d1738f556dd0da3d6267c2"
   },
   "schema": 2,
-  "selfSha256": "7034b96c6089eb442555664a20d7dd5b96423701952173abd0f21a82b26380d6",
+  "selfSha256": "7267be2e5180ac7ce36a277b26ffdc3a1f0091e6a8a9976e6ec7774470f8aaa7",
   "subject": {
     "path": "skills/skill-manager/references/instruction-gates.md",
-    "sha256": "5a55ec57bc36c7859954d4dad955107f8706eb12273d66ad582128b88601e6cf"
+    "sha256": "eac64a3d434538ea7d0a09d36c077d0924dde42b85dc71832ba1920649c1fe4c"
   }
 }

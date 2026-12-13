@@ -1,0 +1,148 @@
+{
+  "queries": [
+    {
+      "id": "train-01",
+      "query": "I have 40 audio takes to check; give me a review surface so I can flag the bad ones.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-02",
+      "query": "Build me a page where I can mark each item correct or add a note about what to fix.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-03",
+      "query": "Can you serve a review page with a play button next to each generated track?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-04",
+      "query": "I need to compare the new renders against the originals side by side and keep the verdicts.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-05",
+      "query": "Show me a batch of outputs so I can quickly approve or reject them and write notes.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-06",
+      "query": "Set up a local review server on port 8787 for these images.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-07",
+      "query": "There are too many results to ask one at a time - make a grid I can work through.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-08",
+      "query": "I need to listen to each clip and say which ones sound wrong; build the surface and collect my corrections.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-09",
+      "query": "Which single question should I answer first?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-10",
+      "query": "Should I use pnpm or bun for this project?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-11",
+      "query": "Review my working tree changes against the requirements in the issue.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-12",
+      "query": "Compress this durable Markdown instruction file losslessly.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-13",
+      "query": "Search the private knowledge base for prior decisions on this topic.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-14",
+      "query": "Write me a six-section plan for this feature request.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-15",
+      "query": "Can you take a quick look at these three text findings and tell me if they are right?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-01",
+      "query": "Give me a way to work through these 83 artifact payloads and mark the defects I find.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-02",
+      "query": "I want to eyeball every generated image and flag which ones to regenerate.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-03",
+      "query": "Serve a surface so I can audition the audio and write a note per item.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-04",
+      "query": "Batch these findings with controls so I can approve or override each one.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-05",
+      "query": "Should the variable be named `artifact` or `item` in this function?",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-06",
+      "query": "Ask me which of these two approaches I prefer, one at a time.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-07",
+      "query": "Audit the diff I just wrote on my branch and report correctness issues.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-08",
+      "query": "Design a new visual direction for this landing page.",
+      "should_trigger": false,
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "triage-for-human",
+  "splits": {
+    "train": "Use only failures from this split to revise the description.",
+    "validation": "Keep fixed and hidden from revision decisions; use it to choose the generalizing iteration."
+  }
+}

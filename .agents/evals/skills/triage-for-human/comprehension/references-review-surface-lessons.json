@@ -1,0 +1,138 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "The structural fix: **the exact payload is embedded in the\nartifact itself** - here, the fed string in each audio file's metadata comment - and the surface\nreads it back out of the artifact rather than recomputing.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "In the worked example, where did the reference implementation keep the fed text?\nA) Recomputed from the current rules at render time\nB) In a separate payload database beside the server\nC) Embedded in each audio file's metadata comment, read back at render time\nD) In the item manifest, one payload string per item",
+      "split": "train"
+    },
+    {
+      "evidence": "The worst failure of the session: the page _derived_ its displayed text from the current rules while playing audio built under _earlier_ rules, so the human reviewed artifacts that no longer existed and wrote notes against a phantom.",
+      "expected": "D",
+      "id": "train-02",
+      "query": "What was the worst failure of the producing session?\nA) The server bound a port another process held\nB) Too many items were shown in one group\nC) The reference copy was served without a hash check\nD) Displayed text was derived from current rules while the audio was built under earlier rules",
+      "split": "train"
+    },
+    {
+      "evidence": "A missing payload renders an explicit `STALE` marker, never a guess\nand never silence.",
+      "expected": "A",
+      "id": "train-03",
+      "query": "In the worked example, what renders for a track with no metadata comment?\nA) An explicit STALE marker\nB) The original sentence it was generated from\nC) An empty row with no body\nD) The payload recomputed from the rules",
+      "split": "train"
+    },
+    {
+      "evidence": "Derived artifacts carry the rules of their creation moment. Rebuild all of them before showing any,\nor the reviewer is misled. This is a hard rule.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "A rule changed after the artifacts were built. What does the worked example require?\nA) Relabel the affected rows and show them anyway\nB) Rebuild all artifacts before showing any\nC) Rebuild only the artifacts whose rules changed\nD) Show them, since the payload is embedded and still readable",
+      "split": "train"
+    },
+    {
+      "evidence": "Only a collapsed-header preview may be truncated; the open row shows\neverything.",
+      "expected": "C",
+      "id": "train-05",
+      "query": "What did the human insist on about listed sentences?\nA) Truncation is fine if the ellipsis is visible\nB) Paraphrasing is acceptable when the sentence is long\nC) A listed sentence is assumed to be the exact sentence used to generate the audio\nD) Short sentences are shown in full, long ones abbreviated",
+      "split": "train"
+    },
+    {
+      "evidence": "at word\ngranularity with character-level refinement on adjacent changed pairs.",
+      "expected": "A",
+      "id": "train-06",
+      "query": "What diff granularity did the worked example use?\nA) Word granularity with character refinement on adjacent changed pairs\nB) Character granularity across the whole sentence\nC) Whole-sentence replacement only\nD) Line-level diff with no within-line detail",
+      "split": "train"
+    },
+    {
+      "evidence": "A `correct` flag, a free-text note, and an explicit statement of _what the item isolates_ - which single variable it varies.",
+      "expected": "D",
+      "id": "train-07",
+      "query": "Which three controls did each item carry in the worked example?\nA) A play button, a rating, and a comment\nB) A checkbox, a rating, and a tag\nC) A correct flag, a timestamp, and a link\nD) A correct flag, a free-text note, and which single variable the item varies",
+      "split": "train"
+    },
+    {
+      "evidence": "The note field is where root causes come from: decode them, don't\ntranscribe them.",
+      "expected": "B",
+      "id": "train-08",
+      "query": "How should a note from the human be handled?\nA) Transcribed verbatim into the plan as a task\nB) Decoded for its root cause, not transcribed\nC) Summarized into one word per item\nD) Stored with the item and re-checked next session",
+      "split": "train"
+    },
+    {
+      "evidence": "Checking `correct` collapses the row and tints it, so the remaining queue stays navigable over\ndozens of items.",
+      "expected": "C",
+      "id": "train-09",
+      "query": "Why does a verified row collapse?\nA) To keep the page's total height bounded\nB) To prevent the human editing a finished verdict\nC) To keep the remaining queue navigable over dozens of items\nD) To mark the row for the staleness sweep",
+      "split": "train"
+    },
+    {
+      "evidence": "Those numbers turned \"why is\nthis phrase different?\" from a mystery into a measurement, and they tell the human where the\nexpensive and anomalous items are.",
+      "expected": "A",
+      "id": "train-10",
+      "query": "What did the statistics accomplish in the worked example?\nA) They turned \"why is this different?\" from a mystery into a measurement\nB) They let the agent batch regenerate the slow items\nC) They replaced the need for a diff\nD) They proved the generator's cost model",
+      "split": "train"
+    },
+    {
+      "evidence": "It settled a 40-minute dispute about\nwhether \"different files\" explained a sound difference. Verify the local copy really is identical\n(hashes and sizes) before relying on it.",
+      "expected": "D",
+      "id": "train-11",
+      "query": "What problem did the verified-identical local copy solve?\nA) The external page was rate-limited\nB) The human could not reach the external page\nC) The audio files lacked playable metadata\nD) A 40-minute dispute about whether \"different files\" explained a sound difference",
+      "split": "train"
+    },
+    {
+      "evidence": "Any channel works - web server, file-per-item plus a manifest, terminal UI - but a small local HTTP\nserver is the cheapest way to deliver text + audio or image + interaction + persistence.",
+      "expected": "B",
+      "id": "train-12",
+      "query": "What does the worked example say about the delivery channel?\nA) A terminal UI is required for audio review\nB) Any channel works, but a small local HTTP server is the cheapest way to get text + audio + interaction + persistence\nC) Only a web app can carry persistence\nD) The channel must match the reference implementation's server",
+      "split": "train"
+    },
+    {
+      "evidence": "The human's flags and notes live in one JSON file on disk so they survive reloads and can be read\nby the agent directly.",
+      "expected": "C",
+      "id": "validation-01",
+      "query": "Why did the worked example persist state to one JSON file?\nA) So the server could restart without losing the queue\nB) Because a browser cannot hold a verdict\nC) So verdicts survive reloads and the agent can read them directly\nD) So the human could hand the file to someone else",
+      "split": "validation"
+    },
+    {
+      "evidence": "Experiments and clarifications on top, then the full list. When a conclusion is reached, the experiment group is _emptied_ and its answer applied to the full list, so the surface converges instead of accumulating.",
+      "expected": "A",
+      "id": "validation-02",
+      "query": "What happens to the experiment group when a conclusion is reached?\nA) It is emptied and its answer is applied to the full list\nB) It keeps the experiment as a record and grows\nC) It is hidden but preserved for later\nD) It is frozen while the full list is re-reviewed",
+      "split": "validation"
+    },
+    {
+      "evidence": "None of that is audio-specific; the shared mechanism is the manifest, the\npairing, the sweep, the diff, and the state file.",
+      "expected": "D",
+      "id": "validation-03",
+      "query": "What did the producing session's implementation prove about generalization?\nA) Audio review needs an embedding payload and other types do not\nB) The web app is the only reusable part\nC) Nothing; it was too specific to reuse\nD) Nothing in it was audio-specific; the manifest, pairing, sweep, diff, and state file are the shared mechanism",
+      "split": "validation"
+    },
+    {
+      "evidence": "the two groups, fed text read out of each audio file's metadata comment, an explicit `STALE` row\nfor a track with no comment, a word-granularity diff with character-level refinement, a per-row\n`correct` checkbox plus note field, verified-row collapse and tint, a stats line with per-track\ngeneration seconds and chunk counts plus a header total, inline players, `/save` and `/state`\nendpoints over one JSON state file, and a `/demo/` route serving a byte-identical local copy of the\nexternal reference page",
+      "expected": "B",
+      "id": "validation-04",
+      "query": "Which element does NOT belong to the reference implementation's surface?\nA) A per-row correct checkbox plus note field\nB) An ingredient list on the manifest\nC) A /demo route serving a byte-identical local copy\nD) A stats line with per-track generation seconds and chunk counts",
+      "split": "validation"
+    },
+    {
+      "evidence": "Ask first: would the normal single-question tool work?",
+      "expected": "C",
+      "id": "validation-05",
+      "query": "What is the first question the worked example asks before building a surface?\nA) How many items are there\nB) Does the artifact carry a payload\nC) Would the normal single-question tool work\nD) Is the set already rebuilt",
+      "split": "validation"
+    },
+    {
+      "evidence": "Render original versus fed side by side, removals struck in red, additions in green",
+      "expected": "A",
+      "id": "validation-06",
+      "query": "How does the worked example pair the two sides of the diff?\nA) Original versus fed, side by side, removals red and additions green\nB) Original above, fed below, with strike-through on both\nC) Only the fed side, with the original in a tooltip\nD) Two columns with no marking of what changed",
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "triage-for-human--references-review-surface-lessons",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/triage-for-human/references/review-surface-lessons.md"
+}

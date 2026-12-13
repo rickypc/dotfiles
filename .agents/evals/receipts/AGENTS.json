@@ -20,42 +20,26 @@
       "train-13",
       "train-14",
       "train-15",
-      "train-16",
       "train-17",
       "train-18",
       "train-20",
-      "train-25",
-      "train-27",
-      "train-28",
       "train-31",
       "train-32",
       "train-33",
       "train-34",
       "train-35",
-      "train-36",
-      "train-41",
       "train-43",
       "train-49",
-      "train-50",
       "train-53",
       "train-54",
-      "train-55",
-      "train-56",
-      "train-72",
-      "train-73",
-      "train-74",
-      "train-75",
-      "train-76",
-      "train-77",
-      "train-85",
-      "train-86"
+      "train-55"
     ],
     "validationPassed": 0
   },
   "evidence": {
     "counterfactual": {
-      "probes": 1,
-      "seed": 1447630529
+      "probes": 2,
+      "seed": 1822356638
     }
   },
   "measurement": {
@@ -74,35 +58,19 @@
       "train-13",
       "train-14",
       "train-15",
-      "train-16",
       "train-17",
       "train-18",
       "train-20",
-      "train-25",
-      "train-27",
-      "train-28",
       "train-31",
       "train-32",
       "train-33",
       "train-34",
       "train-35",
-      "train-36",
-      "train-41",
       "train-43",
       "train-49",
-      "train-50",
       "train-53",
       "train-54",
-      "train-55",
-      "train-56",
-      "train-72",
-      "train-73",
-      "train-74",
-      "train-75",
-      "train-76",
-      "train-77",
-      "train-85",
-      "train-86"
+      "train-55"
     ],
     "validationPassed": 0,
     "validationTotal": 0
@@ -113,12 +81,12 @@
   },
   "probeSet": {
     "path": "evals/comprehension/AGENTS.json",
-    "sha256": "ebc33bfdbefc943547070703a3954794b3052db6a5542eb12ecedc0a7b5381a9"
+    "sha256": "758a6a9708762d861373074d7c6f5cafff2180ad67a0d9826dfaa825e7ba65d0"
   },
   "schema": 2,
-  "selfSha256": "0839460e558093d824b8db656502eacdc67d8c57b048fea515a966fd79f03504",
+  "selfSha256": "50c5e6c82d569c95ee83a7eab317c36a2506c84bda4d19df8da5343358f7e9cb",
   "subject": {
     "path": "AGENTS.md",
-    "sha256": "3cea6b4d4fa9efa482d3f8131d81135cf69ed0b62408abacca2b462b202bb84f"
+    "sha256": "312c32239adfb31d3f3b081bd73adfcc047f4054d3a8d055a400f620424d3375"
   }
 }
