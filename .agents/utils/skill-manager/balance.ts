@@ -1,3 +1,4 @@
+import { corpusRelativeForRecorded } from '../../scripts/evals/corpus.js';
 import type { DirectoryEntry, FileSystem } from '../filesystem.js';
 import { formatJson } from '../json-format.js';
 
@@ -30,7 +31,9 @@ const countLetters = (probes: readonly Probe[]): Record<string, number> => {
 
 const setFiles = async (fileSystem: BalanceSystem, root: string): Promise<readonly string[]> => {
   const entries = async (directory: string): Promise<readonly DirectoryEntry[]> =>
-    fileSystem.readdir(`${root}/${directory}`, { withFileTypes: true }).catch(() => []);
+    fileSystem
+      .readdir(`${root}/${corpusRelativeForRecorded(directory)}`, { withFileTypes: true })
+      .catch(() => []);
   const skills = (await entries('evals/skills'))
     .filter((entry) => entry.isDirectory())
     .map((entry) => `evals/skills/${entry.name}/comprehension`);
@@ -83,14 +86,20 @@ export const balanceSets = async (
 ): Promise<BalanceReport> => {
   const changed: string[] = [];
   for (const file of await setFiles(fileSystem, agentsRoot)) {
-    const set = JSON.parse(await fileSystem.readFile(`${agentsRoot}/${file}`, 'utf8')) as {
+    const set = JSON.parse(
+      await fileSystem.readFile(`${agentsRoot}/${corpusRelativeForRecorded(file)}`, 'utf8'),
+    ) as {
       kind?: string;
       queries?: Probe[];
     };
     if (set.kind === 'comprehension' && balanceProbes(set.queries ?? []).length > 0) {
       changed.push(file);
       if (options.write) {
-        await fileSystem.writeFile(`${agentsRoot}/${file}`, formatJson(set), 'utf8');
+        await fileSystem.writeFile(
+          `${agentsRoot}/${corpusRelativeForRecorded(file)}`,
+          formatJson(set),
+          'utf8',
+        );
       }
     }
   }

@@ -1,6 +1,6 @@
+import { isRecord } from '../../scripts/evals/engine/shared.js';
 import { type CapUse, DEVIATION_CLASSES, type Deviation } from '../../scripts/plans/aidx-delta.js';
 import { type FileSystem, readText, writeText } from '../filesystem.js';
-import { isRecord } from '../quality-engine/shared.js';
 import { type CmdKind, normalizedBodyHash, parseWorkflowSteps } from './steps.js';
 
 export interface Checkpoint {

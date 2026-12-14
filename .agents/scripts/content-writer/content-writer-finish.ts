@@ -17,7 +17,7 @@ import { CliError } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import { optionSet } from '../../utils/cli/options.js';
 import { type FileSystem, nodeFileSystem, readText } from '../../utils/filesystem.js';
-import { guardLane, noticeLane } from '../loom/lanes.js';
+import { guardLane, noticeLane } from '../evals/lanes.js';
 
 export interface FinishBodyDependencies {
   readonly fileSystem: FileSystem;

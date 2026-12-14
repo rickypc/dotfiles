@@ -51,10 +51,10 @@ describe('balanceSets', () => {
     queries: [probe('1', 'B'), probe('2', 'B'), probe('3', 'B')],
   });
   const files = {
-    '/r/evals/comprehension/AGENTS.json': skewed,
-    '/r/evals/skills/demo/comprehension/empty.json': JSON.stringify({ kind: 'comprehension' }),
-    '/r/evals/skills/demo/comprehension/notes.md': 'text',
-    '/r/evals/skills/demo/comprehension/SKILL.json': JSON.stringify({
+    '/r/corpus/comprehension/AGENTS.json': skewed,
+    '/r/corpus/skills/demo/comprehension/empty.json': JSON.stringify({ kind: 'comprehension' }),
+    '/r/corpus/skills/demo/comprehension/notes.md': 'text',
+    '/r/corpus/skills/demo/comprehension/SKILL.json': JSON.stringify({
       kind: 'trigger',
       queries: [],
     }),
@@ -64,14 +64,14 @@ describe('balanceSets', () => {
     const memory = memoryFileSystem(files);
     const report = await balanceSets(memory.fileSystem, '/r', { write: false });
     expect(report).toEqual({ changed: ['evals/comprehension/AGENTS.json'], written: false });
-    expect(memory.files.get('/r/evals/comprehension/AGENTS.json')).toBe(skewed);
+    expect(memory.files.get('/r/corpus/comprehension/AGENTS.json')).toBe(skewed);
   });
 
   test('writes the balanced set', async () => {
     const memory = memoryFileSystem(files);
     await balanceSets(memory.fileSystem, '/r', { write: true });
     const letters = (
-      JSON.parse(memory.files.get('/r/evals/comprehension/AGENTS.json') as string) as {
+      JSON.parse(memory.files.get('/r/corpus/comprehension/AGENTS.json') as string) as {
         queries: { expected: string }[];
       }
     ).queries.map((q) => q.expected);

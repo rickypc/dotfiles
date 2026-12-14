@@ -44,6 +44,10 @@ export interface StepDependencies {
 }
 
 export const REPAIR_CAP = 3;
+// A run step owns whatever its Do command costs. The executor's five-minute default kills a GPU
+// class step (a full catalog record measures sixteen skills through the host and then diagnoses the
+// failures, which measures about seventy-five minutes), so a run step carries its own budget.
+export const RUN_STEP_TIMEOUT_MS = 2 * 60 * 60 * 1000;
 
 const FRONTMATTER_STATUS = /^status:.*$/mu;
 // Steps are re-parsed and validated on every verb, so a run step always has a command and an
@@ -256,7 +260,12 @@ const runProof = async (
 ): Promise<{ readonly evidence: string; readonly outputHash: string }> => {
   const [executable = '', ...args] = tokenize(step.command) ?? [];
   const expected = parseRunExpect(step.fields.Expect ?? '') ?? NEVER_MATCH;
-  const result = await deps.executor({ args, command: executable, cwd: session.agentsRoot });
+  const result = await deps.executor({
+    args,
+    command: executable,
+    cwd: session.agentsRoot,
+    timeoutMs: RUN_STEP_TIMEOUT_MS,
+  });
   const output = `${result.stdout}${result.stderr}`;
   if (!outputOk(expected, result.code, output)) {
     const attempted = recordAttempt(session.state, step.id);

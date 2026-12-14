@@ -26,6 +26,7 @@ const {
   evaluateSkillMatrix,
   ignoredByAgentsGitignore,
   initializeSkill,
+  linkedEvidencePaths,
   localMarkdownLinkTargets,
   parseMatrixJsonl,
   parseSkillRubric,
@@ -686,7 +687,7 @@ test('requires a comprehension set for AGENTS and CLAUDE instruction documents',
     [`/tmp/.agents/${name}`, '# Policy'],
     ...(set === undefined
       ? []
-      : ([[`/tmp/.agents/evals/comprehension/${name.replace(/\.md$/u, '')}.json`, set]] as const)),
+      : ([[`/tmp/.agents/corpus/comprehension/${name.replace(/\.md$/u, '')}.json`, set]] as const)),
   ];
   const run = (names: readonly string[], files: readonly (readonly [string, string])[]) =>
     validateAllSkills(
@@ -718,7 +719,7 @@ test('requires a comprehension set for AGENTS and CLAUDE instruction documents',
 test('requires a comprehension set for project-root instruction documents', async () => {
   const set = (name: string, target: string, subject = `instructions--${name.toLowerCase()}`) =>
     [
-      [`/tmp/.agents/evals/comprehension/${name}.json`, comprehensionSetFor(subject, target)],
+      [`/tmp/.agents/corpus/comprehension/${name}.json`, comprehensionSetFor(subject, target)],
     ] as const;
   const run = (
     projectNames: readonly string[],
@@ -749,6 +750,24 @@ test('requires a comprehension set for project-root instruction documents', asyn
   ).resolves.toMatchObject({ status: 'valid' });
   const fileSystem = allSkillsFileSystemFor({ projectNames: ['notes.md'] });
   expect(await validateInstructionSets(fileSystem, '/tmp/.agents')).toBe(0);
+});
+
+test('validates a project-root instruction document the agents root does not own', async () => {
+  const fileSystem = allSkillsFileSystemFor({
+    agentsFiles: [
+      ['/tmp/.agents/AGENTS.md', '# Policy'],
+      [
+        '/tmp/.agents/corpus/comprehension/AGENTS.json',
+        comprehensionSetFor('instructions--agents', '../../AGENTS.md'),
+      ],
+    ],
+    agentsNames: ['AGENTS.md'],
+    projectNames: ['AGENTS.override.md'],
+  });
+
+  expect(validateInstructionSets(fileSystem, '/tmp/.agents')).rejects.toThrow(
+    'AGENTS.override.json',
+  );
 });
 
 test('does not treat the home directory or a non-dot runtime as a project root', async () => {
@@ -914,4 +933,88 @@ test('excludes the loom template namespace from prose review', async () => {
   const receipt = await reviewSkillProse(fileSystem, ['/tmp/.agents']);
   expect(receipt.prosePaths).toEqual(['/tmp/.agents/skills/demo/SKILL.md']);
   expect(receipt.ignoredPaths).toContain('/tmp/.agents/templates/loom');
+});
+
+test('reviewSkillProse reports every missing local link in sorted order', async () => {
+  const files: Record<string, string> = {
+    '/tmp/.agents/skills/demo/SKILL.md': [
+      'See [zeta](references/zeta.md) and [alpha](references/alpha.md).',
+      // biome-ignore lint/security/noSecrets: -
+      'Remote [site](https://example.com/page.md) and [anchor](#usage).',
+    ].join('\n'),
+  };
+  const directories: Record<string, readonly string[]> = {
+    '/tmp/.agents': ['skills'],
+    '/tmp/.agents/skills': ['demo'],
+    '/tmp/.agents/skills/demo': ['SKILL.md'],
+  };
+  const fileSystem = {
+    readdir: async (path: string) =>
+      (directories[path] ?? []).map((name) => ({
+        isDirectory: () => directories[`${path}/${name}`] !== undefined,
+        name,
+      })),
+    readFile: async (path: string): Promise<string> => {
+      const content = files[path];
+      if (content === undefined) {
+        throw new Error(`Missing ${path}`);
+      }
+      return content;
+    },
+  };
+
+  const receipt = await reviewSkillProse(fileSystem, ['/tmp/.agents']);
+
+  expect(receipt.checkedLocalLinkTargets).toBe(2);
+  expect(receipt.findings).toEqual([
+    {
+      kind: 'missing-local-link',
+      sourcePath: '/tmp/.agents/skills/demo/SKILL.md',
+      targetPath: '/tmp/.agents/skills/demo/references/alpha.md',
+    },
+    {
+      kind: 'missing-local-link',
+      sourcePath: '/tmp/.agents/skills/demo/SKILL.md',
+      targetPath: '/tmp/.agents/skills/demo/references/zeta.md',
+    },
+  ]);
+});
+
+test('linkedEvidencePaths resolves existing local Markdown links once each, in order', async () => {
+  const files: Record<string, string> = {
+    '/skills/demo/references/one.md': 'one',
+    '/skills/demo/references/two.md': 'two',
+  };
+  const fileSystem = {
+    readFile: async (path: string): Promise<string> => {
+      const content = files[path];
+      if (content === undefined) {
+        throw new Error(`Missing ${path}`);
+      }
+      return content;
+    },
+  };
+
+  const paths = await linkedEvidencePaths(
+    fileSystem,
+    '/skills/demo',
+    [
+      'See [one](references/one.md), [one again](references/one.md) and [two](references/two.md).',
+      'Missing [gone](references/gone.md), remote [site](https://example.com/x.md),',
+      'fragment [section](#intro) and binary [asset](references/logo.png).',
+    ].join('\n'),
+  );
+
+  expect(paths).toEqual(['/skills/demo/references/one.md', '/skills/demo/references/two.md']);
+});
+
+test('linkedEvidencePaths reads nothing when the source links no local Markdown', async () => {
+  const readFile = mock(async (): Promise<string> => {
+    throw new Error('unexpected read');
+  });
+
+  const paths = await linkedEvidencePaths({ readFile }, '/skills/demo', 'No links here.');
+
+  expect(paths).toEqual([]);
+  expect(readFile).not.toHaveBeenCalled();
 });

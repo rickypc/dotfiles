@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import Parser from 'tree-sitter';
-import type { CheckResult } from './contracts.js';
 import {
   type BaselineDecision,
   type CandidateDecision,
@@ -9,9 +8,10 @@ import {
   decideBaseline,
   decideCandidate,
   decideChallenge,
-} from './quality-engine/controller.js';
-import { type ActionPacket, createActionPacket } from './quality-engine/packet.js';
-import { createReceipt, type EvidenceReceipt } from './quality-engine/receipt.js';
+} from '../scripts/evals/engine/controller.js';
+import { type ActionPacket, createActionPacket } from '../scripts/evals/engine/packet.js';
+import { createReceipt, type EvidenceReceipt } from '../scripts/evals/engine/receipt.js';
+import type { CheckResult } from './contracts.js';
 
 export type DeclarationKind = 'const-function' | 'function' | 'interface' | 'type';
 

@@ -53,7 +53,7 @@ private-KB records; `/skill-manager` owns this package's lifecycle.
 /repo-search inspect <approved-root> <jsonl-request-path> # batch independent indexed reads
 ```
 
-The wrapper is `bun <agents-root>/scripts/repo-search.ts` with the same three verbs; the bare
+The wrapper is `bun <agents-root>/scripts/repo-search/index.ts` with the same three verbs; the bare
 two-argument form is an alias for `search`; the script executes every backend operation itself and
 prints exactly one JSON envelope - the caller never runs a backend command, decodes a raw backend
 table, or repeats a backend call. `inspect` request files must live under the operating-system

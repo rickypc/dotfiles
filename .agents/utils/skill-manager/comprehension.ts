@@ -1,6 +1,6 @@
 import { relative, sep } from 'node:path';
+import { type SourceBlock, sourceUnits } from '../../scripts/evals/engine/atom/index.js';
 import { formatJson } from '../json-format.js';
-import { type SourceBlock, sourceUnits } from '../quality-engine/atom/index.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const;
 

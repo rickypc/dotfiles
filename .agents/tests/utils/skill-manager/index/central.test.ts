@@ -10,7 +10,7 @@ mock.module('node:os', () => ({ ...realOs, homedir: mock(() => mockedHome) }));
 mock.module('gray-matter', () => ({ default: realMatter }));
 
 const { validateSkillEvaluations } = await import('../../../../utils/skill-manager/index.js');
-const { run: runSkillManager } = await import('../../../../scripts/loom/skill-manager/index.js');
+const { run: runSkillManager } = await import('../../../../scripts/evals/skill/index.js');
 
 const sharedRubric = [
   '---',
@@ -175,21 +175,21 @@ const centralSkillFixtureFor = (
     [`${skillPath}/evals/cases.jsonl`, '{}'],
     [`${skillPath}/evals/rubric.md`, '# Legacy rubric'],
     [`${skillPath}/evals/trigger-queries.json`, '{ invalid legacy trigger set'],
-    [`${agentsRoot}/evals/rubric.md`, sharedRubric],
-    [`${agentsRoot}/evals/skills/demo/cases.jsonl`, cases],
-    [`${agentsRoot}/evals/skills/demo/rubric.md`, sourceRubric],
-    [`${agentsRoot}/evals/skills/demo/trigger-queries.json`, triggerQueries],
+    [`${agentsRoot}/corpus/rubric.md`, sharedRubric],
+    [`${agentsRoot}/corpus/skills/demo/cases.jsonl`, cases],
+    [`${agentsRoot}/corpus/skills/demo/rubric.md`, sourceRubric],
+    [`${agentsRoot}/corpus/skills/demo/trigger-queries.json`, triggerQueries],
     [
-      `${agentsRoot}/evals/skills/demo/comprehension/SKILL.json`,
+      `${agentsRoot}/corpus/skills/demo/comprehension/SKILL.json`,
       comprehensionSetFor('demo--SKILL', '../../../../skills/demo/SKILL.md'),
     ],
     [
-      `${agentsRoot}/evals/skills/demo/comprehension/evals-rubric.json`,
+      `${agentsRoot}/corpus/skills/demo/comprehension/evals-rubric.json`,
       comprehensionSetFor('demo--evals-rubric', '../rubric.md'),
     ],
   ]);
   if (manifest !== undefined) {
-    files.set(`${agentsRoot}/evals/skills/demo/manifest.json`, JSON.stringify(manifest));
+    files.set(`${agentsRoot}/corpus/skills/demo/manifest.json`, JSON.stringify(manifest));
   }
   const reads: string[] = [];
   const directories: Record<string, readonly string[]> = {
@@ -224,7 +224,7 @@ const centralSkillFixtureFor = (
       },
     },
     files,
-    manifestPath: `${agentsRoot}/evals/skills/demo/manifest.json`,
+    manifestPath: `${agentsRoot}/corpus/skills/demo/manifest.json`,
     reads,
     skillPath,
   };
@@ -262,7 +262,7 @@ test('central training commands resolve source ownership and record under the ce
       fixture.fileSystem,
     );
     const receipt = JSON.parse(output[0] ?? '{}') as { ledger?: { path?: string } };
-    expect(receipt.ledger?.path).toBe(`${root}/evals/skills/demo/ledger.jsonl`);
+    expect(receipt.ledger?.path).toBe(`${root}/corpus/skills/demo/ledger.jsonl`);
   });
 });
 
@@ -273,7 +273,7 @@ test('central training commands reject stale activation and case fingerprints', 
       `${fixture.skillPath}/evals/comprehension/answers.jsonl`,
       queryResponsesFor({}),
     );
-    const activationPath = `${path.resolve(import.meta.dir, '../../../..')}/evals/skills/demo/trigger-queries.json`;
+    const activationPath = `${path.resolve(import.meta.dir, '../../../..')}/corpus/skills/demo/trigger-queries.json`;
     fixture.files.set(activationPath, `${fixture.files.get(activationPath)} `);
     expect(
       runSkillManager(
@@ -285,7 +285,7 @@ test('central training commands reject stale activation and case fingerprints', 
     ).rejects.toThrow('activation-query fingerprint is stale');
 
     const root = path.resolve(import.meta.dir, '../../../..');
-    const casePath = `${root}/evals/skills/demo/cases.jsonl`;
+    const casePath = `${root}/corpus/skills/demo/cases.jsonl`;
     fixture.files.set(casePath, `${fixture.files.get(casePath)} `);
     expect(
       runSkillManager(
@@ -302,19 +302,19 @@ test('central comprehension measurements resolve source scopes and persist under
   await withGlobalSkillManagerRoot(async (fixture, root) => {
     const cases = [
       {
-        ledgerPath: `${root}/evals/skills/demo/ledger.jsonl`,
-        responsesPath: `${root}/evals/skills/demo/responses.jsonl`,
-        setPath: `${root}/evals/skills/demo/comprehension/evals-rubric.json`,
+        ledgerPath: `${root}/corpus/skills/demo/ledger.jsonl`,
+        responsesPath: `${root}/corpus/skills/demo/responses.jsonl`,
+        setPath: `${root}/corpus/skills/demo/comprehension/evals-rubric.json`,
       },
       {
-        ledgerPath: `${root}/evals/ledger.jsonl`,
-        responsesPath: `${root}/evals/comprehension/answers.jsonl`,
-        setPath: `${root}/evals/comprehension/AGENTS.json`,
+        ledgerPath: `${root}/corpus/ledger.jsonl`,
+        responsesPath: `${root}/corpus/comprehension/answers.jsonl`,
+        setPath: `${root}/corpus/comprehension/AGENTS.json`,
       },
       {
         ledgerPath: `${root}/plans/${root.replace(/^\/+/, '').replaceAll('/', '-')}/quality/catalog.json`,
-        responsesPath: `${root}/evals/skills/_catalog/comprehension/answers.jsonl`,
-        setPath: `${root}/evals/skills/_catalog/comprehension/catalog.json`,
+        responsesPath: `${root}/corpus/skills/_catalog/comprehension/answers.jsonl`,
+        setPath: `${root}/corpus/skills/_catalog/comprehension/catalog.json`,
       },
     ];
     fixture.files.set(
@@ -324,7 +324,7 @@ test('central comprehension measurements resolve source scopes and persist under
     fixture.files.set(cases[1]?.setPath ?? '', comprehensionSetFor('AGENTS', '../../AGENTS.md'));
     fixture.files.set(`${root}/AGENTS.md`, '# Root guidance');
     fixture.files.set(cases[2]?.setPath ?? '', comprehensionSetFor('catalog', '../rubric.md'));
-    fixture.files.set(`${root}/evals/skills/_catalog/rubric.md`, '# Catalog guidance');
+    fixture.files.set(`${root}/corpus/skills/_catalog/rubric.md`, '# Catalog guidance');
     for (const item of cases) {
       fixture.files.set(item.responsesPath, queryResponsesFor({}));
       const output: string[] = [];
@@ -346,19 +346,19 @@ test('central source ownership falls back for out-of-root, non-owner, and unmapp
       {
         id: 'outside',
         ledgerPath: `${root}/plans/Users-rhuang-.agents/quality/outside.json`,
-        setPath: `${root}/evals/comprehension/outside.json`,
+        setPath: `${root}/corpus/comprehension/outside.json`,
         target: '/tmp/outside.md',
       },
       {
         id: 'unowned',
         ledgerPath: `${root}/plans/Users-rhuang-.agents/quality/unowned.json`,
-        setPath: `${root}/evals/comprehension/unowned.json`,
+        setPath: `${root}/corpus/comprehension/unowned.json`,
         target: '../other/unowned.md',
       },
       {
         id: 'unlisted',
         ledgerPath: `${root}/plans/Users-rhuang-.agents/quality/unlisted.json`,
-        setPath: `${root}/evals/skills/demo/comprehension/unlisted.json`,
+        setPath: `${root}/corpus/skills/demo/comprehension/unlisted.json`,
         target: '../unlisted.md',
       },
     ];
@@ -386,7 +386,7 @@ test('central source ownership falls back for out-of-root, non-owner, and unmapp
 test('non-global skill roots keep their legacy history location', async () => {
   await withGlobalSkillManagerRoot(async (fixture, root) => {
     mockedHome = '/test-home';
-    const setPath = `${root}/evals/comprehension/local.json`;
+    const setPath = `${root}/corpus/comprehension/local.json`;
     const responsesPath = `${root}/responses.jsonl`;
     fixture.files.set(setPath, comprehensionSetFor('root-doc', '../../AGENTS.md'));
     fixture.files.set(`${root}/AGENTS.md`, '# Root guidance');
@@ -407,8 +407,8 @@ test('validates a global skill from its central manifest and ignores package-loc
   const fixture = centralSkillFixtureFor();
   const matrixCount = await validateSkillEvaluations(fixture.fileSystem, fixture.skillPath);
   expect(matrixCount).toBe(1);
-  expect(fixture.reads).toContain('/test-home/.agents/evals/skills/demo/cases.jsonl');
-  expect(fixture.reads).toContain('/test-home/.agents/evals/rubric.md');
+  expect(fixture.reads).toContain('/test-home/.agents/corpus/skills/demo/cases.jsonl');
+  expect(fixture.reads).toContain('/test-home/.agents/corpus/rubric.md');
   expect(fixture.reads).not.toContain('/test-home/.agents/skills/demo/evals/cases.jsonl');
   expect(fixture.reads).not.toContain('/test-home/.agents/skills/demo/evals/trigger-queries.json');
 });
@@ -420,7 +420,7 @@ const atomMap = 'evals/skills/demo/atoms/SKILL.md';
 test.each([
   ['atoms artifacts without the atoms lane', undefined, [], atomsMessage],
   ['atoms lane without atoms artifacts', ['contract', 'atoms'], undefined, atomsMessage],
-  ['atom map outside the owner scope', ['atoms'], ['evals/atoms/SKILL.md'], mapsMessage],
+  ['atom map outside the owner scope', ['atoms'], ['corpus/atoms/SKILL.md'], mapsMessage],
   ['atom map that is not Markdown', ['atoms'], ['evals/skills/demo/atoms/SKILL.json'], mapsMessage],
   ['duplicate atom maps', ['atoms'], [atomMap, atomMap], mapsMessage],
   ['atom maps that are not a list', ['atoms'], atomMap, mapsMessage],
@@ -664,7 +664,7 @@ test('rejects non-object and invalid JSON central manifests', async () => {
 test('rejects stale central activation, case, and comprehension inputs', async () => {
   const triggerFixture = centralSkillFixtureFor();
   triggerFixture.files.set(
-    '/test-home/.agents/evals/skills/demo/trigger-queries.json',
+    '/test-home/.agents/corpus/skills/demo/trigger-queries.json',
     `${triggerQueriesFor()} `,
   );
   expect(
@@ -673,7 +673,7 @@ test('rejects stale central activation, case, and comprehension inputs', async (
 
   const caseFixture = centralSkillFixtureFor();
   caseFixture.files.set(
-    '/test-home/.agents/evals/skills/demo/cases.jsonl',
+    '/test-home/.agents/corpus/skills/demo/cases.jsonl',
     `${evaluationCasesFor()} `,
   );
   expect(validateSkillEvaluations(caseFixture.fileSystem, caseFixture.skillPath)).rejects.toThrow(
@@ -681,7 +681,7 @@ test('rejects stale central activation, case, and comprehension inputs', async (
   );
 
   const comprehensionFixture = centralSkillFixtureFor();
-  const comprehensionPath = '/test-home/.agents/evals/skills/demo/comprehension/SKILL.json';
+  const comprehensionPath = '/test-home/.agents/corpus/skills/demo/comprehension/SKILL.json';
   const set = JSON.parse(comprehensionFixture.files.get(comprehensionPath) ?? '') as {
     queries: { id: string }[];
   };
@@ -697,7 +697,7 @@ test('rejects stale central activation, case, and comprehension inputs', async (
 
 test('requires a nonblank shared rubric for central skill evaluation', async () => {
   const fixture = centralSkillFixtureFor();
-  fixture.files.set('/test-home/.agents/evals/rubric.md', '  \n');
+  fixture.files.set('/test-home/.agents/corpus/rubric.md', '  \n');
   expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
     'nonblank evaluation rubric',
   );

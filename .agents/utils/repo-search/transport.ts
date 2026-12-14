@@ -101,6 +101,25 @@ const backendResult = (
   };
 };
 
+/** Frames one decoded chunk into trimmed lines, keeping the partial tail in the buffer. */
+const frameChunk = (
+  buffer: string,
+  chunk: string,
+): { readonly buffer: string; readonly lines: readonly string[] } => {
+  const lines: string[] = [];
+  let rest = `${buffer}${chunk}`;
+  let newline = rest.indexOf('\n');
+  while (newline >= 0) {
+    const line = rest.slice(0, newline).trim();
+    if (line) {
+      lines.push(line);
+    }
+    rest = rest.slice(newline + 1);
+    newline = rest.indexOf('\n');
+  }
+  return { buffer: rest, lines };
+};
+
 const fromSdkResult = (result: unknown): RepoSearchBackendResult => {
   const record = (result ?? {}) as {
     readonly content?: unknown;
@@ -113,142 +132,6 @@ const fromSdkResult = (result: unknown): RepoSearchBackendResult => {
     record.isError === true,
     record.structuredContent,
   );
-};
-
-/** The zero-dependency stdio JSON-RPC client used when the SDK cannot be loaded. */
-export const createBuiltinMcpClient = async (
-  binary: string,
-  serverArgs: readonly string[],
-): Promise<McpClientLike | undefined> => {
-  let server: ReturnType<typeof Bun.spawn> | undefined;
-  try {
-    server = Bun.spawn({
-      cmd: [binary, ...serverArgs],
-      cwd: backendCacheRoot(),
-      env: { ...Bun.env, ...backendChildEnvironment() },
-      stderr: 'pipe',
-      stdin: 'pipe',
-      stdout: 'pipe',
-    });
-  } catch {
-    return undefined;
-  }
-  const process = server;
-  let nextMessageId = 0;
-  const pending = new Map<
-    number,
-    { readonly reject: (error: Error) => void; readonly resolve: (value: unknown) => void }
-  >();
-  const settle = (message: JsonRpcMessage): boolean => {
-    if (typeof message.id !== 'number') {
-      return false;
-    }
-    const waiter = pending.get(message.id);
-    if (!waiter) {
-      return false;
-    }
-    pending.delete(message.id);
-    if (message.error) {
-      waiter.reject(new Error(String(message.error.message ?? 'MCP request failed.')));
-    } else {
-      waiter.resolve(message.result);
-    }
-    return true;
-  };
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the stdio pump keeps framing, settle, and EOF transitions explicit.
-  const pump = (async () => {
-    const reader = (process.stdout as ReadableStream<Uint8Array>).getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) {
-          break;
-        }
-        buffer += decoder.decode(value, { stream: true });
-        let newline = buffer.indexOf('\n');
-        while (newline >= 0) {
-          const line = buffer.slice(0, newline).trim();
-          buffer = buffer.slice(newline + 1);
-          if (line) {
-            try {
-              settle(JSON.parse(line) as JsonRpcMessage);
-            } catch {
-              // Ignore non-JSON server output.
-            }
-          }
-          newline = buffer.indexOf('\n');
-        }
-      }
-    } catch {
-      // A failed read still ends the connection for every pending request.
-    } finally {
-      for (const waiter of [...pending.values()]) {
-        waiter.reject(new Error('MCP server closed the connection.'));
-      }
-    }
-  })();
-  const writer = process.stdin as import('bun').FileSink;
-  const request = async (
-    method: string,
-    args: Record<string, unknown>,
-    timeoutMs: number,
-  ): Promise<unknown> => {
-    const id = ++nextMessageId;
-    return new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => {
-        pending.delete(id);
-        reject(new Error(`${method} timed out after ${timeoutMs}ms.`));
-      }, timeoutMs);
-      pending.set(id, {
-        reject: (error) => {
-          clearTimeout(timeout);
-          reject(error);
-        },
-        resolve: (value) => {
-          clearTimeout(timeout);
-          resolve(value);
-        },
-      });
-      writer.write(
-        new TextEncoder().encode(
-          `${JSON.stringify({ id, jsonrpc: '2.0', method, params: args })}\n`,
-        ),
-      );
-      writer.flush();
-    });
-  };
-  try {
-    await request(
-      'initialize',
-      {
-        capabilities: {},
-        clientInfo: { name: 'repo-search', version: '1.0.0' },
-        protocolVersion: mcpProtocolVersion,
-      },
-      initializeTimeoutMs,
-    );
-    writer.write(
-      new TextEncoder().encode(
-        `${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`,
-      ),
-    );
-    writer.flush();
-  } catch {
-    process.kill(9);
-    return undefined;
-  }
-  return {
-    callTool: async (name, args, timeoutMs) =>
-      fromSdkResult(
-        await request('tools/call', { arguments: args, name }, timeoutMs ?? defaultCallTimeoutMs),
-      ),
-    close: async () => {
-      process.kill(9);
-      await pump;
-    },
-  };
 };
 
 /** Loads the official MCP SDK client when the dependency is installed. */
@@ -317,34 +200,51 @@ const mcpTransport = (client: McpClientLike): RepoSearchTransport => ({
   kind: 'mcp',
 });
 
+/** Parses one envelope line into a result, or undefined when the line is transport noise. */
+const parseEnvelopeLine = (trimmed: string): RepoSearchBackendResult | undefined => {
+  try {
+    const parsed = JSON.parse(trimmed) as {
+      readonly content?: unknown;
+      readonly isError?: unknown;
+      readonly structuredContent?: unknown;
+    };
+    if (!parsed || typeof parsed !== 'object' || !('content' in parsed)) {
+      return undefined;
+    }
+    const content = Array.isArray(parsed.content) ? parsed.content : [];
+    return backendResult(
+      content as ReadonlyArray<{ readonly text?: unknown }>,
+      parsed.isError === true,
+      parsed.structuredContent,
+    );
+  } catch {
+    // A non-JSON line is transport noise; keep scanning.
+    return undefined;
+  }
+};
+
 /** Parses the raw MCP result envelope the CLI prints and the SDK returns. */
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the line scanner keeps the envelope, noise, and raw-text transitions explicit.
 export const parseBackendEnvelope = (raw: string): RepoSearchBackendResult => {
   for (const line of raw.split('\n')) {
     const trimmed = line.trim();
     if (!trimmed.startsWith('{')) {
       continue;
     }
-    try {
-      const parsed = JSON.parse(trimmed) as {
-        readonly content?: unknown;
-        readonly isError?: unknown;
-        readonly structuredContent?: unknown;
-      };
-      if (!parsed || typeof parsed !== 'object' || !('content' in parsed)) {
-        continue;
-      }
-      const content = Array.isArray(parsed.content) ? parsed.content : [];
-      return backendResult(
-        content as ReadonlyArray<{ readonly text?: unknown }>,
-        parsed.isError === true,
-        parsed.structuredContent,
-      );
-    } catch {
-      // A non-JSON line is transport noise; keep scanning.
+    const envelope = parseEnvelopeLine(trimmed);
+    if (envelope) {
+      return envelope;
     }
   }
   return { error: raw.trim() ? null : 'empty backend response', isError: false, text: raw };
+};
+
+/** Rejects every pending request because the backend closed the stdio connection. */
+const rejectPendingWaiters = (
+  pending: ReadonlyMap<number, { readonly reject: (error: Error) => void }>,
+): void => {
+  for (const waiter of [...pending.values()]) {
+    waiter.reject(new Error('MCP server closed the connection.'));
+  }
 };
 
 export const repoSearchBackendBinary = (override?: string): string =>
@@ -393,6 +293,148 @@ const cliTransport = (executor: CommandExecutor, binary: string): RepoSearchTran
   kind: 'cli',
 });
 
+/** Settles one framed line, ignoring transport noise that is not JSON. */
+const settleLine = (line: string, settle: (message: JsonRpcMessage) => boolean): void => {
+  try {
+    settle(JSON.parse(line) as JsonRpcMessage);
+  } catch {
+    // Ignore non-JSON server output.
+  }
+};
+
+/** Frames one stdout chunk, settles every line it completes, and returns the new tail. */
+const consumeChunk = (
+  buffer: string,
+  chunk: string,
+  settle: (message: JsonRpcMessage) => boolean,
+): string => {
+  const framed = frameChunk(buffer, chunk);
+  for (const line of framed.lines) {
+    settleLine(line, settle);
+  }
+  return framed.buffer;
+};
+
+/** The zero-dependency stdio JSON-RPC client used when the SDK cannot be loaded. */
+export const createBuiltinMcpClient = async (
+  binary: string,
+  serverArgs: readonly string[],
+): Promise<McpClientLike | undefined> => {
+  let server: ReturnType<typeof Bun.spawn> | undefined;
+  try {
+    server = Bun.spawn({
+      cmd: [binary, ...serverArgs],
+      cwd: backendCacheRoot(),
+      env: { ...Bun.env, ...backendChildEnvironment() },
+      stderr: 'pipe',
+      stdin: 'pipe',
+      stdout: 'pipe',
+    });
+  } catch {
+    return undefined;
+  }
+  const process = server;
+  let nextMessageId = 0;
+  const pending = new Map<
+    number,
+    { readonly reject: (error: Error) => void; readonly resolve: (value: unknown) => void }
+  >();
+  const settle = (message: JsonRpcMessage): boolean => {
+    if (typeof message.id !== 'number') {
+      return false;
+    }
+    const waiter = pending.get(message.id);
+    if (!waiter) {
+      return false;
+    }
+    pending.delete(message.id);
+    if (message.error) {
+      waiter.reject(new Error(String(message.error.message ?? 'MCP request failed.')));
+    } else {
+      waiter.resolve(message.result);
+    }
+    return true;
+  };
+  const pump = (async () => {
+    const reader = (process.stdout as ReadableStream<Uint8Array>).getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) {
+          break;
+        }
+        buffer = consumeChunk(buffer, decoder.decode(value, { stream: true }), settle);
+      }
+    } catch {
+      // A failed read still ends the connection for every pending request.
+    } finally {
+      rejectPendingWaiters(pending);
+    }
+  })();
+  const writer = process.stdin as import('bun').FileSink;
+  const request = async (
+    method: string,
+    args: Record<string, unknown>,
+    timeoutMs: number,
+  ): Promise<unknown> => {
+    const id = ++nextMessageId;
+    return new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`${method} timed out after ${timeoutMs}ms.`));
+      }, timeoutMs);
+      pending.set(id, {
+        reject: (error) => {
+          clearTimeout(timeout);
+          reject(error);
+        },
+        resolve: (value) => {
+          clearTimeout(timeout);
+          resolve(value);
+        },
+      });
+      writer.write(
+        new TextEncoder().encode(
+          `${JSON.stringify({ id, jsonrpc: '2.0', method, params: args })}\n`,
+        ),
+      );
+      writer.flush();
+    });
+  };
+  try {
+    await request(
+      'initialize',
+      {
+        capabilities: {},
+        clientInfo: { name: 'repo-search', version: '1.0.0' },
+        protocolVersion: mcpProtocolVersion,
+      },
+      initializeTimeoutMs,
+    );
+    writer.write(
+      new TextEncoder().encode(
+        `${JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })}\n`,
+      ),
+    );
+    writer.flush();
+  } catch {
+    process.kill(9);
+    return undefined;
+  }
+  return {
+    callTool: async (name, args, timeoutMs) =>
+      fromSdkResult(
+        await request('tools/call', { arguments: args, name }, timeoutMs ?? defaultCallTimeoutMs),
+      ),
+    close: async () => {
+      process.kill(9);
+      await pump;
+    },
+  };
+};
+
 const listProjectsCall: RepoSearchBackendCall = { args: {}, tool: 'list_projects' };
 
 /** Creates one MCP client, mapping any construction failure to undefined. */
@@ -413,6 +455,64 @@ const defaultMcpClientFactory = (
   () => createSdkMcpClient(binary, serverArgs),
   () => createBuiltinMcpClient(binary, serverArgs),
 ];
+
+/** The receipt for a run where no backend route answered. */
+const failedTransportProbe = (
+  binary: string,
+  probeError: string | null,
+): RepoSearchTransportProbe => ({
+  attempt: {
+    command: commandText(repoSearchCliCommand(listProjectsCall, binary)),
+    detail: `No backend transport answered: the MCP stdio route and the CLI route both failed (${
+      probeError ?? 'no response'
+    }).`,
+    status: 'error',
+    strategy: 'transport-probe',
+  },
+  transport: null,
+});
+
+/** The receipt for an available CLI transport. */
+const foundCliTransportProbe = (
+  binary: string,
+  transport: RepoSearchTransport,
+): RepoSearchTransportProbe => ({
+  attempt: {
+    command: commandText(repoSearchCliCommand(listProjectsCall, binary)),
+    detail: 'CLI transport answered list_projects after the MCP route was unavailable.',
+    status: 'found',
+    strategy: 'transport-probe',
+  },
+  transport,
+});
+
+/** The receipt for an available MCP stdio transport, forced or primary. */
+const foundMcpTransportProbe = (
+  binary: string,
+  forced: boolean,
+  transport: RepoSearchTransport,
+): RepoSearchTransportProbe => ({
+  attempt: {
+    command: `${binary} (stdio MCP)`,
+    detail: forced
+      ? 'MCP stdio transport forced and available (list_projects answered).'
+      : 'MCP stdio transport is primary and available (list_projects answered).',
+    status: 'found',
+    strategy: 'transport-probe',
+  },
+  transport,
+});
+
+/** The receipt for a forced MCP route that never answered. */
+const missingMcpTransportProbe = (binary: string): RepoSearchTransportProbe => ({
+  attempt: {
+    command: `${binary} (stdio MCP)`,
+    detail: 'MCP transport forced but unavailable.',
+    status: 'error',
+    strategy: 'transport-probe',
+  },
+  transport: null,
+});
 
 /**
  * Runs the MCP client chain (SDK first, built-in stdio second) and returns the first
@@ -452,80 +552,62 @@ const probeMcpClientChain = async (
  * keeps its override semantics: mcp restricts the probe to the MCP chain, cli to the CLI
  * route, and none disables the backend. The probe itself is the availability receipt.
  */
+/** Runs the MCP route, or undefined when the CLI route takes over the probe. */
+const probeMcpRoute = async (
+  binary: string,
+  options: RepoSearchTransportOptions,
+  forced: boolean,
+): Promise<RepoSearchTransportProbe | undefined> => {
+  const mcp = await probeMcpClientChain(
+    binary,
+    options.serverArgs ?? [],
+    options.mcpClientFactory ?? defaultMcpClientFactory,
+  );
+  if (mcp) {
+    return foundMcpTransportProbe(binary, forced, mcp);
+  }
+  return forced ? missingMcpTransportProbe(binary) : undefined;
+};
+
+/** The receipt for a backend disabled by REPO_SEARCH_TRANSPORT_FORCE=none. */
+const skippedTransportProbe = (binary: string): RepoSearchTransportProbe => ({
+  attempt: {
+    command: `${binary} (stdio MCP / cli)`,
+    detail: 'Skipped: transport disabled (REPO_SEARCH_TRANSPORT_FORCE=none).',
+    status: 'skipped',
+    strategy: 'transport-probe',
+  },
+  transport: null,
+});
+
+/**
+ * Probes the backend transports once per run: the MCP stdio transport is the primary route
+ * (SDK client first, built-in stdio client second), the CLI transport is the second route,
+ * and the staged literal fallback answers when no transport does. REPO_SEARCH_TRANSPORT_FORCE
+ * keeps its override semantics: mcp restricts the probe to the MCP chain, cli to the CLI
+ * route, and none disables the backend. The probe itself is the availability receipt.
+ */
 export const probeRepoSearchTransport = async (
   options: RepoSearchTransportOptions = {},
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the probe keeps the forced-transport, client-chain, and CLI fallback order explicit.
 ): Promise<RepoSearchTransportProbe> => {
   const binary = repoSearchBackendBinary(options.binary);
   const executor = options.executor ?? bunExecutor;
   const force = options.force ?? Bun.env.REPO_SEARCH_TRANSPORT_FORCE;
   if (force === 'none') {
-    return {
-      attempt: {
-        command: `${binary} (stdio MCP / cli)`,
-        detail: 'Skipped: transport disabled (REPO_SEARCH_TRANSPORT_FORCE=none).',
-        status: 'skipped',
-        strategy: 'transport-probe',
-      },
-      transport: null,
-    };
+    return skippedTransportProbe(binary);
   }
   if (force !== 'cli') {
-    const mcp = await probeMcpClientChain(
-      binary,
-      options.serverArgs ?? [],
-      options.mcpClientFactory ?? defaultMcpClientFactory,
-    );
-    if (mcp) {
-      return {
-        attempt: {
-          command: `${binary} (stdio MCP)`,
-          detail:
-            force === 'mcp'
-              ? 'MCP stdio transport forced and available (list_projects answered).'
-              : 'MCP stdio transport is primary and available (list_projects answered).',
-          status: 'found',
-          strategy: 'transport-probe',
-        },
-        transport: mcp,
-      };
-    }
-    if (force === 'mcp') {
-      return {
-        attempt: {
-          command: `${binary} (stdio MCP)`,
-          detail: 'MCP transport forced but unavailable.',
-          status: 'error',
-          strategy: 'transport-probe',
-        },
-        transport: null,
-      };
+    const mcpRoute = await probeMcpRoute(binary, options, force === 'mcp');
+    if (mcpRoute) {
+      return mcpRoute;
     }
   }
   const cli = cliTransport(executor, binary);
   const probe = await cli.call(listProjectsCall);
   if (!probe.isError) {
-    return {
-      attempt: {
-        command: commandText(repoSearchCliCommand(listProjectsCall, binary)),
-        detail: 'CLI transport answered list_projects after the MCP route was unavailable.',
-        status: 'found',
-        strategy: 'transport-probe',
-      },
-      transport: cli,
-    };
+    return foundCliTransportProbe(binary, cli);
   }
-  return {
-    attempt: {
-      command: commandText(repoSearchCliCommand(listProjectsCall, binary)),
-      detail: `No backend transport answered: the MCP stdio route and the CLI route both failed (${
-        probe.error ?? 'no response'
-      }).`,
-      status: 'error',
-      strategy: 'transport-probe',
-    },
-    transport: null,
-  };
+  return failedTransportProbe(binary, probe.error);
 };
 
 const backendStorePatterns = [

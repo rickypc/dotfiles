@@ -45,13 +45,13 @@ item, an override changes the specification.
 ## 2. Usage
 
 ```text
-bun <agents-root>/scripts/triage-server.ts serve <session-id> [manifest.json]                            # serve the review surface for one session
-bun <agents-root>/scripts/triage-server.ts serve <session-id> [manifest.json] --state <path> --port <n>  # with an explicit state file and port
-bun <agents-root>/scripts/triage-server.ts stop <session-id>                                             # stop it when the human says done
-bun <agents-root>/scripts/triage-server.ts pair <artifact> <payload-file>                                # write the payload beside the artifact
-bun <agents-root>/scripts/triage-server.ts payload <artifact>                                            # read the payload back out of the artifact
-bun <agents-root>/scripts/triage-server.ts stale <generator> <dir>                                       # list artifacts older than their generator
-bun <agents-root>/scripts/triage-server.ts verify-reference <copy> <src>                                 # hash-compare a local copy against its source
+bun <agents-root>/scripts/triage/index.ts serve <session-id> [manifest.json]                            # serve the review surface for one session
+bun <agents-root>/scripts/triage/index.ts serve <session-id> [manifest.json] --state <path> --port <n>  # with an explicit state file and port
+bun <agents-root>/scripts/triage/index.ts stop <session-id>                                             # stop it when the human says done
+bun <agents-root>/scripts/triage/index.ts pair <artifact> <payload-file>                                # write the payload beside the artifact
+bun <agents-root>/scripts/triage/index.ts payload <artifact>                                            # read the payload back out of the artifact
+bun <agents-root>/scripts/triage/index.ts stale <generator> <dir>                                       # list artifacts older than their generator
+bun <agents-root>/scripts/triage/index.ts verify-reference <copy> <src>                                 # hash-compare a local copy against its source
 ```
 
 The item manifest is JSON: `groups` (an experiment group, then the group under review), and per item

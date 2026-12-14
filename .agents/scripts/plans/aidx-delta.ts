@@ -2,7 +2,7 @@ import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { errorMessage } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import { type FileSystem, nodeFileSystem, readText, writeText } from '../../utils/filesystem.js';
-import { isRecord } from '../../utils/quality-engine/shared.js';
+import { isRecord } from '../evals/engine/shared.js';
 
 export interface CapUse {
   readonly id: string;

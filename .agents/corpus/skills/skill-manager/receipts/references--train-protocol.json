@@ -1,0 +1,72 @@
+{
+  "answerer": {
+    "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
+    "maxNewTokens": 16,
+    "modelRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
+    "readerVersion": "reader-v11"
+  },
+  "baseline": {
+    "trainPassed": [
+      "train-20",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07",
+      "train-08",
+      "train-09",
+      "train-10",
+      "train-11",
+      "train-12",
+      "train-13",
+      "train-14",
+      "train-15",
+      "train-16",
+      "train-17",
+      "train-18",
+      "train-19"
+    ],
+    "validationPassed": 0
+  },
+  "measurement": {
+    "trainFailed": [],
+    "trainPassed": [
+      "train-20",
+      "train-02",
+      "train-03",
+      "train-04",
+      "train-05",
+      "train-06",
+      "train-07",
+      "train-08",
+      "train-09",
+      "train-10",
+      "train-11",
+      "train-12",
+      "train-13",
+      "train-14",
+      "train-15",
+      "train-16",
+      "train-17",
+      "train-18",
+      "train-19"
+    ],
+    "validationPassed": 0,
+    "validationTotal": 0
+  },
+  "policy": {
+    "decision": "perfect",
+    "reason": ""
+  },
+  "probeSet": {
+    "path": "corpus/skills/skill-manager/comprehension/references-train-protocol.json",
+    "sha256": "3873d17293961968219c2fc8f107c960282d7ab50898be663702a27512346548"
+  },
+  "schema": 2,
+  "selfSha256": "a3190922b3e058d9a7507eeefac372a355b3947a1f9b835a712c9d037dea5939",
+  "subject": {
+    "path": "skills/skill-manager/references/train-protocol.md",
+    "sha256": "45e9326bc436e3a57453bfc167bf7664129bd429b9de2473f3764a4181219cde"
+  }
+}

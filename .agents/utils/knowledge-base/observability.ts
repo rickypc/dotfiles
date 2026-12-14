@@ -2,14 +2,14 @@ import { Database } from 'bun:sqlite';
 import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import type { CheckResult } from '../contracts.js';
 import {
   evaluateMatrix,
   type MatrixCase,
   type MatrixEvidence,
   matrixFingerprintFor,
-} from '../quality-engine/matrix.js';
-import { sha256Hex } from '../quality-engine/seal.js';
+} from '../../scripts/evals/engine/matrix.js';
+import { sha256Hex } from '../../scripts/evals/engine/seal.js';
+import type { CheckResult } from '../contracts.js';
 
 export interface AccessEventInput {
   readonly ablationDelta?: 'uplift' | 'harm' | 'no-difference';

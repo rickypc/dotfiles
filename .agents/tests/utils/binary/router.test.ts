@@ -51,6 +51,65 @@ const headReaderFor =
 
 const ok = (stdout = 'sample output'): CommandResult => ({ code: 0, stderr: '', stdout });
 
+const containerCommandAnswers: Readonly<Record<string, (spec: CommandSpec) => CommandResult>> = {
+  '/Users/dev/.dotnet/tools/ilspycmd': () => ok('Decompiling Assembly'),
+  '/usr/local/bin/dotnet': (spec) =>
+    spec.args[0] === '--version' ? ok('10.0.401') : ok('route evidence'),
+  binwalk: () => ok('DECIMAL       HEX'),
+  cp: () => ok(''),
+  npx: () => ok('extracting archive'),
+  rg: () => fail(1),
+  sh: () => ok('/Users/dev/.dotnet/tools/ilspycmd'),
+  sqlite3: (spec) => (spec.args[1] === '.schema' ? ok('CREATE TABLE users') : ok('users logs')),
+};
+
+const kegBrewAnswer = (spec: CommandSpec, prefixCalls: number): CommandResult =>
+  spec.args[0] === '--prefix'
+    ? prefixCalls === 1
+      ? fail(1)
+      : ok('/opt/homebrew/opt/llvm')
+    : ok('Installed llvm');
+
+const kegToolAnswers: Readonly<
+  Record<string, (spec: CommandSpec, prefixCalls: number) => CommandResult>
+> = {
+  brew: kegBrewAnswer,
+  go: () => fail(1),
+  sh: () => ok('/opt/homebrew/bin/checksec'),
+  strings: () => ok('libsystem strings'),
+};
+
+// biome-ignore lint/security/noSecrets: deterministic test or regex fixture content, not a credential
+const plutilAnswer = (): CommandResult => ok('{"CFBundleIdentifier" => "com.example"}');
+
+const probeAnswer = (probe: string): CommandResult =>
+  probe.includes('prettier')
+    ? ok('/opt/homebrew/bin/prettier')
+    : ok('/opt/homebrew/bin/wasm-objdump');
+
+const shProbeAnswer = (spec: CommandSpec, probes: Map<string, number>): CommandResult => {
+  const probe = spec.args[1] ?? '';
+  const count = (probes.get(probe) ?? 0) + 1;
+  probes.set(probe, count);
+  return probe.includes('tshark')
+    ? count === 1
+      ? fail(1)
+      : ok('/opt/homebrew/bin/tshark')
+    : probeAnswer(probe);
+};
+
+const smallFamilyAnswers: Readonly<
+  Record<string, (spec: CommandSpec, probes: Map<string, number>) => CommandResult>
+> = {
+  '/opt/homebrew/bin/prettier': () => ok('const value = 1;'),
+  '/opt/homebrew/bin/tshark': () => ok('TCP Conversations'),
+  '/opt/homebrew/bin/wasm-objdump': () => ok('Type section'),
+  brew: (spec) => (spec.args[0] === '--prefix' ? fail(1) : ok('Installed wireshark')),
+  plutil: plutilAnswer,
+  sh: shProbeAnswer,
+  strings: () => ok('readable strings inside the binary'),
+};
+
 test('treats a head with a NUL byte or invalid UTF-8 as binary content', () => {
   expect(isBinaryContent(bytes([0x61, 0x00, 0x62]))).toBeTrue();
   expect(isBinaryContent('plain ascii text')).toBeFalse();
@@ -205,26 +264,13 @@ test('runs the mach-o inventory with native tools and stops when the query is an
 test('installs missing keg-only llvm tools once and resolves them by prefix', async () => {
   const specLog: CommandSpec[] = [];
   let prefixCalls = 0;
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the scripted executor keeps every routed command response explicit.
   const executor = mock(async (spec: CommandSpec): Promise<CommandResult> => {
     specLog.push(spec);
     if (spec.command === 'brew' && spec.args[0] === '--prefix') {
       prefixCalls += 1;
-      return prefixCalls === 1 ? fail(1) : ok('/opt/homebrew/opt/llvm');
     }
-    if (spec.command === 'brew') {
-      return ok('Installed llvm');
-    }
-    if (spec.command === 'sh') {
-      return ok('/opt/homebrew/bin/checksec');
-    }
-    if (spec.command === 'go') {
-      return fail(1);
-    }
-    if (spec.command === 'strings') {
-      return ok('libsystem strings');
-    }
-    return ok('resolved tool output');
+    const answer = kegToolAnswers[spec.command];
+    return answer ? answer(spec, prefixCalls) : ok('resolved tool output');
   });
   const route = await runBinaryRoute(executor, {
     deep: false,
@@ -333,33 +379,9 @@ test('extracts zip containers and searches the extraction tree', async () => {
 });
 
 test('routes container families through extraction and the staged fallback', async () => {
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the scripted executor keeps every routed command response explicit.
   const executor = mock(async (spec: CommandSpec): Promise<CommandResult> => {
-    if (spec.command === 'npx') {
-      return ok('extracting archive');
-    }
-    if (spec.command === 'sh') {
-      return ok('/Users/dev/.dotnet/tools/ilspycmd');
-    }
-    if (spec.command === '/usr/local/bin/dotnet' && spec.args[0] === '--version') {
-      return ok('10.0.401');
-    }
-    if (spec.command === '/Users/dev/.dotnet/tools/ilspycmd') {
-      return ok('Decompiling Assembly');
-    }
-    if (spec.command === 'cp') {
-      return ok('');
-    }
-    if (spec.command === 'binwalk') {
-      return ok('DECIMAL       HEX');
-    }
-    if (spec.command === 'sqlite3') {
-      return spec.args[1] === '.schema' ? ok('CREATE TABLE users') : ok('users logs');
-    }
-    if (spec.command === 'rg') {
-      return spec.args.includes('--files') ? fail(1) : fail(1);
-    }
-    return ok('route evidence');
+    const answer = containerCommandAnswers[spec.command];
+    return answer ? answer(spec) : ok('route evidence');
   });
   const asar = await runBinaryRoute(executor, {
     deep: false,
@@ -479,39 +501,9 @@ test('a silently successful extraction still runs the staged extraction search',
 
 test('routes the small families through their owned rows', async () => {
   const probes = new Map<string, number>();
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the scripted executor keeps every routed command response explicit.
   const executor = mock(async (spec: CommandSpec): Promise<CommandResult> => {
-    if (spec.command === 'sh') {
-      const probe = spec.args[1] ?? '';
-      const count = (probes.get(probe) ?? 0) + 1;
-      probes.set(probe, count);
-      if (probe.includes('tshark')) {
-        return count === 1 ? fail(1) : ok('/opt/homebrew/bin/tshark');
-      }
-      return probe.includes('prettier')
-        ? ok('/opt/homebrew/bin/prettier')
-        : ok('/opt/homebrew/bin/wasm-objdump');
-    }
-    if (spec.command === 'brew') {
-      return spec.args[0] === '--prefix' ? fail(1) : ok('Installed wireshark');
-    }
-    if (spec.command === '/opt/homebrew/bin/tshark') {
-      return ok('TCP Conversations');
-    }
-    if (spec.command === 'plutil') {
-      // biome-ignore lint/security/noSecrets: deterministic test or regex fixture content, not a credential
-      return ok('{"CFBundleIdentifier" => "com.example"}');
-    }
-    if (spec.command === 'strings') {
-      return ok('readable strings inside the binary');
-    }
-    if (spec.command === '/opt/homebrew/bin/prettier') {
-      return ok('const value = 1;');
-    }
-    if (spec.command === '/opt/homebrew/bin/wasm-objdump') {
-      return ok('Type section');
-    }
-    return ok('row evidence');
+    const answer = smallFamilyAnswers[spec.command];
+    return answer ? answer(spec, probes) : ok('row evidence');
   });
   const pcap = await runBinaryRoute(executor, {
     deep: false,

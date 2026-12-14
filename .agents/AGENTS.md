@@ -213,6 +213,24 @@ injected.
 - Plan before non-trivial changes. Small scope means the change touches fewer than 3 files with
   fewer than 5 changed lines each; anything larger requires a materialized plan approved before the
   first edit - AIDP is the preferred planning route.
+- Apply every authorized file edit through
+  `bun <agents-root>/scripts/patch-file.ts apply <absolute-request-json-under-os-tempdir>`; the
+  request is one `{"file","edits":[{"old","new"}]}` document materialized through the JSON boundary.
+  Exact literal matching is pass one, per-line whitespace normalization is pass two, and fuzzy
+  similarity is pass three behind a fail-closed score; a block that matches more than once without a
+  1-based `occurrence` refuses the whole batch, nothing is written unless every edit resolves, and
+  the written file is read back and compared byte-for-byte. When the output token limit forces
+  section-by-section work, send one request per section; the engine applies edits in order, so later
+  sections always see earlier results.
+- Run the frozen contract matrices through
+  `bun <agents-root>/scripts/evals/index.ts compile <source-document> <cases-jsonl> <output-json>`
+  then `run <config-json>` and `report <results-json>`: the CLI compiles the frozen cases into a
+  promptfoo configuration, runs the promptfoo CLI as a child process, and maps the results back to
+  our case identifiers. The compile step builds the assertion evidence with the engine's own rules -
+  the linked-evidence derivation in `utils/skill-manager/index.ts` and `normalizedText` from
+  `utils/quality-engine/matrix.ts` - so a green promptfoo run and a green engine run mean the same
+  thing. Behavior cases and the non-text assertion kinds stay with the engine's own lane and are
+  reported as excluded, never silently dropped.
 - Make the minimum change satisfying the verified behavior. Reuse existing code, types, patterns,
   configuration, and test helpers before adding an abstraction. Remove code, tests, configuration,
   documentation, or references made dead by the change.

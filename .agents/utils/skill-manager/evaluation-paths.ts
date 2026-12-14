@@ -1,9 +1,9 @@
 import { homedir } from 'node:os';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
-
+import { corpusPathFor, corpusRelativeForRecorded } from '../../scripts/evals/corpus.js';
+import { sha256Hex } from '../../scripts/evals/engine/seal.js';
+import { isRecord, readOptional } from '../../scripts/evals/engine/shared.js';
 import type { FileSystem } from '../filesystem.js';
-import { sha256Hex } from '../quality-engine/seal.js';
-import { isRecord, readOptional } from '../quality-engine/shared.js';
 
 interface CentralArtifacts extends Record<string, unknown> {
   readonly comprehension: readonly unknown[];
@@ -163,7 +163,7 @@ const comprehensionSetFor = (
       `Skill comprehension path is missing, duplicate, or outside its owner scope: ${manifestPath}`,
     );
   }
-  const setFile = resolve(root, setPath);
+  const setFile = join(root, corpusRelativeForRecorded(setPath));
   if (!isWithin(setFile, scopeRoot)) {
     throw new Error(`Skill comprehension set escapes its owner scope: ${setPath}`);
   }
@@ -173,7 +173,7 @@ const comprehensionSetFor = (
     queryCount,
     queryIds,
     setPath: setFile,
-    sourcePath: resolve(root, sourcePath),
+    sourcePath: resolve(root, corpusRelativeForRecorded(sourcePath)),
     subject: `${name}--${basename(setPath, '.json')}`,
   };
 };
@@ -317,7 +317,13 @@ const sourceMapFor = async (
   const sourceByPath = new Map<string, string>();
   for (const item of sources) {
     const { sourcePath, sha256 } = sourceEntryFor(item, sourceByPath, manifestPath);
-    const absolute = resolve(agentsRoot, sourcePath);
+    // A manifest records its sources room-relative under the recorded namespace, so a
+    // recorded `evals/...` source resolves inside the corpus room.
+    const recordedRelative = corpusRelativeForRecorded(sourcePath);
+    const absolute =
+      recordedRelative === sourcePath
+        ? resolve(agentsRoot, sourcePath)
+        : join(agentsRoot, recordedRelative);
     if (!isWithin(absolute, scopeRoot) && !isWithin(absolute, resolve(skillPath))) {
       throw new Error(`Skill source path escapes its owner scope: ${sourcePath}`);
     }
@@ -389,7 +395,7 @@ const centralPathsFor = async (
   agentsRoot: string,
   name: string,
 ): Promise<SkillEvaluationPaths> => {
-  const scopeRoot = join(agentsRoot, 'evals', 'skills', name);
+  const scopeRoot = corpusPathFor(agentsRoot, 'skills', name);
   const manifestPath = join(scopeRoot, 'manifest.json');
   const manifest = await centralManifestFor(fileSystem, manifestPath, name);
   const sourceByPath = await sourceMapFor(
@@ -413,9 +419,9 @@ const centralPathsFor = async (
     central: true,
     comprehensionSets,
     fingerprints: manifest.fingerprints,
-    matrixPaths: [resolve(agentsRoot, `evals/skills/${name}/cases.jsonl`)],
-    rubricPath: resolve(agentsRoot, 'evals/rubric.md'),
-    triggerQueriesPath: resolve(agentsRoot, `evals/skills/${name}/trigger-queries.json`),
+    matrixPaths: [corpusPathFor(agentsRoot, 'skills', name, 'cases.jsonl')],
+    rubricPath: corpusPathFor(agentsRoot, 'rubric.md'),
+    triggerQueriesPath: corpusPathFor(agentsRoot, 'skills', name, 'trigger-queries.json'),
   };
 };
 

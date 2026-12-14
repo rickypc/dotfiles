@@ -3,14 +3,14 @@ import { afterAll, afterEach, beforeEach, expect, mock, setSystemTime, test } fr
 import * as realCrypto from 'node:crypto';
 import * as realFsPromises from 'node:fs/promises';
 import * as realPath from 'node:path';
+import type { MatrixCase, MatrixEvidence } from '../../../scripts/evals/engine/matrix.js';
+import * as realMatrix from '../../../scripts/evals/engine/matrix.js';
 import type { CheckResult } from '../../../utils/contracts.js';
 import type {
   KnowledgeResourceType,
   SearchAccessHit,
   UsefulnessVerdict,
 } from '../../../utils/knowledge-base/observability.js';
-import type { MatrixCase, MatrixEvidence } from '../../../utils/quality-engine/matrix.js';
-import * as realMatrix from '../../../utils/quality-engine/matrix.js';
 
 const fixedHash = 'a'.repeat(64);
 const fixedTimestamp = '2026-12-03T12:00:00.000Z';
@@ -172,7 +172,7 @@ mock.module('node:crypto', () => ({ createHash, randomUUID }));
 mock.module('node:fs/promises', () => ({ mkdir }));
 mock.module('node:path', () => ({ dirname }));
 mock.module('bun:sqlite', () => ({ Database: databaseConstructor }));
-mock.module('/Users/rhuang/.agents/utils/quality-engine/matrix.ts', () => ({
+mock.module('/Users/rhuang/.agents/scripts/evals/engine/matrix.ts', () => ({
   evaluateMatrix,
   matrixFingerprintFor,
 }));
@@ -183,7 +183,7 @@ mock.module('node:crypto', () => realCrypto);
 mock.module('node:fs/promises', () => realFsPromises);
 mock.module('node:path', () => realPath);
 mock.module('bun:sqlite', () => realSqlite);
-mock.module('/Users/rhuang/.agents/utils/quality-engine/matrix.ts', () => realMatrix);
+mock.module('/Users/rhuang/.agents/scripts/evals/engine/matrix.ts', () => realMatrix);
 
 beforeEach(() => {
   setSystemTime(fixedEpoch);
@@ -216,7 +216,7 @@ afterAll(() => {
   mock.module('node:fs/promises', () => realFsPromises);
   mock.module('node:path', () => realPath);
   mock.module('bun:sqlite', () => realSqlite);
-  mock.module('/Users/rhuang/.agents/utils/quality-engine/matrix.ts', () => realMatrix);
+  mock.module('/Users/rhuang/.agents/scripts/evals/engine/matrix.ts', () => realMatrix);
 });
 
 test('ledger path requires an absolute clean root and initializes the append-only schema', async () => {

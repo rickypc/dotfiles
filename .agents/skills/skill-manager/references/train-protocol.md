@@ -143,22 +143,22 @@ multiple-choice probes; the child answers each question with one option letter i
 
 Read [objective-reader.md](objective-reader.md) when running or debugging the objective reader.
 
-- `bun <agents-root>/scripts/loom/index.ts record` measures each changed instruction document and
+- `bun <agents-root>/scripts/evals/index.ts record` measures each changed instruction document and
   writes receipts only for a never-worse result: root instruction receipts at
   `evals/receipts/<document>.json`, global skill-document receipts at
   `evals/skills/<skill>/receipts/<source-key>.json`, and aggregate description routing at
-  `evals/skills/_catalog/receipts/activation.json`. `... scripts/loom/index.ts verify` runs in the
+  `evals/skills/_catalog/receipts/activation.json`. `... scripts/evals/index.ts verify` runs in the
   final gate with no GPU: it fails when a document or its comprehension set changed after its
   receipt, a receipt was edited, or a recorded result is worse than its baseline.
-  `bun <agents-root>/scripts/loom/index.ts measure <document-path>` writes the static measurement
+  `bun <agents-root>/scripts/evals/index.ts measure <document-path>` writes the static measurement
   and the ledger row, `gate <document-path>` records the never-worse receipt, and `verify` walks
   every document measured. Its `pin templates` verb runs in the final gate and fails when a channel
   template drifted from its manifest. Only `measure` and `pin` are landed today; `gate` and `verify`
-  still run through `bun scripts/loom/index.ts` until the reader runtime is absorbed.
+  still run through `bun scripts/evals/index.ts` until the reader runtime is absorbed.
 - A receipt records the document hash, the set hash, and the reader (model revision, runtime hash,
   prompt version). When the reader changes, every receipt needs `record --rebaseline <reason>`.
 - A project-local skill is gated with `--agents-root <project>/.agents`, as in
-  `scripts/loom/index.ts record --agents-root <project>/.agents skills/<name>/SKILL.md`. Its sets
+  `scripts/evals/index.ts record --agents-root <project>/.agents skills/<name>/SKILL.md`. Its sets
   and receipts live under that root. Use the same flag with `verify`. Skill descriptions are not
   gated for a project root.
 - `record descriptions` has the reader route every query from each
@@ -171,7 +171,7 @@ Read [objective-reader.md](objective-reader.md) when running or debugging the ob
   the retry loop without a user handoff. When the sandbox has no adapter and no approved host route
   is available, finish the edit and local checks, then give the user the exact command and working
   directory and wait for its output.
-- Retry loop for an `scripts/loom/index.ts record` rejection or a document with failing
+- Retry loop for an `scripts/evals/index.ts record` rejection or a document with failing
   objective-reader probes, distinct from the three-attempt `train measure` loop in §5, run by the
   agent or handed to the user as the exact command, depending on GPU access:
   1. Read the DIAGNOSIS block: each failing probe, its source rule, and the objective reader's own

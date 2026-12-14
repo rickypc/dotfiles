@@ -84,7 +84,7 @@ describe('isIgnoredPath', () => {
   test('keeps every path outside the ignored namespace', () => {
     expect(isIgnoredPath('templates/other-loom/compress.md')).toBe(false);
     expect(isIgnoredPath('/agents/skills/skill-manager/SKILL.md')).toBe(false);
-    expect(isIgnoredPath('/agents/evals/loom/ledger.jsonl')).toBe(false);
+    expect(isIgnoredPath('/agents/corpus/loom/ledger.jsonl')).toBe(false);
   });
 
   test('accepts a custom prefix list', () => {

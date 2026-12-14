@@ -1,0 +1,704 @@
+{
+  "archivedMatrixSources": [
+    {
+      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/cases.jsonl",
+      "canonicalPath": "evals/skills/skill-manager/cases.jsonl",
+      "caseIds": [
+        "skill-manager-controller",
+        "skill-manager-resume",
+        "skill-manager-frozen-matrix",
+        "skill-manager-md-compress",
+        "skill-manager-usage-governance",
+        "skill-manager-domain-command-options",
+        "skill-manager-prose-link-scope",
+        "skill-manager-runtime-adapter",
+        "skill-manager-md-transaction-serial",
+        "skill-manager-md-failure-recovery",
+        "skill-manager-no-provider",
+        "skill-manager-adapter-boundary",
+        "skill-manager-matrix-identity",
+        "skill-manager-red-green-refactor",
+        "skill-manager-pressure-evidence",
+        "skill-manager-skill-contract-template",
+        "skill-manager-cohesive-rewrite",
+        "skill-manager-skill-contract-no-robotic-persona",
+        "skill-manager-cohesion-boundary",
+        "skill-manager-agent-skills-guidance",
+        "skill-manager-description-evals",
+        "skill-manager-output-evals",
+        "skill-manager-script-interface",
+        "skill-manager-frontmatter-extension",
+        "skill-manager-trigger-query-set",
+        "skill-manager-usage-and-flow",
+        "skill-manager-md-compress-no-edit-guard",
+        "skill-manager-review-scope-no-edit-guard",
+        "skill-manager-md-compress-edit-is-action",
+        "skill-manager-train-never-worse",
+        "skill-manager-train-blind",
+        "skill-manager-ratchet",
+        "skill-manager-train-usage",
+        "skill-manager-no-provider-training",
+        "skill-manager-train-closeout",
+        "skill-manager-train-edit-cap",
+        "skill-manager-train-rejected-buffer",
+        "skill-manager-train-contract-track",
+        "skill-manager-train-do-not-retry",
+        "skill-manager-contract-challenge-counts",
+        "skill-manager-weak-reader-route",
+        "skill-manager-weak-reader-exit-reasons",
+        "skill-manager-weak-reader-sandbox-remedy",
+        "skill-manager-reflow-edited-markdown",
+        "skill-manager-weak-reader-suggest-route",
+        "skill-manager-gate-routes",
+        "skill-manager-gate-receipt-rule",
+        "skill-manager-gate-retry-loop",
+        "skill-manager-gate-descriptions"
+      ],
+      "sha256": "5547e8b09262982370816746d59cde76ea29f0df4dfafd7a54339126b38566e1"
+    }
+  ],
+  "artifacts": {
+    "activationQueries": "evals/skills/skill-manager/trigger-queries.json",
+    "atoms": [
+      "evals/skills/skill-manager/atoms/SKILL.md",
+      "evals/skills/skill-manager/atoms/references-skill-routing-catalog.md",
+      "evals/skills/skill-manager/atoms/evals-rubric.md",
+      "evals/skills/skill-manager/atoms/references-agent-skills-guidance.md",
+      "evals/skills/skill-manager/atoms/references-atom-maps.md",
+      "evals/skills/skill-manager/atoms/references-authoring-rules.md",
+      "evals/skills/skill-manager/atoms/references-command-details.md",
+      "evals/skills/skill-manager/atoms/references-evaluation-contract.md",
+      "evals/skills/skill-manager/atoms/references-index.md",
+      "evals/skills/skill-manager/atoms/references-instruction-gates.md",
+      "evals/skills/skill-manager/atoms/references-librarian.md",
+      "evals/skills/skill-manager/atoms/references-objective-reader.md",
+      "evals/skills/skill-manager/atoms/references-runtime-discipline.md",
+      "evals/skills/skill-manager/atoms/references-script-contracts.md",
+      "evals/skills/skill-manager/atoms/references-skill-lifecycle.md",
+      "evals/skills/skill-manager/atoms/references-skill-template.md",
+      "evals/skills/skill-manager/atoms/references-train-protocol.md",
+      "evals/skills/skill-manager/atoms/references-training-rules.md"
+    ],
+    "caseRetirements": "evals/skills/skill-manager/retirements.json",
+    "cases": "evals/skills/skill-manager/cases.jsonl",
+    "comprehension": [
+      {
+        "queryCount": 107,
+        "queryIds": [
+          "train-37",
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04",
+          "validation-05",
+          "validation-06",
+          "train-15",
+          "train-16",
+          "train-17",
+          "train-18",
+          "train-19",
+          "train-20",
+          "train-21",
+          "train-22",
+          "train-23",
+          "train-24",
+          "train-25",
+          "train-26",
+          "validation-07",
+          "validation-08",
+          "validation-09",
+          "validation-10",
+          "validation-11",
+          "validation-12",
+          "train-27",
+          "train-28",
+          "train-29",
+          "train-30",
+          "train-31",
+          "validation-13",
+          "validation-14",
+          "validation-15",
+          "train-32",
+          "train-33",
+          "train-34",
+          "train-35",
+          "train-36",
+          "train-38",
+          "train-39",
+          "train-40",
+          "train-41",
+          "train-42",
+          "validation-16",
+          "validation-17",
+          "validation-18",
+          "validation-19",
+          "validation-20",
+          "validation-21",
+          "validation-22",
+          "validation-23",
+          "validation-24",
+          "validation-25",
+          "validation-26",
+          "validation-27",
+          "validation-28",
+          "validation-29",
+          "validation-30",
+          "validation-31",
+          "validation-32",
+          "validation-33",
+          "train-43",
+          "validation-34",
+          "validation-35",
+          "validation-36",
+          "validation-37",
+          "validation-38",
+          "train-44",
+          "train-45",
+          "train-46",
+          "train-47",
+          "validation-39",
+          "validation-40",
+          "validation-41",
+          "validation-42",
+          "validation-43",
+          "train-48",
+          "train-49",
+          "train-50",
+          "pool-skill-manager-01",
+          "pool-skill-manager-02",
+          "pool-skill-manager-03",
+          "pool-skill-manager-04",
+          "pool-skill-manager-05",
+          "pool-skill-manager-06",
+          "train-51",
+          "train-52",
+          "train-53",
+          "train-54",
+          "train-55",
+          "train-56",
+          "train-57",
+          "train-58"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
+        "sourcePath": "skills/skill-manager/SKILL.md"
+      },
+      {
+        "queryCount": 6,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "validation-01",
+          "validation-02",
+          "validation-03"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
+        "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
+      },
+      {
+        "queryCount": 5,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+      },
+      {
+        "queryCount": 15,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14",
+          "train-15"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-training-rules.json",
+        "sourcePath": "skills/skill-manager/references/training-rules.md"
+      },
+      {
+        "queryCount": 2,
+        "queryIds": ["train-01", "train-02"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json",
+        "sourcePath": "skills/skill-manager/references/script-contracts.md"
+      },
+      {
+        "queryCount": 3,
+        "queryIds": ["train-01", "train-02", "train-03"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
+        "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+      },
+      {
+        "queryCount": 4,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
+        "sourcePath": "skills/skill-manager/references/objective-reader.md"
+      },
+      {
+        "queryCount": 5,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
+        "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+      },
+      {
+        "queryCount": 6,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05", "train-06"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
+        "sourcePath": "skills/skill-manager/references/command-details.md"
+      },
+      {
+        "queryCount": 7,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
+        "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+      },
+      {
+        "queryCount": 3,
+        "queryIds": ["train-01", "train-02", "train-03"],
+        "setPath": "evals/skills/skill-manager/comprehension/references-atom-maps.json",
+        "sourcePath": "skills/skill-manager/references/atom-maps.md"
+      },
+      {
+        "queryCount": 18,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "validation-04",
+          "validation-05",
+          "train-10",
+          "train-11",
+          "validation-06",
+          "validation-07"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/skill-manager/rubric.md"
+      },
+      {
+        "queryCount": 15,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "validation-04",
+          "validation-05",
+          "train-10"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
+        "sourcePath": "skills/skill-manager/references/agent-skills-guidance.md"
+      },
+      {
+        "queryCount": 10,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "validation-01",
+          "validation-02",
+          "train-04",
+          "train-05",
+          "train-06",
+          "validation-03",
+          "validation-04"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-index.json",
+        "sourcePath": "skills/skill-manager/references/index.md"
+      },
+      {
+        "queryCount": 29,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04",
+          "validation-05",
+          "validation-06",
+          "train-09",
+          "holdout-references-librarian-01",
+          "holdout-references-librarian-02",
+          "pool-01",
+          "pool-02",
+          "pool-03",
+          "pool-04",
+          "pool-05",
+          "pool-06",
+          "pool-07",
+          "pool-08",
+          "train-10",
+          "train-11",
+          "train-12",
+          "pool-references-librarian-09"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-librarian.json",
+        "sourcePath": "skills/skill-manager/references/librarian.md"
+      },
+      {
+        "queryCount": 17,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "validation-05",
+          "validation-06"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json",
+        "sourcePath": "skills/skill-manager/references/skill-lifecycle.md"
+      },
+      {
+        "queryCount": 17,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "validation-05",
+          "validation-06"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-template.json",
+        "sourcePath": "skills/skill-manager/references/skill-template.md"
+      },
+      {
+        "queryCount": 67,
+        "queryIds": [
+          "train-20",
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04",
+          "validation-05",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "validation-06",
+          "validation-07",
+          "train-14",
+          "train-15",
+          "train-16",
+          "train-17",
+          "train-18",
+          "train-19",
+          "validation-08",
+          "validation-09",
+          "validation-10",
+          "validation-11",
+          "validation-12",
+          "validation-13",
+          "validation-14",
+          "validation-15",
+          "validation-16",
+          "validation-17",
+          "validation-18",
+          "validation-19",
+          "validation-20",
+          "validation-21",
+          "train-21",
+          "train-22",
+          "train-23",
+          "train-24",
+          "train-25",
+          "train-26",
+          "holdout-references-train-protocol-01",
+          "holdout-references-train-protocol-02",
+          "rotation-train-protocol-01",
+          "rotation-train-protocol-02",
+          "rotation-train-protocol-03",
+          "rotation-train-protocol-04",
+          "rotation-train-protocol-05",
+          "rotation-train-protocol-06",
+          "pool-train-protocol-01",
+          "pool-train-protocol-02",
+          "pool-train-protocol-03",
+          "pool-train-protocol-04",
+          "pool-train-protocol-05",
+          "pool-train-protocol-06",
+          "pool-train-protocol-07",
+          "pool-train-protocol-08",
+          "pool-train-protocol-09",
+          "pool-train-protocol-10",
+          "pool-train-protocol-11",
+          "pool-train-protocol-12"
+        ],
+        "setPath": "evals/skills/skill-manager/comprehension/references-train-protocol.json",
+        "sourcePath": "skills/skill-manager/references/train-protocol.md"
+      }
+    ],
+    "ledger": "evals/skills/skill-manager/ledger.jsonl",
+    "receipts": [
+      {
+        "path": "evals/skills/skill-manager/receipts/SKILL.json",
+        "setPath": "evals/skills/skill-manager/comprehension/SKILL.json",
+        "sourcePath": "skills/skill-manager/SKILL.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--skill-routing-catalog.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
+        "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--instruction-gates.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+        "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--training-rules.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-training-rules.json",
+        "sourcePath": "skills/skill-manager/references/training-rules.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--script-contracts.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json",
+        "sourcePath": "skills/skill-manager/references/script-contracts.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--runtime-discipline.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
+        "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--objective-reader.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json",
+        "sourcePath": "skills/skill-manager/references/objective-reader.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--evaluation-contract.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
+        "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--command-details.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-command-details.json",
+        "sourcePath": "skills/skill-manager/references/command-details.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--authoring-rules.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
+        "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--atom-maps.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-atom-maps.json",
+        "sourcePath": "skills/skill-manager/references/atom-maps.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/rubric.json",
+        "setPath": "evals/skills/skill-manager/comprehension/evals-rubric.json",
+        "sourcePath": "evals/skills/skill-manager/rubric.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--agent-skills-guidance.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
+        "sourcePath": "skills/skill-manager/references/agent-skills-guidance.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--index.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-index.json",
+        "sourcePath": "skills/skill-manager/references/index.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--librarian.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-librarian.json",
+        "sourcePath": "skills/skill-manager/references/librarian.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--skill-lifecycle.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json",
+        "sourcePath": "skills/skill-manager/references/skill-lifecycle.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--skill-template.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-skill-template.json",
+        "sourcePath": "skills/skill-manager/references/skill-template.md"
+      },
+      {
+        "path": "evals/skills/skill-manager/receipts/references--train-protocol.json",
+        "setPath": "evals/skills/skill-manager/comprehension/references-train-protocol.json",
+        "sourcePath": "skills/skill-manager/references/train-protocol.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
+  },
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
+  },
+  "fingerprints": {
+    "activationQueriesSha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d",
+    "caseRetirementsSha256": "a3436e6895b494401f232b8392aff35727e722c29f1fae2b23e024bc3607ed90",
+    "casesSha256": "8740e339cbc722f785fec527be39887c182a2a93fcb1a72576764d45354f2f5c",
+    "sourceRubricSha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c"
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 278,
+    "contractCases": 55
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:skill-manager",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "schemaVersion": 2,
+  "scope": "evals/skills/skill-manager/",
+  "sharedRubric": "evals/rubric.md",
+  "sourceRubric": "evals/skills/skill-manager/rubric.md",
+  "sources": [
+    {
+      "sha256": "5c9abbd8792d9613b3eea33d0072a5f63ee32cd8d01f3d68babadc0e54a778fc",
+      "sourcePath": "skills/skill-manager/SKILL.md"
+    },
+    {
+      "sha256": "7b9a17a72b3cca8393afbc324b4f8e05c849707ab6dfcd8f8b5f8b81ac70fc4e",
+      "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
+    },
+    {
+      "sha256": "eac64a3d434538ea7d0a09d36c077d0924dde42b85dc71832ba1920649c1fe4c",
+      "sourcePath": "skills/skill-manager/references/instruction-gates.md"
+    },
+    {
+      "sha256": "d1214188a24bf1c02bc35e58981cb9ca32732f5875196191697305cb06d83cb7",
+      "sourcePath": "skills/skill-manager/references/training-rules.md"
+    },
+    {
+      "sha256": "6dba50d97de3507b6b389c7813ebbdc8d0321bf6a86afcd291b20dfb5a184c33",
+      "sourcePath": "skills/skill-manager/references/script-contracts.md"
+    },
+    {
+      "sha256": "3e9dff966ab6737380c357957669db404c9fd1a8161e653ddf35a8de3bed99fa",
+      "sourcePath": "skills/skill-manager/references/runtime-discipline.md"
+    },
+    {
+      "sha256": "879730c0b9d09f1c22b91154e94c2169c7e4b352079747c520b60800d5a94aff",
+      "sourcePath": "skills/skill-manager/references/objective-reader.md"
+    },
+    {
+      "sha256": "8a04442b311be2dd61b095afbf7385be86a3bf2827c928c2c1f22d94ba11bc29",
+      "sourcePath": "skills/skill-manager/references/evaluation-contract.md"
+    },
+    {
+      "sha256": "fa6a552215d9cfee7ef508a9e31cb734375861df1111c2b7b707c686bd4c3407",
+      "sourcePath": "skills/skill-manager/references/command-details.md"
+    },
+    {
+      "sha256": "5388dc07f4d9f7c0f303ac81a2f0871921cd656bf6647e7b01b89b7c2cc0f903",
+      "sourcePath": "skills/skill-manager/references/authoring-rules.md"
+    },
+    {
+      "sha256": "73b33cbabc77c2d2190b709be0472af60e7a1c0bd584c644febb575bec01cb26",
+      "sourcePath": "skills/skill-manager/references/atom-maps.md"
+    },
+    {
+      "sha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c",
+      "sourcePath": "evals/skills/skill-manager/rubric.md"
+    },
+    {
+      "sha256": "56415853c09fc7a29cc51240e9102e3054ca4ba2f1e227a1bcfe46a0484a8fd0",
+      "sourcePath": "skills/skill-manager/references/agent-skills-guidance.md"
+    },
+    {
+      "sha256": "4345a0cb1ad527bc83c1d71bf0d79a12b724cab4b1ed5eba4dc7253e062a9c20",
+      "sourcePath": "skills/skill-manager/references/index.md"
+    },
+    {
+      "sha256": "73e3a90f02d06de0d7aa0fa993374e6a4e3625fb1c037e1c0e1a3a1d487b6de5",
+      "sourcePath": "skills/skill-manager/references/librarian.md"
+    },
+    {
+      "sha256": "c32d8f01be6dfa29346a776fd5a193b28738e21b0be1e84de37902614026cc8a",
+      "sourcePath": "skills/skill-manager/references/skill-lifecycle.md"
+    },
+    {
+      "sha256": "4b947a56af34923de40441c33d803b4af0c90f58a799435fd9dcd0530af94e13",
+      "sourcePath": "skills/skill-manager/references/skill-template.md"
+    },
+    {
+      "sha256": "45e9326bc436e3a57453bfc167bf7664129bd429b9de2473f3764a4181219cde",
+      "sourcePath": "skills/skill-manager/references/train-protocol.md"
+    }
+  ]
+}

@@ -38,7 +38,10 @@ mock.module('../../../utils/process.js', () => ({
   },
 }));
 
-const { REPAIR_CAP, createCommand } = await import('../../../scripts/plans/aidx-step.js');
+const { createCommand, REPAIR_CAP, RUN_STEP_TIMEOUT_MS } = await import(
+  '../../../scripts/plans/aidx-step.js'
+);
+
 const { readState, statePathFor } = await import('../../../utils/plans/state.js');
 
 const fakeFileSystem: realFilesystem.FileSystem = {
@@ -215,6 +218,7 @@ describe('done', () => {
       args: ['status'],
       command: 'git',
       cwd: '/workspace/.agents',
+      timeoutMs: RUN_STEP_TIMEOUT_MS,
     });
     expect(planText()).toContain('- [x] S1 |');
     expect(planText()).toContain('- [ ] S2 |');

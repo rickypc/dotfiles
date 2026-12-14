@@ -3,20 +3,19 @@ import * as realCrypto from 'node:crypto';
 import * as realFsPromises from 'node:fs/promises';
 import * as realPath from 'node:path';
 import * as realUrl from 'node:url';
-import type { CliContext } from '../../utils/cli/context.js';
-import { runCommand } from '../../utils/cli/index.js';
-
 import {
   BEHAVIOR_RUN_SCHEMA_VERSION,
   BEHAVIOR_RUNS_PER_CASE,
   type BehaviorRunMetadata,
   evaluationMatrixFingerprintFor,
-} from '../../utils/quality-engine/behavior/run.js';
+} from '../../scripts/evals/engine/behavior/run.js';
 import {
   type BehaviorEvaluationCase,
   behaviorRubricAxes,
   type ContractEvaluationCase,
-} from '../../utils/quality-engine/evaluation-cases.js';
+} from '../../scripts/evals/engine/evaluation-cases.js';
+import type { CliContext } from '../../utils/cli/context.js';
+import { runCommand } from '../../utils/cli/index.js';
 
 interface BehaviorRunCliHarness {
   readonly files: Map<string, string>;
@@ -97,7 +96,7 @@ const {
   command,
   createCommand,
   runBehaviorRunCommand,
-} = await import('../../scripts/behavior-run.js');
+} = await import('../../scripts/evals/behavior-run.js');
 
 const makeContext = (out: string[]): CliContext => ({
   listDirectory: async () => [],

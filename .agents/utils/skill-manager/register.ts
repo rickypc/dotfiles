@@ -1,7 +1,8 @@
+import { corpusRelativeForRecorded } from '../../scripts/evals/corpus.js';
+import { sha256Hex } from '../../scripts/evals/engine/seal.js';
+import { isRecord, readOptional } from '../../scripts/evals/engine/shared.js';
 import type { FileSystem } from '../filesystem.js';
 import { formatJson } from '../json-format.js';
-import { sha256Hex } from '../quality-engine/seal.js';
-import { isRecord, readOptional } from '../quality-engine/shared.js';
 
 export interface RegisterOptions {
   readonly write: boolean;
@@ -80,11 +81,17 @@ const refreshNode = async (
   root: string,
 ): Promise<void> => {
   if (typeof node.sourcePath === 'string' && typeof node.sha256 === 'string') {
-    const text = await readOptional(fileSystem, `${root}/${node.sourcePath}`);
+    const text = await readOptional(
+      fileSystem,
+      `${root}/${corpusRelativeForRecorded(node.sourcePath)}`,
+    );
     node.sha256 = text === undefined ? node.sha256 : sha256Hex(text);
   }
   if (typeof node.setPath === 'string' && Array.isArray(node.queryIds)) {
-    const text = await readOptional(fileSystem, `${root}/${node.setPath}`);
+    const text = await readOptional(
+      fileSystem,
+      `${root}/${corpusRelativeForRecorded(node.setPath)}`,
+    );
     if (text !== undefined) {
       const ids = queryIdsOf(text);
       node.queryIds = ids;
@@ -114,8 +121,9 @@ const requireFiles = async (
 ): Promise<void> => {
   const { base, skill } = parseDocument(document);
   const needed = [document, `evals/skills/${skill}/comprehension/references-${base}.json`];
-  for (const file of needed) {
-    if (!(await fileSystem.exists(`${root}/${file}`))) {
+  const roomFiles = needed.map(corpusRelativeForRecorded);
+  for (const [index, file] of needed.entries()) {
+    if (!(await fileSystem.exists(`${root}/${roomFiles[index]}`))) {
       throw new Error(`Register needs ${file} to exist first.`);
     }
   }
@@ -190,7 +198,7 @@ export const registerDocuments = async (
   ];
   for (const manifestPath of manifests) {
     const manifest: unknown = JSON.parse(
-      await fileSystem.readFile(`${agentsRoot}/${manifestPath}`, 'utf8'),
+      await fileSystem.readFile(`${agentsRoot}/${corpusRelativeForRecorded(manifestPath)}`, 'utf8'),
     );
     for (const document of documents) {
       const { base, skill } = parseDocument(document);
@@ -199,7 +207,11 @@ export const registerDocuments = async (
     await refresh(manifest, fileSystem, agentsRoot);
     dedupe(manifest);
     if (options.write) {
-      await fileSystem.writeFile(`${agentsRoot}/${manifestPath}`, formatJson(manifest), 'utf8');
+      await fileSystem.writeFile(
+        `${agentsRoot}/${corpusRelativeForRecorded(manifestPath)}`,
+        formatJson(manifest),
+        'utf8',
+      );
     }
   }
   return { documents, manifests, written: options.write };

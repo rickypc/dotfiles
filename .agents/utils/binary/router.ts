@@ -9,6 +9,7 @@ import { commandText, type SearchAttempt, stagedRgSearch } from '../search-fallb
 import {
   type BinaryKind,
   type BinaryRouteContext,
+  type BinaryRouteStage,
   binaryInstallTimeoutMs,
   routeStagesFor,
 } from './routes.js';
@@ -111,6 +112,12 @@ export const flutterSnapshotHash = (head: string): string | undefined => {
   return head.slice(index + 20, index + 52);
 };
 
+const isPeHead = (head: string): boolean => head.startsWith('MZ');
+
+const isPlistHead = (head: string): boolean => head.startsWith('bplist00');
+
+const isSqliteHead = (head: string): boolean => head.startsWith('SQLite format 3\u0000');
+
 const isValidUtf8 = (head: string): boolean => {
   try {
     utf8Decoder.decode(Buffer.from(head, 'latin1'));
@@ -124,76 +131,68 @@ const isValidUtf8 = (head: string): boolean => {
 export const isBinaryContent = (head: string): boolean =>
   head.includes('\u0000') || !isValidUtf8(head);
 
+const isZipHead = (head: string): boolean =>
+  head.startsWith('PK\u0003\u0004')
+  || head.startsWith('PK\u0005\u0006')
+  || head.startsWith('PK\u0007\u0008');
+
 const readUInt32LE = (head: string): number =>
   head.charCodeAt(0)
   | (head.charCodeAt(1) << 8)
   | (head.charCodeAt(2) << 16)
   | (head.charCodeAt(3) << 24);
 
+const isAsarHead = (head: string): boolean =>
+  readUInt32LE(head) < 0x1000 && head.slice(8, 64).includes('{"files"');
+
 const startsWithBytes = (head: string, bytes: readonly number[]): boolean =>
   bytes.every((byte, index) => head.charCodeAt(index) === byte);
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the ordered magic-family chain keeps every content detection signature explicit.
-const classifyHead = (head: string): BinaryKind | undefined => {
-  if (
-    startsWithBytes(head, [0xcf, 0xfa, 0xed, 0xfe])
-    || startsWithBytes(head, [0xce, 0xfa, 0xed, 0xfe])
-    || startsWithBytes(head, [0xfe, 0xed, 0xfa, 0xcf])
-    || startsWithBytes(head, [0xfe, 0xed, 0xfa, 0xce])
-  ) {
-    return 'mach-o';
-  }
-  if (
-    startsWithBytes(head, [0xca, 0xfe, 0xba, 0xbe])
-    || startsWithBytes(head, [0xbe, 0xba, 0xfe, 0xca])
-  ) {
-    return 'fat';
-  }
-  if (startsWithBytes(head, [0x7f, 0x45, 0x4c, 0x46])) {
-    return 'elf';
-  }
-  if (head.startsWith('MZ')) {
-    return 'pe';
-  }
-  if (startsWithBytes(head, [0x00, 0x61, 0x73, 0x6d])) {
-    return 'wasm';
-  }
-  if (head.startsWith('SQLite format 3\u0000')) {
-    return 'sqlite';
-  }
-  if (head.startsWith('bplist00')) {
-    return 'plist';
-  }
-  if (startsWithBytes(head, [0xc6, 0x1f, 0xbc, 0x03])) {
-    return 'hermes';
-  }
-  if (
-    startsWithBytes(head, [0xd4, 0xc3, 0xb2, 0xa1])
-    || startsWithBytes(head, [0xa1, 0xb2, 0xc3, 0xd4])
-    || startsWithBytes(head, [0x0a, 0x0d, 0x0d, 0x0a])
-  ) {
-    return 'pcap';
-  }
-  if (
-    startsWithBytes(head, [0x1f, 0x8b])
-    || head.startsWith('070701')
-    || head.startsWith('070707')
-    || startsWithBytes(head, [0x27, 0x05, 0x19, 0x56])
-  ) {
-    return 'firmware';
-  }
-  if (
-    head.startsWith('PK\u0003\u0004')
-    || head.startsWith('PK\u0005\u0006')
-    || head.startsWith('PK\u0007\u0008')
-  ) {
-    return 'zip';
-  }
-  if (readUInt32LE(head) < 0x1000 && head.slice(8, 64).includes('{"files"')) {
-    return 'asar';
-  }
-  return undefined;
-};
+const isElfHead = (head: string): boolean => startsWithBytes(head, [0x7f, 0x45, 0x4c, 0x46]);
+
+const isFatBinaryHead = (head: string): boolean =>
+  startsWithBytes(head, [0xca, 0xfe, 0xba, 0xbe])
+  || startsWithBytes(head, [0xbe, 0xba, 0xfe, 0xca]);
+
+const isFirmwareHead = (head: string): boolean =>
+  startsWithBytes(head, [0x1f, 0x8b])
+  || head.startsWith('070701')
+  || head.startsWith('070707')
+  || startsWithBytes(head, [0x27, 0x05, 0x19, 0x56]);
+
+const isHermesHead = (head: string): boolean => startsWithBytes(head, [0xc6, 0x1f, 0xbc, 0x03]);
+
+const isMachOHead = (head: string): boolean =>
+  startsWithBytes(head, [0xcf, 0xfa, 0xed, 0xfe])
+  || startsWithBytes(head, [0xce, 0xfa, 0xed, 0xfe])
+  || startsWithBytes(head, [0xfe, 0xed, 0xfa, 0xcf])
+  || startsWithBytes(head, [0xfe, 0xed, 0xfa, 0xce]);
+
+const isPcapHead = (head: string): boolean =>
+  startsWithBytes(head, [0xd4, 0xc3, 0xb2, 0xa1])
+  || startsWithBytes(head, [0xa1, 0xb2, 0xc3, 0xd4])
+  || startsWithBytes(head, [0x0a, 0x0d, 0x0d, 0x0a]);
+
+const isWasmHead = (head: string): boolean => startsWithBytes(head, [0x00, 0x61, 0x73, 0x6d]);
+
+/** The ordered magic-family table: the first matching row classifies the head. */
+const magicFamilyRows: ReadonlyArray<readonly [(head: string) => boolean, BinaryKind]> = [
+  [isMachOHead, 'mach-o'],
+  [isFatBinaryHead, 'fat'],
+  [isElfHead, 'elf'],
+  [isPeHead, 'pe'],
+  [isWasmHead, 'wasm'],
+  [isSqliteHead, 'sqlite'],
+  [isPlistHead, 'plist'],
+  [isHermesHead, 'hermes'],
+  [isPcapHead, 'pcap'],
+  [isFirmwareHead, 'firmware'],
+  [isZipHead, 'zip'],
+  [isAsarHead, 'asar'],
+];
+
+const classifyHead = (head: string): BinaryKind | undefined =>
+  magicFamilyRows.find(([probe]) => probe(head))?.[1];
 
 const fileKindKeywords: ReadonlyArray<readonly [RegExp, BinaryKind]> = [
   [/Mach-O/u, 'mach-o'],
@@ -224,6 +223,25 @@ const kegBrewTool = (probe: string, formula: string, kegRelativePath: string): B
   kegPrefixFormula: formula,
   kegRelativePath,
 });
+
+const magicFamilyProbe = async (
+  kind: BinaryKind,
+  basename: string,
+  path: string,
+  headReader: BinaryHeadReader,
+): Promise<BinaryProbe> => {
+  const flutter =
+    kind === 'elf' && basename === 'libapp.so'
+      ? flutterSnapshotHash(await headReader(path, flutterHeadBytes))
+      : undefined;
+  return {
+    attempts: [],
+    detail: flutter
+      ? `magic bytes: ${kind}; flutter snapshot hash ${flutter}`
+      : `magic bytes: ${kind}`,
+    kind,
+  };
+};
 
 const outputFor = (stdout: string, stderr: string): string =>
   [stdout, stderr].filter(Boolean).join('\n').trim();
@@ -265,32 +283,10 @@ const attemptFor = async (
   }
 };
 
-/** Corroborates an unclassified binary with `file`, never with the extension alone. */
-export const probeBinaryKind = async (
+const fileCorroboratedProbe = async (
   executor: CommandExecutor,
-  headReader: BinaryHeadReader,
   path: string,
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the classification ladder keeps magic, flutter, and file(1) corroboration steps explicit.
-): Promise<BinaryProbe | undefined> => {
-  const head = await headReader(path, headBytes);
-  if (!head || !isBinaryContent(head)) {
-    return undefined;
-  }
-  const basename = path.slice(path.lastIndexOf('/') + 1);
-  const kind = classifyHead(head);
-  if (kind && kind !== 'fat') {
-    const flutter =
-      kind === 'elf' && basename === 'libapp.so'
-        ? flutterSnapshotHash(await headReader(path, flutterHeadBytes))
-        : undefined;
-    return {
-      attempts: [],
-      detail: flutter
-        ? `magic bytes: ${kind}; flutter snapshot hash ${flutter}`
-        : `magic bytes: ${kind}`,
-      kind,
-    };
-  }
+): Promise<BinaryProbe> => {
   const mime = await attemptFor(executor, 'binary-gate:mime', {
     args: ['-b', '--mime-type', path],
     command: 'file',
@@ -301,18 +297,34 @@ export const probeBinaryKind = async (
   });
   const described = human.output || mime.output;
   const keywordKind = fileKindKeywords.find(([pattern]) => pattern.test(described))?.[1];
-  if (keywordKind) {
-    return {
-      attempts: [mime.attempt, human.attempt],
-      detail: `file(1): ${described}`,
-      kind: keywordKind,
-    };
+  return keywordKind
+    ? {
+        attempts: [mime.attempt, human.attempt],
+        detail: `file(1): ${described}`,
+        kind: keywordKind,
+      }
+    : {
+        attempts: [mime.attempt, human.attempt],
+        detail: described ? `unclassified binary; file(1): ${described}` : 'unclassified binary',
+        kind: 'generic-binary',
+      };
+};
+
+/** Corroborates an unclassified binary with `file`, never with the extension alone. */
+export const probeBinaryKind = async (
+  executor: CommandExecutor,
+  headReader: BinaryHeadReader,
+  path: string,
+): Promise<BinaryProbe | undefined> => {
+  const head = await headReader(path, headBytes);
+  if (!head || !isBinaryContent(head)) {
+    return undefined;
   }
-  return {
-    attempts: [mime.attempt, human.attempt],
-    detail: described ? `unclassified binary; file(1): ${described}` : 'unclassified binary',
-    kind: 'generic-binary',
-  };
+  const kind = classifyHead(head);
+  if (kind && kind !== 'fat') {
+    return magicFamilyProbe(kind, path.slice(path.lastIndexOf('/') + 1), path, headReader);
+  }
+  return fileCorroboratedProbe(executor, path);
 };
 
 const binaryTools: Readonly<Record<string, BinaryTool>> = {
@@ -433,6 +445,9 @@ export const ensureBinaryTool = async (
 /** Rows whose stages materialize an extraction tree that is text-searched afterwards. */
 const extractionKinds: ReadonlySet<BinaryKind> = new Set(['asar', 'dotnet', 'firmware', 'zip']);
 
+const appendOutput = (output: string, text: string): string =>
+  output ? `${output}\n${text}` : text;
+
 export const binaryTargetShape = (target: string): BinaryTargetShape => {
   if (target.startsWith('http://') || target.startsWith('https://')) {
     return { shape: 'url' };
@@ -449,9 +464,98 @@ export const binaryTargetShape = (target: string): BinaryTargetShape => {
 const containsPath = (parent: string, child: string): boolean =>
   child === parent || child.startsWith(`${parent}/`);
 
+const ensureRequiredTools = async (
+  executor: CommandExecutor,
+  stages: readonly BinaryRouteStage[],
+  attempts: SearchAttempt[],
+): Promise<ReadonlyMap<string, string>> => {
+  const resolved = new Map<string, string>();
+  const requires = [
+    ...new Set(stages.flatMap((stage) => (stage.requires ? [stage.requires] : []))),
+  ];
+  for (const name of requires) {
+    const ensured = await ensureBinaryTool(executor, name);
+    attempts.push(...ensured.attempts);
+    if (ensured.resolved) {
+      resolved.set(name, ensured.resolved.executable);
+    }
+  }
+  return resolved;
+};
+
 const hasBundleShape = (head: string): boolean =>
   // biome-ignore lint/security/noSecrets: deterministic test or regex fixture content, not a credential
   head.includes('sourceMappingURL=') || head.split('\n').some((line) => line.length > 500);
+
+const routeContextFor = (
+  target: string,
+  extractionDirectory: string,
+  companions: readonly string[],
+  resolvedTools: ReadonlyMap<string, string>,
+): BinaryRouteContext => ({
+  companions,
+  executableFor: (name) => resolvedTools.get(name) ?? name,
+  extractionDirectory,
+  target,
+});
+
+const routeStageStep = async (
+  executor: CommandExecutor,
+  stage: BinaryRouteStage,
+  context: BinaryRouteContext,
+  resolvedTools: ReadonlyMap<string, string>,
+  query: string,
+): Promise<{
+  readonly answered: boolean;
+  readonly attempt: SearchAttempt;
+  readonly found: boolean;
+  readonly output: string;
+}> => {
+  if (stage.requires && !resolvedTools.has(stage.requires)) {
+    return {
+      answered: false,
+      attempt: {
+        command: stage.strategy,
+        detail: `Skipped: routed tool ${stage.requires} is unavailable after its install stage.`,
+        status: 'skipped',
+        strategy: stage.strategy,
+      },
+      found: false,
+      output: '',
+    };
+  }
+  const executed = await attemptFor(executor, stage.strategy, stage.spec(context));
+  return {
+    answered: queryAnsweredBy(executed.output, query),
+    attempt: executed.attempt,
+    found: executed.attempt.status === 'found',
+    output: executed.output,
+  };
+};
+
+const runnableStagesFor = (options: {
+  readonly deep: boolean;
+  readonly kind: BinaryKind;
+}): readonly BinaryRouteStage[] =>
+  routeStagesFor(options.kind).filter((stage) => !stage.deep || options.deep);
+
+const stagedExtractionResult = async (
+  executor: CommandExecutor,
+  extractionDirectory: string,
+  query: string,
+  target: string,
+): Promise<{
+  readonly attempts: readonly SearchAttempt[];
+  readonly found: boolean;
+  readonly output: string;
+}> => {
+  const extraction = await stagedRgSearch(
+    executor,
+    extractionDirectory,
+    query.trim() || target.slice(target.lastIndexOf('/') + 1),
+  );
+  return { attempts: extraction.attempts, found: extraction.found, output: extraction.output };
+};
 
 export const runBinaryRoute = async (
   executor: CommandExecutor,
@@ -462,53 +566,30 @@ export const runBinaryRoute = async (
     readonly query: string;
     readonly target: string;
   },
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the ordered route runner keeps every ensure, stage, skip, and extraction transition explicit.
 ): Promise<BinaryRouteResult> => {
   const fileSystem = options.fileSystem ?? nodeFileSystem;
   const extractionDirectory = extractionDirectoryFor(options.target);
   const attempts: SearchAttempt[] = [];
-  const resolvedTools = new Map<string, string>();
-  const runnableStages = routeStagesFor(options.kind).filter(
-    (stage) => !stage.deep || options.deep,
-  );
-  const requires = [
-    ...new Set(runnableStages.flatMap((stage) => (stage.requires ? [stage.requires] : []))),
-  ];
-  for (const name of requires) {
-    const ensured = await ensureBinaryTool(executor, name);
-    attempts.push(...ensured.attempts);
-    if (ensured.resolved) {
-      resolvedTools.set(name, ensured.resolved.executable);
-    }
-  }
+  const runnableStages = runnableStagesFor(options);
+  const resolvedTools = await ensureRequiredTools(executor, runnableStages, attempts);
   let found = false;
   let output = '';
   const extractionRequired = extractionKinds.has(options.kind);
   await fileSystem.mkdir(extractionDirectory, { recursive: true });
-  const companions = await companionsFor(fileSystem, options.target);
+  const context = routeContextFor(
+    options.target,
+    extractionDirectory,
+    await companionsFor(fileSystem, options.target),
+    resolvedTools,
+  );
   for (const stage of runnableStages) {
-    if (stage.requires && !resolvedTools.has(stage.requires)) {
-      attempts.push({
-        command: stage.strategy,
-        detail: `Skipped: routed tool ${stage.requires} is unavailable after its install stage.`,
-        status: 'skipped',
-        strategy: stage.strategy,
-      });
-      continue;
-    }
-    const context: BinaryRouteContext = {
-      companions,
-      executableFor: (name) => resolvedTools.get(name) ?? name,
-      extractionDirectory,
-      target: options.target,
-    };
-    const executed = await attemptFor(executor, stage.strategy, stage.spec(context));
-    attempts.push(executed.attempt);
-    if (executed.attempt.status === 'found') {
+    const step = await routeStageStep(executor, stage, context, resolvedTools, options.query);
+    attempts.push(step.attempt);
+    if (step.found) {
       found = true;
-      output = output ? `${output}\n${executed.output}` : executed.output;
+      output = appendOutput(output, step.output);
     }
-    if (queryAnsweredBy(executed.output, options.query)) {
+    if (step.answered) {
       break;
     }
   }
@@ -516,18 +597,60 @@ export const runBinaryRoute = async (
   // so the staged extraction search is the row's answering stage: run it for
   // every extraction kind and let it report honestly when nothing was produced.
   if (extractionRequired) {
-    const extraction = await stagedRgSearch(
+    const extraction = await stagedExtractionResult(
       executor,
       extractionDirectory,
-      options.query.trim() || options.target.slice(options.target.lastIndexOf('/') + 1),
+      options.query,
+      options.target,
     );
     attempts.push(...extraction.attempts);
     if (extraction.found) {
       found = true;
-      output = output ? `${output}\n${extraction.output}` : extraction.output;
+      output = appendOutput(output, extraction.output);
     }
   }
   return { attempts, found, kind: options.kind, output: capOutput(output) };
+};
+
+const binaryGateStep = async (
+  executor: CommandExecutor,
+  candidate: string,
+  options: {
+    readonly deep?: boolean;
+    readonly headReader: BinaryHeadReader;
+    readonly query: string;
+  },
+): Promise<{
+  readonly answered: boolean;
+  readonly attempts: readonly SearchAttempt[];
+  readonly found: boolean;
+  readonly output: string;
+}> => {
+  const probe = await probeBinaryKind(executor, options.headReader, candidate);
+  if (!probe) {
+    return { answered: false, attempts: [], found: false, output: '' };
+  }
+  const route = await runBinaryRoute(executor, {
+    deep: options.deep ?? !queryAnsweredBy(probe.detail, options.query),
+    kind: probe.kind,
+    query: options.query,
+    target: candidate,
+  });
+  return {
+    answered: queryAnsweredBy(route.output, options.query),
+    attempts: [
+      {
+        command: `probe ${candidate}`,
+        detail: probe.detail,
+        status: 'found',
+        strategy: 'binary-gate:classify',
+      },
+      ...probe.attempts,
+      ...route.attempts,
+    ],
+    found: route.found,
+    output: route.output,
+  };
 };
 
 /** Classify every located binary; decode only as the query requires. */
@@ -539,36 +662,23 @@ export const runBinaryGate = async (
     readonly headReader?: BinaryHeadReader;
     readonly query: string;
   },
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the ordered gate loop keeps classification, routing, and answer-break transitions explicit.
 ): Promise<BinaryGateResult> => {
   const headReader = options.headReader ?? defaultBinaryHeadReader;
   const attempts: SearchAttempt[] = [];
   let found = false;
   let output = '';
   for (const candidate of options.candidates.slice(0, binaryCandidatesCap)) {
-    const probe = await probeBinaryKind(executor, headReader, candidate);
-    if (!probe) {
-      continue;
-    }
-    attempts.push({
-      command: `probe ${candidate}`,
-      detail: probe.detail,
-      status: 'found',
-      strategy: 'binary-gate:classify',
-    });
-    attempts.push(...probe.attempts);
-    const route = await runBinaryRoute(executor, {
-      deep: options.deep ?? !queryAnsweredBy(probe.detail, options.query),
-      kind: probe.kind,
+    const step = await binaryGateStep(executor, candidate, {
+      deep: options.deep,
+      headReader,
       query: options.query,
-      target: candidate,
     });
-    attempts.push(...route.attempts);
-    if (route.found) {
+    attempts.push(...step.attempts);
+    if (step.found) {
       found = true;
-      output = output ? `${output}\n${route.output}` : route.output;
+      output = appendOutput(output, step.output);
     }
-    if (queryAnsweredBy(route.output, options.query)) {
+    if (step.answered) {
       break;
     }
   }
@@ -576,6 +686,96 @@ export const runBinaryGate = async (
 };
 
 const scriptSourcePattern = /(?:src|href)=["']([^"']+\.js(?:\?[^"']*)?)["']/gu;
+
+const classifiedHeadAttempt = (
+  target: string,
+  detail: string,
+  status: 'error' | 'skipped',
+): SearchAttempt => ({
+  command: `head -c ${headBytes} ${target}`,
+  detail,
+  status,
+  strategy: 'binary-gate:classify',
+});
+
+const explicitProbeAttempt = (target: string, probe: BinaryProbe | undefined): SearchAttempt => ({
+  command: `probe ${target}`,
+  detail: probe?.detail ?? 'unclassified binary',
+  status: 'found',
+  strategy: 'binary-gate:classify',
+});
+
+const runExplicitTextTarget = async (
+  executor: CommandExecutor,
+  head: string,
+  target: string,
+  query: string,
+): Promise<BinaryGateResult & { readonly source: 'binary' }> => {
+  if (!hasBundleShape(head)) {
+    return {
+      attempts: [
+        classifiedHeadAttempt(
+          target,
+          'The explicitly provided target is a text file with no bundle shape.',
+          'skipped',
+        ),
+      ],
+      found: false,
+      output: '',
+      source: 'binary',
+    };
+  }
+  const route = await runBinaryRoute(executor, {
+    deep: true,
+    kind: 'text-bundle',
+    query,
+    target,
+  });
+  return { attempts: route.attempts, found: route.found, output: route.output, source: 'binary' };
+};
+
+const runExplicitFileTarget = async (
+  executor: CommandExecutor,
+  headReader: BinaryHeadReader,
+  options: {
+    readonly root: string;
+    readonly target: string;
+  },
+  query: string,
+): Promise<BinaryGateResult & { readonly source: 'binary' }> => {
+  const target = options.target.replace(/\/+$/u, '');
+  const root = options.root.replace(/\/+$/u, '');
+  if (!containsPath(root, target)) {
+    throw new Error(`binary target is outside the approved root: ${target} is not under ${root}`);
+  }
+  const head = await headReader(target, headBytes);
+  if (!head) {
+    return {
+      attempts: [
+        classifiedHeadAttempt(target, 'The explicitly provided target could not be read.', 'error'),
+      ],
+      found: false,
+      output: '',
+      source: 'binary',
+    };
+  }
+  if (!isBinaryContent(head)) {
+    return runExplicitTextTarget(executor, head, target, query);
+  }
+  const probe = await probeBinaryKind(executor, headReader, target);
+  const route = await runBinaryRoute(executor, {
+    deep: true,
+    kind: probe?.kind ?? 'generic-binary',
+    query,
+    target,
+  });
+  return {
+    attempts: [explicitProbeAttempt(target, probe), ...(probe?.attempts ?? []), ...route.attempts],
+    found: route.found,
+    output: route.output,
+    source: 'binary',
+  };
+};
 
 /** The running-app row: bounded, non-interactive process evidence only. */
 const runProcessRoute = async (
@@ -660,7 +860,6 @@ export const runExplicitBinaryTarget = async (
     readonly target: string;
     readonly queries: readonly string[];
   },
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the explicit-target dispatch keeps every shape boundary and failure receipt explicit.
 ): Promise<BinaryGateResult & { readonly source: 'binary' }> => {
   const headReader = options.headReader ?? defaultBinaryHeadReader;
   const query = options.queries.filter((value) => value.trim()).join(' ');
@@ -671,71 +870,5 @@ export const runExplicitBinaryTarget = async (
   if (shape.shape === 'process' || shape.shape === 'process-pid') {
     return { ...(await runProcessRoute(executor, options.target)), source: 'binary' };
   }
-  const target = options.target.replace(/\/+$/u, '');
-  const root = options.root.replace(/\/+$/u, '');
-  if (!containsPath(root, target)) {
-    throw new Error(`binary target is outside the approved root: ${target} is not under ${root}`);
-  }
-  const head = await headReader(target, headBytes);
-  if (!head) {
-    return {
-      attempts: [
-        {
-          command: `head -c ${headBytes} ${target}`,
-          detail: 'The explicitly provided target could not be read.',
-          status: 'error',
-          strategy: 'binary-gate:classify',
-        },
-      ],
-      found: false,
-      output: '',
-      source: 'binary',
-    };
-  }
-  if (!isBinaryContent(head)) {
-    if (!hasBundleShape(head)) {
-      return {
-        attempts: [
-          {
-            command: `head -c ${headBytes} ${target}`,
-            detail: 'The explicitly provided target is a text file with no bundle shape.',
-            status: 'skipped',
-            strategy: 'binary-gate:classify',
-          },
-        ],
-        found: false,
-        output: '',
-        source: 'binary',
-      };
-    }
-    const route = await runBinaryRoute(executor, {
-      deep: true,
-      kind: 'text-bundle',
-      query,
-      target,
-    });
-    return { attempts: route.attempts, found: route.found, output: route.output, source: 'binary' };
-  }
-  const probe = await probeBinaryKind(executor, headReader, target);
-  const route = await runBinaryRoute(executor, {
-    deep: true,
-    kind: probe?.kind ?? 'generic-binary',
-    query,
-    target,
-  });
-  return {
-    attempts: [
-      {
-        command: `probe ${target}`,
-        detail: probe?.detail ?? 'unclassified binary',
-        status: 'found',
-        strategy: 'binary-gate:classify',
-      },
-      ...(probe?.attempts ?? []),
-      ...route.attempts,
-    ],
-    found: route.found,
-    output: route.output,
-    source: 'binary',
-  };
+  return runExplicitFileTarget(executor, headReader, options, query);
 };

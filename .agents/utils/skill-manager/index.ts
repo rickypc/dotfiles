@@ -1,13 +1,12 @@
 import { homedir } from 'node:os';
 import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import matter from 'gray-matter';
-import { errorMessage } from '../cli/errors.js';
-import type { FileSystem } from '../filesystem.js';
+import { corpusPathFor } from '../../scripts/evals/corpus.js';
 import {
   type EvaluationRubric,
   parseEvaluationCasesJsonl,
   validateEvaluationRubric,
-} from '../quality-engine/evaluation-cases.js';
+} from '../../scripts/evals/engine/evaluation-cases.js';
 import {
   casesFor,
   evaluateMatrix,
@@ -15,15 +14,24 @@ import {
   type MatrixEvidence,
   matrixFingerprintFor,
   validateMatrix,
-} from '../quality-engine/matrix.js';
-import { type ActionPacket, createActionPacket } from '../quality-engine/packet.js';
-import type { EvidenceReceipt } from '../quality-engine/receipt.js';
-import { createReceipt, failedCheckNames, receiptPasses } from '../quality-engine/receipt.js';
-import { sha256Hex } from '../quality-engine/seal.js';
-import { readOptional } from '../quality-engine/shared.js';
-import type { WorkflowState } from '../quality-engine/state.js';
-import { loadTriggerQuerySet, querySetBalanceProblems } from '../quality-engine/train/index.js';
-import { isMatrixVerifierId, runIndependentVerifier } from '../quality-engine/verifier.js';
+} from '../../scripts/evals/engine/matrix.js';
+import { type ActionPacket, createActionPacket } from '../../scripts/evals/engine/packet.js';
+import type { EvidenceReceipt } from '../../scripts/evals/engine/receipt.js';
+import {
+  createReceipt,
+  failedCheckNames,
+  receiptPasses,
+} from '../../scripts/evals/engine/receipt.js';
+import { sha256Hex } from '../../scripts/evals/engine/seal.js';
+import { readOptional } from '../../scripts/evals/engine/shared.js';
+import type { WorkflowState } from '../../scripts/evals/engine/state.js';
+import {
+  loadTriggerQuerySet,
+  querySetBalanceProblems,
+} from '../../scripts/evals/engine/train/index.js';
+import { isMatrixVerifierId, runIndependentVerifier } from '../../scripts/evals/engine/verifier.js';
+import { errorMessage } from '../cli/errors.js';
+import type { FileSystem } from '../filesystem.js';
 import { isIgnoredPath, keptSkillDirectoryNames } from '../scan-ignore.js';
 import {
   agentsRootFor,
@@ -492,17 +500,35 @@ const instructionDocumentsIn = async (
 };
 
 // Rules relocated to a linked reference still satisfy the skill's contract cases.
+/**
+ * The local Markdown link targets of one source, as absolute paths that exist, in first-seen
+ * order. The single owner of the linked-evidence rule: the engine's text search, the instruction
+ * lanes, and the `scripts/evals` compile step all derive evidence through this one function.
+ */
+export const linkedEvidencePaths = async (
+  fileSystem: Pick<FileSystem, 'readFile'>,
+  skillPath: string,
+  sourceText: string,
+): Promise<readonly string[]> => {
+  const targets = localMarkdownLinkTargets(sourceText)
+    .map((target) => target.split('#')[0] ?? '')
+    .filter((target) => target.endsWith('.md') && !/^[a-z]+:/u.test(target));
+  const paths = [...new Set(targets)].map((target) => join(skillPath, target));
+  const texts = await Promise.all(
+    paths.map(async (path) =>
+      (await readOptional(fileSystem, path)) === undefined ? undefined : path,
+    ),
+  );
+  return texts.filter((path): path is string => path !== undefined);
+};
+
 const linkedEvidenceText = async (
   fileSystem: Pick<FileSystem, 'readFile'>,
   skillPath: string,
   sourceText: string,
 ): Promise<string> => {
-  const targets = localMarkdownLinkTargets(sourceText)
-    .map((target) => target.split('#')[0] ?? '')
-    .filter((target) => target.endsWith('.md') && !/^[a-z]+:/u.test(target));
-  const texts = await Promise.all(
-    [...new Set(targets)].map((target) => readOptional(fileSystem, join(skillPath, target))),
-  );
+  const paths = await linkedEvidencePaths(fileSystem, skillPath, sourceText);
+  const texts = await Promise.all(paths.map((path) => readOptional(fileSystem, path)));
   return texts.filter((text) => text !== undefined).join('\n');
 };
 
@@ -580,7 +606,7 @@ export const validateInstructionSets = async (
     const key = document.replace(/\.md$/iu, '');
     await validateComprehensionSet(
       fileSystem,
-      join(agentsRoot, 'evals', 'comprehension', `${key}.json`),
+      corpusPathFor(agentsRoot, 'comprehension', `${key}.json`),
       {
         subject: `instructions--${key.toLowerCase()}`,
         target: `${prefix}${document}`,

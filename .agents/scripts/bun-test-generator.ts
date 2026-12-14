@@ -182,6 +182,15 @@ const hasFakeFor = (testCode: string, name: string): boolean =>
     'u',
   ).test(testCode);
 
+const hasMockedBoundary = (name: string, testSource: string): boolean => {
+  const roots = [name, ...(globalTokens[name] ?? [])].map(escapeRegExp).join('|');
+  const mockPattern = new RegExp(
+    `(?:${roots})[\\s\\S]*?\\bmock\\s*\\(|\\bmock\\s*\\([\\s\\S]*?(?:${roots})`,
+    'u',
+  );
+  return mockPattern.test(testSource) || Boolean(globalFakes[name]?.test(testSource));
+};
+
 const importedNamesFor = (source: string, specifier: string): readonly string[] => {
   const clause = new RegExp(
     `import\\s+([^;]*?)\\s+from\\s*['"]${escapeRegExp(specifier)}['"]`,
@@ -213,10 +222,48 @@ const lineSitesFor = (sutCode: string, token: string): readonly string[] => {
     .map((match) => match[0]);
 };
 
+const missingBoundaryMessages = (
+  missingModules: readonly string[],
+  missingGlobals: readonly string[],
+): readonly string[] => [
+  ...(missingModules.length > 0
+    ? [`mock.module() for SUT module dependencies: ${missingModules.join(', ')}`]
+    : []),
+  ...(missingGlobals.length > 0
+    ? [`mock() for SUT global boundaries: ${missingGlobals.join(', ')}`]
+    : []),
+];
+
+const missingMockModulesFor = (
+  modulesRequiringMocks: readonly string[],
+  testSource: string,
+): readonly string[] =>
+  modulesRequiringMocks.filter(
+    (specifier) =>
+      !new RegExp(`\\bmock\\.module\\(\\s*['"]${escapeRegExp(specifier)}['"]`, 'u').test(
+        testSource,
+      ),
+  );
+
 const mockedModuleSpecifiersFor = (source: string): readonly string[] =>
   [...source.matchAll(/\bmock\.module\(\s*['"]([^'"]+)['"]/gu)]
     .map((match) => match[1])
     .filter((specifier): specifier is string => Boolean(specifier));
+
+const mockImportFailure = (
+  modulesRequiringMocks: readonly string[],
+  testSource: string,
+  preloadSource?: string,
+): string | undefined => {
+  if (
+    modulesRequiringMocks.length > 0
+    && !bunMockImport.test(testSource)
+    && !bunMockImport.test(preloadSource ?? '')
+  ) {
+    return 'External module boundaries require mock.module() and a mock import from bun:test.';
+  }
+  return undefined;
+};
 
 const propertySitesFor = (sutCode: string, token: string): readonly string[] =>
   [
@@ -240,6 +287,30 @@ const injectionSitesFor = (sutCode: string, tokens: readonly string[]): Readonly
 const isInjected = (sutCode: string, testCode: string, tokens: readonly string[]): boolean =>
   [...injectionSitesFor(sutCode, tokens)].some((name) => hasFakeFor(testCode, name));
 
+const missingGlobalBoundariesFor = (
+  sutBlanked: string,
+  sutCode: string,
+  testCode: string,
+  testSource: string,
+): readonly string[] =>
+  globalBoundaries
+    .filter(([, pattern]) => pattern.test(sutBlanked))
+    .filter(([name]) => !isInjected(sutCode, testCode, globalTokens[name] ?? [name]))
+    .filter(([name]) => !hasMockedBoundary(name, testSource))
+    .map(([name]) => name);
+
+const modulesRequiringMocksFor = (
+  externalModules: readonly string[],
+  sutCode: string,
+  testCode: string,
+): readonly string[] =>
+  externalModules.filter(
+    (specifier) =>
+      !isLocalSpecifier(specifier)
+      && isSideEffectModule(specifier)
+      && !isInjected(sutCode, testCode, importedNamesFor(sutCode, specifier)),
+  );
+
 export const requireDataProvider = (rows: readonly BehaviorMatrixRow[]): void => {
   const repeated = new Map<string, number>();
   for (const row of rows) {
@@ -253,32 +324,87 @@ export const requireDataProvider = (rows: readonly BehaviorMatrixRow[]): void =>
   }
 };
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: boundary detection keeps comment states explicit.
+const scopeFailure = (scope: BunTestScope): string | undefined => {
+  if (scope !== 'isolated-unit' && scope !== 'shared-suite-integration') {
+    return `Unsupported Bun test scope: ${scope}.`;
+  }
+  return undefined;
+};
+
+const selectedSutSpecifierFailure = (
+  testSource: string,
+  sutModuleSpecifier?: string,
+): string | undefined => {
+  if (sutModuleSpecifier !== undefined && !sutModuleSpecifier.trim()) {
+    return 'The selected SUT module specifier must not be blank.';
+  }
+  if (sutModuleSpecifier && mockedModuleSpecifiersFor(testSource).includes(sutModuleSpecifier)) {
+    return `The selected SUT ${sutModuleSpecifier} must remain real and must not be mocked.`;
+  }
+  return undefined;
+};
+
+const sharedSuiteMockFailure = (
+  scope: BunTestScope,
+  locallyMocked: readonly string[],
+): string | undefined => {
+  if (scope === 'shared-suite-integration' && locallyMocked.length > 0) {
+    return `Shared-suite integration tests must not mock local modules: ${locallyMocked.join(', ')}.`;
+  }
+  return undefined;
+};
+
+const stripBlockEnd = (source: string, index: number): number => {
+  const end = source.indexOf('*/', index + 2);
+  return end === -1 ? source.length : end + 2;
+};
+
+const stripLineEnd = (source: string, index: number): number => {
+  const end = source.indexOf('\n', index + 2);
+  return end === -1 ? source.length : end;
+};
+
+const stripQuoteEnd = (source: string, index: number): number => {
+  const end = source.indexOf(source[index], index + 1);
+  return end === -1 ? source.length : end + 1;
+};
+
+const stripStateAt = (source: string, index: number): 'block' | 'line' | 'quote' | 'text' => {
+  const char = source[index];
+  const next = source[index + 1];
+  if (char === '/' && next === '*') {
+    return 'block';
+  }
+  if (char === '/' && next === '/') {
+    return 'line';
+  }
+  if (char === '"' || char === "'" || char === '`') {
+    return 'quote';
+  }
+  return 'text';
+};
+
 const stripComments = (source: string): string => {
   let result = '';
   let index = 0;
   while (index < source.length) {
-    const char = source[index];
-    const next = source[index + 1];
-    if (char === '/' && next === '*') {
-      const end = source.indexOf('*/', index + 2);
-      index = end === -1 ? source.length : end + 2;
+    const state = stripStateAt(source, index);
+    if (state === 'block') {
       result += ' ';
+      index = stripBlockEnd(source, index);
       continue;
     }
-    if (char === '/' && next === '/') {
-      const end = source.indexOf('\n', index + 2);
-      index = end === -1 ? source.length : end;
+    if (state === 'line') {
+      index = stripLineEnd(source, index);
       continue;
     }
-    if (char === '"' || char === "'" || char === '`') {
-      const end = source.indexOf(char, index + 1);
-      const close = end === -1 ? source.length : end + 1;
+    if (state === 'quote') {
+      const close = stripQuoteEnd(source, index);
       result += source.slice(index, close);
       index = close;
       continue;
     }
-    result += char;
+    result += source[index];
     index += 1;
   }
   return result;
@@ -344,70 +470,33 @@ export const validateExternalDependencyMocks = (
   sutModuleSpecifier?: string,
   scope: BunTestScope = 'isolated-unit',
   preloadSource?: string,
-  // biome-ignore lint/complexity/noExcessiveCognitiveComplexity: boundary validation keeps each failure mode explicit.
 ): void => {
-  if (sutModuleSpecifier !== undefined && !sutModuleSpecifier.trim()) {
-    throw new Error('The selected SUT module specifier must not be blank.');
-  }
-  if (sutModuleSpecifier && mockedModuleSpecifiersFor(testSource).includes(sutModuleSpecifier)) {
-    throw new Error(
-      `The selected SUT ${sutModuleSpecifier} must remain real and must not be mocked.`,
-    );
+  const selectedFailure = selectedSutSpecifierFailure(testSource, sutModuleSpecifier);
+  if (selectedFailure) {
+    throw new Error(selectedFailure);
   }
   const externalModules = externalModuleSpecifiersFor(sutSource);
-  if (scope !== 'isolated-unit' && scope !== 'shared-suite-integration') {
-    throw new Error(`Unsupported Bun test scope: ${scope}.`);
+  const unsupportedScope = scopeFailure(scope);
+  if (unsupportedScope) {
+    throw new Error(unsupportedScope);
   }
   const locallyMocked = mockedModuleSpecifiersFor(testSource).filter(isLocalSpecifier);
-  if (scope === 'shared-suite-integration' && locallyMocked.length > 0) {
-    throw new Error(
-      `Shared-suite integration tests must not mock local modules: ${locallyMocked.join(', ')}.`,
-    );
+  const sharedFailure = sharedSuiteMockFailure(scope, locallyMocked);
+  if (sharedFailure) {
+    throw new Error(sharedFailure);
   }
   const sutCode = stripComments(sutSource);
   const sutBlanked = blankStrings(sutCode);
   const testCode = stripComments(testSource);
-  const modulesRequiringMocks = externalModules.filter(
-    (specifier) =>
-      !isLocalSpecifier(specifier)
-      && isSideEffectModule(specifier)
-      && !isInjected(sutCode, testCode, importedNamesFor(sutCode, specifier)),
-  );
-  if (
-    modulesRequiringMocks.length > 0
-    && !bunMockImport.test(testSource)
-    && !bunMockImport.test(preloadSource ?? '')
-  ) {
-    throw new Error(
-      'External module boundaries require mock.module() and a mock import from bun:test.',
-    );
+  const modulesRequiringMocks = modulesRequiringMocksFor(externalModules, sutCode, testCode);
+  const importFailure = mockImportFailure(modulesRequiringMocks, testSource, preloadSource);
+  if (importFailure) {
+    throw new Error(importFailure);
   }
-  const missingModules = modulesRequiringMocks.filter(
-    (specifier) =>
-      !new RegExp(`\\bmock\\.module\\(\\s*['"]${escapeRegExp(specifier)}['"]`, 'u').test(
-        testSource,
-      ),
+  const missing = missingBoundaryMessages(
+    missingMockModulesFor(modulesRequiringMocks, testSource),
+    missingGlobalBoundariesFor(sutBlanked, sutCode, testCode, testSource),
   );
-  const missingGlobals = globalBoundaries
-    .filter(([, pattern]) => pattern.test(sutBlanked))
-    .filter(([name]) => !isInjected(sutCode, testCode, globalTokens[name] ?? [name]))
-    .filter(([name]) => {
-      const roots = [name, ...(globalTokens[name] ?? [])].map(escapeRegExp).join('|');
-      const mockPattern = new RegExp(
-        `(?:${roots})[\\s\\S]*?\\bmock\\s*\\(|\\bmock\\s*\\([\\s\\S]*?(?:${roots})`,
-        'u',
-      );
-      return !mockPattern.test(testSource) && !globalFakes[name]?.test(testSource);
-    })
-    .map(([name]) => name);
-  const missing = [
-    ...(missingModules.length > 0
-      ? [`mock.module() for SUT module dependencies: ${missingModules.join(', ')}`]
-      : []),
-    ...(missingGlobals.length > 0
-      ? [`mock() for SUT global boundaries: ${missingGlobals.join(', ')}`]
-      : []),
-  ];
   if (missing.length > 0) {
     throw new Error(`Missing ${missing.join('; ')}.`);
   }

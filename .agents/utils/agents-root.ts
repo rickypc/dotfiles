@@ -25,9 +25,9 @@ const rootProblem = async (root: string, listDirectory: ListDirectory): Promise<
   if (items === undefined) {
     return 'an existing directory';
   }
-  return items.some((item) => item.isDirectory && ['evals', 'skills'].includes(item.name))
+  return items.some((item) => item.isDirectory && ['corpus', 'skills'].includes(item.name))
     ? ''
-    : 'a directory that contains a skills or evals directory';
+    : 'a directory that contains a skills or corpus directory';
 };
 
 // Splits `--agents-root <path>` off the arguments and validates the path before any work starts.

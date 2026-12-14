@@ -2,50 +2,66 @@
 // stdin, answers `initialize`, `tools/list`, and `tools/call` with fixed results, and
 // exits when stdin closes. It exists only to exercise the wrapper's MCP clients.
 
+type JsonRpcMessage = {
+  readonly id?: unknown;
+  readonly method?: unknown;
+  readonly params?: unknown;
+};
+
 const write = (message: Record<string, unknown>): void => {
   Bun.stdout.write(`${JSON.stringify(message)}\n`);
 };
 
 let buffer = '';
 
-// biome-ignore lint/complexity/noExcessiveCognitiveComplexity: the fixture dispatch keeps every protocol branch explicit.
+const answerInitialize = (message: JsonRpcMessage): void => {
+  const params = (message.params ?? {}) as { readonly protocolVersion?: string };
+  write({
+    id: message.id,
+    jsonrpc: '2.0',
+    result: {
+      capabilities: {},
+      protocolVersion: params.protocolVersion ?? '2025-06-18',
+      serverInfo: { name: 'fixture', version: '1.0.0' },
+    },
+  });
+};
+
+const answerToolCall = (message: JsonRpcMessage): void => {
+  const params = (message.params ?? {}) as { readonly name?: string };
+  if (params.name === 'hang') {
+    return;
+  }
+  write({
+    id: message.id,
+    jsonrpc: '2.0',
+    result: {
+      content: [{ text: `fixture:${params.name ?? 'unknown'}`, type: 'text' }],
+      isError: false,
+    },
+  });
+};
+
 const dispatch = (line: string): void => {
-  let message: { readonly id?: unknown; readonly method?: unknown; readonly params?: unknown };
+  let message: JsonRpcMessage;
   try {
-    message = JSON.parse(line) as typeof message;
+    message = JSON.parse(line) as JsonRpcMessage;
   } catch {
     return;
   }
-  if (message.method === 'initialize' && message.id !== undefined) {
-    const params = (message.params ?? {}) as { readonly protocolVersion?: string };
-    write({
-      id: message.id,
-      jsonrpc: '2.0',
-      result: {
-        capabilities: {},
-        protocolVersion: params.protocolVersion ?? '2025-06-18',
-        serverInfo: { name: 'fixture', version: '1.0.0' },
-      },
-    });
+  if (message.id === undefined) {
     return;
   }
-  if (message.method === 'tools/list' && message.id !== undefined) {
+  if (message.method === 'initialize') {
+    answerInitialize(message);
+    return;
+  }
+  if (message.method === 'tools/list') {
     write({ id: message.id, jsonrpc: '2.0', result: { tools: [] } });
     return;
   }
-  if (message.method === 'tools/call' && message.id !== undefined) {
-    const params = (message.params ?? {}) as { readonly name?: string };
-    if (params.name === 'hang') {
-      return;
-    }
-    write({
-      id: message.id,
-      jsonrpc: '2.0',
-      result: {
-        content: [{ text: `fixture:${params.name ?? 'unknown'}`, type: 'text' }],
-        isError: false,
-      },
-    });
+  if (message.method === 'tools/call') {
+    answerToolCall(message);
   }
 };
 

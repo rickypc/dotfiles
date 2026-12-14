@@ -2,15 +2,15 @@
 
 ## Appendix A: repo-search command catalog
 
-The caller-facing wrapper is `bun <agents-root>/scripts/repo-search.ts` with three verbs; the bare
-two-argument form is an alias for `search`. The script executes every backend operation itself -
-transport probe, index resolution, searches, reads, and binary routing - and prints one unified JSON
-response contract on every route.
+The caller-facing wrapper is `bun <agents-root>/scripts/repo-search/index.ts` with three verbs; the
+bare two-argument form is an alias for `search`. The script executes every backend operation
+itself - transport probe, index resolution, searches, reads, and binary routing - and prints one
+unified JSON response contract on every route.
 
 ```bash
-bun <agents-root>/scripts/repo-search.ts [search] "<approved-root>" "<query...>"
-bun <agents-root>/scripts/repo-search.ts read "<approved-root>" "<file-or-URL-or-PID-or-process-or-symbol>" ["<query...>"]
-bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"
+bun <agents-root>/scripts/repo-search/index.ts [search] "<approved-root>" "<query...>"
+bun <agents-root>/scripts/repo-search/index.ts read "<approved-root>" "<file-or-URL-or-PID-or-process-or-symbol>" ["<query...>"]
+bun <agents-root>/scripts/repo-search/index.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"
 ```
 
 | Command   | Arguments                             | When to use                                                                                       | Additional information                                                                                                                                                                                                                                                          |
@@ -30,7 +30,7 @@ The `read` target shapes, in the order the wrapper classifies them:
 
 Every envelope carries `ok`, `status`, `transport`, `source`, `query`, `results`, `reliability`,
 `attempts`, and `next` with the same schema regardless of transport. The benchmark runner is a
-separate entrypoint, `bun <agents-root>/scripts/repo-search-bench.ts run <absolute-queries-jsonl> <absolute-output-json> [--fallback-root <root>]`,
+separate entrypoint, `bun <agents-root>/scripts/repo-search/bench.ts run <absolute-queries-jsonl> <absolute-output-json> [--fallback-root <root>]`,
 which writes one result file, and `compare <absolute-before-json> <absolute-after-json>` accepts
 only when hit at 3 is not lower for any language group and the median default bytes fall. Backend
 storage paths are redacted as `<backend-store>`; never access the backend storage directly. A

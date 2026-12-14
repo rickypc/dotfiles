@@ -3,19 +3,19 @@ import * as realCrypto from 'node:crypto';
 import * as realModule from 'node:module';
 import realParser from 'tree-sitter';
 import realGrammars from 'tree-sitter-typescript';
+import * as realController from '../../scripts/evals/engine/controller.js';
+import * as realPacket from '../../scripts/evals/engine/packet.js';
+import * as realReceipt from '../../scripts/evals/engine/receipt.js';
 import * as realContracts from '../../utils/contracts.js';
-import * as realController from '../../utils/quality-engine/controller.js';
-import * as realPacket from '../../utils/quality-engine/packet.js';
-import * as realReceipt from '../../utils/quality-engine/receipt.js';
 
 mock.module('node:crypto', () => realCrypto);
 mock.module('node:module', () => realModule);
 mock.module('tree-sitter', () => ({ default: realParser }));
 mock.module('tree-sitter-typescript', () => realGrammars);
 mock.module('./contracts.js', () => realContracts);
-mock.module('./quality-engine/controller.js', () => realController);
-mock.module('./quality-engine/packet.js', () => realPacket);
-mock.module('./quality-engine/receipt.js', () => realReceipt);
+mock.module('../../scripts/evals/engine/controller.js', () => realController);
+mock.module('../../scripts/evals/engine/packet.js', () => realPacket);
+mock.module('../../scripts/evals/engine/receipt.js', () => realReceipt);
 
 const {
   declarationOrderCheck,
