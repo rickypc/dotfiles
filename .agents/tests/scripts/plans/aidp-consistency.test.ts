@@ -196,14 +196,14 @@ describe('evidence stamp', () => {
 
 describe('evidence receipts', () => {
   const repoLine =
-    '- **Receipt:** `/repo-search` search returned the entry point (receipt: src/parser.ts:12).\n';
+    '- **Receipt:** `/local-rag` search returned the entry point (receipt: src/parser.ts:12).\n';
   const kbLine =
     '- **Receipt:** `/knowledge-base` search returned no concept (receipt: none found).\n';
-  const repoFinding = 'Evidence record must hold a `/repo-search` receipt bullet.';
+  const repoFinding = 'Evidence record must hold a `/local-rag` receipt bullet.';
   const kbFinding = 'Evidence record must hold a `/knowledge-base` receipt bullet.';
 
   test.each([
-    ['repo-search', repoLine, [repoFinding]],
+    ['local-rag', repoLine, [repoFinding]],
     ['knowledge-base', kbLine, [kbFinding]],
   ])('rejects a plan without the %s receipt', (_name, line, findings) => {
     expect(issuesFor(validPlan.replace(line, ''))).toEqual(findings);

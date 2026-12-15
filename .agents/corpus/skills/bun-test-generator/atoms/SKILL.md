@@ -3,6 +3,19 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-123c3668fb
+    placements:
+      - headingPath:
+          - Bun Test Generator
+    precedence: 0
+    probeIds:
+      - train-01
+    status: active
+    tags: []
+    textSha256: 123c3668fb2435c219d6cfb1c7bcb6574d6371c6dbc03360fd0435861eb2df40
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-9966f34040
     placements:
       - headingPath:
@@ -17,23 +30,11 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-b9dab870b7
+    id: r-e7e135aba8
     placements:
       - headingPath: &ref_0
           - Bun Test Generator
           - 1. Role & Scope
-    precedence: 0
-    probeIds:
-      - train-01
-    status: active
-    tags: []
-    textSha256: b9dab870b72f427d2a4b3bb53b25e05bf914a01c94f818869d6c37865a26f8a1
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-e7e135aba8
-    placements:
-      - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-23
@@ -403,6 +404,19 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-b9dab870b7
+    placements:
+      - headingPath:
+          - Bun Test Generator
+          - 1. Role & Scope
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: b9dab870b72f427d2a4b3bb53b25e05bf914a01c94f818869d6c37865a26f8a1
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-f0d353470f
     placements:
       - headingPath:
@@ -625,8 +639,8 @@ Atoms for `skills/bun-test-generator/SKILL.md`.
 
 | Atom           | Placements                                                                                  | Probes |
 | -------------- | ------------------------------------------------------------------------------------------- | ------ |
+| `r-123c3668fb` | Bun Test Generator                                                                          | 1      |
 | `r-9966f34040` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
-| `r-b9dab870b7` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
 | `r-e7e135aba8` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
 | `r-811137e22e` | Bun Test Generator > 1. Role & Scope                                                        | 1      |
 | `r-e3e2e69079` | Bun Test Generator > 3. Immutable Operational Rules                                         | 1      |

@@ -113,7 +113,7 @@ test('slices a six-section plan into one validated OKF concept and updates index
   const plan = [
     '---',
     'title: Execute the parser refactor',
-    'repo_search_index: workspace-example-app',
+    'plan_index: workspace-example-app',
     'created_at: 2026-08-07',
     'updated_at: 2026-08-07',
     'status: pending',
@@ -158,8 +158,8 @@ test('slices a six-section plan into one validated OKF concept and updates index
   const receipt = await importPlan(fileSystem, '/kb', planPath);
   expect(receipt).toMatchObject({
     conceptPath: 'workspace-example-app/plans/execute-the-parser-refactor.md',
+    planIndex: 'workspace-example-app',
     planPath,
-    repoSearchIndex: 'workspace-example-app',
     sections: [
       'TARGET DIRECTIVES',
       'VARIABLE DEFINITION MATRIX',
@@ -190,10 +190,7 @@ test('slices a six-section plan into one validated OKF concept and updates index
   );
   files.set(planPath, plan.replace('title: Execute the parser refactor', 'title: "!!!"'));
   expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('letters or numbers');
-  files.set(
-    planPath,
-    plan.replace('repo_search_index: workspace-example-app', 'repo_search_index: ../bad'),
-  );
+  files.set(planPath, plan.replace('plan_index: workspace-example-app', 'plan_index: ../bad'));
   expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('invalid concept path');
   expect(importPlan(fileSystem, 'relative', planPath)).rejects.toThrow('absolute');
   expect(importPlan(fileSystem, '/kb', '/workspace/example-app/plan.md')).rejects.toThrow(
@@ -828,7 +825,7 @@ test('buildKbInfo returns resolved root and available indexes', async () => {
   });
 });
 
-test('combines repo-search discovery with validated KB search results', async () => {
+test('combines local-rag discovery with validated KB search results', async () => {
   const concept = renderOkfConcept(
     {
       description: 'Reusable practice.',
@@ -887,7 +884,7 @@ test('batches bounded distinct KB queries and rejects duplicates', async () => {
   ).rejects.toThrow('1-4');
 });
 
-test('starts local KB and local repo-search discovery without an index probe', async () => {
+test('starts local KB and local local-rag discovery without an index probe', async () => {
   let localLookupStarted = false;
   let localDiscoveryStarted = false;
   const fileSystem = {

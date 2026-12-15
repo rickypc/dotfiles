@@ -194,7 +194,7 @@
   "sourceRubric": "corpus/skills/aidx/rubric.md",
   "sources": [
     {
-      "sha256": "6c3c77de55136e087ee4b5608a2006ce336d5465b04dc2512a6129ac9af88c6e",
+      "sha256": "b6f26538662301f75dd45c845cc59aef38602349568c374a0d4ffc15f5150e9e",
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {

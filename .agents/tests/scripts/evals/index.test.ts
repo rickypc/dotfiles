@@ -32,13 +32,13 @@ import type { CommandExecutor } from '../../../utils/process.js';
 const AGENTS_ROOT = '/work/.agents';
 const SOURCE_PATH = '/work/.agents/skills/demo/SKILL.md';
 const SOURCE_TEXT =
-  '---\nname: demo\n---\n\n# Demo\n\nUse `/repo-search` for discovery. See [notes](references/notes.md).\n';
+  '---\nname: demo\n---\n\n# Demo\n\nUse `/local-rag` for discovery. See [notes](references/notes.md).\n';
 const LINKED_PATH = '/work/.agents/skills/demo/references/notes.md';
-const LINKED_TEXT = 'The notes mention `/repo-search` again.\n';
+const LINKED_TEXT = 'The notes mention `/local-rag` again.\n';
 const CASES_TEXT = [
-  '{"assertions":[{"expected":"Use `/repo-search` for discovery.","kind":"required-text"}],"failureMode":"Discovery bypasses the wrapper.","id":"wrapper-required","independentVerifier":"source-structure","kind":"contract","repairBoundary":"skills/demo/SKILL.md","scenario":"The skill names the wrapper.","visibility":"candidate"}',
+  '{"assertions":[{"expected":"Use `/local-rag` for discovery.","kind":"required-text"}],"failureMode":"Discovery bypasses the wrapper.","id":"wrapper-required","independentVerifier":"source-structure","kind":"contract","repairBoundary":"skills/demo/SKILL.md","scenario":"The skill names the wrapper.","visibility":"candidate"}',
   '{"assertions":[{"expected":"forbidden phrase","kind":"forbidden-text"}],"failureMode":"The doc carries the forbidden phrase.","id":"forbidden-check","independentVerifier":"source-structure","kind":"contract","repairBoundary":"skills/demo/SKILL.md","scenario":"The doc omits the phrase.","visibility":"candidate"}',
-  '{"expectedOutcomes":["the agent runs the wrapper"],"failureMode":"x","fixture":"fixture-a","forbiddenOutcomes":["the agent bypasses the wrapper"],"hardAssertions":[{"expected":"repo-search","id":"h1","kind":"trace-contains"}],"id":"behavior-case","kind":"behavior","repairBoundary":"skills/demo/","rubricAxes":{"negative-constraint-adherence":"no bypass","schema-diff-integrity":"unchanged schema","scope-discipline":"stays in the skill","step-sequence-compliance":"wrapper first"},"split":"train","task":"do a thing","taskFamily":"demo"}',
+  '{"expectedOutcomes":["the agent runs the wrapper"],"failureMode":"x","fixture":"fixture-a","forbiddenOutcomes":["the agent bypasses the wrapper"],"hardAssertions":[{"expected":"local-rag","id":"h1","kind":"trace-contains"}],"id":"behavior-case","kind":"behavior","repairBoundary":"skills/demo/","rubricAxes":{"negative-constraint-adherence":"no bypass","schema-diff-integrity":"unchanged schema","scope-discipline":"stays in the skill","step-sequence-compliance":"wrapper first"},"split":"train","task":"do a thing","taskFamily":"demo"}',
 ].join('\n');
 
 const evidenceText = `${normalizedText(SOURCE_TEXT)}\n${normalizedText(LINKED_TEXT)}`;
@@ -118,9 +118,7 @@ describe('compileEvalConfig', () => {
     const first = written.tests[0];
     expect(first.description).toBe('wrapper-required');
     expect(first.vars.evidence).toBe(evidenceText);
-    expect(first.assert).toEqual([
-      { type: 'contains', value: 'Use `/repo-search` for discovery.' },
-    ]);
+    expect(first.assert).toEqual([{ type: 'contains', value: 'Use `/local-rag` for discovery.' }]);
     expect(written.tests[1].assert).toEqual([{ type: 'not-contains', value: 'forbidden phrase' }]);
   });
 
@@ -372,7 +370,7 @@ describe('parity with the engine', () => {
       text: SOURCE_TEXT,
     });
     expect(checks.every((check) => check.status === 'passed')).toBe(true);
-    expect(evidenceText.includes('Use `/repo-search` for discovery.')).toBe(true);
+    expect(evidenceText.includes('Use `/local-rag` for discovery.')).toBe(true);
     expect(evidenceText.includes('forbidden phrase')).toBe(false);
   });
 });

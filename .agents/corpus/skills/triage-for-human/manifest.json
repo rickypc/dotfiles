@@ -123,7 +123,7 @@
   "sourceRubric": "corpus/skills/triage-for-human/rubric.md",
   "sources": [
     {
-      "sha256": "2a4f1737e2629e8073ea88186032b7b4f449dbecd0a35d1fb85656f2fc9f84c1",
+      "sha256": "bc8228e5c1a1dac2aaf03c0a198083624353f191dfe37919e2a9ed53224cf0cf",
       "sourcePath": "skills/triage-for-human/SKILL.md"
     },
     {

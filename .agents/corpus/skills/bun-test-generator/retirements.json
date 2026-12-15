@@ -95,6 +95,10 @@
     {
       "caseId": "atom:r-82422dcc3a",
       "reason": "The probe-evidence duplicate was removed by rewording the pass-rate sentence so the frontmatter minimumPassRate entry appears exactly once; the 100 percent pass-rate rule is unchanged."
+    },
+    {
+      "caseId": "atom:r-b9dab870b7",
+      "reason": "The canonical test-path rule was restated as an explicit source-to-test mapping; the superseded atom is retired."
     }
   ]
 }

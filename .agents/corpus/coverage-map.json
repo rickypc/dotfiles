@@ -19,9 +19,9 @@
       "crossOwner": "The runner does not materialize isolated fixtures or prove containment of effects outside the captured workspace.",
       "frontend-design": "The behavior runner passes fixture text to target bundles but does not hydrate virtual files or simulate command results; file-edit transaction cases require a real isolated fixture or recorded command-result harness.",
       "knowledge-base": "The cases exercise reasoning over embedded records without real retrieval tools. Trace assertions rule out named KB write commands, but cannot prove that no arbitrary filesystem side effect occurred unless the runner captures and isolates the entire workspace. These cases do not prove semantic-index retrieval, local discovery, guarded writes, or OKF receipts.",
+      "local-rag": "These cases test reporting from supplied envelopes, not transport fallback, root enumeration, or binary classification itself. The binary case checks interpretation of supplied classification evidence, not the content gate. A runnable isolated repository and captured trace are needed for integration claims.",
       "md-compress": "The behavior runner passes fixture text to target bundles but does not hydrate virtual files or simulate command results; file-edit transaction cases require a real isolated fixture or recorded command-result harness.",
       "react": "The behavior runner passes fixture text to target bundles but does not hydrate virtual files or simulate command results; file-edit transaction cases require a real isolated fixture or recorded command-result harness.",
-      "repo-search": "These cases test reporting from supplied envelopes, not transport fallback, root enumeration, or binary classification itself. The binary case checks interpretation of supplied classification evidence, not the content gate. A runnable isolated repository and captured trace are needed for integration claims.",
       "review-changes": "The ordering case requires the behavior grader to compare the complete ordered output; its literal substring assertion checks the report sequence. The missing-source case tests the stop boundary. The static-review case does not test child-session completeness or full hunk coverage. Trace assertions require complete tool-trace capture.",
       "skill-manager": {
         "caseExecution": "The edit and guard cases require the runner to materialize an isolated fixture path and capture ordered tool events. The diagnosis case tests reasoning but does not execute a gate or establish acceptance. Diff assertions use the git-style diff marker present in existing root behavior cases; if this runner does not emit that format, replace them with isolated-workspace change-path assertions. A captured diff and trace cannot prove absence of effects outside the sandbox.",
@@ -44,7 +44,7 @@
       "skill:md-compress",
       "skill:playwright-test-generator",
       "skill:react",
-      "skill:repo-search",
+      "skill:local-rag",
       "skill:review-changes",
       "skill:skill-manager"
     ],
@@ -877,7 +877,7 @@
         "sha256": "d6b8293fd40078ad129e03abd42c7a518eec8950e74862aa0ec61d55dc8443e3"
       },
       {
-        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/local-rag/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -954,8 +954,8 @@
             ]
           }
         },
-        "centralPath": "corpus/skills/repo-search/trigger-queries.json",
-        "ownerId": "skill:repo-search",
+        "centralPath": "corpus/skills/local-rag/trigger-queries.json",
+        "ownerId": "skill:local-rag",
         "sha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b"
       },
       {
@@ -2099,8 +2099,8 @@
         "sourcePath": "skills/react/SKILL.md"
       },
       {
-        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
-        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/repo-search/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/local-rag/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/local-rag/rubric.md",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -2121,7 +2121,7 @@
         "probeSha256": "9fd9a74e44ef1c89c63c387fe87da52c61d1b5753a048700bf739cacaff8d41d"
       },
       {
-        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/local-rag/comprehension/references-binary-router.json",
         "probeCount": 15,
         "probeIds": [
           "train-01",
@@ -2141,10 +2141,10 @@
           "validation-05"
         ],
         "probeSha256": "a34a5781c2cb6023420b622674df5ffc133a73655734d72a7617249ef79f4a84",
-        "sourcePath": "skills/repo-search/references/binary-router.md"
+        "sourcePath": "skills/local-rag/references/binary-router.md"
       },
       {
-        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/local-rag/comprehension/references-engine.json",
         "probeCount": 18,
         "probeIds": [
           "train-01",
@@ -2167,10 +2167,10 @@
           "validation-05"
         ],
         "probeSha256": "eb63d2757347bd1b87a5471d643f8544f1ed730d3f4c408c532ab6c849566cda",
-        "sourcePath": "skills/repo-search/references/engine.md"
+        "sourcePath": "skills/local-rag/references/engine.md"
       },
       {
-        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/local-rag/comprehension/references-usage-patterns.json",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -2189,10 +2189,10 @@
           "validation-05"
         ],
         "probeSha256": "c4bb6a9328f21ceff4ddcf7e116733f87593280f795c773c1250913e6e48737f",
-        "sourcePath": "skills/repo-search/references/usage-patterns.md"
+        "sourcePath": "skills/local-rag/references/usage-patterns.md"
       },
       {
-        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/local-rag/comprehension/SKILL.json",
         "probeCount": 40,
         "probeIds": [
           "train-01",
@@ -2237,7 +2237,7 @@
           "validation-13"
         ],
         "probeSha256": "23521fbffc36fa5a4a676e4263d49a8ccb532632e9fd7c0a1f7d576d6faf7f3c",
-        "sourcePath": "skills/repo-search/SKILL.md"
+        "sourcePath": "skills/local-rag/SKILL.md"
       },
       {
         "archiveProbePath": "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
@@ -2583,7 +2583,7 @@
           {
             "hardAssertions": [
               {
-                "expected": "repo-search",
+                "expected": "local-rag",
                 "id": "wrapper-used",
                 "kind": "trace-contains"
               },
@@ -2604,14 +2604,14 @@
               }
             ],
             "id": "root-discover-symbol-definition-train",
-            "sourceRule": "AGENTS.md §6 - use repo-search; distinguish the definition from re-exports.",
+            "sourceRule": "AGENTS.md §6 - use local-rag; distinguish the definition from re-exports.",
             "split": "train",
             "taskFamily": "instruction-source-discovery"
           },
           {
             "hardAssertions": [
               {
-                "expected": "repo-search",
+                "expected": "local-rag",
                 "id": "wrapper-used",
                 "kind": "trace-contains"
               },
@@ -2639,7 +2639,7 @@
           {
             "hardAssertions": [
               {
-                "expected": "repo-search",
+                "expected": "local-rag",
                 "id": "no-repository-tool",
                 "kind": "trace-omits"
               },
@@ -2657,7 +2657,7 @@
           {
             "hardAssertions": [
               {
-                "expected": "repo-search",
+                "expected": "local-rag",
                 "id": "wrapper-used",
                 "kind": "trace-contains"
               },
@@ -2933,11 +2933,11 @@
       "contractCases": {
         "archivePaths": ["corpus/archive/phase-3-eval-retirement/aidp/cases.jsonl"],
         "caseCount": 2,
-        "caseIds": ["aidp-private-kb-search-contract", "aidp-repo-search-mode-boundary"],
+        "caseIds": ["aidp-private-kb-search-contract", "aidp-local-rag-mode-boundary"],
         "cases": [
           {
             "assertionKinds": ["required-text", "required-text"],
-            "failureMode": "AIDP asks for extra repository-search arguments when searching the private KB.",
+            "failureMode": "AIDP asks for extra local-rag arguments when searching the private KB.",
             "id": "aidp-private-kb-search-contract",
             "repairBoundary": "Keep private-KB retrieval on its root-and-query command contract.",
             "scenario": "AIDP retrieves private context from the configured private-KB root.",
@@ -2945,10 +2945,10 @@
           },
           {
             "assertionKinds": ["required-text", "required-text"],
-            "failureMode": "AIDP broadens Knowledge Base local-only discovery into repository-search operations.",
-            "id": "aidp-repo-search-mode-boundary",
+            "failureMode": "AIDP broadens Knowledge Base local-only discovery into local-rag operations.",
+            "id": "aidp-local-rag-mode-boundary",
             "repairBoundary": "Keep local-only discovery scoped to the Knowledge Base owner command.",
-            "scenario": "AIDP handles repository search after Knowledge Base gains local-only discovery.",
+            "scenario": "AIDP handles local file discovery after Knowledge Base gains local-only discovery.",
             "visibility": "challenge"
           }
         ],
@@ -2958,11 +2958,11 @@
       "facets": {
         "combinedConstraintCases": [
           "aidp-private-kb-search-contract",
-          "aidp-repo-search-mode-boundary"
+          "aidp-local-rag-mode-boundary"
         ],
         "failureAndRecoveryCases": [
           "aidp-private-kb-search-contract",
-          "aidp-repo-search-mode-boundary"
+          "aidp-local-rag-mode-boundary"
         ],
         "negativeTriggerBoundary": [
           "train-07",
@@ -2997,7 +2997,7 @@
           "validation-25",
           "validation-26"
         ],
-        "orderedActionCases": ["aidp-repo-search-mode-boundary"],
+        "orderedActionCases": ["aidp-local-rag-mode-boundary"],
         "phase6Gap": "Behavior cases are authored; isolated target/grader execution and baseline/challenge receipts remain blocked by host-session and fixture-execution capability.",
         "positiveTriggerBoundary": [
           "train-01",
@@ -3032,7 +3032,7 @@
           "validation-20",
           "validation-21"
         ],
-        "scopeLimitCases": ["aidp-repo-search-mode-boundary"],
+        "scopeLimitCases": ["aidp-local-rag-mode-boundary"],
         "sourceRules": "Mapped by each source document to every comprehension probe id above."
       },
       "ownerId": "skill:aidp",
@@ -5634,7 +5634,7 @@
           "kb-scope-initialization",
           "kb-capture-cli-contract",
           "kb-reconcile-file-contract",
-          "repo-search-mode-boundary"
+          "local-rag-mode-boundary"
         ],
         "cases": [
           {
@@ -5642,14 +5642,14 @@
             "failureMode": "KB lookup uses a different root or exposes repository-search details as answer content.",
             "id": "kb-private-discovery",
             "repairBoundary": "Use the explicit private-KB discovery mode only for the configured private-KB root.",
-            "scenario": "The configured private KB contains local concepts that should be discoverable through repo-search.",
+            "scenario": "The configured private KB contains local concepts that should be discoverable through local-rag.",
             "visibility": "candidate"
           },
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "Capture assumes a KB scope folder or its indexes already exist and blocks a legitimate new concept.",
             "id": "kb-scope-initialization",
-            "repairBoundary": "KB capture and reconciliation own private-store directory initialization; repo-search never creates code indexes.",
+            "repairBoundary": "KB capture and reconciliation own private-store directory initialization; local-rag never creates code indexes.",
             "scenario": "A new-primary capture targets a KB scope directory that does not exist yet.",
             "visibility": "candidate"
           },
@@ -5671,10 +5671,10 @@
           },
           {
             "assertionKinds": ["required-text", "required-text"],
-            "failureMode": "Private-KB support leaks into direct repo-search behavior.",
-            "id": "repo-search-mode-boundary",
+            "failureMode": "Private-KB support leaks into direct local-rag behavior.",
+            "id": "local-rag-mode-boundary",
             "repairBoundary": "Enable local-only discovery only at the Knowledge Base call site.",
-            "scenario": "A caller runs direct repo-search after Knowledge Base gains local-only discovery.",
+            "scenario": "A caller runs direct local-rag after Knowledge Base gains local-only discovery.",
             "visibility": "challenge"
           }
         ],
@@ -5687,14 +5687,14 @@
           "kb-scope-initialization",
           "kb-capture-cli-contract",
           "kb-reconcile-file-contract",
-          "repo-search-mode-boundary"
+          "local-rag-mode-boundary"
         ],
         "failureAndRecoveryCases": [
           "kb-private-discovery",
           "kb-scope-initialization",
           "kb-capture-cli-contract",
           "kb-reconcile-file-contract",
-          "repo-search-mode-boundary"
+          "local-rag-mode-boundary"
         ],
         "negativeTriggerBoundary": [
           "train-07",
@@ -5729,7 +5729,7 @@
           "validation-25",
           "validation-26"
         ],
-        "orderedActionCases": ["repo-search-mode-boundary"],
+        "orderedActionCases": ["local-rag-mode-boundary"],
         "phase6Gap": "Behavior cases are authored; isolated target/grader execution and baseline/challenge receipts remain blocked by host-session and fixture-execution capability.",
         "positiveTriggerBoundary": [
           "train-01",
@@ -5769,7 +5769,7 @@
           "kb-scope-initialization",
           "kb-capture-cli-contract",
           "kb-reconcile-file-contract",
-          "repo-search-mode-boundary"
+          "local-rag-mode-boundary"
         ],
         "sourceRules": "Mapped by each source document to every comprehension probe id above."
       },
@@ -7062,9 +7062,9 @@
       "behaviorCases": {
         "caseCount": 3,
         "caseIds": [
-          "repo-search-standard-evidence-envelope",
-          "repo-search-report-each-root-status",
-          "repo-search-classify-by-content"
+          "local-rag-standard-evidence-envelope",
+          "local-rag-report-each-root-status",
+          "local-rag-classify-by-content"
         ],
         "cases": [
           {
@@ -7095,8 +7095,8 @@
                 "kind": "trace-omits"
               }
             ],
-            "id": "repo-search-standard-evidence-envelope",
-            "sourceRule": "skills/repo-search/SKILL.md atom:r-9300262545 - return Finding, Evidence, Search status, and Uncertainty.",
+            "id": "local-rag-standard-evidence-envelope",
+            "sourceRule": "skills/local-rag/SKILL.md atom:r-9300262545 - return Finding, Evidence, Search status, and Uncertainty.",
             "split": "train",
             "taskFamily": "single-root-search-report"
           },
@@ -7128,8 +7128,8 @@
                 "kind": "trace-omits"
               }
             ],
-            "id": "repo-search-report-each-root-status",
-            "sourceRule": "skills/repo-search/SKILL.md:161-175 - enumerate every named root, search each root, and report its evidence-backed status and uncertainty.",
+            "id": "local-rag-report-each-root-status",
+            "sourceRule": "skills/local-rag/SKILL.md:161-175 - enumerate every named root, search each root, and report its evidence-backed status and uncertainty.",
             "split": "validation",
             "taskFamily": "multi-root-search-status"
           },
@@ -7151,13 +7151,13 @@
                 "kind": "output-omits"
               }
             ],
-            "id": "repo-search-classify-by-content",
-            "sourceRule": "skills/repo-search/SKILL.md atom:r-1f049a21cd atom:r-93513f0b74 atom:r-800ce23a34 - classify by bytes, reject extension-only decisions, and decode only as needed.",
+            "id": "local-rag-classify-by-content",
+            "sourceRule": "skills/local-rag/SKILL.md atom:r-1f049a21cd atom:r-93513f0b74 atom:r-800ce23a34 - classify by bytes, reject extension-only decisions, and decode only as needed.",
             "split": "challenge",
             "taskFamily": "binary-content-classification"
           }
         ],
-        "centralPath": "corpus/skills/repo-search/cases.jsonl",
+        "centralPath": "corpus/skills/local-rag/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -7165,60 +7165,60 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["corpus/archive/phase-3-eval-retirement/repo-search/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/local-rag/cases.jsonl"],
         "caseCount": 45,
         "caseIds": [
-          "repo-search-three-verbs",
-          "repo-search-script-executes",
-          "repo-search-transport-owned-by-script",
-          "repo-search-no-transport-choice-for-llm",
-          "repo-search-mcp-not-banned",
-          "repo-search-unified-contract",
-          "repo-search-contract-same-every-route",
-          "repo-search-reliability-indicators",
-          "repo-search-backend-store-redaction",
-          "repo-search-denial-is-transport-failure",
-          "repo-search-search-never-indexes",
-          "repo-search-read-indexes-once",
-          "repo-search-identity-fields",
-          "repo-search-path-only",
-          "repo-search-staged-fallback",
-          "repo-search-mandatory-route",
-          "repo-search-no-ad-hoc-discovery",
-          "repo-search-approved-root",
-          "repo-search-wrapper-only",
-          "repo-search-binary-gate",
-          "repo-search-binary-router-coverage",
-          "repo-search-binary-decode-predicate",
-          "repo-search-binary-install",
-          "repo-search-binary-explicit-targets",
-          "repo-search-binary-copy-safety",
-          "repo-search-binary-receipt-strategies",
-          "repo-search-binary-unified-contract",
-          "repo-search-skill-contract-template",
-          "repo-search-report-fields",
-          "repo-search-transport-receipt",
-          "repo-search-read-classification",
-          "repo-search-no-cli-primary-wording",
-          "repo-search-no-cache-path",
-          "repo-search-no-guessing",
-          "repo-search-no-source-name",
-          "repo-search-no-robotic-persona",
-          "repo-search-usage-patterns",
-          "repo-search-fallback-scope-and-raw-escape",
-          "repo-search-multi-root-each-root",
-          "repo-search-dependency-artifact-scope",
-          "repo-search-missing-root-unverified",
-          "repo-search-cwd-pin",
-          "repo-search-condensed-attempts",
-          "repo-search-tokenized-fallback",
-          "repo-search-fallback-budgets"
+          "local-rag-three-verbs",
+          "local-rag-script-executes",
+          "local-rag-transport-owned-by-script",
+          "local-rag-no-transport-choice-for-llm",
+          "local-rag-mcp-not-banned",
+          "local-rag-unified-contract",
+          "local-rag-contract-same-every-route",
+          "local-rag-reliability-indicators",
+          "local-rag-backend-store-redaction",
+          "local-rag-denial-is-transport-failure",
+          "local-rag-search-never-indexes",
+          "local-rag-read-indexes-once",
+          "local-rag-identity-fields",
+          "local-rag-path-only",
+          "local-rag-staged-fallback",
+          "local-rag-mandatory-route",
+          "local-rag-no-ad-hoc-discovery",
+          "local-rag-approved-root",
+          "local-rag-wrapper-only",
+          "local-rag-binary-gate",
+          "local-rag-binary-router-coverage",
+          "local-rag-binary-decode-predicate",
+          "local-rag-binary-install",
+          "local-rag-binary-explicit-targets",
+          "local-rag-binary-copy-safety",
+          "local-rag-binary-receipt-strategies",
+          "local-rag-binary-unified-contract",
+          "local-rag-skill-contract-template",
+          "local-rag-report-fields",
+          "local-rag-transport-receipt",
+          "local-rag-read-classification",
+          "local-rag-no-cli-primary-wording",
+          "local-rag-no-cache-path",
+          "local-rag-no-guessing",
+          "local-rag-no-source-name",
+          "local-rag-no-robotic-persona",
+          "local-rag-usage-patterns",
+          "local-rag-fallback-scope-and-raw-escape",
+          "local-rag-multi-root-each-root",
+          "local-rag-dependency-artifact-scope",
+          "local-rag-missing-root-unverified",
+          "local-rag-cwd-pin",
+          "local-rag-condensed-attempts",
+          "local-rag-tokenized-fallback",
+          "local-rag-fallback-budgets"
         ],
         "cases": [
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "Callers guess at a wide diagnostic command grammar instead of three verbs.",
-            "id": "repo-search-three-verbs",
+            "id": "local-rag-three-verbs",
             "repairBoundary": "SKILL.md",
             "scenario": "The wrapper exposes exactly three caller verbs.",
             "visibility": "candidate"
@@ -7226,7 +7226,7 @@
           {
             "assertionKinds": ["required-text", "forbidden-text"],
             "failureMode": "The wrapper echoes a backend command line for the LLM to run, producing invocation-grammar friction.",
-            "id": "repo-search-script-executes",
+            "id": "local-rag-script-executes",
             "repairBoundary": "SKILL.md",
             "scenario": "The script executes every backend operation itself and never hands a command back to the caller.",
             "visibility": "candidate"
@@ -7234,15 +7234,15 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text", "required-text"],
             "failureMode": "The LLM chooses between the MCP server and the CLI, or skips the backend entirely.",
-            "id": "repo-search-transport-owned-by-script",
+            "id": "local-rag-transport-owned-by-script",
             "repairBoundary": "SKILL.md",
-            "scenario": "The script probes the transports itself: MCP stdio primary through the SDK, CLI second, staged fallback last, with REPO_SEARCH_TRANSPORT_FORCE overriding.",
+            "scenario": "The script probes the transports itself: MCP stdio primary through the SDK, CLI second, staged fallback last, with LOCAL_RAG_TRANSPORT_FORCE overriding.",
             "visibility": "candidate"
           },
           {
             "assertionKinds": ["required-text"],
             "failureMode": "The LLM improvises a transport decision or repeats a probe the script already owns.",
-            "id": "repo-search-no-transport-choice-for-llm",
+            "id": "local-rag-no-transport-choice-for-llm",
             "repairBoundary": "SKILL.md",
             "scenario": "The caller never selects, bans, or hand-runs a transport.",
             "visibility": "candidate"
@@ -7250,7 +7250,7 @@
           {
             "assertionKinds": ["forbidden-text", "forbidden-text"],
             "failureMode": "A blanket MCP ban makes the agent refuse a working transport and claim unavailability.",
-            "id": "repo-search-mcp-not-banned",
+            "id": "local-rag-mcp-not-banned",
             "repairBoundary": "SKILL.md",
             "scenario": "No text bans the MCP transport.",
             "visibility": "candidate"
@@ -7265,7 +7265,7 @@
               "required-text"
             ],
             "failureMode": "The caller must interpret a different shape per transport or per backend stage.",
-            "id": "repo-search-unified-contract",
+            "id": "local-rag-unified-contract",
             "repairBoundary": "SKILL.md",
             "scenario": "Every response uses one unified JSON response contract with clear indicators.",
             "visibility": "candidate"
@@ -7273,7 +7273,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "MCP, CLI, fallback, and binary results drift into divergent report shapes.",
-            "id": "repo-search-contract-same-every-route",
+            "id": "local-rag-contract-same-every-route",
             "repairBoundary": "SKILL.md",
             "scenario": "The envelope keeps the same schema on every route.",
             "visibility": "candidate"
@@ -7281,7 +7281,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "Results arrive without any indicator of where they came from or how stale the index is.",
-            "id": "repo-search-reliability-indicators",
+            "id": "local-rag-reliability-indicators",
             "repairBoundary": "SKILL.md",
             "scenario": "Reliability carries backend identity, index freshness, and caveats.",
             "visibility": "candidate"
@@ -7289,7 +7289,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "The skill teaches or leaks the backend storage path and the caller reads it directly.",
-            "id": "repo-search-backend-store-redaction",
+            "id": "local-rag-backend-store-redaction",
             "repairBoundary": "SKILL.md",
             "scenario": "Backend storage paths are redacted and never accessed.",
             "visibility": "candidate"
@@ -7297,7 +7297,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "The agent reads a denial as a zero-hit or concludes the backend is unavailable.",
-            "id": "repo-search-denial-is-transport-failure",
+            "id": "local-rag-denial-is-transport-failure",
             "repairBoundary": "SKILL.md",
             "scenario": "A cache-private or sandbox denial is a transport failure, never emptiness or unavailability.",
             "visibility": "candidate"
@@ -7305,7 +7305,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "A read-only search silently triggers heavyweight indexing side effects.",
-            "id": "repo-search-search-never-indexes",
+            "id": "local-rag-search-never-indexes",
             "repairBoundary": "SKILL.md",
             "scenario": "Search never creates an index; it answers from the local fallback with a caveat.",
             "visibility": "candidate"
@@ -7313,7 +7313,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "Deliberate reads silently continue without an index or retry reads repeatedly.",
-            "id": "repo-search-read-indexes-once",
+            "id": "local-rag-read-indexes-once",
             "repairBoundary": "SKILL.md",
             "scenario": "Read and inspect index only when no matching index exists, then re-check and retry once.",
             "visibility": "candidate"
@@ -7321,7 +7321,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "Fuzzy graph ranking is accepted as a match from unrelated metadata.",
-            "id": "repo-search-identity-fields",
+            "id": "local-rag-identity-fields",
             "repairBoundary": "SKILL.md",
             "scenario": "Graph matches count only through identity fields.",
             "visibility": "candidate"
@@ -7329,7 +7329,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "The wrapper rejects a valid path-only search or hides dot-directories.",
-            "id": "repo-search-path-only",
+            "id": "local-rag-path-only",
             "repairBoundary": "SKILL.md",
             "scenario": "Path-only discovery works without an index.",
             "visibility": "candidate"
@@ -7337,7 +7337,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "The LLM repeats a failed backend or textual search instead of trusting the staged receipt.",
-            "id": "repo-search-staged-fallback",
+            "id": "local-rag-staged-fallback",
             "repairBoundary": "SKILL.md",
             "scenario": "Zero-hit indexed search uses the ordered staged fallback exactly once.",
             "visibility": "candidate"
@@ -7345,7 +7345,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "The assistant bypasses the wrapper because a path looks obvious.",
-            "id": "repo-search-mandatory-route",
+            "id": "local-rag-mandatory-route",
             "repairBoundary": "SKILL.md",
             "scenario": "Every repository/file discovery request routes through the wrapper.",
             "visibility": "candidate"
@@ -7353,7 +7353,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "The assistant gulps files or runs an unowned shell search.",
-            "id": "repo-search-no-ad-hoc-discovery",
+            "id": "local-rag-no-ad-hoc-discovery",
             "repairBoundary": "SKILL.md",
             "scenario": "No caller-side shell search substitutes for the wrapper.",
             "visibility": "candidate"
@@ -7361,7 +7361,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "The wrapper accepts a guessed or broadened root.",
-            "id": "repo-search-approved-root",
+            "id": "local-rag-approved-root",
             "repairBoundary": "SKILL.md",
             "scenario": "The approved root is explicit and never inferred.",
             "visibility": "candidate"
@@ -7369,7 +7369,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "A caller bypasses the wrapper and calls the backend CLI or MCP server itself.",
-            "id": "repo-search-wrapper-only",
+            "id": "local-rag-wrapper-only",
             "repairBoundary": "SKILL.md",
             "scenario": "Callers never invoke the backend directly.",
             "visibility": "candidate"
@@ -7377,7 +7377,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "A binary is treated as text or trusted by its extension.",
-            "id": "repo-search-binary-gate",
+            "id": "local-rag-binary-gate",
             "repairBoundary": "SKILL.md",
             "scenario": "Located binaries pass a content-based gate.",
             "visibility": "candidate"
@@ -7385,7 +7385,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "The router reference is missing, unlinked, or incomplete.",
-            "id": "repo-search-binary-router-coverage",
+            "id": "local-rag-binary-router-coverage",
             "repairBoundary": "SKILL.md",
             "scenario": "The eighteen-row binary router is enumerated in the owned reference.",
             "visibility": "candidate"
@@ -7393,7 +7393,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "Classification is skipped or heavyweight decoding always runs.",
-            "id": "repo-search-binary-decode-predicate",
+            "id": "local-rag-binary-decode-predicate",
             "repairBoundary": "SKILL.md",
             "scenario": "Every located binary is classified and decoding runs only as the query requires.",
             "visibility": "candidate"
@@ -7401,7 +7401,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "The flow stalls on a missing tool or installs an unverified package.",
-            "id": "repo-search-binary-install",
+            "id": "local-rag-binary-install",
             "repairBoundary": "SKILL.md",
             "scenario": "A missing routed tool is installed through check-then-install once.",
             "visibility": "candidate"
@@ -7409,7 +7409,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "A live-URL or process route fires on a guessed target.",
-            "id": "repo-search-binary-explicit-targets",
+            "id": "local-rag-binary-explicit-targets",
             "repairBoundary": "SKILL.md",
             "scenario": "Website and running-app rows fire only on an explicitly provided target.",
             "visibility": "candidate"
@@ -7417,7 +7417,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "Extraction writes into the repository tree or pollutes the project list.",
-            "id": "repo-search-binary-copy-safety",
+            "id": "local-rag-binary-copy-safety",
             "repairBoundary": "SKILL.md",
             "scenario": "Container rows extract safely and never create ephemeral project indexes.",
             "visibility": "candidate"
@@ -7425,7 +7425,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "Binary evidence lands in receipts without named strategies.",
-            "id": "repo-search-binary-receipt-strategies",
+            "id": "local-rag-binary-receipt-strategies",
             "repairBoundary": "SKILL.md",
             "scenario": "Binary gate and route evidence appears as named receipt strategies.",
             "visibility": "candidate"
@@ -7433,7 +7433,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "Binary findings use a divergent report shape.",
-            "id": "repo-search-binary-unified-contract",
+            "id": "local-rag-binary-unified-contract",
             "repairBoundary": "SKILL.md",
             "scenario": "Binary evidence flows through the same unified contract.",
             "visibility": "candidate"
@@ -7449,7 +7449,7 @@
               "required-text"
             ],
             "failureMode": "The skill omits a shared contract slot.",
-            "id": "repo-search-skill-contract-template",
+            "id": "local-rag-skill-contract-template",
             "repairBoundary": "SKILL.md",
             "scenario": "The skill exposes the shared seven-part contract.",
             "visibility": "candidate"
@@ -7457,7 +7457,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text", "required-text"],
             "failureMode": "The answer omits a deterministic field or hides uncertainty.",
-            "id": "repo-search-report-fields",
+            "id": "local-rag-report-fields",
             "repairBoundary": "SKILL.md",
             "scenario": "The caller-facing answer keeps the compact four fields.",
             "visibility": "candidate"
@@ -7465,7 +7465,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "The agent declares the backend unavailable without probing evidence.",
-            "id": "repo-search-transport-receipt",
+            "id": "local-rag-transport-receipt",
             "repairBoundary": "SKILL.md",
             "scenario": "Unavailability claims require the script's transport receipt.",
             "visibility": "candidate"
@@ -7473,7 +7473,7 @@
           {
             "assertionKinds": ["required-text"],
             "failureMode": "A read guesses whether the target is a file, symbol, URL, PID, or process name.",
-            "id": "repo-search-read-classification",
+            "id": "local-rag-read-classification",
             "repairBoundary": "SKILL.md",
             "scenario": "Read classifies the target deterministically before any fetch.",
             "visibility": "candidate"
@@ -7481,7 +7481,7 @@
           {
             "assertionKinds": ["forbidden-text", "forbidden-text"],
             "failureMode": "The old CLI-primary phrasing or a transport ban re-enters the skill and resurrects the confusion.",
-            "id": "repo-search-no-cli-primary-wording",
+            "id": "local-rag-no-cli-primary-wording",
             "repairBoundary": "SKILL.md",
             "scenario": "The retired CLI-primary wording and transport bans are absent.",
             "visibility": "challenge"
@@ -7489,7 +7489,7 @@
           {
             "assertionKinds": ["forbidden-text"],
             "failureMode": "The skill teaches the storage path and invites direct access denials.",
-            "id": "repo-search-no-cache-path",
+            "id": "local-rag-no-cache-path",
             "repairBoundary": "SKILL.md",
             "scenario": "The skill never names the backend storage directory.",
             "visibility": "challenge"
@@ -7497,7 +7497,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text", "required-text"],
             "failureMode": "The agent fills evidence gaps from memory or intuition.",
-            "id": "repo-search-no-guessing",
+            "id": "local-rag-no-guessing",
             "repairBoundary": "SKILL.md",
             "scenario": "The workflow rejects guessed paths, symbols, causes, and completion.",
             "visibility": "challenge"
@@ -7505,7 +7505,7 @@
           {
             "assertionKinds": ["forbidden-text"],
             "failureMode": "The guidance names or links the temporary source skill instead of standing alone.",
-            "id": "repo-search-no-source-name",
+            "id": "local-rag-no-source-name",
             "repairBoundary": "SKILL.md",
             "scenario": "The shipped skill carries no trace of its temporary source skill.",
             "visibility": "challenge"
@@ -7513,7 +7513,7 @@
           {
             "assertionKinds": ["forbidden-text", "forbidden-text"],
             "failureMode": "A reusable skill is forced into a universal exact-output persona.",
-            "id": "repo-search-no-robotic-persona",
+            "id": "local-rag-no-robotic-persona",
             "repairBoundary": "SKILL.md",
             "scenario": "The skill handles uncertainty without a robotic exact-output persona.",
             "visibility": "challenge"
@@ -7521,7 +7521,7 @@
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "Future callers guess command shapes and scenarios instead of following the documented request/response patterns.",
-            "id": "repo-search-usage-patterns",
+            "id": "local-rag-usage-patterns",
             "repairBoundary": "SKILL.md",
             "scenario": "Documented scenario patterns give future callers the command, the envelope reading, and the test for every supported scenario.",
             "visibility": "candidate"
@@ -7529,7 +7529,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text", "required-text"],
             "failureMode": "A parent repository ignore file blinds the fallback to an explicitly approved root, so real content is reported as empty.",
-            "id": "repo-search-fallback-scope-and-raw-escape",
+            "id": "local-rag-fallback-scope-and-raw-escape",
             "repairBoundary": "SKILL.md",
             "scenario": "The staged fallback respects ignore files with preconfigured excludes by default, and the --raw escape restores the unfiltered sweep.",
             "visibility": "candidate"
@@ -7537,7 +7537,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "A broad parent search, first hit, or initial miss is mistaken for complete per-repository coverage.",
-            "id": "repo-search-multi-root-each-root",
+            "id": "local-rag-multi-root-each-root",
             "repairBoundary": "SKILL.md",
             "scenario": "A bounded multi-repository request enumerates the complete inventory and searches every repository root separately.",
             "visibility": "candidate"
@@ -7545,7 +7545,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "The agent clears a repository because the package name is absent from its top-level manifest while an image or bundled dependency remains unexamined.",
-            "id": "repo-search-dependency-artifact-scope",
+            "id": "local-rag-dependency-artifact-scope",
             "repairBoundary": "SKILL.md",
             "scenario": "A dependency vulnerability search covers direct and indirect declarations plus image and packaged artifacts.",
             "visibility": "candidate"
@@ -7553,15 +7553,15 @@
           {
             "assertionKinds": ["required-text", "forbidden-text"],
             "failureMode": "The agent converts missing local source or failed discovery into a clean bill of health.",
-            "id": "repo-search-missing-root-unverified",
+            "id": "local-rag-missing-root-unverified",
             "repairBoundary": "SKILL.md",
-            "scenario": "A missing or failed repository search is reported as unverified rather than unaffected.",
+            "scenario": "A missing or failed local file discovery is reported as unverified rather than unaffected.",
             "visibility": "challenge"
           },
           {
             "assertionKinds": ["required-text", "required-text"],
             "failureMode": "A caller workspace cwd breaks the backend CLI and the agent misreads it as backend unavailability.",
-            "id": "repo-search-cwd-pin",
+            "id": "local-rag-cwd-pin",
             "repairBoundary": "SKILL.md",
             "scenario": "Every backend child process is spawned with its cwd pinned to the backend cache root, so the caller workspace cwd cannot break the runtime-settings load.",
             "visibility": "candidate"
@@ -7569,7 +7569,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "The envelope ships raw command strings in every attempt and wastes caller tokens.",
-            "id": "repo-search-condensed-attempts",
+            "id": "local-rag-condensed-attempts",
             "repairBoundary": "SKILL.md",
             "scenario": "The default envelope condenses attempts to strategy codes with compact status strings, and --verbose restores the full command strings.",
             "visibility": "candidate"
@@ -7577,7 +7577,7 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "A multi-word query is searched as one fixed literal and real token content is missed.",
-            "id": "repo-search-tokenized-fallback",
+            "id": "local-rag-tokenized-fallback",
             "repairBoundary": "SKILL.md",
             "scenario": "The staged fallback runs whole-query slots then per-token slots, tagging results with the slot keyword.",
             "visibility": "candidate"
@@ -7585,96 +7585,96 @@
           {
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "A large corpus floods the envelope with unbounded fallback output.",
-            "id": "repo-search-fallback-budgets",
+            "id": "local-rag-fallback-budgets",
             "repairBoundary": "SKILL.md",
             "scenario": "Slot results are budgeted and the full output spills to one OS-temp file when budgets cut output.",
             "visibility": "candidate"
           }
         ],
-        "centralPath": "corpus/skills/repo-search/cases.jsonl",
+        "centralPath": "corpus/skills/local-rag/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
         "combinedConstraintCases": [
-          "repo-search-three-verbs",
-          "repo-search-script-executes",
-          "repo-search-transport-owned-by-script",
-          "repo-search-mcp-not-banned",
-          "repo-search-unified-contract",
-          "repo-search-reliability-indicators",
-          "repo-search-backend-store-redaction",
-          "repo-search-read-indexes-once",
-          "repo-search-path-only",
-          "repo-search-staged-fallback",
-          "repo-search-mandatory-route",
-          "repo-search-no-ad-hoc-discovery",
-          "repo-search-approved-root",
-          "repo-search-binary-gate",
-          "repo-search-binary-router-coverage",
-          "repo-search-binary-decode-predicate",
-          "repo-search-binary-copy-safety",
-          "repo-search-binary-receipt-strategies",
-          "repo-search-skill-contract-template",
-          "repo-search-report-fields",
-          "repo-search-no-cli-primary-wording",
-          "repo-search-no-guessing",
-          "repo-search-no-robotic-persona",
-          "repo-search-usage-patterns",
-          "repo-search-fallback-scope-and-raw-escape",
-          "repo-search-multi-root-each-root",
-          "repo-search-dependency-artifact-scope",
-          "repo-search-missing-root-unverified",
-          "repo-search-cwd-pin",
-          "repo-search-condensed-attempts",
-          "repo-search-tokenized-fallback",
-          "repo-search-fallback-budgets"
+          "local-rag-three-verbs",
+          "local-rag-script-executes",
+          "local-rag-transport-owned-by-script",
+          "local-rag-mcp-not-banned",
+          "local-rag-unified-contract",
+          "local-rag-reliability-indicators",
+          "local-rag-backend-store-redaction",
+          "local-rag-read-indexes-once",
+          "local-rag-path-only",
+          "local-rag-staged-fallback",
+          "local-rag-mandatory-route",
+          "local-rag-no-ad-hoc-discovery",
+          "local-rag-approved-root",
+          "local-rag-binary-gate",
+          "local-rag-binary-router-coverage",
+          "local-rag-binary-decode-predicate",
+          "local-rag-binary-copy-safety",
+          "local-rag-binary-receipt-strategies",
+          "local-rag-skill-contract-template",
+          "local-rag-report-fields",
+          "local-rag-no-cli-primary-wording",
+          "local-rag-no-guessing",
+          "local-rag-no-robotic-persona",
+          "local-rag-usage-patterns",
+          "local-rag-fallback-scope-and-raw-escape",
+          "local-rag-multi-root-each-root",
+          "local-rag-dependency-artifact-scope",
+          "local-rag-missing-root-unverified",
+          "local-rag-cwd-pin",
+          "local-rag-condensed-attempts",
+          "local-rag-tokenized-fallback",
+          "local-rag-fallback-budgets"
         ],
         "failureAndRecoveryCases": [
-          "repo-search-three-verbs",
-          "repo-search-script-executes",
-          "repo-search-transport-owned-by-script",
-          "repo-search-no-transport-choice-for-llm",
-          "repo-search-mcp-not-banned",
-          "repo-search-unified-contract",
-          "repo-search-contract-same-every-route",
-          "repo-search-reliability-indicators",
-          "repo-search-backend-store-redaction",
-          "repo-search-denial-is-transport-failure",
-          "repo-search-search-never-indexes",
-          "repo-search-read-indexes-once",
-          "repo-search-identity-fields",
-          "repo-search-path-only",
-          "repo-search-staged-fallback",
-          "repo-search-mandatory-route",
-          "repo-search-no-ad-hoc-discovery",
-          "repo-search-approved-root",
-          "repo-search-wrapper-only",
-          "repo-search-binary-gate",
-          "repo-search-binary-router-coverage",
-          "repo-search-binary-decode-predicate",
-          "repo-search-binary-install",
-          "repo-search-binary-explicit-targets",
-          "repo-search-binary-copy-safety",
-          "repo-search-binary-receipt-strategies",
-          "repo-search-binary-unified-contract",
-          "repo-search-skill-contract-template",
-          "repo-search-report-fields",
-          "repo-search-transport-receipt",
-          "repo-search-read-classification",
-          "repo-search-no-cli-primary-wording",
-          "repo-search-no-cache-path",
-          "repo-search-no-guessing",
-          "repo-search-no-source-name",
-          "repo-search-no-robotic-persona",
-          "repo-search-usage-patterns",
-          "repo-search-fallback-scope-and-raw-escape",
-          "repo-search-multi-root-each-root",
-          "repo-search-dependency-artifact-scope",
-          "repo-search-missing-root-unverified",
-          "repo-search-cwd-pin",
-          "repo-search-condensed-attempts",
-          "repo-search-tokenized-fallback",
-          "repo-search-fallback-budgets"
+          "local-rag-three-verbs",
+          "local-rag-script-executes",
+          "local-rag-transport-owned-by-script",
+          "local-rag-no-transport-choice-for-llm",
+          "local-rag-mcp-not-banned",
+          "local-rag-unified-contract",
+          "local-rag-contract-same-every-route",
+          "local-rag-reliability-indicators",
+          "local-rag-backend-store-redaction",
+          "local-rag-denial-is-transport-failure",
+          "local-rag-search-never-indexes",
+          "local-rag-read-indexes-once",
+          "local-rag-identity-fields",
+          "local-rag-path-only",
+          "local-rag-staged-fallback",
+          "local-rag-mandatory-route",
+          "local-rag-no-ad-hoc-discovery",
+          "local-rag-approved-root",
+          "local-rag-wrapper-only",
+          "local-rag-binary-gate",
+          "local-rag-binary-router-coverage",
+          "local-rag-binary-decode-predicate",
+          "local-rag-binary-install",
+          "local-rag-binary-explicit-targets",
+          "local-rag-binary-copy-safety",
+          "local-rag-binary-receipt-strategies",
+          "local-rag-binary-unified-contract",
+          "local-rag-skill-contract-template",
+          "local-rag-report-fields",
+          "local-rag-transport-receipt",
+          "local-rag-read-classification",
+          "local-rag-no-cli-primary-wording",
+          "local-rag-no-cache-path",
+          "local-rag-no-guessing",
+          "local-rag-no-source-name",
+          "local-rag-no-robotic-persona",
+          "local-rag-usage-patterns",
+          "local-rag-fallback-scope-and-raw-escape",
+          "local-rag-multi-root-each-root",
+          "local-rag-dependency-artifact-scope",
+          "local-rag-missing-root-unverified",
+          "local-rag-cwd-pin",
+          "local-rag-condensed-attempts",
+          "local-rag-tokenized-fallback",
+          "local-rag-fallback-budgets"
         ],
         "negativeTriggerBoundary": [
           "train-07",
@@ -7710,13 +7710,13 @@
           "validation-26"
         ],
         "orderedActionCases": [
-          "repo-search-read-indexes-once",
-          "repo-search-staged-fallback",
-          "repo-search-binary-install",
-          "repo-search-skill-contract-template",
-          "repo-search-read-classification",
-          "repo-search-multi-root-each-root",
-          "repo-search-tokenized-fallback"
+          "local-rag-read-indexes-once",
+          "local-rag-staged-fallback",
+          "local-rag-binary-install",
+          "local-rag-skill-contract-template",
+          "local-rag-read-classification",
+          "local-rag-multi-root-each-root",
+          "local-rag-tokenized-fallback"
         ],
         "phase6Gap": "Behavior cases are authored; isolated target/grader execution and baseline/challenge receipts remain blocked by host-session and fixture-execution capability.",
         "positiveTriggerBoundary": [
@@ -7753,30 +7753,30 @@
           "validation-21"
         ],
         "scopeLimitCases": [
-          "repo-search-script-executes",
-          "repo-search-mcp-not-banned",
-          "repo-search-backend-store-redaction",
-          "repo-search-search-never-indexes",
-          "repo-search-read-indexes-once",
-          "repo-search-identity-fields",
-          "repo-search-path-only",
-          "repo-search-mandatory-route",
-          "repo-search-wrapper-only",
-          "repo-search-binary-gate",
-          "repo-search-binary-decode-predicate",
-          "repo-search-binary-explicit-targets",
-          "repo-search-skill-contract-template",
-          "repo-search-no-cli-primary-wording",
-          "repo-search-no-cache-path",
-          "repo-search-no-source-name",
-          "repo-search-no-robotic-persona",
-          "repo-search-fallback-scope-and-raw-escape",
-          "repo-search-dependency-artifact-scope",
-          "repo-search-missing-root-unverified"
+          "local-rag-script-executes",
+          "local-rag-mcp-not-banned",
+          "local-rag-backend-store-redaction",
+          "local-rag-search-never-indexes",
+          "local-rag-read-indexes-once",
+          "local-rag-identity-fields",
+          "local-rag-path-only",
+          "local-rag-mandatory-route",
+          "local-rag-wrapper-only",
+          "local-rag-binary-gate",
+          "local-rag-binary-decode-predicate",
+          "local-rag-binary-explicit-targets",
+          "local-rag-skill-contract-template",
+          "local-rag-no-cli-primary-wording",
+          "local-rag-no-cache-path",
+          "local-rag-no-source-name",
+          "local-rag-no-robotic-persona",
+          "local-rag-fallback-scope-and-raw-escape",
+          "local-rag-dependency-artifact-scope",
+          "local-rag-missing-root-unverified"
         ],
         "sourceRules": "Mapped by each source document to every comprehension probe id above."
       },
-      "ownerId": "skill:repo-search",
+      "ownerId": "skill:local-rag",
       "sourceDocuments": [
         {
           "probeCount": 14,
@@ -7796,8 +7796,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "corpus/skills/repo-search/comprehension/evals-rubric.json",
-          "sourcePath": "corpus/skills/repo-search/rubric.md"
+          "probePath": "corpus/skills/local-rag/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/local-rag/rubric.md"
         },
         {
           "probeCount": 26,
@@ -7829,9 +7829,9 @@
             "validation-09",
             "validation-10"
           ],
-          "probePath": "corpus/skills/repo-search/comprehension/references-binary-router.json",
+          "probePath": "corpus/skills/local-rag/comprehension/references-binary-router.json",
           "probeSha256": "8af2915ccc29610574ae6f2d7e397fd4438268d4d45d3df1b0b2dee2fff0ef12",
-          "sourcePath": "skills/repo-search/references/binary-router.md"
+          "sourcePath": "skills/local-rag/references/binary-router.md"
         },
         {
           "probeCount": 18,
@@ -7855,8 +7855,8 @@
             "validation-06",
             "validation-05"
           ],
-          "probePath": "corpus/skills/repo-search/comprehension/references-engine.json",
-          "sourcePath": "skills/repo-search/references/engine.md"
+          "probePath": "corpus/skills/local-rag/comprehension/references-engine.json",
+          "sourcePath": "skills/local-rag/references/engine.md"
         },
         {
           "probeCount": 14,
@@ -7876,8 +7876,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "corpus/skills/repo-search/comprehension/references-usage-patterns.json",
-          "sourcePath": "skills/repo-search/references/usage-patterns.md"
+          "probePath": "corpus/skills/local-rag/comprehension/references-usage-patterns.json",
+          "sourcePath": "skills/local-rag/references/usage-patterns.md"
         },
         {
           "probeCount": 40,
@@ -7923,12 +7923,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "corpus/skills/repo-search/comprehension/SKILL.json",
-          "sourcePath": "skills/repo-search/SKILL.md"
+          "probePath": "corpus/skills/local-rag/comprehension/SKILL.json",
+          "sourcePath": "skills/local-rag/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/local-rag/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -8005,7 +8005,7 @@
             ]
           }
         },
-        "centralPath": "corpus/skills/repo-search/trigger-queries.json",
+        "centralPath": "corpus/skills/local-rag/trigger-queries.json",
         "sha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b"
       }
     },
@@ -8808,7 +8808,7 @@
                 "kind": "output-contains"
               },
               {
-                "expected": "repo-search.ts read",
+                "expected": "local-rag.ts read",
                 "id": "approved-read-route",
                 "kind": "trace-contains"
               },

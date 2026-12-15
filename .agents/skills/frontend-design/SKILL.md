@@ -5,7 +5,8 @@ description: >-
   and accessibility. Use when a request creates, redesigns, or visually refreshes a web interface,
   or asks which UI pattern (tabs, accordion, modal, layout, colors) looks better or is more
   accessible; do not use for ordinary behavior-only changes, and do not use to convert an already
-  approved design into component code.
+  approved design into component code. When visual direction is approved, implementation belongs to
+  the framework owner; this skill does not code the approved design.
 argument-hint: <ui-brief> <affected-screens> <design-system> <acceptance-criteria>
 ---
 

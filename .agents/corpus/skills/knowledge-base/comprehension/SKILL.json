@@ -44,7 +44,7 @@
       "split": "train"
     },
     {
-      "evidence": "missing scope folder is valid for `new-primary` only (search never creates it); `writeText` recursively creates missing concept,",
+      "evidence": "For `new-primary`, capture recursively creates missing concept, subject, scope, and root directories;",
       "expected": "C",
       "id": "train-07",
       "query": "A new-primary capture targets a scope folder that does not exist yet. What is the rule?\nA) Stop and ask the user to create the folder first\nB) Reject the capture as invalid\nC) It is valid; the writer recursively creates the missing directories\nD) Capture into the shared scope instead",
@@ -110,7 +110,7 @@
       "evidence": "carries `concepts`, `discovery`, and `kbInfo`. The `concepts` list is the answer; it is",
       "expected": "C",
       "id": "validation-01",
-      "query": "The search command returns a receipt with concepts, discovery, and kbInfo. Which part is the answer?\nA) The discovery envelope\nB) The kbInfo block\nC) The concepts list\nD) The raw repo-search output",
+      "query": "The search command returns a receipt with concepts, discovery, and kbInfo. Which part is the answer?\nA) The discovery envelope\nB) The kbInfo block\nC) The concepts list\nD) The raw local-rag output",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -131,7 +131,7 @@
       "split": "validation"
     },
     {
-      "evidence": "Do not use `rg` as a private-KB authority, and do not use `/knowledge-base` or `/repo-search` to",
+      "evidence": "Do not use `rg` as a private-KB authority, and do not use `/knowledge-base` or `/local-rag` to",
       "expected": "B",
       "id": "validation-04",
       "query": "An agent wants to look up private-KB concepts quickly with rg and trust the hits. What does the skill say?\nA) That is the preferred fast path\nB) Do not use rg as a private-KB authority\nC) It is allowed only for the shared scope\nD) It is allowed if the root is given as an absolute path",
@@ -155,7 +155,7 @@
       "split": "validation"
     },
     {
-      "evidence": "A missing scope folder yields no local concepts; search never creates it",
+      "evidence": "`search` and `search-batch` return no local concepts for a missing scope folder;",
       "expected": "A",
       "id": "train-16",
       "query": "An agent runs search-batch on a scope folder that does not exist yet, and no capture has been run. What does the skill say the result is for that folder?\nA) No local concepts\nB) An error, and the agent must stop\nC) The folder and its indexes are created\nD) Concepts from the shared scope are returned instead",
@@ -190,10 +190,10 @@
       "split": "train"
     },
     {
-      "evidence": "private-KB root. Direct /repo-search calls keep their default behavior; the private-KB mode is",
+      "evidence": "Private-KB discovery uses local-rag's explicit private-KB local-only mode against the configured\nprivate-KB root. Direct /local-rag calls keep their default behavior; the private-KB mode is\nselected only by the Knowledge Base caller.",
       "expected": "B",
       "id": "train-21",
-      "query": "Who selects repo-search's private-KB local-only mode?\nA) Every direct /repo-search call\nB) Only the Knowledge Base caller\nC) Any runtime instruction that names a different root\nD) The user, by passing a flag to /repo-search",
+      "query": "Who selects `/local-rag`'s private-KB local-only mode?\nA) Every direct `/local-rag` call\nB) Only the Knowledge Base caller\nC) Any runtime instruction that names a different root\nD) The user, by passing a flag to `/local-rag`",
       "split": "train"
     },
     {
@@ -207,7 +207,7 @@
       "evidence": "frontmatter value names the private-KB destination scope.",
       "expected": "D",
       "id": "train-23",
-      "query": "A completed plan has the legacy frontmatter value `repo_search_index`. What does the plan importer treat that value as?\nA) The subject folder of the concept\nB) The query used for related search\nC) The canonical owner path\nD) The private-KB destination scope",
+      "query": "A completed plan has the frontmatter value `plan_index`. What does the plan importer treat that value as?\nA) The subject folder of the concept\nB) The query used for related search\nC) The canonical owner path\nD) The private-KB destination scope",
       "split": "train"
     },
     {

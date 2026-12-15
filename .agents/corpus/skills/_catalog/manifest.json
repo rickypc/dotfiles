@@ -35,6 +35,10 @@
         "skill": "knowledge-base"
       },
       {
+        "path": "corpus/skills/local-rag/trigger-queries.json",
+        "skill": "local-rag"
+      },
+      {
         "path": "corpus/skills/mandatory-task-log/trigger-queries.json",
         "skill": "mandatory-task-log"
       },
@@ -49,10 +53,6 @@
       {
         "path": "corpus/skills/react/trigger-queries.json",
         "skill": "react"
-      },
-      {
-        "path": "corpus/skills/repo-search/trigger-queries.json",
-        "skill": "repo-search"
       },
       {
         "path": "corpus/skills/review-changes/trigger-queries.json",
@@ -113,6 +113,11 @@
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {
+      "sha256": "d9e16e27c36c6d1ff281aeadbe4a37ae893ea2d6eaa21f4d2de93a72c1dffd1f",
+      "skill": "local-rag",
+      "sourcePath": "skills/local-rag/SKILL.md"
+    },
+    {
       "sha256": "9d6a3e938db3593c0ec536a1d50b635b958fae66b16dbc8b1498c84aecc42b60",
       "skill": "mandatory-task-log",
       "sourcePath": "skills/mandatory-task-log/SKILL.md"
@@ -131,11 +136,6 @@
       "sha256": "05ac75a70db9e683626b819be748f3c4d3fe02f85e86688a8e49460dc431dbdb",
       "skill": "react",
       "sourcePath": "skills/react/SKILL.md"
-    },
-    {
-      "sha256": "d9e16e27c36c6d1ff281aeadbe4a37ae893ea2d6eaa21f4d2de93a72c1dffd1f",
-      "skill": "repo-search",
-      "sourcePath": "skills/repo-search/SKILL.md"
     },
     {
       "sha256": "b1090feba5181ae56715504d7328878efb68543baa6001bf5432afa680c1db4b",

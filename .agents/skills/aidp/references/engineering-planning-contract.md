@@ -33,10 +33,10 @@ gate.
 Every executable workflow step must be authored as an unchecked Markdown task item (`- [ ]`). This
 is the shared state handed to `/aidx`; AIDP never marks a step complete.
 
-Before asking a clarification question, retrieve repository context through `/repo-search` and
-private context through `/knowledge-base`, then record both receipts and the resulting facts,
-limits, decisions, and unknowns. Ask all remaining decision-relevant questions in one batched round.
-If an answer changes a target, owner, scope, behavior, dependency, safety, architecture, or proof
+Before asking a clarification question, retrieve repository context through `/local-rag` and private
+context through `/knowledge-base`, then record both receipts and the resulting facts, limits,
+decisions, and unknowns. Ask all remaining decision-relevant questions in one batched round. If an
+answer changes a target, owner, scope, behavior, dependency, safety, architecture, or proof
 strategy, refresh the affected context and continue the clarification loop. Do not infer a default
 or write a plan while any material ambiguity remains.
 
@@ -44,8 +44,8 @@ The command options and arguments for building the evidence set are owned by `SK
 reference supplies the planning obligations and interpretation rules only.
 
 The protected command-contract tokens remain `<approved-root>`, `<query>`,
-`<absolute-jsonl-request-path-under-os-tempdir>`, `<private-kb-root>`, and `<repo-search-index>`;
-`<repo-search-index>` remains a plan-folder/metadata value and is not a KB search argument.
+`<absolute-jsonl-request-path-under-os-tempdir>`, `<private-kb-root>`, and `<plan-index>`;
+`<plan-index>` remains a plan-folder/metadata value and is not a KB search argument.
 
 Ask a focused question only when its answer changes scope, behavior, safety, ownership,
 architecture, or verification. State what decision it unlocks and the smallest consequence of each
@@ -114,7 +114,7 @@ owner, implementation implication, and proof. Do not invent numeric targets. The
 read these forms: `Exclusion E-n | covers: <tokens> |` rows, `Count C-n: <noun> = <number>` rows,
 `<base> x <multiplier> = <cap>` arithmetic, `PD-n` rows of a Predicted deviations table with
 trigger, response, and budget cells, and an `**Evidence record**` whose every bullet carries a
-verified, receipt, or evidence stamp and which holds a `/repo-search` receipt bullet and a
+verified, receipt, or evidence stamp and which holds a `/local-rag` receipt bullet and a
 `/knowledge-base` receipt bullet. A workflow step whose Target field names a token that an exclusion
 covers is rejected unless the step only proposes a diff or keeps the target unchanged. A cap quoted
 in the execution sections must equal a registered cap.
@@ -125,7 +125,7 @@ changed owner, dependency, boundary, requirement, risk, or proof strategy requir
 
 ## Research procedure and required plan blocks
 
-Finish research before the first question and before the plan, in this order: (1) the `/repo-search`
+Finish research before the first question and before the plan, in this order: (1) the `/local-rag`
 and `/knowledge-base` receipts; (2) verify every material claim about current behavior with a
 command or a file read, never from memory, a prior plan, or a summary; (3) read each external source
 the request names or the design depends on, recording its URL and the facts taken, and recording an

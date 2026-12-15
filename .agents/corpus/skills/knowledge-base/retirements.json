@@ -1,6 +1,18 @@
 {
   "retirements": [
     {
+      "caseId": "atom:r-9231fc3d80",
+      "reason": "The knowledge-base instruction now names /local-rag for local discovery; the refreshed map stores the active route."
+    },
+    {
+      "caseId": "atom:r-651b95bd46",
+      "reason": "The knowledge-base instruction now names /local-rag for local discovery; the refreshed map stores the active route."
+    },
+    {
+      "caseId": "atom:r-ec2a8a70ed",
+      "reason": "The knowledge-base instruction now names /local-rag for local discovery; the refreshed map stores the active route."
+    },
+    {
       "caseId": "atom:r-360a8d2560",
       "reason": "The search receipt sentence now names the shared CLI envelope data that carries concepts, discovery, and kbInfo, so its text and hash changed; the rebuilt map holds the current sentence."
     },
@@ -86,7 +98,15 @@
     },
     {
       "caseId": "atom:r-ddcd429379",
-      "reason": "The plan-importer sentence now states its repo_search_index frontmatter contract without a historical qualifier, because instruction documents carry current state only; the unit text and hash changed, the rebuilt map holds the current sentence, and the probe evidence is unchanged."
+      "reason": "The plan-importer sentence now names the generic plan_index frontmatter contract, so the unit text and hash changed; the rebuilt map holds the current sentence and the probe evidence is unchanged."
+    },
+    {
+      "caseId": "atom:r-ff0c6cbd73",
+      "reason": "The missing-scope capture rule was clarified; the current rule is active under its new atom."
+    },
+    {
+      "caseId": "atom:r-a99d40948c",
+      "reason": "The missing-scope search rule was clarified; the current rule is active under its new atom."
     }
   ],
   "schemaVersion": 1

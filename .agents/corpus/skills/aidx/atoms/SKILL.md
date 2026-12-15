@@ -236,10 +236,10 @@ atoms:
     tags:
       - rule_meaning
     textSha256: bed1189e207c2d10782311ec17f22bb82293ad986529e7eec8ab15c3cfc4fc2a
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-fefdf0e8da
+    id: r-1746baf4e8
     placements:
       - headingPath:
           - AIDX - Deterministic Execution Engine
@@ -249,11 +249,9 @@ atoms:
     probeIds:
       - train-03
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: fefdf0e8da895aada2a189fd794436e82d191f79c2230da57d0c01f6fe7aec4c
-  - behavioral: true
+    tags: []
+    textSha256: 1746baf4e804f39465504bfbb2acf293485db9d2f4d3100491e507ad94fc5a3b
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-b533bf426d
@@ -572,6 +570,22 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-fefdf0e8da
+    placements:
+      - headingPath:
+          - AIDX - Deterministic Execution Engine
+          - 3. Immutable Operational Rules
+          - Role routing during execution
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: fefdf0e8da895aada2a189fd794436e82d191f79c2230da57d0c01f6fe7aec4c
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-6affec0cbb
     placements:
       - headingPath:
@@ -644,7 +658,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 0f8cb79e86ca42f5599fb54401f19e2282429a54f76a0a9e84c9a51ed73da5f5
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-24003092f2
@@ -887,7 +901,7 @@ Atoms for `skills/aidx/SKILL.md`.
 | `r-c7b0cf9dd7` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
 | `r-f3242606a9` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
 | `r-bed1189e20` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
-| `r-fefdf0e8da` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
+| `r-1746baf4e8` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
 | `r-b533bf426d` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
 | `r-2f042b3b98` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |
 | `r-5d4577495c` | AIDX - Deterministic Execution Engine > 3. Immutable Operational Rules > Role routing during execution                     | 1      |

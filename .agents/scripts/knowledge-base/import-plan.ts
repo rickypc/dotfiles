@@ -21,7 +21,7 @@ import type { KnowledgeBaseTelemetry } from './telemetry.js';
 export interface PlanImportDocument {
   readonly headings: readonly string[];
   readonly objective: string;
-  readonly repoSearchIndex: string;
+  readonly planIndex: string;
   readonly sections: Readonly<Record<string, string>>;
   readonly title: string;
 }
@@ -29,14 +29,14 @@ export interface PlanImportDocument {
 export interface PlanImportReceipt {
   readonly concept: CapturedConcept;
   readonly conceptPath: string;
+  readonly planIndex: string;
   readonly planPath: string;
-  readonly repoSearchIndex: string;
   readonly sections: readonly string[];
 }
 
 const planFrontmatterFields = new Set([
   'title',
-  'repo_search_index',
+  'plan_index',
   'created_at',
   'updated_at',
   'status',
@@ -134,7 +134,7 @@ export const parsePlanForImport = (content: string): PlanImportDocument => {
   return {
     headings: planSectionHeadings,
     objective: sections['TARGET DIRECTIVES'],
-    repoSearchIndex: requiredPlanField(metadata, 'repo_search_index'),
+    planIndex: requiredPlanField(metadata, 'plan_index'),
     sections,
     title: requiredPlanField(metadata, 'title'),
   };
@@ -153,7 +153,7 @@ export const importPlan = async (
     throw new Error('KB plan import requires a plan under .agents/plans/.');
   }
   const document = parsePlanForImport(await readText(fileSystem, planPath));
-  const conceptPath = `${document.repoSearchIndex}/plans/${planSlug(document.title)}.md`;
+  const conceptPath = `${document.planIndex}/plans/${planSlug(document.title)}.md`;
   if (!isKbConceptPath(conceptPath)) {
     throw new Error(`KB plan import produced an invalid concept path: ${conceptPath}`);
   }
@@ -169,7 +169,7 @@ export const importPlan = async (
     conceptPath,
     {
       description,
-      tags: ['implementation-plan', document.repoSearchIndex],
+      tags: ['implementation-plan', document.planIndex],
       title: document.title,
       type: 'plan',
     },
@@ -181,8 +181,8 @@ export const importPlan = async (
   return {
     concept,
     conceptPath,
+    planIndex: document.planIndex,
     planPath,
-    repoSearchIndex: document.repoSearchIndex,
     sections: planSectionHeadings,
   };
 };

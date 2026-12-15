@@ -80,9 +80,9 @@
     "sha256": "04be5f25c977bc3bfcd0f5a008acea1aebee7db3c546552d92aa1295fb2343de"
   },
   "schema": 2,
-  "selfSha256": "141b3e010e8638faceb4734669bf5e0f479312edfef0c1f296f4d4e21689ddfc",
+  "selfSha256": "85cfd045abbff8de1ff4ea8da7807eb60f9bf9ff1c2011db6b77d58204315c6d",
   "subject": {
     "path": "skills/frontend-design/SKILL.md",
-    "sha256": "fe0959aa775490696dc7b3a99690cfc05527cf48573c894be552e549bb94bb6d"
+    "sha256": "0c93fa8dafdb0836431fcbdb3f7e88b011e51f4aaca31a8e019335128b9c7399"
   }
 }

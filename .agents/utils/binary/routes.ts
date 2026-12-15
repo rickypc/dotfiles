@@ -178,7 +178,7 @@ const nativeDeepStages = (kind: BinaryKind): readonly BinaryRouteStage[] => {
       spec: ({ executableFor, extractionDirectory, target }) => ({
         args: [
           `${extractionDirectory}/ghidra-project`,
-          'repo-search',
+          'local-rag',
           // \u0069 keeps the import-scanner in the test boundary validator out of
           // this analyzeHeadless flag literal.
           '-\u0069mport',

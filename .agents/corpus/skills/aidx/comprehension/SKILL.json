@@ -16,10 +16,10 @@
       "split": "train"
     },
     {
-      "evidence": "verify that it is a regular Markdown file under `<agents-root>/plans/<repo-search-index>/`.",
+      "evidence": "Read the one path pasted by the user unchanged, accept either a relative or absolute form, then\ncanonicalize and verify that it is a regular Markdown file under\n`<agents-root>/plans/<plan-index>/`.",
       "expected": "B",
       "id": "train-03",
-      "query": "The supplied plan is a regular Markdown file that lives outside the agents-root plans folder for the repo index. What must AIDX do?\nA) Copy it into the plans folder and run it\nB) Reject it as an outside-tree input before mutation\nC) Run it but skip the review step\nD) Accept it because relative paths are allowed",
+      "query": "The supplied plan is outside `<agents-root>/plans/<plan-index>/`. What must AIDX do?\nA) Copy it into the plans folder and run it\nB) Reject it as an outside-tree input before mutation\nC) Run it but skip the review step\nD) Accept it because relative paths are allowed",
       "split": "train"
     },
     {
@@ -257,7 +257,7 @@
       "evidence": "Reject missing, directory, traversal, symlink-escaping, outside-tree, wrong-index, malformed, or duplicate-section inputs before mutation.",
       "expected": "B",
       "id": "validation-08",
-      "query": "The supplied path sits under `<agents-root>/plans/<repo-search-index>/`, but it is a symlink that resolves to a file outside that tree. What does AIDX do?\nA) Accept it because the path text is inside the tree\nB) Reject it before mutation\nC) Copy the target into the tree and use the copy\nD) Read it but do not mutate anything",
+      "query": "The supplied path sits under `<agents-root>/plans/<local-rag-index>/`, but it is a symlink that resolves to a file outside that tree. What does AIDX do?\nA) Accept it because the path text is inside the tree\nB) Reject it before mutation\nC) Copy the target into the tree and use the copy\nD) Read it but do not mutate anything",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },

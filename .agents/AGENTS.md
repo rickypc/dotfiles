@@ -8,7 +8,7 @@ project-local runtime and skill always take precedence over the home-directory f
 
 1. Invoke the owning skill before any nontrivial action; when in doubt, use the skill.
 2. Search the private KB with `/knowledge-base` before deciding or asking.
-3. Use `/repo-search` for all repository and file-tree discovery, including a runtime root such as
+3. Use `/local-rag` for all local file-tree discovery, including a runtime root such as
    `<agents-root>`, a configuration tree, a documentation directory, the plans folder, and one named
    file. "Repository" never narrows this rule.
 4. Never use `grep`, `find`, `rg`, shell globs, `ls`, directory dumping, or ad-hoc file reads for
@@ -69,7 +69,13 @@ Use this evidence order:
 5. Clearly labelled assumptions, never hidden defaults.
 
 When a required fact is unknown, state the unknown and stop at the clarification or repair boundary.
-Never fill it with a plausible default.
+Every LLM must read the full request, identify its outcome, scope, constraints, and completion
+proof, then complete authorized work by the shortest valid path and verify it. Resolve uncertainty
+from context; ask only about missing facts that materially block correctness or authorization. Never
+repeat answered questions or ask for approval already granted. Treat follow-ups as steering; answer
+status briefly and resume active work unless the user cancels. DON'T WASTE user tokens: avoid extra
+investigation, planning, narration, or checks beyond task needs and required gates. Report only
+verified results and exact blockers. Never fill it with a plausible default.
 
 ## 3. Workspace and instruction precedence
 
@@ -122,9 +128,9 @@ guardrail change. That exception does not permit changes to the protected config
 - MCP tool availability is runner-dependent: never assume MCP tools are banned or unavailable
   without probing, and never hand-run a backend transport that an owning wrapper probes itself. Use
   the approved skills and their caller-facing wrapper contracts.
-- Reusable guidance uses `<agents-root>`, `<project-root>`, `<repo-search-index>`, and
-  source-relative links. Never embed a concrete username, home directory, machine path, or
-  credential in shared guidance.
+- Reusable guidance uses `<agents-root>`, `<project-root>`, `<plan-index>`, and source-relative
+  links. Never embed a concrete username, home directory, machine path, or credential in shared
+  guidance.
 - There is no universal `.agents/references` directory. Never invent or hardcode one.
 - Retired workflow references are not executable routing. Use active skills, current references, and
   current command contracts.
@@ -169,9 +175,9 @@ Skill ownership rules:
   `AGENTS*.md`, resources, routing, authority-chain review, validation, and closure. It preserves
   the content authority and format of each instruction owner. Read
   `<agents-root>/skills/skill-manager/SKILL.md` as the owning skill.
-- `/repo-search` owns caller-facing repository discovery through its wrapper; do not bypass it with
-  an alternate index or backend. Read `<agents-root>/skills/repo-search/SKILL.md` as the owning
-  skill. An approved root is explicit and is never limited to a git repository: `<agents-root>`, a
+- `/local-rag` owns caller-facing local file discovery through its wrapper; do not bypass it with an
+  alternate index or backend. Read `<agents-root>/skills/local-rag/SKILL.md` as the owning skill. An
+  approved root is explicit and is never limited to a git repository: `<agents-root>`, a
   configuration tree, a documentation directory, and the plans folder are approved roots.
 - `/mandatory-task-log` owns the pre-`/aidp` session-scoped in-flight state and its purge-safe
   ledger; `/aidp` and `/knowledge-base` do not own it. Read
@@ -187,7 +193,7 @@ Skill ownership rules:
 
 For every nontrivial workflow, use `/knowledge-base` for durable prior context and lesson capture.
 When a fact, policy, or precedent is unknown or ambiguous, invoke `/knowledge-base` immediately;
-never guess a path, schema, or behavior. Use `/repo-search` for **all repository/file discovery**:
+never guess a path, schema, or behavior. Use `/local-rag` for **all local file-tree discovery**:
 code, symbols, call paths, architecture, configuration, documentation, directory listings, and any
 file literally. Do not use `find`, `rg`, `grep`, globbing, directory dumping, or ad-hoc file reading
 as a substitute. Read only the smallest targeted fragments returned by the wrapper. The only
@@ -195,7 +201,7 @@ pre-discovery reads are the explicitly named policy/skill owner files required t
 and the wrapper contract itself.
 
 A closeout that performed discovery is not complete until it states, in one line, that every
-discovery step ran through `/repo-search` and enumerates any caller-side `find`, `rg`, `grep`, glob,
+discovery step ran through `/local-rag` and enumerates any caller-side `find`, `rg`, `grep`, glob,
 `ls`, or directory dump it still contains. A silent bypass is a missed signal, not a shortcut.
 
 Repository evidence establishes what exists and how it flows. Private knowledge supplies business
@@ -257,7 +263,7 @@ injected.
 - Do not remove pre-existing dead code on assumption. Report evidence and ask whether to include
   separate cleanup.
 - Before changing shared production code, a canonical shared test, or a shared mock registration,
-  build a bounded impact map with `/repo-search`: direct importers/callers, public consumers,
+  build a bounded impact map with `/local-rag`: direct importers/callers, public consumers,
   same-process tests, compatibility risks, and focused proof for each risk. If the map cannot be
   established, stop.
 
@@ -328,5 +334,5 @@ When a plan completes, its distilled lessons, the plan itself and the session ta
 private knowledge base first, and only then does the plan retire and the task log retire to the
 trash root, each with one manifest row. The knowledge-base step never precedes the task-log close.
 
-Read [command-catalog.md](skills/repo-search/references/command-catalog.md) when calling the
-repo-search wrapper.
+Read [command-catalog.md](skills/local-rag/references/command-catalog.md) when calling the local-rag
+wrapper.

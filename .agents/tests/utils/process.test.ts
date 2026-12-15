@@ -42,10 +42,10 @@ describe('process', () => {
     };
     await createBunExecutor(spawn)({
       ...spec,
-      environment: { REPO_SEARCH_LOG_LEVEL: 'error' },
+      environment: { LOCAL_RAG_LOG_LEVEL: 'error' },
     });
     expect(calls[0]).toMatchObject({
-      env: { REPO_SEARCH_LOG_LEVEL: 'error' },
+      env: { LOCAL_RAG_LOG_LEVEL: 'error' },
     });
   });
 

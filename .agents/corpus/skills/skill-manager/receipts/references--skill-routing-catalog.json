@@ -24,9 +24,9 @@
     "sha256": "f309c5bc5d6f7e0df35b914d08c7fce3c7720dc378c6d67e4b94e48c670e04e1"
   },
   "schema": 2,
-  "selfSha256": "8cb57cf8e533c9c602d922481dd758e09c1fb5f0925cfddaa42270de07dc4dfa",
+  "selfSha256": "b57fb0ab5629d5d04b6807bd39828151d6f4ded18b46438ecf9b2532d53c0525",
   "subject": {
     "path": "skills/skill-manager/references/skill-routing-catalog.md",
-    "sha256": "7b9a17a72b3cca8393afbc324b4f8e05c849707ab6dfcd8f8b5f8b81ac70fc4e"
+    "sha256": "5ee9628814b62ad0348b700398f13d158757d5a1445ce0bbf0ea96df4336d1d7"
   }
 }

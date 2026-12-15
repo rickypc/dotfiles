@@ -302,12 +302,12 @@ test('blind router selection never receives the recorded route or raw reply', ()
   const routeFailure: ReaderFailure = {
     ...failure,
     expected: 'review-changes',
-    given: 'repo-search',
+    given: 'local-rag',
     query: 'Look over my uncommitted changes and report findings only.',
-    rawReply: 'repo-search',
+    rawReply: 'local-rag',
   };
   const [system, user] = routerSelectionMessages(
-    'Skill catalog: review-changes, repo-search, and skill-manager.',
+    'Skill catalog: review-changes, local-rag, and skill-manager.',
     routeFailure.query,
   );
 
@@ -333,7 +333,7 @@ test('blind router selection never receives the recorded route or raw reply', ()
 test('router selection classifies a general question instead of answering it', () => {
   const query = 'In one paragraph, what is the difference between a';
   const [system, user] = routerSelectionMessages(
-    'Skill catalog: review-changes, repo-search, and skill-manager.',
+    'Skill catalog: review-changes, local-rag, and skill-manager.',
     query,
   );
 
@@ -349,12 +349,12 @@ test('router diagnosis compares the blind selection with the raw reader answer',
   const routeFailure: ReaderFailure = {
     ...failure,
     expected: 'review-changes',
-    given: 'repo-search',
+    given: 'local-rag',
     query: 'Look over my uncommitted changes and report findings only.',
-    rawReply: 'repo-search',
+    rawReply: 'local-rag',
   };
   const [system, user] = routerDiagnosisMessages(
-    'Skill catalog: review-changes, repo-search, and skill-manager.',
+    'Skill catalog: review-changes, local-rag, and skill-manager.',
     routeFailure,
     'review-changes',
   );
@@ -364,8 +364,8 @@ test('router diagnosis compares the blind selection with the raw reader answer',
   expect(user?.content).toContain(
     "Independent route selected without seeing the reader's answer: review-changes.",
   );
-  expect(user?.content).toContain('Recorded route: repo-search.');
-  expect(user?.content).toContain('Original reader reply: "repo-search".');
+  expect(user?.content).toContain('Recorded route: local-rag.');
+  expect(user?.content).toContain('Original reader reply: "local-rag".');
   expect(user?.content).toContain('classify reader and give no repair');
   expect(user?.content).not.toContain('The correct answer is review-changes.');
 });

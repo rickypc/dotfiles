@@ -244,7 +244,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: 82b6e348008f67b052a44a5376bb310876ab53ec630a7580e374ab8228bff35b
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-14ab2f8b9d
@@ -290,7 +290,7 @@ atoms:
       - boundary
       - rule_meaning
     textSha256: fabcfe215b4070d6d8c8845095b35dc561cc0f66a021568090a2f67d4e3e782a
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-3de9652d36
@@ -517,7 +517,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 6011ac367251f7194d7a7784f4f802550521b24b1bec0eec0e60c06a41086abc
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-0f394a7df6

@@ -1,14 +1,14 @@
 /**
  * knowledge-base/search.ts - token-based KB concept search, the local-only discovery with
- * repository-search fallback, and the bounded batch-search lane.
+ * local-rag fallback, and the bounded batch-search lane.
  */
 
 import type { DirectoryEntry, FileSystem } from '../../utils/filesystem.js';
 import { readText } from '../../utils/filesystem.js';
+import { type LocalRagEnvelope, localRagDiscover } from '../../utils/local-rag/index.js';
 import type { OkfMetadata } from '../../utils/okf.js';
 import { parseOkfConcept } from '../../utils/okf.js';
 import type { CommandExecutor } from '../../utils/process.js';
-import { type RepoSearchEnvelope, repoSearchDiscover } from '../../utils/repo-search/index.js';
 import { type BatchTask, runBatched } from '../evals/engine/batch.js';
 import { sha256Hex } from '../evals/engine/seal.js';
 import { optionalDirectory } from './concept.js';
@@ -25,7 +25,7 @@ export interface KnowledgeBaseBatchSearchResult {
 
 export interface KnowledgeBaseSearchReceipt {
   readonly concepts: readonly KnowledgeSearchResult[];
-  readonly discovery: RepoSearchEnvelope;
+  readonly discovery: LocalRagEnvelope;
   readonly kbInfo: KbInfo;
 }
 
@@ -150,7 +150,7 @@ export const searchKnowledgeBaseWithFallback = async (
   const kbInfoPromise = buildKbInfo(fileSystem, kbRoot);
   const [concepts, discovery, kbInfo] = await Promise.all([
     conceptsPromise,
-    repoSearchDiscover({
+    localRagDiscover({
       allowedRoots: [kbRoot],
       discoveryMode: 'private-kb-local',
       executor,

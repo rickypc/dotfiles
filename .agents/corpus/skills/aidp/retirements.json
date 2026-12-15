@@ -1,6 +1,30 @@
 {
   "retirements": [
     {
+      "caseId": "atom:r-28cdd22bc4",
+      "reason": "The planning contract now names /local-rag and generic plan_index fields; the refreshed map stores the current contract wording."
+    },
+    {
+      "caseId": "atom:r-1a20f3ff50",
+      "reason": "The planning contract now names /local-rag and generic plan_index fields; the refreshed map stores the current contract wording."
+    },
+    {
+      "caseId": "atom:r-016163b439",
+      "reason": "Planning guidance now routes local-tree discovery through /local-rag and uses generic plan_index fields; the refreshed map stores the current wording."
+    },
+    {
+      "caseId": "atom:r-fc3e1d35d7",
+      "reason": "Planning guidance now routes local-tree discovery through /local-rag and uses generic plan_index fields; the refreshed map stores the current wording."
+    },
+    {
+      "caseId": "atom:r-7a6799f765",
+      "reason": "Planning guidance now routes local-tree discovery through /local-rag and uses generic plan_index fields; the refreshed map stores the current wording."
+    },
+    {
+      "caseId": "atom:r-08c42e14f6",
+      "reason": "Planning guidance now routes local-tree discovery through /local-rag and uses generic plan_index fields; the refreshed map stores the current wording."
+    },
+    {
       "caseId": "atom:r-9099cf52a0",
       "reason": "Compress wording to keep the skill body within the 500-line source budget."
     },

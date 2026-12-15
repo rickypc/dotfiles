@@ -41,7 +41,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 2,
-      "seed": 1285089563
+      "seed": 2064130544
     }
   },
   "measurement": {
@@ -85,12 +85,12 @@
   },
   "probeSet": {
     "path": "corpus/skills/bun-test-generator/comprehension/SKILL.json",
-    "sha256": "ce9973b4f2ca30f8cac566e334cbaa61db6e18c9d0fcd44d600a692ecae0907b"
+    "sha256": "3d8b75fecf297f87ef9d8a82106f9d492f1fcbaba9abdd4da4d2f5f50e460f37"
   },
   "schema": 2,
-  "selfSha256": "2c3980903d020dcd6b04fd47010017e9cdce7ae4f50768a11b4daa35540db0eb",
+  "selfSha256": "9c90a5692546faa675ce10ace0f2ab08ab975edbcef465f809377de38f28d851",
   "subject": {
     "path": "skills/bun-test-generator/SKILL.md",
-    "sha256": "32713b06b27596912c82d976d410b2033cc20b8f76a4de5de130615455f2d891"
+    "sha256": "689878dd670d55fe42832dada63076b147726b833358000deebd3069ad61f82b"
   }
 }

@@ -135,7 +135,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "adb270b7884a8b2f76b207dfcbb403ef60d1d4b82eeabbe9c42a5a2f37d49c8f",
-    "casesSha256": "1f90530438ad6c8abdcff40c42453e11756ca6768d03f60272396105b970656f",
+    "casesSha256": "0ee707a5b10c43ab0d507c8657cfa6bbd8f1f73ac49549ea45c80dda5287df84",
     "sourceRubricSha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c"
   },
   "inventory": {
@@ -161,7 +161,7 @@
   "sourceRubric": "corpus/skills/knowledge-base/rubric.md",
   "sources": [
     {
-      "sha256": "633c3a78037fe7346d58821558c714b0274c17a368ece90fc3cd83a61e99a8fc",
+      "sha256": "7cf932eae4c48b962109e7a87ad3c10e46793d8391342a126697c7d4092167e0",
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {

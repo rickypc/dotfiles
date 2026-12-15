@@ -140,7 +140,7 @@ test('recognizes typed arrow functions without comment-defined sections', () => 
       'const zebra = (): string => value;',
       'export const assertAllowed = (path: string): void => { canonicalPath(path); };',
       "const canonicalPath = (path: string): string => path.replace(/\\/$/u, '');",
-      'export const repoSearchOutputHasMatches = (): string => value;',
+      'export const localRagOutputHasMatches = (): string => value;',
     ].join('\n'),
   );
   expect(report.groups).toEqual([
@@ -152,14 +152,14 @@ test('recognizes typed arrow functions without comment-defined sections', () => 
         'zebra',
         'assertAllowed',
         'canonicalPath',
-        'repoSearchOutputHasMatches',
+        'localRagOutputHasMatches',
       ],
       desiredOrder: [
         'canonicalPath',
         'assertAllowed',
         'indexIsReady',
+        'localRagOutputHasMatches',
         'outputFor',
-        'repoSearchOutputHasMatches',
         'zebra',
         'alpha',
       ],

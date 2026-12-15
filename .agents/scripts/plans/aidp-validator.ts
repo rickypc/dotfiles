@@ -9,8 +9,8 @@ import { consistencyIssues, itemLines } from './aidp-consistency.js';
 
 export interface AidpPlanValidationReceipt {
   readonly headings: readonly string[];
+  readonly planIndex?: string;
   readonly planPath?: string;
-  readonly repoSearchIndex?: string;
   readonly status: 'valid';
   readonly title: string;
 }
@@ -36,13 +36,7 @@ export const AIDP_PLAN_HEADINGS = [
   'RIGID OUTPUT SCHEMA',
 ] as const;
 
-const REQUIRED_FRONTMATTER = [
-  'title',
-  'repo_search_index',
-  'created_at',
-  'updated_at',
-  'status',
-] as const;
+const REQUIRED_FRONTMATTER = ['title', 'plan_index', 'created_at', 'updated_at', 'status'] as const;
 
 const PLACEHOLDER =
   /(?:\[(?:the |a |brief |specific |high-level |core |guardrails |specific file)[^\]]*\]|\b(?:TBD|TODO|PLACEHOLDER|FIXME)\b|\{\{[^}\n]*\}\}|<(?:path|file|symbol|value|type|name|command|slug|absolute-[^>]+)>)/iu;
@@ -190,19 +184,15 @@ const validatePlanPath = (planPath: string, expectedIndex: string, issues: strin
   const marker = '/.agents/plans/';
   const markerIndex = canonical.lastIndexOf(marker);
   if (markerIndex <= 0 || !canonical.endsWith('.md')) {
-    issues.push(
-      'Plan path must be an absolute Markdown file under .agents/plans/<repo-search-index>.',
-    );
+    issues.push('Plan path must be an absolute Markdown file under .agents/plans/<plan-index>.');
     return;
   }
   const route = canonical.slice(markerIndex + marker.length).split('/');
   if (route.length !== 2 || route[0] !== expectedIndex || !route[1]) {
-    issues.push(
-      'Plan path must use the matching .agents/plans/<repo-search-index>/<plan>.md route.',
-    );
+    issues.push('Plan path must use the matching .agents/plans/<plan-index>/<plan>.md route.');
   }
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/u.test(expectedIndex)) {
-    issues.push('repo_search_index must be one safe path segment.');
+    issues.push('plan_index must be one safe path segment.');
   }
   if (basename(canonical) !== route.at(-1) || dirname(canonical).endsWith('/.agents/plans')) {
     issues.push('Plan path must identify one named plan file inside its index directory.');
@@ -377,7 +367,7 @@ const validateFrontmatter = (
     issues.push(`Frontmatter must contain exactly: ${REQUIRED_FRONTMATTER.join(', ')}.`);
   }
   const title = nonEmptyString(metadata.title, 'title', issues);
-  const repoSearchIndex = nonEmptyString(metadata.repo_search_index, 'repo_search_index', issues);
+  const planIndex = nonEmptyString(metadata.plan_index, 'plan_index', issues);
   const createdAt = nonEmptyString(metadata.created_at, 'created_at', issues);
   const updatedAt = nonEmptyString(metadata.updated_at, 'updated_at', issues);
   const status = nonEmptyString(metadata.status, 'status', issues);
@@ -394,9 +384,9 @@ const validateFrontmatter = (
     issues.push('title contains an unresolved placeholder.');
   }
   if (planPath) {
-    validatePlanPath(planPath, repoSearchIndex, issues);
+    validatePlanPath(planPath, planIndex, issues);
   }
-  return { repoSearchIndex, title };
+  return { planIndex, title };
 };
 
 export const validateAidpPlan = (
@@ -412,7 +402,7 @@ export const validateAidpPlan = (
     throw new AidpPlanValidationError(['Plan frontmatter must be valid YAML.']);
   }
 
-  const { repoSearchIndex, title } = validateFrontmatter(parsed, planPath, issues);
+  const { planIndex, title } = validateFrontmatter(parsed, planPath, issues);
   const { headings, sections } = validateSections(
     parsed.content.trim(),
     { agentsRoot: agentsRootOf(planPath ? resolve(planPath) : ''), resume: options.resume },
@@ -427,8 +417,8 @@ export const validateAidpPlan = (
   }
   return {
     headings,
+    planIndex,
     planPath: planPath ? resolve(planPath) : undefined,
-    repoSearchIndex,
     status: 'valid',
     title,
   };
@@ -437,7 +427,7 @@ export const validateAidpPlan = (
 export const AIDP_PLAN_TEMPLATE: readonly string[] = [
   '---',
   'title: "{{title}}"',
-  'repo_search_index: "{{index}}"',
+  'plan_index: "{{index}}"',
   'created_at: "{{date}}"',
   'updated_at: "{{date}}"',
   'status: "pending"',
@@ -484,7 +474,7 @@ export const AIDP_PLAN_TEMPLATE: readonly string[] = [
   '',
   '**Evidence record**',
   '',
-  '- **Receipt:** `/repo-search` {{repo-search-result}} (receipt: {{repo-search-receipt}}).',
+  '- **Receipt:** `/local-rag` {{local-rag-result}} (receipt: {{local-rag-receipt}}).',
   '- **Receipt:** `/knowledge-base` {{knowledge-base-result}} (receipt: {{knowledge-base-receipt}}).',
   '- **Verified:** {{fact}} (cmd: {{command}}; out: {{output}}).',
   '',

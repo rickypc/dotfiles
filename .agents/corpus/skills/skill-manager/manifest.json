@@ -579,11 +579,11 @@
   "sourceRubric": "corpus/skills/skill-manager/rubric.md",
   "sources": [
     {
-      "sha256": "5725fc9fc9abf409dae09709698fa964bd50f0f1dfa2e141b22b38518e49b1dc",
+      "sha256": "2819a34dffb09332479a34c00087d097bfb9d5a8afab5ab55b6d90fd9b59ba83",
       "sourcePath": "skills/skill-manager/SKILL.md"
     },
     {
-      "sha256": "7b9a17a72b3cca8393afbc324b4f8e05c849707ab6dfcd8f8b5f8b81ac70fc4e",
+      "sha256": "5ee9628814b62ad0348b700398f13d158757d5a1445ce0bbf0ea96df4336d1d7",
       "sourcePath": "skills/skill-manager/references/skill-routing-catalog.md"
     },
     {
@@ -615,7 +615,7 @@
       "sourcePath": "skills/skill-manager/references/command-details.md"
     },
     {
-      "sha256": "5388dc07f4d9f7c0f303ac81a2f0871921cd656bf6647e7b01b89b7c2cc0f903",
+      "sha256": "44269523dd8890b27b021621f1fc9366b7043da8e050dc9ea68be8b905f9a221",
       "sourcePath": "skills/skill-manager/references/authoring-rules.md"
     },
     {

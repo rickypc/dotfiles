@@ -4,7 +4,8 @@ description: >-
   Use when the user wants a researched article, blog post, whitepaper, guide, report, or case study
   with sources, citations, or word-for-word quotations, or wants an old page fact-checked against a
   live source. Do NOT use for chat messages, emails, translation, summaries, release notes, headline
-  or name ideas, or any writing that needs no research.
+  or name ideas, or any writing that needs no research. Summarizing or proofreading supplied
+  material does not require this research-writing workflow.
 argument-hint: <objective> <audience> <format> <constraints> <citation-style>
 ---
 

@@ -127,7 +127,7 @@
   "sourceRubric": "corpus/skills/md-compress/rubric.md",
   "sources": [
     {
-      "sha256": "d414981e82fed41a9c3b7e597dd7ab5723753eb1b03c355bb2566f2f6140582b",
+      "sha256": "304ae5d2e47ca7b20f03df53ee2c9330a6972257a28d796f842cf7aae5b6ea61",
       "sourcePath": "skills/md-compress/SKILL.md"
     },
     {

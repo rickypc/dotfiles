@@ -1,6 +1,10 @@
 {
   "retirements": [
     {
+      "caseId": "atom:r-5fc366dbc2",
+      "reason": "The frontmatter description changed during the authorized catalog routing repair; the previous description atom is retired."
+    },
+    {
       "caseId": "skill-manager-trigger-query-set",
       "reason": "The pre-centralization contract pointed to corpus/trigger-queries.json. Centralization moved the active input to corpus/skills/<skill>/trigger-queries.json; retire the obsolete case id and retain this scenario under a new id with the canonical path assertion."
     },
@@ -1083,6 +1087,10 @@
     {
       "caseId": "atom:r-ffe4754c22",
       "reason": "The engine-verb block heading and its duplicate rows retired when the catalog became agent-routes only; the engine CLI owns the verb list and each probe quotes the live agent-route row."
+    },
+    {
+      "caseId": "atom:r-8b1a1e5014",
+      "reason": "The duplicate exclusion sentence was removed from the frontmatter description; the retained sentence still excludes installing or executing another skill."
     }
   ],
   "schemaVersion": 1

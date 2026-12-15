@@ -3,7 +3,7 @@
  *
  * A request file is caller-authored content, so it is materialized through
  * `scripts/write-json.ts` under the operating-system temporary directory and never accepted from a
- * workspace, a repository, or a guessed path. Both consumers of this predicate - the repo-search
+ * workspace, a repository, or a guessed path. Both consumers of this predicate - the local-rag
  * wrapper's `inspect` verb and the patch-file `apply` verb - enforce it before reading anything.
  */
 

@@ -4,15 +4,15 @@ description: >-
   Use when the user wants unit tests for TypeScript or JavaScript code that runs on Bun: write,
   extend, repair, rename, convert, or delete tests, add coverage or specs for a function, fix mocks
   leaking between test files, or clean up tests left behind by removed code. Do NOT use for Python,
-  Go, or other languages, or for browser tests.
+  Go, or other languages, or for browser tests. Also use it when a test must move or be renamed with
+  its system under test; running an existing suite alone is out of scope.
 argument-hint: <sut-path> <all|method-list|method-range>
 ---
 
 # Bun Test Generator
 
-The canonical test path repeats the SUT's own subfolders under `tests/`: a SUT at
-`<project-root>/scripts/run.ts` is tested at `<project-root>/tests/scripts/run.test.ts`, not at
-`<project-root>/tests/run.test.ts`.
+For `<project-root>/scripts/run.ts`, use `<project-root>/tests/scripts/run.test.ts`; keep the
+`scripts/` subfolder after `tests/`.
 
 ## 1. Role & Scope
 
@@ -157,13 +157,13 @@ SUT and scope -> impact map -> behavior matrix -> isolated tests
 ### Shared-consumer impact and mock isolation
 
 Before modifying a selected SUT, canonical shared test, or shared mock registration, use
-`/repo-search` to inventory direct importers, call sites, public command consumers, and same-process
+`/local-rag` to inventory direct importers, call sites, public command consumers, and same-process
 tests. Record consumer, boundary touched, compatibility risk, and focused proof. Prefer dependency
 injection, test-local boundaries, or a separate process. Never assume test-file boundaries or
 `mock.restore()` remove a registered module mock.
 
-`/repo-search` owns the repository-memory contract for this impact map and currently uses the
-repo-search CLI compatibility backend.
+`/local-rag` owns the repository-memory contract for this impact map and currently uses the
+local-rag CLI compatibility backend.
 
 ### Shared-suite integration
 

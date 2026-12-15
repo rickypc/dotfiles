@@ -40,9 +40,9 @@
     "sha256": "fec142ab2b51876d6dde27bc64e89d3789dbaa90a8e22f1eb0db191fbccb61d4"
   },
   "schema": 2,
-  "selfSha256": "ebd5332424c1ef6e2c22915047eecfe984931302abcd8551ec1b5c5a36f7688e",
+  "selfSha256": "2e0c8ab30edb7a9e4588b3816a9fdde27c784dd52fe541feb5d1ba152d47e5e2",
   "subject": {
     "path": "skills/skill-manager/references/authoring-rules.md",
-    "sha256": "5388dc07f4d9f7c0f303ac81a2f0871921cd656bf6647e7b01b89b7c2cc0f903"
+    "sha256": "44269523dd8890b27b021621f1fc9366b7043da8e050dc9ea68be8b905f9a221"
   }
 }

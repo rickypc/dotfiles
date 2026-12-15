@@ -1,0 +1,302 @@
+{
+  "artifacts": {
+    "activationQueries": "corpus/skills/local-rag/trigger-queries.json",
+    "atoms": [
+      "corpus/skills/local-rag/atoms/SKILL.md",
+      "corpus/skills/local-rag/atoms/references-usage-patterns.md",
+      "corpus/skills/local-rag/atoms/references-binary-router.md",
+      "corpus/skills/local-rag/atoms/references-command-catalog.md",
+      "corpus/skills/local-rag/atoms/references-engine.md",
+      "corpus/skills/local-rag/atoms/evals-rubric.md"
+    ],
+    "cases": "corpus/skills/local-rag/cases.jsonl",
+    "comprehension": [
+      {
+        "queryCount": 66,
+        "queryIds": [
+          "train-28",
+          "train-29",
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14",
+          "train-15",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "validation-04",
+          "validation-05",
+          "validation-06",
+          "validation-07",
+          "train-16",
+          "train-17",
+          "train-18",
+          "train-19",
+          "train-20",
+          "train-21",
+          "train-22",
+          "train-23",
+          "train-24",
+          "train-25",
+          "train-26",
+          "train-27",
+          "validation-08",
+          "validation-09",
+          "validation-10",
+          "validation-11",
+          "validation-12",
+          "validation-13",
+          "train-30",
+          "train-31",
+          "validation-14",
+          "holdout-SKILL-01",
+          "holdout-SKILL-02",
+          "train-32",
+          "train-33",
+          "train-34",
+          "pool-local-rag-01",
+          "pool-local-rag-02",
+          "pool-local-rag-03",
+          "pool-local-rag-04",
+          "pool-local-rag-05",
+          "pool-local-rag-06",
+          "pool-local-rag-07",
+          "train-35",
+          "train-43",
+          "train-36",
+          "train-37",
+          "train-38",
+          "train-41",
+          "train-40",
+          "train-42",
+          "train-39"
+        ],
+        "setPath": "corpus/skills/local-rag/comprehension/SKILL.json",
+        "sourcePath": "skills/local-rag/SKILL.md"
+      },
+      {
+        "queryCount": 21,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "validation-04",
+          "validation-05",
+          "train-10",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14",
+          "train-15",
+          "train-16"
+        ],
+        "setPath": "corpus/skills/local-rag/comprehension/references-usage-patterns.json",
+        "sourcePath": "skills/local-rag/references/usage-patterns.md"
+      },
+      {
+        "queryCount": 26,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "validation-04",
+          "validation-05",
+          "train-11",
+          "train-12",
+          "train-13",
+          "train-14",
+          "train-15",
+          "train-16",
+          "validation-06",
+          "validation-07",
+          "validation-08",
+          "validation-09",
+          "validation-10"
+        ],
+        "setPath": "corpus/skills/local-rag/comprehension/references-binary-router.json",
+        "sourcePath": "skills/local-rag/references/binary-router.md"
+      },
+      {
+        "queryCount": 5,
+        "queryIds": ["train-01", "train-02", "train-03", "train-04", "train-05"],
+        "setPath": "corpus/skills/local-rag/comprehension/references-command-catalog.json",
+        "sourcePath": "skills/local-rag/references/command-catalog.md"
+      },
+      {
+        "queryCount": 28,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "train-06",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-07",
+          "train-08",
+          "train-09",
+          "train-10",
+          "train-11",
+          "train-12",
+          "validation-04",
+          "validation-06",
+          "validation-05",
+          "train-13",
+          "train-14",
+          "validation-07",
+          "train-15",
+          "validation-08",
+          "holdout-references-engine-01",
+          "holdout-references-engine-02",
+          "train-16",
+          "train-17",
+          "train-18"
+        ],
+        "setPath": "corpus/skills/local-rag/comprehension/references-engine.json",
+        "sourcePath": "skills/local-rag/references/engine.md"
+      },
+      {
+        "queryCount": 15,
+        "queryIds": [
+          "train-01",
+          "train-02",
+          "train-03",
+          "train-04",
+          "train-05",
+          "validation-01",
+          "validation-02",
+          "validation-03",
+          "train-06",
+          "train-07",
+          "train-08",
+          "train-09",
+          "validation-04",
+          "validation-05",
+          "train-10"
+        ],
+        "setPath": "corpus/skills/local-rag/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/local-rag/rubric.md"
+      }
+    ],
+    "ledger": "corpus/skills/local-rag/ledger.jsonl",
+    "receipts": [
+      {
+        "path": "corpus/skills/local-rag/receipts/SKILL.json",
+        "setPath": "corpus/skills/local-rag/comprehension/SKILL.json",
+        "sourcePath": "skills/local-rag/SKILL.md"
+      },
+      {
+        "path": "corpus/skills/local-rag/receipts/references--usage-patterns.json",
+        "setPath": "corpus/skills/local-rag/comprehension/references-usage-patterns.json",
+        "sourcePath": "skills/local-rag/references/usage-patterns.md"
+      },
+      {
+        "path": "corpus/skills/local-rag/receipts/references--binary-router.json",
+        "setPath": "corpus/skills/local-rag/comprehension/references-binary-router.json",
+        "sourcePath": "skills/local-rag/references/binary-router.md"
+      },
+      {
+        "path": "corpus/skills/local-rag/receipts/references--command-catalog.json",
+        "setPath": "corpus/skills/local-rag/comprehension/references-command-catalog.json",
+        "sourcePath": "skills/local-rag/references/command-catalog.md"
+      },
+      {
+        "path": "corpus/skills/local-rag/receipts/references--engine.json",
+        "setPath": "corpus/skills/local-rag/comprehension/references-engine.json",
+        "sourcePath": "skills/local-rag/references/engine.md"
+      },
+      {
+        "path": "corpus/skills/local-rag/receipts/rubric.json",
+        "setPath": "corpus/skills/local-rag/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/local-rag/rubric.md"
+      }
+    ],
+    "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
+  },
+  "deferredLanes": {
+    "behavior": "Behavior cases are authored and ratcheted (3 cases). No baseline, candidate, or challenge behavior receipt exists. Keep the lane out of optimization until the host provides fresh isolated target/grader sessions and fixture execution."
+  },
+  "fingerprints": {
+    "activationQueriesSha256": "0eddde36383d2c1b4fd703f4a9e410eb598ec7dcd7bfa0c576383c5de6bc561b",
+    "casesSha256": "b16f710b17ecbaeb6de85f1212a6e6cb4f4733791e11be38ef6eec69a7613cb0",
+    "sourceRubricSha256": "c4d4dca80b80cb32fba943056592191c1260eda5e631c2c5145b12b87e3b3e91"
+  },
+  "inventory": {
+    "activationQueries": 62,
+    "behaviorCases": 3,
+    "comprehensionQueries": 115,
+    "contractCases": 50
+  },
+  "manifestVersion": 1,
+  "ownerId": "skill:local-rag",
+  "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/local-rag/cases.jsonl",
+      "canonicalPath": "corpus/skills/local-rag/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "3f621dcd9264243e7770eeb59f7979ac36e7cbf3791c77745a635adea1e7808b"
+    }
+  ],
+  "schemaVersion": 2,
+  "scope": "corpus/skills/local-rag/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/local-rag/rubric.md",
+  "sources": [
+    {
+      "sha256": "8cc83118d8fb2a46e2f38b9cb66e200f40834a6fb155223e5842f0ac4bc8fa4f",
+      "sourcePath": "skills/local-rag/SKILL.md"
+    },
+    {
+      "sha256": "0c60044462d5c1354421cd1450382fe495c704e7e11714e3c38b3729ea65fd44",
+      "sourcePath": "skills/local-rag/references/usage-patterns.md"
+    },
+    {
+      "sha256": "6fa55e77f214c696b01371f0ba017d1c9e520a3a2572100080b77ef6b70e0879",
+      "sourcePath": "skills/local-rag/references/binary-router.md"
+    },
+    {
+      "sha256": "fd9209844148c336634fd0bafc57050d045f6f51188c2af943f3094c79f9fec1",
+      "sourcePath": "skills/local-rag/references/command-catalog.md"
+    },
+    {
+      "sha256": "575f30e8422e6318d9994bf08017d29955be1a835deaeb052db6d508e62489bc",
+      "sourcePath": "skills/local-rag/references/engine.md"
+    },
+    {
+      "sha256": "c4d4dca80b80cb32fba943056592191c1260eda5e631c2c5145b12b87e3b3e91",
+      "sourcePath": "corpus/skills/local-rag/rubric.md"
+    }
+  ]
+}

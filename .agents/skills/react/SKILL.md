@@ -5,7 +5,8 @@ description: >-
   Native. A generic request for a component or screen does not imply React; select this only when
   the user or supplied project identifies React or React Native. Never select it for Vue, Svelte,
   Angular, or another framework, even when the request mentions components, hooks, or porting an
-  interface. Do NOT use for visual design decisions before implementation.
+  interface. Do NOT use for visual design decisions before implementation. Use for fixes to
+  identified React or React Native targets as well as new features, tests, and code review.
 argument-hint: <react-or-react-native-scope> <approved-design> <acceptance-criteria>
 ---
 
@@ -76,10 +77,9 @@ approved inputs -> state and boundary model -> smallest implementation
 ```
 
 1. **Intake:** Read project instructions, existing component/data conventions, accepted
-   design/content, and acceptance criteria. Use `/repo-search` for repository facts and preserve
+   design/content, and acceptance criteria. Use `/local-rag` for repository facts and preserve
    routing, testing, and platform patterns. The caller-facing discovery route and repository-memory
-   contract are owned by `/repo-search`, with the current repo-search CLI as the compatibility
-   backend.
+   contract are owned by `/local-rag`, with the current local-rag CLI as the compatibility backend.
 2. **Model:** Define changed user-visible states, one owner per state value, inputs/boundaries,
    loading/empty/error/retry/cancellation behavior, focus, keyboard, semantic, responsive, or native
    accessibility behavior.

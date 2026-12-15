@@ -51,8 +51,8 @@ test('accepts only one complete catalog name or the no-skill sentinel', () => {
     ['Knowledge Base', 'knowledge-base'],
     ['no skill', 'NO_SKILL'],
     ['MD-COMPRESS', 'md-compress'],
-    ['The difference is explained by repo-search.', UNPARSEABLE_ROUTE],
-    ['repo-search\nAnswer: repo-search', UNPARSEABLE_ROUTE],
+    ['The difference is explained by local-rag.', UNPARSEABLE_ROUTE],
+    ['local-rag\nAnswer: local-rag', UNPARSEABLE_ROUTE],
     ['banana', UNPARSEABLE_ROUTE],
     ['aidpx', UNPARSEABLE_ROUTE],
     ['', UNPARSEABLE_ROUTE],
@@ -60,6 +60,6 @@ test('accepts only one complete catalog name or the no-skill sentinel', () => {
   for (const [reply, expected] of cases) {
     expect(parseSkillName(reply, names)).toBe(expected);
   }
-  expect(parseSkillName('repo-search\n', ['repo-search'])).toBe('repo-search');
+  expect(parseSkillName('local-rag\n', ['local-rag'])).toBe('local-rag');
   expect(parseSkillName('react-native', ['react', 'react-native'])).toBe('react-native');
 });

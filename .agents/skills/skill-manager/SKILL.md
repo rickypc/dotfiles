@@ -7,7 +7,9 @@ description: >-
   policy conflicts. Requests to make a skill trigger reliably or run its training loop belong here
   even when the target skill is named; they do not ask you to execute that target skill. Do NOT use
   to install or execute another skill, discover repository facts, review or implement product code,
-  compress unrelated Markdown (use md-compress), or plan unrelated software work.
+  compress unrelated Markdown (use md-compress), or plan unrelated software work. Skill evaluation
+  design, activation tuning, frontmatter repair, and restructuring remain Skill Manager work even
+  when phrased as general planning.
 argument-hint: <operation> [arguments]
 ---
 

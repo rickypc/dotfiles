@@ -13,9 +13,9 @@ import {
   searchKnowledgeBaseWithFallback,
 } from '../../../scripts/knowledge-base.js';
 import type { DirectoryEntry, FileSystem } from '../../../utils/filesystem.js';
+import type { LocalRagEnvelope } from '../../../utils/local-rag/index.js';
 import type { OkfMetadata } from '../../../utils/okf.js';
 import type { CommandExecutor } from '../../../utils/process.js';
-import type { RepoSearchEnvelope } from '../../../utils/repo-search/index.js';
 import { runKnowledgeBase as run } from '../../support/knowledge-base.js';
 
 const homedir = mock(() => '/home/kb-test');
@@ -109,7 +109,7 @@ const conceptSearchFileSystem = (): FileSystem =>
     '/kb/shared/team': [{ isDirectory: () => false, name: 'decision.md' }],
   });
 
-const discoveryEnvelope = (results: RepoSearchEnvelope['results']): RepoSearchEnvelope => ({
+const discoveryEnvelope = (results: LocalRagEnvelope['results']): LocalRagEnvelope => ({
   attempts: [],
   found: results.length > 0,
   next: [],

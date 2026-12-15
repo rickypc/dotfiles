@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { errorMessage } from '../cli/errors.js';
 import type { CommandSpec } from '../contracts.js';
 import { type FileSystem, nodeFileSystem } from '../filesystem.js';
+import { commandText, type SearchAttempt, stagedRgSearch } from '../local-rag/search-fallback.js';
 import type { CommandExecutor } from '../process.js';
-import { commandText, type SearchAttempt, stagedRgSearch } from '../search-fallback.js';
 import {
   type BinaryKind,
   type BinaryRouteContext,
@@ -368,7 +368,7 @@ const binaryTools: Readonly<Record<string, BinaryTool>> = {
 
 const extractionDirectoryFor = (target: string): string => {
   const slug = createHash('sha256').update(target).digest('hex').slice(0, 12);
-  return `${tmpdir()}/repo-search-binary/${target.slice(target.lastIndexOf('/') + 1)}-${slug}`;
+  return `${tmpdir()}/local-rag-binary/${target.slice(target.lastIndexOf('/') + 1)}-${slug}`;
 };
 
 // Only WAL-mode sqlite carries sidecars today; every other kind resolves to [].

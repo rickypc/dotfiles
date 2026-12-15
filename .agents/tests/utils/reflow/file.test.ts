@@ -323,24 +323,24 @@ describe('band mode: unbreakable-atom goldens', () => {
   const contractTokensHead = [
     'The protected command-contract tokens remain `<approved-root>`, `<query>`,',
     '`<absolute-jsonl-request-path-under-os-tempdir>`, `<private-kb-root>`, and',
-    '`<repo-search-index>`. The canonical command strings remain',
-    '`bun <agents-root>/scripts/repo-search.ts "<approved-root>" "<query>"`,',
-    '`bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" '
+    '`<local-rag-index>`. The canonical command strings remain',
+    '`bun <agents-root>/scripts/local-rag/index.ts "<approved-root>" "<query>"`,',
+    '`bun <agents-root>/scripts/local-rag/index.ts inspect "<approved-root>" '
       + '"<absolute-jsonl-request-path-under-os-tempdir>"`,',
     'and `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" '
-      + '"<repo-search-index>" "<query>"`;',
+      + '"<local-rag-index>" "<query>"`;',
     'their caller-facing options table is maintained only in `SKILL.md`.',
   ].join('\n');
 
   const contractTokensBand = [
     'The protected command-contract tokens remain `<approved-root>`, `<query>`,',
-    '`<absolute-jsonl-request-path-under-os-tempdir>`, `<private-kb-root>`, and `<repo-search-index>`.',
-    'The canonical command strings remain',
-    '`bun <agents-root>/scripts/repo-search.ts "<approved-root>" "<query>"`,',
-    '`bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" '
+    '`<absolute-jsonl-request-path-under-os-tempdir>`, `<private-kb-root>`, and `<local-rag-index>`. The',
+    'canonical command strings remain',
+    '`bun <agents-root>/scripts/local-rag/index.ts "<approved-root>" "<query>"`,',
+    '`bun <agents-root>/scripts/local-rag/index.ts inspect "<approved-root>" '
       + '"<absolute-jsonl-request-path-under-os-tempdir>"`,',
     'and `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" '
-      + '"<repo-search-index>" "<query>"`;',
+      + '"<local-rag-index>" "<query>"`;',
     'their caller-facing options table is maintained only in `SKILL.md`.',
   ].join('\n');
 

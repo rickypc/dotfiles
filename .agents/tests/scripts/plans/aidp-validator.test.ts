@@ -64,8 +64,8 @@ test('accepts a complete AIDP plan and returns a compact receipt', () => {
       '5. SYSTEMATIC VERIFICATION CHECKLIST',
       '6. RIGID OUTPUT SCHEMA',
     ],
+    planIndex: 'Users-demo',
     planPath,
-    repoSearchIndex: 'Users-demo',
     status: 'valid',
     title: 'Valid AIDP plan',
   });
@@ -79,7 +79,7 @@ test('rejects frontmatter drift, index mismatch, and invalid dates', () => {
   expect(() =>
     validateAidpPlan(
       validPlan
-        .replace('repo_search_index: "Users-demo"', 'repo_search_index: "Other"')
+        .replace('plan_index: "Users-demo"', 'plan_index: "Other"')
         .replace('created_at: "2026-08-09"', 'created_at: "2026-02-30"')
         .replace('status: "pending"', 'extra: "unexpected"\nstatus: "pending"'),
       planPath,
@@ -340,10 +340,10 @@ test('rejects a body with two H1 headings', () => {
   expect(() => validateAidpPlan(`${validPlan}\n# Duplicate H1\n`, planPath)).toThrow(/found 2/u);
 });
 
-test('rejects an unsafe repo_search_index segment', () => {
+test('rejects an unsafe plan_index segment', () => {
   expect(() =>
     validateAidpPlan(
-      validPlan.replace('repo_search_index: "Users-demo"', 'repo_search_index: "bad index"'),
+      validPlan.replace('plan_index: "Users-demo"', 'plan_index: "bad index"'),
       planPath,
     ),
   ).toThrow(/one safe path segment/u);

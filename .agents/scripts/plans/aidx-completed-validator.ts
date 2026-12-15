@@ -13,8 +13,8 @@ import { deltaPathFor, parseDeltaRecord } from './aidx-delta.js';
 export interface AidxCompletedPlanValidationReceipt {
   readonly completedSteps: number;
   readonly headings: readonly string[];
+  readonly planIndex?: string;
   readonly planPath?: string;
-  readonly repoSearchIndex?: string;
   readonly skippedSteps: number;
   readonly status: 'valid';
   readonly title: string;
@@ -35,13 +35,7 @@ export const AIDX_COMPLETED_PLAN_HEADINGS = [
   'RIGID OUTPUT SCHEMA',
 ] as const;
 
-const REQUIRED_FRONTMATTER = [
-  'title',
-  'repo_search_index',
-  'created_at',
-  'updated_at',
-  'status',
-] as const;
+const REQUIRED_FRONTMATTER = ['title', 'plan_index', 'created_at', 'updated_at', 'status'] as const;
 
 const PLACEHOLDER =
   /(?:\[(?:the |a |brief |specific |high-level |core |guardrails |specific file)[^\]]*\]|\b(?:TBD|TODO|PLACEHOLDER|FIXME)\b|<(?:path|file|symbol|value|type|name|command|slug|absolute-[^>]+)>)/iu;
@@ -117,19 +111,15 @@ const validatePlanPath = (planPath: string, expectedIndex: string, issues: strin
   const marker = '/.agents/plans/';
   const markerIndex = canonical.lastIndexOf(marker);
   if (markerIndex <= 0 || !canonical.endsWith('.md')) {
-    issues.push(
-      'Plan path must be an absolute Markdown file under .agents/plans/<repo-search-index>.',
-    );
+    issues.push('Plan path must be an absolute Markdown file under .agents/plans/<plan-index>.');
     return;
   }
   const route = canonical.slice(markerIndex + marker.length).split('/');
   if (route.length !== 2 || route[0] !== expectedIndex || !route[1]) {
-    issues.push(
-      'Plan path must use the matching .agents/plans/<repo-search-index>/<plan>.md route.',
-    );
+    issues.push('Plan path must use the matching .agents/plans/<plan-index>/<plan>.md route.');
   }
   if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/u.test(expectedIndex)) {
-    issues.push('repo_search_index must be one safe path segment.');
+    issues.push('plan_index must be one safe path segment.');
   }
   if (basename(canonical) !== route.at(-1) || dirname(canonical).endsWith('/.agents/plans')) {
     issues.push('Plan path must identify one named plan file inside its index directory.');
@@ -234,7 +224,7 @@ const validateFrontmatter = (
     issues.push(`Frontmatter must contain exactly: ${REQUIRED_FRONTMATTER.join(', ')}.`);
   }
   const title = nonEmptyString(metadata.title, 'title', issues);
-  const repoSearchIndex = nonEmptyString(metadata.repo_search_index, 'repo_search_index', issues);
+  const planIndex = nonEmptyString(metadata.plan_index, 'plan_index', issues);
   const createdAt = nonEmptyString(metadata.created_at, 'created_at', issues);
   const updatedAt = nonEmptyString(metadata.updated_at, 'updated_at', issues);
   const status = nonEmptyString(metadata.status, 'status', issues);
@@ -253,9 +243,9 @@ const validateFrontmatter = (
     issues.push('title contains an unresolved placeholder.');
   }
   if (planPath) {
-    validatePlanPath(planPath, repoSearchIndex, issues);
+    validatePlanPath(planPath, planIndex, issues);
   }
-  return { repoSearchIndex, title };
+  return { planIndex, title };
 };
 
 export const validateAidxCompletedPlan = (
@@ -271,7 +261,7 @@ export const validateAidxCompletedPlan = (
     throw new AidxCompletedPlanValidationError(['Plan frontmatter must be valid YAML.']);
   }
 
-  const { repoSearchIndex, title } = validateFrontmatter(parsed, planPath, issues);
+  const { planIndex, title } = validateFrontmatter(parsed, planPath, issues);
   const body = parsed.content.trim();
   const { headings, sections } = validateSectionShape(body, issues);
   validateH1MatchesTitle(body, title, issues);
@@ -288,8 +278,8 @@ export const validateAidxCompletedPlan = (
   return {
     completedSteps: workflow.completed,
     headings,
+    planIndex,
     planPath: planPath ? resolve(planPath) : undefined,
-    repoSearchIndex,
     skippedSteps: workflow.skipped,
     status: 'valid',
     title,

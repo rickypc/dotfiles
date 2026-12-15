@@ -346,7 +346,7 @@ export const createCommand = (
   commands: {
     history: {
       arity: [1, 2],
-      positionals: '<agents-root> [repo-search-index]',
+      positionals: '<agents-root> [local-rag-index]',
       renderText: renderOutput,
       run: (input) => deltaHistory(fileSystem, input.positionals[0] ?? '', input.positionals[1]),
       summary: 'Summarize the recorded delta history of the plans under one agents root.',

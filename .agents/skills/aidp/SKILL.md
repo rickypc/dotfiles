@@ -3,9 +3,12 @@ name: aidp
 description: >-
   Use when the user wants a written plan before any work starts: plan, scope, spec out, or design
   the approach for a software change such as a feature, migration, or refactor, or a handoff
-  document another agent can carry out. It asks questions, gathers evidence, writes one six-section
-  plan file, and hands it to /aidx. Do NOT use to execute a plan, write code, review a diff,
-  summarize a plan, write a study plan or business proposal, or answer a quick question.
+  document another agent can carry out. The requested plan or handoff must concern a concrete
+  software change; a general project proposal without one is out of scope. It asks questions,
+  gathers evidence, writes one six-section plan file, and hands it to /aidx. Do NOT use to execute a
+  plan, write code, review a diff, summarize a plan, write a study plan or business proposal, or
+  answer a quick question. Select AIDP only to create a written plan for a concrete software change;
+  questions about planning terms or plans for non-software goals are out of scope.
 argument-hint: <goal-and-concerns>
 ---
 
@@ -94,7 +97,7 @@ directory lines, as the contract defines. A request to analyze an existing plan 
 plan the change is in scope; the audit is the evidence intake.
 
 Read the user's request and explicitly supplied material. Resolve the intended project root before
-choosing the plan path. Use `/repo-search` with the absolute project root and the request-derived
+choosing the plan path. Use `/local-rag` with the absolute project root and the request-derived
 query; the caller does not calculate or provide an index. Use `/knowledge-base` for the configured
 private-KB root and resolved project scope. Retrieve private context through `/knowledge-base`
 before asking the user anything. Record both returned receipts and the observed facts, evidence
@@ -105,14 +108,14 @@ limits, and unresolved decisions before asking the user anything.
 Each owner resolves its own data store; the Knowledge Base search uses the configured private-KB
 root. Do not substitute search commands or treat a missing result as an answer.
 
-| Command or information            | Arguments                                                          | When to use                                                               | Additional information                                                                                                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/repo-search` path search        | `<approved-root>` `<query>`                                        | Every request, before clarification                                       | `bun <agents-root>/scripts/repo-search.ts "<approved-root>" "<query>"`; returns repository/code evidence and one ordered receipt.                                                            |
-| `/repo-search` indexed inspection | `<approved-root>` `<absolute-jsonl-request-path-under-os-tempdir>` | When several independent implementation reads are needed for one decision | `bun <agents-root>/scripts/repo-search.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"`; use only the owner-defined JSONL operations and preserve its receipt. |
-| `/knowledge-base` search          | `<private-kb-root>` `<query>`                                      | Every request, before clarification                                       | `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" "<query>"`; uses private-KB local-only mode and returns validated concepts plus the discovery receipt.               |
+| Command or information          | Arguments                                                          | When to use                                                               | Additional information                                                                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/local-rag` path search        | `<approved-root>` `<query>`                                        | Every request, before clarification                                       | `bun <agents-root>/scripts/local-rag/index.ts "<approved-root>" "<query>"`; returns repository/code evidence and one ordered receipt.                                                            |
+| `/local-rag` indexed inspection | `<approved-root>` `<absolute-jsonl-request-path-under-os-tempdir>` | When several independent implementation reads are needed for one decision | `bun <agents-root>/scripts/local-rag/index.ts inspect "<approved-root>" "<absolute-jsonl-request-path-under-os-tempdir>"`; use only the owner-defined JSONL operations and preserve its receipt. |
+| `/knowledge-base` search        | `<private-kb-root>` `<query>`                                      | Every request, before clarification                                       | `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" "<query>"`; uses private-KB local-only mode and returns validated concepts plus the discovery receipt.                   |
 
-The Knowledge Base local-only mode applies only to private-KB discovery. Direct repo-search calls
-keep their owner-defined behavior.
+The Knowledge Base local-only mode applies only to private-KB discovery. Direct local-rag calls keep
+their owner-defined behavior.
 
 Repository evidence answers what exists and how the implementation is structured. Private knowledge
 answers the applicable business intent, constraints, terminology, ownership, and precedent. Use this
@@ -122,12 +125,12 @@ and ask the user for decisions the evidence cannot establish. For brownfield wor
 current behavior, entry path, owner, consumers, boundaries, existing proof, compatibility
 constraints, and uncertainty before decomposing a change.
 
-Resolve the plan root from the active AIDP skill location, never from the repo-search index. The
+Resolve the plan root from the active AIDP skill location, never from the local-rag index. The
 directory containing this `SKILL.md` is the active skill directory; walk upward through its `skills`
 directory to resolve `<agents-root>`, the containing `.agents` directory. The canonical plan path is
-then `<agents-root>/plans/<repo-search-index>/<summary-slug-160-chars>.md`. `<repo-search-index>` is
-data and exactly one safe path segment inside that already-resolved `<agents-root>` path. Verify
-that the absolute destination is below `<agents-root>/plans/` before writing. If the skill location,
+then `<agents-root>/plans/<plan-index>/<summary-slug-160-chars>.md`. `<plan-index>` is data and
+exactly one safe path segment inside that already-resolved `<agents-root>` path. Verify that the
+absolute destination is below `<agents-root>/plans/` before writing. If the skill location,
 `.agents` directory, or destination relationship cannot be established, stop instead of deriving a
 project path from the index or writing a partial plan. If a requirement could change scope,
 ownership, safety, architecture, or acceptance, stop for a focused clarification; do not guess.
@@ -151,7 +154,7 @@ forbidden assumption.
 
 ### The only allowed fill-ins
 
-AIDP may write without a user decision only values returned by `/repo-search` or `/knowledge-base`
+AIDP may write without a user decision only values returned by `/local-rag` or `/knowledge-base`
 receipts (cited with the receipt path), values the user typed in this session (quoted), and:
 
 - A labelled `assumption:` marker used only to _flag_ an assumption for the user - a flagged
@@ -172,12 +175,11 @@ The plan author and the validator enforce this mechanically as well as in prose:
 
 ### Ask order
 
-Retrieve evidence first (`/repo-search`, `/knowledge-base`), then ask all remaining material
-questions in ONE batched round - each specific and self-contained, stating the decision it unlocks
-and the smallest consequence of each answer. Do not write the plan until every material question is
-answered and every assumption is either resolved by evidence or explicitly flagged as an open
-clarification stop that the user has seen. A user preference is not a requirement until the user
-decides it.
+Retrieve evidence first (`/local-rag`, `/knowledge-base`), then ask all remaining material questions
+in ONE batched round - each specific and self-contained, stating the decision it unlocks and the
+smallest consequence of each answer. Do not write the plan until every material question is answered
+and every assumption is either resolved by evidence or explicitly flagged as an open clarification
+stop that the user has seen. A user preference is not a requirement until the user decides it.
 
 ## 4. Input & Context Schema
 
@@ -270,7 +272,7 @@ sections. Replace every placeholder with verified or user-confirmed content.
 ```yaml
 ---
 title: "<summary>"
-repo_search_index: "<repo-search-index>"
+plan_index: "<plan-index>"
 created_at: "<YYYY-MM-DD>"
 updated_at: "<YYYY-MM-DD>"
 status: "pending"

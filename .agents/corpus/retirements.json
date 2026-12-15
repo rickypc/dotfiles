@@ -1,6 +1,10 @@
 {
   "retirements": [
     {
+      "caseId": "atom:r-4e6e6a8660",
+      "reason": "The active runtime policy now routes local file discovery through the current local-rag skill; this atom changed with the current wording and is represented by the refreshed map."
+    },
+    {
       "caseId": "atom:r-b75fa012c2",
       "reason": "The Line length paragraph in section 7 was rewritten to replace the AI-slop term \"owner-frozen\" with plain wording, so the earlier unit text and hash changed; the rebuilt map holds the current unit."
     },
@@ -582,7 +586,7 @@
     },
     {
       "caseId": "atom:r-4f538aed17",
-      "reason": "The mandatory-even-when-obvious sentence duplicated the new top hard rule for /repo-search discovery; probe train-16 now quotes that rule."
+      "reason": "The mandatory-even-when-obvious sentence duplicates the current top hard rule for /local-rag discovery; probe train-16 now quotes that rule."
     },
     {
       "caseId": "atom:r-ac9d6f6547",

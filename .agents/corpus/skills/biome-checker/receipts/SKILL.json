@@ -39,11 +39,11 @@
   "evidence": {
     "counterfactual": {
       "probes": 3,
-      "seed": 1953585966
+      "seed": 2064099414
     }
   },
   "measurement": {
-    "trainFailed": ["train-17"],
+    "trainFailed": [],
     "trainPassed": [
       "train-01",
       "train-02",
@@ -61,6 +61,7 @@
       "train-14",
       "train-15",
       "train-16",
+      "train-17",
       "train-18",
       "train-19",
       "train-20",
@@ -76,17 +77,17 @@
     "validationTotal": 0
   },
   "policy": {
-    "decision": "allowed-equal",
-    "reason": "pre-existing train-17 probe unchanged: the JSX grammar question stays open and this edit only adds the suppression rule"
+    "decision": "improved",
+    "reason": ""
   },
   "probeSet": {
     "path": "corpus/skills/biome-checker/comprehension/SKILL.json",
     "sha256": "65523f06354a77ab77ed140a6445e2f6290a35945e547fd8af59cb957fbeb949"
   },
   "schema": 2,
-  "selfSha256": "e86990e7c2e367547351067424d96c2009dba8a41b48e938f6407569144363e4",
+  "selfSha256": "8f9cf891d25bb20100b300abd5bf4a7a951c4c597abcc310594182baca039025",
   "subject": {
     "path": "skills/biome-checker/SKILL.md",
-    "sha256": "3de04d42360f519521e056ca49dbe5ec95b511200ec59770b83722ea5b984f9c"
+    "sha256": "086e2e720b02b0cb8a33e6f9bf7f5ede82e1e69aeeadea3c3559ab381579adfc"
   }
 }

@@ -9,10 +9,10 @@
       "split": "train"
     },
     {
-      "evidence": "Resolve the plan root from the active AIDP skill location, never from the repo-search index.",
+      "evidence": "Resolve the plan root from the active AIDP skill location, never from the local-rag index.",
       "expected": "B",
       "id": "train-02",
-      "query": "The repo-search index value contains a token that looks like another repository's path. How must AIDP resolve the plan root?\nA) Use that token to refine the plan root\nB) Resolve it from the active AIDP skill location, walking up to the containing .agents directory, and treat the index only as one safe path segment\nC) Use the current shell directory as the plan root\nD) Replace the agents root with the project named in the index",
+      "query": "A `/local-rag` result contains a path-like token. Where must AIDP resolve the plans root?\nA) From the token\nB) From the active AIDP skill location, walking up to `.agents`; treat the token only as one safe path segment\nC) From the current shell directory\nD) From the project named by the token",
       "split": "train"
     },
     {
@@ -26,7 +26,7 @@
       "evidence": "Retrieve private context through `/knowledge-base`\nbefore asking the user anything.",
       "expected": "D",
       "id": "train-04",
-      "query": "The user request is a one-line sentence and AIDP has questions. What must it do before asking the user anything?\nA) Ask the questions right away because the request is incomplete\nB) Write a draft plan with flagged assumptions\nC) Retrieve only repository evidence and skip private knowledge\nD) Retrieve repository evidence with /repo-search and private context with /knowledge-base, and record both receipts and the facts, limits, and unresolved decisions",
+      "query": "The user request is a one-line sentence and AIDP has questions. What must it do before asking the user anything?\nA) Ask the questions right away because the request is incomplete\nB) Write a draft plan with flagged assumptions\nC) Retrieve only repository evidence and skip private knowledge\nD) Retrieve repository evidence with /local-rag and private context with /knowledge-base, and record both receipts and the facts, limits, and unresolved decisions",
       "split": "train"
     },
     {
@@ -154,10 +154,10 @@
       "split": "validation"
     },
     {
-      "evidence": "Values returned by `/repo-search` or `/knowledge-base` receipts, cited with the receipt path.",
+      "evidence": "Values returned by `/local-rag` or `/knowledge-base` receipts, cited with the receipt path.",
       "expected": "C",
       "id": "validation-06",
-      "query": "Which values may AIDP write into a plan without a user decision?\nA) Values from a framework's usual shape\nB) Values it infers from earlier unrelated projects\nC) Values returned by /repo-search or /knowledge-base receipts and cited with the receipt path, or values the user typed in this session, quoted\nD) Any value that the validator accepts",
+      "query": "Which values may AIDP write into a plan without a user decision?\nA) Values from a framework's usual shape\nB) Values it infers from earlier unrelated projects\nC) Values returned by /local-rag or /knowledge-base receipts and cited with the receipt path, or values the user typed in this session, quoted\nD) Any value that the validator accepts",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -205,17 +205,17 @@
       "split": "train"
     },
     {
-      "evidence": "The canonical plan path is\nthen `<agents-root>/plans/<repo-search-index>/<summary-slug-160-chars>.md`.",
+      "evidence": "The canonical plan path is\nthen `<agents-root>/plans/<plan-index>/<summary-slug-160-chars>.md`.",
       "expected": "A",
       "id": "train-22",
-      "query": "The AIDP skill sits at /home/dev/.agents/skills/aidp/SKILL.md, the repo-search index is `shop-api`, and the slug is `add-retry`. Where is the plan written?\nA) /home/dev/.agents/plans/shop-api/add-retry.md\nB) /home/dev/.agents/skills/aidp/plans/shop-api/add-retry.md\nC) /home/dev/shop-api/plans/add-retry.md\nD) /home/dev/.agents/plans/add-retry/shop-api.md",
+      "query": "The AIDP skill is at /home/dev/.agents/skills/aidp/SKILL.md, `plan_index` is `shop-api`, and the summary slug is `add-retry`. Where is the plan written?\nA) /home/dev/.agents/plans/shop-api/add-retry.md\nB) /home/dev/.agents/skills/aidp/plans/shop-api/add-retry.md\nC) /home/dev/shop-api/plans/add-retry.md\nD) /home/dev/.agents/plans/add-retry/shop-api.md",
       "split": "train"
     },
     {
-      "evidence": "title: \"<summary>\"\nrepo_search_index: \"<repo-search-index>\"\ncreated_at: \"<YYYY-MM-DD>\"\nupdated_at: \"<YYYY-MM-DD>\"\nstatus: \"pending\"",
+      "evidence": "title: \"<summary>\"\nplan_index: \"<plan-index>\"\ncreated_at: \"<YYYY-MM-DD>\"\nupdated_at: \"<YYYY-MM-DD>\"\nstatus: \"pending\"",
       "expected": "D",
       "id": "train-23",
-      "query": "Which frontmatter fields does the plan use?\nA) title, created_at, updated_at, status\nB) title, repo_search_index, created_at, updated_at, owner\nC) title, repo_search_index, created_at, status\nD) title, repo_search_index, created_at, updated_at, status",
+      "query": "Which frontmatter fields does the plan use?\nA) title, created_at, updated_at, status\nB) title, plan_index, created_at, updated_at, owner\nC) title, plan_index, created_at, status\nD) title, plan_index, created_at, updated_at, status",
       "split": "train"
     },
     {
@@ -236,7 +236,7 @@
       "evidence": "`bun <agents-root>/scripts/knowledge-base.ts search \"<private-kb-root>\" \"<query>\"`",
       "expected": "D",
       "id": "train-26",
-      "query": "Which is the context-retrieval command for the private knowledge base?\nA) `bun <agents-root>/scripts/knowledge-base.ts search \"<query>\" \"<private-kb-root>\"`\nB) `bun <agents-root>/scripts/repo-search.ts \"<private-kb-root>\" \"<query>\"`\nC) `bun <agents-root>/scripts/knowledge-base.ts search \"<approved-root>\" \"<query>\"`\nD) `bun <agents-root>/scripts/knowledge-base.ts search \"<private-kb-root>\" \"<query>\"`",
+      "query": "Which is the context-retrieval command for the private knowledge base?\nA) `bun <agents-root>/scripts/knowledge-base.ts search \"<query>\" \"<private-kb-root>\"`\nB) `bun <agents-root>/scripts/local-rag.ts \"<private-kb-root>\" \"<query>\"`\nC) `bun <agents-root>/scripts/knowledge-base.ts search \"<approved-root>\" \"<query>\"`\nD) `bun <agents-root>/scripts/knowledge-base.ts search \"<private-kb-root>\" \"<query>\"`",
       "split": "train"
     },
     {
@@ -257,7 +257,7 @@
       "evidence": "The Knowledge Base local-only mode applies only to private-KB discovery. Direct repo-search calls\nkeep their owner-defined behavior.",
       "expected": "C",
       "id": "validation-08",
-      "query": "AIDP calls /repo-search directly for implementation evidence. What does the skill say about the Knowledge Base local-only mode?\nA) It also applies to that repo-search call\nB) It applies to all discovery\nC) It applies only to private-KB discovery; direct repo-search keeps its owner-defined behavior\nD) It applies only to repo-search inspect",
+      "query": "AIDP calls /local-rag directly for implementation evidence. What does the skill say about the Knowledge Base local-only mode?\nA) It also applies to that repo-search call\nB) It applies to all discovery\nC) It applies only to private-KB discovery; direct repo-search keeps its owner-defined behavior\nD) It applies only to repo-search inspect",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -273,7 +273,7 @@
       "evidence": "The retrieval step is mandatory even when the request appears\nfamiliar or the caller supplies an index-like value.",
       "expected": "D",
       "id": "validation-10",
-      "query": "The caller supplies an index-like value and says retrieval is unnecessary because the request is familiar. What does AIDP do?\nA) Skips /repo-search and uses the supplied value\nB) Skips /knowledge-base only\nC) Uses the supplied value as the index and goes straight to questions\nD) Still performs the retrieval step, which is mandatory",
+      "query": "The caller supplies an index-like value and says retrieval is unnecessary because the request is familiar. What does AIDP do?\nA) Skips /local-rag and uses the supplied value\nB) Skips /knowledge-base only\nC) Uses the supplied value as the index and goes straight to questions\nD) Still performs the retrieval step, which is mandatory",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },

@@ -167,7 +167,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: 12c598c53ccf1a114d74dd4bf97dad121eee35be4afa15c95c1000a9084eebcf
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-0308bb11a7
@@ -235,7 +235,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: c7aa04d354384d94c8b8d1be8e5696088de143d918b8d9ee4b8d612c704df667
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-20b87a7a0f
@@ -267,30 +267,27 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-c2cbb8939c
+    id: r-47cf616e51
     placements:
       - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-10
     status: active
-    tags:
-      - rule_meaning
-    textSha256: c2cbb8939c2f96162263da1d0b12eaff66630c09cf07df3903a0f533d1a7de50
+    tags: []
+    textSha256: 47cf616e51e9014f39c7ead23bb7af7604526da2f6db45fc25685613ec881047
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-4827fe1a36
+    id: r-242572f280
     placements:
       - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-20
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 4827fe1a364a2634e2015a806f4d394ae4ec9a7852dce77b4d147d62c4f62c5a
+    tags: []
+    textSha256: 242572f28009aef60ad2848b2925207cb0167fc06bda464340d1b21adc2b502e
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -494,6 +491,33 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-c2cbb8939c
+    placements:
+      - headingPath: &ref_10
+          - React
+          - 5. Ordered Execution Chain
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: c2cbb8939c2f96162263da1d0b12eaff66630c09cf07df3903a0f533d1a7de50
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-4827fe1a36
+    placements:
+      - headingPath: *ref_10
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 4827fe1a364a2634e2015a806f4d394ae4ec9a7852dce77b4d147d62c4f62c5a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-869a5e0dbc
     placements:
       - headingPath:
@@ -511,7 +535,7 @@ atoms:
     helpful: 0
     id: r-5c930b76f7
     placements:
-      - headingPath: &ref_10
+      - headingPath: &ref_11
           - React
           - 3. Immutable Operational Rules
     precedence: 0
@@ -525,7 +549,7 @@ atoms:
     helpful: 0
     id: r-ccb1a69dac
     placements:
-      - headingPath: *ref_10
+      - headingPath: *ref_11
     precedence: 0
     probeIds: []
     status: retired
@@ -569,7 +593,7 @@ atoms:
     helpful: 0
     id: r-267c23695b
     placements:
-      - headingPath: &ref_11
+      - headingPath: &ref_12
           - React
           - 5. Ordered Execution Chain
     precedence: 0
@@ -585,7 +609,7 @@ atoms:
     helpful: 0
     id: r-fd5592a1b5
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -599,7 +623,7 @@ atoms:
     helpful: 0
     id: r-e8cbb89afc
     placements:
-      - headingPath: *ref_11
+      - headingPath: *ref_12
     precedence: 0
     probeIds: []
     status: retired
@@ -690,8 +714,8 @@ Atoms for `skills/react/SKILL.md`.
 | `r-c7aa04d354` | React > 4. Input & Context Schema                                | 2      |
 | `r-20b87a7a0f` | React > 4. Input & Context Schema                                | 1      |
 | `r-bba169d0b9` | React > 5. Ordered Execution Chain                               | 1      |
-| `r-c2cbb8939c` | React > 5. Ordered Execution Chain                               | 1      |
-| `r-4827fe1a36` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-47cf616e51` | React > 5. Ordered Execution Chain                               | 1      |
+| `r-242572f280` | React > 5. Ordered Execution Chain                               | 1      |
 | `r-f9f325dbc1` | React > 5. Ordered Execution Chain                               | 1      |
 | `r-7cd46e55ab` | React > 5. Ordered Execution Chain                               | 1      |
 | `r-9847aa9d88` | React > 5. Ordered Execution Chain                               | 1      |

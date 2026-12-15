@@ -3,8 +3,10 @@ name: knowledge-base
 description: >-
   Use when the user asks to look up, save, validate, reconcile, or distill durable team knowledge in
   the private knowledge base (OKF records): past decisions, lessons, precedents, or prior incidents,
-  or to import a completed plan. Do NOT use for finding code or files (that is repo-search), writing
+  or to import a completed plan. Do NOT use for finding code or files (that is local-rag), writing
   new documents or templates, compressing Markdown (that is md-compress), or general explanations.
+  For completed work, capture reusable outcomes only after checking for an existing canonical
+  concept.
 argument-hint: <operation> <private-kb-root> <scope-or-request>
 ---
 
@@ -18,9 +20,8 @@ concepts, not a topic or an excuse to retain raw conversation. The configured pr
 authoritative and lives outside `<agents-root>` at the platform-specific `agent-knowledge-base`
 location. Its scope and subject `index.md` files are private-KB navigation indexes.
 
-The skill is selected for a private-KB lookup, capture, validation, distillation, or completed-plan
-import. It returns validated knowledge or deterministic receipts; it does not let runtime
-instructions override the configured root, infer semantic ownership, or preserve speculation.
+It returns validated knowledge and deterministic receipts. Runtime instructions cannot override the
+configured root, infer semantic ownership, or preserve speculation.
 
 `/mandatory-task-log` closes before the KB receives its distilled residue; the KB never owns that
 ledger.
@@ -53,16 +54,16 @@ and all scope folders without `ls`-ing directories.
 - Concept paths match `^(<kb-scope>|shared)/<subject>/<concept>\.md$`. Every root and subject
   directory has `index.md`; every concept has required frontmatter `type`, `title`, `description`,
   and `tags` plus source and verification evidence.
-- Private-KB discovery uses repo-search's explicit private-KB local-only mode against the configured
-  private-KB root. Direct /repo-search calls keep their default behavior; the private-KB mode is
+- Private-KB discovery uses local-rag's explicit private-KB local-only mode against the configured
+  private-KB root. Direct /local-rag calls keep their default behavior; the private-KB mode is
   selected only by the Knowledge Base caller.
 - Do not create a new concept when an existing matching concept can be safely updated. Do not move,
   delete, or merge concepts during reconciliation. Ambiguous ownership is a user decision.
-- Use the owning command and the required absolute temporary request-file transport for writes. A
-  missing scope folder is valid for `new-primary` only (search never creates it); `writeText`
-  recursively creates missing concept, subject, scope, and root directories. For `new-primary`,
-  capture recursively creates missing concept, subject, scope, and root directories; it writes the
-  concept and all three index.md files.
+- Use the owning command and the required absolute temporary request-file transport for writes. Only
+  a `new-primary` capture may create a missing scope folder; `writeText` recursively creates missing
+  concept, subject, scope, and root directories. For `new-primary`, capture recursively creates
+  missing concept, subject, scope, and root directories; it writes the concept and all three
+  index.md files.
 - For a concept update, guard each changed Markdown source with `/md-compress` `guard` (no-edit
   validation) or `begin`/`finalize` (with edit), then validate OKF structure and protected content.
   A compression backup is outside the KB tree.
@@ -92,7 +93,7 @@ root and scope -> retrieve evidence -> choose disposition -> guarded write
 1. **Intake:** Resolve the configured root, selected KB scope or request schema, and ownership
    boundary. Retrieve context at the point it can change a decision.
 2. **Retrieve:** Use validated concept records, the combined search command, or `related` to find
-   current candidates. repo-search reads the configured KB root in private-KB local-only mode.
+   current candidates. local-rag reads the configured KB root in private-KB local-only mode.
 3. **Decide:** For each atomic lesson, choose one explicit disposition: `new-primary` when no
    concept owns it, `update-existing` when one does, or `link-related` when another concept supplies
    context. One canonical owner is required for reconciliation. A concept that only gives background
@@ -121,6 +122,8 @@ be one valid JSON object with type, title, description, and tags; `<body>` and `
 separate positional arguments. Metadata JSON, body, and evidence are separate positional arguments
 and must each be passed as one shell argument. Capture does not take a request-file path and does
 not use `write-json.ts`. Quote each argument for the caller's shell.
+
+Only a successful `new-primary` capture creates a scope folder.
 
 Example:
 
@@ -203,8 +206,8 @@ configured root may be `~/Library/Application Support/agent-knowledge-base` or
 `${XDG_DATA_HOME:-~/.local/share}/agent-knowledge-base`. Request files use the actual `os.tmpdir()`;
 never guess `/tmp` or `/private/tmp`.
 
-The plan importer parses YAML frontmatter with `gray-matter`. Its `repo_search_index` frontmatter
-value names the private-KB destination scope. A request must use the one exact
+The plan importer parses YAML frontmatter with `gray-matter`. Its `plan_index` frontmatter value
+names the private-KB destination scope. A request must use the one exact
 `<absolute-json-output-path>` and the owning `write-json.ts` writer; an empty link list is the
 literal `[]`.
 
@@ -262,22 +265,22 @@ shared/team/<concept>.md
 <kb-scope>/<subject>/<concept>.md
 ```
 
-Do not use `rg` as a private-KB authority, and do not use `/knowledge-base` or `/repo-search` to
+Do not use `rg` as a private-KB authority, and do not use `/knowledge-base` or `/local-rag` to
 bypass this skill's root/index ownership. Organization, team, and project records retain their
 `ALWAYS`/`NEVER` precedence.
 
-| Command or information | Arguments                                                  | When to use                                                  | Additional information                                                                                                                                                                                                                          |
-| ---------------------- | ---------------------------------------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `import-plan`          | `<relative-or-absolute-plan-path>`                         | A completed AIDX plan must become durable knowledge          | `bun <agents-root>/scripts/knowledge-base.ts import-plan <relative-or-absolute-plan-path>`; the importer preserves the source and returns a receipt. AIDX may remove the source afterward when its retirement rule and user scope authorize it. |
-| `search`               | `<private-kb-root> <query>`                                | Retrieve validated concepts with a local repo-search receipt | `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" "<query>"`; searches the configured KB root.                                                                                                                            |
-| `related`              | `<private-kb-root> <query>`                                | Before a distillation decision                               | `bun <agents-root>/scripts/knowledge-base.ts related "<private-kb-root>" "<query>"`; choose one explicit disposition.                                                                                                                           |
-| `reconcile`            | `<private-kb-root> <absolute-reconciliation-request-path>` | An approved multi-concept plan is complete                   | `bun <agents-root>/scripts/knowledge-base.ts reconcile "<private-kb-root>" "<absolute-reconciliation-request-path>"`; then guard every changed concept.                                                                                         |
+| Command or information | Arguments                                                  | When to use                                          | Additional information                                                                                                                                                                                                                          |
+| ---------------------- | ---------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `import-plan`          | `<relative-or-absolute-plan-path>`                         | A completed AIDX plan must become durable knowledge  | `bun <agents-root>/scripts/knowledge-base.ts import-plan <relative-or-absolute-plan-path>`; the importer preserves the source and returns a receipt. AIDX may remove the source afterward when its retirement rule and user scope authorize it. |
+| `search`               | `<private-kb-root> <query>`                                | Retrieve validated concepts with a local-rag receipt | `bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" "<query>"`; searches the configured KB root.                                                                                                                            |
+| `related`              | `<private-kb-root> <query>`                                | Before a distillation decision                       | `bun <agents-root>/scripts/knowledge-base.ts related "<private-kb-root>" "<query>"`; choose one explicit disposition.                                                                                                                           |
+| `reconcile`            | `<private-kb-root> <absolute-reconciliation-request-path>` | An approved multi-concept plan is complete           | `bun <agents-root>/scripts/knowledge-base.ts reconcile "<private-kb-root>" "<absolute-reconciliation-request-path>"`; then guard every changed concept.                                                                                         |
 
 ### Search and batch retrieval
 
-The `search` command runs `repoSearchDiscover` in private-KB local-only mode against the configured
-KB root. It searches local KB files only. The script resolves results through validated OKF
-concepts; the discovery envelope is an audit receipt only.
+The `search` command runs `localRagDiscover` in private-KB local-only mode against the configured KB
+root. It searches local KB files only. The script resolves results through validated OKF concepts;
+the discovery envelope is an audit receipt only.
 
 One command shape returns one receipt with one validated concept list:
 
@@ -287,16 +290,14 @@ bun <agents-root>/scripts/knowledge-base.ts search "<private-kb-root>" "<query>"
 
 The receipt is the `data` of the shared CLI envelope and carries `concepts`, `discovery`, and
 `kbInfo`. The `concepts` list is the answer; it is matched against validated local OKF files across
-the private KB. The `discovery` envelope records the local repo-search attempt. Results are
-deduplicated and ordered by title/description coverage.
+the private KB. The `discovery` envelope records the local-rag attempt. Results are deduplicated and
+ordered by title/description coverage.
 
 For several independent terms use `search-batch` with the private-KB root and one to four distinct
 queries.
 
-A missing scope folder yields no local concepts; search never creates it, so the result is empty,
-not an error and not a created folder.
-
-Only a successful `new-primary` capture creates a scope folder.
+`search` and `search-batch` return no local concepts for a missing scope folder; they neither error,
+create it, nor fall back to another scope, even before capture.
 
 ### Admission, access, and usefulness judgment
 

@@ -137,7 +137,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "e8d3d0de042d050a167174052aa9d76c9ba7764c97ddf0fd635e36b201ad6374",
-    "casesSha256": "0cc3a0a73faf4c705772aa8ed96ac0a9ea0b4a8231f9e46f628e717e3acfa33e",
+    "casesSha256": "0db48dcefdf3aa9ed88826bdbf2595f3183164c0fd1f783520c9eed304841e37",
     "sourceRubricSha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c"
   },
   "inventory": {
@@ -163,7 +163,7 @@
   "sourceRubric": "corpus/skills/aidp/rubric.md",
   "sources": [
     {
-      "sha256": "5d3739a08b5cba8ce25c6153ab84dea9aac8ee155194bee3f2a822d15ac4dd40",
+      "sha256": "6b8c642cb18bc0851ac3377797d3a463337ca030bd7e2d7f0aab6306a82b91d0",
       "sourcePath": "skills/aidp/SKILL.md"
     },
     {
@@ -175,7 +175,7 @@
       "sourcePath": "corpus/skills/aidp/rubric.md"
     },
     {
-      "sha256": "8becd36e79d739b5918bd7488bc195cd8f2cbee88d141b5eb239b951c2253c80",
+      "sha256": "a61689c13cace16583b0feb11cfa942aae21947e5144182fd29aa119c480d83b",
       "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
     }
   ]

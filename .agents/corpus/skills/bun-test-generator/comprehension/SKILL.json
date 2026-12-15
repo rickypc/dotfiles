@@ -2,7 +2,7 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "`<project-root>/tests/<sut-relative-path-without-extension>.test.ts`.",
+      "evidence": "For `<project-root>/scripts/run.ts`, use `<project-root>/tests/scripts/run.test.ts`; keep the `scripts/` subfolder after `tests/`.",
       "expected": "C",
       "id": "train-01",
       "query": "The SUT is <project-root>/scripts/run.ts and the nearest package.json is in <project-root>. Where must the canonical test go?\nA) <project-root>/scripts/run.test.ts\nB) <project-root>/tests/run.test.ts\nC) <project-root>/tests/scripts/run.test.ts\nD) <project-root>/__tests__/scripts/run.spec.ts",
@@ -133,7 +133,7 @@
       "evidence": "`/playwright-test-generator` owns accepted",
       "expected": "A",
       "id": "validation-03",
-      "query": "The user wants retained browser flow acceptance tests. Which skill owns that work?\nA) /playwright-test-generator\nB) /bun-test-generator\nC) /biome-checker\nD) /repo-search",
+      "query": "The user wants retained browser flow acceptance tests. Which skill owns that work?\nA) /playwright-test-generator\nB) /bun-test-generator\nC) /biome-checker\nD) /local-rag",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -180,7 +180,7 @@
       "evidence": "Record consumer, boundary touched, compatibility risk, and focused proof.",
       "expected": "D",
       "id": "train-18",
-      "query": "An agent inventories importers with /repo-search before changing a shared mock registration. What does the impact map record for each item?\nA) Consumer, owner, deadline, and coverage percent\nB) Importer, call site, test file, and mutation score\nC) Consumer, boundary touched, severity, and rollback plan\nD) Consumer, boundary touched, compatibility risk, and focused proof",
+      "query": "An agent inventories importers with /local-rag before changing a shared mock registration. What does the impact map record for each item?\nA) Consumer, owner, deadline, and coverage percent\nB) Importer, call site, test file, and mutation score\nC) Consumer, boundary touched, severity, and rollback plan\nD) Consumer, boundary touched, compatibility risk, and focused proof",
       "split": "train"
     },
     {
@@ -294,10 +294,10 @@
       "split": "validation"
     },
     {
-      "evidence": "`/repo-search` owns the repository-memory contract for this impact map",
+      "evidence": "`/local-rag` owns the repository-memory contract for this impact map",
       "expected": "D",
       "id": "validation-13",
-      "query": "Which skill owns the repository-memory contract for the impact map?\nA) /aidx\nB) /knowledge-base\nC) /bun-test-generator itself\nD) /repo-search",
+      "query": "Which skill owns the repository-memory contract for the impact map?\nA) /aidx\nB) /knowledge-base\nC) /bun-test-generator itself\nD) /local-rag",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     }

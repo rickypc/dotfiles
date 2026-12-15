@@ -139,8 +139,8 @@ atoms:
     tags: []
     textSha256: 3067ac1c7b1ca18def64f02e73dc99350fca7e9c429bc3fb22c133386984dd3d
 description: >-
-  Rule atoms placed in corpus/skills/playwright-test-generator/rubric.md; derived
-  from comprehension probe evidence.
+  Rule atoms placed in corpus/skills/playwright-test-generator/rubric.md;
+  derived from comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
   - mutantsFlipped: 0

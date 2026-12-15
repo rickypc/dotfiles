@@ -50,9 +50,10 @@
   verify with the named check, and react to its result at that boundary. Preserve human judgment as
   escalation or decision points, not hardcoded verdicts. Keep extracted guidance generic; omit
   session-specific tools, paths, and one-off payloads.
-- Wrap every Markdown file you edit with the reflow transform, never by hand: preview with
-  `bun <agents-root>/scripts/reflow.ts <changed-files>`, then apply with `--write`. It fills prose
-  lines into the 81-100 column band and keeps links, code spans, and parentheticals whole.
+- Wrap every Markdown file you edit with the reflow transform, never by hand. Preview with
+  `bun <agents-root>/scripts/reflow.ts <changed-files>` and `--band`; apply with `--write` and
+  `--band`. Greedy max-fill brings prose lines as close to 100 columns as possible, never exceeding
+  100, while keeping links, code spans, and parentheticals whole.
 - Keep the seven section headings as a skill document's architecture. For an existing skill, map
   content ownership first, rewrite the entire source in place, move retained content under one owner
   or nested subsection, and remove superseded blocks. A heading count alone does not prove cohesion;

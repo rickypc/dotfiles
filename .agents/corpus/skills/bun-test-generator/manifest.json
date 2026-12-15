@@ -166,7 +166,7 @@
   "sourceRubric": "corpus/skills/bun-test-generator/rubric.md",
   "sources": [
     {
-      "sha256": "32713b06b27596912c82d976d410b2033cc20b8f76a4de5de130615455f2d891",
+      "sha256": "689878dd670d55fe42832dada63076b147726b833358000deebd3069ad61f82b",
       "sourcePath": "skills/bun-test-generator/SKILL.md"
     },
     {

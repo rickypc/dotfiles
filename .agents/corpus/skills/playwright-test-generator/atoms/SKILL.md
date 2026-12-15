@@ -3,7 +3,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-4da2ed6011
+    id: r-9be31bacda
     placements:
       - headingPath:
           - frontmatter
@@ -12,7 +12,7 @@ atoms:
       - train-01
     status: active
     tags: []
-    textSha256: 4da2ed6011250b656eab43a31a19c6f4689f67aaca1709c2441b67c6e36f0263
+    textSha256: 9be31bacdac3ceee614915db336b231b4e3528caec84b31e79093dbc4a08168a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -333,6 +333,30 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-d6b1a86e7c
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: d6b1a86e7cf9d9a54ad68085926ce1f91ea2330c4341f20a383f57d5d577da43
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-4da2ed6011
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 4da2ed6011250b656eab43a31a19c6f4689f67aaca1709c2441b67c6e36f0263
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-55147cd88e
     placements:
       - headingPath:
@@ -517,7 +541,7 @@ Atoms for `skills/playwright-test-generator/SKILL.md`.
 
 | Atom           | Placements                                                                               | Probes |
 | -------------- | ---------------------------------------------------------------------------------------- | ------ |
-| `r-4da2ed6011` | frontmatter                                                                              | 1      |
+| `r-9be31bacda` | frontmatter                                                                              | 1      |
 | `r-c4819642d6` | Playwright Test Generator > 2. Usage                                                     | 1      |
 | `r-b89d3b0d53` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |
 | `r-80cbe3e37b` | Playwright Test Generator > 3. Immutable Operational Rules                               | 1      |

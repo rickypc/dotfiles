@@ -81,7 +81,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-1a20f3ff50
+    id: r-6576f39398
     placements:
       - headingPath: &ref_2
           - Engineering planning contract
@@ -90,10 +90,8 @@ atoms:
     probeIds:
       - train-03
     status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: 1a20f3ff50093e7ca7603021f1871d742bd9a50e54b51a113a6196bb2d37ab21
+    tags: []
+    textSha256: 6576f3939835b432cf052d7be05ef9e65b6c0bb2bdd157ee356c75a494bc940c
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -110,7 +108,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-28cdd22bc4
+    id: r-ba71dbe8d8
     placements:
       - headingPath:
           - Engineering planning contract
@@ -119,9 +117,8 @@ atoms:
     probeIds:
       - train-06
     status: active
-    tags:
-      - rule_meaning
-    textSha256: 28cdd22bc44e9452fda36a7578c11575d2a0f22ffb021de2690f03955ebf9cc2
+    tags: []
+    textSha256: ba71dbe8d881bbc73980c640c7b7bf83075dc59c0c6214a6a38468f556875da8
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -169,6 +166,35 @@ atoms:
     tags:
       - rule_meaning
     textSha256: a74a9d6c388778c3ef839fae5483303fa39eda4e4b1c03f166af4b43ceddd8d5
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-1a20f3ff50
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Evidence and records
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: 1a20f3ff50093e7ca7603021f1871d742bd9a50e54b51a113a6196bb2d37ab21
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-28cdd22bc4
+    placements:
+      - headingPath:
+          - Engineering planning contract
+          - Evidence and records
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 28cdd22bc44e9452fda36a7578c11575d2a0f22ffb021de2690f03955ebf9cc2
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -303,9 +329,9 @@ Atoms for `skills/aidp/references/engineering-planning-contract.md`.
 | `r-880055c4a8` | Engineering planning contract > Evidence and records        | 1      |
 | `r-7b130dff42` | Engineering planning contract > Evidence and records        | 1      |
 | `r-3df44e376d` | Engineering planning contract > Evidence and records        | 1      |
-| `r-1a20f3ff50` | Engineering planning contract > Evidence and records        | 1      |
+| `r-6576f39398` | Engineering planning contract > Evidence and records        | 1      |
 | `r-17d099bb7d` | Engineering planning contract > Evidence and records        | 1      |
-| `r-28cdd22bc4` | Engineering planning contract > Evidence and records        | 1      |
+| `r-ba71dbe8d8` | Engineering planning contract > Evidence and records        | 1      |
 | `r-ac1cf2335f` | Engineering planning contract > Common engineering rules    | 1      |
 | `r-89f22829d7` | Engineering planning contract > Role routing                | 1      |
 | `r-a74a9d6c38` | Engineering planning contract > UI, NFR, and delivery gates | 1      |

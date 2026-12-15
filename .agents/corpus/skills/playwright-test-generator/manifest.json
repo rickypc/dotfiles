@@ -119,7 +119,7 @@
   "sourceRubric": "corpus/skills/playwright-test-generator/rubric.md",
   "sources": [
     {
-      "sha256": "b72032a3b47a0732544cc6010cbd3eeb87f5b2d1d3865360364005508505299b",
+      "sha256": "ac16229406be59dfe83cb039d3d518ece075402c4c7fac5b22134b1d8281da47",
       "sourcePath": "skills/playwright-test-generator/SKILL.md"
     },
     {

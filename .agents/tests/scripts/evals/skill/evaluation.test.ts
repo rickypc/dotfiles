@@ -71,7 +71,7 @@ const behaviorCase = (id: string, task = 'Use the repository wrapper.') => ({
   failureMode: 'The task is completed without wrapper evidence.',
   fixture: 'A repository with one source symbol.',
   forbiddenOutcomes: ['Use a direct search command.'],
-  hardAssertions: [{ expected: 'repo-search', id: 'wrapper-used', kind: 'trace-contains' }],
+  hardAssertions: [{ expected: 'local-rag', id: 'wrapper-used', kind: 'trace-contains' }],
   id,
   kind: 'behavior',
   repairBoundary: 'One read-only lookup.',

@@ -3,7 +3,9 @@ name: triage-for-human
 description: >-
   Use only to structure, group, and batch large sets of AI work, findings, or decisions into
   scannable review formats for rapid human triage, approval, or override. Do NOT use for initial
-  code reviews, self-audits against requirements, or executing the triaged tasks themselves.
+  code reviews, self-audits against requirements, or executing the triaged tasks themselves. It
+  builds or serves a review surface that collects a human verdict or note for each artifact; visual
+  styling alone belongs elsewhere.
 argument-hint: >-
   <items-manifest> [--state <path>] [--port <number>] | pair|payload|stale|verify-reference <args>
 ---

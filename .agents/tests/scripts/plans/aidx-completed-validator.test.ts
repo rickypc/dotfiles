@@ -111,8 +111,8 @@ test('accepts a completed plan and returns completed/skipped counts', () => {
       '5. SYSTEMATIC VERIFICATION CHECKLIST',
       '6. RIGID OUTPUT SCHEMA',
     ],
+    planIndex: 'Users-demo',
     planPath,
-    repoSearchIndex: 'Users-demo',
     skippedSteps: 1,
     status: 'valid',
     title: 'Completed plan',
@@ -278,11 +278,9 @@ test('rejects a plan path routed under a different index directory', () => {
   );
 });
 
-test('rejects an unsafe repo_search_index segment', () => {
+test('rejects an unsafe plan_index segment', () => {
   expect(() =>
-    validate(
-      completedPlan.replace('repo_search_index: "Users-demo"', 'repo_search_index: "bad index"'),
-    ),
+    validate(completedPlan.replace('plan_index: "Users-demo"', 'plan_index: "bad index"')),
   ).toThrow(/one safe path segment/u);
 });
 

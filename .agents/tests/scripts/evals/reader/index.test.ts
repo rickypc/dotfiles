@@ -577,11 +577,11 @@ describe('router run', () => {
     ];
     const rawReply = `Here is a conversational answer ${'with detail '.repeat(20)}`;
     const routerBundle = JSON.stringify({
-      catalog: [{ description: 'Find repository evidence.', name: 'repo-search' }],
+      catalog: [{ description: 'Find repository evidence.', name: 'local-rag' }],
       instructions: 'This bundle field is not the router prompt owner.',
       prompts: queries.map((query, index) => ({ query, query_id: `route-${index}`, run: 1 })),
     });
-    const replies = ['repo-search', rawReply];
+    const replies = ['local-rag', rawReply];
     const generate = mock(
       (_messages: readonly ChatMessage[], _options: { maxNewTokens: number }) => {
         const text = replies.shift() ?? '';
@@ -603,11 +603,11 @@ describe('router run', () => {
 
     const [messages, options] = generate.mock.calls[0] ?? [];
     expect(messages?.[0]?.content).toContain(ROUTER_SELECTION_INSTRUCTIONS);
-    expect(messages?.[0]?.content).toContain('- repo-search: Find repository evidence.');
+    expect(messages?.[0]?.content).toContain('- local-rag: Find repository evidence.');
     expect(messages?.[1]?.content).toContain(JSON.stringify({ request: queries[0] }));
     expect(messages?.[1]?.content).not.toBe(queries[0]);
     expect(options).toEqual({ maxNewTokens: ROUTER_MAX_NEW_TOKENS });
-    expect(harness.writes.get('/out/routes.jsonl')).toContain('"skill_name":"repo-search"');
+    expect(harness.writes.get('/out/routes.jsonl')).toContain('"skill_name":"local-rag"');
     expect(harness.writes.get('/out/routes.jsonl')).toContain(
       `"skill_name":"${UNPARSEABLE_ROUTE}"`,
     );
@@ -848,15 +848,15 @@ describe('router suggest mode', () => {
   test('selects a route without seeing the recorded answer before diagnosing it', async () => {
     const routeFailure = {
       expected: 'review-changes',
-      given: 'repo-search',
+      given: 'local-rag',
       id: 'train-25',
       query: 'Look over my uncommitted changes and report findings only.',
-      rawReply: 'repo-search',
+      rawReply: 'local-rag',
     };
     const routerBundle = JSON.stringify({
       catalog: [
         { description: 'Review implementation changes.', name: 'review-changes' },
-        { description: 'Locate codebase facts.', name: 'repo-search' },
+        { description: 'Locate codebase facts.', name: 'local-rag' },
       ],
       instructions: 'Route by the requested action.',
       prompts: [],
@@ -892,7 +892,7 @@ describe('router suggest mode', () => {
     expect(generate.mock.calls[1]?.[0][1]?.content).toContain(
       "Independent route selected without seeing the reader's answer: review-changes.",
     );
-    expect(generate.mock.calls[1]?.[0][1]?.content).toContain('Recorded route: repo-search.');
+    expect(generate.mock.calls[1]?.[0][1]?.content).toContain('Recorded route: local-rag.');
     expect(generate.mock.calls[0]?.[1]).toEqual({ maxNewTokens: ROUTER_SELECTION_MAX_NEW_TOKENS });
     expect(generate.mock.calls[1]?.[1]).toEqual({ maxNewTokens: SUGGEST_MAX_NEW_TOKENS });
     expect(JSON.parse(harness.writes.get('/out/suggestions.jsonl')?.trim() ?? '{}')).toEqual({

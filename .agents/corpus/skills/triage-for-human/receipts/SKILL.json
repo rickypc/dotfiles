@@ -50,9 +50,9 @@
     "sha256": "fa56c73269851596a77290dc2a4561e40be071e3ec197d705e4efd1c09f50ba4"
   },
   "schema": 2,
-  "selfSha256": "ea7f0ce800c8ea2959e7bec1b8bcb4d675b14dd780127be2eb7b0f646ce02f04",
+  "selfSha256": "10e4323a01a5fd634ea4ffa2d6be0df3758e6a63f12627cc396a6b8bef701d24",
   "subject": {
     "path": "skills/triage-for-human/SKILL.md",
-    "sha256": "2a4f1737e2629e8073ea88186032b7b4f449dbecd0a35d1fb85656f2fc9f84c1"
+    "sha256": "bc8228e5c1a1dac2aaf03c0a198083624353f191dfe37919e2a9ed53224cf0cf"
   }
 }

@@ -5,7 +5,9 @@ description: >-
   execute, carry out, resume, or work through it. AIDX executes that plan step by step, verifies
   each step, and records completion. Do NOT use to write, edit, explain, summarize, or report the
   status of a plan without running it (writing is /aidp), including only checking off, marking, or
-  updating a plan's checklist text, or when no plan file path is given.
+  updating a plan's checklist text, or when no plan file path is given. A request to implement an
+  existing plan file means execute its steps; an explanation of a past failure alone does not
+  request another execution.
 argument-hint: <plan-path-relative-or-absolute>
 ---
 
@@ -92,7 +94,7 @@ plan's required validation. Skip this handoff when the plan contains no code cha
 
 Read the one path pasted by the user unchanged, accept either a relative or absolute form, then
 canonicalize and verify that it is a regular Markdown file under
-`<agents-root>/plans/<repo-search-index>/`. Reject missing, directory, traversal, symlink-escaping,
+`<agents-root>/plans/<plan-index>/`. Reject missing, directory, traversal, symlink-escaping,
 outside-tree, wrong-index, malformed, or duplicate-section inputs before mutation.
 
 Read the entire plan. Confirm the six sections are present and ordered, every required variable is
@@ -213,7 +215,7 @@ mandatory, not optional, once the closeout and the chosen disposition are verifi
 - **Distill then remove:** If the plan contains verified, reusable decisions, patterns, lessons, or
   evidence not already held by the configured private KB, invoke
   `/knowledge-base import-plan <plan-path> --remove-source`. The plan importer requires the source
-  plan under `<agents-root>/plans/<repo-search-index>/` and rejects any other location with
+  plan under `<agents-root>/plans/<plan-index>/` and rejects any other location with
   `KB plan import requires a plan under .agents/plans/.`. The `--remove-source` flag moves the
   source plan to `~/.Trash/` atomically after the KB write and validation receipt succeed; the
   importer returns a `retiredTo` field naming the trash destination. Never remove the source

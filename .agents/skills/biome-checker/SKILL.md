@@ -4,7 +4,8 @@ description: >-
   Use when the user names specific JavaScript or TypeScript file paths and asks to lint, check,
   type-check, or verify declaration order of those files with Biome and bun check. Do NOT use for
   whole-project or repo-wide fixes, installing or configuring Biome, explaining lint rules,
-  formatting other languages, or writing tests.
+  formatting other languages, or writing tests. Also use it to apply a returned Biome repair packet
+  to selected files and rerun the same check.
 argument-hint: <path> [path...]
 ---
 

@@ -20,7 +20,7 @@ const deltaPlanPath = '/kb/.agents/plans/delta-plan.md';
 const deltaPlan = [
   '---',
   'title: "Delta Plan"',
-  'repo_search_index: "shared"',
+  'plan_index: "shared"',
   'status: "completed"',
   '---',
   '',
@@ -109,8 +109,8 @@ test('the import-plan command carries the delta concept through the CLI receipt'
       return {
         concept: { conceptPath: concept } as never,
         conceptPath: 'c',
+        planIndex: 'shared',
         planPath,
-        repoSearchIndex: 'shared',
         sections: [],
       };
     },

@@ -4,7 +4,8 @@ description: >-
   Use when the user wants new automated browser tests with Playwright for a web UI: lock down a
   layout bug at a viewport, check a user flow in real browsers, or add a page-speed budget test. It
   writes tests that stay in the project. Do NOT use to run or debug existing tests, write Cypress or
-  unit tests, or design the UI.
+  unit tests, or design the UI. Use for retained browser acceptance coverage, including viewport
+  checks and end-to-end criteria.
 argument-hint: <criteria> <project-root> <playwright-runner>
 ---
 

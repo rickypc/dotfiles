@@ -6,7 +6,8 @@ description: >-
   a file (check that protected tokens such as code fences, links, and commands survived) with no
   editing, for example right after a knowledge-base reconcile. Also use to finalize an edit with a
   removal manifest when a link, code fence, or command was dropped on purpose. Do NOT use to
-  rewrite, summarize, translate, or lint Markdown.
+  rewrite, summarize, translate, or lint Markdown. The no-edit protected-token check also belongs
+  here after a Markdown change is already made.
 argument-hint: begin|finalize <absolute-markdown-path>
 ---
 

@@ -24,7 +24,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 1,
-      "seed": 1447491556
+      "seed": 2030795482
     }
   },
   "measurement": {
@@ -51,12 +51,12 @@
   },
   "probeSet": {
     "path": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json",
-    "sha256": "76f17831d01355711eed0b1f593408d7681ba717b4a2f5e49e666d7bfd7862b3"
+    "sha256": "ba24e903f796c8d06514f0745d8879c222dc3de36e34982935d42e11d2898735"
   },
   "schema": 2,
-  "selfSha256": "18f46088cc8b841390d5ba3f1eb0ec26b2561eb7b3c8efd96a9c95d02c7bd87d",
+  "selfSha256": "9a01d49289b0d0548565b01b22e1f3b5c33a4c2e9f2d7018a5ec3ace45b748a6",
   "subject": {
     "path": "skills/aidp/references/engineering-planning-contract.md",
-    "sha256": "8becd36e79d739b5918bd7488bc195cd8f2cbee88d141b5eb239b951c2253c80"
+    "sha256": "a61689c13cace16583b0feb11cfa942aae21947e5144182fd29aa119c480d83b"
   }
 }

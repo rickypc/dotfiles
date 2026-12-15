@@ -89,8 +89,8 @@ const discoverStub: typeof searchKnowledgeBaseWithFallback = async () => ({
 const importStub: typeof importPlan = async () => ({
   concept: stubCapturedConcept,
   conceptPath: 'shared/plans/test-plan.md',
+  planIndex: 'shared',
   planPath: '/kb/.agents/plans/plan.md',
-  repoSearchIndex: 'shared',
   sections: [],
 });
 
@@ -222,7 +222,7 @@ test('parsePlanForImport parses valid plan', () => {
   const planContent = [
     '---',
     'title: "Test Plan"',
-    'repo_search_index: "shared"',
+    'plan_index: "shared"',
     'status: "draft"',
     '---',
     '',
@@ -247,7 +247,7 @@ test('parsePlanForImport parses valid plan', () => {
 
   const document = parsePlanForImport(planContent);
   expect(document.title).toBe('Test Plan');
-  expect(document.repoSearchIndex).toBe('shared');
+  expect(document.planIndex).toBe('shared');
   expect(document.sections['TARGET DIRECTIVES']).toBe('Objective content');
 });
 
@@ -261,7 +261,7 @@ test('parsePlanForImport throws for unsupported fields', () => {
   const planContent = [
     '---',
     'title: "Test Plan"',
-    'repo_search_index: "shared"',
+    'plan_index: "shared"',
     'unsupported_field: "value"',
     '---',
     '',
@@ -293,7 +293,7 @@ test('parsePlanForImport throws for missing required sections', () => {
   const planContent = [
     '---',
     'title: "Test Plan"',
-    'repo_search_index: "shared"',
+    'plan_index: "shared"',
     '---',
     '',
     '## 1. TARGET DIRECTIVES',
@@ -310,7 +310,7 @@ test('planSlug generates valid slug', () => {
   const planContent = [
     '---',
     'title: "My Test Plan Title"',
-    'repo_search_index: "shared"',
+    'plan_index: "shared"',
     '---',
     '',
     '## 1. TARGET DIRECTIVES',
@@ -443,7 +443,7 @@ test('importPlan imports plan and returns receipt', async () => {
         return [
           '---',
           'title: "Test Plan"',
-          'repo_search_index: "shared"',
+          'plan_index: "shared"',
           'status: "draft"',
           '---',
           '',
@@ -474,7 +474,7 @@ test('importPlan imports plan and returns receipt', async () => {
 
   const result = await importPlan(mockFs, '/kb', '/kb/.agents/plans/test-plan.md');
   expect(result.conceptPath).toContain('shared/plans/');
-  expect(result.repoSearchIndex).toBe('shared');
+  expect(result.planIndex).toBe('shared');
 });
 
 test('searchKnowledgeBase searches concepts', async () => {

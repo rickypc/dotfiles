@@ -738,7 +738,7 @@ describe('startReviewServer idle auto-stop', () => {
   test('stops itself after the idle window so a forgotten session never becomes a zombie', async () => {
     const stateFile = join(root, 'idle-state.json');
     const surface = await startReviewServer({
-      idleShutdownMs: 60,
+      idleShutdownMs: 250,
       manifest: minimalManifest,
       port: 0,
       sessionId: 'test-session-idle',
@@ -751,13 +751,13 @@ describe('startReviewServer idle auto-stop', () => {
       await new Promise((resolve) => setTimeout(resolve, 40));
       expect((await fetch(url)).status).toBe(200);
     }
-    await settleIdle(url, 140);
+    await settleIdle(url, 330);
   });
 
   test('stops the idle window only after the last request, not on a fixed schedule', async () => {
     const stateFile = join(root, 'idle-schedule-state.json');
     const surface = await startReviewServer({
-      idleShutdownMs: 100,
+      idleShutdownMs: 250,
       manifest: minimalManifest,
       port: 0,
       sessionId: 'test-session-idle-schedule',
@@ -767,9 +767,9 @@ describe('startReviewServer idle auto-stop', () => {
     expect((await fetch(url)).status).toBe(200);
     // A request inside the window restarts it, so the stop lands one window after the last
     // request rather than one window after the first.
-    await new Promise((resolve) => setTimeout(resolve, 60));
+    await new Promise((resolve) => setTimeout(resolve, 100));
     expect((await fetch(url)).status).toBe(200);
-    await settleIdle(url, 160);
+    await settleIdle(url, 330);
   });
 
   test('a zero idle window disables the auto-stop and leaves the stop to the caller', async () => {

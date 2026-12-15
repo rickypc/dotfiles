@@ -136,7 +136,7 @@
   "sourceRubric": "corpus/skills/biome-checker/rubric.md",
   "sources": [
     {
-      "sha256": "3de04d42360f519521e056ca49dbe5ec95b511200ec59770b83722ea5b984f9c",
+      "sha256": "086e2e720b02b0cb8a33e6f9bf7f5ede82e1e69aeeadea3c3559ab381579adfc",
       "sourcePath": "skills/biome-checker/SKILL.md"
     },
     {

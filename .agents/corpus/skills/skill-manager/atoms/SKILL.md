@@ -3,7 +3,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-5fc366dbc2
+    id: r-12a6b494a8
     placements:
       - headingPath:
           - frontmatter
@@ -12,7 +12,7 @@ atoms:
       - train-32
     status: active
     tags: []
-    textSha256: 5fc366dbc25bf59cab237e6d1d58f395ac060f060ab869527ab88602d3c7370a
+    textSha256: 12a6b494a8c400f25d1b5340ae75247f7841a782d0be1b60c357e75f29a43b1d
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -84,7 +84,7 @@ atoms:
     status: active
     tags: []
     textSha256: 78c28c688d49e47ac48a644b8b02cdf3f2a32337f61a3be41fd935a59fb3bb99
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-8c84c36e2f
@@ -99,7 +99,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 8c84c36e2f2d0e6e86601ee6c29ee94b20cdd095db2cfb39c5dc7fa3464aabbe
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-ec598aa87e
@@ -303,6 +303,30 @@ atoms:
     status: active
     tags: []
     textSha256: 1428029f51dd979a2e9f8480e9b29b2a480756676ba0e748ed15edd0f626eb00
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8b1a1e5014
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 8b1a1e501402b11d5e87b272de39488c18801be238544a41dbe43a8f122ec67b
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-5fc366dbc2
+    placements:
+      - headingPath:
+          - frontmatter
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 5fc366dbc25bf59cab237e6d1d58f395ac060f060ab869527ab88602d3c7370a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -703,7 +727,7 @@ atoms:
     status: retired
     tags: []
     textSha256: 2695c7e762565dfd886b88d7941bc9aba19fbe0b5360176e398a8d7576ca35f6
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-2a0ffdb565
@@ -2574,7 +2598,7 @@ Atoms for `skills/skill-manager/SKILL.md`.
 
 | Atom           | Placements                                                                             | Probes |
 | -------------- | -------------------------------------------------------------------------------------- | ------ |
-| `r-5fc366dbc2` | frontmatter                                                                            | 1      |
+| `r-12a6b494a8` | frontmatter                                                                            | 1      |
 | `r-7807f104c5` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
 | `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-8770a35342` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |

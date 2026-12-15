@@ -19,7 +19,7 @@
       "evidence": "`/content-writer` when meaningful UI copy needs research or validation; this skill consumes those",
       "expected": "D",
       "id": "train-03",
-      "query": "The UI copy is meaningful and still needs research or validation. Which skill handles it before /react?\nA) /repo-search\nB) /knowledge-base\nC) /biome-checker\nD) /content-writer",
+      "query": "The UI copy is meaningful and still needs research or validation. Which skill handles it before /react?\nA) /local-rag\nB) /knowledge-base\nC) /biome-checker\nD) /content-writer",
       "split": "train"
     },
     {
@@ -65,10 +65,10 @@
       "split": "train"
     },
     {
-      "evidence": "design/content, and acceptance criteria. Use `/repo-search` for repository facts and preserve",
+      "evidence": "design/content, and acceptance criteria. Use `/local-rag` for repository facts and preserve",
       "expected": "A",
       "id": "train-10",
-      "query": "The agent needs facts about existing repository conventions during intake. What should it use?\nA) /repo-search\nB) Ad-hoc guessing\nC) /md-compress\nD) /content-writer",
+      "query": "The agent needs facts about existing repository conventions during intake. What should it use?\nA) /local-rag\nB) Ad-hoc guessing\nC) /md-compress\nD) /content-writer",
       "split": "train"
     },
     {
@@ -183,10 +183,10 @@
       "split": "train"
     },
     {
-      "evidence": "contract are owned by `/repo-search`, with the current repo-search CLI as the compatibility",
+      "evidence": "contract are owned by `/local-rag`, with the current local-rag CLI as the compatibility",
       "expected": "D",
       "id": "train-20",
-      "query": "Who owns the repository-memory contract that /react uses during intake?\nA) /knowledge-base\nB) /react itself\nC) The current repo-search CLI backend\nD) /repo-search, with the CLI only as the compatibility backend",
+      "query": "Who owns the caller-facing discovery contract that /react uses during intake?\nA) /knowledge-base\nB) /react itself\nC) The current local-rag CLI backend\nD) /local-rag, with the CLI only as the compatibility backend",
       "split": "train"
     },
     {

@@ -6,7 +6,8 @@ description: >-
   against a plan and requirements; mentioning a PR, diff, or review alone does not trigger this
   skill. Do NOT use to summarize or explain changes, prepare human-triage output, address review
   comments, write PR descriptions, approve/merge/rebase PRs, run tests, or review Agent Skills and
-  AGENTS.md policies (use skill-manager instead).
+  AGENTS.md policies (use skill-manager instead). Implementing review comments, explaining a diff,
+  and writing a pull-request description are not review requests.
 argument-hint: >-
   [diff-scope] [requirements-source] [context]
 ---

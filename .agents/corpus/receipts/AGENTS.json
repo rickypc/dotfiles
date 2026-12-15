@@ -39,7 +39,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 3,
-      "seed": 1975211785
+      "seed": 2054791048
     }
   },
   "measurement": {
@@ -70,23 +70,24 @@
       "train-49",
       "train-53",
       "train-54",
-      "train-55"
+      "train-55",
+      "train-90"
     ],
     "validationPassed": 0,
     "validationTotal": 0
   },
   "policy": {
-    "decision": "perfect",
+    "decision": "improved",
     "reason": ""
   },
   "probeSet": {
     "path": "corpus/comprehension/AGENTS.json",
-    "sha256": "758a6a9708762d861373074d7c6f5cafff2180ad67a0d9826dfaa825e7ba65d0"
+    "sha256": "b49381a89c17dcf7f4e3d96cfc4792161d490c679b68995354f046afb34f9d1f"
   },
   "schema": 2,
-  "selfSha256": "e95fe234e96c1db592b2370251498ed83141a87dceba1f08de925a2a04d2a24d",
+  "selfSha256": "db059ada0e5f634577a54176a3aed77e4cf7601a789865c3d2a40bd7a302a9c6",
   "subject": {
     "path": "AGENTS.md",
-    "sha256": "781e6a7bba80ff516f3cced9282c695933e68ae5fb5e36677268d26549f0ab9d"
+    "sha256": "9fd4f8e181b35cfaee94fb783dbe05cb5639a963ef04c81f5ea44190be04e15b"
   }
 }

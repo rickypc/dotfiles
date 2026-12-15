@@ -1,0 +1,296 @@
+import { tmpdir } from 'node:os';
+import type { CommandBody, CommandDeclaration, ParsedInput } from '../../utils/cli/declaration.js';
+import { CliError, errorMessage } from '../../utils/cli/errors.js';
+import { runMain } from '../../utils/cli/index.js';
+import { isTemporaryRequestPath } from '../../utils/cli/request-path.js';
+import { UsageError } from '../../utils/cli/usage-error.js';
+import { nodeFileSystem, readText } from '../../utils/filesystem.js';
+import {
+  condenseLocalRagEnvelope,
+  type LocalRagEnvelope,
+  localRagDiscover,
+  localRagRead,
+  resolveLocalRagIndex,
+} from '../../utils/local-rag/index.js';
+import { inspectLocalRag, parseLocalRagInspectionJsonl } from '../../utils/local-rag/inspection.js';
+import { type LocalRagTransport, probeLocalRagTransport } from '../../utils/local-rag/transport.js';
+import { bunExecutor, type CommandExecutor } from '../../utils/process.js';
+
+export interface LocalRagCliRequest {
+  readonly queries: readonly string[];
+  readonly raw?: boolean;
+  readonly requestPath?: string;
+  readonly root: string;
+  readonly target?: string;
+  readonly verb: LocalRagCliVerb;
+  readonly verbose?: boolean;
+}
+
+export type LocalRagCliVerb = 'inspect' | 'read' | 'search';
+
+export interface LocalRagDependencies {
+  readonly executor: CommandExecutor;
+  readonly probe: typeof probeLocalRagTransport;
+  readonly read: (path: string) => Promise<string | Buffer>;
+  readonly temporaryDirectory: string;
+}
+
+const errorEnvelope = (
+  message: string,
+  request: LocalRagCliRequest,
+  transport: LocalRagTransport | null,
+): LocalRagEnvelope => ({
+  attempts: [],
+  found: false,
+  next: [],
+  ok: false,
+  query: { index: null, input: request.queries, root: request.root },
+  reliability: {
+    backend: null,
+    caveats: [message],
+    fallbackReason: null,
+    indexedAt: null,
+    note: 'The wrapper rejected the request.',
+    refreshed: false,
+  },
+  results: [],
+  source: 'none',
+  status: 'error',
+  transport: transport?.kind ?? 'none',
+  verb: request.verb,
+});
+
+const runInspect = async (
+  request: LocalRagCliRequest,
+  transport: LocalRagTransport,
+  probeAttempt: Parameters<typeof inspectLocalRag>[3],
+  read: (path: string) => Promise<string | Buffer>,
+  temporaryDirectory: string,
+): Promise<LocalRagEnvelope> => {
+  const requestPath = request.requestPath ?? '';
+  if (!isTemporaryRequestPath(requestPath, temporaryDirectory)) {
+    throw new Error(
+      'inspect requires an absolute JSONL request path under the OS temporary directory.',
+    );
+  }
+  const operations = parseLocalRagInspectionJsonl(String(await read(requestPath)));
+  const resolved = await resolveLocalRagIndex(transport, request.root);
+  if (!resolved.index) {
+    return {
+      attempts: [resolved.attempt],
+      found: false,
+      next: [],
+      ok: false,
+      query: {
+        index: null,
+        input: operations.map((operation) => operation.operation),
+        root: request.root,
+      },
+      reliability: {
+        backend: `codebase-memory-mcp via ${transport.kind}`,
+        caveats: [resolved.attempt.detail],
+        fallbackReason: null,
+        indexedAt: null,
+        note: 'No matching project index for the inspection.',
+        refreshed: false,
+      },
+      results: [],
+      source: 'none',
+      status: 'error',
+      transport: transport.kind,
+      verb: 'inspect',
+    };
+  }
+  return inspectLocalRag(
+    transport,
+    { index: resolved.index, root: request.root },
+    operations,
+    probeAttempt,
+  );
+};
+
+const dispatch = async (
+  request: LocalRagCliRequest,
+  transport: LocalRagTransport | null,
+  probed: Awaited<ReturnType<typeof probeLocalRagTransport>>,
+  dependencies: LocalRagDependencies,
+): Promise<LocalRagEnvelope> => {
+  if (request.verb === 'inspect') {
+    if (!transport) {
+      throw new Error('Inspection reads require a backend transport.');
+    }
+    return runInspect(
+      request,
+      transport,
+      probed.attempt,
+      dependencies.read,
+      dependencies.temporaryDirectory,
+    );
+  }
+  if (request.verb === 'read') {
+    return localRagRead({
+      allowedRoots: [request.root],
+      executor: dependencies.executor,
+      probe: probed.attempt,
+      queries: request.queries,
+      readFile: dependencies.read,
+      root: request.root,
+      target: request.target ?? '',
+      transport,
+    });
+  }
+  return localRagDiscover({
+    allowedRoots: [request.root],
+    executor: dependencies.executor,
+    probe: probed.attempt,
+    query: request.queries[0] ?? '',
+    raw: request.raw,
+    root: request.root,
+    transport,
+  });
+};
+
+export const executeLocalRag = async (
+  request: LocalRagCliRequest,
+  dependencies: LocalRagDependencies,
+): Promise<{ readonly envelope: LocalRagEnvelope; readonly failed: boolean }> => {
+  const probed = await dependencies.probe();
+  const transport = probed.transport;
+  try {
+    const envelope = await dispatch(request, transport, probed, dependencies);
+    return { envelope, failed: envelope.status === 'error' };
+  } catch (error) {
+    return {
+      envelope: errorEnvelope(errorMessage(error), request, transport),
+      failed: true,
+    };
+  } finally {
+    await transport?.close();
+  }
+};
+
+const defaultDependencies: LocalRagDependencies = {
+  executor: bunExecutor,
+  probe: probeLocalRagTransport,
+  read: readText.bind(undefined, nodeFileSystem),
+  temporaryDirectory: tmpdir(),
+};
+
+const localRagBody = (
+  verb: LocalRagCliVerb,
+  summary: string,
+  positionals: string,
+  arity: readonly [number, number],
+  options: CommandBody<unknown>['options'],
+  toRequest: (input: ParsedInput) => LocalRagCliRequest,
+  dependencies: LocalRagDependencies,
+): CommandBody<unknown> => ({
+  arity,
+  options,
+  positionals,
+  renderText: (data) => JSON.stringify(data, null, 2),
+  run: async (input) => {
+    const request = toRequest(input);
+    const { envelope, failed } = await executeLocalRag(request, dependencies);
+    const printed = request.verbose === true ? envelope : condenseLocalRagEnvelope(envelope);
+    if (failed) {
+      throw new CliError(`local-rag ${verb} failed.`, 1, printed);
+    }
+    return printed;
+  },
+  summary,
+});
+
+const requireAbsoluteRoot = (root: string): string => {
+  if (!root.startsWith('/')) {
+    throw new UsageError('The repository root must be an absolute path.');
+  }
+  return root;
+};
+
+const verboseOption = {
+  verbose: {
+    description: 'Print the full envelope instead of the condensed one.',
+    type: 'boolean',
+  },
+} as const;
+
+export const createCommand = (
+  overrides: Partial<LocalRagDependencies> = {},
+): CommandDeclaration<unknown> => {
+  const dependencies = { ...defaultDependencies, ...overrides };
+  const flags = (input: ParsedInput) => (input.values.verbose === true ? { verbose: true } : {});
+  return {
+    commands: {
+      inspect: localRagBody(
+        'inspect',
+        'Run several independent indexed reads declared in one JSONL request file.',
+        '<absolute-root> <absolute-jsonl-request-path-under-os-tempdir>',
+        [2, 2],
+        verboseOption,
+        (input) => ({
+          queries: [],
+          requestPath: input.positionals[1],
+          root: requireAbsoluteRoot(input.positionals[0] ?? ''),
+          verb: 'inspect',
+          ...flags(input),
+        }),
+        dependencies,
+      ),
+      read: localRagBody(
+        'read',
+        'Read one file fragment, symbol snippet, URL, PID, or process target.',
+        '<absolute-root> <file-or-URL-or-PID-or-process-or-symbol> [query...]',
+        [2, Number.POSITIVE_INFINITY],
+        verboseOption,
+        (input) => {
+          const [root = '', target = '', ...queries] = input.positionals;
+          if (!target.trim()) {
+            throw new UsageError('read needs a non-empty target.');
+          }
+          return {
+            queries,
+            root: requireAbsoluteRoot(root),
+            target,
+            verb: 'read',
+            ...flags(input),
+          };
+        },
+        dependencies,
+      ),
+      search: localRagBody(
+        'search',
+        'Search code, symbols, call paths, architecture, or literal text (the default command).',
+        '<absolute-root> <query...>',
+        [2, Number.POSITIVE_INFINITY],
+        {
+          raw: { description: 'Return the raw backend answer.', type: 'boolean' },
+          ...verboseOption,
+        },
+        (input) => {
+          const [root = '', ...words] = input.positionals;
+          const query = words.join(' ').trim();
+          if (!query) {
+            throw new UsageError('search needs a non-empty query.');
+          }
+          return {
+            queries: [query],
+            root: requireAbsoluteRoot(root),
+            verb: 'search',
+            ...(input.values.raw === true ? { raw: true } : {}),
+            ...flags(input),
+          };
+        },
+        dependencies,
+      ),
+    },
+    defaultCommand: 'search',
+    script: 'scripts/local-rag/index.ts',
+    summary:
+      'Caller-facing repository discovery; pass a query that starts with a dash after a -- separator.',
+  };
+};
+
+export const command = createCommand();
+
+void runMain(command, import.meta.main);

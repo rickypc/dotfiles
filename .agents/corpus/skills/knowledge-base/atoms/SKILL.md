@@ -81,7 +81,7 @@ atoms:
   - behavioral: true
     harmful: 0
     helpful: 0
-    id: r-ec2a8a70ed
+    id: r-b81ec96240
     placements:
       - headingPath: &ref_2
           - Knowledge Base
@@ -90,24 +90,20 @@ atoms:
     probeIds:
       - train-21
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: ec2a8a70ed4d53935d7847d850adbb52629b05458f686ac6bd8c1130077b16c4
-  - behavioral: true
+    tags: []
+    textSha256: b81ec96240d9b64748f2da01a15ffef853b6f4cc30547a50f6b4a782215b7992
+  - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-651b95bd46
+    id: r-e0c900a8bc
     placements:
       - headingPath: *ref_2
     precedence: 0
     probeIds:
       - train-21
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 651b95bd46bdc3b604a0d80fd326a1caa58a9b931c4667a9b97b50b0fbc38857
+    tags: []
+    textSha256: e0c900a8bcecff2600e2f7acd93145a7d5047adb424061df0886215ea296d138
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -157,25 +153,14 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-ff0c6cbd73
+    id: r-e91915dd23
     placements:
-      - headingPath: &ref_4
+      - headingPath:
           - Knowledge Base
           - 3. Immutable Operational Rules
     precedence: 0
     probeIds:
       - train-07
-    status: active
-    tags: []
-    textSha256: ff0c6cbd736313856d52a4ab8057006dce9d7e8651de70d8907a2f2135f2b19a
-  - behavioral: false
-    harmful: 0
-    helpful: 0
-    id: r-e91915dd23
-    placements:
-      - headingPath: *ref_4
-    precedence: 0
-    probeIds:
       - train-20
     status: active
     tags:
@@ -203,7 +188,7 @@ atoms:
     helpful: 0
     id: r-6352b2a071
     placements:
-      - headingPath: &ref_5
+      - headingPath: &ref_4
           - Knowledge Base
           - 3. Immutable Operational Rules
     precedence: 0
@@ -220,7 +205,7 @@ atoms:
     helpful: 0
     id: r-f1e0ee85b3
     placements:
-      - headingPath: *ref_5
+      - headingPath: *ref_4
     precedence: 0
     probeIds:
       - train-09
@@ -283,7 +268,7 @@ atoms:
     helpful: 0
     id: r-b0a82140b1
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_5
           - Knowledge Base
           - 5. Ordered Execution Chain
     precedence: 0
@@ -299,7 +284,7 @@ atoms:
     helpful: 0
     id: r-3209faa19a
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_5
     precedence: 0
     probeIds:
       - train-19
@@ -330,7 +315,7 @@ atoms:
     helpful: 0
     id: r-5be385836b
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_6
           - Knowledge Base
           - 5. Ordered Execution Chain
           - Fixed JSON request boundary
@@ -347,7 +332,7 @@ atoms:
     helpful: 0
     id: r-cd6a833bdd
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-27
@@ -361,7 +346,7 @@ atoms:
     helpful: 0
     id: r-dcb5694d39
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-27
@@ -375,7 +360,7 @@ atoms:
     helpful: 0
     id: r-bb7575b820
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_6
     precedence: 0
     probeIds:
       - train-27
@@ -453,7 +438,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-9231fc3d80
+    id: r-cac8899569
     placements:
       - headingPath:
           - Knowledge Base
@@ -464,7 +449,7 @@ atoms:
       - train-23
     status: active
     tags: []
-    textSha256: 9231fc3d80a7510fc7cb8223f11c1483c887e1ab501241fdc26fe36657f01e9a
+    textSha256: cac8899569b9ede347f53cad02831736d2862f2f09abd95e11991ec6583ee445
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -519,7 +504,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-a99d40948c
+    id: r-e42f6ceec1
     placements:
       - headingPath:
           - Knowledge Base
@@ -530,7 +515,76 @@ atoms:
       - train-16
     status: active
     tags: []
+    textSha256: e42f6ceec17d36812d0c26d3b2a5a9ec2a62b7f287420f0f72bbda3bdeca25f7
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ff0c6cbd73
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: ff0c6cbd736313856d52a4ab8057006dce9d7e8651de70d8907a2f2135f2b19a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-a99d40948c
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Search and batch retrieval
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
     textSha256: a99d40948c0cf70fc6652392ac39952fe1bb14049c63c5f5a8163b66a8eabdb8
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ec2a8a70ed
+    placements:
+      - headingPath: &ref_7
+          - Knowledge Base
+          - 3. Immutable Operational Rules
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: ec2a8a70ed4d53935d7847d850adbb52629b05458f686ac6bd8c1130077b16c4
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-651b95bd46
+    placements:
+      - headingPath: *ref_7
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 651b95bd46bdc3b604a0d80fd326a1caa58a9b931c4667a9b97b50b0fbc38857
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-9231fc3d80
+    placements:
+      - headingPath:
+          - Knowledge Base
+          - 5. Ordered Execution Chain
+          - Reconciliation schema and dispositions
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 9231fc3d80a7510fc7cb8223f11c1483c887e1ab501241fdc26fe36657f01e9a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -609,7 +663,7 @@ atoms:
       - exception_failure
       - rule_meaning
     textSha256: 85ee9540e8e7c20678e58552eb3e9b9b2c3c409bbe2ac429a4cfff2540ec7371
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-002fa20dda
@@ -890,13 +944,12 @@ Atoms for `skills/knowledge-base/SKILL.md`.
 | `r-c9dce4a271` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
 | `r-af22d9d7c5` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
 | `r-2ceb8f4d67` | Knowledge Base > 3. Immutable Operational Rules                                                       | 2      |
-| `r-ec2a8a70ed` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
-| `r-651b95bd46` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
+| `r-b81ec96240` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
+| `r-e0c900a8bc` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
 | `r-0bf0835348` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
 | `r-05e45e4ba8` | Knowledge Base > 3. Immutable Operational Rules                                                       | 2      |
 | `r-a734608116` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
-| `r-ff0c6cbd73` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
-| `r-e91915dd23` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
+| `r-e91915dd23` | Knowledge Base > 3. Immutable Operational Rules                                                       | 2      |
 | `r-a7d5f8e2e5` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
 | `r-6352b2a071` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
 | `r-f1e0ee85b3` | Knowledge Base > 3. Immutable Operational Rules                                                       | 1      |
@@ -914,8 +967,8 @@ Atoms for `skills/knowledge-base/SKILL.md`.
 | `r-4c4af956ad` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions                  | 1      |
 | `r-8d641da851` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions                  | 1      |
 | `r-963f3283cc` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions                  | 1      |
-| `r-9231fc3d80` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions                  | 1      |
+| `r-cac8899569` | Knowledge Base > 5. Ordered Execution Chain > Reconciliation schema and dispositions                  | 1      |
 | `r-c89f34f5de` | Knowledge Base > 5. Ordered Execution Chain > Completed-plan distillation and its retirement manifest | 1      |
 | `r-7e0d1999f2` | Knowledge Base > 5. Ordered Execution Chain > Completed-plan distillation and its retirement manifest | 1      |
 | `r-f3f3677a72` | Knowledge Base > 5. Ordered Execution Chain > Completed-plan distillation and its retirement manifest | 1      |
-| `r-a99d40948c` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval                              | 1      |
+| `r-e42f6ceec1` | Knowledge Base > 5. Ordered Execution Chain > Search and batch retrieval                              | 1      |

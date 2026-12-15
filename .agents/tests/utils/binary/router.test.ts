@@ -257,7 +257,7 @@ test('runs the mach-o inventory with native tools and stops when the query is an
   ]);
   expect(route.found).toBeTrue();
   expect(route.output).toContain('needs_security');
-  expect(mkdir[0]).toContain('repo-search-binary/tool-');
+  expect(mkdir[0]).toContain('local-rag-binary/tool-');
   expect(route.attempts.every((attempt) => !attempt.strategy.includes('binary-tool'))).toBeTrue();
 });
 
@@ -354,7 +354,7 @@ test('extracts zip containers and searches the extraction tree', async () => {
     if (spec.command === 'rg') {
       return spec.args.includes('--files')
         ? fail(1)
-        : ok('/tmp/repo-search-binary/app.apk-abc/assets/config.js:3:tokenneedle');
+        : ok('/tmp/local-rag-binary/app.apk-abc/assets/config.js:3:tokenneedle');
     }
     return fail(2);
   });
@@ -375,7 +375,7 @@ test('extracts zip containers and searches the extraction tree', async () => {
   expect(route.found).toBeTrue();
   expect(route.output).toContain('tokenneedle');
   const literal = route.attempts.find((attempt) => attempt.strategy === 'rg-literal');
-  expect(literal?.command).toContain('/repo-search-binary/app.apk-');
+  expect(literal?.command).toContain('/local-rag-binary/app.apk-');
 });
 
 test('routes container families through extraction and the staged fallback', async () => {
@@ -449,7 +449,7 @@ test('the sqlite copy stage carries the WAL companions into the extraction direc
   });
   const copy = route.attempts.find((attempt) => attempt.strategy === 'binary-route:sqlite:copy');
   expect(copy?.command).toContain('cp -c /repo/app.db /repo/app.db-shm /repo/app.db-wal ');
-  expect(copy?.command).toContain('/repo-search-binary/app.db-');
+  expect(copy?.command).toContain('/local-rag-binary/app.db-');
 });
 
 test('the sqlite copy stage copies the database alone when no WAL companions exist', async () => {

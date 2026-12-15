@@ -68,7 +68,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-08c42e14f6
+    id: r-814ebf7db1
     placements:
       - headingPath: &ref_0
           - AIDP - Architect of Execution
@@ -78,26 +78,20 @@ atoms:
     probeIds:
       - train-02
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 08c42e14f685c029d9e4c8592db0c6c83f7b56c570356ea1193652788e494587
+    tags: []
+    textSha256: 814ebf7db1b66e57c24df2e1f073bf16e85be6f7c34d6eb409f023b4339b8994
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-7a6799f765
+    id: r-eec8720f1f
     placements:
       - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-22
     status: active
-    tags:
-      - combined_pressure
-      - exception_failure
-      - precedence_order
-      - rule_meaning
-    textSha256: 7a6799f765f67eaf0bcca4ed38eb12a2efac9b930eb3dd5d03ec04b140da25dd
+    tags: []
+    textSha256: eec8720f1f0c1076d675d07f1d7c663c3bd24210564ae452e6c224ea823f4878
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -162,7 +156,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-fc3e1d35d7
+    id: r-95b343bc32
     placements:
       - headingPath:
           - AIDP - Architect of Execution
@@ -172,11 +166,9 @@ atoms:
     probeIds:
       - train-05
     status: active
-    tags:
-      - precedence_order
-      - rule_meaning
-    textSha256: fc3e1d35d77b697b7a4bbe06436c807c5caab8e29aeb28f6d8c211043801a8ca
-  - behavioral: false
+    tags: []
+    textSha256: 95b343bc32cec0d465c2673e11b374b85624efeb6d39f47a9c86c01ffbea26ee
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-ae940dacf7
@@ -358,7 +350,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-016163b439
+    id: r-e676203d99
     placements:
       - headingPath:
           - AIDP - Architect of Execution
@@ -368,10 +360,8 @@ atoms:
     probeIds:
       - train-23
     status: active
-    tags:
-      - boundary
-      - rule_meaning
-    textSha256: 016163b439cea0d95a6fc2fe86c12ea27cb6fbd5f8449e6023ac79d80094b2bb
+    tags: []
+    textSha256: e676203d990719933fb6d6003679d1de171085bdc3865d0c2e5efed304be8582
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -486,6 +476,69 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
+    id: r-08c42e14f6
+    placements:
+      - headingPath: &ref_6
+          - AIDP - Architect of Execution
+          - 3. Immutable Operational Rules
+          - Context retrieval command options
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 08c42e14f685c029d9e4c8592db0c6c83f7b56c570356ea1193652788e494587
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-7a6799f765
+    placements:
+      - headingPath: *ref_6
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - combined_pressure
+      - exception_failure
+      - precedence_order
+      - rule_meaning
+    textSha256: 7a6799f765f67eaf0bcca4ed38eb12a2efac9b930eb3dd5d03ec04b140da25dd
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-fc3e1d35d7
+    placements:
+      - headingPath:
+          - AIDP - Architect of Execution
+          - 3. Immutable Operational Rules
+          - Ask order
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - precedence_order
+      - rule_meaning
+    textSha256: fc3e1d35d77b697b7a4bbe06436c807c5caab8e29aeb28f6d8c211043801a8ca
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-016163b439
+    placements:
+      - headingPath:
+          - AIDP - Architect of Execution
+          - 4. Input & Context Schema
+          - Plan authoring skeleton
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - boundary
+      - rule_meaning
+    textSha256: 016163b439cea0d95a6fc2fe86c12ea27cb6fbd5f8449e6023ac79d80094b2bb
+  - behavioral: false
+    harmful: 0
+    helpful: 0
     id: r-3111019843
     placements:
       - headingPath:
@@ -518,7 +571,7 @@ atoms:
     helpful: 0
     id: r-2c9563a86f
     placements:
-      - headingPath: &ref_6
+      - headingPath: &ref_7
           - AIDP - Architect of Execution
           - 3. Immutable Operational Rules
           - Minimal-plan discipline
@@ -535,7 +588,7 @@ atoms:
     helpful: 0
     id: r-5351e59dcb
     placements:
-      - headingPath: *ref_6
+      - headingPath: *ref_7
     precedence: 0
     probeIds: []
     status: retired
@@ -578,7 +631,7 @@ atoms:
     helpful: 0
     id: r-26dd78fc45
     placements:
-      - headingPath: &ref_7
+      - headingPath: &ref_8
           - AIDP - Architect of Execution
           - 3. Immutable Operational Rules
           - Context retrieval command options
@@ -594,7 +647,7 @@ atoms:
     helpful: 0
     id: r-f082ebb73d
     placements:
-      - headingPath: *ref_7
+      - headingPath: *ref_8
     precedence: 0
     probeIds: []
     status: retired
@@ -687,7 +740,7 @@ atoms:
     helpful: 0
     id: r-4b27dc203b
     placements:
-      - headingPath: &ref_8
+      - headingPath: &ref_9
           - AIDP - Architect of Execution
           - 5. Ordered Execution Chain
           - Hardening rules
@@ -703,7 +756,7 @@ atoms:
     helpful: 0
     id: r-f5b7126ee0
     placements:
-      - headingPath: *ref_8
+      - headingPath: *ref_9
     precedence: 0
     probeIds: []
     status: retired
@@ -830,7 +883,7 @@ atoms:
     helpful: 0
     id: r-8189953530
     placements:
-      - headingPath: &ref_9
+      - headingPath: &ref_10
           - AIDP - Architect of Execution
           - 4. Input & Context Schema
           - 3. CHRONOLOGICAL WORKFLOW
@@ -845,7 +898,7 @@ atoms:
     helpful: 0
     id: r-897547a124
     placements:
-      - headingPath: *ref_9
+      - headingPath: *ref_10
     precedence: 0
     probeIds: []
     status: retired
@@ -913,13 +966,13 @@ Atoms for `skills/aidp/SKILL.md`.
 | `r-ca5378de10` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Conditional decision-quality pass | 1      |
 | `r-e84d7a5998` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Role routing                      | 1      |
 | `r-5c1946ca04` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-08c42e14f6` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
-| `r-7a6799f765` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
+| `r-814ebf7db1` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
+| `r-eec8720f1f` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
 | `r-332998cb9f` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Context retrieval command options | 1      |
 | `r-7c0544e754` | AIDP - Architect of Execution > 3. Immutable Operational Rules > The only allowed fill-ins         | 1      |
 | `r-b8599a09e6` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Mechanical enforcement            | 1      |
 | `r-6147a004c5` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Mechanical enforcement            | 1      |
-| `r-fc3e1d35d7` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Ask order                         | 1      |
+| `r-95b343bc32` | AIDP - Architect of Execution > 3. Immutable Operational Rules > Ask order                         | 1      |
 | `r-ae940dacf7` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
 | `r-922f62d964` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
 | `r-d5ebdc6aab` | AIDP - Architect of Execution > 4. Input & Context Schema                                          | 1      |
@@ -932,7 +985,7 @@ Atoms for `skills/aidp/SKILL.md`.
 | `r-d07a7b66c2` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
 | `r-693f3ee108` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
 | `r-71dbfa11aa` | AIDP - Architect of Execution > 4. Input & Context Schema > 3. CHRONOLOGICAL WORKFLOW              | 1      |
-| `r-016163b439` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton                | 1      |
+| `r-e676203d99` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton                | 1      |
 | `r-f753647730` | AIDP - Architect of Execution > 4. Input & Context Schema > Plan authoring skeleton                | 1      |
 | `r-077e65035a` | AIDP - Architect of Execution > 5. Ordered Execution Chain > Ordered clarification loop            | 1      |
 | `r-9d3f61ebd5` | AIDP - Architect of Execution > 6. Output & Completion Contract                                    | 1      |
