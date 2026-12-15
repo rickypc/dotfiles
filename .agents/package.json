@@ -28,6 +28,7 @@
     "test:unit:ci": "CI=true bun run test:unit -- --reporter=dots"
   },
   "trustedDependencies": [
+    "esbuild",
     "tree-sitter",
     "tree-sitter-javascript",
     "tree-sitter-typescript",
