@@ -242,12 +242,14 @@ user report unless requested.
 
 Within each lens, sort by file path in ascending A-to-Z order. Within one path, sort by ascending
 line number. Do not rerank across the two lenses. So a.ts:12 precedes a.ts:90, and a.ts precedes
-z.ts whatever the category. A category label such as `[Risk]` or `[Bug]` never changes this order:
-only the file path and the line number rank a finding. Emit a consecutive finding index before
-details. Each index line contains only its file path, line number, and category label; put the
-problem, consequence, and concrete correction in its matching numbered Details entry. Keep both
-lists in the same order. The index is a locator only; each item maps to one complete numbered
-Details entry.
+z.ts whatever the category, so the set z.ts:5 [Risk], a.ts:90 [Bug], and a.ts:12 [Bug] reports as
+a.ts:12, a.ts:90, z.ts:5. A category label such as `[Risk]` or `[Bug]` never changes this order:
+only the file path and the line number rank a finding. An answer to a multiple-choice contract
+question carries the exact `Answer:` label and one letter; the label is part of the answer. Emit a
+consecutive finding index before details. Each index line contains only its file path, line number,
+and category label; put the problem, consequence, and concrete correction in its matching numbered
+Details entry. Keep both lists in the same order. The index is a locator only; each item maps to one
+complete numbered Details entry.
 
 Review output: return only review feedback and any scope limitation. Do not claim that tests passed
 or approve a change. Return all supported findings from every applicable category together in one
@@ -300,6 +302,6 @@ must cite a file path and changed line and state the problem, consequence, and c
   runtime, Git, or filesystem inventory can establish non-ignored untracked scope; no application,
   test, lint, format, build, or repair command is run; no programming-language-specific standard is
   imposed on another language.
-- **Independent verifier:** `<agents-root>/evals/skills/review-changes/cases.jsonl` is the frozen
+- **Independent verifier:** `<agents-root>/corpus/skills/review-changes/cases.jsonl` is the frozen
   matrix for source gates, clean-session routing, read-only behavior, language fit,
   reuse/minimality, findings, and scope boundaries.

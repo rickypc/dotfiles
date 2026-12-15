@@ -76,11 +76,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/frontend-design/comprehension/SKILL.json",
+    "path": "corpus/skills/frontend-design/comprehension/SKILL.json",
     "sha256": "04be5f25c977bc3bfcd0f5a008acea1aebee7db3c546552d92aa1295fb2343de"
   },
   "schema": 2,
-  "selfSha256": "dc48778f2bdc8fd6c62165d641137e463b3c7b9085eaa9649a6a67263c662a18",
+  "selfSha256": "141b3e010e8638faceb4734669bf5e0f479312edfef0c1f296f4d4e21689ddfc",
   "subject": {
     "path": "skills/frontend-design/SKILL.md",
     "sha256": "fe0959aa775490696dc7b3a99690cfc05527cf48573c894be552e549bb94bb6d"

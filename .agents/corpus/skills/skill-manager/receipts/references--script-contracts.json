@@ -20,11 +20,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-script-contracts.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-script-contracts.json",
     "sha256": "ab073a81f6d8a43e60caa97f7bcdb545b982935dd78b25cc177663d705faa310"
   },
   "schema": 2,
-  "selfSha256": "f28bf4815e04c415fffc2e4315600e59249e97d538c34da01d0728cd9c9518ed",
+  "selfSha256": "ce5e1eac87f84915ce9cdd60f9496be6dec56a98321966b12149c45fe225936b",
   "subject": {
     "path": "skills/skill-manager/references/script-contracts.md",
     "sha256": "6dba50d97de3507b6b389c7813ebbdc8d0321bf6a86afcd291b20dfb5a184c33"

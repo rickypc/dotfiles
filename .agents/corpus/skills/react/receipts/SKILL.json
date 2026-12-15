@@ -78,11 +78,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/react/comprehension/SKILL.json",
+    "path": "corpus/skills/react/comprehension/SKILL.json",
     "sha256": "345ce15dd0f282bc71075d2098c642796e1fb2f745a79b1fd901217afd1acf22"
   },
   "schema": 2,
-  "selfSha256": "8ab82f71728514a249d4050dff0e3b206da59b982a6cc35de91ae220139f05c9",
+  "selfSha256": "7de51f9c73cb5dbfea679408fd5a10cd563ebf1833fb877d621293c2cf08bf4b",
   "subject": {
     "path": "skills/react/SKILL.md",
     "sha256": "05ac75a70db9e683626b819be748f3c4d3fe02f85e86688a8e49460dc431dbdb"

@@ -4,10 +4,10 @@ import type { Measurement } from '../engine/decide.js';
 import { canonicalize, sealRecord } from '../engine/seal.js';
 import { type Fingerprint, fingerprintMatches } from '../engine/target.js';
 import type { GateDependencies } from './index.js';
-import { RECORDED_CATALOG_ROUTING_RECEIPT } from './paths.js';
+import { CATALOG_ROUTING_RECEIPT } from './paths.js';
 import { currentFingerprint } from './reader.js';
 
-export const CATALOG_MANIFEST_PATH = 'evals/skills/_catalog/manifest.json';
+export const CATALOG_MANIFEST_PATH = 'corpus/skills/_catalog/manifest.json';
 export const CATALOG_OWNER_ID = 'skill-catalog';
 export const CATALOG_RUNS_DIRECTORY =
   'os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/';
@@ -283,8 +283,8 @@ const latestActivationEntries = (
 
 const manifestArtifactsMatch = (value: unknown): value is Record<string, unknown> =>
   isRecord(value)
-  && value.activationReceipt === RECORDED_CATALOG_ROUTING_RECEIPT
-  && value.ledger === 'evals/skills/_catalog/ledger.jsonl'
+  && value.activationReceipt === CATALOG_ROUTING_RECEIPT
+  && value.ledger === 'corpus/skills/_catalog/ledger.jsonl'
   && value.runsDirectory === CATALOG_RUNS_DIRECTORY;
 
 const migratedBaselineIsValid = (value: unknown): boolean =>
@@ -303,7 +303,7 @@ export const catalogManifestOf = (
   const inventory = value.inventory;
   const expectedSources = skills.map((skill) => ({ path: `skills/${skill}/SKILL.md`, skill }));
   const expectedSets = skills.map((skill) => ({
-    path: `evals/skills/${skill}/trigger-queries.json`,
+    path: `corpus/skills/${skill}/trigger-queries.json`,
     skill,
   }));
   const lanes = value.requiredLanes;
@@ -315,7 +315,7 @@ export const catalogManifestOf = (
     value.manifestVersion !== 1
     || value.schemaVersion !== 2
     || value.ownerId !== CATALOG_OWNER_ID
-    || value.scope !== 'evals/skills/_catalog/'
+    || value.scope !== 'corpus/skills/_catalog/'
     || !Array.isArray(lanes)
     || lanes.length !== 1
     || lanes[0] !== 'activation'

@@ -895,12 +895,25 @@ export const startReviewServer = async (
     routes,
     stateFile: options.stateFile,
   });
-  const listener = await listen(preferredPort, (request) => dispatch(request, handlers));
+  const listener = await listen(preferredPort, (request) => {
+    noteActivity();
+    return dispatch(request, handlers);
+  });
   const stop = lifecycleStop({ listener, options, sessionFile, sessionKey });
-  if ((options.idleShutdownMs ?? DEFAULT_IDLE_SHUTDOWN_MS) > 0) {
-    const timer = setInterval(stop, options.idleShutdownMs ?? DEFAULT_IDLE_SHUTDOWN_MS);
-    timer.unref();
-  }
+  // Idle means "no request since the window opened", so the window restarts on every request and a
+  // session under active review never dies mid-flight. A zero window is the documented explicit
+  // disable: the caller owns the stop, and it still stops this listener when it calls stop().
+  const idleWindowMs = options.idleShutdownMs ?? DEFAULT_IDLE_SHUTDOWN_MS;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const noteActivity = (): void => {
+    if (idleWindowMs <= 0) {
+      return;
+    }
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(stop, idleWindowMs);
+    idleTimer.unref();
+  };
+  noteActivity();
   const handle: ReviewServerHandle = {
     addRoute: (route: ReviewRoute) => {
       routes.push(route);

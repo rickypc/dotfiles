@@ -49,10 +49,10 @@ const setText = (queries: unknown[]): string => JSON.stringify({ queries });
 const policy = { duplicateReportOnly: true, duplicateSimilarity: 0.5, maxDocumentChars: 100000 };
 const demoOwner = {
   artifacts: {
-    atoms: ['evals/skills/demo/atoms/SKILL.md'],
-    comprehension: [{ setPath: 'evals/skills/demo/comprehension/SKILL.json' }, 7],
+    atoms: ['corpus/skills/demo/atoms/SKILL.md'],
+    comprehension: [{ setPath: 'corpus/skills/demo/comprehension/SKILL.json' }, 7],
   },
-  directory: 'evals/skills/demo/',
+  directory: 'corpus/skills/demo/',
   id: 'skill:demo',
   requiredLanes: ['contract', 'atoms'],
 };
@@ -180,7 +180,7 @@ test('reports a map that cannot be audited as an owner error', async () => {
   };
   const [result] = await audit(files);
   expect(result?.errors).toEqual([
-    'evals/skills/demo/atoms/SKILL.md: No comprehension set matches evals/skills/demo/atoms/SKILL.md.',
+    'corpus/skills/demo/atoms/SKILL.md: No comprehension set matches corpus/skills/demo/atoms/SKILL.md.',
   ]);
   const broken = filesFor({ [`${root}/corpus/skills/demo/atoms/SKILL.md`]: 'no frontmatter' });
   const [failed] = await audit(broken, 'skill:demo');
@@ -212,7 +212,7 @@ test('tolerates a malformed comprehension set and a non-string failure', async (
     },
   };
   const [failed] = await auditAtoms(thrower, root, 'skill:demo');
-  expect(failed?.errors).toEqual(['evals/skills/demo/atoms/SKILL.md: plain failure']);
+  expect(failed?.errors).toEqual(['corpus/skills/demo/atoms/SKILL.md: plain failure']);
 });
 
 test('rejects an unknown owner, a malformed manifest, and an invalid policy', async () => {
@@ -241,6 +241,6 @@ test('reports a comprehension set that has no atom map', async () => {
   const files = filesFor({ [`${root}/corpus/manifest.json`]: manifestText([owner]) });
   const [result] = await audit(files);
   expect(result?.errors).toEqual([
-    'No atom map for comprehension set evals/skills/demo/comprehension/SKILL.json.',
+    'No atom map for comprehension set corpus/skills/demo/comprehension/SKILL.json.',
   ]);
 });

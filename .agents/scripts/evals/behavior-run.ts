@@ -47,7 +47,7 @@ interface BehaviorRunManifestPolicy {
 }
 
 export const BEHAVIOR_RUN_ROOT_MANIFEST_PATH = fileURLToPath(
-  new URL('../../evals/manifest.json', import.meta.url),
+  new URL('../../corpus/manifest.json', import.meta.url),
 );
 
 const assertManifestBinding = (value: unknown, policy: BehaviorRunManifestPolicy): void => {
@@ -56,10 +56,10 @@ const assertManifestBinding = (value: unknown, policy: BehaviorRunManifestPolicy
     || !isRecord(value.metadata)
     || value.metadata.evaluationId !== policy.evaluationId
   ) {
-    throw new Error('Run metadata evaluationId does not match evals/manifest.json.');
+    throw new Error('Run metadata evaluationId does not match corpus/manifest.json.');
   }
   if (value.metadata.manifestFingerprint !== policy.manifestFingerprint) {
-    throw new Error('Run metadata manifestFingerprint does not match evals/manifest.json.');
+    throw new Error('Run metadata manifestFingerprint does not match corpus/manifest.json.');
   }
   if (
     !Number.isInteger(value.metadata.runIndex)
@@ -180,7 +180,7 @@ const casesPathForManifestOwner = (manifestContent: string, ownerId: string): st
   const casesPath = owner.artifacts.cases;
   const segments = casesPath.split('/');
   if (
-    !casesPath.startsWith('evals/')
+    !casesPath.startsWith('corpus/')
     || !casesPath.endsWith('.jsonl')
     || segments.some((segment) => segment === '' || segment === '.' || segment === '..')
   ) {

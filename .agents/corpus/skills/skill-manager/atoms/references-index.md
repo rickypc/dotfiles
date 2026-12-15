@@ -77,13 +77,25 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-bb4b755b7b
+    id: r-8cc9918e93
     placements:
       - headingPath: *ref_0
     precedence: 0
     probeIds:
       - train-05
     status: active
+    tags: []
+    textSha256: 8cc9918e9332197b6d4eebc6020143c88ca4e801a63fadac4986540b948a1e44
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-bb4b755b7b
+    placements:
+      - headingPath:
+          - Skill Manager reference map
+    precedence: 0
+    probeIds: []
+    status: retired
     tags:
       - boundary
       - rule_meaning
@@ -154,4 +166,4 @@ Atoms for `skills/skill-manager/references/index.md`.
 | `r-a7106faad0` | Skill Manager reference map | 1      |
 | `r-7e67473671` | Skill Manager reference map | 1      |
 | `r-540dd397b2` | Skill Manager reference map | 1      |
-| `r-bb4b755b7b` | Skill Manager reference map | 1      |
+| `r-8cc9918e93` | Skill Manager reference map | 1      |

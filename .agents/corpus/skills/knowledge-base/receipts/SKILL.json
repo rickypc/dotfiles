@@ -41,7 +41,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 3,
-      "seed": 1797527331
+      "seed": 1956771496
     }
   },
   "measurement": {
@@ -84,13 +84,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/knowledge-base/comprehension/SKILL.json",
+    "path": "corpus/skills/knowledge-base/comprehension/SKILL.json",
     "sha256": "afc466425d50d4b3afbbb2b2d71e5b11647f954873a8371715206fa485b9d9a0"
   },
   "schema": 2,
-  "selfSha256": "10aeb051b67a349b02416ca65b4562b55bdc9cc714ee41b205a56ec5e018d3ed",
+  "selfSha256": "676950c1b8d5261a9c2cd1d9c1d559a4445653b7bc1e68c44c385705e8e45c3f",
   "subject": {
     "path": "skills/knowledge-base/SKILL.md",
-    "sha256": "716cb958ba1cbda43abcd9cf4c5b71f798595bf7987f319b371adfe9a4471ced"
+    "sha256": "633c3a78037fe7346d58821558c714b0274c17a368ece90fc3cd83a61e99a8fc"
   }
 }

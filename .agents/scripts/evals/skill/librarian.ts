@@ -4,7 +4,6 @@ import path from 'node:path';
 import { env } from 'node:process';
 import { nodeFileSystem } from '../../../utils/filesystem.js';
 import { reflowText } from '../../../utils/reflow/file.js';
-import { corpusRelativeForRecorded } from '../../evals/corpus.js';
 import { casesForAtoms, ruleRangesOf } from '../../evals/engine/atom/behavior.js';
 import { type BuildReport, rebuildAtomMaps, renderAtomMap } from '../../evals/engine/atom/build.js';
 import { type Delta, type DeltaOp, mergeDelta, parseDelta } from '../../evals/engine/atom/delta.js';
@@ -356,7 +355,7 @@ const readInputs = async (deps: LibrarianDeps, document: string): Promise<Inputs
   const [text, mapText, setText] = await Promise.all([
     deps.readText(path.join(deps.agentsRoot, document)),
     deps.readText(mapPath),
-    deps.readText(path.join(deps.agentsRoot, corpusRelativeForRecorded(target.setPath))),
+    deps.readText(path.join(deps.agentsRoot, target.setPath)),
   ]);
   if (text === undefined || mapText === undefined || setText === undefined) {
     throw new Error(`The document, its atom map, and its probe set must all exist: ${document}`);
@@ -462,9 +461,7 @@ const behaviorProblems = async (
   if (cases.length === 0) {
     return ['A touched behavioral atom maps to no behavior case; send it for owner review.'];
   }
-  const seals = await deps.readText(
-    path.join(deps.agentsRoot, corpusRelativeForRecorded(sealsPathOf(setPath))),
-  );
+  const seals = await deps.readText(path.join(deps.agentsRoot, sealsPathOf(setPath)));
   return unsealedCases(
     seals === undefined ? [] : parseSealLines(seals, deps.sha256),
     cases,

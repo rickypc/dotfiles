@@ -20,11 +20,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
+    "path": "corpus/skills/aidx/comprehension/references-repair-and-recovery.json",
     "sha256": "e9cf016aff34784ed8434d0b71f992f31aa3458c139fa14aeddff44d51950d74"
   },
   "schema": 2,
-  "selfSha256": "d1aaf6d4da881b3d993ca896c49093d60f380246a79a1f5d6e93b07f71bd48e9",
+  "selfSha256": "22493fe1b2b36d2f5ca5882c7063c585c0baf68909b5082ac4c59572feeb5f66",
   "subject": {
     "path": "skills/aidx/references/repair-and-recovery.md",
     "sha256": "a92b3d8a2651d169be60cbd56e71243b06750b761487d701e12ee69e9ec280e7"

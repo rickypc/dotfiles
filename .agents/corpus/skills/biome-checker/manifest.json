@@ -1,30 +1,12 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/cases.jsonl",
-      "canonicalPath": "evals/skills/biome-checker/cases.jsonl",
-      "caseIds": [
-        "btc-biome-js-ts",
-        "btc-bun-check-boundary",
-        "btc-cst-order",
-        "btc-order-safety",
-        "btc-root-lint-order",
-        "btc-root-lint-summary",
-        "btc-root-lint-complete",
-        "btc-skill-contract-template",
-        "btc-skill-contract-no-robotic-persona"
-      ],
-      "sha256": "216d15e3e28a717c4c129f3665dc0cd11ce1092174a6d1ee3d496da5dbb4177a"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/biome-checker/trigger-queries.json",
+    "activationQueries": "corpus/skills/biome-checker/trigger-queries.json",
     "atoms": [
-      "evals/skills/biome-checker/atoms/SKILL.md",
-      "evals/skills/biome-checker/atoms/evals-rubric.md",
-      "evals/skills/biome-checker/atoms/references-tool-configuration.md"
+      "corpus/skills/biome-checker/atoms/SKILL.md",
+      "corpus/skills/biome-checker/atoms/evals-rubric.md",
+      "corpus/skills/biome-checker/atoms/references-tool-configuration.md"
     ],
-    "cases": "evals/skills/biome-checker/cases.jsonl",
+    "cases": "corpus/skills/biome-checker/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 44,
@@ -74,13 +56,13 @@
           "validation-16",
           "validation-17"
         ],
-        "setPath": "evals/skills/biome-checker/comprehension/SKILL.json",
+        "setPath": "corpus/skills/biome-checker/comprehension/SKILL.json",
         "sourcePath": "skills/biome-checker/SKILL.md"
       },
       {
         "queryCount": 2,
         "queryIds": ["train-01", "train-02"],
-        "setPath": "evals/skills/biome-checker/comprehension/references-tool-configuration.json",
+        "setPath": "corpus/skills/biome-checker/comprehension/references-tool-configuration.json",
         "sourcePath": "skills/biome-checker/references/tool-configuration.md"
       },
       {
@@ -100,26 +82,26 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/biome-checker/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/biome-checker/rubric.md"
+        "setPath": "corpus/skills/biome-checker/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/biome-checker/rubric.md"
       }
     ],
-    "ledger": "evals/skills/biome-checker/ledger.jsonl",
+    "ledger": "corpus/skills/biome-checker/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/biome-checker/receipts/SKILL.json",
-        "setPath": "evals/skills/biome-checker/comprehension/SKILL.json",
+        "path": "corpus/skills/biome-checker/receipts/SKILL.json",
+        "setPath": "corpus/skills/biome-checker/comprehension/SKILL.json",
         "sourcePath": "skills/biome-checker/SKILL.md"
       },
       {
-        "path": "evals/skills/biome-checker/receipts/references--tool-configuration.json",
-        "setPath": "evals/skills/biome-checker/comprehension/references-tool-configuration.json",
+        "path": "corpus/skills/biome-checker/receipts/references--tool-configuration.json",
+        "setPath": "corpus/skills/biome-checker/comprehension/references-tool-configuration.json",
         "sourcePath": "skills/biome-checker/references/tool-configuration.md"
       },
       {
-        "path": "evals/skills/biome-checker/receipts/rubric.json",
-        "setPath": "evals/skills/biome-checker/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/biome-checker/rubric.md"
+        "path": "corpus/skills/biome-checker/receipts/rubric.json",
+        "setPath": "corpus/skills/biome-checker/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/biome-checker/rubric.md"
       }
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
@@ -140,13 +122,21 @@
   "manifestVersion": 1,
   "ownerId": "skill:biome-checker",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/cases.jsonl",
+      "canonicalPath": "corpus/skills/biome-checker/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "216d15e3e28a717c4c129f3665dc0cd11ce1092174a6d1ee3d496da5dbb4177a"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/biome-checker/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/biome-checker/rubric.md",
+  "scope": "corpus/skills/biome-checker/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/biome-checker/rubric.md",
   "sources": [
     {
-      "sha256": "57fbd4ef3ac96627150015279586018dc4c5a89635aef24c37c139dfe4047ab3",
+      "sha256": "3de04d42360f519521e056ca49dbe5ec95b511200ec59770b83722ea5b984f9c",
       "sourcePath": "skills/biome-checker/SKILL.md"
     },
     {
@@ -155,7 +145,7 @@
     },
     {
       "sha256": "b5300402ac4b4d414a9720578cc2b73e7df04d5cfa9a3bad7636acf1b7a52884",
-      "sourcePath": "evals/skills/biome-checker/rubric.md"
+      "sourcePath": "corpus/skills/biome-checker/rubric.md"
     }
   ]
 }

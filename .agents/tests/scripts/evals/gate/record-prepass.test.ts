@@ -48,7 +48,7 @@ const probeSet = (evidences: readonly string[]): string =>
 const readerCalls = (harness: Harness): number =>
   harness.executor.mock.calls.filter(([spec]) =>
     (spec as CommandSpec).args.some(
-      (arg) => arg === 'bundle' || arg.endsWith('/loom/runtime/index.ts'),
+      (arg) => arg === 'bundle' || arg.endsWith('/evals/reader/index.ts'),
     ),
   ).length;
 
@@ -57,7 +57,7 @@ const rootManifest = (): string =>
     owners: [
       {
         artifacts: { atoms: [], comprehension: [SET] },
-        directory: 'evals/skills/aidp/',
+        directory: 'corpus/skills/aidp/',
         id: 'skill:aidp',
         requiredLanes: ['atoms'],
       },
@@ -154,10 +154,8 @@ describe('record pre-pass', () => {
       path.join(ROOT, RECEIPT),
     ]);
     expect(harness.files.get(path.join(ROOT, MAP))).toContain('Atoms for `skills/aidp/SKILL.md`');
-    // The manifest records its atom maps in the frozen namespace.
-    expect(harness.files.get(path.join(ROOT, SKILL_MANIFEST))).toContain(
-      MAP.replace('corpus/', 'evals/'),
-    );
+    // The manifest records its atom maps in the corpus namespace the room uses.
+    expect(harness.files.get(path.join(ROOT, SKILL_MANIFEST))).toContain(MAP);
   });
 
   test('a fresh owner writes nothing but the receipt', async () => {

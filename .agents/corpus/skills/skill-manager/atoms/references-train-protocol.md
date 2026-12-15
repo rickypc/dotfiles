@@ -238,7 +238,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-5ec4ca9087
+    id: r-afaf5e851b
     placements:
       - headingPath:
           - In-session training protocol
@@ -247,9 +247,8 @@ atoms:
     probeIds:
       - train-18
     status: active
-    tags:
-      - rule_meaning
-    textSha256: 5ec4ca90871c172820739127bbe44c8dd285dea6ad63681ac96a8ff39a4b652a
+    tags: []
+    textSha256: afaf5e851b7bfde2e674870f8768f40bfa16135aab6dc42f30d6c2d4036f8c0c
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -312,6 +311,20 @@ atoms:
     tags:
       - rule_meaning
     textSha256: d3d7bcd4f8dc6afc9ea7eda929ae99dfe75991b60d1935682870e13114b27c34
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-5ec4ca9087
+    placements:
+      - headingPath:
+          - In-session training protocol
+          - 8. Documents and the objective reader
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags:
+      - rule_meaning
+    textSha256: 5ec4ca90871c172820739127bbe44c8dd285dea6ad63681ac96a8ff39a4b652a
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -854,7 +867,7 @@ Atoms for `skills/skill-manager/references/train-protocol.md`.
 | `r-06b09c2043` | In-session training protocol > 4. Blind measurement                  | 1      |
 | `r-472554a80a` | In-session training protocol > 5. Loop for one skill                 | 1      |
 | `r-78b7b2a7bf` | In-session training protocol > 6. Suite runs and noise               | 1      |
-| `r-5ec4ca9087` | In-session training protocol > 8. Documents and the objective reader | 1      |
+| `r-afaf5e851b` | In-session training protocol > 8. Documents and the objective reader | 1      |
 | `r-379768fa88` | In-session training protocol > 8. Documents and the objective reader | 1      |
 | `r-00a1ecb78d` | In-session training protocol > 8. Documents and the objective reader | 1      |
 | `r-9b073e2f1c` | In-session training protocol > 11. Retiring queries                  | 1      |

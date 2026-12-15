@@ -1,21 +1,8 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/react/cases.jsonl",
-      "canonicalPath": "evals/skills/react/cases.jsonl",
-      "caseIds": [
-        "react-state-contract",
-        "react-async-accessibility",
-        "react-skill-contract-template",
-        "react-skill-contract-no-robotic-persona"
-      ],
-      "sha256": "abfed7a4f920d7a4090474c1d846d94c5fc2a169ef4d99c891e82ad3a5fc7365"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/react/trigger-queries.json",
-    "atoms": ["evals/skills/react/atoms/SKILL.md", "evals/skills/react/atoms/evals-rubric.md"],
-    "cases": "evals/skills/react/cases.jsonl",
+    "activationQueries": "corpus/skills/react/trigger-queries.json",
+    "atoms": ["corpus/skills/react/atoms/SKILL.md", "corpus/skills/react/atoms/evals-rubric.md"],
+    "cases": "corpus/skills/react/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 40,
@@ -61,7 +48,7 @@
           "validation-11",
           "validation-12"
         ],
-        "setPath": "evals/skills/react/comprehension/SKILL.json",
+        "setPath": "corpus/skills/react/comprehension/SKILL.json",
         "sourcePath": "skills/react/SKILL.md"
       },
       {
@@ -81,21 +68,21 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/react/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/react/rubric.md"
+        "setPath": "corpus/skills/react/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/react/rubric.md"
       }
     ],
-    "ledger": "evals/skills/react/ledger.jsonl",
+    "ledger": "corpus/skills/react/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/react/receipts/SKILL.json",
-        "setPath": "evals/skills/react/comprehension/SKILL.json",
+        "path": "corpus/skills/react/receipts/SKILL.json",
+        "setPath": "corpus/skills/react/comprehension/SKILL.json",
         "sourcePath": "skills/react/SKILL.md"
       },
       {
-        "path": "evals/skills/react/receipts/rubric.json",
-        "setPath": "evals/skills/react/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/react/rubric.md"
+        "path": "corpus/skills/react/receipts/rubric.json",
+        "setPath": "corpus/skills/react/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/react/rubric.md"
       }
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
@@ -117,10 +104,18 @@
   "manifestVersion": 1,
   "ownerId": "skill:react",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/react/cases.jsonl",
+      "canonicalPath": "corpus/skills/react/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "abfed7a4f920d7a4090474c1d846d94c5fc2a169ef4d99c891e82ad3a5fc7365"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/react/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/react/rubric.md",
+  "scope": "corpus/skills/react/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/react/rubric.md",
   "sources": [
     {
       "sha256": "05ac75a70db9e683626b819be748f3c4d3fe02f85e86688a8e49460dc431dbdb",
@@ -128,7 +123,7 @@
     },
     {
       "sha256": "9f67f42d364736e859d3b06fd018e31748490db43b6de26b56ac5f96d6949860",
-      "sourcePath": "evals/skills/react/rubric.md"
+      "sourcePath": "corpus/skills/react/rubric.md"
     }
   ]
 }

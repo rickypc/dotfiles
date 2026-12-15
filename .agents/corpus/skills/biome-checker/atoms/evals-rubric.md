@@ -186,7 +186,7 @@ atoms:
     tags: []
     textSha256: 190ae7c41706d8581d6c72058a122c6db9641de373edd50dcf7979b386774d51
 description: >-
-  Rule atoms placed in evals/skills/biome-checker/rubric.md; derived from
+  Rule atoms placed in corpus/skills/biome-checker/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -214,14 +214,14 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
-source: evals/skills/biome-checker/rubric.md
+source: corpus/skills/biome-checker/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/biome-checker/rubric.md
+title: Atom map for corpus/skills/biome-checker/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/biome-checker/rubric.md`.
+Atoms for `corpus/skills/biome-checker/rubric.md`.
 
 | Atom           | Placements                          | Probes |
 | -------------- | ----------------------------------- | ------ |

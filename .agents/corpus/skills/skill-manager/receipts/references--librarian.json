@@ -46,11 +46,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-librarian.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-librarian.json",
     "sha256": "00d45ae9b1a7d23c9ebf90d63d96b5270151eb6db44e018203215adbb7586ea8"
   },
   "schema": 2,
-  "selfSha256": "78b2723ee626b962046bd544339df6341c396620accffee27da38cc135d16bb3",
+  "selfSha256": "93b7b2acae1cd6914537a437a652809630ce7e2e2040c6d06ae855d10741ca86",
   "subject": {
     "path": "skills/skill-manager/references/librarian.md",
     "sha256": "73e3a90f02d06de0d7aa0fa993374e6a4e3625fb1c037e1c0e1a3a1d487b6de5"

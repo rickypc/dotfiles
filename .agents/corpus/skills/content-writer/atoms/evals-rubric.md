@@ -222,7 +222,7 @@ atoms:
       - rule_meaning
     textSha256: 3067ac1c7b1ca18def64f02e73dc99350fca7e9c429bc3fb22c133386984dd3d
 description: >-
-  Rule atoms placed in evals/skills/content-writer/rubric.md; derived from
+  Rule atoms placed in corpus/skills/content-writer/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -250,14 +250,14 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-08
-source: evals/skills/content-writer/rubric.md
+source: corpus/skills/content-writer/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/content-writer/rubric.md
+title: Atom map for corpus/skills/content-writer/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/content-writer/rubric.md`.
+Atoms for `corpus/skills/content-writer/rubric.md`.
 
 | Atom           | Placements                       | Probes |
 | -------------- | -------------------------------- | ------ |

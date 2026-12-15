@@ -33,7 +33,7 @@ the checks Skill Manager applies; linked sources remain authoritative for upstre
   feature inventory.
 - Evaluate descriptions with roughly 20 realistic prompts when practical, balanced between
   should-trigger and should-not-trigger cases. Keep each global skill's maintained set at
-  `<agents-root>/evals/skills/<skill>/trigger-queries.json`. Vary phrasing, explicitness, detail,
+  `<agents-root>/corpus/skills/<skill>/trigger-queries.json`. Vary phrasing, explicitness, detail,
   complexity, paths, casual language, and typos. Prefer near-miss negatives over obviously unrelated
   prompts.
 - A trigger eval passes when a should-trigger prompt loads the skill and a should-not-trigger prompt

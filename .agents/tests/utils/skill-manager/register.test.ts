@@ -9,19 +9,19 @@ const DOC = 'skills/demo/references/extra.md';
 const sha = (text: string): string => createHash('sha256').update(text).digest('hex');
 
 const skillEntries = {
-  atoms: ['evals/skills/demo/atoms/SKILL.md'],
+  atoms: ['corpus/skills/demo/atoms/SKILL.md'],
   comprehension: [
     {
       queryCount: 1,
       queryIds: ['train-01'],
-      setPath: 'evals/skills/demo/comprehension/SKILL.json',
+      setPath: 'corpus/skills/demo/comprehension/SKILL.json',
       sourcePath: 'skills/demo/SKILL.md',
     },
   ],
   receipts: [
     {
-      path: 'evals/skills/demo/receipts/SKILL.json',
-      setPath: 'evals/skills/demo/comprehension/SKILL.json',
+      path: 'corpus/skills/demo/receipts/SKILL.json',
+      setPath: 'corpus/skills/demo/comprehension/SKILL.json',
       sourcePath: 'skills/demo/SKILL.md',
     },
   ],
@@ -57,7 +57,7 @@ describe('registerDocuments', () => {
     const report = await registerDocuments(memory.fileSystem, ROOT, [DOC], { write: false });
     expect(report).toEqual({
       documents: [DOC],
-      manifests: ['evals/manifest.json', 'evals/skills/demo/manifest.json'],
+      manifests: ['corpus/manifest.json', 'corpus/skills/demo/manifest.json'],
       written: false,
     });
     expect(memory.files.get(`${ROOT}/corpus/skills/demo/manifest.json`)).toBe(
@@ -72,17 +72,17 @@ describe('registerDocuments', () => {
       memory.files.get(`${ROOT}/corpus/skills/demo/manifest.json`) as string,
     );
     expect(owner.artifacts.atoms).toEqual([
-      'evals/skills/demo/atoms/SKILL.md',
-      'evals/skills/demo/atoms/references-extra.md',
+      'corpus/skills/demo/atoms/SKILL.md',
+      'corpus/skills/demo/atoms/references-extra.md',
     ]);
     expect(owner.artifacts.comprehension[1]).toEqual({
       queryCount: 2,
       queryIds: ['train-01', 'train-02'],
-      setPath: 'evals/skills/demo/comprehension/references-extra.json',
+      setPath: 'corpus/skills/demo/comprehension/references-extra.json',
       sourcePath: DOC,
     });
     expect(owner.artifacts.receipts[1].path).toBe(
-      'evals/skills/demo/receipts/references--extra.json',
+      'corpus/skills/demo/receipts/references--extra.json',
     );
     expect(owner.sources).toEqual([
       { sha256: sha('# Demo\n'), sourcePath: 'skills/demo/SKILL.md' },
@@ -126,7 +126,7 @@ describe('registerDocuments', () => {
     const memory = memoryFileSystem(files());
     memory.files.delete(`${ROOT}/corpus/skills/demo/comprehension/references-extra.json`);
     expect(registerDocuments(memory.fileSystem, ROOT, [DOC], { write: true })).rejects.toThrow(
-      'Register needs evals/skills/demo/comprehension/references-extra.json',
+      'Register needs corpus/skills/demo/comprehension/references-extra.json',
     );
   });
 });

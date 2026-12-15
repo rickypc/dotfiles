@@ -51,7 +51,7 @@ observes whether the registered agent loaded the skill, not whether query text c
 allowed.
 
 Training evidence is separate from matrix evidence. The activation metric is each
-`<agents-root>/evals/skills/skill-manager/trigger-queries.json` query's pass state across repeated
+`<agents-root>/corpus/skills/skill-manager/trigger-queries.json` query's pass state across repeated
 blind runs. The ledger gate keeps an edit only when all four conditions hold:
 
 1. No query regresses.

@@ -9,4 +9,4 @@ Load only the branch needed for the selected skill request. The map lists 5 entr
    measurement, never-worse gate, saturation, and suite runs.
 4. [skill-template.md](skill-template.md) - the mandatory seven-part contract for role, usage,
    rules, inputs, execution, completion, and evaluation anchors.
-5. `../evals/rubric.md` - evaluation-surface rules and independent evidence expectations.
+5. `../corpus/rubric.md` - evaluation-surface rules and independent evidence expectations.

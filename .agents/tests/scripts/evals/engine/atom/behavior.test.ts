@@ -58,7 +58,7 @@ test('reads line ranges from rule text and ignores section marks', () => {
         },
       },
       null,
-      { cases: [{ id: 'flat', sourceRule: 'evals/rubric.md:5-6' }] },
+      { cases: [{ id: 'flat', sourceRule: 'corpus/rubric.md:5-6' }] },
     ],
   });
   expect(ranges).toEqual([
@@ -66,7 +66,7 @@ test('reads line ranges from rule text and ignores section marks', () => {
     { caseId: 'r1', end: 79, path: 'skills/a/SKILL.md', start: 75 },
     { caseId: 's1', end: 36, path: 'skills/b/SKILL.md', start: 14 },
     { caseId: 's1', end: 41, path: 'skills/b/SKILL.md', start: 40 },
-    { caseId: 'flat', end: 6, path: 'evals/rubric.md', start: 5 },
+    { caseId: 'flat', end: 6, path: 'corpus/rubric.md', start: 5 },
   ]);
   expect(ruleRangesOf('nope')).toEqual([]);
   expect(ruleRangesOf({ skills: 'x' })).toEqual([]);

@@ -1,7 +1,7 @@
 {
   "answerCount": 252,
   "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
-  "benchmarkInput": "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
+  "benchmarkInput": "corpus/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
   "bundleProfile": {
     "documentBytes": 39783,
     "instructionBytes": 184,
@@ -13,7 +13,7 @@
     "maxTokens": 17408,
     "tokens": 8950
   },
-  "currentCanonicalInput": "evals/comprehension/AGENTS.json",
+  "currentCanonicalInput": "corpus/comprehension/AGENTS.json",
   "environment": {
     "adapter": "Apple M4 Max, 32 GPU cores, Metal supported",
     "macOS": "26.7.3 build 25G342"

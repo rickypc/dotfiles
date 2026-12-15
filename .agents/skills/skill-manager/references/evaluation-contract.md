@@ -17,14 +17,14 @@ both a base file and an override exist.
 
 ### Evaluation contract
 
-Each `<agents-root>/evals/skills/<skill>/rubric.md` defines machine-readable `schemaVersion`,
+Each `<agents-root>/corpus/skills/<skill>/rubric.md` defines machine-readable `schemaVersion`,
 `requiredCaseFields`, `requiredVisibility`, `minimumPassRate`, and fixed `verifierIds`. Reject
 missing or unknown verifier ids. Run declared verifiers only through the in-process fixed registry;
 arbitrary shell commands and descriptive verifier prose are not executable evidence. Candidate and
 challenge receipts must show that independent verifiers actually ran.
 
-Use the frozen `<agents-root>/evals/skills/<skill>/cases.jsonl` and, when applicable,
-`<agents-root>/evals/skills/<skill>/trigger-queries.json`. Record the matrix fingerprint before RED
+Use the frozen `<agents-root>/corpus/skills/<skill>/cases.jsonl` and, when applicable,
+`<agents-root>/corpus/skills/<skill>/trigger-queries.json`. Record the matrix fingerprint before RED
 and keep it unchanged through candidate and challenge; record source fingerprints for every phase.
 **RED** runs without the candidate and preserves exact failures and rationalizations. **GREEN**
 applies the smallest repair to the same matrix. **REFACTOR** identifies new rationalizations, adds
@@ -39,7 +39,7 @@ and variance as a signal. Remove always-pass or always-fail assertions, inspect 
 the evidence; scores or measurements do not close a review.
 
 Description evaluations use the fixed train/validation split in
-`<agents-root>/evals/skills/<skill>/trigger-queries.json`. Each split needs balanced
+`<agents-root>/corpus/skills/<skill>/trigger-queries.json`. Each split needs balanced
 `should-trigger` and `should-not-trigger` queries: at least two of each, and no polarity below a
 third. `validate` enforces this. Example splits: 3 should-trigger and 6 should-not-trigger passes; 1
 and 5 fails, because it has only one should-trigger query; 6 and 1 fails; 2 and 8 fails, because 2

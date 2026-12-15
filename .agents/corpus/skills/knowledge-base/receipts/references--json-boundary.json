@@ -46,11 +46,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
+    "path": "corpus/skills/knowledge-base/comprehension/references-json-boundary.json",
     "sha256": "fc320297991e7cba9523256e65628552e72f79eaac3855fc972ad860baaa8624"
   },
   "schema": 2,
-  "selfSha256": "6f9de128b5367a893cbdeadc73f10446efb45f60d3dcf160233d48474e8e0961",
+  "selfSha256": "c28b744082f888863aa011accbfed246d7d1a449867d88cca71b00ef33b8db7a",
   "subject": {
     "path": "skills/knowledge-base/references/json-boundary.md",
     "sha256": "8bef3fc44cea962f041a603374d63a803b18d4ce58cd314006caf6fa9c40f26f"

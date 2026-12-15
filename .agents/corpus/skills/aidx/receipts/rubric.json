@@ -38,13 +38,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidx/comprehension/evals-rubric.json",
+    "path": "corpus/skills/aidx/comprehension/evals-rubric.json",
     "sha256": "b157cd840cd8aca086a61afaed26b16bdf6bf96b0b21afc0fd5468d3ff34786d"
   },
   "schema": 2,
-  "selfSha256": "f30880609417ad2cf23bbba2417e47181f68966e54627a525654450b36f9a7fd",
+  "selfSha256": "92771a854404f9d85f2687b3654864a812a61e8998489bf51e74916419c999de",
   "subject": {
-    "path": "evals/skills/aidx/rubric.md",
+    "path": "corpus/skills/aidx/rubric.md",
     "sha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d"
   }
 }

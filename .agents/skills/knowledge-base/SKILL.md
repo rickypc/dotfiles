@@ -203,10 +203,19 @@ configured root may be `~/Library/Application Support/agent-knowledge-base` or
 `${XDG_DATA_HOME:-~/.local/share}/agent-knowledge-base`. Request files use the actual `os.tmpdir()`;
 never guess `/tmp` or `/private/tmp`.
 
-The plan importer parses YAML frontmatter with `gray-matter`. Its legacy `repo_search_index`
-frontmatter value names the private-KB destination scope. A request must use the one exact
+The plan importer parses YAML frontmatter with `gray-matter`. Its `repo_search_index` frontmatter
+value names the private-KB destination scope. A request must use the one exact
 `<absolute-json-output-path>` and the owning `write-json.ts` writer; an empty link list is the
 literal `[]`.
+
+### Completed-plan distillation and its retirement manifest
+
+Distillation is this skill's end of the AIDX lifecycle: `import-plan` carries one completed plan,
+the `capture` route carries each distilled lesson, and `reconcile` carries the session task log's
+residue. Every distillation runs before any artifact retires, and each retired file carries one
+manifest row naming its source, destination, sha256, reason, and replacing route. The knowledge base
+never retires a plan itself and never imports a pending plan; retirement belongs to the route that
+owns the artifact.
 
 The generic request shape is:
 
@@ -236,21 +245,10 @@ The generic request shape is:
 }
 ```
 
-The required writer pipe is:
-
-```text
-cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-reconciliation-request-path>
-```
-
-The same pipe is the required reconciliation materialization:
-
-```text
-cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-reconciliation-request-path>
-```
-
+Every reconciliation request materializes through the one writer pipe:
+`cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-reconciliation-request-path>`.
 The command arguments are `<private-kb-root>`, `<query>`, and
-`<absolute-reconciliation-request-path>` as applicable; the lifecycle owner is `reconcile`. The
-exact string-only writer action is `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-reconciliation-request-path>`.
+`<absolute-reconciliation-request-path>` as applicable, and the lifecycle owner is `reconcile`.
 
 The path contracts remain explicit:
 

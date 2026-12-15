@@ -9,7 +9,7 @@ import {
   validateSkill,
   validateSkillEvaluations,
 } from '../../../utils/skill-manager/index.js';
-import { CORPUS_DIRECTORY, corpusRoot, RECORDED_CORPUS_DIRECTORY } from '../../evals/corpus.js';
+import { CORPUS_DIRECTORY, corpusRoot } from '../../evals/corpus.js';
 import {
   changeSummaryOf,
   DEFAULT_EDIT_CAPS,
@@ -111,7 +111,7 @@ const relativePathWithin = (root: string, path: string): string | undefined => {
 
 const rootDocumentScopeFor = (root: string, sourceRelative: string): string | undefined => {
   const isRootMarkdown = !sourceRelative.includes(sep) && extname(sourceRelative) === '.md';
-  return isRootMarkdown || sourceRelative === join(RECORDED_CORPUS_DIRECTORY, 'rubric.md')
+  return isRootMarkdown || sourceRelative === join(CORPUS_DIRECTORY, 'rubric.md')
     ? corpusRoot(root)
     : undefined;
 };
@@ -121,7 +121,7 @@ const skillNameForHistorySource = (sourceRelative: string): string | undefined =
   if (parts[0] === 'skills') {
     return parts[1];
   }
-  const isRoomSource = parts[0] === RECORDED_CORPUS_DIRECTORY || parts[0] === CORPUS_DIRECTORY;
+  const isRoomSource = parts[0] === CORPUS_DIRECTORY;
   if (isRoomSource && parts[1] === 'skills') {
     return parts[2];
   }

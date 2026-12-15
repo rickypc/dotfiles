@@ -443,7 +443,7 @@
     "validationPassed": 307
   },
   "evidence": {
-    "catalogManifestSha256": "544e12c7416a35702078f32fdbe891ab9c7ef3dfe1a668dd7e0b83e3fda8b687",
+    "catalogManifestSha256": "bed42142d2985df884251ad5090b43cce7f64d543c3380be563807b67323edb7",
     "runId": "activation-20261214104528463-1",
     "runReferenceSha256": "3842d6fe5dc48a460d51c1ac5bd4b3ab4b2885473bd05f7e4aa7ef07ea3fe8c2"
   },
@@ -954,11 +954,11 @@
     "reason": "EvalsCutoverRun20261214"
   },
   "probeSet": {
-    "path": "evals/skills/*/trigger-queries.json",
+    "path": "corpus/skills/*/trigger-queries.json",
     "sha256": "a5d5a3babf14afcc5856bc34ffcce1441d6fe99e092be0ccdf0ebd67a49578f2"
   },
   "schema": 2,
-  "selfSha256": "541f82c66621496b460ce2cec79a896740c8b22def47a321e44310778e9ad4f7",
+  "selfSha256": "471f6e6461df529e05b2fe23421f686d1639df87896d501413d561534048f1b3",
   "subject": {
     "path": "skills/*/SKILL.md",
     "sha256": "843c0360bc4d7455a3e1109f166fdb940f2c1f445c38eb45ced0b498e7394fa4"

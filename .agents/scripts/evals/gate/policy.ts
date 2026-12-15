@@ -1,5 +1,4 @@
 import path from 'node:path';
-import { corpusRelativeForRecorded } from '../corpus.js';
 import { parseAtomMap } from '../engine/atom/index.js';
 import type { PolicyVerdict } from '../engine/decide.js';
 
@@ -32,7 +31,7 @@ export const coreOf = async (
   setPath: string,
 ): Promise<readonly string[] | undefined> => {
   const mapPath = atomMapPathOf(setPath);
-  const text = await deps.readText(path.join(deps.agentsRoot, corpusRelativeForRecorded(mapPath)));
+  const text = await deps.readText(path.join(deps.agentsRoot, mapPath));
   if (text === undefined) {
     return undefined;
   }

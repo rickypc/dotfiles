@@ -40,13 +40,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/playwright-test-generator/comprehension/evals-rubric.json",
+    "path": "corpus/skills/playwright-test-generator/comprehension/evals-rubric.json",
     "sha256": "616966985e6679e3b447c9e6d11d13c1b931de587a4ea4d99e93b3bbcc1f5e63"
   },
   "schema": 2,
-  "selfSha256": "52abd54efc5a5667aeefc1d617d24b9e90cf687f0c75fb2d83c4d0f5cf89f4b6",
+  "selfSha256": "98b766e59fc389829727151ba55e10e806450847fa19e190f872d5233a3f42ef",
   "subject": {
-    "path": "evals/skills/playwright-test-generator/rubric.md",
+    "path": "corpus/skills/playwright-test-generator/rubric.md",
     "sha256": "bc1c4d45fcef64d9a50f5205fb289a72b082bc0d758a6840198ed2c0d1fe9d2f"
   }
 }

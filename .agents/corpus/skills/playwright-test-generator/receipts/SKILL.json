@@ -80,11 +80,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/playwright-test-generator/comprehension/SKILL.json",
+    "path": "corpus/skills/playwright-test-generator/comprehension/SKILL.json",
     "sha256": "d566206ed43d0cf389c12a182276c8506fe866e3a90b0618619ae6e1e03aec35"
   },
   "schema": 2,
-  "selfSha256": "e7aaf53296b13ae7ef3c3f8a57528593203f8f47c2c05a9da14777782cc43b21",
+  "selfSha256": "5ca7dfadddaf6471f5690907eb763e42fdef0bb23c16478fe604b2c60dfcc307",
   "subject": {
     "path": "skills/playwright-test-generator/SKILL.md",
     "sha256": "b72032a3b47a0732544cc6010cbd3eeb87f5b2d1d3865360364005508505299b"

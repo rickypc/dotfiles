@@ -14,12 +14,12 @@ import * as realOkf from '../../../../utils/okf.js';
 mock.module('node:crypto', () => realCrypto);
 mock.module('node:path', () => realPath);
 mock.module('gray-matter', () => ({ default: realMatter }));
-mock.module('./instruction-gate-paths.js', () => realGatePaths);
-mock.module('./instruction-gate-policy.js', () => realPolicy);
+mock.module('../../../../scripts/evals/gate/paths.js', () => realGatePaths);
+mock.module('../../../../scripts/evals/gate/policy.js', () => realPolicy);
 mock.module('../../utils/filesystem.js', () => realFilesystem);
 mock.module('../../utils/okf.js', () => realOkf);
-mock.module('../../utils/quality-engine/atom-audit.js', () => realAudit);
-mock.module('../../utils/quality-engine/atoms.js', () => realAtoms);
+mock.module('../../../../scripts/evals/engine/atom/audit.js', () => realAudit);
+mock.module('../../../../scripts/evals/engine/atom/index.js', () => realAtoms);
 
 const sut = await import('../../../../scripts/evals/skill/atom-gate.js');
 
@@ -71,12 +71,12 @@ const world = (extra: Record<string, string | undefined> = {}) => {
         owner('root', 'evals/', ['corpus/comprehension/AGENTS.json'], ['corpus/atoms/AGENTS.md']),
         owner(
           'skill:demo',
-          'evals/skills/demo/',
+          'corpus/skills/demo/',
           [
-            'evals/skills/demo/comprehension/SKILL.json',
-            'evals/skills/demo/comprehension/evals-rubric.json',
+            'corpus/skills/demo/comprehension/SKILL.json',
+            'corpus/skills/demo/comprehension/evals-rubric.json',
           ],
-          ['evals/skills/demo/atoms/SKILL.md', 'evals/skills/demo/atoms/evals-rubric.md'],
+          ['corpus/skills/demo/atoms/SKILL.md', 'corpus/skills/demo/atoms/evals-rubric.md'],
         ),
       ],
       policy: {
@@ -92,7 +92,7 @@ const world = (extra: Record<string, string | undefined> = {}) => {
     [`${ROOT}/corpus/skills/demo/comprehension/evals-rubric.json`]: setText,
     [`${ROOT}/corpus/atoms/AGENTS.md`]: mapText('AGENTS.md'),
     [`${ROOT}/corpus/skills/demo/atoms/SKILL.md`]: mapText('skills/demo/SKILL.md'),
-    [`${ROOT}/corpus/skills/demo/atoms/evals-rubric.md`]: mapText('evals/skills/demo/rubric.md'),
+    [`${ROOT}/corpus/skills/demo/atoms/evals-rubric.md`]: mapText('corpus/skills/demo/rubric.md'),
     [`${ROOT}/AGENTS.md`]: source,
     [`${ROOT}/skills/demo/SKILL.md`]: source,
     [`${ROOT}/corpus/skills/demo/rubric.md`]: source,

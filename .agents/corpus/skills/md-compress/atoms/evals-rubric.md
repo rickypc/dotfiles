@@ -143,7 +143,7 @@ atoms:
       - rule_meaning
     textSha256: 8fcd4d936dc1ddd2672d9f48064d2c36e3e40ddc1eaab4bbd8abea4d116cbbb4
 description: >-
-  Rule atoms placed in evals/skills/md-compress/rubric.md; derived from
+  Rule atoms placed in corpus/skills/md-compress/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -171,14 +171,14 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-08
-source: evals/skills/md-compress/rubric.md
+source: corpus/skills/md-compress/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/md-compress/rubric.md
+title: Atom map for corpus/skills/md-compress/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/md-compress/rubric.md`.
+Atoms for `corpus/skills/md-compress/rubric.md`.
 
 | Atom           | Placements                             | Probes |
 | -------------- | -------------------------------------- | ------ |

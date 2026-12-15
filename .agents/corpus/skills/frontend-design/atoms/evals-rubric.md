@@ -200,7 +200,7 @@ atoms:
       - rule_meaning
     textSha256: ef9c34b4b5f386bd2983d871ba875d7c83c4da21e26a8958f0e5639e0170c048
 description: >-
-  Rule atoms placed in evals/skills/frontend-design/rubric.md; derived from
+  Rule atoms placed in corpus/skills/frontend-design/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -225,14 +225,14 @@ sensitivity:
   - mutantsFlipped: 1
     mutantsTried: 1
     probeId: train-10
-source: evals/skills/frontend-design/rubric.md
+source: corpus/skills/frontend-design/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/frontend-design/rubric.md
+title: Atom map for corpus/skills/frontend-design/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/frontend-design/rubric.md`.
+Atoms for `corpus/skills/frontend-design/rubric.md`.
 
 | Atom           | Placements                        | Probes |
 | -------------- | --------------------------------- | ------ |

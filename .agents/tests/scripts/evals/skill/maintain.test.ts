@@ -31,7 +31,7 @@ describe('runBalance', () => {
     const out: string[] = [];
     await runBalance(['balance', '/r'], (text) => out.push(text), asFileSystem(memory), usage);
     expect(JSON.parse(out[0] as string)).toEqual({
-      changed: ['evals/comprehension/AGENTS.json'],
+      changed: ['corpus/comprehension/AGENTS.json'],
       written: false,
     });
     await runBalance(['balance', '/r', '--write'], (t) => out.push(t), asFileSystem(memory), usage);
@@ -104,7 +104,7 @@ describe('runComprehension', () => {
     );
     const draft = JSON.parse(out[0] as string);
     expect(draft.status).toBe('written');
-    expect(draft.setPath).toBe('evals/skills/demo/comprehension/SKILL.json');
+    expect(draft.setPath).toBe('corpus/skills/demo/comprehension/SKILL.json');
     expect(draft.probeCount).toBe(4);
     expect(memory.files.get('/r/corpus/skills/demo/comprehension/SKILL.json')).toContain(
       '"kind": "comprehension"',
@@ -146,7 +146,7 @@ describe('runComprehension', () => {
       usage,
     );
     const draft = JSON.parse(out[0] as string);
-    expect(draft.setPath).toBe('evals/skills/demo/comprehension/references-lessons.json');
+    expect(draft.setPath).toBe('corpus/skills/demo/comprehension/references-lessons.json');
     expect(draft.skillName).toBe('demo--references-lessons');
     expect(
       JSON.parse(memory.files.get('/r/corpus/skills/demo/comprehension/SKILL.json') ?? 'null'),

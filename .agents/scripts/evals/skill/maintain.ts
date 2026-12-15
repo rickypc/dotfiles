@@ -2,7 +2,7 @@ import type { FileSystem } from '../../../utils/filesystem.js';
 import { balanceSets } from '../../../utils/skill-manager/balance.js';
 import { draftComprehensionSet } from '../../../utils/skill-manager/comprehension.js';
 import { registerDocuments } from '../../../utils/skill-manager/register.js';
-import { corpusPathFor, corpusRelativeForRecorded } from '../../evals/corpus.js';
+import { corpusPathFor } from '../../evals/corpus.js';
 
 type Writer = (message: string) => void;
 
@@ -64,7 +64,7 @@ export const runRegister = async (
 const setPathFor = (documentPath: string, central: boolean): string => {
   const skill = DOCUMENT.exec(documentPath)?.[1] ?? '';
   return central
-    ? `evals/skills/${skill}/comprehension/${keyFor(documentPath)}.json`
+    ? `corpus/skills/${skill}/comprehension/${keyFor(documentPath)}.json`
     : `skills/${skill}/evals/comprehension/${keyFor(documentPath)}.json`;
 };
 
@@ -91,18 +91,15 @@ export const runComprehension = async (
     documentText: String(documentText),
     setPath,
   });
-  const exists = await fileSystem.exists(`${root}/${corpusRelativeForRecorded(setPath)}`);
+  const exists = await fileSystem.exists(`${root}/${setPath}`);
   if (exists) {
     throw new Error(`A comprehension set already exists; keeping it: ${setPath}`);
   }
   if (apply) {
-    await fileSystem.mkdir(
-      `${root}/${corpusRelativeForRecorded(setPath).split('/').slice(0, -1).join('/')}`,
-      {
-        recursive: true,
-      },
-    );
-    await fileSystem.writeFile(`${root}/${corpusRelativeForRecorded(setPath)}`, draft.text, 'utf8');
+    await fileSystem.mkdir(`${root}/${setPath.split('/').slice(0, -1).join('/')}`, {
+      recursive: true,
+    });
+    await fileSystem.writeFile(`${root}/${setPath}`, draft.text, 'utf8');
   }
   write(
     JSON.stringify(

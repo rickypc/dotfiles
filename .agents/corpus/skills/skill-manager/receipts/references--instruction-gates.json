@@ -20,11 +20,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-instruction-gates.json",
     "sha256": "2f448fb8ac88dae3c6b8527abccbf87e1098311f43d1738f556dd0da3d6267c2"
   },
   "schema": 2,
-  "selfSha256": "7267be2e5180ac7ce36a277b26ffdc3a1f0091e6a8a9976e6ec7774470f8aaa7",
+  "selfSha256": "da2cf7865046d6d0b8b890eec5dc8585d8ea52cc77e510d8003cd66f34d5ebdc",
   "subject": {
     "path": "skills/skill-manager/references/instruction-gates.md",
     "sha256": "eac64a3d434538ea7d0a09d36c077d0924dde42b85dc71832ba1920649c1fe4c"

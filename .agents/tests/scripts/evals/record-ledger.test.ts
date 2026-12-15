@@ -314,6 +314,23 @@ describe('finalizeCatalogRun', () => {
     expect(files.get('/ledger/receipts/activation.json')).toBe('receipt-b');
   });
 
+  test('the real filesystem lock creates exclusively, so only one writer wins', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'evals-ledger-real-'));
+    const lockPath = join(root, 'activation.lock');
+    const dependencies = defaultRecordLedgerDependencies();
+    try {
+      const first = await dependencies.createLockFile(lockPath);
+      const second = await dependencies.createLockFile(lockPath);
+      expect(first).toBe(true);
+      expect(second).toBe(false);
+      await dependencies.removeFile(lockPath);
+      const third = await dependencies.createLockFile(lockPath);
+      expect(third).toBe(true);
+    } finally {
+      await rm(root, { force: true, recursive: true });
+    }
+  });
+
   test('releases the lock even when the receipt write fails', async () => {
     const { dependencies } = lockedWorld();
     const failing: RecordLedgerDependencies = {

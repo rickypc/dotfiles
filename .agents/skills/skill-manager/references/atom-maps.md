@@ -6,8 +6,8 @@ An atom is one rule sentence of an instruction document. Its id is a hash of its
 not depend on where the sentence sits. `placements` lists every heading path where that text
 appears: a rule written twice is one atom with two placements.
 
-- Each document has one map, `evals/atoms/<key>.md` for the root document and
-  `evals/skills/<skill>/atoms/<key>.md` for a skill document. `<key>` is the file name of the
+- Each document has one map, `corpus/atoms/<key>.md` for the root document and
+  `corpus/skills/<skill>/atoms/<key>.md` for a skill document. `<key>` is the file name of the
   document's comprehension set. Both manifests list every map in `artifacts.atoms`, and the `atoms`
   lane in `requiredLanes` makes that list required. The three frozen skills have no maps.
 - A map is derived from probe evidence. The `evidence` text of every active probe must appear in the

@@ -403,7 +403,7 @@ atoms:
       - rule_meaning
     textSha256: f363a31ad111ff6d74d20ff56c74bdcec49c413c5570a84ca2df169aad7a2cc8
 description: >-
-  Rule atoms placed in evals/skills/skill-manager/rubric.md; derived from
+  Rule atoms placed in corpus/skills/skill-manager/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -425,14 +425,14 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
-source: evals/skills/skill-manager/rubric.md
+source: corpus/skills/skill-manager/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/skill-manager/rubric.md
+title: Atom map for corpus/skills/skill-manager/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/skill-manager/rubric.md`.
+Atoms for `corpus/skills/skill-manager/rubric.md`.
 
 | Atom           | Placements                      | Probes |
 | -------------- | ------------------------------- | ------ |

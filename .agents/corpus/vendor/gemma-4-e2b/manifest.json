@@ -16,10 +16,10 @@
   "requiredLanes": ["reader-baseline", "reader-candidate", "runtime-provenance"],
   "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
   "schemaVersion": 1,
-  "scope": "evals/vendor/gemma-4-e2b/",
+  "scope": "corpus/vendor/gemma-4-e2b/",
   "source": {
-    "path": "scripts/objective-reader.ts",
-    "sha256": "defa11bcad4d55fbaaa07904c4470f53bdb21ffad22153c5f86c41003fc1666c"
+    "path": "scripts/evals/reader/index.ts",
+    "sha256": "acfe3c66af284e9cf1ceac5836461fab3132e847547fbebc88a6535a09c8667a"
   },
   "vendorArchiveSha256": "4c6eba52fd6ad01ed316d267246c80516fa0de82cd0a8ee180354e395c340760"
 }

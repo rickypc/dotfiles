@@ -31,7 +31,7 @@ Only the derived port is bound, so a second listener cannot appear.
 Balancing the letters is required for every split of the set.
 `;
 
-const SET_PATH = 'evals/skills/demo/comprehension/SKILL.json';
+const SET_PATH = 'corpus/skills/demo/comprehension/SKILL.json';
 const DOCUMENT_PATH = 'skills/demo/SKILL.md';
 
 const countsOf = (items: readonly Record<string, string>[]): Record<string, number> =>

@@ -60,11 +60,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/repo-search/comprehension/references-engine.json",
+    "path": "corpus/skills/repo-search/comprehension/references-engine.json",
     "sha256": "6e7faea4c6005d4295d5cd9967cd4836ccdfcb158d99bcc7e06c0bebfb3a5dab"
   },
   "schema": 2,
-  "selfSha256": "8aee272fb7216b5398fdb533b33d0b9daca757404c6b9cd430c11c123cf4d943",
+  "selfSha256": "9406c6469a9d43547e1c01ff9f6dbb0cc35c7687eb2a747c2f399fde85e139d7",
   "subject": {
     "path": "skills/repo-search/references/engine.md",
     "sha256": "c229833cc5318f8d95e07494782ef2c38f8353869f920c943d696b635376c3ab"

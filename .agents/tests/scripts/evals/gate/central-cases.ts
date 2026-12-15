@@ -60,18 +60,18 @@ export interface CentralTestHarness {
   readonly readPaths: string[];
 }
 
-export const CATALOG_MANIFEST_PATH = 'evals/skills/_catalog/manifest.json';
+export const CATALOG_MANIFEST_PATH = 'corpus/skills/_catalog/manifest.json';
 
 /** The corpus room each recorded catalog path resolves against. */
 export const CATALOG_MANIFEST_FILE = 'corpus/skills/_catalog/manifest.json';
 export const CATALOG_LEDGER_FILE = 'corpus/skills/_catalog/ledger.jsonl';
 export const CATALOG_RECEIPT_FILE = 'corpus/skills/_catalog/receipts/activation.json';
 export const CATALOG_TRIGGER_FILE = 'corpus/skills/aidp/trigger-queries.json';
-export const CATALOG_LEDGER_PATH = 'evals/skills/_catalog/ledger.jsonl';
+export const CATALOG_LEDGER_PATH = 'corpus/skills/_catalog/ledger.jsonl';
 const CATALOG_RUN_DIRECTORY =
   'os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/';
-export const CATALOG_RECEIPT_PATH = 'evals/skills/_catalog/receipts/activation.json';
-export const CATALOG_TRIGGER_PATH = 'evals/skills/aidp/trigger-queries.json';
+export const CATALOG_RECEIPT_PATH = 'corpus/skills/_catalog/receipts/activation.json';
+export const CATALOG_TRIGGER_PATH = 'corpus/skills/aidp/trigger-queries.json';
 export const CATALOG_RUN_ROOT = '/os-temp/agents-evaluation-runs/test-home-.agents/skill-catalog';
 export const catalogRunPathFor = (join: CentralTestContext['join'], runId: string): string =>
   join(CATALOG_RUN_ROOT, runId, 'run.json');
@@ -246,7 +246,7 @@ export const catalogManifestJson = (
     ownerId: 'skill-catalog',
     requiredLanes: ['activation'],
     schemaVersion: 2,
-    scope: 'evals/skills/_catalog/',
+    scope: 'corpus/skills/_catalog/',
     sources: [{ skill: 'aidp', sourcePath: 'skills/aidp/SKILL.md' }],
     ...overrides,
   });
@@ -511,7 +511,7 @@ const registerRoutingInputAndRecordPreflightTests = (context: CentralTestContext
     harness.files.delete(join(globalRoot, CATALOG_TRIGGER_FILE));
 
     expect((await verifyRouting(harness.deps)).join('\n')).toContain(
-      'No trigger query set at evals/skills/aidp/trigger-queries.json',
+      'No trigger query set at corpus/skills/aidp/trigger-queries.json',
     );
     expect(harness.executorCalls()).toBe(0);
   });

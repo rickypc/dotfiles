@@ -37,6 +37,10 @@ for focused checks and declaration-order actions.
 - Resolve every selected path to its nearest `package.json` and use the shared
   `<agents-root>/biome.jsonc`; do not change target configuration or dependencies to obtain a green
   result.
+- `// biome-ignore lint/security/noSecrets -` is the only suppression permitted in the tree; a
+  suppression of any other rule is itself a finding. Report it, remove the line, and repair the
+  finding it hid by restructuring the code - split the function or the file, extract a helper,
+  rename the symbol - never by re-suppressing it or by editing the shared config.
 - Inspect only direct program children with Tree-sitter's concrete syntax tree. Grammar by
   extension: `.jsx` and `.tsx` use TSX grammar; `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` use
   TypeScript grammar. The type check follows the language, not the grammar: `.ts`, `.tsx`, `.mts`,

@@ -122,7 +122,7 @@ test('declares the case schema version in the canonical schema document', async 
   ])) as [Record<string, unknown>, Record<string, unknown>];
 
   expect(schema).toMatchObject({ schemaVersion: 2 });
-  expect(manifest.caseSchema).toBe('evals/schema.json');
+  expect(manifest.caseSchema).toBe('corpus/schema.json');
   expect(manifest.schemaVersion).toBe(schema.schemaVersion);
 });
 

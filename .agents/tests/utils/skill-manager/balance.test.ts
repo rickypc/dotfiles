@@ -63,7 +63,7 @@ describe('balanceSets', () => {
   test('previews the sets that need balancing without writing', async () => {
     const memory = memoryFileSystem(files);
     const report = await balanceSets(memory.fileSystem, '/r', { write: false });
-    expect(report).toEqual({ changed: ['evals/comprehension/AGENTS.json'], written: false });
+    expect(report).toEqual({ changed: ['corpus/comprehension/AGENTS.json'], written: false });
     expect(memory.files.get('/r/corpus/comprehension/AGENTS.json')).toBe(skewed);
   });
 

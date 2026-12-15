@@ -87,7 +87,7 @@ test('fails the gate when the channel template manifest drifts from its template
     ),
   ).toBe(1);
   const envelope = JSON.parse(json.out[0] ?? '');
-  expect(envelope.diagnostics).toEqual(['Lint failed: loom-templates.']);
+  expect(envelope.diagnostics).toEqual(['Lint failed: pin-templates.']);
   expect(envelope.data).toHaveLength(6);
 });
 
@@ -135,8 +135,8 @@ test('defines the distinct lint commands under one agents root', () => {
     'atom-maps',
     'biome',
     'declaration-order',
-    'loom',
-    'loom-templates',
+    'instruction-gate',
+    'pin-templates',
     'skills',
   ]);
   expect(commands.every(({ spec }) => spec.cwd === '/agents')).toBe(true);

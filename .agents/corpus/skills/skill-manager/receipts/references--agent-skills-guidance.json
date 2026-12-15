@@ -40,13 +40,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
     "sha256": "dcb716adbe3618931fa3cc8d9767adadce92aa9147b4db14c860a011c7a6d25f"
   },
   "schema": 2,
-  "selfSha256": "120b74806ddca56f077dfe65d6a23082057969a60075818280385bcd3ff142f2",
+  "selfSha256": "804d892c3aa256de9f8b00b47a0004aa5b2bd23a7cc1132cca953969fb5d516f",
   "subject": {
     "path": "skills/skill-manager/references/agent-skills-guidance.md",
-    "sha256": "56415853c09fc7a29cc51240e9102e3054ca4ba2f1e227a1bcfe46a0484a8fd0"
+    "sha256": "e493109c225a717693e5a40cd54d741c16bf533b2583bae48d7b8b1775a7b0f4"
   }
 }

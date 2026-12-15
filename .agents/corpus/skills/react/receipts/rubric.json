@@ -38,13 +38,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/react/comprehension/evals-rubric.json",
+    "path": "corpus/skills/react/comprehension/evals-rubric.json",
     "sha256": "0fef482e7aa48d96b6889bb61e1f474e0345e67552b7ffe561aa69ceb4795797"
   },
   "schema": 2,
-  "selfSha256": "6f5024f79c3ecfb1d98e665831d67c40551e3dcae48641246eab1dc446ae87f5",
+  "selfSha256": "66e494f98ccf2f77cac7f4617116bf55bf5372e7c7cedeb8d9f10f930e36d9ab",
   "subject": {
-    "path": "evals/skills/react/rubric.md",
+    "path": "corpus/skills/react/rubric.md",
     "sha256": "9f67f42d364736e859d3b06fd018e31748490db43b6de26b56ac5f96d6949860"
   }
 }

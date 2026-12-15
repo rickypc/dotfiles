@@ -1,30 +1,11 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
-      "canonicalPath": "evals/skills/md-compress/cases.jsonl",
-      "caseIds": [
-        "compress-protection",
-        "compress-private",
-        "md-compress-skill-contract-template",
-        "md-compress-skill-contract-no-robotic-persona"
-      ],
-      "sha256": "5c2c48064d1df38326e79960e3da5ef6d167cae771731374e609acaff0c4b7e3"
-    },
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
-      "canonicalPath": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl",
-      "caseIds": ["typed-transaction", "temporary-backup", "token-validation"],
-      "sha256": "28a8a62f4d282751b4bf3c78bf30c2a6c50b16075479c1b0eca08bb4edf7d570"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/md-compress/trigger-queries.json",
+    "activationQueries": "corpus/skills/md-compress/trigger-queries.json",
     "atoms": [
-      "evals/skills/md-compress/atoms/SKILL.md",
-      "evals/skills/md-compress/atoms/evals-rubric.md"
+      "corpus/skills/md-compress/atoms/SKILL.md",
+      "corpus/skills/md-compress/atoms/evals-rubric.md"
     ],
-    "cases": "evals/skills/md-compress/cases.jsonl",
+    "cases": "corpus/skills/md-compress/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 40,
@@ -70,7 +51,7 @@
           "train-27",
           "train-28"
         ],
-        "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
+        "setPath": "corpus/skills/md-compress/comprehension/SKILL.json",
         "sourcePath": "skills/md-compress/SKILL.md"
       },
       {
@@ -90,21 +71,21 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/md-compress/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/md-compress/rubric.md"
+        "setPath": "corpus/skills/md-compress/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/md-compress/rubric.md"
       }
     ],
-    "ledger": "evals/skills/md-compress/ledger.jsonl",
+    "ledger": "corpus/skills/md-compress/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/md-compress/receipts/SKILL.json",
-        "setPath": "evals/skills/md-compress/comprehension/SKILL.json",
+        "path": "corpus/skills/md-compress/receipts/SKILL.json",
+        "setPath": "corpus/skills/md-compress/comprehension/SKILL.json",
         "sourcePath": "skills/md-compress/SKILL.md"
       },
       {
-        "path": "evals/skills/md-compress/receipts/rubric.json",
-        "setPath": "evals/skills/md-compress/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/md-compress/rubric.md"
+        "path": "corpus/skills/md-compress/receipts/rubric.json",
+        "setPath": "corpus/skills/md-compress/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/md-compress/rubric.md"
       }
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
@@ -126,10 +107,24 @@
   "manifestVersion": 1,
   "ownerId": "skill:md-compress",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
+      "canonicalPath": "corpus/skills/md-compress/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "5c2c48064d1df38326e79960e3da5ef6d167cae771731374e609acaff0c4b7e3"
+    },
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
+      "canonicalPath": "corpus/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "28a8a62f4d282751b4bf3c78bf30c2a6c50b16075479c1b0eca08bb4edf7d570"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/md-compress/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/md-compress/rubric.md",
+  "scope": "corpus/skills/md-compress/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/md-compress/rubric.md",
   "sources": [
     {
       "sha256": "d414981e82fed41a9c3b7e597dd7ab5723753eb1b03c355bb2566f2f6140582b",
@@ -137,7 +132,7 @@
     },
     {
       "sha256": "1787410479065cefee80e1718ccff6e2bbee85b9a4e328d9a86e91b9ef20298b",
-      "sourcePath": "evals/skills/md-compress/rubric.md"
+      "sourcePath": "corpus/skills/md-compress/rubric.md"
     }
   ]
 }

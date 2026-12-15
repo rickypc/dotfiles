@@ -1,28 +1,11 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
-      "canonicalPath": "evals/skills/frontend-design/cases.jsonl",
-      "caseIds": [
-        "frontend-design-contract",
-        "frontend-design-discovery",
-        "frontend-design-review-gate",
-        "frontend-design-boundary",
-        "frontend-design-skill-contract-template",
-        "frontend-design-skill-contract-no-robotic-persona",
-        "frontend-design-baseline-context",
-        "frontend-design-iteration-routing"
-      ],
-      "sha256": "63471cbdcff3ca1f492ae402ac028d899a9d1a723c20992e30f8d6e7f1fabe25"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/frontend-design/trigger-queries.json",
+    "activationQueries": "corpus/skills/frontend-design/trigger-queries.json",
     "atoms": [
-      "evals/skills/frontend-design/atoms/SKILL.md",
-      "evals/skills/frontend-design/atoms/evals-rubric.md"
+      "corpus/skills/frontend-design/atoms/SKILL.md",
+      "corpus/skills/frontend-design/atoms/evals-rubric.md"
     ],
-    "cases": "evals/skills/frontend-design/cases.jsonl",
+    "cases": "corpus/skills/frontend-design/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 40,
@@ -68,7 +51,7 @@
           "validation-12",
           "validation-13"
         ],
-        "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
+        "setPath": "corpus/skills/frontend-design/comprehension/SKILL.json",
         "sourcePath": "skills/frontend-design/SKILL.md"
       },
       {
@@ -90,21 +73,21 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/frontend-design/rubric.md"
+        "setPath": "corpus/skills/frontend-design/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/frontend-design/rubric.md"
       }
     ],
-    "ledger": "evals/skills/frontend-design/ledger.jsonl",
+    "ledger": "corpus/skills/frontend-design/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/frontend-design/receipts/SKILL.json",
-        "setPath": "evals/skills/frontend-design/comprehension/SKILL.json",
+        "path": "corpus/skills/frontend-design/receipts/SKILL.json",
+        "setPath": "corpus/skills/frontend-design/comprehension/SKILL.json",
         "sourcePath": "skills/frontend-design/SKILL.md"
       },
       {
-        "path": "evals/skills/frontend-design/receipts/rubric.json",
-        "setPath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/frontend-design/rubric.md"
+        "path": "corpus/skills/frontend-design/receipts/rubric.json",
+        "setPath": "corpus/skills/frontend-design/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/frontend-design/rubric.md"
       }
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
@@ -126,10 +109,18 @@
   "manifestVersion": 1,
   "ownerId": "skill:frontend-design",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
+      "canonicalPath": "corpus/skills/frontend-design/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "63471cbdcff3ca1f492ae402ac028d899a9d1a723c20992e30f8d6e7f1fabe25"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/frontend-design/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/frontend-design/rubric.md",
+  "scope": "corpus/skills/frontend-design/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/frontend-design/rubric.md",
   "sources": [
     {
       "sha256": "fe0959aa775490696dc7b3a99690cfc05527cf48573c894be552e549bb94bb6d",
@@ -137,7 +128,7 @@
     },
     {
       "sha256": "112c8b352889c0adee43390019a323ad3c93a504b022445bc15271d4f75ee7f9",
-      "sourcePath": "evals/skills/frontend-design/rubric.md"
+      "sourcePath": "corpus/skills/frontend-design/rubric.md"
     }
   ]
 }

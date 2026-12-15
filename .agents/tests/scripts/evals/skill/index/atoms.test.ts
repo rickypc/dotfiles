@@ -14,9 +14,9 @@ const world = () => {
           {
             artifacts: {
               atoms: [],
-              comprehension: ['evals/skills/demo/comprehension/SKILL.json'],
+              comprehension: ['corpus/skills/demo/comprehension/SKILL.json'],
             },
-            directory: 'evals/skills/demo/',
+            directory: 'corpus/skills/demo/',
             id: 'skill:demo',
             requiredLanes: ['atoms'],
           },

@@ -1,51 +1,12 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
-      "canonicalPath": "evals/skills/review-changes/cases.jsonl",
-      "caseIds": [
-        "review-read-only",
-        "review-isolated-session",
-        "review-requirements-source",
-        "review-git-read-only",
-        "review-language-agnostic",
-        "review-reuse-minimality",
-        "review-naming-order",
-        "review-two-lenses",
-        "review-static-only",
-        "review-actionable-findings",
-        "review-empty-diff",
-        "review-unavailable-source",
-        "review-no-source-bypass",
-        "review-hostile-input",
-        "review-default-project-scope",
-        "review-default-root-ambiguous",
-        "review-home-workspace-root",
-        "review-specific-requirements-question",
-        "review-changes-name",
-        "review-untracked-inventory-fallback",
-        "review-code-quality-dimensions",
-        "review-comprehensive-coverage",
-        "review-single-consolidated-report",
-        "review-no-index-diff-status",
-        "review-auditable-coverage-ledger",
-        "review-no-cap-no-early-stop",
-        "review-child-parent-handoff",
-        "review-cross-file-effects",
-        "review-global-neutrality",
-        "review-retain-user-corrections"
-      ],
-      "sha256": "affd4668a4d31a375358a7bd0fb3dc9f0ef535fd3caf18863e438562d1ea33ea"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/review-changes/trigger-queries.json",
+    "activationQueries": "corpus/skills/review-changes/trigger-queries.json",
     "atoms": [
-      "evals/skills/review-changes/atoms/SKILL.md",
-      "evals/skills/review-changes/atoms/evals-rubric.md"
+      "corpus/skills/review-changes/atoms/SKILL.md",
+      "corpus/skills/review-changes/atoms/evals-rubric.md"
     ],
-    "caseRetirements": "evals/skills/review-changes/retirements.json",
-    "cases": "evals/skills/review-changes/cases.jsonl",
+    "caseRetirements": "corpus/skills/review-changes/retirements.json",
+    "cases": "corpus/skills/review-changes/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 51,
@@ -102,7 +63,7 @@
           "pool-review-changes-08",
           "pool-review-changes-09"
         ],
-        "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
+        "setPath": "corpus/skills/review-changes/comprehension/SKILL.json",
         "sourcePath": "skills/review-changes/SKILL.md"
       },
       {
@@ -123,21 +84,21 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/review-changes/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/review-changes/rubric.md"
+        "setPath": "corpus/skills/review-changes/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/review-changes/rubric.md"
       }
     ],
-    "ledger": "evals/skills/review-changes/ledger.jsonl",
+    "ledger": "corpus/skills/review-changes/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/review-changes/receipts/SKILL.json",
-        "setPath": "evals/skills/review-changes/comprehension/SKILL.json",
+        "path": "corpus/skills/review-changes/receipts/SKILL.json",
+        "setPath": "corpus/skills/review-changes/comprehension/SKILL.json",
         "sourcePath": "skills/review-changes/SKILL.md"
       },
       {
-        "path": "evals/skills/review-changes/receipts/rubric.json",
-        "setPath": "evals/skills/review-changes/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/review-changes/rubric.md"
+        "path": "corpus/skills/review-changes/receipts/rubric.json",
+        "setPath": "corpus/skills/review-changes/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/review-changes/rubric.md"
       }
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
@@ -148,7 +109,7 @@
   "fingerprints": {
     "activationQueriesSha256": "7ac45c6f64ff70ae3e28ab03ae8aead1a27265f1f9e53cf819684a503c0bcd98",
     "caseRetirementsSha256": "d65d1d39031da1106c479947442a4d1cc90f52caad722ca6c2217e1231e4d46c",
-    "casesSha256": "a4264256746921a9902d380a1993a279001995a5d6d56436ff06e5f2fe08f78c",
+    "casesSha256": "2749bc60c460d81dfe447b3d07b565b5fab1d7768d3dd0545bec9f63d948f0d2",
     "sourceRubricSha256": "f2587ee1175c3c7f80c8c2a7846ffafbaeac4f6d5a2bc52b6476338b03499e68"
   },
   "inventory": {
@@ -160,18 +121,26 @@
   "manifestVersion": 1,
   "ownerId": "skill:review-changes",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
+      "canonicalPath": "corpus/skills/review-changes/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "affd4668a4d31a375358a7bd0fb3dc9f0ef535fd3caf18863e438562d1ea33ea"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/review-changes/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/review-changes/rubric.md",
+  "scope": "corpus/skills/review-changes/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/review-changes/rubric.md",
   "sources": [
     {
-      "sha256": "b1090feba5181ae56715504d7328878efb68543baa6001bf5432afa680c1db4b",
+      "sha256": "b22d18a8d6ab376a7e70a131543d0601be90515a7c3911f75e8c4114c3e20373",
       "sourcePath": "skills/review-changes/SKILL.md"
     },
     {
       "sha256": "f2587ee1175c3c7f80c8c2a7846ffafbaeac4f6d5a2bc52b6476338b03499e68",
-      "sourcePath": "evals/skills/review-changes/rubric.md"
+      "sourcePath": "corpus/skills/review-changes/rubric.md"
     }
   ]
 }

@@ -115,14 +115,14 @@ need research, citations, quotation preservation, or refresh verification.
   satisfy a format, SEO, or deadline request.
 - **Cut AI-writing filler through the engine's deslop channel.** When a draft carries stock filler
   rather than author voice, run
-  `bun <agents-root>/scripts/loom/index.ts edit <draft-path> --channel deslop`, spawn the child it
-  prints, then rerun with `--candidates <answer-path>`.
-  The child generates three labeled candidates; the guards filter them through the deslop guards
-  (banned-filler list, number preservation, word bound, protected spans), and returns the surviving
-  set with every guard verdict attached; the caller picks one. The banned-filler list and the
-  number-preservation rule are template content, editable only through the template flow under
-  `templates/loom/`. Never hand-edit a candidate past a guard verdict, and never treat the channel
-  as a substitute for the editorial pass above.
+  `bun <agents-root>/scripts/evals/index.ts edit <draft-path> --channel deslop`, spawn the child it
+  prints, then rerun with `--candidates <answer-path>`. The child generates three labeled
+  candidates; the guards filter them through the deslop guards (banned-filler list, number
+  preservation, word bound, protected spans), and returns the surviving set with every guard verdict
+  attached; the caller picks one. The banned-filler list and the number-preservation rule are
+  template content, editable only through the template flow under `templates/loom/`. Never hand-edit
+  a candidate past a guard verdict, and never treat the channel as a substitute for the editorial
+  pass above.
 
 ## 4. Input & Context Schema
 

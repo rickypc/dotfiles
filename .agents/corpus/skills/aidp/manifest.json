@@ -1,21 +1,13 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/cases.jsonl",
-      "canonicalPath": "evals/skills/aidp/cases.jsonl",
-      "caseIds": ["aidp-private-kb-search-contract", "aidp-repo-search-mode-boundary"],
-      "sha256": "1b6f67a34ab39019874430120e5c4a674f46a8caa61c26b3038d6c68495a74e0"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/aidp/trigger-queries.json",
+    "activationQueries": "corpus/skills/aidp/trigger-queries.json",
     "atoms": [
-      "evals/skills/aidp/atoms/SKILL.md",
-      "evals/skills/aidp/atoms/evals-rubric.md",
-      "evals/skills/aidp/atoms/references-aidx-boundary.md",
-      "evals/skills/aidp/atoms/references-engineering-planning-contract.md"
+      "corpus/skills/aidp/atoms/SKILL.md",
+      "corpus/skills/aidp/atoms/evals-rubric.md",
+      "corpus/skills/aidp/atoms/references-aidx-boundary.md",
+      "corpus/skills/aidp/atoms/references-engineering-planning-contract.md"
     ],
-    "cases": "evals/skills/aidp/cases.jsonl",
+    "cases": "corpus/skills/aidp/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 41,
@@ -62,13 +54,13 @@
           "validation-12",
           "validation-13"
         ],
-        "setPath": "evals/skills/aidp/comprehension/SKILL.json",
+        "setPath": "corpus/skills/aidp/comprehension/SKILL.json",
         "sourcePath": "skills/aidp/SKILL.md"
       },
       {
         "queryCount": 2,
         "queryIds": ["train-01", "train-02"],
-        "setPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json",
+        "setPath": "corpus/skills/aidp/comprehension/references-aidx-boundary.json",
         "sourcePath": "skills/aidp/references/aidx-boundary.md"
       },
       {
@@ -86,8 +78,8 @@
           "validation-03",
           "validation-04"
         ],
-        "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/aidp/rubric.md"
+        "setPath": "corpus/skills/aidp/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/aidp/rubric.md"
       },
       {
         "queryCount": 18,
@@ -111,30 +103,30 @@
           "validation-06",
           "train-12"
         ],
-        "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
+        "setPath": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json",
         "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
       }
     ],
-    "ledger": "evals/skills/aidp/ledger.jsonl",
+    "ledger": "corpus/skills/aidp/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/aidp/receipts/SKILL.json",
-        "setPath": "evals/skills/aidp/comprehension/SKILL.json",
+        "path": "corpus/skills/aidp/receipts/SKILL.json",
+        "setPath": "corpus/skills/aidp/comprehension/SKILL.json",
         "sourcePath": "skills/aidp/SKILL.md"
       },
       {
-        "path": "evals/skills/aidp/receipts/references--aidx-boundary.json",
-        "setPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json",
+        "path": "corpus/skills/aidp/receipts/references--aidx-boundary.json",
+        "setPath": "corpus/skills/aidp/comprehension/references-aidx-boundary.json",
         "sourcePath": "skills/aidp/references/aidx-boundary.md"
       },
       {
-        "path": "evals/skills/aidp/receipts/rubric.json",
-        "setPath": "evals/skills/aidp/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/aidp/rubric.md"
+        "path": "corpus/skills/aidp/receipts/rubric.json",
+        "setPath": "corpus/skills/aidp/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/aidp/rubric.md"
       },
       {
-        "path": "evals/skills/aidp/receipts/references--engineering-planning-contract.json",
-        "setPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
+        "path": "corpus/skills/aidp/receipts/references--engineering-planning-contract.json",
+        "setPath": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json",
         "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
       }
     ],
@@ -157,10 +149,18 @@
   "manifestVersion": 1,
   "ownerId": "skill:aidp",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/cases.jsonl",
+      "canonicalPath": "corpus/skills/aidp/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "1b6f67a34ab39019874430120e5c4a674f46a8caa61c26b3038d6c68495a74e0"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/aidp/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/aidp/rubric.md",
+  "scope": "corpus/skills/aidp/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/aidp/rubric.md",
   "sources": [
     {
       "sha256": "5d3739a08b5cba8ce25c6153ab84dea9aac8ee155194bee3f2a822d15ac4dd40",
@@ -172,7 +172,7 @@
     },
     {
       "sha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c",
-      "sourcePath": "evals/skills/aidp/rubric.md"
+      "sourcePath": "corpus/skills/aidp/rubric.md"
     },
     {
       "sha256": "8becd36e79d739b5918bd7488bc195cd8f2cbee88d141b5eb239b951c2253c80",

@@ -20,11 +20,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
+    "path": "corpus/skills/knowledge-base/comprehension/references-injected-memory.json",
     "sha256": "ac1389b68d16e6e6cd764e47ef627932c69a1c0e5490877264f3a222c4f6b862"
   },
   "schema": 2,
-  "selfSha256": "21741d84a579237c64b34ae02cefe544a70988794dec9040dd229ad814cbc314",
+  "selfSha256": "3de90080466d45c91f46bfaaf395425ba262005c3c6dee9949e9904055ff73d4",
   "subject": {
     "path": "skills/knowledge-base/references/injected-memory.md",
     "sha256": "dc713c4b883aa25e7addd3e64a12444d91cabfa66ac00e47fffcdb1080935611"

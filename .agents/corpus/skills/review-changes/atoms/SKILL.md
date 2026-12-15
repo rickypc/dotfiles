@@ -762,7 +762,7 @@ atoms:
       - precedence_order
       - rule_meaning
     textSha256: cf78b43ff84c57fa2355449343d86679f3c1402bb54b3c68935746ee6d153dd3
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-a15ac2f9de
@@ -777,7 +777,7 @@ atoms:
       - combined_pressure
       - rule_meaning
     textSha256: a15ac2f9de82825c3366552e5d0cc6c9dc8acdd27ce15db2ec15bb3c9de4e22d
-  - behavioral: true
+  - behavioral: false
     harmful: 0
     helpful: 0
     id: r-9216f15fa2

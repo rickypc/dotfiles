@@ -41,13 +41,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/repo-search/comprehension/evals-rubric.json",
+    "path": "corpus/skills/repo-search/comprehension/evals-rubric.json",
     "sha256": "73fcf640d6dcea05830ef610b045804db74a3105b0dd4cd7f83074085e36db43"
   },
   "schema": 2,
-  "selfSha256": "38435330bc51a0423bc2b4f551926b148e5ca2b000b74c300b7d1035286b1ce3",
+  "selfSha256": "d3492a19fecabaa660a9afbd3ac4881bae25b6baa41d91b7a3fe0a49fb0450ea",
   "subject": {
-    "path": "evals/skills/repo-search/rubric.md",
+    "path": "corpus/skills/repo-search/rubric.md",
     "sha256": "5c5723053e8a596561db987e3f7e4d75503e11a26204f951b1ac43c192e62047"
   }
 }

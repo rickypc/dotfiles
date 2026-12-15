@@ -50,11 +50,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
+    "path": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json",
     "sha256": "76f17831d01355711eed0b1f593408d7681ba717b4a2f5e49e666d7bfd7862b3"
   },
   "schema": 2,
-  "selfSha256": "d60c3a703024f1580a8d8821c3aa01cb6f89ad60d427ebf73199a393d93fabf5",
+  "selfSha256": "18f46088cc8b841390d5ba3f1eb0ec26b2561eb7b3c8efd96a9c95d02c7bd87d",
   "subject": {
     "path": "skills/aidp/references/engineering-planning-contract.md",
     "sha256": "8becd36e79d739b5918bd7488bc195cd8f2cbee88d141b5eb239b951c2253c80"

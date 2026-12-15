@@ -39,7 +39,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 3,
-      "seed": 1897698760
+      "seed": 1975211785
     }
   },
   "measurement": {
@@ -80,13 +80,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/comprehension/AGENTS.json",
+    "path": "corpus/comprehension/AGENTS.json",
     "sha256": "758a6a9708762d861373074d7c6f5cafff2180ad67a0d9826dfaa825e7ba65d0"
   },
   "schema": 2,
-  "selfSha256": "7e74d7328417e6c5bc7dacfc2fbfbc81b6fb12f96e0249e609f238fd96ec7fb1",
+  "selfSha256": "e95fe234e96c1db592b2370251498ed83141a87dceba1f08de925a2a04d2a24d",
   "subject": {
     "path": "AGENTS.md",
-    "sha256": "c7ef9f7ab2882861c257ce116a3f1b5a09349a73de091f08700ce281b27743d1"
+    "sha256": "781e6a7bba80ff516f3cced9282c695933e68ae5fb5e36677268d26549f0ab9d"
   }
 }

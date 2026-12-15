@@ -8,8 +8,8 @@ import type { CommandResult, CommandSpec } from '../../../../utils/contracts.js'
 
 // Real implementations are registered so no divergent double leaks into other same-process files.
 mock.module('node:path', () => ({ ...realPath, default: realPath }));
-mock.module('../../../../../scripts/loom/gate/paths.js', () => realPaths);
-mock.module('../../../../../scripts/evals/gate/policy.js', () => realPolicy);
+mock.module('../../../../scripts/evals/gate/paths.js', () => realPaths);
+mock.module('../../../../scripts/evals/gate/policy.js', () => realPolicy);
 mock.module('../../../utils/quality-engine/atom/index.js', () => realAtoms);
 
 const {

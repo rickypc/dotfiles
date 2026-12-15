@@ -78,11 +78,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/md-compress/comprehension/SKILL.json",
+    "path": "corpus/skills/md-compress/comprehension/SKILL.json",
     "sha256": "0dad76724946e072dbcf80e400e978e163c4159d0db59c762475e59b57bce172"
   },
   "schema": 2,
-  "selfSha256": "2a6150697f458e9007dbe64e93a9816a07ace9f361914bf10b1c73e8f5124077",
+  "selfSha256": "bd19d6071035635147a4d721db43433e309bb6ef987fa9cdda376c4015534620",
   "subject": {
     "path": "skills/md-compress/SKILL.md",
     "sha256": "d414981e82fed41a9c3b7e597dd7ab5723753eb1b03c355bb2566f2f6140582b"

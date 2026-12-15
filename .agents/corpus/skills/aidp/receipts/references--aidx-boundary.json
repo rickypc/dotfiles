@@ -20,11 +20,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidp/comprehension/references-aidx-boundary.json",
+    "path": "corpus/skills/aidp/comprehension/references-aidx-boundary.json",
     "sha256": "b3c2e694680bd3e1fc77f1f242348d150c9bdb67062d0b194846d5394ae88d7b"
   },
   "schema": 2,
-  "selfSha256": "dc4751aa84d68b569f51fc631abfd184be91783f13b620dbd43e8862dd0b92ae",
+  "selfSha256": "c76fcec8ce50f00a01ecbedd79ee1c524171ba8181d92a0204337c08a7710e08",
   "subject": {
     "path": "skills/aidp/references/aidx-boundary.md",
     "sha256": "9317d179264e6af9dd658bf922d480bd52bea03d2e2ace4065a50f2192188326"

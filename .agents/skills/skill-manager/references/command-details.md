@@ -28,12 +28,12 @@ The loom engine is the single measurement surface over every instruction documen
 `measure <document-path>`, `edit <document-path> --channel <compress|matrix|deslop> [--candidates <answer-path>] [--pick <label>]`,
 `record [--guard-only] <document-path>`, `verify`, and `pin templates [--write]`; `measure` takes
 `--check` and `edit` takes `--evidence <path>`. Every verb takes `--agents-root <absolute-path>`
-before its arguments. The engine writes one ledger under `evals/instruction-engine/` with before and
-after snapshots, and each row carries `readerVersion`, `modelRevision`, and `runtimeBundleSha256` so
-two measurements are compared under one instrument. The channel prompt assets live at
-`templates/loom/` with a sha256-per-file manifest written only by `pin templates --write`; every
-deterministic scan skips that namespace, and `loom pin templates` runs in `bun run test` as the
-drift gate.
+before its arguments. The engine writes one ledger under `corpus/instruction-engine/` with before
+and after snapshots, and each row carries `readerVersion`, `modelRevision`, and
+`runtimeBundleSha256` so two measurements are compared under one instrument. The channel prompt
+assets live at `templates/loom/` with a sha256-per-file manifest written only by
+`pin templates --write`; every deterministic scan skips that namespace, and `loom pin templates`
+runs in `bun run test` as the drift gate.
 
 For training, in-session child agents may answer blind bundles.
 

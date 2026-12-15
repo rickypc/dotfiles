@@ -1,6 +1,6 @@
 import { homedir } from 'node:os';
 import { basename, extname, join, relative, resolve, sep } from 'node:path';
-import { corpusPathFor, corpusRelativeForRecorded } from '../../scripts/evals/corpus.js';
+import { corpusPathFor } from '../../scripts/evals/corpus.js';
 import { sha256Hex } from '../../scripts/evals/engine/seal.js';
 import { isRecord, readOptional } from '../../scripts/evals/engine/shared.js';
 import type { FileSystem } from '../filesystem.js';
@@ -67,8 +67,8 @@ const artifactsFor = (
     throw new Error(`Skill central evaluation manifest has invalid artifacts: ${manifestPath}`);
   }
   const artifacts = data.artifacts;
-  const casesRelative = `evals/skills/${name}/cases.jsonl`;
-  const triggerRelative = `evals/skills/${name}/trigger-queries.json`;
+  const casesRelative = `corpus/skills/${name}/cases.jsonl`;
+  const triggerRelative = `corpus/skills/${name}/trigger-queries.json`;
   if (artifacts.cases !== casesRelative) {
     throw new Error(`Skill cases path must stay inside the central skill scope: ${manifestPath}`);
   }
@@ -101,7 +101,7 @@ const assertAtomLane = (
   if (maps === undefined) {
     return;
   }
-  const prefix = `evals/skills/${name}/atoms/`;
+  const prefix = `corpus/skills/${name}/atoms/`;
   const valid =
     Array.isArray(maps)
     && maps.every(
@@ -156,14 +156,14 @@ const comprehensionSetFor = (
     || !sourceByPath.has(sourcePath)
     || seenSources.has(sourcePath)
     || seenSets.has(setPath)
-    || !setPath.startsWith(`evals/skills/${name}/comprehension/`)
+    || !setPath.startsWith(`corpus/skills/${name}/comprehension/`)
     || !setPath.endsWith('.json')
   ) {
     throw new Error(
       `Skill comprehension path is missing, duplicate, or outside its owner scope: ${manifestPath}`,
     );
   }
-  const setFile = join(root, corpusRelativeForRecorded(setPath));
+  const setFile = join(root, setPath);
   if (!isWithin(setFile, scopeRoot)) {
     throw new Error(`Skill comprehension set escapes its owner scope: ${setPath}`);
   }
@@ -173,7 +173,7 @@ const comprehensionSetFor = (
     queryCount,
     queryIds,
     setPath: setFile,
-    sourcePath: resolve(root, corpusRelativeForRecorded(sourcePath)),
+    sourcePath: resolve(root, sourcePath),
     subject: `${name}--${basename(setPath, '.json')}`,
   };
 };
@@ -317,13 +317,9 @@ const sourceMapFor = async (
   const sourceByPath = new Map<string, string>();
   for (const item of sources) {
     const { sourcePath, sha256 } = sourceEntryFor(item, sourceByPath, manifestPath);
-    // A manifest records its sources room-relative under the recorded namespace, so a
-    // recorded `evals/...` source resolves inside the corpus room.
-    const recordedRelative = corpusRelativeForRecorded(sourcePath);
-    const absolute =
-      recordedRelative === sourcePath
-        ? resolve(agentsRoot, sourcePath)
-        : join(agentsRoot, recordedRelative);
+    // A manifest records its sources in the corpus namespace the room uses, so the recorded
+    // source path resolves directly inside the corpus room.
+    const absolute = resolve(agentsRoot, sourcePath);
     if (!isWithin(absolute, scopeRoot) && !isWithin(absolute, resolve(skillPath))) {
       throw new Error(`Skill source path escapes its owner scope: ${sourcePath}`);
     }
@@ -356,9 +352,9 @@ const sourceRubricFor = (
     data.manifestVersion !== 1
     || data.schemaVersion !== 2
     || data.ownerId !== `skill:${name}`
-    || data.scope !== `evals/skills/${name}/`
-    || data.sharedRubric !== 'evals/rubric.md'
-    || sourceRubric !== `evals/skills/${name}/rubric.md`
+    || data.scope !== `corpus/skills/${name}/`
+    || data.sharedRubric !== 'corpus/rubric.md'
+    || sourceRubric !== `corpus/skills/${name}/rubric.md`
   ) {
     throw new Error(
       `Skill central evaluation manifest does not match owner ${name}: ${manifestPath}`,

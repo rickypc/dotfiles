@@ -16,7 +16,7 @@ atoms:
   - behavioral: false
     harmful: 0
     helpful: 0
-    id: r-0f8f38ae3b
+    id: r-7807f104c5
     placements:
       - headingPath:
           - Skill Manager - Govern Agent Skills and Instructions
@@ -30,7 +30,7 @@ atoms:
       - train-42
     status: active
     tags: []
-    textSha256: 0f8f38ae3b3a0de05bd5a828112575e834cca51edc4bf3b3053c0cc8e86bed43
+    textSha256: 7807f104c5e003da2cd73fd3babc4f5396250badc80a46ddbf75ae4aedeb02ca
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -99,7 +99,7 @@ atoms:
     tags:
       - rule_meaning
     textSha256: 8c84c36e2f2d0e6e86601ee6c29ee94b20cdd095db2cfb39c5dc7fa3464aabbe
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-ec598aa87e
@@ -303,6 +303,101 @@ atoms:
     status: active
     tags: []
     textSha256: 1428029f51dd979a2e9f8480e9b29b2a480756676ba0e748ed15edd0f626eb00
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-df345cf8b2
+    placements:
+      - headingPath:
+          - >-
+            Usage governance: keep required <name> and optional [name] arguments
+            explicit.
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: df345cf8b2df85f99f138f104bae890282247e3fc083bf74b30e6e619164e58f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-8e4ade0d43
+    placements:
+      - headingPath:
+          - >-
+            Usage governance: keep required <name> and optional [name] arguments
+            explicit.
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 8e4ade0d43f47ed5ce3a7e61c37d7abdec75c8c241d4e99ed939b7b68b51fa10
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-716287efe5
+    placements:
+      - headingPath:
+          - >-
+            Usage governance: keep required <name> and optional [name] arguments
+            explicit.
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 716287efe57bcc31fd8df66bcbded84a1984701e3cbe5c75492e1cf14c7d9d9f
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-d9ba5dab4b
+    placements:
+      - headingPath:
+          - >-
+            Usage governance: keep required <name> and optional [name] arguments
+            explicit.
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: d9ba5dab4ba2b2255f97b5d7c33f6390e82e94e810998ccb043a5cf8b78eb399
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-ffe4754c22
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: ffe4754c227e411a86eb06463674d7e87cbd52e978b10a5163a4945b22d064d0
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0d3b817771
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 0d3b817771a541c66772907701a6a994c19a3c2983b23367729f30709f2ad61a
+  - behavioral: false
+    harmful: 0
+    helpful: 0
+    id: r-0f8f38ae3b
+    placements:
+      - headingPath:
+          - Skill Manager - Govern Agent Skills and Instructions
+          - 2. Usage
+    precedence: 0
+    probeIds: []
+    status: retired
+    tags: []
+    textSha256: 0f8f38ae3b3a0de05bd5a828112575e834cca51edc4bf3b3053c0cc8e86bed43
   - behavioral: false
     harmful: 0
     helpful: 0
@@ -608,7 +703,7 @@ atoms:
     status: retired
     tags: []
     textSha256: 2695c7e762565dfd886b88d7941bc9aba19fbe0b5360176e398a8d7576ca35f6
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-2a0ffdb565
@@ -1011,7 +1106,7 @@ atoms:
     status: retired
     tags: []
     textSha256: 542ed596bd8ceac194f2b9c4dadb2710bb90979336a0cc483c01531b92b7a77c
-  - behavioral: false
+  - behavioral: true
     harmful: 0
     helpful: 0
     id: r-6bc54f13be
@@ -2480,7 +2575,7 @@ Atoms for `skills/skill-manager/SKILL.md`.
 | Atom           | Placements                                                                             | Probes |
 | -------------- | -------------------------------------------------------------------------------------- | ------ |
 | `r-5fc366dbc2` | frontmatter                                                                            | 1      |
-| `r-0f8f38ae3b` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
+| `r-7807f104c5` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 5      |
 | `r-a34e1c88a9` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-8770a35342` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |
 | `r-5fc72f5d43` | Skill Manager - Govern Agent Skills and Instructions > 2. Usage                        | 1      |

@@ -61,12 +61,12 @@
   },
   "probeSet": {
     "path": "corpus/skills/skill-manager/comprehension/references-train-protocol.json",
-    "sha256": "3873d17293961968219c2fc8f107c960282d7ab50898be663702a27512346548"
+    "sha256": "12b5d528da0f599e4d336476e2fde860cf93e7f6e0ed60868d0312e9a89c63c5"
   },
   "schema": 2,
-  "selfSha256": "a3190922b3e058d9a7507eeefac372a355b3947a1f9b835a712c9d037dea5939",
+  "selfSha256": "a82f2b60057f371b823cb947469b0639efc9fea5658dd25d0a605910d6608f6a",
   "subject": {
     "path": "skills/skill-manager/references/train-protocol.md",
-    "sha256": "45e9326bc436e3a57453bfc167bf7664129bd429b9de2473f3764a4181219cde"
+    "sha256": "fce281b00d788050fb4a93103e88b0f05ef1cf60f0a44002aeee81d7ee1ee15a"
   }
 }

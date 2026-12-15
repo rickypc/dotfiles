@@ -83,6 +83,10 @@
     {
       "caseId": "atom:r-b42c29e246",
       "reason": "The admission paragraph sentence about a missing scope folder was reworded so only a new-primary capture creates folders; the rebuilt map holds the new sentence and the probe evidence is unchanged."
+    },
+    {
+      "caseId": "atom:r-ddcd429379",
+      "reason": "The plan-importer sentence now states its repo_search_index frontmatter contract without a historical qualifier, because instruction documents carry current state only; the unit text and hash changed, the rebuilt map holds the current sentence, and the probe evidence is unchanged."
     }
   ],
   "schemaVersion": 1

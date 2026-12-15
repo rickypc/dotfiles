@@ -1,6 +1,5 @@
 import path from 'node:path';
 import { keptSkillDirectoryNames } from '../../../utils/scan-ignore.js';
-import { corpusRelativeForRecorded, recordedRelativeFor } from '../corpus.js';
 import type { Measurement, Verdict } from '../engine/decide.js';
 import { canonicalize } from '../engine/seal.js';
 import {
@@ -33,7 +32,6 @@ import {
   DESCRIPTION_PREFIX,
   isGlobalAgentsRoot,
   ROUTING_TOKEN,
-  recordedRoutingReceiptPathFor,
   routingReceiptPathFor,
   routingSkillTarget,
 } from './paths.js';
@@ -170,7 +168,6 @@ const appendCatalogLedger = async (
   deps: GateDependencies,
 ): Promise<void> => {
   const ledgerPath = inputs.catalogLedgerPath;
-  const _ledgerText = inputs.catalogLedgerText;
   const manifestPath = inputs.catalogManifestPath;
   const manifestSha256 = inputs.catalogManifestSha256;
   const row = canonicalize({
@@ -204,10 +201,10 @@ const appendCatalogLedger = async (
   // inside the lock, never from the text this run started with, and the receipt the latest row
   // pins is the receipt that row wrote.
   await deps.writeText(run.runPath, run.runText);
-  const receiptFile = path.join(deps.agentsRoot, corpusRelativeForRecorded(receiptPath));
+  const receiptFile = path.join(deps.agentsRoot, receiptPath);
   const finalize = deps.catalogFinalize ?? defaultCatalogFinalize;
   await finalize({
-    ledgerPath: path.join(deps.agentsRoot, corpusRelativeForRecorded(ledgerPath)),
+    ledgerPath: path.join(deps.agentsRoot, ledgerPath),
     lockPath: `${receiptFile}.lock`,
     receiptPath: receiptFile,
     receiptText,
@@ -217,8 +214,6 @@ const appendCatalogLedger = async (
 
 // The host binds its socket before it answers, so a run waits for that file inside the run
 // temp directory; a harness that injects its own readiness check overrides the real probe.
-/** The record route’s default finalize: the record ledger lock, on the real filesystem. */
-
 const isAcceptedRoutingCandidate = (
   candidate: RoutingCandidate,
 ): candidate is AcceptedRoutingCandidate => candidate.verdict.accepted;
@@ -309,7 +304,7 @@ const migratedBaselineMatches = (
     && receipt.runReferenceSha256 === undefined
     && receipt.documentSha256 === inputs.catalogHash
     && receipt.setSha256 === inputs.setSha
-    && baseline.receiptPath === recordedRoutingReceiptPathFor(true)
+    && baseline.receiptPath === routingReceiptPathFor(true)
     && baseline.receiptSha256 === deps.sha256(receiptText)
     && entry.kind === 'migrated-baseline'
     && entry.receiptPath === baseline.receiptPath
@@ -471,9 +466,7 @@ const readCatalogState = async (
   Omit<CentralRoutingInputs, 'catalogHash' | 'setSha' | 'sets' | 'skills' | 'source'> | string
 > => {
   const catalogManifestPath = CATALOG_MANIFEST_PATH;
-  const manifestText = await deps.readText(
-    path.join(deps.agentsRoot, corpusRelativeForRecorded(catalogManifestPath)),
-  );
+  const manifestText = await deps.readText(path.join(deps.agentsRoot, catalogManifestPath));
   if (manifestText === undefined || manifestText.trim() === '') {
     return `Catalog manifest is missing or blank at ${catalogManifestPath}.`;
   }
@@ -487,9 +480,7 @@ const readCatalogState = async (
   }
   const manifestSha256 = deps.sha256(manifestText);
   const catalogLedgerPath = manifest.artifacts.ledger;
-  const catalogLedgerText = await deps.readText(
-    path.join(deps.agentsRoot, corpusRelativeForRecorded(catalogLedgerPath)),
-  );
+  const catalogLedgerText = await deps.readText(path.join(deps.agentsRoot, catalogLedgerPath));
   if (catalogLedgerText === undefined) {
     return `Catalog ledger is missing at ${catalogLedgerPath}.`;
   }
@@ -527,7 +518,7 @@ const readRoutingInputs = async (deps: GateDependencies): Promise<RoutingInputs 
   if (missingIndex >= 0) {
     const skill = skills[missingIndex] ?? '';
     const missingSetPath = routingSkillTarget(skill, central).setPath;
-    return `No trigger query set at ${recordedRelativeFor(missingSetPath)}; create it before editing.`;
+    return `No trigger query set at ${missingSetPath}; create it before editing.`;
   }
   const catalogState = central ? await readCatalogState(skills, deps) : undefined;
   if (typeof catalogState === 'string') {
@@ -648,7 +639,7 @@ const routingTarget = (
   probeSet: {
     path:
       inputs.source === 'central'
-        ? 'evals/skills/*/trigger-queries.json'
+        ? 'corpus/skills/*/trigger-queries.json'
         : 'skills/*/evals/trigger-queries.json',
     sha256: inputs.setSha,
   },
@@ -664,7 +655,7 @@ const acceptRoutingCandidate = async (
 ): Promise<boolean> => {
   const central = inputs.source === 'central';
   const receiptPath = routingReceiptPathFor(central);
-  const recordedReceiptPath = recordedRoutingReceiptPathFor(central);
+  const recordedReceiptPath = routingReceiptPathFor(central);
   let readerGenerations: readonly ReaderGeneration[] = [];
   if (central) {
     const evidence = await readerGenerationsFor(

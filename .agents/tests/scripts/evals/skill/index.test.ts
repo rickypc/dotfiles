@@ -159,10 +159,10 @@ test('audits atom maps read-only through the public command', async () => {
         owners: [
           {
             artifacts: {
-              atoms: ['evals/skills/demo/atoms/SKILL.md'],
-              comprehension: [{ setPath: 'evals/skills/demo/comprehension/SKILL.json' }],
+              atoms: ['corpus/skills/demo/atoms/SKILL.md'],
+              comprehension: [{ setPath: 'corpus/skills/demo/comprehension/SKILL.json' }],
             },
-            directory: 'evals/skills/demo/',
+            directory: 'corpus/skills/demo/',
             id: 'skill:demo',
             requiredLanes: ['atoms'],
           },

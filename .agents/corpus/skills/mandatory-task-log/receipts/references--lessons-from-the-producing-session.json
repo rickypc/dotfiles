@@ -17,11 +17,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
+    "path": "corpus/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
     "sha256": "9d147066f30efaf618018e8dccf5a16c85615b8ddc62b71f849f3e6d69a4486b"
   },
   "schema": 2,
-  "selfSha256": "494b9bcf687b9d150c7b645e6df8511c2f2a32b4efc1bb95f512c279d8947352",
+  "selfSha256": "0e786ce4a626b2c8ce77a8a36a4396a169759c8a9e00b1c7cb272b6aa843e3f4",
   "subject": {
     "path": "skills/mandatory-task-log/references/lessons-from-the-producing-session.md",
     "sha256": "320a13ec0b4cf4c833b93fe6a01f0112385e48242beb974aff5516e5cc2698e9"

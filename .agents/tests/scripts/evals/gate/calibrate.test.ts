@@ -69,8 +69,8 @@ const built = buildAtomMap({
 const manifest = JSON.stringify({
   owners: [
     {
-      artifacts: { atoms: [], comprehension: ['evals/skills/demo/comprehension/SKILL.json'] },
-      directory: 'evals/skills/demo/',
+      artifacts: { atoms: [], comprehension: ['corpus/skills/demo/comprehension/SKILL.json'] },
+      directory: 'corpus/skills/demo/',
       id: 'skill:demo',
       requiredLanes: ['atoms'],
     },
@@ -151,7 +151,7 @@ test('mutates the selected atoms, records which probes flip, and lists the insen
     {
       atoms: 2,
       document: 'skills/demo/SKILL.md',
-      mapPath: 'evals/skills/demo/atoms/SKILL.md',
+      mapPath: 'corpus/skills/demo/atoms/SKILL.md',
       mutants: 3,
       probes: [
         { mutantsFlipped: 1, mutantsTried: 2, probeId: 'p1' },
@@ -211,7 +211,7 @@ test.each([
     'a set without a target',
     ['skill:demo'],
     { '/r/corpus/skills/demo/comprehension/SKILL.json': JSON.stringify({ queries: [] }) },
-    'The comprehension set names no target document: evals/skills/demo/comprehension/SKILL.json.',
+    'The comprehension set names no target document: corpus/skills/demo/comprehension/SKILL.json.',
   ],
   [
     'a missing atom map',

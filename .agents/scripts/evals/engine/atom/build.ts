@@ -1,7 +1,6 @@
 import type { FileSystem } from '../../../../utils/filesystem.js';
 import { formatJson } from '../../../../utils/json-format.js';
 import { renderOkfConcept } from '../../../../utils/okf.js';
-import { corpusRelativeForRecorded, recordedRelativeFor } from '../../corpus.js';
 import { isRecord } from '../shared.js';
 import { baseName, type OwnerEntry, ownerEntryOf, readJson } from './audit.js';
 import { type RuleRange, ruleRangesOf, tagBehavioral } from './behavior.js';
@@ -78,9 +77,9 @@ const editAtomList =
       throw new Error(`Manifest has no artifacts object: ${path}`);
     }
     const recorded = Array.isArray(artifacts.atoms) ? artifacts.atoms : [];
-    // A manifest records its atom maps in the frozen namespace, so a map path the corpus
-    // room holds is recorded back as the path a reader resolves against.
-    const sorted = maps.map(recordedRelativeFor).sort();
+    // A manifest records its atom maps in the corpus namespace the room uses, so the map paths
+    // resolve where they sit and a rebuild only sorts them.
+    const sorted = [...maps].sort();
     // The recorded order is kept when it lists exactly the same maps, so a rebuild never reorders.
     const same =
       recorded.length === sorted.length && [...recorded].sort().join('\n') === sorted.join('\n');
@@ -98,10 +97,7 @@ const editSourceHashes =
     const sources = (Array.isArray(manifest.sources) ? manifest.sources : []).filter(isRecord);
     let changed = false;
     for (const source of sources) {
-      const text = await fileSystem.readFile(
-        `${root}/${corpusRelativeForRecorded(String(source.sourcePath))}`,
-        'utf8',
-      );
+      const text = await fileSystem.readFile(`${root}/${String(source.sourcePath)}`, 'utf8');
       const digest = sha256Hex(text);
       changed ||= source.sha256 !== digest;
       source.sha256 = digest;
@@ -142,9 +138,7 @@ const editFingerprints =
       const key = `${artifact}Sha256`;
       const path = artifacts[artifact];
       if (typeof path === 'string' && typeof fingerprints[key] === 'string') {
-        const digest = sha256Hex(
-          await fileSystem.readFile(`${root}/${corpusRelativeForRecorded(path)}`, 'utf8'),
-        );
+        const digest = sha256Hex(await fileSystem.readFile(`${root}/${path}`, 'utf8'));
         changed ||= fingerprints[key] !== digest;
         fingerprints[key] = digest;
       }
@@ -232,7 +226,7 @@ export const buildAtomMap = (input: {
 export const mapPathFor = (owner: OwnerEntry, setPath: string): string =>
   owner.id === 'root'
     ? `corpus/atoms/${baseName(setPath)}.md`
-    : corpusRelativeForRecorded(`${owner.directory}atoms/${baseName(setPath)}.md`);
+    : `${owner.directory}atoms/${baseName(setPath)}.md`;
 
 export const ownerIdOfSet = async (
   fileSystem: Pick<FileSystem, 'readFile'>,
@@ -241,10 +235,10 @@ export const ownerIdOfSet = async (
 ): Promise<string | undefined> => {
   const manifest = await readJson(fileSystem, `${root}/corpus/manifest.json`);
   const rows = isRecord(manifest) && Array.isArray(manifest.owners) ? manifest.owners : [];
-  // The manifest records its sets in the legacy room; the gate hands the physical one.
-  const recorded = recordedRelativeFor(setPath);
+  // One namespace: the manifest records each set at its corpus path and the gate hands the
+  // same string, so the owner match is a direct set-path comparison.
   const matches = (owner: ReturnType<typeof ownerEntryOf>): boolean =>
-    owner?.sets.includes(setPath) === true || owner?.sets.includes(recorded) === true;
+    owner?.sets.includes(setPath) === true;
   return rows.map(ownerEntryOf).find(matches)?.id;
 };
 
@@ -340,7 +334,7 @@ const buildOwnerMap = async (
   ranges: readonly RuleRange[],
 ): Promise<BuildMapReport> => {
   const path = mapPathFor(owner, setPath);
-  const set = await readJson(fileSystem, `${root}/${corpusRelativeForRecorded(setPath)}`);
+  const set = await readJson(fileSystem, `${root}/${setPath}`);
   const sourcePath = resolveTarget(setPath, isRecord(set) ? set.target : undefined);
   if (sourcePath === undefined) {
     throw new Error(`The comprehension set names no target document: ${setPath}.`);
@@ -349,10 +343,7 @@ const buildOwnerMap = async (
   const existingText = (await fileSystem.exists(absolute))
     ? await fileSystem.readFile(absolute, 'utf8')
     : undefined;
-  const source = await fileSystem.readFile(
-    `${root}/${corpusRelativeForRecorded(sourcePath)}`,
-    'utf8',
-  );
+  const source = await fileSystem.readFile(`${root}/${sourcePath}`, 'utf8');
   const built = buildAtomMap({
     existing: existingText === undefined ? undefined : parseAtomMap(existingText),
     probes: probeIdsOf(set),
@@ -421,7 +412,7 @@ const syncManifests = async (
   write: boolean,
 ): Promise<readonly string[]> => {
   const rootPath = `${root}/corpus/manifest.json`;
-  const skillPath = `${root}/${corpusRelativeForRecorded(`${owner.directory}manifest.json`)}`;
+  const skillPath = `${root}/${`${owner.directory}manifest.json`}`;
   const edits: readonly (readonly [string, (m: Record<string, unknown>) => Promise<boolean>])[] = [
     [rootPath, editAtomList(rootPicker(owner.id), maps, rootPath)],
     ...(owner.id === 'root'

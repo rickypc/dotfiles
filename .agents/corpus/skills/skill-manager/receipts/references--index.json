@@ -20,13 +20,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-index.json",
-    "sha256": "ac12f717cc0d13cfeed156132730a9f8fc28592a50cbbfa967b94d133b3168fc"
+    "path": "corpus/skills/skill-manager/comprehension/references-index.json",
+    "sha256": "11addc88e9fcd3ebfbd7dbf5023de2f825e34f3de791be7b7142229b93f82e49"
   },
   "schema": 2,
-  "selfSha256": "747e58b711c67a805d27a2394cdf4e7dcc3325aadf8fbb728d18d3685e42a5b7",
+  "selfSha256": "614720f845f7b9caf073cde3c5ae4602264e0c733cbe4fad8c4078123f566501",
   "subject": {
     "path": "skills/skill-manager/references/index.md",
-    "sha256": "4345a0cb1ad527bc83c1d71bf0d79a12b724cab4b1ed5eba4dc7253e062a9c20"
+    "sha256": "3ffe7f5b633d6ba6ecd8626c248fa4f2c58dd727ced1c3daab7a5f268e79b5d1"
   }
 }

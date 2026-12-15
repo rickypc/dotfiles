@@ -20,11 +20,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-runtime-discipline.json",
     "sha256": "5a93b8a0d58f526e31e925426209fdfa8e5bbbd3b453c99549432dcdb2db9f42"
   },
   "schema": 2,
-  "selfSha256": "391e164217ae59fe3906e6b074b8f26e89779e82adf47a59ab4eae4b13e074c8",
+  "selfSha256": "bcbfe0af3a1e79a27f59f17f4bd322baf09e1110eb49ce47c697c85ae0404ad4",
   "subject": {
     "path": "skills/skill-manager/references/runtime-discipline.md",
     "sha256": "3e9dff966ab6737380c357957669db404c9fd1a8161e653ddf35a8de3bed99fa"

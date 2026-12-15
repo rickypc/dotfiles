@@ -72,6 +72,17 @@ const richManifest: TriageManifest = {
   totals: { items: 6 },
 };
 
+/** Waits one idle window, then asserts the surface has stopped listening. */
+const settleIdle = async (url: string, milliseconds: number): Promise<void> => {
+  await new Promise((resolve) => setTimeout(resolve, milliseconds));
+  await fetch(url).then(
+    () => {
+      throw new Error('the idle surface should have stopped');
+    },
+    () => undefined,
+  );
+};
+
 const minimalManifest: TriageManifest = {
   groups: [{ id: 'only', items: ['a'], title: 'Only group' }],
   items: { a: { artifact: textArtifact, group: 'only', name: 'a' } },
@@ -723,27 +734,69 @@ describe('startReviewServer lifecycle', () => {
   });
 });
 
-describe('startReviewServer session records', () => {
+describe('startReviewServer idle auto-stop', () => {
   test('stops itself after the idle window so a forgotten session never becomes a zombie', async () => {
     const stateFile = join(root, 'idle-state.json');
     const surface = await startReviewServer({
-      idleShutdownMs: 30,
+      idleShutdownMs: 60,
       manifest: minimalManifest,
       port: 0,
       sessionId: 'test-session-idle',
       stateFile,
     });
     const url = surface.url;
-    expect((await fetch(url)).status).toBe(200);
-    await new Promise((resolve) => setTimeout(resolve, 120));
-    await fetch(url).then(
-      () => {
-        throw new Error('the idle surface should have stopped');
-      },
-      () => undefined,
-    );
+    // Activity restarts the window, so a session under review stays alive across requests that
+    // keep arriving inside the window.
+    for (let round = 0; round < 3; round += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 40));
+      expect((await fetch(url)).status).toBe(200);
+    }
+    await settleIdle(url, 140);
   });
 
+  test('stops the idle window only after the last request, not on a fixed schedule', async () => {
+    const stateFile = join(root, 'idle-schedule-state.json');
+    const surface = await startReviewServer({
+      idleShutdownMs: 100,
+      manifest: minimalManifest,
+      port: 0,
+      sessionId: 'test-session-idle-schedule',
+      stateFile,
+    });
+    const url = surface.url;
+    expect((await fetch(url)).status).toBe(200);
+    // A request inside the window restarts it, so the stop lands one window after the last
+    // request rather than one window after the first.
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect((await fetch(url)).status).toBe(200);
+    await settleIdle(url, 160);
+  });
+
+  test('a zero idle window disables the auto-stop and leaves the stop to the caller', async () => {
+    const stateFile = join(root, 'idle-zero-state.json');
+    const surface = await startReviewServer({
+      idleShutdownMs: 0,
+      manifest: minimalManifest,
+      port: 0,
+      sessionId: 'test-session-idle-zero',
+      stateFile,
+    });
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      expect((await fetch(surface.url)).status).toBe(200);
+    } finally {
+      surface.stop();
+      await fetch(surface.url).then(
+        () => {
+          throw new Error('the zero-window surface should have stopped');
+        },
+        () => undefined,
+      );
+    }
+  });
+});
+
+describe('startReviewServer session records', () => {
   test('releases the in-process slot so a later run for the same session binds again', async () => {
     const stateFile = join(root, 'release-state.json');
     const first = await startReviewServer({

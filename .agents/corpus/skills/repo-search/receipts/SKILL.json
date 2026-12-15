@@ -108,11 +108,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/repo-search/comprehension/SKILL.json",
+    "path": "corpus/skills/repo-search/comprehension/SKILL.json",
     "sha256": "5ecfd344fe122d920cb777911e36bf9ba8eb9b3ff4cef0d5ce3c5d6d027edf07"
   },
   "schema": 2,
-  "selfSha256": "47f04d22517245b4b6c35b77338682bca49d7b413c408173e87b724c02c5822d",
+  "selfSha256": "a3aa0b6eef3891f4d5175e66a47203b130dc1c17d066347fc1335a1e00553f85",
   "subject": {
     "path": "skills/repo-search/SKILL.md",
     "sha256": "7ad4cbcf8981a6feb4fbff484831eb3e5052ef6d0805a482a0646dcb72e6467a"

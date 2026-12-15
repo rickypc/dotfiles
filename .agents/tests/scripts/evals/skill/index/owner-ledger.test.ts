@@ -117,7 +117,7 @@ const createWorld = () => {
   const root = import.meta.dir.replace(/\/tests\/scripts\/evals\/skill\/index$/u, '');
   const skillPath = `${root}/skills/skill-manager`;
   const sourcePath = `${skillPath}/SKILL.md`;
-  const ownerRelative = 'evals/skills/skill-manager';
+  const ownerRelative = 'corpus/skills/skill-manager';
   const ownerRoot = `${root}/corpus/skills/skill-manager`;
   const casesPath = `${ownerRelative}/cases.jsonl`;
   const triggerPath = `${ownerRelative}/trigger-queries.json`;
@@ -156,8 +156,8 @@ const createWorld = () => {
     manifestVersion: 1,
     ownerId: 'skill:skill-manager',
     schemaVersion: 2,
-    scope: 'evals/skills/skill-manager/',
-    sharedRubric: 'evals/rubric.md',
+    scope: 'corpus/skills/skill-manager/',
+    sharedRubric: 'corpus/rubric.md',
     sourceRubric: rubricPath,
     sources: [
       { sha256: sha256Hex(sourceText), sourcePath: 'skills/skill-manager/SKILL.md' },

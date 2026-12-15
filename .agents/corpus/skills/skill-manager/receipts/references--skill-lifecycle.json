@@ -44,11 +44,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-skill-lifecycle.json",
     "sha256": "15b45c0e1fd1453e4ba11a7c687da73948ee8ff5de253d77582387f29db22233"
   },
   "schema": 2,
-  "selfSha256": "08aaf8f2f942d699d0dd9af18febdca53d0fb4bf170849b6c5bf08f4bc9a2d41",
+  "selfSha256": "18909049eed228489301ee0f958448103cc61777c95048492c7f7c75833e24be",
   "subject": {
     "path": "skills/skill-manager/references/skill-lifecycle.md",
     "sha256": "c32d8f01be6dfa29346a776fd5a193b28738e21b0be1e84de37902614026cc8a"

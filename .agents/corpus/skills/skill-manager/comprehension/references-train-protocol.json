@@ -185,10 +185,10 @@
       "split": "train"
     },
     {
-      "evidence": "`<agents-root>/evals/comprehension/<name>.json`",
+      "evidence": "`<agents-root>/corpus/comprehension/<name>.json`",
       "expected": "B",
       "id": "train-18",
-      "query": "Where does the comprehension set of a CLAUDE.md file in the agents root live?\nA) `<agents-root>/CLAUDE/comprehension.json`\nB) `<agents-root>/evals/comprehension/<name>.json`\nC) `<agents-root>/skills/evals/comprehension/CLAUDE.json`\nD) `<agents-root>/evals/comprehension/<path-with-dashes>.json`",
+      "query": "Where does the comprehension set of a CLAUDE.md file in the agents root live?\nA) `<agents-root>/CLAUDE/comprehension.json`\nB) `<agents-root>/corpus/comprehension/<name>.json`\nC) `<agents-root>/skills/corpus/comprehension/CLAUDE.json`\nD) `<agents-root>/corpus/comprehension/<path-with-dashes>.json`",
       "split": "train"
     },
     {
@@ -359,7 +359,7 @@
       "split": "train"
     },
     {
-      "evidence": "Every distinct text of a document scored against its held-out probes is a look, whether the record is accepted or rejected. `evals/held-out-looks.jsonl` (`evals/skills/<skill>/held-out-looks.jsonl` for a skill) holds one line per look or rotation, and `policy.heldOutLooksPerEpoch` in the root manifest sets the limit (2). Recording the same text again is not a new look. The next distinct text after the limit is refused before any reader run. A fresh session that sees the atoms but no candidate diff authors a new held-out pool, then `record --rotate-pool <pool-file>` hashes it, starts a new epoch, and the record proceeds. Add the pool's probes to the set by §11 and `ratchet`.",
+      "evidence": "Every distinct text of a document scored against its held-out probes is a look, whether the record is accepted or rejected. `corpus/held-out-looks.jsonl` (`corpus/skills/<skill>/held-out-looks.jsonl` for a skill) holds one line per look or rotation, and `policy.heldOutLooksPerEpoch` in the root manifest sets the limit (2). Recording the same text again is not a new look. The next distinct text after the limit is refused before any reader run. A fresh session that sees the atoms but no candidate diff authors a new held-out pool, then `record --rotate-pool <pool-file>` hashes it, starts a new epoch, and the record proceeds. Add the pool's probes to the set by §11 and `ratchet`.",
       "expected": "C",
       "id": "holdout-references-train-protocol-01",
       "query": "A fresh session with the atoms but no candidate diff needs to score another distinct text after the held-out look limit. What procedure does the protocol specify?\nA) Rescore the same text to reset the epoch, then run record normally.\nB) Use --allow-equal to bypass the look limit and keep the old pool.\nC) Author a new held-out pool, run record --rotate-pool <pool-file>, then add the pool's probes to the set and ratchet.\nD) Read the existing held-out probes and revise them before recording the candidate.",

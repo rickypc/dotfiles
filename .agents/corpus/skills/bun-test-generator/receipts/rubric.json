@@ -40,13 +40,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
+    "path": "corpus/skills/bun-test-generator/comprehension/evals-rubric.json",
     "sha256": "1692af742283e764f0465e6bfa13d3bf4db6a13180bc61211ded78683fe83de3"
   },
   "schema": 2,
-  "selfSha256": "20a84cd64ccd5b82d4c3ba1b8fd26f9f5f580de2c15890755c6d2225e5066d4c",
+  "selfSha256": "35c4c7e41d3f72823a1b899e649b3c7dd14feb92db79022afdf893ae9a7e0280",
   "subject": {
-    "path": "evals/skills/bun-test-generator/rubric.md",
+    "path": "corpus/skills/bun-test-generator/rubric.md",
     "sha256": "15b44a36c718c1f620936332adf65b359de35e32904c9c44952aa251aed3d9ec"
   }
 }

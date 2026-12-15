@@ -40,13 +40,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/content-writer/comprehension/evals-rubric.json",
+    "path": "corpus/skills/content-writer/comprehension/evals-rubric.json",
     "sha256": "159f6225f77f0be100acb978aeb3c80c8fc602449cfc7a54339f2ec08c0cfe61"
   },
   "schema": 2,
-  "selfSha256": "26145bf4a327f72c4845193f48afa5fd390fec69a776e03e17ebed64e5bfeda8",
+  "selfSha256": "6fcbdf183c07e5d758124c5e05457a94c303f78786e1e94dc41a82e6093f997f",
   "subject": {
-    "path": "evals/skills/content-writer/rubric.md",
+    "path": "corpus/skills/content-writer/rubric.md",
     "sha256": "d4a0d71e9afdbe02b59e891548c68b766d9f4f33e28f6a075e9b154a0393455a"
   }
 }

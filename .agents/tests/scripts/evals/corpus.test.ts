@@ -1,20 +1,15 @@
 import { describe, expect, test } from 'bun:test';
-import {
-  CORPUS_DIRECTORY,
-  corpusPathFor,
-  corpusPathForRecorded,
-  corpusRelativeForRecorded,
-  corpusRoot,
-  RECORDED_CORPUS_DIRECTORY,
-  recordedRelativeFor,
-} from '../../../scripts/evals/corpus.js';
+import { join } from 'node:path';
+import * as corpus from '../../../scripts/evals/corpus.js';
+
+const { CORPUS_DIRECTORY, corpusPathFor, corpusRoot } = corpus;
 
 /**
- * Behavior matrix for the corpus alias module.
+ * Behavior matrix for the corpus room module.
  *
- * The production change each case must catch: a live reference that still names the old room, a
- * recorded row that resolves to a path the rename moved, or a recorded path outside the room that
- * the alias rewrites and therefore loses.
+ * The production change each case must catch: a live reference that still names the old evals/
+ * room, a recorded path that needs a translation layer to resolve, or an alias export that
+ * reappears and reintroduces the two-namespace exception the owner rejected.
  */
 
 const AGENTS_ROOT = '/work/.agents';
@@ -23,7 +18,6 @@ describe('corpus room location', () => {
   test('names the corpus room under the agents root', () => {
     expect(corpusRoot(AGENTS_ROOT)).toBe(`${AGENTS_ROOT}/corpus`);
     expect(CORPUS_DIRECTORY).toBe('corpus');
-    expect(RECORDED_CORPUS_DIRECTORY).toBe('evals');
   });
 
   test('joins room-relative segments under the corpus room', () => {
@@ -34,53 +28,31 @@ describe('corpus room location', () => {
   });
 });
 
-describe('recorded room-relative paths', () => {
-  test('rewrites a recorded evals path to the corpus room', () => {
-    expect(corpusRelativeForRecorded('evals/skills/demo/cases.jsonl')).toBe(
-      'corpus/skills/demo/cases.jsonl',
-    );
-    expect(corpusRelativeForRecorded('evals')).toBe('corpus');
-    expect(corpusRelativeForRecorded('evals/rubric.md')).toBe('corpus/rubric.md');
+describe('one namespace', () => {
+  test('records and resolves through the same corpus namespace', () => {
+    // The recorded path inside a frozen row is the physical path, so no translation is needed and
+    // a recorded ledger row resolves where it sits.
+    const recorded = 'corpus/skills/demo/cases.jsonl';
+    expect(join(AGENTS_ROOT, recorded)).toBe(`${AGENTS_ROOT}/corpus/skills/demo/cases.jsonl`);
   });
 
-  test('leaves every path outside the recorded room untouched', () => {
-    expect(corpusRelativeForRecorded('skills/demo/SKILL.md')).toBe('skills/demo/SKILL.md');
-    expect(corpusRelativeForRecorded('AGENTS.md')).toBe('AGENTS.md');
-    expect(corpusRelativeForRecorded('evals-notes.md')).toBe('evals-notes.md');
-    expect(corpusRelativeForRecorded('evalsx/skills')).toBe('evalsx/skills');
-  });
-});
-
-describe('recorded absolute paths', () => {
-  test('rewrites an absolute path recorded under the old room', () => {
-    expect(
-      corpusPathForRecorded(AGENTS_ROOT, `${AGENTS_ROOT}/evals/skills/demo/manifest.json`),
-    ).toBe(`${AGENTS_ROOT}/corpus/skills/demo/manifest.json`);
-    expect(corpusPathForRecorded(AGENTS_ROOT, `${AGENTS_ROOT}/evals/ledger.jsonl`)).toBe(
-      `${AGENTS_ROOT}/corpus/ledger.jsonl`,
-    );
+  test('never emits the retired evals room segment', () => {
+    for (const segments of [
+      ['skills', 'demo', 'SKILL.md'],
+      ['skills', '_catalog', 'manifest.json'],
+      ['receipts', 'activation.json'],
+      ['comprehension', 'SKILL.json'],
+      ['rubric.md'],
+    ]) {
+      const resolved = corpusPathFor(AGENTS_ROOT, ...segments);
+      expect(resolved.includes('evals/')).toBe(false);
+      expect(resolved.startsWith(`${AGENTS_ROOT}/corpus/`)).toBe(true);
+    }
   });
 
-  test('rewrites a physical room-relative path back to the recorded namespace', () => {
-    expect(recordedRelativeFor('corpus/skills/demo/cases.jsonl')).toBe(
-      'evals/skills/demo/cases.jsonl',
-    );
-    expect(recordedRelativeFor('corpus')).toBe('evals');
-    expect(recordedRelativeFor('corpus/rubric.md')).toBe('evals/rubric.md');
-  });
-
-  test('leaves a path outside the corpus room untouched when recording it', () => {
-    expect(recordedRelativeFor('skills/demo/SKILL.md')).toBe('skills/demo/SKILL.md');
-    expect(recordedRelativeFor('corpusx/atoms')).toBe('corpusx/atoms');
-    expect(recordedRelativeFor('AGENTS.md')).toBe('AGENTS.md');
-  });
-
-  test('leaves a path under another root or outside the room untouched', () => {
-    expect(corpusPathForRecorded(AGENTS_ROOT, '/other/.agents/evals/x.json')).toBe(
-      '/other/.agents/evals/x.json',
-    );
-    expect(corpusPathForRecorded(AGENTS_ROOT, `${AGENTS_ROOT}/skills/demo/SKILL.md`)).toBe(
-      `${AGENTS_ROOT}/skills/demo/SKILL.md`,
-    );
+  test('exports no alias layer', () => {
+    // The owner rejected the recorded-namespace exception, so the module must not carry the
+    // translation surface back.
+    expect(Object.keys(corpus).sort()).toEqual(['CORPUS_DIRECTORY', 'corpusPathFor', 'corpusRoot']);
   });
 });

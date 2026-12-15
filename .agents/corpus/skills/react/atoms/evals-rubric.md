@@ -170,7 +170,7 @@ atoms:
       - rule_meaning
     textSha256: b5f92315f1ce0991654ed2f74174c5ced6e972c8ffea16be445cc46ce3fbe83c
 description: >-
-  Rule atoms placed in evals/skills/react/rubric.md; derived from comprehension
+  Rule atoms placed in corpus/skills/react/rubric.md; derived from comprehension
   probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -198,14 +198,14 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: train-08
-source: evals/skills/react/rubric.md
+source: corpus/skills/react/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/react/rubric.md
+title: Atom map for corpus/skills/react/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/react/rubric.md`.
+Atoms for `corpus/skills/react/rubric.md`.
 
 | Atom           | Placements              | Probes |
 | -------------- | ----------------------- | ------ |

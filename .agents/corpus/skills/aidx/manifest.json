@@ -1,41 +1,14 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/cases.jsonl",
-      "canonicalPath": "evals/skills/aidx/cases.jsonl",
-      "caseIds": [
-        "aidx-path-safety",
-        "aidx-sequential",
-        "aidx-shared-checklist",
-        "aidx-no-plan-rewrite",
-        "aidx-fallback-boundary",
-        "aidx-fresh-proof",
-        "aidx-hard-stop",
-        "aidx-replan-trigger",
-        "aidx-brownfield-and-nfr",
-        "aidx-acceptance-mapping",
-        "aidx-test-owner-routing",
-        "aidx-terminal-closeout",
-        "aidx-plan-retirement",
-        "aidx-language-routing",
-        "aidx-role-routing",
-        "aidx-work-packet-proof",
-        "aidx-self-contained-migration",
-        "aidx-code-review-delegation"
-      ],
-      "sha256": "cee953e18f77bf4bc32193261d89b8bc58ad26a0b80faea32c2da8335da24509"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/aidx/trigger-queries.json",
+    "activationQueries": "corpus/skills/aidx/trigger-queries.json",
     "atoms": [
-      "evals/skills/aidx/atoms/SKILL.md",
-      "evals/skills/aidx/atoms/evals-rubric.md",
-      "evals/skills/aidx/atoms/references-engineering-execution-contract.md",
-      "evals/skills/aidx/atoms/references-execution-contract.md",
-      "evals/skills/aidx/atoms/references-repair-and-recovery.md"
+      "corpus/skills/aidx/atoms/SKILL.md",
+      "corpus/skills/aidx/atoms/evals-rubric.md",
+      "corpus/skills/aidx/atoms/references-engineering-execution-contract.md",
+      "corpus/skills/aidx/atoms/references-execution-contract.md",
+      "corpus/skills/aidx/atoms/references-repair-and-recovery.md"
     ],
-    "cases": "evals/skills/aidx/cases.jsonl",
+    "cases": "corpus/skills/aidx/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 45,
@@ -86,13 +59,13 @@
           "validation-16",
           "validation-17"
         ],
-        "setPath": "evals/skills/aidx/comprehension/SKILL.json",
+        "setPath": "corpus/skills/aidx/comprehension/SKILL.json",
         "sourcePath": "skills/aidx/SKILL.md"
       },
       {
         "queryCount": 3,
         "queryIds": ["train-01", "train-02", "train-03"],
-        "setPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
+        "setPath": "corpus/skills/aidx/comprehension/references-repair-and-recovery.json",
         "sourcePath": "skills/aidx/references/repair-and-recovery.md"
       },
       {
@@ -112,8 +85,8 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/aidx/rubric.md"
+        "setPath": "corpus/skills/aidx/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/aidx/rubric.md"
       },
       {
         "queryCount": 19,
@@ -138,7 +111,7 @@
           "validation-06",
           "validation-07"
         ],
-        "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
+        "setPath": "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json",
         "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
       },
       {
@@ -159,35 +132,35 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
+        "setPath": "corpus/skills/aidx/comprehension/references-execution-contract.json",
         "sourcePath": "skills/aidx/references/execution-contract.md"
       }
     ],
-    "ledger": "evals/skills/aidx/ledger.jsonl",
+    "ledger": "corpus/skills/aidx/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/aidx/receipts/SKILL.json",
-        "setPath": "evals/skills/aidx/comprehension/SKILL.json",
+        "path": "corpus/skills/aidx/receipts/SKILL.json",
+        "setPath": "corpus/skills/aidx/comprehension/SKILL.json",
         "sourcePath": "skills/aidx/SKILL.md"
       },
       {
-        "path": "evals/skills/aidx/receipts/references--repair-and-recovery.json",
-        "setPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
+        "path": "corpus/skills/aidx/receipts/references--repair-and-recovery.json",
+        "setPath": "corpus/skills/aidx/comprehension/references-repair-and-recovery.json",
         "sourcePath": "skills/aidx/references/repair-and-recovery.md"
       },
       {
-        "path": "evals/skills/aidx/receipts/rubric.json",
-        "setPath": "evals/skills/aidx/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/aidx/rubric.md"
+        "path": "corpus/skills/aidx/receipts/rubric.json",
+        "setPath": "corpus/skills/aidx/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/aidx/rubric.md"
       },
       {
-        "path": "evals/skills/aidx/receipts/references--engineering-execution-contract.json",
-        "setPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
+        "path": "corpus/skills/aidx/receipts/references--engineering-execution-contract.json",
+        "setPath": "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json",
         "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
       },
       {
-        "path": "evals/skills/aidx/receipts/references--execution-contract.json",
-        "setPath": "evals/skills/aidx/comprehension/references-execution-contract.json",
+        "path": "corpus/skills/aidx/receipts/references--execution-contract.json",
+        "setPath": "corpus/skills/aidx/comprehension/references-execution-contract.json",
         "sourcePath": "skills/aidx/references/execution-contract.md"
       }
     ],
@@ -207,13 +180,21 @@
   "manifestVersion": 1,
   "ownerId": "skill:aidx",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/cases.jsonl",
+      "canonicalPath": "corpus/skills/aidx/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "cee953e18f77bf4bc32193261d89b8bc58ad26a0b80faea32c2da8335da24509"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/aidx/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/aidx/rubric.md",
+  "scope": "corpus/skills/aidx/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/aidx/rubric.md",
   "sources": [
     {
-      "sha256": "ebda074acdf09680f6d4fb8754b169378fae43a5afaeae61f4188b02ddd4f03e",
+      "sha256": "6c3c77de55136e087ee4b5608a2006ce336d5465b04dc2512a6129ac9af88c6e",
       "sourcePath": "skills/aidx/SKILL.md"
     },
     {
@@ -222,7 +203,7 @@
     },
     {
       "sha256": "a0e03dd10c608f2f2dfe082887055d1af53fd419ac0b981901e90000fad26c6d",
-      "sourcePath": "evals/skills/aidx/rubric.md"
+      "sourcePath": "corpus/skills/aidx/rubric.md"
     },
     {
       "sha256": "1d89b162992d2a0af86492772c3f787f35c3bb022ddb4553a110951797206696",

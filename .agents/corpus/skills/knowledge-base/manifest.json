@@ -1,27 +1,13 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
-      "canonicalPath": "evals/skills/knowledge-base/cases.jsonl",
-      "caseIds": [
-        "kb-private-discovery",
-        "kb-scope-initialization",
-        "kb-capture-cli-contract",
-        "kb-reconcile-file-contract",
-        "repo-search-mode-boundary"
-      ],
-      "sha256": "0e11f49deed176fb82c82a0273c9b1d20aa4859536f575d5cbc050eaa5bf7540"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/knowledge-base/trigger-queries.json",
+    "activationQueries": "corpus/skills/knowledge-base/trigger-queries.json",
     "atoms": [
-      "evals/skills/knowledge-base/atoms/SKILL.md",
-      "evals/skills/knowledge-base/atoms/evals-rubric.md",
-      "evals/skills/knowledge-base/atoms/references-injected-memory.md",
-      "evals/skills/knowledge-base/atoms/references-json-boundary.md"
+      "corpus/skills/knowledge-base/atoms/SKILL.md",
+      "corpus/skills/knowledge-base/atoms/evals-rubric.md",
+      "corpus/skills/knowledge-base/atoms/references-injected-memory.md",
+      "corpus/skills/knowledge-base/atoms/references-json-boundary.md"
     ],
-    "cases": "evals/skills/knowledge-base/cases.jsonl",
+    "cases": "corpus/skills/knowledge-base/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 42,
@@ -69,7 +55,7 @@
           "holdout-SKILL-02",
           "train-28"
         ],
-        "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/SKILL.json",
         "sourcePath": "skills/knowledge-base/SKILL.md"
       },
       {
@@ -88,13 +74,13 @@
           "train-11",
           "train-12"
         ],
-        "setPath": "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/references-json-boundary.json",
         "sourcePath": "skills/knowledge-base/references/json-boundary.md"
       },
       {
         "queryCount": 2,
         "queryIds": ["train-01", "train-02"],
-        "setPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/references-injected-memory.json",
         "sourcePath": "skills/knowledge-base/references/injected-memory.md"
       },
       {
@@ -115,31 +101,31 @@
           "validation-04",
           "validation-05"
         ],
-        "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/knowledge-base/rubric.md"
+        "setPath": "corpus/skills/knowledge-base/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/knowledge-base/rubric.md"
       }
     ],
-    "ledger": "evals/skills/knowledge-base/ledger.jsonl",
+    "ledger": "corpus/skills/knowledge-base/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/knowledge-base/receipts/SKILL.json",
-        "setPath": "evals/skills/knowledge-base/comprehension/SKILL.json",
+        "path": "corpus/skills/knowledge-base/receipts/SKILL.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/SKILL.json",
         "sourcePath": "skills/knowledge-base/SKILL.md"
       },
       {
-        "path": "evals/skills/knowledge-base/receipts/references--json-boundary.json",
-        "setPath": "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
+        "path": "corpus/skills/knowledge-base/receipts/references--json-boundary.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/references-json-boundary.json",
         "sourcePath": "skills/knowledge-base/references/json-boundary.md"
       },
       {
-        "path": "evals/skills/knowledge-base/receipts/references--injected-memory.json",
-        "setPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
+        "path": "corpus/skills/knowledge-base/receipts/references--injected-memory.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/references-injected-memory.json",
         "sourcePath": "skills/knowledge-base/references/injected-memory.md"
       },
       {
-        "path": "evals/skills/knowledge-base/receipts/rubric.json",
-        "setPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/knowledge-base/rubric.md"
+        "path": "corpus/skills/knowledge-base/receipts/rubric.json",
+        "setPath": "corpus/skills/knowledge-base/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/knowledge-base/rubric.md"
       }
     ],
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
@@ -161,13 +147,21 @@
   "manifestVersion": 1,
   "ownerId": "skill:knowledge-base",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
+      "canonicalPath": "corpus/skills/knowledge-base/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "0e11f49deed176fb82c82a0273c9b1d20aa4859536f575d5cbc050eaa5bf7540"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/knowledge-base/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/knowledge-base/rubric.md",
+  "scope": "corpus/skills/knowledge-base/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/knowledge-base/rubric.md",
   "sources": [
     {
-      "sha256": "716cb958ba1cbda43abcd9cf4c5b71f798595bf7987f319b371adfe9a4471ced",
+      "sha256": "633c3a78037fe7346d58821558c714b0274c17a368ece90fc3cd83a61e99a8fc",
       "sourcePath": "skills/knowledge-base/SKILL.md"
     },
     {
@@ -180,7 +174,7 @@
     },
     {
       "sha256": "764f6e328a59da43df53c77e08b1678ad15a48d670fcb467f036fd8cbbed1f9c",
-      "sourcePath": "evals/skills/knowledge-base/rubric.md"
+      "sourcePath": "corpus/skills/knowledge-base/rubric.md"
     }
   ]
 }

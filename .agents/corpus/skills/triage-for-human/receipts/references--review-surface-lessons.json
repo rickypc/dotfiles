@@ -46,11 +46,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/triage-for-human/comprehension/references-review-surface-lessons.json",
+    "path": "corpus/skills/triage-for-human/comprehension/references-review-surface-lessons.json",
     "sha256": "7fa39a06497f169935301bc36eac4f9f5b8f061bc3bcd4f6163050c3561146bf"
   },
   "schema": 2,
-  "selfSha256": "742dd49218a48ee8af4f4aa28fa60219792ca452b0e517b4d6051c00673e4fc9",
+  "selfSha256": "ab6e207561cb71a72fc4ef20ccec32793325c2010f2e94ad889235e9669564a4",
   "subject": {
     "path": "skills/triage-for-human/references/review-surface-lessons.md",
     "sha256": "18bd72b8e3f4ba7e4669a83c06041cca6cba87ffb6a389587458e2eeb0f57e63"

@@ -36,13 +36,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidp/comprehension/evals-rubric.json",
+    "path": "corpus/skills/aidp/comprehension/evals-rubric.json",
     "sha256": "37fbe09f40c0cf567fbafb86ece45820dff2248352aaa3fe36e0b12f23bbe8bb"
   },
   "schema": 2,
-  "selfSha256": "358fb0f11e3fdf303036756692033768ef6fbe2faed3cd229b030e606ae26671",
+  "selfSha256": "cc2aa479d34a0b20b931047bcc4823b007b34a8962c91ffc1c534c077935c225",
   "subject": {
-    "path": "evals/skills/aidp/rubric.md",
+    "path": "corpus/skills/aidp/rubric.md",
     "sha256": "bf3088f42ae6049ba3a4ccf286400617b0786123fa71e910fc835ddc9fd7244c"
   }
 }

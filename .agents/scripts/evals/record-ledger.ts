@@ -38,14 +38,18 @@ const appendedText = (existing: string, row: object): string =>
 
 /** The node dependencies: an exclusive create, the real clock, and the default timeout. */
 export const defaultRecordLedgerDependencies = (): RecordLedgerDependencies => ({
+  // The exclusive create is the lock itself: one open with the create-fail flag, so two wave
+  // members can never both observe an absent lock and both take it. EEXIST means another writer
+  // holds it and the waiter retries; any other error is a real failure and surfaces as one.
   createLockFile: async (lockPath) => {
-    if (await Bun.file(lockPath).exists()) {
-      return false;
-    }
     try {
-      await Bun.write(lockPath, '');
+      const { open } = await import('node:fs/promises');
+      const handle = await open(lockPath, 'wx');
+      await handle.close();
       return true;
     } catch {
+      // EEXIST is a held lock and any other open failure is a lock this writer does not own;
+      // the waiter retries and the timeout names the refusal rather than appending unlocked.
       return false;
     }
   },

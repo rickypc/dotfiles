@@ -2,7 +2,7 @@
   "retirements": [
     {
       "caseId": "skill-manager-trigger-query-set",
-      "reason": "The pre-centralization contract pointed to evals/trigger-queries.json. Centralization moved the active input to evals/skills/<skill>/trigger-queries.json; retire the obsolete case id and retain this scenario under a new id with the canonical path assertion."
+      "reason": "The pre-centralization contract pointed to corpus/trigger-queries.json. Centralization moved the active input to corpus/skills/<skill>/trigger-queries.json; retire the obsolete case id and retain this scenario under a new id with the canonical path assertion."
     },
     {
       "caseId": "atom:r-63d7ee550d",
@@ -1047,6 +1047,42 @@
     {
       "caseId": "atom:r-f47d498b10",
       "reason": "The Usage invocation catalog gained the skill comprehension route, so its text and hash changed; the rebuilt map holds the extended catalog as a new atom."
+    },
+    {
+      "caseId": "atom:r-bb4b755b7b",
+      "reason": "The reference-map entry for the shared rubric now reads ../corpus/rubric.md because the rubric lives in the corpus room; the unit text and hash changed, the rebuilt map holds the current sentence, and the probe evidence is unchanged."
+    },
+    {
+      "caseId": "atom:r-5ec4ca9087",
+      "reason": "The documents and reader section now names corpus/comprehension and corpus/receipts for the global scope; the unit text and hash changed, the rebuilt map holds the current sentence, and the probe evidence is unchanged."
+    },
+    {
+      "caseId": "atom:r-0f8f38ae3b",
+      "reason": "The invocation catalog now names the skill-manager routes served by the engine entrypoint, so the loom verb rows and the route sentence retired; the rebuilt map holds the current rows and each probe quotes the live verb line."
+    },
+    {
+      "caseId": "atom:r-0d3b817771",
+      "reason": "The catalog-row alignment repair rewrote the skill register, check and seal rows, so the old unit text and hash retired; the rebuilt map holds the repaired rows and each probe quotes the live verb line."
+    },
+    {
+      "caseId": "atom:r-716287efe5",
+      "reason": "The invocation catalog was split into an agent-route block and an engine-verb block under separate headings, so the mixed-catalog unit text and hash retired; the rebuilt map holds the two blocks and each probe quotes the live row."
+    },
+    {
+      "caseId": "atom:r-d9ba5dab4b",
+      "reason": "The invocation catalog was split into an agent-route block and an engine-verb block under separate headings, so the mixed-catalog unit text and hash retired; the rebuilt map holds the two blocks and each probe quotes the live row."
+    },
+    {
+      "caseId": "atom:r-df345cf8b2",
+      "reason": "The catalog now holds only the agent routes, so the engine-verb duplicate rows and their heading retired; each probe quotes the live agent-route row and the engine CLI owns the verb list."
+    },
+    {
+      "caseId": "atom:r-8e4ade0d43",
+      "reason": "The catalog now holds only the agent routes, so the engine-verb duplicate rows and their heading retired; each probe quotes the live agent-route row and the engine CLI owns the verb list."
+    },
+    {
+      "caseId": "atom:r-ffe4754c22",
+      "reason": "The engine-verb block heading and its duplicate rows retired when the catalog became agent-routes only; the engine CLI owns the verb list and each probe quotes the live agent-route row."
     }
   ],
   "schemaVersion": 1

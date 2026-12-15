@@ -135,6 +135,21 @@ guardrail change. That exception does not permit changes to the protected config
 - During ordinary work, treat `.agents` as read-only except the documented temporary-intent
   namespace and explicitly requested exact runtime-asset work.
 
+### Suppression and engine boundaries
+
+- `// biome-ignore lint/security/noSecrets -` is the only suppression permitted anywhere in the
+  tree. Remove every other suppression and repair the finding it hid by restructuring the code;
+  never re-suppress a finding.
+- `scripts/evals` is the only integrated engine: the frozen contract matrices, the ledger, the atom
+  maps, the record and verify routes and the reader lane all live under it, and no new code lands
+  outside it.
+- The data room is `corpus/` under `<agents-root>`, and one namespace holds it end to end: a path
+  recorded inside a ledger row, a manifest, a receipt or an atom map uses the same `corpus/` prefix
+  the folders use, so a recorded path and a physical path are one string and
+  `scripts/evals/corpus.ts` resolves it with no translation layer.
+- The engine samples the available resources, applies a 25 percent buffer and splits work into waves
+  itself, so a caller hands over only the run count.
+
 ## 5. Skill routing quick start
 
 Resolve project-local skills first, then the global fallback, and then an installed runtime/plugin
@@ -228,7 +243,7 @@ injected.
   promptfoo configuration, runs the promptfoo CLI as a child process, and maps the results back to
   our case identifiers. The compile step builds the assertion evidence with the engine's own rules -
   the linked-evidence derivation in `utils/skill-manager/index.ts` and `normalizedText` from
-  `utils/quality-engine/matrix.ts` - so a green promptfoo run and a green engine run mean the same
+  `scripts/evals/engine/matrix.ts` - so a green promptfoo run and a green engine run mean the same
   thing. Behavior cases and the non-text assertion kinds stay with the engine's own lane and are
   reported as excluded, never silently dropped.
 - Make the minimum change satisfying the verified behavior. Reuse existing code, types, patterns,
@@ -308,6 +323,10 @@ Closeout reports exact changed files, commands and results, validation/resource/
 owner receipts, limitations, and remaining follow-up. Preserve a resumable record when work spans
 turns. Capture durable lessons only when they are specific, verified, and owned by the knowledge
 base.
+
+When a plan completes, its distilled lessons, the plan itself and the session task log move into the
+private knowledge base first, and only then does the plan retire and the task log retire to the
+trash root, each with one manifest row. The knowledge-base step never precedes the task-log close.
 
 Read [command-catalog.md](skills/repo-search/references/command-catalog.md) when calling the
 repo-search wrapper.

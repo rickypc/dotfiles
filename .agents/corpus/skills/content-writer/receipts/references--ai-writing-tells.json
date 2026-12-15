@@ -44,11 +44,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/content-writer/comprehension/references-ai-writing-tells.json",
+    "path": "corpus/skills/content-writer/comprehension/references-ai-writing-tells.json",
     "sha256": "48e8f7ceafe2b8b2cc67790bde300283edd39a75a1df241a2a19685253d6fba0"
   },
   "schema": 2,
-  "selfSha256": "475ef2e46bb80bca91bbc9be10d2b5f3c10a36d5a77e128b8081b3541fb653ad",
+  "selfSha256": "9400bc982f8cc58817a155c6cc94b5aba3dc92d2e561216ad2b0f0475f279051",
   "subject": {
     "path": "skills/content-writer/references/ai-writing-tells.md",
     "sha256": "45beca7f607e23a67f26267dc7b6a8f3b0ad2bfb423b0eb3205d1c2d2f531f1c"

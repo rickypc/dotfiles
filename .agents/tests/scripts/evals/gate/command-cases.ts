@@ -381,8 +381,8 @@ const registerCalibrateCases = (context: GateCommandContext): void => {
     'body',
   ].join('\n');
   const owner = {
-    artifacts: { atoms: [], comprehension: ['evals/skills/demo/comprehension/SKILL.json'] },
-    directory: 'evals/skills/demo/',
+    artifacts: { atoms: [], comprehension: ['corpus/skills/demo/comprehension/SKILL.json'] },
+    directory: 'corpus/skills/demo/',
     id: 'skill:demo',
     requiredLanes: ['atoms'],
   };

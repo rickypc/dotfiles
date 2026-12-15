@@ -44,13 +44,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/evals-rubric.json",
+    "path": "corpus/skills/skill-manager/comprehension/evals-rubric.json",
     "sha256": "ef3ed678e55e2d46aef9dddc2cad08b1f5dbd4de639221407020095b23e79b37"
   },
   "schema": 2,
-  "selfSha256": "e2c78d4a75137f2b96a11902ad1f9a67973b49c22fb684b6dac2bd4854d2a91d",
+  "selfSha256": "bcb732f2bc1868e85369ad04f32c94cf8686268460efc65b2f0b5483d2ef042e",
   "subject": {
-    "path": "evals/skills/skill-manager/rubric.md",
-    "sha256": "a6ada37a63dd06448cb63ec54ae008c28ddf947b7eee66bb1cde95a914ec4e3c"
+    "path": "corpus/skills/skill-manager/rubric.md",
+    "sha256": "e22a8da3e3dff1b72f15a15eeb43715138ffb2f7fcfdee1a42d0125d5f9a258a"
   }
 }

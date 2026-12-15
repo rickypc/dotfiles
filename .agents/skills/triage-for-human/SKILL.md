@@ -190,6 +190,6 @@ request -> threshold check -> build item manifest (payload per item, embedded in
   columns of one row with one verdict. An item carrying several artifacts must not need one route
   per file, and a variant whose payload cannot be read back must render `STALE` in its own column
   rather than borrow its sibling's text.
-- **Independent verifier:** `evals/skills/triage-for-human/cases.jsonl` is the frozen contract
+- **Independent verifier:** `corpus/skills/triage-for-human/cases.jsonl` is the frozen contract
   matrix; the worked example with the full distilled lesson list lives in
   [references/review-surface-lessons.md](references/review-surface-lessons.md).

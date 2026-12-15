@@ -36,11 +36,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-authoring-rules.json",
     "sha256": "fec142ab2b51876d6dde27bc64e89d3789dbaa90a8e22f1eb0db191fbccb61d4"
   },
   "schema": 2,
-  "selfSha256": "fbe1c20eb0eee2a4893b8326bca980e52ce9177074e6095ff70e6b9684914f5c",
+  "selfSha256": "ebd5332424c1ef6e2c22915047eecfe984931302abcd8551ec1b5c5a36f7688e",
   "subject": {
     "path": "skills/skill-manager/references/authoring-rules.md",
     "sha256": "5388dc07f4d9f7c0f303ac81a2f0871921cd656bf6647e7b01b89b7c2cc0f903"

@@ -20,13 +20,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/mandatory-task-log/comprehension/SKILL.json",
+    "path": "corpus/skills/mandatory-task-log/comprehension/SKILL.json",
     "sha256": "bcf9feab935c5962df7e3e8a16f6b0b2dd8a38e851ef05bc2c3ea995dd29ccdb"
   },
   "schema": 2,
-  "selfSha256": "72c5801a810d2469ff426bbda28dbfd306c0107c422bf97bd02d515f0daac8de",
+  "selfSha256": "bbfd0712d2f5e2afead663dde3ecee99b0c25ec4cdb6f768969701594b0a4975",
   "subject": {
     "path": "skills/mandatory-task-log/SKILL.md",
-    "sha256": "9d6a3e938db3593c0ec536a1d50b635b958fae66b16dbc8b1498c84aecc42b60"
+    "sha256": "011c2f23949471500103f8323c28b9be5c691f93ab5aa9f3d63866f43a85aead"
   }
 }

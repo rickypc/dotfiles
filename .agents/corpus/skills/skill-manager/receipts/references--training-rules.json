@@ -48,11 +48,11 @@
     "reason": "two resident train probes fail on the unchanged, band-canonical text and the band reflow moved no probe evidence"
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-training-rules.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-training-rules.json",
     "sha256": "1fdf920e824d5e390c2f5c796023707ecebeb8085879506040013077e7ffdfd6"
   },
   "schema": 2,
-  "selfSha256": "0c7afde5af52518b79fd5143e4e7d54ce4a08d216b30704de8c3bfa9e1877e4f",
+  "selfSha256": "4ba908f8c1fa1af3d609da08bb85ce0b6f85203defe061c84e4aeda6dc08a343",
   "subject": {
     "path": "skills/skill-manager/references/training-rules.md",
     "sha256": "d1214188a24bf1c02bc35e58981cb9ca32732f5875196191697305cb06d83cb7"

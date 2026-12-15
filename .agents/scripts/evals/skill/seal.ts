@@ -1,6 +1,5 @@
 import { appendFile, mkdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { corpusRelativeForRecorded } from '../../evals/corpus.js';
 import type { BehaviorRunAssertion } from '../../evals/engine/behavior/run.js';
 import { parseCapture, sealCase, sealedLineFor } from '../../evals/engine/behavior/seal.js';
 import { appendRowText, parseLedgerText } from '../../evals/engine/ledger.js';
@@ -42,13 +41,13 @@ const hardAssertionsOf = (cases: string, caseId: string): readonly BehaviorRunAs
 
 const ownerDirectory = (ownerId: string): string => {
   if (ownerId === 'root') {
-    return 'evals/';
+    return 'corpus/';
   }
   const skill = /^skill:([\w-]+)$/u.exec(ownerId)?.[1];
   if (skill === undefined) {
     throw new Error(`Unknown owner id: ${ownerId}`);
   }
-  return `evals/skills/${skill}/`;
+  return `corpus/skills/${skill}/`;
 };
 
 export const sealUsage = (): string =>
@@ -74,7 +73,7 @@ export const runSeal = async (
   ) {
     throw new Error(sealUsage());
   }
-  const directory = path.join(root, corpusRelativeForRecorded(ownerDirectory(ownerId)));
+  const directory = path.join(root, ownerDirectory(ownerId));
   const [cases, captureText] = await Promise.all([
     deps.readText(path.join(directory, 'cases.jsonl')),
     deps.readText(capturePath),

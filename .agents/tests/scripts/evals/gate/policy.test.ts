@@ -53,8 +53,8 @@ test('policyProblems keeps core probes, bounds swaps, and protects held-out coun
 const doc = 'skills/demo/SKILL.md';
 const target = {
   document: doc,
-  receiptPath: 'evals/skills/demo/receipts/SKILL.json',
-  setPath: 'evals/skills/demo/comprehension/SKILL.json',
+  receiptPath: 'corpus/skills/demo/receipts/SKILL.json',
+  setPath: 'corpus/skills/demo/comprehension/SKILL.json',
 };
 const atomMap = (sensitivity: unknown[]): string =>
   [
@@ -106,6 +106,6 @@ test.each([
     store.set('/r/corpus/skills/demo/atoms/SKILL.md', map);
   }
   const context = await policyContext(deps, target, true);
-  expect(context.blocked).toContain('no readable atom map at evals/skills/demo/atoms/SKILL.md');
+  expect(context.blocked).toContain('no readable atom map at corpus/skills/demo/atoms/SKILL.md');
   expect(context.core).toBeUndefined();
 });

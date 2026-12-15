@@ -162,7 +162,7 @@ atoms:
     tags: []
     textSha256: 0d881132ff333d116cfacea3152cd0d2268ab13408b68c02ddf98a53beb17148
 description: >-
-  Rule atoms placed in evals/skills/bun-test-generator/rubric.md; derived from
+  Rule atoms placed in corpus/skills/bun-test-generator/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -190,14 +190,14 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 2
     probeId: train-09
-source: evals/skills/bun-test-generator/rubric.md
+source: corpus/skills/bun-test-generator/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/bun-test-generator/rubric.md
+title: Atom map for corpus/skills/bun-test-generator/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/bun-test-generator/rubric.md`.
+Atoms for `corpus/skills/bun-test-generator/rubric.md`.
 
 | Atom           | Placements                           | Probes |
 | -------------- | ------------------------------------ | ------ |

@@ -233,6 +233,15 @@ completed-plan validator; the validator fails without it, and `import-plan` carr
 the knowledge base before retirement. The completion report's last block is the suggested commit
 message defined in Section 6; it prints after the `retiredTo` receipt and is advisory only.
 
+### Completed-plan knowledge lifecycle
+
+A completed plan's distilled lessons, the plan record, and the session task log all move into the
+configured private knowledge base before any artifact retires: the knowledge-base import-plan route
+carries the plan, and the knowledge-base capture route carries the ledger's distilled residue. Only
+after every knowledge-base receipt succeeds do the plan and the task log retire to the trash root,
+each with one manifest row. The knowledge-base step never precedes the task-log close, a pending
+plan never imports, and a session that never closes its task log never retires it.
+
 ## 6. Output & Completion Contract
 
 Use fresh evidence for every status claim: read complete command output and exit status, compare the

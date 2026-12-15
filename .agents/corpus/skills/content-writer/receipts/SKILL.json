@@ -41,7 +41,7 @@
   "evidence": {
     "counterfactual": {
       "probes": 3,
-      "seed": 1390761203
+      "seed": 1958133528
     }
   },
   "measurement": {
@@ -80,17 +80,17 @@
     "validationTotal": 0
   },
   "policy": {
-    "decision": "guard-only",
+    "decision": "perfect",
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/content-writer/comprehension/SKILL.json",
+    "path": "corpus/skills/content-writer/comprehension/SKILL.json",
     "sha256": "374ce80dd9ed6818d89c2d6268a8a46100694881b6c9d7f5c9ccf921ae913734"
   },
   "schema": 2,
-  "selfSha256": "4ba41648dbf51710360a2a3e5ace051f3bd40c588c1df629702a01a3b28b915e",
+  "selfSha256": "fc2ef81f6be2a79b329079d1853895939bc250fe277f3e419ab0e624cc736bcd",
   "subject": {
     "path": "skills/content-writer/SKILL.md",
-    "sha256": "62019bb9d490b18c740b47a01a4b8c628b2cc39c7fe6275b089a50ce9a5b1a04"
+    "sha256": "e4962ce2ab8d47475b251afd1e36f7aaf57897248f0d8ef31d90c15d0810e175"
   }
 }

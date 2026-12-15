@@ -154,8 +154,8 @@ const world = (extra: Record<string, string> = {}) => {
           ownerRow('root', 'evals/', ['corpus/comprehension/AGENTS.json'], ['AGENTS.md']),
           ownerRow(
             'skill:demo',
-            'evals/skills/demo/',
-            ['evals/skills/demo/comprehension/SKILL.json'],
+            'corpus/skills/demo/',
+            ['corpus/skills/demo/comprehension/SKILL.json'],
             [],
           ),
           null,
@@ -216,8 +216,8 @@ test('rebuild writes maps and manifest lists once, then reports unchanged', asyn
     owners: ({ artifacts: { atoms: string[] }; id: string } | null)[];
   };
   expect(root.owners.map((o) => o?.artifacts.atoms ?? null)).toEqual([
-    ['evals/atoms/AGENTS.md'],
-    ['evals/skills/demo/atoms/SKILL.md'],
+    ['corpus/atoms/AGENTS.md'],
+    ['corpus/skills/demo/atoms/SKILL.md'],
     null,
   ]);
   const again = await rebuildAtomMaps(fileSystem, '/r', { write: true });
@@ -282,10 +282,10 @@ test('rebuild refreshes the source hashes of a skill manifest together with the 
   const stale = json({
     artifacts: { atoms: [] },
     fingerprints: { sourceRubricSha256: 'stale' },
-    sourceRubric: 'evals/skills/demo/rubric.md',
+    sourceRubric: 'corpus/skills/demo/rubric.md',
     sources: [
       { sha256: 'stale', sourcePath: 'skills/demo/SKILL.md' },
-      { sha256: 'stale', sourcePath: 'evals/skills/demo/rubric.md' },
+      { sha256: 'stale', sourcePath: 'corpus/skills/demo/rubric.md' },
       null,
     ],
   });
@@ -303,7 +303,7 @@ test('rebuild refreshes the source hashes of a skill manifest together with the 
   };
   expect(written.sources).toEqual([
     { sha256: hashOf(source), sourcePath: 'skills/demo/SKILL.md' },
-    { sha256: hashOf(rubric), sourcePath: 'evals/skills/demo/rubric.md' },
+    { sha256: hashOf(rubric), sourcePath: 'corpus/skills/demo/rubric.md' },
     null,
   ]);
   expect(written.fingerprints.sourceRubricSha256).toBe(hashOf(rubric));
@@ -316,7 +316,7 @@ test('rebuild derives the case and activation fingerprints from their files', as
   const { fileSystem, files } = world({
     '/r/corpus/skills/demo/cases.jsonl': cases,
     '/r/corpus/skills/demo/manifest.json': json({
-      artifacts: { activationQueries: 5, atoms: [], cases: 'evals/skills/demo/cases.jsonl' },
+      artifacts: { activationQueries: 5, atoms: [], cases: 'corpus/skills/demo/cases.jsonl' },
       fingerprints: {
         activationQueriesSha256: 'kept',
         caseRetirementsSha256: 'manual',
@@ -410,15 +410,15 @@ test('writes YAML strings double-quoted so the repository formatter leaves the m
   expect(parseAtomMap(text)).toEqual(map);
 });
 
-const SKILL_SET = 'evals/skills/demo/comprehension/SKILL.json';
-const REF_SET = 'evals/skills/demo/comprehension/REF.json';
-const SKILL_MAP = 'evals/skills/demo/atoms/SKILL.md';
-const REF_MAP = 'evals/skills/demo/atoms/REF.md';
+const SKILL_SET = 'corpus/skills/demo/comprehension/SKILL.json';
+const REF_SET = 'corpus/skills/demo/comprehension/REF.json';
+const SKILL_MAP = 'corpus/skills/demo/atoms/SKILL.md';
+const REF_MAP = 'corpus/skills/demo/atoms/REF.md';
 
 const probeIdsOfSet = [{ evidence: 'final gate', id: 'p1' }];
 
 const twoSetWorld = (listed: string[]) => {
-  const row = ownerRow('skill:demo', 'evals/skills/demo/', [SKILL_SET, REF_SET], []);
+  const row = ownerRow('skill:demo', 'corpus/skills/demo/', [SKILL_SET, REF_SET], []);
   return world({
     '/r/corpus/manifest.json': json({
       owners: [{ ...row, artifacts: { ...row.artifacts, atoms: listed } }],
@@ -459,7 +459,7 @@ test('rebuild keeps the recorded list order when the set of maps is unchanged', 
 });
 
 test('rebuild writes a changed set of maps in sorted order', async () => {
-  const { fileSystem, files } = twoSetWorld(['evals/skills/demo/atoms/OLD.md']);
+  const { fileSystem, files } = twoSetWorld(['corpus/skills/demo/atoms/OLD.md']);
 
   const report = await rebuildAtomMaps(fileSystem, '/r', { ownerId: 'skill:demo', write: true });
 
@@ -474,7 +474,7 @@ test('ownerIdOfSet returns the owner whose comprehension set matches, or undefin
   const { fileSystem } = world();
 
   expect(await ownerIdOfSet(fileSystem, '/r', 'corpus/comprehension/AGENTS.json')).toBe('root');
-  expect(await ownerIdOfSet(fileSystem, '/r', 'evals/skills/demo/comprehension/SKILL.json')).toBe(
+  expect(await ownerIdOfSet(fileSystem, '/r', 'corpus/skills/demo/comprehension/SKILL.json')).toBe(
     'skill:demo',
   );
   expect(await ownerIdOfSet(fileSystem, '/r', 'corpus/comprehension/none.json')).toBeUndefined();

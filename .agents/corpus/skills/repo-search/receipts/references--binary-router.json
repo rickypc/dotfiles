@@ -52,11 +52,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/repo-search/comprehension/references-binary-router.json",
+    "path": "corpus/skills/repo-search/comprehension/references-binary-router.json",
     "sha256": "b355ef2927220b8ff98768e15bbbf1d45464b0a17ef3d422dd4c6dba14b97828"
   },
   "schema": 2,
-  "selfSha256": "005533fc9602044b95883795eaf09da70eaa56e9c8d8d27b59b646136910ee5d",
+  "selfSha256": "a90d2a0c0d758bf26cf3fe9b64455d979a5f24823dd8604ceb748fa6aa7a1841",
   "subject": {
     "path": "skills/repo-search/references/binary-router.md",
     "sha256": "ee93f2df0561e82a8d9cb1c7e8ff4443f5c0ecb3cb828334163e6ea087cbfd46"

@@ -84,11 +84,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/bun-test-generator/comprehension/SKILL.json",
+    "path": "corpus/skills/bun-test-generator/comprehension/SKILL.json",
     "sha256": "ce9973b4f2ca30f8cac566e334cbaa61db6e18c9d0fcd44d600a692ecae0907b"
   },
   "schema": 2,
-  "selfSha256": "0e450c122b93198add1d912ce5abf9c0822778c5caf3561a60d79629cea77ff9",
+  "selfSha256": "2c3980903d020dcd6b04fd47010017e9cdce7ae4f50768a11b4daa35540db0eb",
   "subject": {
     "path": "skills/bun-test-generator/SKILL.md",
     "sha256": "32713b06b27596912c82d976d410b2033cc20b8f76a4de5de130615455f2d891"

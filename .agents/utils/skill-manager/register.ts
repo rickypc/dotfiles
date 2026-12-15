@@ -1,4 +1,3 @@
-import { corpusRelativeForRecorded } from '../../scripts/evals/corpus.js';
 import { sha256Hex } from '../../scripts/evals/engine/seal.js';
 import { isRecord, readOptional } from '../../scripts/evals/engine/shared.js';
 import type { FileSystem } from '../filesystem.js';
@@ -81,17 +80,11 @@ const refreshNode = async (
   root: string,
 ): Promise<void> => {
   if (typeof node.sourcePath === 'string' && typeof node.sha256 === 'string') {
-    const text = await readOptional(
-      fileSystem,
-      `${root}/${corpusRelativeForRecorded(node.sourcePath)}`,
-    );
+    const text = await readOptional(fileSystem, `${root}/${node.sourcePath}`);
     node.sha256 = text === undefined ? node.sha256 : sha256Hex(text);
   }
   if (typeof node.setPath === 'string' && Array.isArray(node.queryIds)) {
-    const text = await readOptional(
-      fileSystem,
-      `${root}/${corpusRelativeForRecorded(node.setPath)}`,
-    );
+    const text = await readOptional(fileSystem, `${root}/${node.setPath}`);
     if (text !== undefined) {
       const ids = queryIdsOf(text);
       node.queryIds = ids;
@@ -120,8 +113,8 @@ const requireFiles = async (
   document: string,
 ): Promise<void> => {
   const { base, skill } = parseDocument(document);
-  const needed = [document, `evals/skills/${skill}/comprehension/references-${base}.json`];
-  const roomFiles = needed.map(corpusRelativeForRecorded);
+  const needed = [document, `corpus/skills/${skill}/comprehension/references-${base}.json`];
+  const roomFiles = needed;
   for (const [index, file] of needed.entries()) {
     if (!(await fileSystem.exists(`${root}/${roomFiles[index]}`))) {
       throw new Error(`Register needs ${file} to exist first.`);
@@ -170,14 +163,14 @@ const insertClones = (node: unknown, pairs: readonly Substitution[]): void => {
 };
 
 const substitutionsFor = (skill: string, base: string): readonly Substitution[] => [
-  [`evals/skills/${skill}/atoms/SKILL.md`, `evals/skills/${skill}/atoms/references-${base}.md`],
+  [`corpus/skills/${skill}/atoms/SKILL.md`, `corpus/skills/${skill}/atoms/references-${base}.md`],
   [
-    `evals/skills/${skill}/comprehension/SKILL.json`,
-    `evals/skills/${skill}/comprehension/references-${base}.json`,
+    `corpus/skills/${skill}/comprehension/SKILL.json`,
+    `corpus/skills/${skill}/comprehension/references-${base}.json`,
   ],
   [
-    `evals/skills/${skill}/receipts/SKILL.json`,
-    `evals/skills/${skill}/receipts/references--${base}.json`,
+    `corpus/skills/${skill}/receipts/SKILL.json`,
+    `corpus/skills/${skill}/receipts/references--${base}.json`,
   ],
   [`skills/${skill}/SKILL.md`, `skills/${skill}/references/${base}.md`],
 ];
@@ -193,12 +186,12 @@ export const registerDocuments = async (
   }
   const skills = [...new Set(documents.map((document) => parseDocument(document).skill))];
   const manifests = [
-    'evals/manifest.json',
-    ...skills.map((s) => `evals/skills/${s}/manifest.json`),
+    'corpus/manifest.json',
+    ...skills.map((s) => `corpus/skills/${s}/manifest.json`),
   ];
   for (const manifestPath of manifests) {
     const manifest: unknown = JSON.parse(
-      await fileSystem.readFile(`${agentsRoot}/${corpusRelativeForRecorded(manifestPath)}`, 'utf8'),
+      await fileSystem.readFile(`${agentsRoot}/${manifestPath}`, 'utf8'),
     );
     for (const document of documents) {
       const { base, skill } = parseDocument(document);
@@ -207,11 +200,7 @@ export const registerDocuments = async (
     await refresh(manifest, fileSystem, agentsRoot);
     dedupe(manifest);
     if (options.write) {
-      await fileSystem.writeFile(
-        `${agentsRoot}/${corpusRelativeForRecorded(manifestPath)}`,
-        formatJson(manifest),
-        'utf8',
-      );
+      await fileSystem.writeFile(`${agentsRoot}/${manifestPath}`, formatJson(manifest), 'utf8');
     }
   }
   return { documents, manifests, written: options.write };

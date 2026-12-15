@@ -55,7 +55,7 @@ const rootManifestText = JSON.stringify({
   evaluationId: '7c7628f9-e5d2-4062-a785-803e607b1e06',
   owners: [
     {
-      artifacts: { cases: 'evals/cases.jsonl' },
+      artifacts: { cases: 'corpus/cases.jsonl' },
       id: 'root',
       requiredLanes: ['behavior'],
     },
@@ -247,7 +247,7 @@ test('CLI binds expected cases to the root manifest', async () => {
   );
   expect(
     run(['expected', '/cases.jsonl', '/metadata.json', 'train', '/sessions.jsonl']),
-  ).rejects.toThrow('does not match evals/manifest.json');
+  ).rejects.toThrow('does not match corpus/manifest.json');
   files.set('/metadata.json', JSON.stringify(metadata));
   files.set(BEHAVIOR_RUN_ROOT_MANIFEST_PATH, JSON.stringify({}));
   expect(
@@ -335,7 +335,7 @@ test('CLI seals runId-linked captures as provisional receipts', async () => {
   );
   expect(
     run(['seal', '/cases.jsonl', '/expected.json', '/target.jsonl', '/grader.jsonl']),
-  ).rejects.toThrow('does not match evals/manifest.json');
+  ).rejects.toThrow('does not match corpus/manifest.json');
   files.set('/expected.json', expectedText);
   await run(['seal', '/cases.jsonl', '/expected.json', '/target.jsonl', '/grader.jsonl']);
   const receipt = JSON.parse(getOutput()) as {
@@ -406,7 +406,7 @@ const aggregateReceiptForRun = (runIndex: number): Record<string, unknown> => {
 
 test('CLI aggregates the manifest-required run count and links each case to its runId', async () => {
   const files = new Map<string, string>([
-    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
+    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}corpus/cases.jsonl`, caseText],
     [BEHAVIOR_RUN_ROOT_MANIFEST_PATH, rootManifestText],
     [
       '/run-receipts.jsonl',
@@ -504,9 +504,9 @@ test('CLI aggregates the manifest-required run count and links each case to its 
 });
 
 test('CLI keeps the aggregate as one sealed ledger row and leaves stdout unchanged', async () => {
-  const sealsPath = `${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/behavior-seals.jsonl`;
+  const sealsPath = `${BEHAVIOR_RUN_AGENTS_ROOT_PATH}corpus/behavior-seals.jsonl`;
   const files = new Map<string, string>([
-    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
+    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}corpus/cases.jsonl`, caseText],
     [BEHAVIOR_RUN_ROOT_MANIFEST_PATH, rootManifestText],
     [
       '/run-receipts.jsonl',
@@ -544,7 +544,7 @@ test('CLI keeps the aggregate as one sealed ledger row and leaves stdout unchang
 
 test('CLI requires one manifest-owned behavior case matrix for aggregation', async () => {
   const files = new Map<string, string>([
-    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
+    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}corpus/cases.jsonl`, caseText],
     [BEHAVIOR_RUN_ROOT_MANIFEST_PATH, rootManifestText],
     ['/run-receipts.jsonl', ''],
   ]);
@@ -567,8 +567,8 @@ test('CLI requires one manifest-owned behavior case matrix for aggregation', asy
     run({
       evaluationId: metadata.evaluationId,
       owners: [
-        { artifacts: { cases: 'evals/cases.jsonl' }, id: 'root', requiredLanes: ['behavior'] },
-        { artifacts: { cases: 'evals/cases.jsonl' }, id: 'root', requiredLanes: ['behavior'] },
+        { artifacts: { cases: 'corpus/cases.jsonl' }, id: 'root', requiredLanes: ['behavior'] },
+        { artifacts: { cases: 'corpus/cases.jsonl' }, id: 'root', requiredLanes: ['behavior'] },
       ],
       policy: { behaviorRunsPerCase: 3 },
     }),
@@ -576,7 +576,7 @@ test('CLI requires one manifest-owned behavior case matrix for aggregation', asy
   expect(
     run({
       evaluationId: metadata.evaluationId,
-      owners: [{ artifacts: { cases: 'evals/cases.jsonl' }, id: 'root', requiredLanes: [] }],
+      owners: [{ artifacts: { cases: 'corpus/cases.jsonl' }, id: 'root', requiredLanes: [] }],
       policy: { behaviorRunsPerCase: 3 },
     }),
   ).rejects.toThrow('no behavior lane or case artifact');
@@ -584,7 +584,11 @@ test('CLI requires one manifest-owned behavior case matrix for aggregation', asy
     run({
       evaluationId: metadata.evaluationId,
       owners: [
-        { artifacts: { cases: 'evals/../outside.jsonl' }, id: 'root', requiredLanes: ['behavior'] },
+        {
+          artifacts: { cases: 'corpus/../outside.jsonl' },
+          id: 'root',
+          requiredLanes: ['behavior'],
+        },
       ],
       policy: { behaviorRunsPerCase: 3 },
     }),
@@ -825,9 +829,9 @@ test('CLI main uses the filesystem and reports usage through the help route', as
 });
 
 test('CLI main keeps an aggregate beside the owner cases through the filesystem', async () => {
-  const sealsPath = `${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/behavior-seals.jsonl`;
+  const sealsPath = `${BEHAVIOR_RUN_AGENTS_ROOT_PATH}corpus/behavior-seals.jsonl`;
   const files = new Map<string, string>([
-    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}evals/cases.jsonl`, caseText],
+    [`${BEHAVIOR_RUN_AGENTS_ROOT_PATH}corpus/cases.jsonl`, caseText],
     [BEHAVIOR_RUN_ROOT_MANIFEST_PATH, rootManifestText],
     [
       '/run-receipts.jsonl',

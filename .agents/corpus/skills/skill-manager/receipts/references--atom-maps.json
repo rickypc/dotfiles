@@ -20,13 +20,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-atom-maps.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-atom-maps.json",
     "sha256": "883c39e306238289bb17dba8df15904e4acf1162375e1bf2f26fcf86c939a6e9"
   },
   "schema": 2,
-  "selfSha256": "abe191c93d31d8e6805035dee24afc710a528ba86f1d64654ed6d977a76a68c6",
+  "selfSha256": "2d7e745c9d36e6aadc8250c424904b1e5efb7f1e72cc94a3348d4a74292fbc20",
   "subject": {
     "path": "skills/skill-manager/references/atom-maps.md",
-    "sha256": "73b33cbabc77c2d2190b709be0472af60e7a1c0bd584c644febb575bec01cb26"
+    "sha256": "eb55f1028ec0e2baf4fed81b787008993233f2a3fc104e994290e1e11cbaf644"
   }
 }

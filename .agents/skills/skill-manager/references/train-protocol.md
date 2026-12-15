@@ -8,10 +8,10 @@ credential, or model identifier is configured, read, or embedded.
 
 ## 1. What is trained and what is measured
 
-| Track      | Edited surface              | Metric owner                                | Never-worse rule                               |
-| ---------- | --------------------------- | ------------------------------------------- | ---------------------------------------------- |
-| Activation | `description`, routing text | `evals/skills/<skill>/trigger-queries.json` | `train measure` gate returns `accepted`        |
-| Contract   | `SKILL.md` body, references | `evals/skills/<skill>/cases.jsonl` matrix   | `train measure --track contract` is `accepted` |
+| Track      | Edited surface              | Metric owner                                 | Never-worse rule                               |
+| ---------- | --------------------------- | -------------------------------------------- | ---------------------------------------------- |
+| Activation | `description`, routing text | `corpus/skills/<skill>/trigger-queries.json` | `train measure` gate returns `accepted`        |
+| Contract   | `SKILL.md` body, references | `corpus/skills/<skill>/cases.jsonl` matrix   | `train measure --track contract` is `accepted` |
 
 Both tracks share these blocking hard checks: `validate` frontmatter, candidate and challenge matrix
 receipts, a balanced query set named for the skill, at most 500 lines in `SKILL.md`, and a
@@ -128,15 +128,16 @@ re-baseline to hide a loss.
 Comprehension sets live at:
 
 - A Markdown file in a global skill package:
-  `<agents-root>/evals/skills/<skill>/comprehension/<source-key>.json`; in a supported project-local
-  skill package: `<project-agents-root>/skills/<skill>/evals/comprehension/<source-key>.json`.
+  `<agents-root>/corpus/skills/<skill>/comprehension/<source-key>.json`; in a supported
+  project-local skill package:
+  `<project-agents-root>/skills/<skill>/evals/comprehension/<source-key>.json`.
 - An `AGENTS*`, `CLAUDE*`, or `GEMINI*` root instruction file in the global agents scope:
-  `<agents-root>/evals/comprehension/<name>.json`, where `<name>` is the file name without `.md`.
+  `<agents-root>/corpus/comprehension/<name>.json`, where `<name>` is the file name without `.md`.
   For example, `CLAUDE.md` uses `CLAUDE.json` in the `comprehension` directory.
 - A project-root instruction file, including `AGENTS.override.md`:
-  `<project-agents-root>/evals/comprehension/<name>.json`, with `<name>` as above without `.md`. Its
-  `target` is relative to the set file, for example `../../../AGENTS.override.md`. Its `skill_name`
-  is `instructions--<name lowercased>`.
+  `<project-agents-root>/corpus/comprehension/<name>.json`, with `<name>` as above without `.md`.
+  Its `target` is relative to the set file, for example `../../../AGENTS.override.md`. Its
+  `skill_name` is `instructions--<name lowercased>`.
 
 `train bundle <set.json>` prints the live document and the blind questions from the set's lettered
 multiple-choice probes; the child answers each question with one option letter in an `answer` field.
@@ -145,9 +146,9 @@ Read [objective-reader.md](objective-reader.md) when running or debugging the ob
 
 - `bun <agents-root>/scripts/evals/index.ts record` measures each changed instruction document and
   writes receipts only for a never-worse result: root instruction receipts at
-  `evals/receipts/<document>.json`, global skill-document receipts at
-  `evals/skills/<skill>/receipts/<source-key>.json`, and aggregate description routing at
-  `evals/skills/_catalog/receipts/activation.json`. `... scripts/evals/index.ts verify` runs in the
+  `corpus/receipts/<document>.json`, global skill-document receipts at
+  `corpus/skills/<skill>/receipts/<source-key>.json`, and aggregate description routing at
+  `corpus/skills/_catalog/receipts/activation.json`. `... scripts/evals/index.ts verify` runs in the
   final gate with no GPU: it fails when a document or its comprehension set changed after its
   receipt, a receipt was edited, or a recorded result is worse than its baseline.
   `bun <agents-root>/scripts/evals/index.ts measure <document-path>` writes the static measurement
@@ -162,8 +163,8 @@ Read [objective-reader.md](objective-reader.md) when running or debugging the ob
   and receipts live under that root. Use the same flag with `verify`. Skill descriptions are not
   gated for a project root.
 - `record descriptions` has the reader route every query from each
-  `evals/skills/<skill>/trigger-queries.json` through the full catalog and stores one receipt at
-  `evals/skills/_catalog/receipts/activation.json`. One edit moves other skills' probes, so routing
+  `corpus/skills/<skill>/trigger-queries.json` through the full catalog and stores one receipt at
+  `corpus/skills/_catalog/receipts/activation.json`. One edit moves other skills' probes, so routing
   compares score totals: the train total and the held-out validation total must not fall, and a
   catalog that still has failing queries must gain. The reader accepts a skill name in any case and
   with `-`, `_`, or a space between words, so `review_changes` counts as review-changes.
@@ -219,7 +220,7 @@ Each attempt is one bounded edit, measured against the baseline snapshot, not gi
 ## 10. Contract track
 
 - `train measure <skill-path> --track contract` takes no responses file. It checks `SKILL.md`
-  against `<agents-root>/evals/skills/<skill>/cases.jsonl` deterministically.
+  against `<agents-root>/corpus/skills/<skill>/cases.jsonl` deterministically.
 - Each assertion is one record with the id `<case-id>:<kind>:<index>`. Candidate cases score the
   train split; challenge cases score the validation split. One run is one pass or one failure.
 - The ledger is `<skill>-contract.json` under the ledger root. The gate, snapshot, edit cap, and

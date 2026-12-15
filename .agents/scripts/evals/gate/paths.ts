@@ -1,7 +1,7 @@
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { keptSkillDirectoryNames } from '../../../utils/scan-ignore.js';
-import { CORPUS_DIRECTORY, RECORDED_CORPUS_DIRECTORY } from '../corpus.js';
+import { CORPUS_DIRECTORY } from '../corpus.js';
 
 export interface GateTarget {
   readonly document: string;
@@ -32,14 +32,6 @@ export const CATALOG_ROUTING_RECEIPT = path.join(
   'activation.json',
 );
 
-/** The recorded form of the catalog routing receipt path, which frozen rows carry verbatim. */
-export const RECORDED_CATALOG_ROUTING_RECEIPT = path.join(
-  RECORDED_CORPUS_DIRECTORY,
-  'skills',
-  '_catalog',
-  'receipts',
-  'activation.json',
-);
 export const ROOT_DOCUMENT_PATTERN = /^(AGENTS|CLAUDE|GEMINI)[^/]*\.md$/u;
 
 export const isGlobalAgentsRoot = (agentsRoot: string): boolean =>
@@ -63,17 +55,6 @@ export const receiptPathFor = (document: string, central = false): string => {
 
 export const routingReceiptPathFor = (central = false): string =>
   central ? CATALOG_ROUTING_RECEIPT : ROUTING_RECEIPT;
-
-/** The recorded form of the catalog routing receipt path, which frozen rows carry verbatim. */
-export const RECORDED_ROUTING_RECEIPT = path.join(
-  RECORDED_CORPUS_DIRECTORY,
-  'receipts',
-  'activation.json',
-);
-
-/** The recorded routing receipt path for one source; ledger rows and manifests carry it verbatim. */
-export const recordedRoutingReceiptPathFor = (central = false): string =>
-  central ? RECORDED_CATALOG_ROUTING_RECEIPT : RECORDED_ROUTING_RECEIPT;
 
 export const routingSkillTarget = (skill: string, central = false): GateTarget => ({
   document: path.join('skills', skill, 'SKILL.md'),

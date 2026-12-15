@@ -59,12 +59,12 @@
   },
   "probeSet": {
     "path": "corpus/skills/skill-manager/comprehension/SKILL.json",
-    "sha256": "a28ee751a249b65b4d64cbd68dca4f35182773a55555d29a7ab3d4dcc04ab1e1"
+    "sha256": "580fc4f2bb0fe69e43520c6a574931b3a85f7795619c25378666b6a2d721a3af"
   },
   "schema": 2,
-  "selfSha256": "2290b36daf57e86093fcd47e79c84fc56d5b33fd99d5fb57ca54f3b57c548a3f",
+  "selfSha256": "3773d7bccd843d3c90fc4567fd13355e585b93961499cdf4236e1de2ce058a10",
   "subject": {
     "path": "skills/skill-manager/SKILL.md",
-    "sha256": "5c9abbd8792d9613b3eea33d0072a5f63ee32cd8d01f3d68babadc0e54a778fc"
+    "sha256": "5725fc9fc9abf409dae09709698fa964bd50f0f1dfa2e141b22b38518e49b1dc"
   }
 }

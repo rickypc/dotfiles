@@ -109,6 +109,12 @@ Reusable logic lives in `<agents-root>/utils/task-log/`; the script stays a thin
 - **Tangents are handed off, never absorbed silently.** A tangent is legitimate work that must not
   consume the current session's context. Hand off one self-contained prompt built by `handoff`;
   richer is safer than shorter, because the receiving session owns none of this conversation.
+- **A completed plan distills the ledger, then retires it.** When the plan that owns the in-flight
+  work completes, the ledger's distilled lessons and residue move into the private knowledge base
+  first. Only after every knowledge-base receipt succeeds does the ledger retire to the trash root
+  with one manifest row naming its source, destination, sha256, reason, and replacing route. The
+  knowledge-base step never precedes the distillation, and a ledger that never distills never
+  retires.
 
 ## 4. Input & Context Schema
 
@@ -184,6 +190,6 @@ request -> resolve ledger root and slug -> open or scaffold ledger
   right.
 - **Independent verifier:** `verify` walks referenced paths, `stale --check` recomputes payload age
   against generator mtime, `archive` lists moved generations, and the frozen matrix in
-  `evals/skills/mandatory-task-log/` verifies this contract. Read
+  `corpus/skills/mandatory-task-log/` verifies this contract. Read
   [lessons-from-the-producing-session.md](references/lessons-from-the-producing-session.md) for the
   eleven producing-session lessons this contract is built from.

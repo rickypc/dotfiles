@@ -1,6 +1,5 @@
 import { errorMessage } from '../../../../utils/cli/errors.js';
 import type { FileSystem } from '../../../../utils/filesystem.js';
-import { corpusRelativeForRecorded } from '../../corpus.js';
 import { isRecord } from '../shared.js';
 import {
   type AtomCheckPolicy,
@@ -79,10 +78,7 @@ const retirementsOf = async (
   directory: string,
 ): Promise<ReadonlySet<string>> => {
   try {
-    const file = await readJson(
-      reader,
-      `${root}/${corpusRelativeForRecorded(`${directory}retirements.json`)}`,
-    );
+    const file = await readJson(reader, `${root}/${`${directory}retirements.json`}`);
     const rows = isRecord(file) && Array.isArray(file.retirements) ? file.retirements : [];
     return new Set(
       rows.flatMap((row) =>
@@ -118,15 +114,13 @@ const auditMap = async (
   mapPath: string,
   policy: AtomCheckPolicy,
 ): Promise<MapAudit> => {
-  const map = parseAtomMap(
-    await reader.readFile(`${root}/${corpusRelativeForRecorded(mapPath)}`, 'utf8'),
-  );
+  const map = parseAtomMap(await reader.readFile(`${root}/${mapPath}`, 'utf8'));
   const setPath = owner.sets.find((path) => baseName(path) === baseName(mapPath));
   if (setPath === undefined) {
     throw new Error(`No comprehension set matches ${mapPath}.`);
   }
-  const probeIds = await activeProbeIdsOf(reader, `${root}/${corpusRelativeForRecorded(setPath)}`);
-  const source = await reader.readFile(`${root}/${corpusRelativeForRecorded(map.source)}`, 'utf8');
+  const probeIds = await activeProbeIdsOf(reader, `${root}/${setPath}`);
+  const source = await reader.readFile(`${root}/${map.source}`, 'utf8');
   const recordedRetirements = await retirementsOf(reader, root, owner.directory);
   const linked = new Set(map.atoms.flatMap((atom) => atom.probeIds));
   return {

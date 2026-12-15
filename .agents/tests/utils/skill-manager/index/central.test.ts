@@ -135,20 +135,20 @@ const centralSkillFixtureFor = (
   const triggerQueries = triggerQueriesFor();
   const casesManifest = {
     artifacts: {
-      activationQueries: 'evals/skills/demo/trigger-queries.json',
-      cases: 'evals/skills/demo/cases.jsonl',
+      activationQueries: 'corpus/skills/demo/trigger-queries.json',
+      cases: 'corpus/skills/demo/cases.jsonl',
       comprehension: [
         {
           queryCount: 4,
           queryIds,
-          setPath: 'evals/skills/demo/comprehension/SKILL.json',
+          setPath: 'corpus/skills/demo/comprehension/SKILL.json',
           sourcePath: 'skills/demo/SKILL.md',
         },
         {
           queryCount: 4,
           queryIds,
-          setPath: 'evals/skills/demo/comprehension/evals-rubric.json',
-          sourcePath: 'evals/skills/demo/rubric.md',
+          setPath: 'corpus/skills/demo/comprehension/evals-rubric.json',
+          sourcePath: 'corpus/skills/demo/rubric.md',
         },
       ],
     },
@@ -161,12 +161,12 @@ const centralSkillFixtureFor = (
     ownerId: 'skill:demo',
     requiredLanes: ['contract', 'behavior', 'comprehension', 'activation'],
     schemaVersion: 2,
-    scope: 'evals/skills/demo/',
-    sharedRubric: 'evals/rubric.md',
-    sourceRubric: 'evals/skills/demo/rubric.md',
+    scope: 'corpus/skills/demo/',
+    sharedRubric: 'corpus/rubric.md',
+    sourceRubric: 'corpus/skills/demo/rubric.md',
     sources: [
       { sha256: sha256For(skillSource), sourcePath: 'skills/demo/SKILL.md' },
-      { sha256: sha256For(sourceRubric), sourcePath: 'evals/skills/demo/rubric.md' },
+      { sha256: sha256For(sourceRubric), sourcePath: 'corpus/skills/demo/rubric.md' },
     ],
   };
   const manifest = manifestOverride === null ? undefined : (manifestOverride ?? casesManifest);
@@ -415,13 +415,18 @@ test('validates a global skill from its central manifest and ignores package-loc
 
 const atomsMessage = 'atoms lane and atoms artifacts must be declared together';
 const mapsMessage = 'atom maps must be unique Markdown paths';
-const atomMap = 'evals/skills/demo/atoms/SKILL.md';
+const atomMap = 'corpus/skills/demo/atoms/SKILL.md';
 
 test.each([
   ['atoms artifacts without the atoms lane', undefined, [], atomsMessage],
   ['atoms lane without atoms artifacts', ['contract', 'atoms'], undefined, atomsMessage],
   ['atom map outside the owner scope', ['atoms'], ['corpus/atoms/SKILL.md'], mapsMessage],
-  ['atom map that is not Markdown', ['atoms'], ['evals/skills/demo/atoms/SKILL.json'], mapsMessage],
+  [
+    'atom map that is not Markdown',
+    ['atoms'],
+    ['corpus/skills/demo/atoms/SKILL.json'],
+    mapsMessage,
+  ],
   ['duplicate atom maps', ['atoms'], [atomMap, atomMap], mapsMessage],
   ['atom maps that are not a list', ['atoms'], atomMap, mapsMessage],
 ])('rejects an inconsistent atoms lane: %s', async (_name, lanes, maps, message) => {
@@ -440,7 +445,7 @@ test.each([
   expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(message);
 });
 
-test.each([[[]], [['evals/skills/demo/atoms/SKILL.md']]])(
+test.each([[[]], [['corpus/skills/demo/atoms/SKILL.md']]])(
   'accepts a declared atoms lane with atom maps %j',
   async (maps) => {
     const fixture = centralSkillFixtureFor();
@@ -466,16 +471,16 @@ test('fails closed when a global skill manifest is missing despite complete lega
 test('rejects a central skill artifact path that escapes its owner scope', async () => {
   const fixture = centralSkillFixtureFor({
     artifacts: {
-      activationQueries: 'evals/skills/demo/trigger-queries.json',
+      activationQueries: 'corpus/skills/demo/trigger-queries.json',
       cases: '../../../../outside.jsonl',
       comprehension: [],
     },
     manifestVersion: 1,
     ownerId: 'skill:demo',
     schemaVersion: 2,
-    scope: 'evals/skills/demo/',
-    sharedRubric: 'evals/rubric.md',
-    sourceRubric: 'evals/skills/demo/rubric.md',
+    scope: 'corpus/skills/demo/',
+    sharedRubric: 'corpus/rubric.md',
+    sourceRubric: 'corpus/skills/demo/rubric.md',
     sources: [],
   });
   expect(validateSkillEvaluations(fixture.fileSystem, fixture.skillPath)).rejects.toThrow(
@@ -544,7 +549,7 @@ test('rejects malformed central artifact and comprehension mappings', async () =
         const rows = artifacts.comprehension as Record<string, unknown>[];
         rows[0] = {
           ...rows[0],
-          setPath: 'evals/skills/demo/comprehension/../../../../outside.json',
+          setPath: 'corpus/skills/demo/comprehension/../../../../outside.json',
         };
       },
       'escapes its owner scope',

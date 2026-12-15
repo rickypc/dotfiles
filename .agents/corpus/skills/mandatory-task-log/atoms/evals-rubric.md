@@ -66,7 +66,7 @@ atoms:
     tags: []
     textSha256: 192eeb0915f3198384c90038291656349a4924f3b39a17458806b1a71b20f9ca
 description: >-
-  Rule atoms placed in evals/skills/mandatory-task-log/rubric.md; derived from
+  Rule atoms placed in corpus/skills/mandatory-task-log/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
 sensitivity:
@@ -79,14 +79,14 @@ sensitivity:
   - mutantsFlipped: 0
     mutantsTried: 1
     probeId: validation-01
-source: evals/skills/mandatory-task-log/rubric.md
+source: corpus/skills/mandatory-task-log/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/mandatory-task-log/rubric.md
+title: Atom map for corpus/skills/mandatory-task-log/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/mandatory-task-log/rubric.md`.
+Atoms for `corpus/skills/mandatory-task-log/rubric.md`.
 
 | Atom           | Placements                           | Probes |
 | -------------- | ------------------------------------ | ------ |

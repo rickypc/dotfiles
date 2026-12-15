@@ -37,7 +37,7 @@ test('dispatches the comprehension route to the maintain lane', async () => {
   );
   const draft = JSON.parse(write.mock.calls[0]?.[0] as string);
   expect(draft.status).toBe('written');
-  expect(draft.setPath).toBe('evals/skills/demo/comprehension/SKILL.json');
+  expect(draft.setPath).toBe('corpus/skills/demo/comprehension/SKILL.json');
   expect(draft.probeCount).toBe(4);
   expect(memory.files.get('/r/corpus/skills/demo/comprehension/SKILL.json')).toContain(
     '"kind": "comprehension"',

@@ -46,11 +46,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
+    "path": "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json",
     "sha256": "6adffe93217261b5b2fa02f0eb12f99e483560634e0faa27cbf5bd936cd4e332"
   },
   "schema": 2,
-  "selfSha256": "fcdee636a5729ee4b741592bf23b52055c93b4c0304fe4acdd5ac32b1684b488",
+  "selfSha256": "ae0a763b18668119262b21ad53f9876dc9de631a7c8fdedc848f17cd29f38f5e",
   "subject": {
     "path": "skills/aidx/references/engineering-execution-contract.md",
     "sha256": "1d89b162992d2a0af86492772c3f787f35c3bb022ddb4553a110951797206696"

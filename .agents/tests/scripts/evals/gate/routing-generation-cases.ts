@@ -192,7 +192,7 @@ const registerCatalogGenerationInvocationUniquenessTests = (context: CentralTest
     const manifest = catalogManifestJson(CATALOG_TRIGGER_PATH, {
       inputs: {
         activationSets: skills.map((skill) => ({
-          path: `evals/skills/${skill}/trigger-queries.json`,
+          path: `corpus/skills/${skill}/trigger-queries.json`,
           skill,
         })),
       },

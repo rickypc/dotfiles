@@ -42,13 +42,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/frontend-design/comprehension/evals-rubric.json",
+    "path": "corpus/skills/frontend-design/comprehension/evals-rubric.json",
     "sha256": "9be5a8eedba18a83f4ee424a13889980ffdb185ba8b93eb08e3f976de3054bac"
   },
   "schema": 2,
-  "selfSha256": "fcfcce982d08acd480d329e2c0737851404f9d445e1c585a638b18a43dab184e",
+  "selfSha256": "a2a259dcaf02a36e681c9319ed519e763f5ccb00d8992b4095908ef3b63f812c",
   "subject": {
-    "path": "evals/skills/frontend-design/rubric.md",
+    "path": "corpus/skills/frontend-design/rubric.md",
     "sha256": "112c8b352889c0adee43390019a323ad3c93a504b022445bc15271d4f75ee7f9"
   }
 }

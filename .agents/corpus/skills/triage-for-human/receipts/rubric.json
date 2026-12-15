@@ -42,13 +42,13 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/triage-for-human/comprehension/evals-rubric.json",
+    "path": "corpus/skills/triage-for-human/comprehension/evals-rubric.json",
     "sha256": "8fd66ad8a58b5e6dc68842ec885c938f809137820588c7764e9e20b7466d5e4c"
   },
   "schema": 2,
-  "selfSha256": "178c1d01d76f1d25774acfcc869b5ea8f726ea7b036f10c66f301edcc8045945",
+  "selfSha256": "785bf237b9d2f93a054dbe7ca51239a9dd5787438bd0abf749d88745fc75c78c",
   "subject": {
-    "path": "evals/skills/triage-for-human/rubric.md",
+    "path": "corpus/skills/triage-for-human/rubric.md",
     "sha256": "2bb34f2db8876beee9d5e37a88d5901c5b084c037e40b3b1b69c976c91017a3f"
   }
 }

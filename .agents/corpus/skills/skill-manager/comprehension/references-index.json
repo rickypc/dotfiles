@@ -31,10 +31,10 @@
       "split": "validation"
     },
     {
-      "evidence": "`../evals/rubric.md` - evaluation-surface rules and independent evidence expectations.",
+      "evidence": "`../corpus/rubric.md` - evaluation-surface rules and independent evidence expectations.",
       "expected": "B",
       "id": "validation-02",
-      "query": "An agent wants the evaluation-surface rules and independent evidence expectations. Where does the map send it?\nA) skill-lifecycle.md\nB) ../evals/rubric.md\nC) train-protocol.md\nD) ../evals/cases.jsonl",
+      "query": "An agent wants the evaluation-surface rules and independent evidence expectations. Where does the map send it?\nA) skill-lifecycle.md\nB) ../corpus/rubric.md\nC) train-protocol.md\nD) ../corpus/cases.jsonl",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -42,14 +42,14 @@
       "evidence": "[skill-lifecycle.md](skill-lifecycle.md) - create, update, rename, and closeout method.",
       "expected": "C",
       "id": "train-04",
-      "query": "An agent needs two things: the closeout method for a skill change, and the rules for script interfaces. Which two map entries does it load?\nA) skill-lifecycle.md and train-protocol.md\nB) skill-template.md and agent-skills-guidance.md\nC) skill-lifecycle.md and agent-skills-guidance.md\nD) ../evals/rubric.md and agent-skills-guidance.md",
+      "query": "An agent needs two things: the closeout method for a skill change, and the rules for script interfaces. Which two map entries does it load?\nA) skill-lifecycle.md and train-protocol.md\nB) skill-template.md and agent-skills-guidance.md\nC) skill-lifecycle.md and agent-skills-guidance.md\nD) ../corpus/rubric.md and agent-skills-guidance.md",
       "split": "train"
     },
     {
-      "evidence": "5. `../evals/rubric.md` - evaluation-surface rules and independent evidence expectations.",
+      "evidence": "5. `../corpus/rubric.md` - evaluation-surface rules and independent evidence expectations.",
       "expected": "D",
       "id": "train-05",
-      "query": "In the reference map, which entry points to a file outside the references folder?\nA) skill-template.md\nB) train-protocol.md\nC) agent-skills-guidance.md\nD) ../evals/rubric.md",
+      "query": "In the reference map, which entry points to a file outside the references folder?\nA) skill-template.md\nB) train-protocol.md\nC) agent-skills-guidance.md\nD) ../corpus/rubric.md",
       "split": "train"
     },
     {
@@ -63,7 +63,7 @@
       "evidence": "[agent-skills-guidance.md](agent-skills-guidance.md) - Agent Skills specification, description optimization, eval design, and script interfaces.",
       "expected": "B",
       "id": "validation-03",
-      "query": "An agent needs eval design guidance and also the evaluation-surface rules with independent evidence expectations. Which pair of entries does the map point to?\nA) skill-lifecycle.md and ../evals/rubric.md\nB) agent-skills-guidance.md and ../evals/rubric.md\nC) agent-skills-guidance.md and skill-template.md\nD) train-protocol.md and ../evals/rubric.md",
+      "query": "An agent needs eval design guidance and also the evaluation-surface rules with independent evidence expectations. Which pair of entries does the map point to?\nA) skill-lifecycle.md and ../corpus/rubric.md\nB) agent-skills-guidance.md and ../corpus/rubric.md\nC) agent-skills-guidance.md and skill-template.md\nD) train-protocol.md and ../corpus/rubric.md",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },

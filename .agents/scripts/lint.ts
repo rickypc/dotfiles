@@ -13,7 +13,13 @@ export interface LintDependencies {
 }
 
 export interface LintReceipt {
-  readonly name: 'atom-maps' | 'biome' | 'declaration-order' | 'loom' | 'loom-templates' | 'skills';
+  readonly name:
+    | 'atom-maps'
+    | 'biome'
+    | 'declaration-order'
+    | 'instruction-gate'
+    | 'pin-templates'
+    | 'skills';
   readonly result: CommandResult;
 }
 
@@ -68,11 +74,11 @@ export const lintCommandsFor = (
     ),
   },
   {
-    name: 'loom',
+    name: 'instruction-gate',
     spec: shellCommand('bun scripts/evals/index.ts verify --format text', agentsRoot),
   },
   {
-    name: 'loom-templates',
+    name: 'pin-templates',
     spec: shellCommand('bun scripts/evals/index.ts pin templates --format text', agentsRoot),
   },
   {
@@ -123,7 +129,7 @@ export const createCommand = (
     },
     script: 'scripts/lint.ts',
     summary:
-      'Run the atom-map audit, Biome, declaration-order, the loom engine, and skill checks together.',
+      'Run the atom-map audit, Biome, declaration-order, the instruction gate, the template pin, and skill checks together.',
   };
 };
 

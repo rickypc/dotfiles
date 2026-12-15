@@ -1,658 +1,658 @@
 {
   "archivedArtifactMappings": [
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
-      "targetPath": "evals/comprehension/AGENTS.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
+      "targetPath": "corpus/comprehension/AGENTS.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
-      "targetPath": "evals/skills/aidp/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/aidp/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
-      "targetPath": "evals/skills/aidp/comprehension/references-aidx-boundary.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/aidp/comprehension/references-aidx-boundary.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/aidp/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/aidp/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/references-engineering-planning-contract.json",
-      "targetPath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/references-engineering-planning-contract.json",
+      "targetPath": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
-      "targetPath": "evals/skills/aidx/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/aidx/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
-      "targetPath": "evals/skills/aidx/comprehension/references-repair-and-recovery.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/aidx/comprehension/references-repair-and-recovery.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/aidx/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/aidx/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/references-engineering-execution-contract.json",
-      "targetPath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/references-engineering-execution-contract.json",
+      "targetPath": "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/references-execution-contract.json",
-      "targetPath": "evals/skills/aidx/comprehension/references-execution-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/references-execution-contract.json",
+      "targetPath": "corpus/skills/aidx/comprehension/references-execution-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
-      "targetPath": "evals/skills/biome-checker/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/biome-checker/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
-      "targetPath": "evals/skills/biome-checker/comprehension/references-tool-configuration.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/biome-checker/comprehension/references-tool-configuration.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/biome-checker/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/biome-checker/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
-      "targetPath": "evals/skills/bun-test-generator/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/bun-test-generator/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
-      "targetPath": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/bun-test-generator/comprehension/references-test-change-rules.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/bun-test-generator/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/references-lessons-learned.json",
-      "targetPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/references-lessons-learned.json",
+      "targetPath": "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
-      "targetPath": "evals/skills/content-writer/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/content-writer/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
-      "targetPath": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/content-writer/comprehension/references-formatting-and-prose.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/content-writer/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/content-writer/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/comprehension/SKILL.json",
-      "targetPath": "evals/skills/frontend-design/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/frontend-design/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/frontend-design/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/frontend-design/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/frontend-design/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/frontend-design/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
-      "targetPath": "evals/skills/knowledge-base/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/knowledge-base/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
-      "targetPath": "evals/skills/knowledge-base/comprehension/references-json-boundary.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/knowledge-base/comprehension/references-json-boundary.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
-      "targetPath": "evals/skills/knowledge-base/comprehension/references-injected-memory.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/knowledge-base/comprehension/references-injected-memory.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/knowledge-base/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/knowledge-base/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/comprehension/SKILL.json",
-      "targetPath": "evals/skills/md-compress/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/md-compress/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/md-compress/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/md-compress/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/SKILL.json",
-      "targetPath": "evals/skills/playwright-test-generator/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/playwright-test-generator/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/playwright-test-generator/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/playwright-test-generator/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/react/comprehension/SKILL.json",
-      "targetPath": "evals/skills/react/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/react/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/react/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/react/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/react/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/react/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/react/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
-      "targetPath": "evals/skills/repo-search/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
-      "targetPath": "evals/skills/repo-search/comprehension/references-engine.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/references-engine.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
-      "targetPath": "evals/skills/repo-search/comprehension/references-command-catalog.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/references-command-catalog.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/repo-search/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
-      "targetPath": "evals/skills/repo-search/comprehension/references-binary-router.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/references-binary-router.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
-      "targetPath": "evals/skills/repo-search/comprehension/references-engine.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/references-engine.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
-      "targetPath": "evals/skills/repo-search/comprehension/references-usage-patterns.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
+      "targetPath": "corpus/skills/repo-search/comprehension/references-usage-patterns.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/comprehension/SKILL.json",
-      "targetPath": "evals/skills/review-changes/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/review-changes/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/review-changes/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/review-changes/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-skill-routing-catalog.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-instruction-gates.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-training-rules.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-training-rules.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-script-contracts.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-script-contracts.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-runtime-discipline.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-objective-reader.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-objective-reader.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-evaluation-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-command-details.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-command-details.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-authoring-rules.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-authoring-rules.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-atom-maps.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-atom-maps.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/evals-rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/evals-rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-agent-skills-guidance.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-agent-skills-guidance.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-agent-skills-guidance.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-index.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-index.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-index.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-index.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-lifecycle.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-lifecycle.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-skill-lifecycle.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-template.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-skill-template.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-template.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-skill-template.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-train-protocol.json",
-      "targetPath": "evals/skills/skill-manager/comprehension/references-train-protocol.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-train-protocol.json",
+      "targetPath": "corpus/skills/skill-manager/comprehension/references-train-protocol.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
-      "targetPath": "evals/skills/aidp/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
+      "targetPath": "corpus/skills/aidp/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
-      "targetPath": "evals/skills/aidx/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
+      "targetPath": "corpus/skills/aidx/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
-      "targetPath": "evals/skills/biome-checker/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
+      "targetPath": "corpus/skills/biome-checker/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
-      "targetPath": "evals/skills/bun-test-generator/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
+      "targetPath": "corpus/skills/bun-test-generator/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
-      "targetPath": "evals/skills/content-writer/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
+      "targetPath": "corpus/skills/content-writer/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
-      "targetPath": "evals/skills/frontend-design/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
+      "targetPath": "corpus/skills/frontend-design/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
-      "targetPath": "evals/skills/knowledge-base/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
+      "targetPath": "corpus/skills/knowledge-base/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
-      "targetPath": "evals/skills/md-compress/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
+      "targetPath": "corpus/skills/md-compress/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
-      "targetPath": "evals/skills/playwright-test-generator/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
+      "targetPath": "corpus/skills/playwright-test-generator/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/react/trigger-queries.json",
-      "targetPath": "evals/skills/react/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/react/trigger-queries.json",
+      "targetPath": "corpus/skills/react/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
-      "targetPath": "evals/skills/repo-search/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
+      "targetPath": "corpus/skills/repo-search/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
-      "targetPath": "evals/skills/review-changes/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
+      "targetPath": "corpus/skills/review-changes/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
-      "targetPath": "evals/skills/skill-manager/trigger-queries.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
+      "targetPath": "corpus/skills/skill-manager/trigger-queries.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/cases.jsonl",
-      "targetPath": "evals/skills/aidp/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/cases.jsonl",
+      "targetPath": "corpus/skills/aidp/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/cases.jsonl",
-      "targetPath": "evals/skills/aidx/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/cases.jsonl",
+      "targetPath": "corpus/skills/aidx/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/cases.jsonl",
-      "targetPath": "evals/skills/biome-checker/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/cases.jsonl",
+      "targetPath": "corpus/skills/biome-checker/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
-      "targetPath": "evals/skills/bun-test-generator/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
+      "targetPath": "corpus/skills/bun-test-generator/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/cases.jsonl",
-      "targetPath": "evals/skills/content-writer/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/content-writer/cases.jsonl",
+      "targetPath": "corpus/skills/content-writer/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
-      "targetPath": "evals/skills/frontend-design/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
+      "targetPath": "corpus/skills/frontend-design/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
-      "targetPath": "evals/skills/knowledge-base/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
+      "targetPath": "corpus/skills/knowledge-base/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
-      "targetPath": "evals/skills/md-compress/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
+      "targetPath": "corpus/skills/md-compress/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/cases.jsonl",
-      "targetPath": "evals/skills/playwright-test-generator/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/cases.jsonl",
+      "targetPath": "corpus/skills/playwright-test-generator/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/react/cases.jsonl",
-      "targetPath": "evals/skills/react/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/react/cases.jsonl",
+      "targetPath": "corpus/skills/react/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/cases.jsonl",
-      "targetPath": "evals/skills/repo-search/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/cases.jsonl",
+      "targetPath": "corpus/skills/repo-search/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
-      "targetPath": "evals/skills/review-changes/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
+      "targetPath": "corpus/skills/review-changes/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/cases.jsonl",
-      "targetPath": "evals/skills/skill-manager/cases.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/cases.jsonl",
+      "targetPath": "corpus/skills/skill-manager/cases.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/root-catalog-activation-receipt.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/root-catalog-activation-receipt.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
-      "targetPath": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
+      "targetPath": "corpus/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--evals--rubric.json",
-      "targetPath": "evals/skills/aidp/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--evals--rubric.json",
+      "targetPath": "corpus/skills/aidp/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--references--engineering-planning-contract.json",
-      "targetPath": "evals/skills/aidp/receipts/references--engineering-planning-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--references--engineering-planning-contract.json",
+      "targetPath": "corpus/skills/aidp/receipts/references--engineering-planning-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
-      "targetPath": "evals/skills/aidp/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
+      "targetPath": "corpus/skills/aidp/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
-      "targetPath": "evals/skills/aidp/receipts/references--aidx-boundary.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
+      "targetPath": "corpus/skills/aidp/receipts/references--aidx-boundary.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--evals--rubric.json",
-      "targetPath": "evals/skills/aidx/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--evals--rubric.json",
+      "targetPath": "corpus/skills/aidx/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--engineering-execution-contract.json",
-      "targetPath": "evals/skills/aidx/receipts/references--engineering-execution-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--engineering-execution-contract.json",
+      "targetPath": "corpus/skills/aidx/receipts/references--engineering-execution-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--execution-contract.json",
-      "targetPath": "evals/skills/aidx/receipts/references--execution-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--execution-contract.json",
+      "targetPath": "corpus/skills/aidx/receipts/references--execution-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
-      "targetPath": "evals/skills/aidx/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
+      "targetPath": "corpus/skills/aidx/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
-      "targetPath": "evals/skills/aidx/receipts/references--repair-and-recovery.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
+      "targetPath": "corpus/skills/aidx/receipts/references--repair-and-recovery.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--evals--rubric.json",
-      "targetPath": "evals/skills/biome-checker/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--evals--rubric.json",
+      "targetPath": "corpus/skills/biome-checker/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
-      "targetPath": "evals/skills/biome-checker/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
+      "targetPath": "corpus/skills/biome-checker/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
-      "targetPath": "evals/skills/biome-checker/receipts/references--tool-configuration.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
+      "targetPath": "corpus/skills/biome-checker/receipts/references--tool-configuration.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--evals--rubric.json",
-      "targetPath": "evals/skills/bun-test-generator/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--evals--rubric.json",
+      "targetPath": "corpus/skills/bun-test-generator/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--references--lessons-learned.json",
-      "targetPath": "evals/skills/bun-test-generator/receipts/references--lessons-learned.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--references--lessons-learned.json",
+      "targetPath": "corpus/skills/bun-test-generator/receipts/references--lessons-learned.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
-      "targetPath": "evals/skills/bun-test-generator/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
+      "targetPath": "corpus/skills/bun-test-generator/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
-      "targetPath": "evals/skills/bun-test-generator/receipts/references--test-change-rules.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
+      "targetPath": "corpus/skills/bun-test-generator/receipts/references--test-change-rules.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--evals--rubric.json",
-      "targetPath": "evals/skills/content-writer/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--evals--rubric.json",
+      "targetPath": "corpus/skills/content-writer/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
-      "targetPath": "evals/skills/content-writer/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
+      "targetPath": "corpus/skills/content-writer/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
-      "targetPath": "evals/skills/content-writer/receipts/references--formatting-and-prose.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
+      "targetPath": "corpus/skills/content-writer/receipts/references--formatting-and-prose.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--evals--rubric.json",
-      "targetPath": "evals/skills/frontend-design/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--evals--rubric.json",
+      "targetPath": "corpus/skills/frontend-design/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--SKILL.json",
-      "targetPath": "evals/skills/frontend-design/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--SKILL.json",
+      "targetPath": "corpus/skills/frontend-design/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--evals--rubric.json",
-      "targetPath": "evals/skills/knowledge-base/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--evals--rubric.json",
+      "targetPath": "corpus/skills/knowledge-base/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
-      "targetPath": "evals/skills/knowledge-base/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
+      "targetPath": "corpus/skills/knowledge-base/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
-      "targetPath": "evals/skills/knowledge-base/receipts/references--json-boundary.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
+      "targetPath": "corpus/skills/knowledge-base/receipts/references--json-boundary.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
-      "targetPath": "evals/skills/knowledge-base/receipts/references--injected-memory.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
+      "targetPath": "corpus/skills/knowledge-base/receipts/references--injected-memory.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--evals--rubric.json",
-      "targetPath": "evals/skills/md-compress/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--evals--rubric.json",
+      "targetPath": "corpus/skills/md-compress/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--SKILL.json",
-      "targetPath": "evals/skills/md-compress/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--SKILL.json",
+      "targetPath": "corpus/skills/md-compress/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--evals--rubric.json",
-      "targetPath": "evals/skills/playwright-test-generator/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--evals--rubric.json",
+      "targetPath": "corpus/skills/playwright-test-generator/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--SKILL.json",
-      "targetPath": "evals/skills/playwright-test-generator/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--SKILL.json",
+      "targetPath": "corpus/skills/playwright-test-generator/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--evals--rubric.json",
-      "targetPath": "evals/skills/react/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--evals--rubric.json",
+      "targetPath": "corpus/skills/react/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--SKILL.json",
-      "targetPath": "evals/skills/react/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--SKILL.json",
+      "targetPath": "corpus/skills/react/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--evals--rubric.json",
-      "targetPath": "evals/skills/repo-search/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--evals--rubric.json",
+      "targetPath": "corpus/skills/repo-search/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--binary-router.json",
-      "targetPath": "evals/skills/repo-search/receipts/references--binary-router.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--binary-router.json",
+      "targetPath": "corpus/skills/repo-search/receipts/references--binary-router.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--engine.json",
-      "targetPath": "evals/skills/repo-search/receipts/references--engine.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--engine.json",
+      "targetPath": "corpus/skills/repo-search/receipts/references--engine.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--usage-patterns.json",
-      "targetPath": "evals/skills/repo-search/receipts/references--usage-patterns.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--usage-patterns.json",
+      "targetPath": "corpus/skills/repo-search/receipts/references--usage-patterns.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
-      "targetPath": "evals/skills/repo-search/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
+      "targetPath": "corpus/skills/repo-search/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
-      "targetPath": "evals/skills/repo-search/receipts/references--engine.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
+      "targetPath": "corpus/skills/repo-search/receipts/references--engine.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
-      "targetPath": "evals/skills/repo-search/receipts/references--command-catalog.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
+      "targetPath": "corpus/skills/repo-search/receipts/references--command-catalog.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--evals--rubric.json",
-      "targetPath": "evals/skills/review-changes/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--evals--rubric.json",
+      "targetPath": "corpus/skills/review-changes/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--SKILL.json",
-      "targetPath": "evals/skills/review-changes/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--SKILL.json",
+      "targetPath": "corpus/skills/review-changes/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--evals--rubric.json",
-      "targetPath": "evals/skills/skill-manager/receipts/rubric.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--evals--rubric.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/rubric.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--agent-skills-guidance.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--agent-skills-guidance.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--agent-skills-guidance.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--agent-skills-guidance.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--index.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--index.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--index.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--index.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-lifecycle.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--skill-lifecycle.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-lifecycle.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--skill-lifecycle.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-template.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--skill-template.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-template.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--skill-template.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--train-protocol.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--train-protocol.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--train-protocol.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--train-protocol.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/SKILL.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/SKILL.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--skill-routing-catalog.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--skill-routing-catalog.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--instruction-gates.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--instruction-gates.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--training-rules.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--training-rules.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--script-contracts.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--script-contracts.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--runtime-discipline.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--runtime-discipline.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--objective-reader.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--objective-reader.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--evaluation-contract.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--evaluation-contract.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--command-details.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--command-details.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--authoring-rules.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--authoring-rules.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-      "targetPath": "evals/skills/skill-manager/receipts/references--atom-maps.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+      "targetPath": "corpus/skills/skill-manager/receipts/references--atom-maps.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/aidp.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/aidp.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/aidx.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/aidx.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/biome-checker.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/biome-checker.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/bun-test-generator.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/bun-test-generator.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/content-writer.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/content-writer.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/frontend-design.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/frontend-design.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/knowledge-base.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/knowledge-base.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/md-compress.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/md-compress.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/playwright-test-generator.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/playwright-test-generator.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/react.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/react.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/repo-search.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/repo-search.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/review-changes.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/review-changes.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/activation-receipts/skill-manager.json",
-      "targetPath": "evals/skills/_catalog/receipts/activation.json"
+      "archivePath": "corpus/archive/phase-3-eval-retirement/activation-receipts/skill-manager.json",
+      "targetPath": "corpus/skills/_catalog/receipts/activation.json"
     }
   ],
   "artifactConventions": {
-    "atomSchema": "evals/atom-schema.json",
-    "behaviorSeals": "evals/behavior-seals.jsonl",
-    "caseRetirements": "evals/skills/{skill}/retirements.json",
-    "catalogManifest": "evals/skills/_catalog/manifest.json",
+    "atomSchema": "corpus/atom-schema.json",
+    "behaviorSeals": "corpus/behavior-seals.jsonl",
+    "caseRetirements": "corpus/skills/{skill}/retirements.json",
+    "catalogManifest": "corpus/skills/_catalog/manifest.json",
     "ownerLedgers": [
-      "evals/ledger.jsonl",
-      "evals/skills/{skill}/ledger.jsonl",
-      "evals/skills/_catalog/ledger.jsonl",
-      "evals/vendor/gemma-4-e2b/ledger.jsonl"
+      "corpus/ledger.jsonl",
+      "corpus/skills/{skill}/ledger.jsonl",
+      "corpus/skills/_catalog/ledger.jsonl",
+      "corpus/vendor/gemma-4-e2b/ledger.jsonl"
     ],
     "ownerRuns": ["os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"],
-    "readerManifest": "evals/vendor/gemma-4-e2b/manifest.json",
-    "rootAtoms": "evals/atoms/{source-key}.md",
-    "rootCases": "evals/cases.jsonl",
-    "rootManifest": "evals/manifest.json",
-    "sharedRubric": "evals/rubric.md",
-    "skillActivationQueries": "evals/skills/{skill}/trigger-queries.json",
-    "skillAtoms": "evals/skills/{skill}/atoms/{source-key}.md",
-    "skillBehaviorSeals": "evals/skills/{skill}/behavior-seals.jsonl",
-    "skillCases": "evals/skills/{skill}/cases.jsonl",
-    "skillComprehension": "evals/skills/{skill}/comprehension/{source-key}.json",
-    "skillManifest": "evals/skills/{skill}/manifest.json",
+    "readerManifest": "corpus/vendor/gemma-4-e2b/manifest.json",
+    "rootAtoms": "corpus/atoms/{source-key}.md",
+    "rootCases": "corpus/cases.jsonl",
+    "rootManifest": "corpus/manifest.json",
+    "sharedRubric": "corpus/rubric.md",
+    "skillActivationQueries": "corpus/skills/{skill}/trigger-queries.json",
+    "skillAtoms": "corpus/skills/{skill}/atoms/{source-key}.md",
+    "skillBehaviorSeals": "corpus/skills/{skill}/behavior-seals.jsonl",
+    "skillCases": "corpus/skills/{skill}/cases.jsonl",
+    "skillComprehension": "corpus/skills/{skill}/comprehension/{source-key}.json",
+    "skillManifest": "corpus/skills/{skill}/manifest.json",
     "sourceReceipts": {
-      "catalog": "evals/skills/_catalog/receipts/{source-path-key}.json",
-      "root": "evals/receipts/{source-path-key}.json",
-      "runtime": "evals/vendor/gemma-4-e2b/receipts/{source-path-key}.json",
-      "skill": "evals/skills/{skill}/receipts/{source-path-key}.json"
+      "catalog": "corpus/skills/_catalog/receipts/{source-path-key}.json",
+      "root": "corpus/receipts/{source-path-key}.json",
+      "runtime": "corpus/vendor/gemma-4-e2b/receipts/{source-path-key}.json",
+      "skill": "corpus/skills/{skill}/receipts/{source-path-key}.json"
     },
     "transientPayloadStorage": {
       "fullSnapshotsAndRawPayloads": "outside-repository-and-untracked",
@@ -668,8 +668,8 @@
   },
   "artifactMappings": [
     {
-      "sourcePath": "evals/receipts/AGENTS.json",
-      "targetPath": "evals/receipts/AGENTS.json"
+      "sourcePath": "corpus/receipts/AGENTS.json",
+      "targetPath": "corpus/receipts/AGENTS.json"
     }
   ],
   "artifactOwners": [
@@ -681,17 +681,17 @@
     {
       "lane": "reader-runtime",
       "ownerId": "weak-reader",
-      "path": "evals/vendor/gemma-4-e2b/ledger.jsonl"
+      "path": "corpus/vendor/gemma-4-e2b/ledger.jsonl"
     },
     {
       "lane": "reader-runtime",
       "ownerId": "weak-reader",
-      "path": "evals/vendor/gemma-4-e2b/manifest.json"
+      "path": "corpus/vendor/gemma-4-e2b/manifest.json"
     },
     {
       "lane": "reader-runtime",
       "ownerId": "weak-reader",
-      "path": "evals/vendor/gemma-4-e2b/phase-1-baseline.json"
+      "path": "corpus/vendor/gemma-4-e2b/phase-1-baseline.json"
     },
     {
       "lane": "reader-runtime",
@@ -701,42 +701,42 @@
     {
       "lane": "root-evaluation",
       "ownerId": "root",
-      "path": "evals/cases.jsonl"
+      "path": "corpus/cases.jsonl"
     },
     {
       "lane": "root-evaluation",
       "ownerId": "root",
-      "path": "evals/comprehension/AGENTS.json"
+      "path": "corpus/comprehension/AGENTS.json"
     },
     {
       "lane": "evaluation-contract",
       "ownerId": "evaluation-contract",
-      "path": "evals/coverage-map.json"
+      "path": "corpus/coverage-map.json"
     },
     {
       "lane": "ledger",
       "ownerId": "root",
-      "path": "evals/ledger.jsonl"
+      "path": "corpus/ledger.jsonl"
     },
     {
       "lane": "evaluation-contract",
       "ownerId": "evaluation-contract",
-      "path": "evals/manifest.json"
+      "path": "corpus/manifest.json"
     },
     {
       "lane": "activation-receipt",
       "ownerId": "skill-catalog",
-      "path": "evals/skills/_catalog/receipts/activation.json"
+      "path": "corpus/skills/_catalog/receipts/activation.json"
     },
     {
       "lane": "receipt",
       "ownerId": "root",
-      "path": "evals/receipts/AGENTS.json"
+      "path": "corpus/receipts/AGENTS.json"
     },
     {
       "lane": "evaluation-contract",
       "ownerId": "evaluation-contract",
-      "path": "evals/rubric.md"
+      "path": "corpus/rubric.md"
     },
     {
       "lane": "runs",
@@ -746,17 +746,17 @@
     {
       "lane": "evaluation-contract",
       "ownerId": "evaluation-contract",
-      "path": "evals/schema.json"
+      "path": "corpus/schema.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill-catalog",
-      "path": "evals/skills/_catalog/ledger.jsonl"
+      "path": "corpus/skills/_catalog/ledger.jsonl"
     },
     {
       "lane": "catalog-manifest",
       "ownerId": "skill-catalog",
-      "path": "evals/skills/_catalog/manifest.json"
+      "path": "corpus/skills/_catalog/manifest.json"
     },
     {
       "lane": "runs",
@@ -766,37 +766,37 @@
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/cases.jsonl"
+      "path": "corpus/skills/aidp/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/comprehension/evals-rubric.json"
+      "path": "corpus/skills/aidp/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json"
+      "path": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/comprehension/SKILL.json"
+      "path": "corpus/skills/aidp/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/comprehension/references-aidx-boundary.json"
+      "path": "corpus/skills/aidp/comprehension/references-aidx-boundary.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/ledger.jsonl"
+      "path": "corpus/skills/aidp/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/manifest.json"
+      "path": "corpus/skills/aidp/manifest.json"
     },
     {
       "lane": "runs",
@@ -806,47 +806,47 @@
     {
       "lane": "activation",
       "ownerId": "skill:aidp",
-      "path": "evals/skills/aidp/trigger-queries.json"
+      "path": "corpus/skills/aidp/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/cases.jsonl"
+      "path": "corpus/skills/aidx/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/comprehension/evals-rubric.json"
+      "path": "corpus/skills/aidx/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json"
+      "path": "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/comprehension/references-execution-contract.json"
+      "path": "corpus/skills/aidx/comprehension/references-execution-contract.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/comprehension/SKILL.json"
+      "path": "corpus/skills/aidx/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/comprehension/references-repair-and-recovery.json"
+      "path": "corpus/skills/aidx/comprehension/references-repair-and-recovery.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/ledger.jsonl"
+      "path": "corpus/skills/aidx/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/manifest.json"
+      "path": "corpus/skills/aidx/manifest.json"
     },
     {
       "lane": "runs",
@@ -856,37 +856,37 @@
     {
       "lane": "activation",
       "ownerId": "skill:aidx",
-      "path": "evals/skills/aidx/trigger-queries.json"
+      "path": "corpus/skills/aidx/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/cases.jsonl"
+      "path": "corpus/skills/biome-checker/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/comprehension/evals-rubric.json"
+      "path": "corpus/skills/biome-checker/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/comprehension/SKILL.json"
+      "path": "corpus/skills/biome-checker/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/comprehension/references-tool-configuration.json"
+      "path": "corpus/skills/biome-checker/comprehension/references-tool-configuration.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/ledger.jsonl"
+      "path": "corpus/skills/biome-checker/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/manifest.json"
+      "path": "corpus/skills/biome-checker/manifest.json"
     },
     {
       "lane": "runs",
@@ -896,42 +896,42 @@
     {
       "lane": "activation",
       "ownerId": "skill:biome-checker",
-      "path": "evals/skills/biome-checker/trigger-queries.json"
+      "path": "corpus/skills/biome-checker/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/cases.jsonl"
+      "path": "corpus/skills/bun-test-generator/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/comprehension/evals-rubric.json"
+      "path": "corpus/skills/bun-test-generator/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json"
+      "path": "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/comprehension/SKILL.json"
+      "path": "corpus/skills/bun-test-generator/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json"
+      "path": "corpus/skills/bun-test-generator/comprehension/references-test-change-rules.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/ledger.jsonl"
+      "path": "corpus/skills/bun-test-generator/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/manifest.json"
+      "path": "corpus/skills/bun-test-generator/manifest.json"
     },
     {
       "lane": "runs",
@@ -941,37 +941,37 @@
     {
       "lane": "activation",
       "ownerId": "skill:bun-test-generator",
-      "path": "evals/skills/bun-test-generator/trigger-queries.json"
+      "path": "corpus/skills/bun-test-generator/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/cases.jsonl"
+      "path": "corpus/skills/content-writer/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/comprehension/evals-rubric.json"
+      "path": "corpus/skills/content-writer/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/comprehension/SKILL.json"
+      "path": "corpus/skills/content-writer/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/comprehension/references-formatting-and-prose.json"
+      "path": "corpus/skills/content-writer/comprehension/references-formatting-and-prose.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/ledger.jsonl"
+      "path": "corpus/skills/content-writer/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/manifest.json"
+      "path": "corpus/skills/content-writer/manifest.json"
     },
     {
       "lane": "runs",
@@ -981,32 +981,32 @@
     {
       "lane": "activation",
       "ownerId": "skill:content-writer",
-      "path": "evals/skills/content-writer/trigger-queries.json"
+      "path": "corpus/skills/content-writer/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:frontend-design",
-      "path": "evals/skills/frontend-design/cases.jsonl"
+      "path": "corpus/skills/frontend-design/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:frontend-design",
-      "path": "evals/skills/frontend-design/comprehension/evals-rubric.json"
+      "path": "corpus/skills/frontend-design/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:frontend-design",
-      "path": "evals/skills/frontend-design/comprehension/SKILL.json"
+      "path": "corpus/skills/frontend-design/comprehension/SKILL.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:frontend-design",
-      "path": "evals/skills/frontend-design/ledger.jsonl"
+      "path": "corpus/skills/frontend-design/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:frontend-design",
-      "path": "evals/skills/frontend-design/manifest.json"
+      "path": "corpus/skills/frontend-design/manifest.json"
     },
     {
       "lane": "runs",
@@ -1016,42 +1016,42 @@
     {
       "lane": "activation",
       "ownerId": "skill:frontend-design",
-      "path": "evals/skills/frontend-design/trigger-queries.json"
+      "path": "corpus/skills/frontend-design/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/cases.jsonl"
+      "path": "corpus/skills/knowledge-base/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/comprehension/evals-rubric.json"
+      "path": "corpus/skills/knowledge-base/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/comprehension/SKILL.json"
+      "path": "corpus/skills/knowledge-base/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/comprehension/references-json-boundary.json"
+      "path": "corpus/skills/knowledge-base/comprehension/references-json-boundary.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/comprehension/references-injected-memory.json"
+      "path": "corpus/skills/knowledge-base/comprehension/references-injected-memory.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/ledger.jsonl"
+      "path": "corpus/skills/knowledge-base/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/manifest.json"
+      "path": "corpus/skills/knowledge-base/manifest.json"
     },
     {
       "lane": "runs",
@@ -1061,37 +1061,37 @@
     {
       "lane": "activation",
       "ownerId": "skill:knowledge-base",
-      "path": "evals/skills/knowledge-base/trigger-queries.json"
+      "path": "corpus/skills/knowledge-base/trigger-queries.json"
     },
     {
       "lane": "transaction-contract",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl"
+      "path": "corpus/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/cases.jsonl"
+      "path": "corpus/skills/md-compress/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/comprehension/evals-rubric.json"
+      "path": "corpus/skills/md-compress/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/comprehension/SKILL.json"
+      "path": "corpus/skills/md-compress/comprehension/SKILL.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/ledger.jsonl"
+      "path": "corpus/skills/md-compress/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/manifest.json"
+      "path": "corpus/skills/md-compress/manifest.json"
     },
     {
       "lane": "runs",
@@ -1101,32 +1101,32 @@
     {
       "lane": "activation",
       "ownerId": "skill:md-compress",
-      "path": "evals/skills/md-compress/trigger-queries.json"
+      "path": "corpus/skills/md-compress/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:playwright-test-generator",
-      "path": "evals/skills/playwright-test-generator/cases.jsonl"
+      "path": "corpus/skills/playwright-test-generator/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:playwright-test-generator",
-      "path": "evals/skills/playwright-test-generator/comprehension/evals-rubric.json"
+      "path": "corpus/skills/playwright-test-generator/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:playwright-test-generator",
-      "path": "evals/skills/playwright-test-generator/comprehension/SKILL.json"
+      "path": "corpus/skills/playwright-test-generator/comprehension/SKILL.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:playwright-test-generator",
-      "path": "evals/skills/playwright-test-generator/ledger.jsonl"
+      "path": "corpus/skills/playwright-test-generator/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:playwright-test-generator",
-      "path": "evals/skills/playwright-test-generator/manifest.json"
+      "path": "corpus/skills/playwright-test-generator/manifest.json"
     },
     {
       "lane": "runs",
@@ -1136,32 +1136,32 @@
     {
       "lane": "activation",
       "ownerId": "skill:playwright-test-generator",
-      "path": "evals/skills/playwright-test-generator/trigger-queries.json"
+      "path": "corpus/skills/playwright-test-generator/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:react",
-      "path": "evals/skills/react/cases.jsonl"
+      "path": "corpus/skills/react/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:react",
-      "path": "evals/skills/react/comprehension/evals-rubric.json"
+      "path": "corpus/skills/react/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:react",
-      "path": "evals/skills/react/comprehension/SKILL.json"
+      "path": "corpus/skills/react/comprehension/SKILL.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:react",
-      "path": "evals/skills/react/ledger.jsonl"
+      "path": "corpus/skills/react/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:react",
-      "path": "evals/skills/react/manifest.json"
+      "path": "corpus/skills/react/manifest.json"
     },
     {
       "lane": "runs",
@@ -1171,52 +1171,52 @@
     {
       "lane": "activation",
       "ownerId": "skill:react",
-      "path": "evals/skills/react/trigger-queries.json"
+      "path": "corpus/skills/react/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/cases.jsonl"
+      "path": "corpus/skills/repo-search/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/comprehension/evals-rubric.json"
+      "path": "corpus/skills/repo-search/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/comprehension/references-binary-router.json"
+      "path": "corpus/skills/repo-search/comprehension/references-binary-router.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/comprehension/references-engine.json"
+      "path": "corpus/skills/repo-search/comprehension/references-engine.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/comprehension/references-usage-patterns.json"
+      "path": "corpus/skills/repo-search/comprehension/references-usage-patterns.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/comprehension/SKILL.json"
+      "path": "corpus/skills/repo-search/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/comprehension/references-command-catalog.json"
+      "path": "corpus/skills/repo-search/comprehension/references-command-catalog.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/ledger.jsonl"
+      "path": "corpus/skills/repo-search/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/manifest.json"
+      "path": "corpus/skills/repo-search/manifest.json"
     },
     {
       "lane": "runs",
@@ -1226,32 +1226,32 @@
     {
       "lane": "activation",
       "ownerId": "skill:repo-search",
-      "path": "evals/skills/repo-search/trigger-queries.json"
+      "path": "corpus/skills/repo-search/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:review-changes",
-      "path": "evals/skills/review-changes/cases.jsonl"
+      "path": "corpus/skills/review-changes/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:review-changes",
-      "path": "evals/skills/review-changes/comprehension/evals-rubric.json"
+      "path": "corpus/skills/review-changes/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:review-changes",
-      "path": "evals/skills/review-changes/comprehension/SKILL.json"
+      "path": "corpus/skills/review-changes/comprehension/SKILL.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:review-changes",
-      "path": "evals/skills/review-changes/ledger.jsonl"
+      "path": "corpus/skills/review-changes/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:review-changes",
-      "path": "evals/skills/review-changes/manifest.json"
+      "path": "corpus/skills/review-changes/manifest.json"
     },
     {
       "lane": "runs",
@@ -1261,112 +1261,112 @@
     {
       "lane": "activation",
       "ownerId": "skill:review-changes",
-      "path": "evals/skills/review-changes/trigger-queries.json"
+      "path": "corpus/skills/review-changes/trigger-queries.json"
     },
     {
       "lane": "contract-and-behavior",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/cases.jsonl"
+      "path": "corpus/skills/skill-manager/cases.jsonl"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/evals-rubric.json"
+      "path": "corpus/skills/skill-manager/comprehension/evals-rubric.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-agent-skills-guidance.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-index.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-index.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-librarian.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-librarian.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-skill-lifecycle.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-skill-template.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-skill-template.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-train-protocol.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-train-protocol.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/SKILL.json"
+      "path": "corpus/skills/skill-manager/comprehension/SKILL.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-skill-routing-catalog.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-instruction-gates.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-instruction-gates.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-training-rules.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-training-rules.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-script-contracts.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-script-contracts.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-runtime-discipline.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-runtime-discipline.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-objective-reader.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-objective-reader.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-evaluation-contract.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-command-details.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-command-details.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-authoring-rules.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-authoring-rules.json"
     },
     {
       "lane": "comprehension",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/comprehension/references-atom-maps.json"
+      "path": "corpus/skills/skill-manager/comprehension/references-atom-maps.json"
     },
     {
       "lane": "ledger",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/ledger.jsonl"
+      "path": "corpus/skills/skill-manager/ledger.jsonl"
     },
     {
       "lane": "skill-manifest",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/manifest.json"
+      "path": "corpus/skills/skill-manager/manifest.json"
     },
     {
       "lane": "runs",
@@ -1376,12 +1376,12 @@
     {
       "lane": "activation",
       "ownerId": "skill:skill-manager",
-      "path": "evals/skills/skill-manager/trigger-queries.json"
+      "path": "corpus/skills/skill-manager/trigger-queries.json"
     },
     {
       "lane": "token-budget",
       "ownerId": "root",
-      "path": "evals/token-ratchet.json"
+      "path": "corpus/token-ratchet.json"
     }
   ],
   "auxiliaryLanes": [
@@ -1389,28 +1389,28 @@
       "disposition": "Preserve as a separately named command-routing lane using the same schema contract case variant; its three ids are unique when merged with the four main cases.",
       "lane": "transaction-contract",
       "ownerId": "skill:md-compress",
-      "targetPath": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl"
+      "targetPath": "corpus/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl"
     }
   ],
-  "caseSchema": "evals/schema.json",
+  "caseSchema": "corpus/schema.json",
   "evaluationId": "7c7628f9-e5d2-4062-a785-803e607b1e06",
   "manifestVersion": 1,
   "owners": [
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json"
+        "corpus/archive/phase-3-eval-retirement/root-instruction-comprehension.json"
       ],
       "artifacts": {
-        "atoms": ["evals/atoms/AGENTS.md"],
-        "cases": "evals/cases.jsonl",
-        "comprehension": ["evals/comprehension/AGENTS.json"],
-        "ledger": "evals/ledger.jsonl",
-        "manifestRef": "evals/manifest.json",
-        "receipts": ["evals/receipts/AGENTS.json"],
-        "rubricRef": "evals/rubric.md",
+        "atoms": ["corpus/atoms/AGENTS.md"],
+        "cases": "corpus/cases.jsonl",
+        "comprehension": ["corpus/comprehension/AGENTS.json"],
+        "ledger": "corpus/ledger.jsonl",
+        "manifestRef": "corpus/manifest.json",
+        "receipts": ["corpus/receipts/AGENTS.json"],
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
       },
-      "directory": "evals/",
+      "directory": "corpus/",
       "id": "root",
       "kind": "root-instruction",
       "requiredLanes": ["contract", "behavior", "comprehension", "atoms"],
@@ -1418,326 +1418,326 @@
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/aidp/comprehension/references-engineering-planning-contract.json",
-        "evals/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/aidp/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/aidp/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--references--engineering-planning-contract.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/aidp.json"
+        "corpus/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/aidp/comprehension/references-engineering-planning-contract.json",
+        "corpus/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/aidp/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/aidp/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--references--engineering-planning-contract.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidp/skills--aidp--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/aidp.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/aidp/atoms/SKILL.md",
-          "evals/skills/aidp/atoms/evals-rubric.md",
-          "evals/skills/aidp/atoms/references-aidx-boundary.md",
-          "evals/skills/aidp/atoms/references-engineering-planning-contract.md"
+          "corpus/skills/aidp/atoms/SKILL.md",
+          "corpus/skills/aidp/atoms/evals-rubric.md",
+          "corpus/skills/aidp/atoms/references-aidx-boundary.md",
+          "corpus/skills/aidp/atoms/references-engineering-planning-contract.md"
         ],
-        "cases": "evals/skills/aidp/cases.jsonl",
+        "cases": "corpus/skills/aidp/cases.jsonl",
         "comprehension": [
-          "evals/skills/aidp/comprehension/SKILL.json",
-          "evals/skills/aidp/comprehension/references-aidx-boundary.json",
-          "evals/skills/aidp/comprehension/evals-rubric.json",
-          "evals/skills/aidp/comprehension/references-engineering-planning-contract.json"
+          "corpus/skills/aidp/comprehension/SKILL.json",
+          "corpus/skills/aidp/comprehension/references-aidx-boundary.json",
+          "corpus/skills/aidp/comprehension/evals-rubric.json",
+          "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json"
         ],
-        "ledger": "evals/skills/aidp/ledger.jsonl",
-        "manifest": "evals/skills/aidp/manifest.json",
+        "ledger": "corpus/skills/aidp/ledger.jsonl",
+        "manifest": "corpus/skills/aidp/manifest.json",
         "receipts": [
-          "evals/skills/aidp/receipts/SKILL.json",
-          "evals/skills/aidp/receipts/references--aidx-boundary.json",
-          "evals/skills/aidp/receipts/rubric.json",
-          "evals/skills/aidp/receipts/references--engineering-planning-contract.json"
+          "corpus/skills/aidp/receipts/SKILL.json",
+          "corpus/skills/aidp/receipts/references--aidx-boundary.json",
+          "corpus/skills/aidp/receipts/rubric.json",
+          "corpus/skills/aidp/receipts/references--engineering-planning-contract.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/aidp/trigger-queries.json"
+        "triggerQueries": "corpus/skills/aidp/trigger-queries.json"
       },
-      "directory": "evals/skills/aidp/",
+      "directory": "corpus/skills/aidp/",
       "id": "skill:aidp",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/aidp/SKILL.md",
         "skills/aidp/references/aidx-boundary.md",
-        "evals/skills/aidp/rubric.md",
+        "corpus/skills/aidp/rubric.md",
         "skills/aidp/references/engineering-planning-contract.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/aidx/comprehension/references-engineering-execution-contract.json",
-        "evals/archive/phase-3-eval-retirement/aidx/comprehension/references-execution-contract.json",
-        "evals/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/aidx/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/aidx/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--engineering-execution-contract.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--execution-contract.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/aidx.json"
+        "corpus/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/aidx/comprehension/references-engineering-execution-contract.json",
+        "corpus/archive/phase-3-eval-retirement/aidx/comprehension/references-execution-contract.json",
+        "corpus/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/aidx/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/aidx/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--engineering-execution-contract.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--references--execution-contract.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/aidx/skills--aidx--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/aidx.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/aidx/atoms/SKILL.md",
-          "evals/skills/aidx/atoms/evals-rubric.md",
-          "evals/skills/aidx/atoms/references-engineering-execution-contract.md",
-          "evals/skills/aidx/atoms/references-execution-contract.md",
-          "evals/skills/aidx/atoms/references-repair-and-recovery.md"
+          "corpus/skills/aidx/atoms/SKILL.md",
+          "corpus/skills/aidx/atoms/evals-rubric.md",
+          "corpus/skills/aidx/atoms/references-engineering-execution-contract.md",
+          "corpus/skills/aidx/atoms/references-execution-contract.md",
+          "corpus/skills/aidx/atoms/references-repair-and-recovery.md"
         ],
-        "cases": "evals/skills/aidx/cases.jsonl",
+        "cases": "corpus/skills/aidx/cases.jsonl",
         "comprehension": [
-          "evals/skills/aidx/comprehension/SKILL.json",
-          "evals/skills/aidx/comprehension/references-repair-and-recovery.json",
-          "evals/skills/aidx/comprehension/evals-rubric.json",
-          "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
-          "evals/skills/aidx/comprehension/references-execution-contract.json"
+          "corpus/skills/aidx/comprehension/SKILL.json",
+          "corpus/skills/aidx/comprehension/references-repair-and-recovery.json",
+          "corpus/skills/aidx/comprehension/evals-rubric.json",
+          "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json",
+          "corpus/skills/aidx/comprehension/references-execution-contract.json"
         ],
-        "ledger": "evals/skills/aidx/ledger.jsonl",
-        "manifest": "evals/skills/aidx/manifest.json",
+        "ledger": "corpus/skills/aidx/ledger.jsonl",
+        "manifest": "corpus/skills/aidx/manifest.json",
         "receipts": [
-          "evals/skills/aidx/receipts/SKILL.json",
-          "evals/skills/aidx/receipts/references--repair-and-recovery.json",
-          "evals/skills/aidx/receipts/rubric.json",
-          "evals/skills/aidx/receipts/references--engineering-execution-contract.json",
-          "evals/skills/aidx/receipts/references--execution-contract.json"
+          "corpus/skills/aidx/receipts/SKILL.json",
+          "corpus/skills/aidx/receipts/references--repair-and-recovery.json",
+          "corpus/skills/aidx/receipts/rubric.json",
+          "corpus/skills/aidx/receipts/references--engineering-execution-contract.json",
+          "corpus/skills/aidx/receipts/references--execution-contract.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/aidx/trigger-queries.json"
+        "triggerQueries": "corpus/skills/aidx/trigger-queries.json"
       },
-      "directory": "evals/skills/aidx/",
+      "directory": "corpus/skills/aidx/",
       "id": "skill:aidx",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/aidx/SKILL.md",
         "skills/aidx/references/repair-and-recovery.md",
-        "evals/skills/aidx/rubric.md",
+        "corpus/skills/aidx/rubric.md",
         "skills/aidx/references/engineering-execution-contract.md",
         "skills/aidx/references/execution-contract.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/biome-checker/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/biome-checker/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/biome-checker.json"
+        "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/biome-checker/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/biome-checker/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/biome-checker/skills--biome-checker--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/biome-checker.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/biome-checker/atoms/SKILL.md",
-          "evals/skills/biome-checker/atoms/evals-rubric.md",
-          "evals/skills/biome-checker/atoms/references-tool-configuration.md"
+          "corpus/skills/biome-checker/atoms/SKILL.md",
+          "corpus/skills/biome-checker/atoms/evals-rubric.md",
+          "corpus/skills/biome-checker/atoms/references-tool-configuration.md"
         ],
-        "cases": "evals/skills/biome-checker/cases.jsonl",
+        "cases": "corpus/skills/biome-checker/cases.jsonl",
         "comprehension": [
-          "evals/skills/biome-checker/comprehension/SKILL.json",
-          "evals/skills/biome-checker/comprehension/references-tool-configuration.json",
-          "evals/skills/biome-checker/comprehension/evals-rubric.json"
+          "corpus/skills/biome-checker/comprehension/SKILL.json",
+          "corpus/skills/biome-checker/comprehension/references-tool-configuration.json",
+          "corpus/skills/biome-checker/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/biome-checker/ledger.jsonl",
-        "manifest": "evals/skills/biome-checker/manifest.json",
+        "ledger": "corpus/skills/biome-checker/ledger.jsonl",
+        "manifest": "corpus/skills/biome-checker/manifest.json",
         "receipts": [
-          "evals/skills/biome-checker/receipts/SKILL.json",
-          "evals/skills/biome-checker/receipts/references--tool-configuration.json",
-          "evals/skills/biome-checker/receipts/rubric.json"
+          "corpus/skills/biome-checker/receipts/SKILL.json",
+          "corpus/skills/biome-checker/receipts/references--tool-configuration.json",
+          "corpus/skills/biome-checker/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/biome-checker/trigger-queries.json"
+        "triggerQueries": "corpus/skills/biome-checker/trigger-queries.json"
       },
-      "directory": "evals/skills/biome-checker/",
+      "directory": "corpus/skills/biome-checker/",
       "id": "skill:biome-checker",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/biome-checker/SKILL.md",
         "skills/biome-checker/references/tool-configuration.md",
-        "evals/skills/biome-checker/rubric.md"
+        "corpus/skills/biome-checker/rubric.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/references-lessons-learned.json",
-        "evals/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--references--lessons-learned.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/bun-test-generator.json"
+        "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/references-lessons-learned.json",
+        "corpus/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--references--lessons-learned.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/bun-test-generator/skills--bun-test-generator--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/bun-test-generator.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/bun-test-generator/atoms/SKILL.md",
-          "evals/skills/bun-test-generator/atoms/evals-rubric.md",
-          "evals/skills/bun-test-generator/atoms/references-lessons-learned.md",
-          "evals/skills/bun-test-generator/atoms/references-test-change-rules.md"
+          "corpus/skills/bun-test-generator/atoms/SKILL.md",
+          "corpus/skills/bun-test-generator/atoms/evals-rubric.md",
+          "corpus/skills/bun-test-generator/atoms/references-lessons-learned.md",
+          "corpus/skills/bun-test-generator/atoms/references-test-change-rules.md"
         ],
-        "cases": "evals/skills/bun-test-generator/cases.jsonl",
+        "cases": "corpus/skills/bun-test-generator/cases.jsonl",
         "comprehension": [
-          "evals/skills/bun-test-generator/comprehension/SKILL.json",
-          "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json",
-          "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
-          "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json"
+          "corpus/skills/bun-test-generator/comprehension/SKILL.json",
+          "corpus/skills/bun-test-generator/comprehension/references-test-change-rules.json",
+          "corpus/skills/bun-test-generator/comprehension/evals-rubric.json",
+          "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json"
         ],
-        "ledger": "evals/skills/bun-test-generator/ledger.jsonl",
-        "manifest": "evals/skills/bun-test-generator/manifest.json",
+        "ledger": "corpus/skills/bun-test-generator/ledger.jsonl",
+        "manifest": "corpus/skills/bun-test-generator/manifest.json",
         "receipts": [
-          "evals/skills/bun-test-generator/receipts/SKILL.json",
-          "evals/skills/bun-test-generator/receipts/references--test-change-rules.json",
-          "evals/skills/bun-test-generator/receipts/rubric.json",
-          "evals/skills/bun-test-generator/receipts/references--lessons-learned.json"
+          "corpus/skills/bun-test-generator/receipts/SKILL.json",
+          "corpus/skills/bun-test-generator/receipts/references--test-change-rules.json",
+          "corpus/skills/bun-test-generator/receipts/rubric.json",
+          "corpus/skills/bun-test-generator/receipts/references--lessons-learned.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/bun-test-generator/trigger-queries.json"
+        "triggerQueries": "corpus/skills/bun-test-generator/trigger-queries.json"
       },
-      "directory": "evals/skills/bun-test-generator/",
+      "directory": "corpus/skills/bun-test-generator/",
       "id": "skill:bun-test-generator",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/bun-test-generator/SKILL.md",
         "skills/bun-test-generator/references/test-change-rules.md",
-        "evals/skills/bun-test-generator/rubric.md",
+        "corpus/skills/bun-test-generator/rubric.md",
         "skills/bun-test-generator/references/lessons-learned.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/content-writer/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/content-writer/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/content-writer.json"
+        "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/content-writer/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/content-writer/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/content-writer/skills--content-writer--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/content-writer.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/content-writer/atoms/SKILL.md",
-          "evals/skills/content-writer/atoms/evals-rubric.md",
-          "evals/skills/content-writer/atoms/references-ai-writing-tells.md",
-          "evals/skills/content-writer/atoms/references-formatting-and-prose.md"
+          "corpus/skills/content-writer/atoms/SKILL.md",
+          "corpus/skills/content-writer/atoms/evals-rubric.md",
+          "corpus/skills/content-writer/atoms/references-ai-writing-tells.md",
+          "corpus/skills/content-writer/atoms/references-formatting-and-prose.md"
         ],
-        "cases": "evals/skills/content-writer/cases.jsonl",
+        "cases": "corpus/skills/content-writer/cases.jsonl",
         "comprehension": [
-          "evals/skills/content-writer/comprehension/SKILL.json",
-          "evals/skills/content-writer/comprehension/references-formatting-and-prose.json",
-          "evals/skills/content-writer/comprehension/evals-rubric.json",
-          "evals/skills/content-writer/comprehension/references-ai-writing-tells.json"
+          "corpus/skills/content-writer/comprehension/SKILL.json",
+          "corpus/skills/content-writer/comprehension/references-formatting-and-prose.json",
+          "corpus/skills/content-writer/comprehension/evals-rubric.json",
+          "corpus/skills/content-writer/comprehension/references-ai-writing-tells.json"
         ],
-        "ledger": "evals/skills/content-writer/ledger.jsonl",
-        "manifest": "evals/skills/content-writer/manifest.json",
+        "ledger": "corpus/skills/content-writer/ledger.jsonl",
+        "manifest": "corpus/skills/content-writer/manifest.json",
         "receipts": [
-          "evals/skills/content-writer/receipts/SKILL.json",
-          "evals/skills/content-writer/receipts/references--formatting-and-prose.json",
-          "evals/skills/content-writer/receipts/rubric.json"
+          "corpus/skills/content-writer/receipts/SKILL.json",
+          "corpus/skills/content-writer/receipts/references--formatting-and-prose.json",
+          "corpus/skills/content-writer/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/content-writer/trigger-queries.json"
+        "triggerQueries": "corpus/skills/content-writer/trigger-queries.json"
       },
-      "directory": "evals/skills/content-writer/",
+      "directory": "corpus/skills/content-writer/",
       "id": "skill:content-writer",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/content-writer/SKILL.md",
         "skills/content-writer/references/formatting-and-prose.md",
-        "evals/skills/content-writer/rubric.md",
+        "corpus/skills/content-writer/rubric.md",
         "skills/content-writer/references/ai-writing-tells.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/frontend-design/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/frontend-design/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/frontend-design/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/frontend-design.json"
+        "corpus/archive/phase-3-eval-retirement/frontend-design/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/frontend-design/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/frontend-design/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/frontend-design/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/frontend-design/skills--frontend-design--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/frontend-design.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/frontend-design/atoms/SKILL.md",
-          "evals/skills/frontend-design/atoms/evals-rubric.md"
+          "corpus/skills/frontend-design/atoms/SKILL.md",
+          "corpus/skills/frontend-design/atoms/evals-rubric.md"
         ],
-        "cases": "evals/skills/frontend-design/cases.jsonl",
+        "cases": "corpus/skills/frontend-design/cases.jsonl",
         "comprehension": [
-          "evals/skills/frontend-design/comprehension/SKILL.json",
-          "evals/skills/frontend-design/comprehension/evals-rubric.json"
+          "corpus/skills/frontend-design/comprehension/SKILL.json",
+          "corpus/skills/frontend-design/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/frontend-design/ledger.jsonl",
-        "manifest": "evals/skills/frontend-design/manifest.json",
+        "ledger": "corpus/skills/frontend-design/ledger.jsonl",
+        "manifest": "corpus/skills/frontend-design/manifest.json",
         "receipts": [
-          "evals/skills/frontend-design/receipts/SKILL.json",
-          "evals/skills/frontend-design/receipts/rubric.json"
+          "corpus/skills/frontend-design/receipts/SKILL.json",
+          "corpus/skills/frontend-design/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/frontend-design/trigger-queries.json"
+        "triggerQueries": "corpus/skills/frontend-design/trigger-queries.json"
       },
-      "directory": "evals/skills/frontend-design/",
+      "directory": "corpus/skills/frontend-design/",
       "id": "skill:frontend-design",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/frontend-design/SKILL.md", "evals/skills/frontend-design/rubric.md"]
+      "sourcePaths": ["skills/frontend-design/SKILL.md", "corpus/skills/frontend-design/rubric.md"]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/knowledge-base/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/knowledge-base.json"
+        "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/knowledge-base/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/knowledge-base/skills--knowledge-base--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/knowledge-base.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/knowledge-base/atoms/SKILL.md",
-          "evals/skills/knowledge-base/atoms/evals-rubric.md",
-          "evals/skills/knowledge-base/atoms/references-injected-memory.md",
-          "evals/skills/knowledge-base/atoms/references-json-boundary.md"
+          "corpus/skills/knowledge-base/atoms/SKILL.md",
+          "corpus/skills/knowledge-base/atoms/evals-rubric.md",
+          "corpus/skills/knowledge-base/atoms/references-injected-memory.md",
+          "corpus/skills/knowledge-base/atoms/references-json-boundary.md"
         ],
-        "cases": "evals/skills/knowledge-base/cases.jsonl",
+        "cases": "corpus/skills/knowledge-base/cases.jsonl",
         "comprehension": [
-          "evals/skills/knowledge-base/comprehension/SKILL.json",
-          "evals/skills/knowledge-base/comprehension/references-json-boundary.json",
-          "evals/skills/knowledge-base/comprehension/references-injected-memory.json",
-          "evals/skills/knowledge-base/comprehension/evals-rubric.json"
+          "corpus/skills/knowledge-base/comprehension/SKILL.json",
+          "corpus/skills/knowledge-base/comprehension/references-json-boundary.json",
+          "corpus/skills/knowledge-base/comprehension/references-injected-memory.json",
+          "corpus/skills/knowledge-base/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/knowledge-base/ledger.jsonl",
-        "manifest": "evals/skills/knowledge-base/manifest.json",
+        "ledger": "corpus/skills/knowledge-base/ledger.jsonl",
+        "manifest": "corpus/skills/knowledge-base/manifest.json",
         "receipts": [
-          "evals/skills/knowledge-base/receipts/SKILL.json",
-          "evals/skills/knowledge-base/receipts/references--json-boundary.json",
-          "evals/skills/knowledge-base/receipts/references--injected-memory.json",
-          "evals/skills/knowledge-base/receipts/rubric.json"
+          "corpus/skills/knowledge-base/receipts/SKILL.json",
+          "corpus/skills/knowledge-base/receipts/references--json-boundary.json",
+          "corpus/skills/knowledge-base/receipts/references--injected-memory.json",
+          "corpus/skills/knowledge-base/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/knowledge-base/trigger-queries.json"
+        "triggerQueries": "corpus/skills/knowledge-base/trigger-queries.json"
       },
-      "directory": "evals/skills/knowledge-base/",
+      "directory": "corpus/skills/knowledge-base/",
       "id": "skill:knowledge-base",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
@@ -1745,43 +1745,43 @@
         "skills/knowledge-base/SKILL.md",
         "skills/knowledge-base/references/json-boundary.md",
         "skills/knowledge-base/references/injected-memory.md",
-        "evals/skills/knowledge-base/rubric.md"
+        "corpus/skills/knowledge-base/rubric.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/md-compress/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/md-compress/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
-        "evals/archive/phase-3-eval-retirement/md-compress/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/md-compress.json"
+        "corpus/archive/phase-3-eval-retirement/md-compress/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/md-compress/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl",
+        "corpus/archive/phase-3-eval-retirement/md-compress/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/md-compress/skills--md-compress--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/md-compress.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/md-compress/atoms/SKILL.md",
-          "evals/skills/md-compress/atoms/evals-rubric.md"
+          "corpus/skills/md-compress/atoms/SKILL.md",
+          "corpus/skills/md-compress/atoms/evals-rubric.md"
         ],
-        "auxiliary": "evals/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl",
-        "cases": "evals/skills/md-compress/cases.jsonl",
+        "auxiliary": "corpus/skills/md-compress/auxiliary/cli-transaction.matrix.jsonl",
+        "cases": "corpus/skills/md-compress/cases.jsonl",
         "comprehension": [
-          "evals/skills/md-compress/comprehension/SKILL.json",
-          "evals/skills/md-compress/comprehension/evals-rubric.json"
+          "corpus/skills/md-compress/comprehension/SKILL.json",
+          "corpus/skills/md-compress/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/md-compress/ledger.jsonl",
-        "manifest": "evals/skills/md-compress/manifest.json",
+        "ledger": "corpus/skills/md-compress/ledger.jsonl",
+        "manifest": "corpus/skills/md-compress/manifest.json",
         "receipts": [
-          "evals/skills/md-compress/receipts/SKILL.json",
-          "evals/skills/md-compress/receipts/rubric.json"
+          "corpus/skills/md-compress/receipts/SKILL.json",
+          "corpus/skills/md-compress/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/md-compress/trigger-queries.json"
+        "triggerQueries": "corpus/skills/md-compress/trigger-queries.json"
       },
-      "directory": "evals/skills/md-compress/",
+      "directory": "corpus/skills/md-compress/",
       "id": "skill:md-compress",
       "kind": "skill",
       "requiredLanes": [
@@ -1792,132 +1792,135 @@
         "transaction-contract",
         "atoms"
       ],
-      "sourcePaths": ["skills/md-compress/SKILL.md", "evals/skills/md-compress/rubric.md"]
+      "sourcePaths": ["skills/md-compress/SKILL.md", "corpus/skills/md-compress/rubric.md"]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/playwright-test-generator/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/playwright-test-generator/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/playwright-test-generator.json"
+        "corpus/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/playwright-test-generator/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/playwright-test-generator/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/playwright-test-generator/skills--playwright-test-generator--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/playwright-test-generator.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/playwright-test-generator/atoms/SKILL.md",
-          "evals/skills/playwright-test-generator/atoms/evals-rubric.md"
+          "corpus/skills/playwright-test-generator/atoms/SKILL.md",
+          "corpus/skills/playwright-test-generator/atoms/evals-rubric.md"
         ],
-        "cases": "evals/skills/playwright-test-generator/cases.jsonl",
+        "cases": "corpus/skills/playwright-test-generator/cases.jsonl",
         "comprehension": [
-          "evals/skills/playwright-test-generator/comprehension/SKILL.json",
-          "evals/skills/playwright-test-generator/comprehension/evals-rubric.json"
+          "corpus/skills/playwright-test-generator/comprehension/SKILL.json",
+          "corpus/skills/playwright-test-generator/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/playwright-test-generator/ledger.jsonl",
-        "manifest": "evals/skills/playwright-test-generator/manifest.json",
+        "ledger": "corpus/skills/playwright-test-generator/ledger.jsonl",
+        "manifest": "corpus/skills/playwright-test-generator/manifest.json",
         "receipts": [
-          "evals/skills/playwright-test-generator/receipts/SKILL.json",
-          "evals/skills/playwright-test-generator/receipts/rubric.json"
+          "corpus/skills/playwright-test-generator/receipts/SKILL.json",
+          "corpus/skills/playwright-test-generator/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/playwright-test-generator/trigger-queries.json"
+        "triggerQueries": "corpus/skills/playwright-test-generator/trigger-queries.json"
       },
-      "directory": "evals/skills/playwright-test-generator/",
+      "directory": "corpus/skills/playwright-test-generator/",
       "id": "skill:playwright-test-generator",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/playwright-test-generator/SKILL.md",
-        "evals/skills/playwright-test-generator/rubric.md"
+        "corpus/skills/playwright-test-generator/rubric.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/react/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/react/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/react/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/react/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/react/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/react.json"
-      ],
-      "artifacts": {
-        "atoms": ["evals/skills/react/atoms/SKILL.md", "evals/skills/react/atoms/evals-rubric.md"],
-        "cases": "evals/skills/react/cases.jsonl",
-        "comprehension": [
-          "evals/skills/react/comprehension/SKILL.json",
-          "evals/skills/react/comprehension/evals-rubric.json"
-        ],
-        "ledger": "evals/skills/react/ledger.jsonl",
-        "manifest": "evals/skills/react/manifest.json",
-        "receipts": [
-          "evals/skills/react/receipts/SKILL.json",
-          "evals/skills/react/receipts/rubric.json"
-        ],
-        "rubricRef": "evals/rubric.md",
-        "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/react/trigger-queries.json"
-      },
-      "directory": "evals/skills/react/",
-      "id": "skill:react",
-      "kind": "skill",
-      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/react/SKILL.md", "evals/skills/react/rubric.md"]
-    },
-    {
-      "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
-        "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
-        "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
-        "evals/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/repo-search/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/repo-search/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--binary-router.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--engine.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--usage-patterns.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/repo-search.json"
+        "corpus/archive/phase-3-eval-retirement/react/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/react/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/react/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/react/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/react/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/react/skills--react--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/react.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/repo-search/atoms/SKILL.md",
-          "evals/skills/repo-search/atoms/evals-rubric.md",
-          "evals/skills/repo-search/atoms/references-binary-router.md",
-          "evals/skills/repo-search/atoms/references-command-catalog.md",
-          "evals/skills/repo-search/atoms/references-engine.md",
-          "evals/skills/repo-search/atoms/references-usage-patterns.md"
+          "corpus/skills/react/atoms/SKILL.md",
+          "corpus/skills/react/atoms/evals-rubric.md"
         ],
-        "cases": "evals/skills/repo-search/cases.jsonl",
+        "cases": "corpus/skills/react/cases.jsonl",
         "comprehension": [
-          "evals/skills/repo-search/comprehension/SKILL.json",
-          "evals/skills/repo-search/comprehension/references-engine.json",
-          "evals/skills/repo-search/comprehension/references-command-catalog.json",
-          "evals/skills/repo-search/comprehension/evals-rubric.json",
-          "evals/skills/repo-search/comprehension/references-binary-router.json",
-          "evals/skills/repo-search/comprehension/references-usage-patterns.json"
+          "corpus/skills/react/comprehension/SKILL.json",
+          "corpus/skills/react/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/repo-search/ledger.jsonl",
-        "manifest": "evals/skills/repo-search/manifest.json",
+        "ledger": "corpus/skills/react/ledger.jsonl",
+        "manifest": "corpus/skills/react/manifest.json",
         "receipts": [
-          "evals/skills/repo-search/receipts/SKILL.json",
-          "evals/skills/repo-search/receipts/references--engine.json",
-          "evals/skills/repo-search/receipts/references--command-catalog.json",
-          "evals/skills/repo-search/receipts/rubric.json",
-          "evals/skills/repo-search/receipts/references--binary-router.json",
-          "evals/skills/repo-search/receipts/references--usage-patterns.json"
+          "corpus/skills/react/receipts/SKILL.json",
+          "corpus/skills/react/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/repo-search/trigger-queries.json"
+        "triggerQueries": "corpus/skills/react/trigger-queries.json"
       },
-      "directory": "evals/skills/repo-search/",
+      "directory": "corpus/skills/react/",
+      "id": "skill:react",
+      "kind": "skill",
+      "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+      "sourcePaths": ["skills/react/SKILL.md", "corpus/skills/react/rubric.md"]
+    },
+    {
+      "archivedArtifacts": [
+        "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
+        "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
+        "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
+        "corpus/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/repo-search/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/repo-search/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--binary-router.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--engine.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--references--usage-patterns.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/repo-search/skills--repo-search--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/repo-search.json"
+      ],
+      "artifacts": {
+        "atoms": [
+          "corpus/skills/repo-search/atoms/SKILL.md",
+          "corpus/skills/repo-search/atoms/evals-rubric.md",
+          "corpus/skills/repo-search/atoms/references-binary-router.md",
+          "corpus/skills/repo-search/atoms/references-command-catalog.md",
+          "corpus/skills/repo-search/atoms/references-engine.md",
+          "corpus/skills/repo-search/atoms/references-usage-patterns.md"
+        ],
+        "cases": "corpus/skills/repo-search/cases.jsonl",
+        "comprehension": [
+          "corpus/skills/repo-search/comprehension/SKILL.json",
+          "corpus/skills/repo-search/comprehension/references-engine.json",
+          "corpus/skills/repo-search/comprehension/references-command-catalog.json",
+          "corpus/skills/repo-search/comprehension/evals-rubric.json",
+          "corpus/skills/repo-search/comprehension/references-binary-router.json",
+          "corpus/skills/repo-search/comprehension/references-usage-patterns.json"
+        ],
+        "ledger": "corpus/skills/repo-search/ledger.jsonl",
+        "manifest": "corpus/skills/repo-search/manifest.json",
+        "receipts": [
+          "corpus/skills/repo-search/receipts/SKILL.json",
+          "corpus/skills/repo-search/receipts/references--engine.json",
+          "corpus/skills/repo-search/receipts/references--command-catalog.json",
+          "corpus/skills/repo-search/receipts/rubric.json",
+          "corpus/skills/repo-search/receipts/references--binary-router.json",
+          "corpus/skills/repo-search/receipts/references--usage-patterns.json"
+        ],
+        "rubricRef": "corpus/rubric.md",
+        "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
+        "triggerQueries": "corpus/skills/repo-search/trigger-queries.json"
+      },
+      "directory": "corpus/skills/repo-search/",
       "id": "skill:repo-search",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
@@ -1925,202 +1928,202 @@
         "skills/repo-search/SKILL.md",
         "skills/repo-search/references/engine.md",
         "skills/repo-search/references/command-catalog.md",
-        "evals/skills/repo-search/rubric.md",
+        "corpus/skills/repo-search/rubric.md",
         "skills/repo-search/references/binary-router.md",
         "skills/repo-search/references/usage-patterns.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/review-changes/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/review-changes/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/review-changes.json"
+        "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/review-changes/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/review-changes/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/review-changes/skills--review-changes--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/review-changes.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/review-changes/atoms/SKILL.md",
-          "evals/skills/review-changes/atoms/evals-rubric.md"
+          "corpus/skills/review-changes/atoms/SKILL.md",
+          "corpus/skills/review-changes/atoms/evals-rubric.md"
         ],
-        "cases": "evals/skills/review-changes/cases.jsonl",
+        "cases": "corpus/skills/review-changes/cases.jsonl",
         "comprehension": [
-          "evals/skills/review-changes/comprehension/SKILL.json",
-          "evals/skills/review-changes/comprehension/evals-rubric.json"
+          "corpus/skills/review-changes/comprehension/SKILL.json",
+          "corpus/skills/review-changes/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/review-changes/ledger.jsonl",
-        "manifest": "evals/skills/review-changes/manifest.json",
+        "ledger": "corpus/skills/review-changes/ledger.jsonl",
+        "manifest": "corpus/skills/review-changes/manifest.json",
         "receipts": [
-          "evals/skills/review-changes/receipts/SKILL.json",
-          "evals/skills/review-changes/receipts/rubric.json"
+          "corpus/skills/review-changes/receipts/SKILL.json",
+          "corpus/skills/review-changes/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/review-changes/trigger-queries.json"
+        "triggerQueries": "corpus/skills/review-changes/trigger-queries.json"
       },
-      "directory": "evals/skills/review-changes/",
+      "directory": "corpus/skills/review-changes/",
       "id": "skill:review-changes",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
-      "sourcePaths": ["skills/review-changes/SKILL.md", "evals/skills/review-changes/rubric.md"]
+      "sourcePaths": ["skills/review-changes/SKILL.md", "corpus/skills/review-changes/rubric.md"]
     },
     {
       "artifacts": {
         "atoms": [
-          "evals/skills/mandatory-task-log/atoms/SKILL.md",
-          "evals/skills/mandatory-task-log/atoms/evals-rubric.md",
-          "evals/skills/mandatory-task-log/atoms/references-lessons-from-the-producing-session.md"
+          "corpus/skills/mandatory-task-log/atoms/SKILL.md",
+          "corpus/skills/mandatory-task-log/atoms/evals-rubric.md",
+          "corpus/skills/mandatory-task-log/atoms/references-lessons-from-the-producing-session.md"
         ],
-        "cases": "evals/skills/mandatory-task-log/cases.jsonl",
+        "cases": "corpus/skills/mandatory-task-log/cases.jsonl",
         "comprehension": [
-          "evals/skills/mandatory-task-log/comprehension/SKILL.json",
-          "evals/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
-          "evals/skills/mandatory-task-log/comprehension/evals-rubric.json"
+          "corpus/skills/mandatory-task-log/comprehension/SKILL.json",
+          "corpus/skills/mandatory-task-log/comprehension/references-lessons-from-the-producing-session.json",
+          "corpus/skills/mandatory-task-log/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/mandatory-task-log/ledger.jsonl",
-        "manifest": "evals/skills/mandatory-task-log/manifest.json",
+        "ledger": "corpus/skills/mandatory-task-log/ledger.jsonl",
+        "manifest": "corpus/skills/mandatory-task-log/manifest.json",
         "receipts": [],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/mandatory-task-log/trigger-queries.json"
+        "triggerQueries": "corpus/skills/mandatory-task-log/trigger-queries.json"
       },
-      "directory": "evals/skills/mandatory-task-log/",
+      "directory": "corpus/skills/mandatory-task-log/",
       "id": "skill:mandatory-task-log",
       "kind": "skill",
       "requiredLanes": ["contract", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/mandatory-task-log/SKILL.md",
         "skills/mandatory-task-log/references/lessons-from-the-producing-session.md",
-        "evals/skills/mandatory-task-log/rubric.md"
+        "corpus/skills/mandatory-task-log/rubric.md"
       ]
     },
     {
       "artifacts": {
         "atoms": [
-          "evals/skills/triage-for-human/atoms/SKILL.md",
-          "evals/skills/triage-for-human/atoms/evals-rubric.md",
-          "evals/skills/triage-for-human/atoms/references-review-surface-lessons.md"
+          "corpus/skills/triage-for-human/atoms/SKILL.md",
+          "corpus/skills/triage-for-human/atoms/evals-rubric.md",
+          "corpus/skills/triage-for-human/atoms/references-review-surface-lessons.md"
         ],
-        "cases": "evals/skills/triage-for-human/cases.jsonl",
+        "cases": "corpus/skills/triage-for-human/cases.jsonl",
         "comprehension": [
-          "evals/skills/triage-for-human/comprehension/SKILL.json",
-          "evals/skills/triage-for-human/comprehension/references-review-surface-lessons.json",
-          "evals/skills/triage-for-human/comprehension/evals-rubric.json"
+          "corpus/skills/triage-for-human/comprehension/SKILL.json",
+          "corpus/skills/triage-for-human/comprehension/references-review-surface-lessons.json",
+          "corpus/skills/triage-for-human/comprehension/evals-rubric.json"
         ],
-        "ledger": "evals/skills/triage-for-human/ledger.jsonl",
-        "manifest": "evals/skills/triage-for-human/manifest.json",
+        "ledger": "corpus/skills/triage-for-human/ledger.jsonl",
+        "manifest": "corpus/skills/triage-for-human/manifest.json",
         "receipts": [
-          "evals/skills/triage-for-human/receipts/SKILL.json",
-          "evals/skills/triage-for-human/receipts/references-review-surface-lessons.json",
-          "evals/skills/triage-for-human/receipts/rubric.json"
+          "corpus/skills/triage-for-human/receipts/SKILL.json",
+          "corpus/skills/triage-for-human/receipts/references-review-surface-lessons.json",
+          "corpus/skills/triage-for-human/receipts/rubric.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/triage-for-human/trigger-queries.json"
+        "triggerQueries": "corpus/skills/triage-for-human/trigger-queries.json"
       },
-      "directory": "evals/skills/triage-for-human/",
+      "directory": "corpus/skills/triage-for-human/",
       "id": "skill:triage-for-human",
       "kind": "skill",
       "requiredLanes": ["contract", "comprehension", "activation", "atoms"],
       "sourcePaths": [
         "skills/triage-for-human/SKILL.md",
-        "evals/skills/triage-for-human/rubric.md",
+        "corpus/skills/triage-for-human/rubric.md",
         "skills/triage-for-human/references/review-surface-lessons.md"
       ]
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-agent-skills-guidance.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-index.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-lifecycle.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-template.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-train-protocol.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
-        "evals/archive/phase-3-eval-retirement/skill-manager/cases.jsonl",
-        "evals/archive/phase-3-eval-retirement/skill-manager/rubric.md",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--evals--rubric.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--agent-skills-guidance.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--index.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-lifecycle.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-template.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--train-protocol.json",
-        "evals/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
-        "evals/archive/phase-3-eval-retirement/activation-receipts/skill-manager.json"
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-agent-skills-guidance.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-index.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-lifecycle.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-template.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-train-protocol.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/cases.jsonl",
+        "corpus/archive/phase-3-eval-retirement/skill-manager/rubric.md",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--evals--rubric.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--agent-skills-guidance.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--index.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-lifecycle.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--skill-template.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--references--train-protocol.json",
+        "corpus/archive/phase-3-eval-retirement/owner-receipts/skill-manager/skills--skill-manager--SKILL.json",
+        "corpus/archive/phase-3-eval-retirement/activation-receipts/skill-manager.json"
       ],
       "artifacts": {
         "atoms": [
-          "evals/skills/skill-manager/atoms/SKILL.md",
-          "evals/skills/skill-manager/atoms/references-skill-routing-catalog.md",
-          "evals/skills/skill-manager/atoms/evals-rubric.md",
-          "evals/skills/skill-manager/atoms/references-agent-skills-guidance.md",
-          "evals/skills/skill-manager/atoms/references-atom-maps.md",
-          "evals/skills/skill-manager/atoms/references-authoring-rules.md",
-          "evals/skills/skill-manager/atoms/references-command-details.md",
-          "evals/skills/skill-manager/atoms/references-evaluation-contract.md",
-          "evals/skills/skill-manager/atoms/references-index.md",
-          "evals/skills/skill-manager/atoms/references-instruction-gates.md",
-          "evals/skills/skill-manager/atoms/references-librarian.md",
-          "evals/skills/skill-manager/atoms/references-objective-reader.md",
-          "evals/skills/skill-manager/atoms/references-runtime-discipline.md",
-          "evals/skills/skill-manager/atoms/references-script-contracts.md",
-          "evals/skills/skill-manager/atoms/references-skill-lifecycle.md",
-          "evals/skills/skill-manager/atoms/references-skill-template.md",
-          "evals/skills/skill-manager/atoms/references-train-protocol.md",
-          "evals/skills/skill-manager/atoms/references-training-rules.md"
+          "corpus/skills/skill-manager/atoms/SKILL.md",
+          "corpus/skills/skill-manager/atoms/references-skill-routing-catalog.md",
+          "corpus/skills/skill-manager/atoms/evals-rubric.md",
+          "corpus/skills/skill-manager/atoms/references-agent-skills-guidance.md",
+          "corpus/skills/skill-manager/atoms/references-atom-maps.md",
+          "corpus/skills/skill-manager/atoms/references-authoring-rules.md",
+          "corpus/skills/skill-manager/atoms/references-command-details.md",
+          "corpus/skills/skill-manager/atoms/references-evaluation-contract.md",
+          "corpus/skills/skill-manager/atoms/references-index.md",
+          "corpus/skills/skill-manager/atoms/references-instruction-gates.md",
+          "corpus/skills/skill-manager/atoms/references-librarian.md",
+          "corpus/skills/skill-manager/atoms/references-objective-reader.md",
+          "corpus/skills/skill-manager/atoms/references-runtime-discipline.md",
+          "corpus/skills/skill-manager/atoms/references-script-contracts.md",
+          "corpus/skills/skill-manager/atoms/references-skill-lifecycle.md",
+          "corpus/skills/skill-manager/atoms/references-skill-template.md",
+          "corpus/skills/skill-manager/atoms/references-train-protocol.md",
+          "corpus/skills/skill-manager/atoms/references-training-rules.md"
         ],
-        "cases": "evals/skills/skill-manager/cases.jsonl",
+        "cases": "corpus/skills/skill-manager/cases.jsonl",
         "comprehension": [
-          "evals/skills/skill-manager/comprehension/SKILL.json",
-          "evals/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
-          "evals/skills/skill-manager/comprehension/references-instruction-gates.json",
-          "evals/skills/skill-manager/comprehension/references-training-rules.json",
-          "evals/skills/skill-manager/comprehension/references-script-contracts.json",
-          "evals/skills/skill-manager/comprehension/references-runtime-discipline.json",
-          "evals/skills/skill-manager/comprehension/references-objective-reader.json",
-          "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
-          "evals/skills/skill-manager/comprehension/references-command-details.json",
-          "evals/skills/skill-manager/comprehension/references-authoring-rules.json",
-          "evals/skills/skill-manager/comprehension/references-atom-maps.json",
-          "evals/skills/skill-manager/comprehension/evals-rubric.json",
-          "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
-          "evals/skills/skill-manager/comprehension/references-index.json",
-          "evals/skills/skill-manager/comprehension/references-librarian.json",
-          "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json",
-          "evals/skills/skill-manager/comprehension/references-skill-template.json",
-          "evals/skills/skill-manager/comprehension/references-train-protocol.json"
+          "corpus/skills/skill-manager/comprehension/SKILL.json",
+          "corpus/skills/skill-manager/comprehension/references-skill-routing-catalog.json",
+          "corpus/skills/skill-manager/comprehension/references-instruction-gates.json",
+          "corpus/skills/skill-manager/comprehension/references-training-rules.json",
+          "corpus/skills/skill-manager/comprehension/references-script-contracts.json",
+          "corpus/skills/skill-manager/comprehension/references-runtime-discipline.json",
+          "corpus/skills/skill-manager/comprehension/references-objective-reader.json",
+          "corpus/skills/skill-manager/comprehension/references-evaluation-contract.json",
+          "corpus/skills/skill-manager/comprehension/references-command-details.json",
+          "corpus/skills/skill-manager/comprehension/references-authoring-rules.json",
+          "corpus/skills/skill-manager/comprehension/references-atom-maps.json",
+          "corpus/skills/skill-manager/comprehension/evals-rubric.json",
+          "corpus/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
+          "corpus/skills/skill-manager/comprehension/references-index.json",
+          "corpus/skills/skill-manager/comprehension/references-librarian.json",
+          "corpus/skills/skill-manager/comprehension/references-skill-lifecycle.json",
+          "corpus/skills/skill-manager/comprehension/references-skill-template.json",
+          "corpus/skills/skill-manager/comprehension/references-train-protocol.json"
         ],
-        "ledger": "evals/skills/skill-manager/ledger.jsonl",
-        "manifest": "evals/skills/skill-manager/manifest.json",
+        "ledger": "corpus/skills/skill-manager/ledger.jsonl",
+        "manifest": "corpus/skills/skill-manager/manifest.json",
         "receipts": [
-          "evals/skills/skill-manager/receipts/SKILL.json",
-          "evals/skills/skill-manager/receipts/references--skill-routing-catalog.json",
-          "evals/skills/skill-manager/receipts/references--instruction-gates.json",
-          "evals/skills/skill-manager/receipts/references--training-rules.json",
-          "evals/skills/skill-manager/receipts/references--script-contracts.json",
-          "evals/skills/skill-manager/receipts/references--runtime-discipline.json",
-          "evals/skills/skill-manager/receipts/references--objective-reader.json",
-          "evals/skills/skill-manager/receipts/references--evaluation-contract.json",
-          "evals/skills/skill-manager/receipts/references--command-details.json",
-          "evals/skills/skill-manager/receipts/references--authoring-rules.json",
-          "evals/skills/skill-manager/receipts/references--atom-maps.json",
-          "evals/skills/skill-manager/receipts/rubric.json",
-          "evals/skills/skill-manager/receipts/references--agent-skills-guidance.json",
-          "evals/skills/skill-manager/receipts/references--index.json",
-          "evals/skills/skill-manager/receipts/references--librarian.json",
-          "evals/skills/skill-manager/receipts/references--skill-lifecycle.json",
-          "evals/skills/skill-manager/receipts/references--skill-template.json",
-          "evals/skills/skill-manager/receipts/references--train-protocol.json"
+          "corpus/skills/skill-manager/receipts/SKILL.json",
+          "corpus/skills/skill-manager/receipts/references--skill-routing-catalog.json",
+          "corpus/skills/skill-manager/receipts/references--instruction-gates.json",
+          "corpus/skills/skill-manager/receipts/references--training-rules.json",
+          "corpus/skills/skill-manager/receipts/references--script-contracts.json",
+          "corpus/skills/skill-manager/receipts/references--runtime-discipline.json",
+          "corpus/skills/skill-manager/receipts/references--objective-reader.json",
+          "corpus/skills/skill-manager/receipts/references--evaluation-contract.json",
+          "corpus/skills/skill-manager/receipts/references--command-details.json",
+          "corpus/skills/skill-manager/receipts/references--authoring-rules.json",
+          "corpus/skills/skill-manager/receipts/references--atom-maps.json",
+          "corpus/skills/skill-manager/receipts/rubric.json",
+          "corpus/skills/skill-manager/receipts/references--agent-skills-guidance.json",
+          "corpus/skills/skill-manager/receipts/references--index.json",
+          "corpus/skills/skill-manager/receipts/references--librarian.json",
+          "corpus/skills/skill-manager/receipts/references--skill-lifecycle.json",
+          "corpus/skills/skill-manager/receipts/references--skill-template.json",
+          "corpus/skills/skill-manager/receipts/references--train-protocol.json"
         ],
-        "rubricRef": "evals/rubric.md",
+        "rubricRef": "corpus/rubric.md",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/",
-        "triggerQueries": "evals/skills/skill-manager/trigger-queries.json"
+        "triggerQueries": "corpus/skills/skill-manager/trigger-queries.json"
       },
-      "directory": "evals/skills/skill-manager/",
+      "directory": "corpus/skills/skill-manager/",
       "id": "skill:skill-manager",
       "kind": "skill",
       "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
@@ -2136,7 +2139,7 @@
         "skills/skill-manager/references/command-details.md",
         "skills/skill-manager/references/authoring-rules.md",
         "skills/skill-manager/references/atom-maps.md",
-        "evals/skills/skill-manager/rubric.md",
+        "corpus/skills/skill-manager/rubric.md",
         "skills/skill-manager/references/agent-skills-guidance.md",
         "skills/skill-manager/references/index.md",
         "skills/skill-manager/references/librarian.md",
@@ -2147,12 +2150,12 @@
     },
     {
       "archivedArtifacts": [
-        "evals/archive/phase-3-eval-retirement/root-catalog-activation-receipt.json"
+        "corpus/archive/phase-3-eval-retirement/root-catalog-activation-receipt.json"
       ],
       "artifacts": {
-        "activationReceipt": "evals/skills/_catalog/receipts/activation.json",
-        "ledger": "evals/skills/_catalog/ledger.jsonl",
-        "manifest": "evals/skills/_catalog/manifest.json",
+        "activationReceipt": "corpus/skills/_catalog/receipts/activation.json",
+        "ledger": "corpus/skills/_catalog/ledger.jsonl",
+        "manifest": "corpus/skills/_catalog/manifest.json",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
       },
       "derivedFromOwners": [
@@ -2170,22 +2173,22 @@
         "skill:review-changes",
         "skill:skill-manager"
       ],
-      "directory": "evals/skills/_catalog/",
+      "directory": "corpus/skills/_catalog/",
       "id": "skill-catalog",
       "inputs": {
-        "aidp": "evals/skills/aidp/trigger-queries.json",
-        "aidx": "evals/skills/aidx/trigger-queries.json",
-        "biome-checker": "evals/skills/biome-checker/trigger-queries.json",
-        "bun-test-generator": "evals/skills/bun-test-generator/trigger-queries.json",
-        "content-writer": "evals/skills/content-writer/trigger-queries.json",
-        "frontend-design": "evals/skills/frontend-design/trigger-queries.json",
-        "knowledge-base": "evals/skills/knowledge-base/trigger-queries.json",
-        "md-compress": "evals/skills/md-compress/trigger-queries.json",
-        "playwright-test-generator": "evals/skills/playwright-test-generator/trigger-queries.json",
-        "react": "evals/skills/react/trigger-queries.json",
-        "repo-search": "evals/skills/repo-search/trigger-queries.json",
-        "review-changes": "evals/skills/review-changes/trigger-queries.json",
-        "skill-manager": "evals/skills/skill-manager/trigger-queries.json"
+        "aidp": "corpus/skills/aidp/trigger-queries.json",
+        "aidx": "corpus/skills/aidx/trigger-queries.json",
+        "biome-checker": "corpus/skills/biome-checker/trigger-queries.json",
+        "bun-test-generator": "corpus/skills/bun-test-generator/trigger-queries.json",
+        "content-writer": "corpus/skills/content-writer/trigger-queries.json",
+        "frontend-design": "corpus/skills/frontend-design/trigger-queries.json",
+        "knowledge-base": "corpus/skills/knowledge-base/trigger-queries.json",
+        "md-compress": "corpus/skills/md-compress/trigger-queries.json",
+        "playwright-test-generator": "corpus/skills/playwright-test-generator/trigger-queries.json",
+        "react": "corpus/skills/react/trigger-queries.json",
+        "repo-search": "corpus/skills/repo-search/trigger-queries.json",
+        "review-changes": "corpus/skills/review-changes/trigger-queries.json",
+        "skill-manager": "corpus/skills/skill-manager/trigger-queries.json"
       },
       "kind": "catalog",
       "requiredLanes": ["activation"],
@@ -2194,9 +2197,9 @@
     {
       "artifacts": {
         "answerSets": "os.tmpdir()/agents-evaluation-snapshots/{repositoryId}/{ownerNamespace}/{runId}/",
-        "baselineReceipt": "evals/vendor/gemma-4-e2b/phase-1-baseline.json",
-        "ledger": "evals/vendor/gemma-4-e2b/ledger.jsonl",
-        "manifest": "evals/vendor/gemma-4-e2b/manifest.json",
+        "baselineReceipt": "corpus/vendor/gemma-4-e2b/phase-1-baseline.json",
+        "ledger": "corpus/vendor/gemma-4-e2b/ledger.jsonl",
+        "manifest": "corpus/vendor/gemma-4-e2b/manifest.json",
         "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
       },
       "baselineFingerprint": {
@@ -2219,7 +2222,7 @@
         "answersRows": 252,
         "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
         "attemptedCommand": "/usr/bin/time -l bun scripts/objective-reader.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
-        "benchmarkInput": "/Users/rhuang/.agents/evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
+        "benchmarkInput": "/Users/rhuang/.agents/corpus/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
         "bundlePath": "/private/tmp/aidx-phase1-gemma-bundle.json",
         "bundleProfile": {
           "documentBytes": 39783,
@@ -2229,7 +2232,7 @@
         "bundleSha256": "fd5442e04ca76564d4a9560b9a8679469442d30b12d188a5509e1d1e77a6a1df",
         "cachePlanRevision": "dd693ff40353f057ca5f07e945ad867f4afbf2ec",
         "cacheSnapshotPresent": true,
-        "currentCanonicalInput": "/Users/rhuang/.agents/evals/comprehension/AGENTS.json",
+        "currentCanonicalInput": "/Users/rhuang/.agents/corpus/comprehension/AGENTS.json",
         "distinctQueries": 84,
         "environment": {
           "adapter": "Apple M4 Max, 32 GPU cores, Metal supported",
@@ -2291,7 +2294,7 @@
         "skill:skill-manager",
         "skill-catalog"
       ],
-      "directory": "evals/vendor/gemma-4-e2b/",
+      "directory": "corpus/vendor/gemma-4-e2b/",
       "id": "weak-reader",
       "kind": "reader-runtime",
       "requiredLanes": ["reader-baseline", "reader-candidate", "runtime-provenance"],
@@ -2299,12 +2302,12 @@
     },
     {
       "artifacts": {
-        "coverageMap": "evals/coverage-map.json",
-        "manifest": "evals/manifest.json",
-        "rubric": "evals/rubric.md",
-        "schema": "evals/schema.json"
+        "coverageMap": "corpus/coverage-map.json",
+        "manifest": "corpus/manifest.json",
+        "rubric": "corpus/rubric.md",
+        "schema": "corpus/schema.json"
       },
-      "directory": "evals/",
+      "directory": "corpus/",
       "id": "evaluation-contract",
       "kind": "evaluation-contract",
       "requiredLanes": [],
@@ -2321,10 +2324,10 @@
     "oneOwnerPerArtifact": true,
     "oneOwnerPerSource": true,
     "pathRoots": [
-      "evals/",
-      "evals/skills/{skill}/",
-      "evals/skills/_catalog/",
-      "evals/vendor/gemma-4-e2b/"
+      "corpus/",
+      "corpus/skills/{skill}/",
+      "corpus/skills/_catalog/",
+      "corpus/vendor/gemma-4-e2b/"
     ],
     "preflight": {
       "beforeMeasurementOrAcceptance": true,
@@ -2355,7 +2358,7 @@
     "run id and per-case result vector",
     "captured output, tool trace, and diff hashes"
   ],
-  "rubric": "evals/rubric.md",
+  "rubric": "corpus/rubric.md",
   "schemaVersion": 2,
   "sourceOwners": [
     {
@@ -2367,7 +2370,7 @@
       "sourcePath": "scripts/objective-reader/index.ts"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidp/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidp/rubric.md",
       "ownerId": "skill:aidp"
     },
     {
@@ -2383,7 +2386,7 @@
       "sourcePath": "skills/aidp/references/aidx-boundary.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/aidx/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/aidx/rubric.md",
       "ownerId": "skill:aidx"
     },
     {
@@ -2403,7 +2406,7 @@
       "sourcePath": "skills/aidx/references/repair-and-recovery.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/biome-checker/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/biome-checker/rubric.md",
       "ownerId": "skill:biome-checker"
     },
     {
@@ -2415,7 +2418,7 @@
       "sourcePath": "skills/biome-checker/references/tool-configuration.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
       "ownerId": "skill:bun-test-generator"
     },
     {
@@ -2431,7 +2434,7 @@
       "sourcePath": "skills/bun-test-generator/references/test-change-rules.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/content-writer/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/content-writer/rubric.md",
       "ownerId": "skill:content-writer"
     },
     {
@@ -2443,7 +2446,7 @@
       "sourcePath": "skills/content-writer/references/formatting-and-prose.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/frontend-design/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/frontend-design/rubric.md",
       "ownerId": "skill:frontend-design"
     },
     {
@@ -2451,7 +2454,7 @@
       "sourcePath": "skills/frontend-design/SKILL.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/knowledge-base/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/rubric.md",
       "ownerId": "skill:knowledge-base"
     },
     {
@@ -2467,7 +2470,7 @@
       "sourcePath": "skills/knowledge-base/references/injected-memory.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/md-compress/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/md-compress/rubric.md",
       "ownerId": "skill:md-compress"
     },
     {
@@ -2475,7 +2478,7 @@
       "sourcePath": "skills/md-compress/SKILL.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/rubric.md",
       "ownerId": "skill:playwright-test-generator"
     },
     {
@@ -2483,7 +2486,7 @@
       "sourcePath": "skills/playwright-test-generator/SKILL.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/react/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/react/rubric.md",
       "ownerId": "skill:react"
     },
     {
@@ -2491,7 +2494,7 @@
       "sourcePath": "skills/react/SKILL.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/repo-search/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/repo-search/rubric.md",
       "ownerId": "skill:repo-search"
     },
     {
@@ -2515,7 +2518,7 @@
       "sourcePath": "skills/repo-search/references/command-catalog.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/review-changes/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/review-changes/rubric.md",
       "ownerId": "skill:review-changes"
     },
     {
@@ -2523,7 +2526,7 @@
       "sourcePath": "skills/review-changes/SKILL.md"
     },
     {
-      "archivePath": "evals/archive/phase-3-eval-retirement/skill-manager/rubric.md",
+      "archivePath": "corpus/archive/phase-3-eval-retirement/skill-manager/rubric.md",
       "ownerId": "skill:skill-manager"
     },
     {

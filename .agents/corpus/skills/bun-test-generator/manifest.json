@@ -1,34 +1,13 @@
 {
-  "archivedMatrixSources": [
-    {
-      "archivePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
-      "canonicalPath": "evals/skills/bun-test-generator/cases.jsonl",
-      "caseIds": [
-        "btg-path",
-        "btg-quality",
-        "btg-shared-isolation",
-        "btg-command-contract",
-        "btg-test-integrity",
-        "btg-full-gate",
-        "btg-coverage-scope",
-        "btg-same-process-gate",
-        "btg-boundary-doubles",
-        "btg-skill-contract-template",
-        "btg-skill-contract-no-robotic-persona",
-        "btg-focused-per-file-function-coverage"
-      ],
-      "sha256": "23c8290bbe782c2055798281a07ab8b5536bcddf9250740a7eb1f6de825d9f5a"
-    }
-  ],
   "artifacts": {
-    "activationQueries": "evals/skills/bun-test-generator/trigger-queries.json",
+    "activationQueries": "corpus/skills/bun-test-generator/trigger-queries.json",
     "atoms": [
-      "evals/skills/bun-test-generator/atoms/SKILL.md",
-      "evals/skills/bun-test-generator/atoms/evals-rubric.md",
-      "evals/skills/bun-test-generator/atoms/references-lessons-learned.md",
-      "evals/skills/bun-test-generator/atoms/references-test-change-rules.md"
+      "corpus/skills/bun-test-generator/atoms/SKILL.md",
+      "corpus/skills/bun-test-generator/atoms/evals-rubric.md",
+      "corpus/skills/bun-test-generator/atoms/references-lessons-learned.md",
+      "corpus/skills/bun-test-generator/atoms/references-test-change-rules.md"
     ],
-    "cases": "evals/skills/bun-test-generator/cases.jsonl",
+    "cases": "corpus/skills/bun-test-generator/cases.jsonl",
     "comprehension": [
       {
         "queryCount": 41,
@@ -75,13 +54,13 @@
           "validation-12",
           "validation-13"
         ],
-        "setPath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/SKILL.json",
         "sourcePath": "skills/bun-test-generator/SKILL.md"
       },
       {
         "queryCount": 4,
         "queryIds": ["train-01", "train-02", "train-03", "train-04"],
-        "setPath": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/references-test-change-rules.json",
         "sourcePath": "skills/bun-test-generator/references/test-change-rules.md"
       },
       {
@@ -103,8 +82,8 @@
           "validation-05",
           "validation-06"
         ],
-        "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/bun-test-generator/rubric.md"
+        "setPath": "corpus/skills/bun-test-generator/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/bun-test-generator/rubric.md"
       },
       {
         "queryCount": 18,
@@ -128,30 +107,30 @@
           "validation-05",
           "validation-06"
         ],
-        "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json",
         "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
       }
     ],
-    "ledger": "evals/skills/bun-test-generator/ledger.jsonl",
+    "ledger": "corpus/skills/bun-test-generator/ledger.jsonl",
     "receipts": [
       {
-        "path": "evals/skills/bun-test-generator/receipts/SKILL.json",
-        "setPath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
+        "path": "corpus/skills/bun-test-generator/receipts/SKILL.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/SKILL.json",
         "sourcePath": "skills/bun-test-generator/SKILL.md"
       },
       {
-        "path": "evals/skills/bun-test-generator/receipts/references--test-change-rules.json",
-        "setPath": "evals/skills/bun-test-generator/comprehension/references-test-change-rules.json",
+        "path": "corpus/skills/bun-test-generator/receipts/references--test-change-rules.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/references-test-change-rules.json",
         "sourcePath": "skills/bun-test-generator/references/test-change-rules.md"
       },
       {
-        "path": "evals/skills/bun-test-generator/receipts/rubric.json",
-        "setPath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
-        "sourcePath": "evals/skills/bun-test-generator/rubric.md"
+        "path": "corpus/skills/bun-test-generator/receipts/rubric.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/evals-rubric.json",
+        "sourcePath": "corpus/skills/bun-test-generator/rubric.md"
       },
       {
-        "path": "evals/skills/bun-test-generator/receipts/references--lessons-learned.json",
-        "setPath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
+        "path": "corpus/skills/bun-test-generator/receipts/references--lessons-learned.json",
+        "setPath": "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json",
         "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
       }
     ],
@@ -162,7 +141,7 @@
   },
   "fingerprints": {
     "activationQueriesSha256": "fa84b6021a5382a2c242a8ed731c6b5a1d534c4aadc03afa955a43414c3b1827",
-    "casesSha256": "d2141a5a35b8ccfc4f7d9391e325ee05288ecd34d34c2fe25d6b3d36f8927e49",
+    "casesSha256": "a158aeb9e97210451202af3e52e21dc740905cac2dc5be44c0133527fc0dfbcf",
     "sourceRubricSha256": "15b44a36c718c1f620936332adf65b359de35e32904c9c44952aa251aed3d9ec"
   },
   "inventory": {
@@ -173,10 +152,18 @@
   "manifestVersion": 1,
   "ownerId": "skill:bun-test-generator",
   "requiredLanes": ["contract", "behavior", "comprehension", "activation", "atoms"],
+  "retiredArchivePins": [
+    {
+      "archivePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl",
+      "canonicalPath": "corpus/skills/bun-test-generator/cases.jsonl",
+      "reason": "The phase-3 archive room no longer exists on disk or in the pre-rewrite backup, so this pinned digest cannot be re-derived; no code reads archivedMatrixSources, and the case inventory stays recorded in caseIds with the live canonical path.",
+      "sha256": "23c8290bbe782c2055798281a07ab8b5536bcddf9250740a7eb1f6de825d9f5a"
+    }
+  ],
   "schemaVersion": 2,
-  "scope": "evals/skills/bun-test-generator/",
-  "sharedRubric": "evals/rubric.md",
-  "sourceRubric": "evals/skills/bun-test-generator/rubric.md",
+  "scope": "corpus/skills/bun-test-generator/",
+  "sharedRubric": "corpus/rubric.md",
+  "sourceRubric": "corpus/skills/bun-test-generator/rubric.md",
   "sources": [
     {
       "sha256": "32713b06b27596912c82d976d410b2033cc20b8f76a4de5de130615455f2d891",
@@ -188,7 +175,7 @@
     },
     {
       "sha256": "15b44a36c718c1f620936332adf65b359de35e32904c9c44952aa251aed3d9ec",
-      "sourcePath": "evals/skills/bun-test-generator/rubric.md"
+      "sourcePath": "corpus/skills/bun-test-generator/rubric.md"
     },
     {
       "sha256": "69f04151c098c1c1d9f636aee8410e9a3b199ed593807da17135c75c73a586cb",

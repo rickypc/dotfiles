@@ -1,69 +1,69 @@
 {
   "artifacts": {
-    "activationReceipt": "evals/skills/_catalog/receipts/activation.json",
-    "ledger": "evals/skills/_catalog/ledger.jsonl",
+    "activationReceipt": "corpus/skills/_catalog/receipts/activation.json",
+    "ledger": "corpus/skills/_catalog/ledger.jsonl",
     "runsDirectory": "os.tmpdir()/agents-evaluation-runs/{repositoryId}/{ownerId}/{runId}/"
   },
   "inputs": {
     "activationSets": [
       {
-        "path": "evals/skills/aidp/trigger-queries.json",
+        "path": "corpus/skills/aidp/trigger-queries.json",
         "skill": "aidp"
       },
       {
-        "path": "evals/skills/aidx/trigger-queries.json",
+        "path": "corpus/skills/aidx/trigger-queries.json",
         "skill": "aidx"
       },
       {
-        "path": "evals/skills/biome-checker/trigger-queries.json",
+        "path": "corpus/skills/biome-checker/trigger-queries.json",
         "skill": "biome-checker"
       },
       {
-        "path": "evals/skills/bun-test-generator/trigger-queries.json",
+        "path": "corpus/skills/bun-test-generator/trigger-queries.json",
         "skill": "bun-test-generator"
       },
       {
-        "path": "evals/skills/content-writer/trigger-queries.json",
+        "path": "corpus/skills/content-writer/trigger-queries.json",
         "skill": "content-writer"
       },
       {
-        "path": "evals/skills/frontend-design/trigger-queries.json",
+        "path": "corpus/skills/frontend-design/trigger-queries.json",
         "skill": "frontend-design"
       },
       {
-        "path": "evals/skills/knowledge-base/trigger-queries.json",
+        "path": "corpus/skills/knowledge-base/trigger-queries.json",
         "skill": "knowledge-base"
       },
       {
-        "path": "evals/skills/mandatory-task-log/trigger-queries.json",
+        "path": "corpus/skills/mandatory-task-log/trigger-queries.json",
         "skill": "mandatory-task-log"
       },
       {
-        "path": "evals/skills/md-compress/trigger-queries.json",
+        "path": "corpus/skills/md-compress/trigger-queries.json",
         "skill": "md-compress"
       },
       {
-        "path": "evals/skills/playwright-test-generator/trigger-queries.json",
+        "path": "corpus/skills/playwright-test-generator/trigger-queries.json",
         "skill": "playwright-test-generator"
       },
       {
-        "path": "evals/skills/react/trigger-queries.json",
+        "path": "corpus/skills/react/trigger-queries.json",
         "skill": "react"
       },
       {
-        "path": "evals/skills/repo-search/trigger-queries.json",
+        "path": "corpus/skills/repo-search/trigger-queries.json",
         "skill": "repo-search"
       },
       {
-        "path": "evals/skills/review-changes/trigger-queries.json",
+        "path": "corpus/skills/review-changes/trigger-queries.json",
         "skill": "review-changes"
       },
       {
-        "path": "evals/skills/skill-manager/trigger-queries.json",
+        "path": "corpus/skills/skill-manager/trigger-queries.json",
         "skill": "skill-manager"
       },
       {
-        "path": "evals/skills/triage-for-human/trigger-queries.json",
+        "path": "corpus/skills/triage-for-human/trigger-queries.json",
         "skill": "triage-for-human"
       }
     ]
@@ -75,7 +75,7 @@
   "ownerId": "skill-catalog",
   "requiredLanes": ["activation"],
   "schemaVersion": 2,
-  "scope": "evals/skills/_catalog/",
+  "scope": "corpus/skills/_catalog/",
   "sources": [
     {
       "sha256": "5d3739a08b5cba8ce25c6153ab84dea9aac8ee155194bee3f2a822d15ac4dd40",

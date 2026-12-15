@@ -268,17 +268,17 @@ atoms:
     tags: []
     textSha256: 928f9a723e0eaf0e90a7f450fc4982496cc833a37e7c2e30a815fac0ae4d8ef5
 description: >-
-  Rule atoms placed in evals/skills/triage-for-human/rubric.md; derived from
+  Rule atoms placed in corpus/skills/triage-for-human/rubric.md; derived from
   comprehension probe evidence.
 schemaVersion: 1
-source: evals/skills/triage-for-human/rubric.md
+source: corpus/skills/triage-for-human/rubric.md
 tags:
   - atoms
-title: Atom map for evals/skills/triage-for-human/rubric.md
+title: Atom map for corpus/skills/triage-for-human/rubric.md
 type: atom-map
 ---
 
-Atoms for `evals/skills/triage-for-human/rubric.md`.
+Atoms for `corpus/skills/triage-for-human/rubric.md`.
 
 | Atom           | Placements                                                   | Probes |
 | -------------- | ------------------------------------------------------------ | ------ |

@@ -17,16 +17,16 @@
   },
   "policy": {
     "decision": "allowed-equal",
-    "reason": "the reader answered D on train-01 while the source rule states the md-compress guard route; the band reflow moved no probe evidence and the resident run reproduces the same answer"
+    "reason": "The edit re-points the frozen-matrix path literals from the evals/ namespace to corpus/; the one failing probe train-01 (the md-compress guard route question) failed before this edit and its evidence sentence is untouched by the re-point."
   },
   "probeSet": {
-    "path": "evals/skills/skill-manager/comprehension/references-evaluation-contract.json",
+    "path": "corpus/skills/skill-manager/comprehension/references-evaluation-contract.json",
     "sha256": "264a9e5b5acf66ccabc3b67a8999c9002231410faf882fc6a705a8080aeb8143"
   },
   "schema": 2,
-  "selfSha256": "080993e3ab57e1838a264d0356f99e77adaa756b128dc905e18232ce568e6498",
+  "selfSha256": "a81162e178baa94bc2173f43cddbfa83161b31b6e5250291926afcea8c56c76f",
   "subject": {
     "path": "skills/skill-manager/references/evaluation-contract.md",
-    "sha256": "8a04442b311be2dd61b095afbf7385be86a3bf2827c928c2c1f22d94ba11bc29"
+    "sha256": "8ebc429fdd95bda0016e64b211eb6f002dddeb75776aea6aecc17826ecc19b8e"
   }
 }

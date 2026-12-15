@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { corpusPathFor, corpusRelativeForRecorded, recordedRelativeFor } from '../corpus.js';
+import { corpusPathFor } from '../corpus.js';
 import { type OwnerEntry, ownerEntryOf, readJson } from '../engine/atom/audit.js';
 import { mapPathFor, renderAtomMap, resolveTarget } from '../engine/atom/build.js';
 import {
@@ -154,16 +154,14 @@ const planDocument = async (
   index: number,
 ): Promise<Plan> => {
   const root = deps.agentsRoot;
-  const setText = await reader(deps).readFile(path.join(root, corpusRelativeForRecorded(setPath)));
+  const setText = await reader(deps).readFile(path.join(root, setPath));
   const set = JSON.parse(setText) as Record<string, unknown>;
   const document = resolveTarget(setPath, set.target);
   if (document === undefined) {
     throw new Error(`The comprehension set names no target document: ${setPath}.`);
   }
   const mapPath = mapPathFor(owner, setPath);
-  const map = parseAtomMap(
-    await reader(deps).readFile(path.join(root, corpusRelativeForRecorded(mapPath))),
-  );
+  const map = parseAtomMap(await reader(deps).readFile(path.join(root, mapPath)));
   const source = await reader(deps).readFile(path.join(root, document));
   const querySet = parseTriggerQuerySet(setText, setPath);
   const selected = selectAtoms(map.atoms, CALIBRATION_ATOM_LIMIT);
@@ -220,10 +218,7 @@ const calibrateOwner = async (
     const probes = await scorePlan(deps, plan);
     if (write) {
       const next = { ...plan.map, sensitivity: mergeSensitivity(plan.map, probes) };
-      await deps.writeText(
-        path.join(deps.agentsRoot, corpusRelativeForRecorded(plan.mapPath)),
-        renderAtomMap(next),
-      );
+      await deps.writeText(path.join(deps.agentsRoot, plan.mapPath), renderAtomMap(next));
     }
     uncalibrated.push(
       ...probes
@@ -234,7 +229,7 @@ const calibrateOwner = async (
       atoms: plan.selected.length,
       document: plan.document,
       // The report names the map in the recorded namespace the manifest carries.
-      mapPath: recordedRelativeFor(plan.mapPath),
+      mapPath: plan.mapPath,
       mutants: plan.jobs.length - 1,
       probes,
     });

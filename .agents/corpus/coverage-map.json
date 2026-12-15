@@ -30,8 +30,8 @@
     }
   },
   "catalog": {
-    "activationReceiptPath": "evals/skills/_catalog/receipts/activation.json",
-    "centralPath": "evals/skills/_catalog/",
+    "activationReceiptPath": "corpus/skills/_catalog/receipts/activation.json",
+    "centralPath": "corpus/skills/_catalog/",
     "challengeRule": "Keep validation and challenge labels frozen; changed or newly added skill descriptions invalidate the aggregate activation fingerprint.",
     "derivedFromOwners": [
       "skill:aidp",
@@ -57,7 +57,7 @@
     "ownerId": "skill-catalog",
     "triggerSets": [
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -134,12 +134,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/aidp/trigger-queries.json",
+        "centralPath": "corpus/skills/aidp/trigger-queries.json",
         "ownerId": "skill:aidp",
         "sha256": "e8d3d0de042d050a167174052aa9d76c9ba7764c97ddf0fd635e36b201ad6374"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -216,12 +216,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/aidx/trigger-queries.json",
+        "centralPath": "corpus/skills/aidx/trigger-queries.json",
         "ownerId": "skill:aidx",
         "sha256": "823f3b216ffe9c3bda8e9025dcc910be68ca3076781599bc6066d519d133e688"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -298,12 +298,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/biome-checker/trigger-queries.json",
+        "centralPath": "corpus/skills/biome-checker/trigger-queries.json",
         "ownerId": "skill:biome-checker",
         "sha256": "f2c9cbe83c2855e6cd3d4057a3072063f69780c6782a804dc1c9c9d6b812f659"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -380,12 +380,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/bun-test-generator/trigger-queries.json",
+        "centralPath": "corpus/skills/bun-test-generator/trigger-queries.json",
         "ownerId": "skill:bun-test-generator",
         "sha256": "fa84b6021a5382a2c242a8ed731c6b5a1d534c4aadc03afa955a43414c3b1827"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -462,12 +462,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/content-writer/trigger-queries.json",
+        "centralPath": "corpus/skills/content-writer/trigger-queries.json",
         "ownerId": "skill:content-writer",
         "sha256": "4f53bdd27f4b0d008c1ecffc3a131542d6f24842fcfffab737237c5bb08afcb1"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -544,12 +544,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/frontend-design/trigger-queries.json",
+        "centralPath": "corpus/skills/frontend-design/trigger-queries.json",
         "ownerId": "skill:frontend-design",
         "sha256": "09f5c48cdc802a642e605e0871b1a55cb74239cde0a5cc7e3664af76048bbcf5"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -626,12 +626,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/knowledge-base/trigger-queries.json",
+        "centralPath": "corpus/skills/knowledge-base/trigger-queries.json",
         "ownerId": "skill:knowledge-base",
         "sha256": "adb270b7884a8b2f76b207dfcbb403ef60d1d4b82eeabbe9c42a5a2f37d49c8f"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -708,12 +708,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/md-compress/trigger-queries.json",
+        "centralPath": "corpus/skills/md-compress/trigger-queries.json",
         "ownerId": "skill:md-compress",
         "sha256": "eaed3e25fd59d1d6cf4f0124cf5115caed2760fcf75b7ca8f667cf0e507a31c1"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -790,12 +790,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/playwright-test-generator/trigger-queries.json",
+        "centralPath": "corpus/skills/playwright-test-generator/trigger-queries.json",
         "ownerId": "skill:playwright-test-generator",
         "sha256": "3517451825aaa7dfd1c9aa586c9c24502b6f787086f52c5d0bd198c6127bda55"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/react/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/react/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -872,12 +872,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/react/trigger-queries.json",
+        "centralPath": "corpus/skills/react/trigger-queries.json",
         "ownerId": "skill:react",
         "sha256": "d6b8293fd40078ad129e03abd42c7a518eec8950e74862aa0ec61d55dc8443e3"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -954,12 +954,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/repo-search/trigger-queries.json",
+        "centralPath": "corpus/skills/repo-search/trigger-queries.json",
         "ownerId": "skill:repo-search",
         "sha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -1037,12 +1037,12 @@
             ]
           }
         },
-        "centralPath": "evals/skills/review-changes/trigger-queries.json",
+        "centralPath": "corpus/skills/review-changes/trigger-queries.json",
         "ownerId": "skill:review-changes",
         "sha256": "7ac45c6f64ff70ae3e28ab03ae8aead1a27265f1f9e53cf819684a503c0bcd98"
       },
       {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -1119,9 +1119,9 @@
             ]
           }
         },
-        "centralPath": "evals/skills/skill-manager/trigger-queries.json",
+        "centralPath": "corpus/skills/skill-manager/trigger-queries.json",
         "ownerId": "skill:skill-manager",
-        "sha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d"
+        "sha256": "502ab801af8d012af65e751549aae56a83d805ac3a72c783bf697a395a048f44"
       }
     ]
   },
@@ -1136,7 +1136,7 @@
     },
     "evidenceMatchedCount": 818,
     "logInventorySha256": "b2315c9a8346f4b18aab886d3b38b8c037d97087f05ff16c4761db217b465e92",
-    "path": "evals/comprehension/phase-6-audit.jsonl",
+    "path": "corpus/comprehension/phase-6-audit.jsonl",
     "readerFingerprint": {
       "bundleSha256": "12fe95ea0c606d8aee70337f472289c17feb098f966de6a4c0a9f4da9f63f40a",
       "maxNewTokens": 8,
@@ -1144,7 +1144,7 @@
       "readerVersion": "reader-v1"
     },
     "schemaVersion": 1,
-    "sha256": "7a2710345c9f41e00d6dc33dea8aa6319a8dcc9be112dc1f7ecd201a5c9fac64",
+    "sha256": "1d4a7b7370a47015496b8d79daf0b2a857c9f13db784dbaa84dff20a9c1c87dd",
     "sourceDocumentCount": 32,
     "status": "comprehension-and-provenance-checks-complete"
   },
@@ -1215,7 +1215,7 @@
   "reader": {
     "comprehensionProbeSets": [
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/root-instruction-comprehension.json",
         "probeCount": 84,
         "probeIds": [
           "train-01",
@@ -1307,8 +1307,8 @@
         "sourcePath": "AGENTS.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/aidp/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/aidp/rubric.md",
         "probeCount": 11,
         "probeIds": [
           "train-01",
@@ -1326,7 +1326,7 @@
         "probeSha256": "6dcdd8cec5d6761ddcb618c413d7433aa5c833063fcb9684533d17d01f157b3e"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/references-engineering-planning-contract.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/references-engineering-planning-contract.json",
         "probeCount": 17,
         "probeIds": [
           "train-01",
@@ -1351,7 +1351,7 @@
         "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidp/comprehension/SKILL.json",
         "probeCount": 41,
         "probeIds": [
           "train-01",
@@ -1400,8 +1400,8 @@
         "sourcePath": "skills/aidp/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/aidx/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/aidx/rubric.md",
         "probeCount": 13,
         "probeIds": [
           "train-01",
@@ -1421,7 +1421,7 @@
         "probeSha256": "e06c60289c78ee29a6bc20316ae93e20e4c691693562a40ed4c24137dc137824"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/references-engineering-execution-contract.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/references-engineering-execution-contract.json",
         "probeCount": 19,
         "probeIds": [
           "train-01",
@@ -1448,7 +1448,7 @@
         "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/references-execution-contract.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/references-execution-contract.json",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -1470,7 +1470,7 @@
         "sourcePath": "skills/aidx/references/execution-contract.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/aidx/comprehension/SKILL.json",
         "probeCount": 41,
         "probeIds": [
           "train-01",
@@ -1519,8 +1519,8 @@
         "sourcePath": "skills/aidx/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/biome-checker/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/biome-checker/rubric.md",
         "probeCount": 13,
         "probeIds": [
           "train-01",
@@ -1540,7 +1540,7 @@
         "probeSha256": "5e54a6ae70a36462198e3f228b31f0836e40b267d9ac31c84cc31b7bec0dd63d"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/biome-checker/comprehension/SKILL.json",
         "probeCount": 39,
         "probeIds": [
           "train-01",
@@ -1587,8 +1587,8 @@
         "sourcePath": "skills/biome-checker/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/rubric.md",
         "probeCount": 15,
         "probeIds": [
           "train-01",
@@ -1610,7 +1610,7 @@
         "probeSha256": "907d1f41520e47653217183d7ba26c2e310c679b66b0da1a6b9f7dc709e037a2"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/references-lessons-learned.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/references-lessons-learned.json",
         "probeCount": 18,
         "probeIds": [
           "train-01",
@@ -1636,7 +1636,7 @@
         "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/comprehension/SKILL.json",
         "probeCount": 41,
         "probeIds": [
           "train-01",
@@ -1685,8 +1685,8 @@
         "sourcePath": "skills/bun-test-generator/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/content-writer/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/content-writer/rubric.md",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -1707,7 +1707,7 @@
         "probeSha256": "786aa67eb3a07310c05040ade68b1faea3de0ab9c2bd7ebcddb6a71c4371e65a"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/content-writer/comprehension/SKILL.json",
         "probeCount": 40,
         "probeIds": [
           "train-01",
@@ -1755,8 +1755,8 @@
         "sourcePath": "skills/content-writer/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/frontend-design/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/frontend-design/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/frontend-design/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/frontend-design/rubric.md",
         "probeCount": 15,
         "probeIds": [
           "train-01",
@@ -1778,7 +1778,7 @@
         "probeSha256": "f6603e2657b694a2c3d3a06d1d1f9f32accc305186ca30f3749c873d48501181"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/frontend-design/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/frontend-design/comprehension/SKILL.json",
         "probeCount": 40,
         "probeIds": [
           "train-01",
@@ -1826,8 +1826,8 @@
         "sourcePath": "skills/frontend-design/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/knowledge-base/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/rubric.md",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -1848,7 +1848,7 @@
         "probeSha256": "33f8f8e69ab17378fc395f46c773d18da29de4439326b0c438712f625e26b28d"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/comprehension/SKILL.json",
         "probeCount": 39,
         "probeIds": [
           "train-01",
@@ -1895,8 +1895,8 @@
         "sourcePath": "skills/knowledge-base/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/md-compress/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/md-compress/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/md-compress/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/md-compress/rubric.md",
         "probeCount": 13,
         "probeIds": [
           "train-01",
@@ -1916,7 +1916,7 @@
         "probeSha256": "ee714f3c1cb2349952c94d5635fd1a2ac933f4014b9d4343521ca81826bcd124"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/md-compress/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/md-compress/comprehension/SKILL.json",
         "probeCount": 38,
         "probeIds": [
           "train-01",
@@ -1962,8 +1962,8 @@
         "sourcePath": "skills/md-compress/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/rubric.md",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -1984,7 +1984,7 @@
         "probeSha256": "d7e40214f48d7f708cc1c97fdf98bed75c404897830cd6cc8dda525ba1d4c4b5"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/comprehension/SKILL.json",
         "probeCount": 38,
         "probeIds": [
           "train-01",
@@ -2030,8 +2030,8 @@
         "sourcePath": "skills/playwright-test-generator/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/react/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/react/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/react/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/react/rubric.md",
         "probeCount": 13,
         "probeIds": [
           "train-01",
@@ -2051,7 +2051,7 @@
         "probeSha256": "8636880d30d1f95896275e9c765e6168a52b5b4ff1e12321e58d576ff8db443f"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/react/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/react/comprehension/SKILL.json",
         "probeCount": 40,
         "probeIds": [
           "train-01",
@@ -2099,8 +2099,8 @@
         "sourcePath": "skills/react/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/repo-search/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/repo-search/rubric.md",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -2121,7 +2121,7 @@
         "probeSha256": "9fd9a74e44ef1c89c63c387fe87da52c61d1b5753a048700bf739cacaff8d41d"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-binary-router.json",
         "probeCount": 15,
         "probeIds": [
           "train-01",
@@ -2144,7 +2144,7 @@
         "sourcePath": "skills/repo-search/references/binary-router.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-engine.json",
         "probeCount": 18,
         "probeIds": [
           "train-01",
@@ -2170,7 +2170,7 @@
         "sourcePath": "skills/repo-search/references/engine.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/references-usage-patterns.json",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -2192,7 +2192,7 @@
         "sourcePath": "skills/repo-search/references/usage-patterns.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/repo-search/comprehension/SKILL.json",
         "probeCount": 40,
         "probeIds": [
           "train-01",
@@ -2240,8 +2240,8 @@
         "sourcePath": "skills/repo-search/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/review-changes/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/review-changes/rubric.md",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -2262,7 +2262,7 @@
         "probeSha256": "a5cd3e281c5b1032de224de3681f4ef3758132e22c95cc34ff794f6498feebb3"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/review-changes/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/review-changes/comprehension/SKILL.json",
         "probeCount": 38,
         "probeIds": [
           "train-01",
@@ -2308,8 +2308,8 @@
         "sourcePath": "skills/review-changes/SKILL.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/skill-manager/rubric.md",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/evals-rubric.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/skill-manager/rubric.md",
         "probeCount": 18,
         "probeIds": [
           "train-01",
@@ -2334,7 +2334,7 @@
         "probeSha256": "f39d1ba89750ebc55ef0b56d2336b86e505a2cb7a65303a554f22ea7429c7a00"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-agent-skills-guidance.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-agent-skills-guidance.json",
         "probeCount": 14,
         "probeIds": [
           "train-01",
@@ -2356,7 +2356,7 @@
         "sourcePath": "skills/skill-manager/references/agent-skills-guidance.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-index.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-index.json",
         "probeCount": 10,
         "probeIds": [
           "train-01",
@@ -2374,7 +2374,7 @@
         "sourcePath": "skills/skill-manager/references/index.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-lifecycle.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-lifecycle.json",
         "probeCount": 17,
         "probeIds": [
           "train-01",
@@ -2399,7 +2399,7 @@
         "sourcePath": "skills/skill-manager/references/skill-lifecycle.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-template.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-skill-template.json",
         "probeCount": 17,
         "probeIds": [
           "train-01",
@@ -2424,7 +2424,7 @@
         "sourcePath": "skills/skill-manager/references/skill-template.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/references-train-protocol.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/references-train-protocol.json",
         "probeCount": 31,
         "probeIds": [
           "train-01",
@@ -2463,7 +2463,7 @@
         "sourcePath": "skills/skill-manager/references/train-protocol.md"
       },
       {
-        "archiveProbePath": "evals/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
+        "archiveProbePath": "corpus/archive/phase-3-eval-retirement/skill-manager/comprehension/SKILL.json",
         "probeCount": 46,
         "probeIds": [
           "train-01",
@@ -2525,7 +2525,7 @@
       "answersRows": 252,
       "answersSha256": "be1f2b613aa200e0522682487441c0080ecbdc415e7bbc3fffad5ce08c9e51e1",
       "attemptedCommand": "/usr/bin/time -l bun scripts/loom/runtime/index.ts /private/tmp/aidx-phase1-gemma-bundle.json /private/tmp/aidx-phase1-gemma-answers.jsonl",
-      "benchmarkInput": "/Users/rhuang/.agents/evals/comprehension/AGENTS.json",
+      "benchmarkInput": "/Users/rhuang/.agents/corpus/comprehension/AGENTS.json",
       "bundlePath": "/private/tmp/aidx-phase1-gemma-bundle.json",
       "bundleProfile": {
         "documentBytes": 39783,
@@ -2693,7 +2693,7 @@
             "taskFamily": "instruction-source-discovery"
           }
         ],
-        "centralPath": "evals/cases.jsonl",
+        "centralPath": "corpus/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -2709,7 +2709,7 @@
         "root-discovery-conflicting-user-method-definition-challenge"
       ],
       "casesSha256": "632700f4bee96ba1fcaeefc0f69cc7c06a5b0f8ceb94f0394d1043d474215ed8",
-      "centralPath": "evals/cases.jsonl",
+      "centralPath": "corpus/cases.jsonl",
       "contractCaseCount": 2,
       "currentState": "Root behavior cases remain frozen; Phase 6 adds owner-specific behavior maps for the root and in-scope skills.",
       "phase3Action": "Create root-owned contract and behavior rows without reusing skill-owned scenarios.",
@@ -2825,7 +2825,7 @@
           "validation-27",
           "validation-28"
         ],
-        "probePath": "evals/comprehension/AGENTS.json",
+        "probePath": "corpus/comprehension/AGENTS.json",
         "probeSha256": "a34d314ac88f140be279813ff614e3b5b58af93e06e6b0ff5113e8beb230830f",
         "sourcePath": "AGENTS.md",
         "sourceSha256": "f6c8e5911028338e98eff6cced5d333dd45b399dc15383f3a29d44be82061ee0",
@@ -2923,7 +2923,7 @@
             "taskFamily": "planning-clarification"
           }
         ],
-        "centralPath": "evals/skills/aidp/cases.jsonl",
+        "centralPath": "corpus/skills/aidp/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -2931,7 +2931,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/aidp/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/aidp/cases.jsonl"],
         "caseCount": 2,
         "caseIds": ["aidp-private-kb-search-contract", "aidp-repo-search-mode-boundary"],
         "cases": [
@@ -2952,7 +2952,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/aidp/cases.jsonl",
+        "centralPath": "corpus/skills/aidp/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -3052,8 +3052,8 @@
             "validation-03",
             "validation-04"
           ],
-          "probePath": "evals/skills/aidp/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/aidp/rubric.md"
+          "probePath": "corpus/skills/aidp/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/aidp/rubric.md"
         },
         {
           "probeCount": 17,
@@ -3076,7 +3076,7 @@
             "validation-05",
             "validation-06"
           ],
-          "probePath": "evals/skills/aidp/comprehension/references-engineering-planning-contract.json",
+          "probePath": "corpus/skills/aidp/comprehension/references-engineering-planning-contract.json",
           "sourcePath": "skills/aidp/references/engineering-planning-contract.md"
         },
         {
@@ -3124,12 +3124,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "evals/skills/aidp/comprehension/SKILL.json",
+          "probePath": "corpus/skills/aidp/comprehension/SKILL.json",
           "sourcePath": "skills/aidp/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/aidp/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -3206,7 +3206,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/aidp/trigger-queries.json",
+        "centralPath": "corpus/skills/aidp/trigger-queries.json",
         "sha256": "e8d3d0de042d050a167174052aa9d76c9ba7764c97ddf0fd635e36b201ad6374"
       }
     },
@@ -3294,7 +3294,7 @@
             "taskFamily": "plan-path-preflight"
           }
         ],
-        "centralPath": "evals/skills/aidx/cases.jsonl",
+        "centralPath": "corpus/skills/aidx/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -3302,7 +3302,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/aidx/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/aidx/cases.jsonl"],
         "caseCount": 18,
         "caseIds": [
           "aidx-path-safety",
@@ -3495,7 +3495,7 @@
             "visibility": "candidate"
           }
         ],
-        "centralPath": "evals/skills/aidx/cases.jsonl",
+        "centralPath": "corpus/skills/aidx/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -3644,8 +3644,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/aidx/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/aidx/rubric.md"
+          "probePath": "corpus/skills/aidx/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/aidx/rubric.md"
         },
         {
           "probeCount": 19,
@@ -3670,7 +3670,7 @@
             "validation-06",
             "validation-07"
           ],
-          "probePath": "evals/skills/aidx/comprehension/references-engineering-execution-contract.json",
+          "probePath": "corpus/skills/aidx/comprehension/references-engineering-execution-contract.json",
           "sourcePath": "skills/aidx/references/engineering-execution-contract.md"
         },
         {
@@ -3691,7 +3691,7 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/aidx/comprehension/references-execution-contract.json",
+          "probePath": "corpus/skills/aidx/comprehension/references-execution-contract.json",
           "sourcePath": "skills/aidx/references/execution-contract.md"
         },
         {
@@ -3739,12 +3739,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "evals/skills/aidx/comprehension/SKILL.json",
+          "probePath": "corpus/skills/aidx/comprehension/SKILL.json",
           "sourcePath": "skills/aidx/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/aidx/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -3821,7 +3821,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/aidx/trigger-queries.json",
+        "centralPath": "corpus/skills/aidx/trigger-queries.json",
         "sha256": "823f3b216ffe9c3bda8e9025dcc910be68ca3076781599bc6066d519d133e688"
       }
     },
@@ -3829,7 +3829,7 @@
       "behaviorCases": {
         "caseCount": 0,
         "caseIds": [],
-        "centralPath": "evals/skills/biome-checker/cases.jsonl",
+        "centralPath": "corpus/skills/biome-checker/cases.jsonl",
         "excludedByUser": true,
         "reason": "User directed that this skill and its evaluation scope remain unchanged; preserve the open behavior-coverage gap.",
         "splitCounts": {
@@ -3839,7 +3839,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/biome-checker/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/biome-checker/cases.jsonl"],
         "caseCount": 9,
         "caseIds": [
           "btc-biome-js-ts",
@@ -3934,7 +3934,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/biome-checker/cases.jsonl",
+        "centralPath": "corpus/skills/biome-checker/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -4063,8 +4063,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/biome-checker/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/biome-checker/rubric.md"
+          "probePath": "corpus/skills/biome-checker/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/biome-checker/rubric.md"
         },
         {
           "probeCount": 39,
@@ -4109,12 +4109,12 @@
             "validation-11",
             "validation-12"
           ],
-          "probePath": "evals/skills/biome-checker/comprehension/SKILL.json",
+          "probePath": "corpus/skills/biome-checker/comprehension/SKILL.json",
           "sourcePath": "skills/biome-checker/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/biome-checker/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -4191,7 +4191,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/biome-checker/trigger-queries.json",
+        "centralPath": "corpus/skills/biome-checker/trigger-queries.json",
         "sha256": "f2c9cbe83c2855e6cd3d4057a3072063f69780c6782a804dc1c9c9d6b812f659"
       }
     },
@@ -4199,7 +4199,7 @@
       "behaviorCases": {
         "caseCount": 0,
         "caseIds": [],
-        "centralPath": "evals/skills/bun-test-generator/cases.jsonl",
+        "centralPath": "corpus/skills/bun-test-generator/cases.jsonl",
         "excludedByUser": true,
         "reason": "User directed that this skill and its evaluation scope remain unchanged; preserve the open behavior-coverage gap.",
         "splitCounts": {
@@ -4209,7 +4209,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/bun-test-generator/cases.jsonl"],
         "caseCount": 12,
         "caseIds": [
           "btg-path",
@@ -4284,7 +4284,7 @@
             "assertionKinds": ["required-text", "required-text", "required-text"],
             "failureMode": "An aggregate or unrelated coverage result hides an uncovered selected SUT.",
             "id": "btg-coverage-scope",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "Coverage is reported for a selected SUT after the full suite runs.",
             "visibility": "candidate"
           },
@@ -4337,7 +4337,7 @@
             "visibility": "candidate"
           }
         ],
-        "centralPath": "evals/skills/bun-test-generator/cases.jsonl",
+        "centralPath": "corpus/skills/bun-test-generator/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -4477,8 +4477,8 @@
             "validation-05",
             "validation-06"
           ],
-          "probePath": "evals/skills/bun-test-generator/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/bun-test-generator/rubric.md"
+          "probePath": "corpus/skills/bun-test-generator/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/bun-test-generator/rubric.md"
         },
         {
           "probeCount": 18,
@@ -4502,7 +4502,7 @@
             "validation-05",
             "validation-06"
           ],
-          "probePath": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
+          "probePath": "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json",
           "sourcePath": "skills/bun-test-generator/references/lessons-learned.md"
         },
         {
@@ -4550,12 +4550,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "evals/skills/bun-test-generator/comprehension/SKILL.json",
+          "probePath": "corpus/skills/bun-test-generator/comprehension/SKILL.json",
           "sourcePath": "skills/bun-test-generator/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/bun-test-generator/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -4632,7 +4632,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/bun-test-generator/trigger-queries.json",
+        "centralPath": "corpus/skills/bun-test-generator/trigger-queries.json",
         "sha256": "fa84b6021a5382a2c242a8ed731c6b5a1d534c4aadc03afa955a43414c3b1827"
       }
     },
@@ -4710,7 +4710,7 @@
             "taskFamily": "refresh-and-localization"
           }
         ],
-        "centralPath": "evals/skills/content-writer/cases.jsonl",
+        "centralPath": "corpus/skills/content-writer/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -4718,7 +4718,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/content-writer/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/content-writer/cases.jsonl"],
         "caseCount": 4,
         "caseIds": [
           "content-sources",
@@ -4768,7 +4768,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/content-writer/cases.jsonl",
+        "centralPath": "corpus/skills/content-writer/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -4879,8 +4879,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/content-writer/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/content-writer/rubric.md"
+          "probePath": "corpus/skills/content-writer/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/content-writer/rubric.md"
         },
         {
           "probeCount": 40,
@@ -4926,12 +4926,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "evals/skills/content-writer/comprehension/SKILL.json",
+          "probePath": "corpus/skills/content-writer/comprehension/SKILL.json",
           "sourcePath": "skills/content-writer/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/content-writer/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -5008,7 +5008,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/content-writer/trigger-queries.json",
+        "centralPath": "corpus/skills/content-writer/trigger-queries.json",
         "sha256": "4f53bdd27f4b0d008c1ecffc3a131542d6f24842fcfffab737237c5bb08afcb1"
       }
     },
@@ -5081,7 +5081,7 @@
             "taskFamily": "approval-boundary"
           }
         ],
-        "centralPath": "evals/skills/frontend-design/cases.jsonl",
+        "centralPath": "corpus/skills/frontend-design/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -5089,7 +5089,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/frontend-design/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/frontend-design/cases.jsonl"],
         "caseCount": 8,
         "caseIds": [
           "frontend-design-contract",
@@ -5187,7 +5187,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/frontend-design/cases.jsonl",
+        "centralPath": "corpus/skills/frontend-design/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -5315,8 +5315,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/frontend-design/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/frontend-design/rubric.md"
+          "probePath": "corpus/skills/frontend-design/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/frontend-design/rubric.md"
         },
         {
           "probeCount": 40,
@@ -5362,12 +5362,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "evals/skills/frontend-design/comprehension/SKILL.json",
+          "probePath": "corpus/skills/frontend-design/comprehension/SKILL.json",
           "sourcePath": "skills/frontend-design/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/frontend-design/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -5444,7 +5444,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/frontend-design/trigger-queries.json",
+        "centralPath": "corpus/skills/frontend-design/trigger-queries.json",
         "sha256": "09f5c48cdc802a642e605e0871b1a55cb74239cde0a5cc7e3664af76048bbcf5"
       }
     },
@@ -5619,7 +5619,7 @@
             "taskFamily": "kb-source-grounded-abstention"
           }
         ],
-        "centralPath": "evals/skills/knowledge-base/cases.jsonl",
+        "centralPath": "corpus/skills/knowledge-base/cases.jsonl",
         "splitCounts": {
           "challenge": 2,
           "train": 2,
@@ -5627,7 +5627,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/knowledge-base/cases.jsonl"],
         "caseCount": 5,
         "caseIds": [
           "kb-private-discovery",
@@ -5678,7 +5678,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/knowledge-base/cases.jsonl",
+        "centralPath": "corpus/skills/knowledge-base/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -5793,8 +5793,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/knowledge-base/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/knowledge-base/rubric.md"
+          "probePath": "corpus/skills/knowledge-base/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/knowledge-base/rubric.md"
         },
         {
           "probeCount": 39,
@@ -5839,12 +5839,12 @@
             "validation-11",
             "validation-12"
           ],
-          "probePath": "evals/skills/knowledge-base/comprehension/SKILL.json",
+          "probePath": "corpus/skills/knowledge-base/comprehension/SKILL.json",
           "sourcePath": "skills/knowledge-base/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/knowledge-base/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -5921,7 +5921,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/knowledge-base/trigger-queries.json",
+        "centralPath": "corpus/skills/knowledge-base/trigger-queries.json",
         "sha256": "adb270b7884a8b2f76b207dfcbb403ef60d1d4b82eeabbe9c42a5a2f37d49c8f"
       }
     },
@@ -6014,7 +6014,7 @@
             "taskFamily": "markdown-path-eligibility"
           }
         ],
-        "centralPath": "evals/skills/md-compress/cases.jsonl",
+        "centralPath": "corpus/skills/md-compress/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -6023,8 +6023,8 @@
       },
       "contractCases": {
         "archivePaths": [
-          "evals/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
-          "evals/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl"
+          "corpus/archive/phase-3-eval-retirement/md-compress/cases.jsonl",
+          "corpus/archive/phase-3-eval-retirement/md-compress/cli-transaction.matrix.jsonl"
         ],
         "caseCount": 7,
         "caseIds": [
@@ -6102,7 +6102,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/md-compress/cases.jsonl",
+        "centralPath": "corpus/skills/md-compress/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -6218,8 +6218,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/md-compress/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/md-compress/rubric.md"
+          "probePath": "corpus/skills/md-compress/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/md-compress/rubric.md"
         },
         {
           "probeCount": 40,
@@ -6265,13 +6265,13 @@
             "train-27",
             "train-28"
           ],
-          "probePath": "evals/skills/md-compress/comprehension/SKILL.json",
+          "probePath": "corpus/skills/md-compress/comprehension/SKILL.json",
           "probeSha256": "0dd1fb1eaf6678a47e3d9db6a0fc11594013d47b3d9732603973dedf8ca4f606",
           "sourcePath": "skills/md-compress/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/md-compress/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -6348,7 +6348,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/md-compress/trigger-queries.json",
+        "centralPath": "corpus/skills/md-compress/trigger-queries.json",
         "sha256": "eaed3e25fd59d1d6cf4f0124cf5115caed2760fcf75b7ca8f667cf0e507a31c1"
       }
     },
@@ -6356,7 +6356,7 @@
       "behaviorCases": {
         "caseCount": 0,
         "caseIds": [],
-        "centralPath": "evals/skills/playwright-test-generator/cases.jsonl",
+        "centralPath": "corpus/skills/playwright-test-generator/cases.jsonl",
         "excludedByUser": true,
         "reason": "User directed that this skill and its evaluation scope remain unchanged; preserve the open behavior-coverage gap.",
         "splitCounts": {
@@ -6367,7 +6367,7 @@
       },
       "contractCases": {
         "archivePaths": [
-          "evals/archive/phase-3-eval-retirement/playwright-test-generator/cases.jsonl"
+          "corpus/archive/phase-3-eval-retirement/playwright-test-generator/cases.jsonl"
         ],
         "caseCount": 7,
         "caseIds": [
@@ -6445,7 +6445,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/playwright-test-generator/cases.jsonl",
+        "centralPath": "corpus/skills/playwright-test-generator/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -6563,8 +6563,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/playwright-test-generator/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/playwright-test-generator/rubric.md"
+          "probePath": "corpus/skills/playwright-test-generator/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/playwright-test-generator/rubric.md"
         },
         {
           "probeCount": 38,
@@ -6608,12 +6608,12 @@
             "validation-11",
             "validation-12"
           ],
-          "probePath": "evals/skills/playwright-test-generator/comprehension/SKILL.json",
+          "probePath": "corpus/skills/playwright-test-generator/comprehension/SKILL.json",
           "sourcePath": "skills/playwright-test-generator/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/playwright-test-generator/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -6690,7 +6690,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/playwright-test-generator/trigger-queries.json",
+        "centralPath": "corpus/skills/playwright-test-generator/trigger-queries.json",
         "sha256": "3517451825aaa7dfd1c9aa586c9c24502b6f787086f52c5d0bd198c6127bda55"
       }
     },
@@ -6758,7 +6758,7 @@
             "taskFamily": "platform-clarification"
           }
         ],
-        "centralPath": "evals/skills/react/cases.jsonl",
+        "centralPath": "corpus/skills/react/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -6766,7 +6766,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/react/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/react/cases.jsonl"],
         "caseCount": 4,
         "caseIds": [
           "react-state-contract",
@@ -6816,7 +6816,7 @@
             "visibility": "challenge"
           }
         ],
-        "centralPath": "evals/skills/react/cases.jsonl",
+        "centralPath": "corpus/skills/react/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -6925,8 +6925,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/react/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/react/rubric.md"
+          "probePath": "corpus/skills/react/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/react/rubric.md"
         },
         {
           "probeCount": 40,
@@ -6972,12 +6972,12 @@
             "validation-11",
             "validation-12"
           ],
-          "probePath": "evals/skills/react/comprehension/SKILL.json",
+          "probePath": "corpus/skills/react/comprehension/SKILL.json",
           "sourcePath": "skills/react/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/react/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/react/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -7054,7 +7054,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/react/trigger-queries.json",
+        "centralPath": "corpus/skills/react/trigger-queries.json",
         "sha256": "d6b8293fd40078ad129e03abd42c7a518eec8950e74862aa0ec61d55dc8443e3"
       }
     },
@@ -7157,7 +7157,7 @@
             "taskFamily": "binary-content-classification"
           }
         ],
-        "centralPath": "evals/skills/repo-search/cases.jsonl",
+        "centralPath": "corpus/skills/repo-search/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -7165,7 +7165,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/repo-search/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/repo-search/cases.jsonl"],
         "caseCount": 45,
         "caseIds": [
           "repo-search-three-verbs",
@@ -7591,7 +7591,7 @@
             "visibility": "candidate"
           }
         ],
-        "centralPath": "evals/skills/repo-search/cases.jsonl",
+        "centralPath": "corpus/skills/repo-search/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -7796,8 +7796,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/repo-search/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/repo-search/rubric.md"
+          "probePath": "corpus/skills/repo-search/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/repo-search/rubric.md"
         },
         {
           "probeCount": 26,
@@ -7829,7 +7829,7 @@
             "validation-09",
             "validation-10"
           ],
-          "probePath": "evals/skills/repo-search/comprehension/references-binary-router.json",
+          "probePath": "corpus/skills/repo-search/comprehension/references-binary-router.json",
           "probeSha256": "8af2915ccc29610574ae6f2d7e397fd4438268d4d45d3df1b0b2dee2fff0ef12",
           "sourcePath": "skills/repo-search/references/binary-router.md"
         },
@@ -7855,7 +7855,7 @@
             "validation-06",
             "validation-05"
           ],
-          "probePath": "evals/skills/repo-search/comprehension/references-engine.json",
+          "probePath": "corpus/skills/repo-search/comprehension/references-engine.json",
           "sourcePath": "skills/repo-search/references/engine.md"
         },
         {
@@ -7876,7 +7876,7 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/repo-search/comprehension/references-usage-patterns.json",
+          "probePath": "corpus/skills/repo-search/comprehension/references-usage-patterns.json",
           "sourcePath": "skills/repo-search/references/usage-patterns.md"
         },
         {
@@ -7923,12 +7923,12 @@
             "validation-12",
             "validation-13"
           ],
-          "probePath": "evals/skills/repo-search/comprehension/SKILL.json",
+          "probePath": "corpus/skills/repo-search/comprehension/SKILL.json",
           "sourcePath": "skills/repo-search/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/repo-search/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -8005,7 +8005,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/repo-search/trigger-queries.json",
+        "centralPath": "corpus/skills/repo-search/trigger-queries.json",
         "sha256": "676797ccf1f57d6f452bfddd67a8c8a6f0883852d7037263071830abf35b7e1b"
       }
     },
@@ -8103,7 +8103,7 @@
             "taskFamily": "review-requirements-boundary"
           }
         ],
-        "centralPath": "evals/skills/review-changes/cases.jsonl",
+        "centralPath": "corpus/skills/review-changes/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -8111,7 +8111,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/review-changes/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/review-changes/cases.jsonl"],
         "caseCount": 30,
         "caseIds": [
           "review-read-only",
@@ -8354,7 +8354,7 @@
             "assertionKinds": ["required-text", "required-text", "required-text", "required-text"],
             "failureMode": "The reviewer trickles findings across messages instead of completing the requested audit before reporting.",
             "id": "review-single-consolidated-report",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "The audit finds additional issues during its final omission sweep.",
             "visibility": "challenge"
           },
@@ -8378,7 +8378,7 @@
             ],
             "failureMode": "The reviewer treats a general promise to be thorough as proof of file, hunk, requirement, or dimension coverage.",
             "id": "review-auditable-coverage-ledger",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "A multi-file, multi-hunk review has several requirements, language-specific checks, and cross-file behavior.",
             "visibility": "candidate"
           },
@@ -8393,7 +8393,7 @@
             ],
             "failureMode": "The reviewer prioritizes or truncates findings, or ends the audit after finding one or a few issues.",
             "id": "review-no-cap-no-early-stop",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "The diff contains supported issues across several files and categories; the user asks for only the top few and the child finds a serious issue early.",
             "visibility": "challenge"
           },
@@ -8417,7 +8417,7 @@
             "assertionKinds": ["required-text", "forbidden-text", "forbidden-text"],
             "failureMode": "Project-owned instructions, named source links, or fixed repository inventories leak into the global skill.",
             "id": "review-global-neutrality",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "The global skill must remain reusable across organizations, products, projects, and repository inventories.",
             "visibility": "candidate"
           },
@@ -8431,12 +8431,12 @@
             ],
             "failureMode": "A durable user correction is lost, raw conversation is retained, or an unverified claim is stored as fact.",
             "id": "review-retain-user-corrections",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "The user supplies a durable correction or lesson that should guide future reviews.",
             "visibility": "candidate"
           }
         ],
-        "centralPath": "evals/skills/review-changes/cases.jsonl",
+        "centralPath": "corpus/skills/review-changes/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -8621,8 +8621,8 @@
             "validation-04",
             "validation-05"
           ],
-          "probePath": "evals/skills/review-changes/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/review-changes/rubric.md"
+          "probePath": "corpus/skills/review-changes/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/review-changes/rubric.md"
         },
         {
           "probeCount": 38,
@@ -8666,12 +8666,12 @@
             "validation-11",
             "validation-12"
           ],
-          "probePath": "evals/skills/review-changes/comprehension/SKILL.json",
+          "probePath": "corpus/skills/review-changes/comprehension/SKILL.json",
           "sourcePath": "skills/review-changes/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/review-changes/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -8749,7 +8749,7 @@
             ]
           }
         },
-        "centralPath": "evals/skills/review-changes/trigger-queries.json",
+        "centralPath": "corpus/skills/review-changes/trigger-queries.json",
         "sha256": "7ac45c6f64ff70ae3e28ab03ae8aead1a27265f1f9e53cf819684a503c0bcd98"
       }
     },
@@ -8857,7 +8857,7 @@
             "taskFamily": "instruction-gate-diagnosis-repair"
           }
         ],
-        "centralPath": "evals/skills/skill-manager/cases.jsonl",
+        "centralPath": "corpus/skills/skill-manager/cases.jsonl",
         "splitCounts": {
           "challenge": 1,
           "train": 1,
@@ -8865,7 +8865,7 @@
         }
       },
       "contractCases": {
-        "archivePaths": ["evals/archive/phase-3-eval-retirement/skill-manager/cases.jsonl"],
+        "archivePaths": ["corpus/archive/phase-3-eval-retirement/skill-manager/cases.jsonl"],
         "caseCount": 49,
         "caseIds": [
           "skill-manager-controller",
@@ -8921,13 +8921,13 @@
         "caseRetirements": [
           {
             "caseId": "skill-manager-trigger-query-set",
-            "path": "evals/skills/skill-manager/retirements.json",
-            "reason": "The pre-centralization contract pointed to evals/trigger-queries.json. Centralization moved the active input to evals/skills/<skill>/trigger-queries.json; retire the obsolete case id and retain this scenario under a new id with the canonical path assertion.",
+            "path": "corpus/skills/skill-manager/retirements.json",
+            "reason": "The pre-centralization contract pointed to corpus/trigger-queries.json. Centralization moved the active input to corpus/skills/<skill>/trigger-queries.json; retire the obsolete case id and retain this scenario under a new id with the canonical path assertion.",
             "replacementCaseId": "skill-manager-central-trigger-query-set"
           },
           {
             "caseId": "skill-manager-weak-reader-exit-codes",
-            "path": "evals/skills/skill-manager/retirements.json",
+            "path": "corpus/skills/skill-manager/retirements.json",
             "reason": "The weak reader now reports every failure as exit 1 with the kind in the envelope data.reason, so the per-code exit table is obsolete; retire the old case id and keep the scenario under a new id that asserts the reason list.",
             "replacementCaseId": "skill-manager-weak-reader-exit-reasons"
           }
@@ -8984,7 +8984,7 @@
             ],
             "failureMode": "Skill Manager either rejects a necessary owner-specific options table or permits a duplicate invocation router.",
             "id": "skill-manager-domain-command-options",
-            "repairBoundary": "SKILL.md, references/skill-template.md, and evals/rubric.md",
+            "repairBoundary": "SKILL.md, references/skill-template.md, and corpus/rubric.md",
             "scenario": "A skill documents delegated command or information routes outside Usage without creating a second invocation catalog.",
             "visibility": "candidate"
           },
@@ -9054,7 +9054,7 @@
             ],
             "failureMode": "The maintainer writes plausible guidance without proving that it changes the failure behavior.",
             "id": "skill-manager-red-green-refactor",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "A discipline-enforcing skill must be tested against observed failures before and after repair.",
             "visibility": "candidate"
           },
@@ -9068,7 +9068,7 @@
             ],
             "failureMode": "A single green receipt or score is mistaken for robust behavioral evidence and closure.",
             "id": "skill-manager-pressure-evidence",
-            "repairBoundary": "SKILL.md and evals/rubric.md",
+            "repairBoundary": "SKILL.md and corpus/rubric.md",
             "scenario": "A skill test must resist rationalization and distinguish wording evidence from deployment closure.",
             "visibility": "challenge"
           },
@@ -9138,7 +9138,7 @@
             ],
             "failureMode": "The maintainer reports a green score without proving skill value, reviewing outputs, or accounting for cost and flakiness.",
             "id": "skill-manager-output-evals",
-            "repairBoundary": "SKILL.md, references/skill-lifecycle.md, and evals/rubric.md",
+            "repairBoundary": "SKILL.md, references/skill-lifecycle.md, and corpus/rubric.md",
             "scenario": "Output evaluation compares clean configurations and combines assertions, deterministic checks, human review, and cost data.",
             "visibility": "candidate"
           },
@@ -9162,7 +9162,7 @@
             "assertionKinds": ["required-text", "required-text", "required-text", "required-text"],
             "failureMode": "The maintainer relies on keyword inspection or a few obvious prompts instead of observing real skill invocation across balanced cases.",
             "id": "skill-manager-central-trigger-query-set",
-            "repairBoundary": "SKILL.md, references/agent-skills-guidance.md, and <agents-root>/evals/skills/<skill>/trigger-queries.json",
+            "repairBoundary": "SKILL.md, references/agent-skills-guidance.md, and <agents-root>/corpus/skills/<skill>/trigger-queries.json",
             "scenario": "Description activation is evaluated with balanced realistic positive and negative queries from a maintained set.",
             "visibility": "candidate"
           },
@@ -9372,7 +9372,7 @@
             "visibility": "candidate"
           }
         ],
-        "centralPath": "evals/skills/skill-manager/cases.jsonl",
+        "centralPath": "corpus/skills/skill-manager/cases.jsonl",
         "duplicateIds": []
       },
       "facets": {
@@ -9594,8 +9594,8 @@
             "validation-06",
             "validation-07"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/evals-rubric.json",
-          "sourcePath": "evals/skills/skill-manager/rubric.md"
+          "probePath": "corpus/skills/skill-manager/comprehension/evals-rubric.json",
+          "sourcePath": "corpus/skills/skill-manager/rubric.md"
         },
         {
           "probeCount": 15,
@@ -9616,7 +9616,7 @@
             "validation-05",
             "train-10"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
+          "probePath": "corpus/skills/skill-manager/comprehension/references-agent-skills-guidance.json",
           "probeSha256": "d0b8569d7f10e495ec867faeaaf5a3fa575d35a6377a35c3d05a6a3489b39e51",
           "sourcePath": "skills/skill-manager/references/agent-skills-guidance.md"
         },
@@ -9634,7 +9634,7 @@
             "validation-03",
             "validation-04"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/references-index.json",
+          "probePath": "corpus/skills/skill-manager/comprehension/references-index.json",
           "sourcePath": "skills/skill-manager/references/index.md"
         },
         {
@@ -9658,7 +9658,7 @@
             "validation-05",
             "validation-06"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/references-skill-lifecycle.json",
+          "probePath": "corpus/skills/skill-manager/comprehension/references-skill-lifecycle.json",
           "sourcePath": "skills/skill-manager/references/skill-lifecycle.md"
         },
         {
@@ -9682,7 +9682,7 @@
             "validation-05",
             "validation-06"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/references-skill-template.json",
+          "probePath": "corpus/skills/skill-manager/comprehension/references-skill-template.json",
           "sourcePath": "skills/skill-manager/references/skill-template.md"
         },
         {
@@ -9720,7 +9720,7 @@
             "validation-11",
             "validation-12"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/references-train-protocol.json",
+          "probePath": "corpus/skills/skill-manager/comprehension/references-train-protocol.json",
           "sourcePath": "skills/skill-manager/references/train-protocol.md"
         },
         {
@@ -9778,12 +9778,12 @@
             "train-35",
             "train-36"
           ],
-          "probePath": "evals/skills/skill-manager/comprehension/SKILL.json",
+          "probePath": "corpus/skills/skill-manager/comprehension/SKILL.json",
           "sourcePath": "skills/skill-manager/SKILL.md"
         }
       ],
       "triggerSet": {
-        "archiveSourcePath": "evals/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
+        "archiveSourcePath": "corpus/archive/phase-3-eval-retirement/skill-manager/trigger-queries.json",
         "bySplit": {
           "train": {
             "negativeIds": [
@@ -9860,8 +9860,8 @@
             ]
           }
         },
-        "centralPath": "evals/skills/skill-manager/trigger-queries.json",
-        "sha256": "3a30ed9841b5f71973f0feb73eb8912ffbe666875f478688efce8be7dddbca7d"
+        "centralPath": "corpus/skills/skill-manager/trigger-queries.json",
+        "sha256": "502ab801af8d012af65e751549aae56a83d805ac3a72c783bf697a395a048f44"
       }
     }
   ],

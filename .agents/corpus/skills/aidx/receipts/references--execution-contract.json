@@ -40,11 +40,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/aidx/comprehension/references-execution-contract.json",
+    "path": "corpus/skills/aidx/comprehension/references-execution-contract.json",
     "sha256": "eaf3802db3eae64afcd00b86c35be771816882e0005ca91dfe68a5ff13bdd908"
   },
   "schema": 2,
-  "selfSha256": "1684789a4eda91d31279558b33dffe9dcff577c6481c63511bd387c12e57861b",
+  "selfSha256": "e15d72707eb973d94b32760ca8f74c23b6f74b3ffe48e9c28f36c49e0948a750",
   "subject": {
     "path": "skills/aidx/references/execution-contract.md",
     "sha256": "f59c37e9fe815c16dc3d2437d503d70681a42e784e78c2417391e1b3ce37bba3"

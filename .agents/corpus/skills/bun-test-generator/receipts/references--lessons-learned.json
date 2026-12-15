@@ -46,11 +46,11 @@
     "reason": ""
   },
   "probeSet": {
-    "path": "evals/skills/bun-test-generator/comprehension/references-lessons-learned.json",
+    "path": "corpus/skills/bun-test-generator/comprehension/references-lessons-learned.json",
     "sha256": "7875ce39fac12f69caec121e9da95bb3c5e027e8193ef8cf246e0d3e42b7d1ad"
   },
   "schema": 2,
-  "selfSha256": "7e1b76fd3a064f0408fd8aa6f2ffb1b0f6a7397a181e4de3f6bf00b7c0b2aff5",
+  "selfSha256": "9515cf72e71c7d7f6f50de1e61efd1c25809cd63b4d5d37408629f661ed7a94d",
   "subject": {
     "path": "skills/bun-test-generator/references/lessons-learned.md",
     "sha256": "69f04151c098c1c1d9f636aee8410e9a3b199ed593807da17135c75c73a586cb"
