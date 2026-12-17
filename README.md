@@ -142,6 +142,13 @@ Script Name                                         | Language | Description
 [x-launcher-client.c](bin/x-launcher-client.c)      | C        | Send command to socket server running inside [Colinux](https://en.wikipedia.org/wiki/Cooperative_Linux).
 [x-launcher.c](bin/x-launcher.c)                    | C        | A socket server running inside [Colinux](https://en.wikipedia.org/wiki/Cooperative_Linux) to execute requested command.
 
+## Agent Skills
+
+The agent runtime in [`.agents/`](.agents/) ships a small set of skills, for example `aidp` for
+planning and `aidx` for running a plan. The single, current list of what each skill is for is the
+table [Which skill owns what](.agents/AGENTS.md#which-skill-owns-what) in
+[`.agents/AGENTS.md`](.agents/AGENTS.md).
+
 ## License
 
 This repository is licensed under the [MIT License](https://opensource.org/licenses/MIT),

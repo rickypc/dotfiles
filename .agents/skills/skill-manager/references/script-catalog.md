@@ -8,26 +8,26 @@ rewriting it: import the module, or run the script and read its JSON envelope. E
 
 ## Scripts
 
-| Script                                  | What it does                                                                      |
-| --------------------------------------- | --------------------------------------------------------------------------------- |
-| `scripts/knowledge-base/index.ts`       | Find, open, list, edit, write, move and verify files; search and capture records. |
-| `scripts/knowledge-base/write-json.ts`  | Write JSON from stdin as pretty JSON inside the temp folder, repairing slips.     |
-| `scripts/skill-manager/md-guard.ts`     | Back up a Markdown file, then check its protected tokens after an edit.           |
-| `scripts/content-writer/reflow.ts`      | Wrap Markdown and MDX prose to 100 columns.                                       |
-| `scripts/sanitize-hidden.ts`            | Find and strip hidden characters and odd dashes.                                  |
-| `scripts/content-writer/prose-cues.ts`  | Report filler and AI-sounding prose cues in a draft.                              |
-| `scripts/validate/lint.ts`              | Run Biome, declaration order, the size check and the skill checks together.       |
-| `scripts/validate/biome-checker.ts`     | Run Biome, `bun check` and declaration order on named paths.                      |
-| `scripts/validate/declaration-order.ts` | Check top-level declaration order; `--apply` runs the safe reorder packet.        |
-| `scripts/validate/type-hints.ts`        | Report language-service diagnostics the compiler never prints.                    |
-| `scripts/bun-test-generator/index.ts`   | Print the canonical test path and validate test boundaries.                       |
-| `scripts/plans/task-log.ts`             | Keep the in-flight task log and archive old generations.                          |
-| `scripts/evals/index.ts`                | Measure skills (`measure`, `--train`), compare to a baseline (`check`), `verify`. |
-| `scripts/plans/aidx-step.ts`            | Drive one plan step at a time: `start`, `next`, `done`, `deviation`, `close`.     |
-| `scripts/validate/skills.ts`            | Validate skill packages, query sets, links and resources.                         |
-| `scripts/validate/instruction-size.ts`  | Check the size ceilings of skills and `AGENTS.md`.                                |
-| `scripts/content-writer/finish.ts`      | Run the finish checks over edited prose.                                          |
-| `scripts/validate/model-check.ts`       | Benchmark the configured endpoint models.                                         |
+| Script                                  | What it does                                                                            |
+| --------------------------------------- | --------------------------------------------------------------------------------------- |
+| `scripts/knowledge-base/index.ts`       | Find, open, list, edit, write, move and verify files; search and capture records.       |
+| `scripts/knowledge-base/write-json.ts`  | Write JSON from stdin as pretty JSON inside the temp folder, repairing slips.           |
+| `scripts/skill-manager/md-guard.ts`     | Back up a Markdown file, then check its protected tokens after an edit.                 |
+| `scripts/content-writer/reflow.ts`      | Wrap Markdown and MDX prose to 100 columns.                                             |
+| `scripts/sanitize-hidden.ts`            | Find and strip hidden characters and odd dashes.                                        |
+| `scripts/content-writer/prose-cues.ts`  | Report filler and AI-sounding prose cues in a draft.                                    |
+| `scripts/validate/lint.ts`              | Run Biome, declaration order, the size check and the skill checks together.             |
+| `scripts/validate/biome-checker.ts`     | Run Biome, `bun check` and declaration order on named paths.                            |
+| `scripts/validate/declaration-order.ts` | Check top-level declaration order; `--apply` runs the safe reorder packet.              |
+| `scripts/validate/type-hints.ts`        | Report language-service diagnostics the compiler never prints.                          |
+| `scripts/bun-test-generator/index.ts`   | Print the canonical test path and validate test boundaries.                             |
+| `scripts/plans/task-log.ts`             | Keep the in-flight task log and archive old generations.                                |
+| `scripts/evals/index.ts`                | Measure skills (`measure`, `--train`), compare to a baseline (`check`), `verify`.       |
+| `scripts/plans/aidx-step.ts`            | Drive one plan step at a time: `start`, `next`, `done`, `deviation`, `close`, `retire`. |
+| `scripts/validate/skills.ts`            | Validate skill packages, query sets, links and resources.                               |
+| `scripts/validate/instruction-size.ts`  | Check the size ceilings of skills and `AGENTS.md`.                                      |
+| `scripts/content-writer/finish.ts`      | Run the finish checks over edited prose.                                                |
+| `scripts/validate/model-check.ts`       | Benchmark the configured endpoint models.                                               |
 
 ## Utilities
 

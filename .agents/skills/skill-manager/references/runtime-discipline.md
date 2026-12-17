@@ -17,3 +17,5 @@ switching to a different provider/model.
 - Every tool call must carry a non-empty `description` per its schema; omission is a contract
   violation. On a schema rejection, re-read the tool schema once, then retry with the corrected
   shape - never resubmit the same malformed call.
+- When the command tool drops the output of a slow command, follow
+  [long-running-commands.md](long-running-commands.md).

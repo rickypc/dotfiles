@@ -34,17 +34,18 @@ one short closeout. It never writes or redesigns a plan.
 The only input is one plan path under `<agents-root>/plans/<plan-index>/`. Drive the plan with the
 runner, `bun <agents-root>/scripts/plans/aidx-step.ts <verb> <absolute-plan-path>`:
 
-| Verb        | What it does                                                                          |
-| ----------- | ------------------------------------------------------------------------------------- |
-| `start`     | Validates the plan and pins its body. Run it once, first.                             |
-| `next`      | Prints the next open step and whether its dependencies are closed.                    |
-| `done`      | Runs the step's command, compares it with Expect and ticks only that step.            |
-| `skip`      | Skips the next step with a reason.                                                    |
-| `retry`     | Allows one more attempt after the owner answered.                                     |
-| `deviation` | Records one deviation: contradiction, env-fact, scope-change, cap-exceeded and so on. |
-| `cap`       | Records planned and used units of one cap.                                            |
-| `status`    | Prints step counts per phase.                                                         |
-| `close`     | Closes a fully executed plan and writes its delta.                                    |
+| Verb        | What it does                                                                             |
+| ----------- | ---------------------------------------------------------------------------------------- |
+| `start`     | Validates the plan and pins its body. Run it once, first.                                |
+| `next`      | Prints the next open step and whether its dependencies are closed.                       |
+| `done`      | Runs the step's command, compares it with Expect and ticks only that step.               |
+| `skip`      | Skips the next step with a reason.                                                       |
+| `retry`     | Allows one more attempt after the owner answered.                                        |
+| `deviation` | Records one deviation: contradiction, env-fact, scope-change, cap-exceeded and so on.    |
+| `cap`       | Records planned and used units of one cap.                                               |
+| `status`    | Prints step counts per phase.                                                            |
+| `close`     | Closes a fully executed plan and writes its delta.                                       |
+| `retire`    | Moves the closed plan, sidecars, ledger and temp folders to the trash; prints a summary. |
 
 ## 3. Immutable Operational Rules
 
@@ -86,11 +87,13 @@ Where to read more:
 1. Run `start`. Stop on any finding.
 2. Repeat: `next`, do the step, check it, `done`. Record each deviation as it happens.
 3. After the last step, run the sanitizer preview, the reviewed write pass and the final gate once.
-4. Run `close`, validate the completed plan with `aidx-completed-validator.ts`, then distill and
-   retire it: run `/knowledge-base distill-plan <plan-path>`, capture each durable lesson, then move
-   the plan to the trash with a manifest row naming the records. The plan text is never stored.
-   Never distill a plan that is pending or failed validation: if the closeout or the validator
-   fails, stop and leave the plan in place, neither distilled nor moved to the trash.
+4. Run `close`, validate the completed plan with `aidx-completed-validator.ts`, then distill it:
+   run `/knowledge-base distill-plan <plan-path>` and capture each durable lesson. Then run
+   `aidx-step.ts retire <plan-path>`: it moves the plan, its sidecars, its ledger folder and the
+   runtime temp folders to the trash and prints a one-line change summary of at most 80 characters
+   in a fenced block. `close` prints it too. End your report with that block. The plan text is never
+   stored. Never distill a plan that is pending or failed validation: if the closeout or the
+   validator fails, stop and leave the plan in place, neither distilled nor retired.
 
 ## 6. Output & Completion Contract
 

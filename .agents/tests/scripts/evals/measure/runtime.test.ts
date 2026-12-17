@@ -129,3 +129,30 @@ test('the system lane io runs promptfoo as a child process', async () => {
     spawn.mockRestore();
   }
 });
+test('an instruction document measures with its own probes and baseline, no skill folder', async () => {
+  const folder = join(root, 'corpus', 'comprehension');
+  await mkdir(folder, { recursive: true });
+  await writeFile(join(root, 'DOC.md'), '# Rules\nAnswer in one word.\n');
+  await writeFile(
+    join(folder, 'DOC.json'),
+    JSON.stringify({
+      queries: [
+        { expected: 'A', id: 'validation-01', query: 'Q?\nA) one\nB) two', split: 'validation' },
+        { expected: 'B', id: 'validation-02', query: 'Q2', retired: 'old', split: 'validation' },
+      ],
+      target: '../../DOC.md',
+    }),
+  );
+  const dependencies = defaultMeasureDependencies(root, fakeIo(), async () => laneWith([]));
+  expect(await dependencies.readDocument('DOC')).toContain('# Rules');
+  expect(await dependencies.listSkills()).toEqual([SKILL, 'DOC'].sort());
+  expect(await dependencies.rowsFor(['DOC'], 'validation')).toEqual([]);
+  const signals = {
+    comprehension: { passed: 1, total: 1 },
+    tokens: 5,
+    trigger: { passed: 0, total: 0 },
+  };
+  await dependencies.writeBaseline('DOC', signals);
+  expect(await dependencies.readBaseline('DOC')).toEqual(signals);
+  expect(await readFile(join(folder, 'baselines', 'DOC.json'), 'utf8')).toContain('"tokens": 5');
+});

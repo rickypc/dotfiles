@@ -48,3 +48,7 @@ test('renders the human view as text', () => {
   expect(renderEnvelope(successEnvelope('x', 'hello', ['careful']), 'text')).toBe('hello\ncareful');
   expect(renderEnvelope(failureEnvelope('x', new Error('boom')), 'text')).toBe('boom');
 });
+test('prints a diagnostic that repeats the rendered data only once', () => {
+  const envelope = failureEnvelope('x', new CliError('same', 1, 'same'));
+  expect(renderEnvelope(envelope, 'text')).toBe('same');
+});

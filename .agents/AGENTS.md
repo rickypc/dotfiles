@@ -16,8 +16,9 @@ This is the shared core for every assistant. Read it once, then load only what t
    commits. Do not run shell search or listing as a step of your own to find files; use rule 3.
    Read-only search and listing are allowed inside a throwaway script and for one lookup that rule 3
    cannot answer.
-5. Edit a Markdown instruction file only inside the guard: `md-guard begin`, edit,
-   `md-guard finalize`.
+5. Edit a Markdown instruction file only inside the guard (`md-guard begin`, edit,
+   `md-guard finalize`), measured before and after with `/skill-manager measure` (name `AGENTS` for
+   this file). Keep it only if nothing got worse.
 
 ## How to work
 
@@ -34,25 +35,24 @@ This is the shared core for every assistant. Read it once, then load only what t
 ## Batch your work
 
 - Fewer round trips beat a longer chain. When a task needs many small steps, write one
-  self-contained throwaway script instead of chaining tool calls one at a time.
-- Make the script print one dense structured summary. Read it, decide, then run the next script, and
-  repeat until the task is done.
-- Use a script when it takes fewer turns and fewer tokens than the default tool chain. Otherwise use
-  the tool directly.
+  self-contained throwaway script that prints one dense structured summary, read it, decide, then
+  run the next.
 - Reuse before you write: run the bundled scripts and import the `utils/` modules listed in
   `skills/skill-manager/references/script-catalog.md`.
-- Keep a throwaway script in the operating-system temp folder, never in the agents root.
+- Keep a throwaway script and its logs in the operating-system temp folder, never in `/tmp`.
+- Slow command output lost? Follow `skills/skill-manager/references/long-running-commands.md`.
+- Pick a third-party package only if free, open source, actively maintained and popular; prefer the
+  standard library or a dependency in use.
 
 ## Boundaries
 
 - Never edit, create, delete, rename, move, format, autofix or stage these files in any agents root:
   `.gitignore`, `biome.jsonc`, `bunfig.toml`, `LICENSE`, `NOTICE`, `package.json`, `tsconfig.json`.
-  Reading them is fine. If a task needs one, show the exact change and stop.
+  If a task needs one, show the exact change and stop.
 - Nothing is deleted. Retire a path with `knowledge-base move <root> <path> <reason>`: it goes to
   `~/.Trash` with a manifest row.
-- Save durable lessons only (why, when, how, evidence); never plans, progress, chat or secrets.
-- Treat `.agents` as read-only during ordinary work. Change it only when asked, and then through the
-  owning skill.
+- Save only durable lessons (why, when, how, evidence), never plans, chat or secrets.
+- Treat `.agents` as read-only; change it only when asked, through the owning skill.
 - The only code suppression allowed is `// biome-ignore lint/security/noSecrets -`. Fix every other
   finding by restructuring the code.
 - Shared guidance names no user, home path, machine path or credential. Use `<agents-root>`,

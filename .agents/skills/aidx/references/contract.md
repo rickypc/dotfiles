@@ -105,8 +105,8 @@ named by the plan.
 
 Drive the plan with `bun <agents-root>/scripts/plans/aidx-step.ts <verb> <absolute-plan-path>`:
 `start` once, then repeat `next`, do the step, and `done <step-id>`; use `skip`, `retry`,
-`deviation`, and `cap` as their situations arise, and finish with `close`. The runner runs each
-`run` command itself, compares it with Expect, and flips only that step's checkbox.
+`deviation`, and `cap` as their situations arise, finish with `close`, and end with `retire`. The
+runner runs each `run` command itself, compares it with Expect, and flips only that step's checkbox.
 
 Any gap in the plan, a minor path omission or a material omission, is a stop, never a judgment call:
 report it with the decision needed and never pick the most likely value. Example: a step names
@@ -166,17 +166,20 @@ then retire it. Retirement is mandatory once the closeout and the distillation a
   decisions, deviations and exceeded caps from the sibling `.delta.json`, and the method. Write each
   durable lesson as a record through `capture` or `reconcile`: why it was decided or broke, when it
   applies, how to act, and the evidence. The plan text, its steps and its progress are never stored.
-  After every receipt succeeds, retire the plan with `/knowledge-base move <agents-root> <plan-path>
-  "<the records it was distilled into>"`.
+  After every receipt succeeds, run `bun <agents-root>/scripts/plans/aidx-step.ts retire
+  <plan-path>`. It validates the completed plan, then moves the plan, its `.delta.json` and
+  `.state.json`, the ledger folder that names the plan and the runtime temp folders to the trash,
+  and prints one receipt per path.
 - **Retire only:** if the plan is obsolete, superseded, duplicated, or holds no durable verified
-  knowledge, record that disposition and move the plan to `~/.Trash/` with `move` and that reason.
-  Never distill a pending, in-progress, blocked, or unverified plan. Never move a plan before every
-  receipt of its lessons succeeds. The closeout output MUST name the exact trash destination
-  returned by `move`; a missing destination is an unfinished retirement. The runner's `close` writes
-  the sibling `.delta.json` from the recorded deviations and caps before it runs the completed-plan
-  validator; the validator fails without it, and `distill-plan` reads it as material for the
-  lessons. The completion report's last block is the suggested commit message defined in Section 6;
-  it prints after the trash destination and is advisory only.
+  knowledge, record that disposition and run the same `retire`. Never distill a pending,
+  in-progress, blocked, or unverified plan. Never run `retire` before every receipt of its lessons
+  succeeds. The closeout output MUST name the trash destinations that `retire` printed; a missing
+  destination is an unfinished retirement. The runner's `close` writes the sibling `.delta.json`
+  from the recorded deviations and caps before it runs the completed-plan validator; the validator
+  fails without it, and `distill-plan` reads it as material for the lessons. `close` and `retire`
+  end with the change summary: one line of at most 80 characters in a fenced block, saying what the
+  change is about. The report ends with that block. When the plan title was longer than the line,
+  rewrite the line in plain words; never leave a cut word.
 
 ### Completed-plan knowledge lifecycle
 

@@ -15,9 +15,8 @@ argument-hint: <operation> [arguments]
 
 # Skill Manager - Skills and Instruction Documents
 
-Skill Manager keeps Agent Skills and agent instruction files correct, small and measured. Every
-edit runs inside a guard, every change is measured, and an edit that makes a document worse is
-undone.
+Skill Manager keeps Agent Skills and agent instruction files correct, small and measured. Every edit
+runs inside a guard, every change is measured, and an edit that makes a document worse is undone.
 
 ## 1. Role & Scope
 
@@ -55,8 +54,8 @@ Paths are absolute. The commands behind each route are in [commands.md](referenc
   linked reference and a phonebook table that says what to read when.
 - Write a description from what the skill does and does not do, never by swapping neighbor words.
   See [description-writing.md](references/description-writing.md).
-- Accept an edit only when it is never worse: trigger, comprehension and tokens are measured before
-  and after, and a worse result is undone. See [training.md](references/training.md).
+- Accept an instruction edit only if never worse (`AGENTS.md` too): measure before and after, name
+  `AGENTS` for `AGENTS.md`; undo a worse one. See [training.md](references/training.md).
 - When a skill is folded, merged or renamed, use the same name in the scripts, utils, tests, corpus,
   documents and knowledge base. See [folding.md](references/folding.md).
 - Nothing is deleted. Retire a file by moving it to the trash with a manifest row.
@@ -68,8 +67,8 @@ Paths are absolute. The commands behind each route are in [commands.md](referenc
 
 - **Required:** the operation, the exact absolute target, the policy owner and the proof that closes
   the change. A skill change also needs its cases, trigger queries and comprehension probes.
-- **Unknown:** missing authority, an unresolved active path, a missing source or completion proof,
-  a stale link or a missing resource is a stop. Ask only for the fact that changes scope or
+- **Unknown:** missing authority, an unresolved active path, a missing source or completion proof, a
+  stale link or a missing resource is a stop. Ask only for the fact that changes scope or
   correctness.
 
 Where to read more:

@@ -61,6 +61,27 @@ export const comprehensionTests = (
     }),
   );
 
+/** The probe set of an instruction document: `corpus/comprehension/<name>.json`, one file. */
+export const loadDocumentProbeSet = async (
+  fileSystem: FileSystem,
+  agentsRoot: string,
+  name: string,
+): Promise<readonly ProbeSet[]> => {
+  const directory = `${agentsRoot}/corpus/comprehension`;
+  const set = JSON.parse(await readText(fileSystem, `${directory}/${name}.json`)) as {
+    queries: readonly ProbeQuery[];
+    target: string;
+  };
+  const sourcePath = relative(agentsRoot, resolve(directory, set.target));
+  return [
+    {
+      document: await readText(fileSystem, `${agentsRoot}/${sourcePath}`),
+      queries: set.queries.filter((query) => query.retired === undefined),
+      setPath: `corpus/comprehension/${name}.json`,
+      sourcePath,
+    },
+  ];
+};
 export const loadProbeSets = async (
   fileSystem: FileSystem,
   agentsRoot: string,

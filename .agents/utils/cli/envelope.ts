@@ -42,7 +42,8 @@ export const renderEnvelope = <Data>(
   if (format === 'json') {
     return JSON.stringify(envelope, null, 2);
   }
-  return [textBody(envelope.data, renderText), ...envelope.diagnostics]
+  const body = textBody(envelope.data, renderText);
+  return [body, ...envelope.diagnostics.filter((message) => message !== body)]
     .filter((part) => part !== '')
     .join('\n');
 };

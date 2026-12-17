@@ -47,11 +47,11 @@ for lookup. `SKILL.md` carries the short form.
   consume the current session's context. Hand off one self-contained prompt built by `handoff`;
   richer is safer than shorter, because the receiving session owns none of this conversation.
 - **A completed plan distills the ledger, then retires it.** When the plan that owns the in-flight
-  work completes, the ledger's distilled lessons and residue move into the private knowledge base
-  first. Only after every knowledge-base receipt succeeds does the ledger retire to the trash root
-  with one manifest row naming its source, destination, sha256, reason, and replacing route. The
-  knowledge-base step never precedes the distillation, and a ledger that never distills never
-  retires.
+  work completes, the ledger's distilled lessons move into the private knowledge base first. Only
+  after every knowledge-base receipt succeeds do `aidx-step.ts retire <plan-path>` move the ledger
+  folder to the trash root together with the plan, its sidecars and the runtime temp folders, one
+  receipt per path. A ledger with no owning plan retires with `knowledge-base move` and a reason. A
+  ledger that never distills never retires.
 
 ## 4. Input & Context Schema
 

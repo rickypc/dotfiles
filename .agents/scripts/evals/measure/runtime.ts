@@ -8,7 +8,7 @@ import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { nodeFileSystem } from '../../../utils/filesystem.js';
 import type { Signals } from '../check.js';
-import { loadProbeSets } from '../comprehension.js';
+import { loadDocumentProbeSet, loadProbeSets, type ProbeSet } from '../comprehension.js';
 import { DOCUMENT_INSTRUCTIONS, ROUTER_INSTRUCTIONS } from '../engine/provider.js';
 import { buildSkillCatalog } from '../engine/train/index.js';
 import { planConcurrency } from '../gate/concurrency.js';
@@ -37,13 +37,22 @@ export interface RowsRequest {
   readonly split?: 'train' | 'validation';
 }
 
-const baselinePath = (agentsRoot: string, skill: string): string =>
-  join(agentsRoot, 'corpus', 'skills', skill, 'baseline.json');
+const skillFolder = (agentsRoot: string, name: string): string =>
+  join(agentsRoot, 'skills', name, 'SKILL.md');
+/** An instruction document such as `AGENTS` has no skill folder; its probes live in corpus/comprehension. */
+const isDocument = async (agentsRoot: string, name: string): Promise<boolean> =>
+  !(await Bun.file(skillFolder(agentsRoot, name)).exists());
+const baselinePath = async (agentsRoot: string, name: string): Promise<string> =>
+  (await isDocument(agentsRoot, name))
+    ? join(agentsRoot, 'corpus', 'comprehension', 'baselines', `${name}.json`)
+    : join(agentsRoot, 'corpus', 'skills', name, 'baseline.json');
+const probeSetsFor = async (agentsRoot: string, name: string): Promise<readonly ProbeSet[]> =>
+  (await isDocument(agentsRoot, name))
+    ? loadDocumentProbeSet(nodeFileSystem, agentsRoot, name)
+    : loadProbeSets(nodeFileSystem, agentsRoot, name);
 /** The KV capacity of the largest document these skills put in front of the reader. */
 const capacityFor = async (agentsRoot: string, skills: readonly string[]): Promise<number> => {
-  const sets = await Promise.all(
-    skills.map((skill) => loadProbeSets(nodeFileSystem, agentsRoot, skill)),
-  );
+  const sets = await Promise.all(skills.map((skill) => probeSetsFor(agentsRoot, skill)));
   return Math.max(
     MIN_CONTEXT_TOKENS,
     ...sets.flat().map((set) => capacityForCharacters(set.document.length)),
@@ -106,6 +115,9 @@ export const laneFor = async (
     toolsRoot: agentsRoot,
   };
 };
+/** The text of a file, or `fallback` when the file does not exist. */
+const readOptional = async (path: string, fallback: string): Promise<string> =>
+  (await Bun.file(path).exists()) ? readFile(path, 'utf8') : fallback;
 const readSignals = async (path: string): Promise<Signals | undefined> =>
   (await Bun.file(path).exists())
     ? (JSON.parse(await readFile(path, 'utf8')) as Signals)
@@ -123,15 +135,15 @@ export const rowsForSkills = async (request: RowsRequest): Promise<readonly Resu
             answersDirectory: directory,
             catalog,
             comprehensionInstructions: DOCUMENT_INSTRUCTIONS,
-            probeSets: await loadProbeSets(nodeFileSystem, request.agentsRoot, skill),
+            probeSets: await probeSetsFor(request.agentsRoot, skill),
             routerInstructions: ROUTER_INSTRUCTIONS,
             runtime,
             skill,
             split: request.split,
             triggerQueries: parseQueries(
-              await readFile(
+              await readOptional(
                 join(request.agentsRoot, 'corpus', 'skills', skill, 'trigger-queries.json'),
-                'utf8',
+                '{"queries":[]}',
               ),
             ),
           }) as Record<string, unknown>;
@@ -159,13 +171,24 @@ export const defaultMeasureDependencies = (
   io: LaneIo,
   makeLane: (agentsRoot: string, io: LaneIo, capacity: number) => Promise<LaneDependencies>,
 ): MeasureDependencies => ({
-  listSkills: async () =>
-    (await readdir(join(agentsRoot, 'skills'), { withFileTypes: true }))
+  listSkills: async () => {
+    const skills = (await readdir(join(agentsRoot, 'skills'), { withFileTypes: true }))
       .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name)
-      .sort(),
-  readBaseline: (skill) => readSignals(baselinePath(agentsRoot, skill)),
-  readDocument: (skill) => readFile(join(agentsRoot, 'skills', skill, 'SKILL.md'), 'utf8'),
+      .map((entry) => entry.name);
+    const documents = (
+      await readdir(join(agentsRoot, 'corpus', 'comprehension'), { withFileTypes: true }).catch(
+        () => [],
+      )
+    )
+      .filter((entry) => entry.isFile() && entry.name.endsWith('.json'))
+      .map((entry) => entry.name.replace(/\.json$/u, ''));
+    return [...skills, ...documents].sort();
+  },
+  readBaseline: async (skill) => readSignals(await baselinePath(agentsRoot, skill)),
+  readDocument: async (skill) =>
+    (await Bun.file(join(agentsRoot, 'skills', skill, 'SKILL.md')).exists())
+      ? readFile(join(agentsRoot, 'skills', skill, 'SKILL.md'), 'utf8')
+      : readFile(join(agentsRoot, `${skill}.md`), 'utf8'),
   rowsFor: async (skills, split) =>
     rowsForSkills({
       agentsRoot,
@@ -173,7 +196,8 @@ export const defaultMeasureDependencies = (
       skills,
       split,
     }),
-  writeBaseline: (skill, signals) => writeJson(baselinePath(agentsRoot, skill), signals),
+  writeBaseline: async (skill, signals) =>
+    writeJson(await baselinePath(agentsRoot, skill), signals),
   writeReport: async (name, text) => {
     await mkdir(join(tmpdir(), 'agents-measure'), { recursive: true });
     await writeFile(join(tmpdir(), 'agents-measure', `${name}.txt`), `${text}\n`);

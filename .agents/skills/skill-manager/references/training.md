@@ -1,8 +1,8 @@
 # Measuring and accepting an edit
 
-An edit to a skill or an instruction document is accepted only when it is never worse. The same
-rule trains a skill: propose a smaller or clearer text, measure it, keep it only when nothing got
-worse and something got better.
+An edit to a skill or an instruction document is accepted only when it is never worse. The same rule
+trains a skill: propose a smaller or clearer text, measure it, keep it only when nothing got worse
+and something got better.
 
 ## The three signals
 
@@ -18,6 +18,16 @@ also worse, whatever the baseline says: an agent skips a skill that does not tri
 so rewrite the description until the rate is back at or above the floor. Structural cases
 (`corpus/skills/<skill>/cases.jsonl`) are an extra guard that `bun scripts/validate/skills.ts`
 checks; a skill with no structural case is valid.
+
+## Instruction documents
+
+Every instruction edit is measured, skill or not. A skill reference or `SKILL.md` is measured
+through its skill. `AGENTS.md` is measured through the document name `AGENTS`:
+`measure <label> AGENTS` runs the probes in `corpus/comprehension/AGENTS.json` and counts the tokens
+of `AGENTS.md`. It has no trigger queries, and its baseline is
+`corpus/comprehension/baselines/AGENTS.json`. The `measure` report line `worse than the baseline` is
+the verdict, because `check` accepts only skills. After an accepted edit, copy
+`<tmpdir>/agents-measure/<label>-AGENTS.json` over that baseline.
 
 ## Commands
 
