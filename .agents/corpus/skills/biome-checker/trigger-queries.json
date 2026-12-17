@@ -14,7 +14,7 @@
     },
     {
       "id": "train-03",
-      "query": "Run the declaration-order check on scripts/lint.ts.",
+      "query": "Run the declaration-order check on scripts/validate/lint.ts.",
       "should_trigger": true,
       "split": "train"
     },

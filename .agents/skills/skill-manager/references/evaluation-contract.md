@@ -2,7 +2,7 @@
 
 ### Review scope, prose, and link integrity
 
-For no-edit Markdown passes in the review set, use `/md-compress guard <absolute-markdown-path>`
+For no-edit Markdown passes in the review set, use `md-guard guard <absolute-markdown-path>`
 before reading and require its `guarded` receipt. Review the target, linked prose, static roots, and
 adapter. Read `.agents/.gitignore` first; exclude ignored paths. Include `<project>/AGENTS.md`,
 `<coding-assistant>/AGENTS.md`, and `~/.agents/AGENTS.md` when applicable. Verify each child extends
@@ -58,19 +58,6 @@ Use held-out validation to choose attempts; do not overfit failed-query keywords
 Scripts used by the workflow must be non-interactive, expose `--help`, and emit structured output.
 Errors should say what failed, what was expected, and what the agent should try next.
 
-### In-session training loop
+### Measurement loop
 
-Use each train failure for one guarded edit; prefer the description, changing the body only for
-routing. An edit over the cap fails before any write. `--max-body-lines <n>` defaults to 40;
-`--max-description-change <percent>` defaults to 25 of the baseline description characters.
-`train measure --measure-only` takes `<skill-path> <responses>`; `train measure --attempt` with
-`<n>` (`train measure --attempt <n>`) takes `<skill-path> <responses> --attempt <n>`; contract mode
-takes `<skill-path> --track contract [--measure-only\|--attempt <n>]`; `train select` accepts
-`<skill-path> [--track contract]` reports `decision`, `liveState` (`baseline`, `winner`, `measured`,
-`unrecorded`), `nextAction`, and `doNotRetry`. Status uses `train measure --status` with
-`<skill-path> <responses> --status <applied\|post-change\|rollback>`; `ratchet` uses
-`<previous> <next>`. No responses file is needed for `train measure --track contract`. Document
-replies use an `answer` field with one option letter; `clear` means every query passes on every run.
-A blocked attempt stores a `rejected` record; its status is `blocked`. Challenge results are counts
-only. Never claim completion from a training run without an `accepted` or restored ledger entry;
-include the `train select` receipt.
+The three signals, the commands and the keep-or-undo rule are in [training.md](training.md).

@@ -3,8 +3,8 @@ name: ai-writing-tells
 description: >-
   The owned AI-writing catalog: all 26 humanizer patterns with their tells and repairs, the
   Wikipedia "Signs of AI writing" field guide condensed for general prose review, and the
-  responsible-interpretation rules of the Lynote AI text detector. Read it when drafting,
-  rewriting, or reviewing prose that must not read as machine-generated.
+  responsible-interpretation rules of the Lynote AI text detector. Read it when drafting, rewriting,
+  or reviewing prose that must not read as machine-generated.
 ---
 
 # AI Writing Tells Reference
@@ -271,9 +271,9 @@ the writer can explain; a genuine aside, parenthetical, or self-correction.
 
 ## Signs of human writing
 
-Wikipedia records what argues against an AI verdict: text that predates ChatGPT; syntax a model
-would not produce; the ability to explain one's own editorial choices; and lexical variety models do
-not generate. A single sign never settles authorship.
+Wikipedia records what argues against an AI verdict: text that predates public chat models; syntax a
+model would not produce; the ability to explain one's own editorial choices; and lexical variety
+models do not generate. A single sign never settles authorship.
 
 ## Wikipedia field-guide signs worth carrying into general prose review
 

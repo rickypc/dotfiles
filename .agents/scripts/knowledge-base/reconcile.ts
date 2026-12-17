@@ -5,8 +5,8 @@
 
 import type { FileSystem } from '../../utils/filesystem.js';
 import type { KnowledgeAdmissionReceipt } from '../../utils/knowledge-base/observability.js';
-import type { OkfMetadata } from '../../utils/okf.js';
-import { validateOkfMetadata } from '../../utils/okf.js';
+import type { OkfMetadata } from '../../utils/knowledge-base/okf.js';
+import { validateOkfMetadata } from '../../utils/knowledge-base/okf.js';
 import { type CapturedConcept, captureConcept, judgeConceptAdmission } from './capture.js';
 import { isKbConceptPath, linkTarget, readOptionalText } from './concept.js';
 import type { KnowledgeBaseTelemetry } from './telemetry.js';

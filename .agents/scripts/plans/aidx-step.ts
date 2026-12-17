@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { tmpdir } from 'node:os';
 import type { CommandBody, CommandDeclaration } from '../../utils/cli/declaration.js';
 import { runMain } from '../../utils/cli/index.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
@@ -26,9 +27,11 @@ import {
   tokenize,
 } from '../../utils/plans/steps.js';
 import { type CommandExecutor, createBunExecutor } from '../../utils/process.js';
+import { defaultMoveSourceToTrash } from '../knowledge-base/trash.js';
 import { validateAidpPlan } from './aidp-validator.js';
 import { validateAidxCompletedPlan } from './aidx-completed-validator.js';
 import { buildDeltaRecord, deltaPathFor, renderDelta } from './aidx-delta.js';
+import { planTitle, retire, retireTargets, summaryBlock } from './aidx-retire.js';
 
 interface Session {
   readonly agentsRoot: string;
@@ -41,6 +44,8 @@ interface Session {
 export interface StepDependencies {
   readonly executor: CommandExecutor;
   readonly fileSystem: FileSystem;
+  readonly moveToTrash: (path: string) => Promise<string>;
+  readonly temporaryRoot: string;
 }
 
 export const REPAIR_CAP = 3;
@@ -176,8 +181,8 @@ const runClose = async (deps: StepDependencies, planPath: string): Promise<strin
   }
   return [
     `closed ${planName}: unforeseen ${record.unforeseen} score ${record.score}`,
-    `next: /knowledge-base import-plan ${planPath} --remove-source`,
-    `then retire the sidecar: mv ${statePathFor(planPath)} ~/.Trash/`,
+    `next: /knowledge-base distill-plan ${planPath}, capture each lesson, then run aidx-step retire ${planPath}`,
+    ...summaryBlock(planTitle(completed)),
   ].join('\n');
 };
 
@@ -196,6 +201,21 @@ const runDeviation = async (
   const state = recordDeviation(session.state, deviationClass, note, registerId);
   await writeState(fileSystem, session.planPath, state);
   return `deviation ${deviationClass} recorded${registerId === undefined ? ' (unforeseen)' : ` as ${registerId}`}`;
+};
+
+const runRetire = async (deps: StepDependencies, planPath: string): Promise<string> => {
+  const session = await loadSession(deps.fileSystem, planPath);
+  if (!/^status:\s*"?completed"?\s*$/mu.test(session.plan)) {
+    throw new Error('Cannot retire: the plan is not completed; run close first.');
+  }
+  validateAidxCompletedPlan(session.plan, planPath, session.state);
+  const target = await retireTargets(
+    deps,
+    planPath,
+    [deltaPathFor(planPath), statePathFor(planPath)],
+    planTitle(session.plan),
+  );
+  return retire(deps, target);
 };
 
 const runRetry = async (
@@ -414,6 +434,8 @@ export const createCommand = (
   const deps: StepDependencies = {
     executor: createBunExecutor((options) => Bun.spawn({ ...options, cmd: [...options.cmd] })),
     fileSystem: nodeFileSystem,
+    moveToTrash: defaultMoveSourceToTrash,
+    temporaryRoot: tmpdir(),
     ...overrides,
   };
   const fs = deps.fileSystem;
@@ -432,11 +454,8 @@ export const createCommand = (
             argAt(input.positionals, 3),
           ),
       ),
-      close: body(
-        'Close a fully executed plan, record its delta, and retire the sidecar.',
-        '<plan>',
-        [1, 1],
-        (input) => runClose(deps, argAt(input.positionals, 0)),
+      close: body('Close a fully executed plan and record its delta.', '<plan>', [1, 1], (input) =>
+        runClose(deps, argAt(input.positionals, 0)),
       ),
       deviation: body(
         'Record one deviation with an optional Predicted deviations id.',
@@ -461,6 +480,12 @@ export const createCommand = (
       ),
       next: body('Print the next open step and its dependency state.', '<plan>', [1, 1], (input) =>
         runNext(fs, argAt(input.positionals, 0)),
+      ),
+      retire: body(
+        'Move a closed plan, its sidecars, its ledger folder and the runtime temp folders to the trash; print the change summary.',
+        '<plan>',
+        [1, 1],
+        (input) => runRetire(deps, argAt(input.positionals, 0)),
       ),
       retry: body(
         'Allow one more attempt after a recorded owner answer.',

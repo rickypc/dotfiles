@@ -1,4 +1,6 @@
-import { expect, mock, test } from 'bun:test';
+import { test as bunTest, expect, mock } from 'bun:test';
+import { existsSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
 
@@ -62,7 +64,10 @@ type TransformOptions = {
   plugins?: unknown[];
 };
 
-const SUT_PATH = join(import.meta.dir, '../../../bin/devel.umd.js');
+// The file under test lives in the user's own bin directory, outside the runtime. It is absent on
+// a fresh machine, so these tests skip there instead of failing.
+const SUT_PATH = join(homedir(), 'bin', 'devel.umd.js');
+const test = bunTest.skipIf(!existsSync(SUT_PATH));
 
 const createBabel = (
   transformCalls: TransformCall[],
@@ -151,7 +156,7 @@ const createHarness = async (options: HarnessOptions = {}): Promise<Harness> => 
   const windowObject = {
     location: {
       origin: 'http://localhost',
-      pathname: '/sprint-pulse/',
+      pathname: '/sample-app/',
       protocol: 'http:',
     },
   };
@@ -211,8 +216,8 @@ test('preserves ordered transforms, UMDs, and styles', async () => {
   const harness = await createHarness();
   expect(await harness.loader.loadTransforms(['src/a.ts', 'src/b.ts'])).toBe(true);
   expect(harness.fetchCalls).toEqual([
-    'http://localhost/sprint-pulse/src/a.ts',
-    'http://localhost/sprint-pulse/src/b.ts',
+    'http://localhost/sample-app/src/a.ts',
+    'http://localhost/sample-app/src/b.ts',
   ]);
   expect(harness.scripts.map((script) => script.type)).toEqual(['module', 'module']);
 

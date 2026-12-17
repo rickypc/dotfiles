@@ -1,10 +1,7 @@
-import { freemem, homedir } from 'node:os';
+import { homedir } from 'node:os';
 import path from 'node:path';
 import { cacheRootOf, MAX_CONTEXT_TOKENS, MODEL_ID, MODEL_REVISION } from '../reader/index.js';
 import { kvBytesPerToken } from '../reader/memory.js';
-
-// The two figures a record run samples once: this machine's free memory and one instance's cost.
-export const freeMemoryOf = (): number => freemem();
 
 // One resident instance costs its weights plus the KV cache it allocates up front, sized at the
 // largest context capacity so a run never under-provisions its instances.
@@ -33,5 +30,5 @@ export const snapshotDirFor = (
     MODEL_REVISION,
   );
 
-export const instanceEstimateBytesOf = (): Promise<number> =>
-  instanceEstimateBytes(snapshotDirFor(process.env, homedir()));
+export const instanceEstimateBytesOf = (capacity: number = MAX_CONTEXT_TOKENS): Promise<number> =>
+  instanceEstimateBytes(snapshotDirFor(process.env, homedir()), capacity);

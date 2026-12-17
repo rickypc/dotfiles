@@ -12,12 +12,12 @@
   checks, then use the GPU handoff in the execution chain. Never claim a gate passed before checking
   its output.
 - For edits, process one Markdown source at a time. Only use begin, edit, and finalize when changing
-  the source: call `/md-compress begin <absolute-markdown-path>` immediately before editing, edit
+  the source: call `md-guard begin <absolute-markdown-path>` immediately before editing, edit
   only the returned source in the same session, then call the exact returned
-  `/md-compress finalize <absolute-markdown-path>` action immediately and require the `done` receipt
+  `md-guard finalize <absolute-markdown-path>` action immediately and require the `done` receipt
   before opening another transaction or running unrelated work. The `edit` step is the caller's file
-  edit, not a `/md-compress` command; the standalone tokens `begin` and `finalize` name the two
-  `/md-compress` actions. Preserve protected tokens, runtime configuration, ignored state, backups,
+  edit, not a `md-guard` command; the standalone tokens `begin` and `finalize` name the two
+  `md-guard` actions. Preserve protected tokens, runtime configuration, ignored state, backups,
   and locks.
 - If a Markdown guard or finalization fails, preserve the backup and lock. Before declaring a
   blocker, search the private knowledge base and persistent user memory for recovery matching the
@@ -31,6 +31,12 @@
 - Keep the skill body below 500 lines and about 5,000 tokens. Use progressive disclosure and
   focused, relative, one-level links. Reusable guidance uses placeholders, not machine-specific
   paths.
+- Never put personal information in an instruction, a skill, a reference, an example or a test
+  query: an email address, a phone number, a person's name or username, a real name in a home path,
+  a company, customer or private project name, or a credential. Write `example` for a name and a
+  placeholder such as `<user>` or `<project-root>` for a path. Name a technology only when the
+  skill is about it. `bun scripts/validate/instruction-size.ts` fails any document that holds an
+  email address, a phone number or a person's name in a home path.
 - Write skill descriptions as concise, imperative trigger guidance: state the user intent and job,
   relevant indirect contexts, useful keywords, and neighboring boundaries; limit them to 1,024
   characters. The `description` field owns activation; `argument-hint` does not control activation.
@@ -51,9 +57,9 @@
   escalation or decision points, not hardcoded verdicts. Keep extracted guidance generic; omit
   session-specific tools, paths, and one-off payloads.
 - Wrap every Markdown file you edit with the reflow transform, never by hand. Preview with
-  `bun <agents-root>/scripts/reflow.ts <changed-files>` and `--band`; apply with `--write` and
-  `--band`. Greedy max-fill brings prose lines as close to 100 columns as possible, never exceeding
-  100, while keeping links, code spans, and parentheticals whole.
+  `bun <agents-root>/scripts/content-writer/reflow.ts <changed-files>` and `--band`; apply with
+  `--write` and `--band`. Greedy max-fill brings prose lines as close to 100 columns as possible,
+  never exceeding 100, while keeping links, code spans, and parentheticals whole.
 - Keep the seven section headings as a skill document's architecture. For an existing skill, map
   content ownership first, rewrite the entire source in place, move retained content under one owner
   or nested subsection, and remove superseded blocks. A heading count alone does not prove cohesion;

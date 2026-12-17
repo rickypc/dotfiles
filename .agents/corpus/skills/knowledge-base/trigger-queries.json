@@ -26,7 +26,7 @@
     },
     {
       "id": "train-05",
-      "query": "Import the completed plan into the knowledge base.",
+      "query": "Distill the finished plan into lessons and write them to the knowledge base.",
       "should_trigger": true,
       "split": "train"
     },
@@ -39,7 +39,7 @@
     {
       "id": "train-07",
       "query": "Search the repo for where the retry policy is implemented.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -99,7 +99,7 @@
     {
       "id": "validation-05",
       "query": "Find the file that defines UserSession.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -141,7 +141,7 @@
     {
       "id": "train-16",
       "query": "Where in the codebase do we use Kafka?",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -195,7 +195,7 @@
     {
       "id": "train-21",
       "query": "Find where the nightly job is scheduled in the code.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -225,7 +225,7 @@
     {
       "id": "validation-16",
       "query": "Locate the file that configures the job scheduler.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -273,7 +273,7 @@
     {
       "id": "train-30",
       "query": "find where the search command is wired up in the repo and which files call it",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -345,7 +345,7 @@
     {
       "id": "validation-22",
       "query": "where in the codebase do we parse the frontmatter for concept files? trace the callers",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -371,6 +371,492 @@
       "query": "thanks, that makes sense. can you remind me what a closure is in javascript?",
       "should_trigger": false,
       "split": "validation"
+    },
+    {
+      "id": "train-37",
+      "query": "Where is the retry logic implemented in this repo?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-38",
+      "query": "Who calls validatePayment, and what does it call in turn?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-39",
+      "query": "Show me the architecture of this project at a high level.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-40",
+      "query": "Locate the Biome configuration file.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-41",
+      "query": "What is inside this unknown binary file in the build folder?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-42",
+      "query": "What did we decide about retries? Check our private knowledge base.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-43",
+      "query": "Review my pull request for the retry change.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-44",
+      "query": "Fix the bug in src/retry.ts line 40.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-45",
+      "query": "Explain this code snippet I pasted: const x = a ?? b.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-46",
+      "query": "Write a function that retries an async call.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-47",
+      "query": "Run the tests in tests/retry.test.ts.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-27",
+      "query": "Which module owns the session token refresh?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-28",
+      "query": "Find every place that reads the DATABASE_URL environment variable.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-29",
+      "query": "Trace the call path from the HTTP handler to the database layer.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-30",
+      "query": "Where does this repo define its lint rules?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-31",
+      "query": "Capture this finding in the knowledge base.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-32",
+      "query": "Create a new skill for log analysis.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-33",
+      "query": "Summarize what this function does; here is the code.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-34",
+      "query": "Add a retry decorator to my fetch helper.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-48",
+      "query": "I need to find the Dockerfile for the worker service.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-49",
+      "query": "What calls into the payments module from outside it?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-50",
+      "query": "Which files import the logger and in what ways?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-51",
+      "query": "grep is really slow on my laptop. Any tips?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-52",
+      "query": "Generate a call graph diagram for this code that I pasted.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-53",
+      "query": "Search the web for the latest Bun release notes.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-35",
+      "query": "Is there already a helper somewhere that parses duration strings?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-36",
+      "query": "List where feature flags are defined in this codebase.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-37",
+      "query": "Search our knowledge base for the on-call runbook.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-38",
+      "query": "Open src/index.ts and fix the typo on line 3.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-54",
+      "query": "I forget which module wraps the S3 client. Can you find it?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-55",
+      "query": "Show me who depends on the config loader, including indirect callers.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-56",
+      "query": "Open src/config.ts and add a default timeout.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-57",
+      "query": "What does the S3 SDK recommend for retries? Check the web docs.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-39",
+      "query": "Which test files exercise the config loader?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-40",
+      "query": "Find any binary assets checked in under the repo root and tell me what they are.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-41",
+      "query": "Capture this decision about S3 in the KB.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-42",
+      "query": "Write a function to parse S3 URIs.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-58",
+      "query": "where does the jwt refresh token get rotated, i keep grepping and getting nowhere",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-59",
+      "query": "/Users/example/work/billing - which modules end up calling chargeCard indirectly?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-60",
+      "query": "got a weird .dat blob out of the installer zip, no idea what format it is. can you tell me what's in it?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-61",
+      "query": "is log4j-core 2.14 pulled in anywhere across our three service repos, including docker base images?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-62",
+      "query": "how are the pieces of this monorepo wired together? just the big picture before I touch anything",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-63",
+      "query": "where's the tsconfig for the worker package",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-64",
+      "query": "how does symbol parseConfig connect to loadEnv in ~/src/app",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-65",
+      "query": "Write unit tests for the parseConfig function in src/config.ts",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-66",
+      "query": "Check what we recorded in our private knowledge base about why we chose sqlite over postgres",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-67",
+      "query": "Review the diff on my branch against the ticket requirements and tell me if the search module change is right",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-68",
+      "query": "Add a Playwright test that the file search box in the web app returns results after typing",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-69",
+      "query": "Update the routing description of my skill so it triggers on file lookups more reliably",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-70",
+      "query": "Explain the difference between a binary tree and a binary search tree",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-71",
+      "query": "Rename the function fetchUser to loadUser in src/api.ts and update the call sites",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-43",
+      "query": "which file defines the retry backoff constants? lowercase typo sorry, repo is /code/payments",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-44",
+      "query": "Need to know who imports utils/date.ts before I change its signature. Also lunch is at noon.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-45",
+      "query": "this exe in dist/ is packed or something, strings shows garbage. what is it?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-46",
+      "query": "scan the repos in the platform org list for any use of the deprecated sdk and give me a status per repo",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-47",
+      "query": "find every place the feature flag NEW_CHECKOUT is read",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-48",
+      "query": "Compress my architecture.md to save tokens without losing the code fences",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-49",
+      "query": "Draft a plan for migrating our search service to a new index, then hand it off for execution",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-50",
+      "query": "Run biome over src/search/index.ts and fix the lint errors",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-51",
+      "query": "Build a React search results page with a debounced input and accessible listbox",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-52",
+      "query": "Which is faster for searching a large text file, grep or ripgrep? Just curious in general.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-72",
+      "query": "grep keeps missing it. Which file defines the rate limiter?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-73",
+      "query": "make a note for future sessions: never run the migration before the cache is warm",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-74",
+      "query": "has anyone already documented how we handle token refresh? check the team notes first",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-75",
+      "query": "trace the path from the HTTP handler down to the database call",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-76",
+      "query": "give me a quick feel for what this repo looks like before I read any code",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-77",
+      "query": "I changed my mind about the retry decision, so update the old record instead of adding a new one",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-78",
+      "query": "which of our saved lessons contradict each other?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-79",
+      "query": "list what is in the build folder and open the first fragment of the manifest",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-80",
+      "query": "write a new file notes/summary.md with these three lines and read it back to confirm",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-81",
+      "query": "process 4311 is eating my CPU, what is it and what started it?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-82",
+      "query": "what depends on the cache module, and what does it depend on?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-83",
+      "query": "the plan is done and green, so keep the lessons from it and retire it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-84",
+      "query": "update the README with the install steps for macOS",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-85",
+      "query": "explain how git rebase differs from merge",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-86",
+      "query": "run the linter and fix the warnings in src/",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-87",
+      "query": "summarize this meeting transcript into five bullets",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-88",
+      "query": "set up a CI pipeline for the monorepo",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-89",
+      "query": "plan the migration of the auth service to OAuth, no code yet",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-90",
+      "query": "create a new skill that triages log files",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-91",
+      "query": "write a changelog entry for the retry fix",
+      "should_trigger": false,
+      "split": "train"
     }
   ],
   "runs_per_query": 5,

@@ -29,12 +29,6 @@ export interface BehaviorEvaluationCase {
   readonly taskFamily: string;
 }
 
-export interface BehaviorEvidence {
-  readonly diff: string;
-  readonly output: string;
-  readonly toolTrace: string;
-}
-
 export interface BehaviorHardAssertion {
   readonly expected: string;
   readonly id: string;
@@ -73,14 +67,6 @@ export interface EvaluationRubric {
   readonly requiredVisibility: readonly CaseVisibility[];
   readonly schemaVersion: 2;
   readonly verifierIds: readonly MatrixVerifierId[];
-}
-
-export type EvidenceName = 'diff' | 'output' | 'toolTrace';
-
-export interface HardAssertionResult {
-  readonly assertionId: string;
-  readonly evidence: string;
-  readonly status: 'failed' | 'passed';
 }
 
 export type MatrixAssertionKind = AssertionKind;
@@ -180,26 +166,6 @@ const caseFieldsFor = (value: unknown): EvaluationRubric['requiredCaseFields'] =
 
 const behaviorSplits = new Set<BehaviorSplit>(['challenge', 'train', 'validation']);
 const visibilities = new Set<CaseVisibility>(['candidate', 'challenge']);
-
-/** Which captured evidence a hard assertion kind reads; the one place that decides it. */
-export const evidenceNameOf = (kind: string): EvidenceName =>
-  kind.startsWith('output-') ? 'output' : kind.startsWith('trace-') ? 'toolTrace' : 'diff';
-
-export const evaluateHardAssertions = (
-  evaluationCase: BehaviorEvaluationCase,
-  evidence: BehaviorEvidence,
-): HardAssertionResult[] =>
-  evaluationCase.hardAssertions.map(({ expected, id, kind }) => {
-    const evidenceKind = evidenceNameOf(kind);
-    const contains = evidence[evidenceKind].includes(expected);
-    const shouldContain = kind.endsWith('contains');
-    const passed = contains === shouldContain;
-    return {
-      assertionId: id,
-      evidence: `${evidenceKind} ${contains ? 'contains' : 'omits'} expected literal: ${expected}`,
-      status: passed ? 'passed' : 'failed',
-    };
-  });
 
 const isBlank = (value: string): boolean => value.trim().length === 0;
 

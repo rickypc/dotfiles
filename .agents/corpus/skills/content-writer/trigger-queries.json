@@ -39,7 +39,7 @@
     {
       "id": "train-07",
       "query": "Write a git commit message for this diff.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -51,13 +51,14 @@
     {
       "id": "train-09",
       "query": "Translate this paragraph into French.",
+      "retired": "Translation is wording in another language; owner has not ruled on it.",
       "should_trigger": false,
       "split": "train"
     },
     {
       "id": "train-10",
       "query": "Summarize this PDF in three bullets.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -69,7 +70,7 @@
     {
       "id": "train-12",
       "query": "Proofread my email to the landlord.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -105,13 +106,13 @@
     {
       "id": "validation-06",
       "query": "Write release notes from these commit messages.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
       "id": "validation-07",
       "query": "Make this paragraph sound friendlier.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -142,19 +143,19 @@
       "id": "train-16",
       "query": "Write the in-app tooltip text for the export button.",
       "retired": "Wrong label: short product copy belongs to content-writer under the ownership rules.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
       "id": "train-17",
       "query": "Summarize the key points of this research paper for me.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
       "id": "train-18",
       "query": "Write a Python docstring for this function.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -172,13 +173,13 @@
     {
       "id": "validation-11",
       "query": "Rewrite this error message to be clearer.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
       "id": "validation-12",
       "query": "Draft a quick Slack announcement about the maintenance window.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -196,13 +197,13 @@
     {
       "id": "train-21",
       "query": "Write the release notes for version 3.2 from this changelog.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
       "id": "train-22",
       "query": "Draft a polite reminder email about overdue invoices.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -220,13 +221,13 @@
     {
       "id": "validation-15",
       "query": "Write a haiku about deployments.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
       "id": "validation-16",
       "query": "Write the README intro for this package.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -310,7 +311,7 @@
     {
       "id": "train-36",
       "query": "Give me five catchy names for my weekly newsletter about houseplants.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "train"
     },
     {
@@ -372,6 +373,145 @@
       "query": "Run biome over src/content/render.ts and tell me what fails.",
       "should_trigger": false,
       "split": "validation"
+    },
+    {
+      "id": "train-37",
+      "query": "Write the About page copy for our consulting firm.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-38",
+      "query": "Rewrite this system prompt so it reads clearly and professionally.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-39",
+      "query": "Turn these bullet notes into a friendly but professional email to a customer.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "validation-27",
+      "query": "Write a product description for our new water bottle that sells without sounding pushy.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-28",
+      "query": "Edit this onboarding doc so it sounds natural and not like AI wrote it.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-29",
+      "query": "Draft a LinkedIn post announcing our new office.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "train-40",
+      "query": "Write a bash script that renames every .jpeg file in a folder to .jpg.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-41",
+      "query": "Fix the failing test in tests/auth/login.test.ts.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-42",
+      "query": "Plan the migration of our database to Postgres 16, step by step, with rollback.",
+      "retired": "Planning requests belong to the planning skill; this skill only supplies the wording.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-43",
+      "query": "Which files import the date helper, and what do they call?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-44",
+      "query": "What did we decide last quarter about our logging format? Check the team notes.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-45",
+      "query": "Create a new agent skill for expense reports, with evals and references.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-33",
+      "query": "Refactor this React component to use hooks instead of a class.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-34",
+      "query": "Search the repo for where the retry limit is configured.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-35",
+      "query": "Run the linter over src/api.ts and tell me what fails.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-41",
+      "query": "Which of our dependencies are out of date? Run the check and list them.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-46",
+      "query": "Rewrite the code comments in this module so they explain why, in plain English.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-47",
+      "query": "Run the failing test and show me the output.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-42",
+      "query": "Reword the goal and scope sections of this plan so a non-engineer can follow them.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-43",
+      "query": "Give these test cases clear, sentence-style names.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-44",
+      "query": "What does the nightly job do? Read the scheduler config.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-48",
+      "query": "Explain how this regular expression works, step by step.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-49",
+      "query": "List the files that changed on my branch compared to main.",
+      "should_trigger": false,
+      "split": "train"
     }
   ],
   "runs_per_query": 5,

@@ -16,10 +16,13 @@
  */
 
 import { pathToFileURL } from 'node:url';
+import { availableMemory } from './available-memory.js';
+import { ADMISSION_FRACTION, capacityForCharacters } from './capacity.js';
 
 import { type ConcurrencyLimiter, createLimiter } from './limiter.js';
 
 interface AnswerFrame {
+  readonly error?: unknown;
   readonly lines?: unknown;
   readonly rawLines?: unknown;
 }
@@ -33,14 +36,21 @@ interface HostConnectorModule {
   readonly connectHost: (hostPath: string) => Promise<unknown>;
 }
 
+/** What one call returns; `error` carries a host refusal so a run never reads it as an empty answer. */
+interface ProviderAnswer {
+  readonly error?: string;
+  readonly output: string;
+}
 interface ProviderConfig {
   readonly hostPath?: unknown;
   readonly instances?: unknown;
+  readonly kvPerToken?: unknown;
   readonly runtimeEntry?: unknown;
+  readonly weightsBytes?: unknown;
 }
 
 interface ProviderObject {
-  readonly callApi: (prompt: string, context: ReaderContext) => Promise<{ output: string }>;
+  readonly callApi: (prompt: string, context: ReaderContext) => Promise<ProviderAnswer>;
   readonly id: () => string;
 }
 
@@ -69,12 +79,15 @@ const textOf = (value: unknown): string | undefined =>
 const limiters = new Map<string, ConcurrencyLimiter>();
 
 /** Loads the host-connector module the engine named, so the provider holds no repo import. */
-const connectHostFor = async (runtimeEntry: string): Promise<HostClient | undefined> => {
+const connectHostFor = async (
+  runtimeEntry: string,
+  hostPath: string,
+): Promise<HostClient | undefined> => {
   const loaded = (await import(pathToFileURL(runtimeEntry).href)) as Partial<HostConnectorModule>;
   if (typeof loaded.connectHost !== 'function') {
     return undefined;
   }
-  return (await loaded.connectHost(runtimeEntry)) as HostClient;
+  return (await loaded.connectHost(hostPath)) as HostClient;
 };
 
 const limiterFor = (instances: number): ConcurrencyLimiter => {
@@ -83,7 +96,12 @@ const limiterFor = (instances: number): ConcurrencyLimiter => {
   if (existing !== undefined) {
     return existing;
   }
-  const created = createLimiter({ limit: instances });
+  const created = createLimiter({
+    fraction: ADMISSION_FRACTION,
+    freeBytes: () => availableMemory(),
+    limit: instances,
+    onShortfall: (message) => process.stderr.write(`[provider] ${message}\n`),
+  });
   limiters.set(key, created);
   return created;
 };
@@ -94,9 +112,10 @@ const linesOf = (value: unknown): string[] =>
 /** One answer inside one slot: connect, request, and always close the host client. */
 const answerInsideSlot = async (
   runtimeEntry: string,
+  hostPath: string,
   request: ReaderVars,
-): Promise<{ output: string }> => {
-  const client = await connectHostFor(runtimeEntry);
+): Promise<ProviderAnswer> => {
+  const client = await connectHostFor(runtimeEntry, hostPath);
   if (client === undefined) {
     return { output: '' };
   }
@@ -106,6 +125,12 @@ const answerInsideSlot = async (
       bundle: request.bundle,
       rawRepliesPath: textOf(request.rawRepliesPath),
     })) as AnswerFrame;
+    if (isRecord(frame.error)) {
+      return {
+        error: String(frame.error.message ?? 'The reader host refused the request.'),
+        output: '',
+      };
+    }
     return { output: linesOf(frame.lines).join('\n') };
   } finally {
     await client.close();
@@ -130,6 +155,24 @@ const requestFor = (
   };
 };
 
+const wholeNumber = (value: unknown): number =>
+  typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0;
+/** The bytes one answer holds: the weights plus the KV cache its own document needs. */
+const costOf = (config: ProviderConfig, bundle: unknown): number => {
+  const weights = wholeNumber(config.weightsBytes);
+  const perToken = wholeNumber(config.kvPerToken);
+  if (weights === 0 || perToken === 0 || !isRecord(bundle)) {
+    return 0;
+  }
+  const prompts = Array.isArray(bundle.prompts) ? bundle.prompts : [];
+  const longest = prompts.reduce<number>(
+    (most, prompt) => Math.max(most, String(isRecord(prompt) ? prompt.query : '').length),
+    0,
+  );
+  const characters =
+    String(bundle.instructions ?? '').length + String(bundle.document ?? '').length + longest;
+  return weights + capacityForCharacters(characters) * perToken;
+};
 const providerObject = (config: ProviderConfig): ProviderObject => ({
   callApi: async (_prompt, context) => {
     const vars = isRecord(context?.vars) ? context.vars : {};
@@ -137,12 +180,17 @@ const providerObject = (config: ProviderConfig): ProviderObject => ({
     if (request === undefined) {
       return { output: '' };
     }
-    return limiterFor(request.instances).run(() => answerInsideSlot(request.runtimeEntry, vars));
+    return limiterFor(request.instances).run(
+      () => answerInsideSlot(request.runtimeEntry, request.hostPath, vars),
+      costOf(config, vars.bundle),
+    );
   },
   id: () => 'agents-gemma-reader',
 });
 
 /** Promptfoo instantiates the default export and reads its provider config off its own entry. */
 export default function GemmaReaderProvider(config: ProviderConfig = {}): ProviderObject {
-  return providerObject(isRecord(config) ? config : {});
+  const options = isRecord(config) ? config : {};
+  // Promptfoo hands the constructor its provider entry, so the settings sit under `config`.
+  return providerObject(isRecord(options.config) ? options.config : options);
 }

@@ -51,38 +51,6 @@
       "split": "train"
     },
     {
-      "evidence": "do not copy domain-specific examples, external branding, or project-specific paths into reusable skill prose.",
-      "expected": "B",
-      "id": "validation-01",
-      "query": "An author copies an example from another skill that includes branding and a project folder path. What does the template say about reusable skill prose?\nA) Keep them as realistic examples\nB) Do not copy domain-specific examples, external branding, or project-specific paths into it\nC) Keep the branding but remove the paths\nD) Keep the paths but remove the branding",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "Do not claim completion from a score, intention, or partial check alone.",
-      "expected": "C",
-      "id": "validation-02",
-      "query": "A check passed with a high score but other checks are unfinished. Under Output & Completion Contract, may the agent claim completion?\nA) Yes, a high score is enough\nB) Yes, if the intention was clear\nC) No, do not claim completion from a score, intention, or partial check alone\nD) Yes, after one more partial check",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "Cover the normal path, at least one boundary or failure path, and one challenge that catches a likely shortcut or rationalization.",
-      "expected": "A",
-      "id": "validation-03",
-      "query": "What cases should the Evaluation Anchors section cover?\nA) The normal path, at least one boundary or failure path, and one challenge that catches a likely shortcut\nB) Only the normal path\nC) Only failure paths\nD) Every command in the Usage block",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "The diagram is a map, not a second command router.",
-      "expected": "D",
-      "id": "validation-04",
-      "query": "How does the template describe the flow diagram's relationship to command routing?\nA) It is the command router for the skill\nB) It replaces the Usage block\nC) It lists every argument for each command\nD) It is a map, not a second command router",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
       "evidence": "Each step must name its action, owner, dependency, and focused proof.",
       "expected": "A",
       "id": "train-08",
@@ -109,22 +77,6 @@
       "id": "train-11",
       "query": "A skill does exploratory research and one hypothesis looks best. What does Evaluation Anchors say to do?\nA) Turn the best hypothesis into an established fact.\nB) Preserve uncertainty and competing hypotheses.\nC) Drop the other hypotheses once one example passes.\nD) Require an exact-output format.",
       "split": "train"
-    },
-    {
-      "evidence": "**Boundary:** State what is out of scope and which neighboring owner handles it.",
-      "expected": "D",
-      "id": "validation-05",
-      "query": "In section 1, Role & Scope, which bullet states what is out of scope and which neighboring owner handles it?\nA) Role\nB) Objective\nC) Trigger\nD) Boundary",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "4. **Verification:** Check the expected result and retain the independent proof. 5. **Stop or hand off:** Name the failure",
-      "expected": "A",
-      "id": "validation-06",
-      "query": "In the five-step list of the Ordered Execution Chain, which step comes right after Verification?\nA) Stop or hand off\nB) Branching\nC) Normal path\nD) Intake",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
     }
   ],
   "runs_per_query": 3,

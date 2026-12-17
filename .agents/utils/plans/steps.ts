@@ -20,8 +20,6 @@ export interface PlanStep {
   readonly skipped?: string;
 }
 
-export type StepField = (typeof STEP_FIELDS)[number];
-
 export type StepMark = ' ' | '-' | 'x';
 
 export interface StepParse {

@@ -1,5 +1,4 @@
 import { stat, unlink } from 'node:fs/promises';
-import path from 'node:path';
 import { hostCommandArguments } from './concurrency.js';
 
 type BunSpawnOptions = Parameters<typeof Bun.spawn>[0];
@@ -55,9 +54,6 @@ export const hostSpawner = createHostSpawner(Bun.spawn);
 
 const HOST_READY_TIMEOUT_MS = 30_000;
 const HOST_READY_POLL_MS = 25;
-
-export const hostSocketPathFor = (workDir: string): string =>
-  path.join(workDir, 'reader-host.sock');
 
 // One argv per run: the host script, its socket, the probed instance count, and the capacity.
 const hostSpec = (dispatch: HostDispatch<unknown>): HostSpawnSpec => ({

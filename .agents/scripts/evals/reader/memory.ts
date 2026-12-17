@@ -1,4 +1,5 @@
 import path from 'node:path';
+import { MEMORY_TARGET_FRACTION } from './capacity.js';
 import { EXIT_CODES, type ReaderDependencies, ReaderError } from './index.js';
 
 export interface InstanceSizing {
@@ -26,7 +27,7 @@ interface TextConfig {
 // Memory sizing for one resident reader instance. The vendored runtime allocates the whole KV cache
 // up front as float32 tensors (K and V, `capacity` rows of `kvOut` per non-shared layer), so the
 // instance size is the weight file plus capacity times a per-token cost read from the model config.
-export const MEMORY_TARGET_FRACTION = 0.25;
+export { MEMORY_TARGET_FRACTION };
 export const MEMORY_CEILING_FRACTION = 0.35;
 
 const FLOAT32_BYTES = 4;
@@ -89,12 +90,12 @@ export const instanceSizing = async (
 export const memoryPlan = (input: {
   readonly capacity: number;
   readonly kvPerToken: number;
-  readonly totalBytes: number;
+  readonly freeBytes: number;
   readonly weightsBytes: number;
 }): MemoryPlan => {
   const estimate = input.weightsBytes + input.capacity * input.kvPerToken;
-  const ceiling = Math.floor(input.totalBytes * MEMORY_CEILING_FRACTION);
-  const target = Math.floor(input.totalBytes * MEMORY_TARGET_FRACTION);
+  const ceiling = Math.floor(input.freeBytes * MEMORY_CEILING_FRACTION);
+  const target = Math.floor(input.freeBytes * MEMORY_TARGET_FRACTION);
   return {
     ceiling,
     estimate,
@@ -108,17 +109,20 @@ export const planFor = (
   deps: ReaderDependencies,
   sizing: InstanceSizing,
   capacity: number,
-): MemoryPlan => memoryPlan({ capacity, totalBytes: deps.totalMemory(), ...sizing });
+): MemoryPlan => memoryPlan({ capacity, freeBytes: deps.freeMemory(), ...sizing });
 
 // Refuse before any weight loads when one instance at this capacity would pass the memory ceiling.
+// A host served through the provider limiter passes `enforce: false`: the limiter owns admission, so
+// the figures are logged and the instance still loads.
 export const checkMemory = async (
   deps: ReaderDependencies,
   snapshotDir: string,
   capacity: number,
+  enforce = true,
 ): Promise<void> => {
   const plan = planFor(deps, await instanceSizing(deps, snapshotDir), capacity);
   const figures = `estimated ${gib(plan.estimate)} GiB (target ${gib(plan.target)}, ceiling ${gib(plan.ceiling)}) at capacity ${capacity}`;
-  if (!plan.withinCeiling) {
+  if (enforce && !plan.withinCeiling) {
     throw new ReaderError(
       `One reader instance would exceed its memory ceiling: ${figures}.`,
       EXIT_CODES.tooLong,

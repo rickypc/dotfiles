@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realSteps from '../../../utils/plans/steps.js';
-import { stepLine, validPlan } from './plan-fixture.js';
+import { stepLine, validPlan } from '../../helper/plan-fixture.js';
 
 // The SUT's only import is the shared step parser; it is registered before the dynamic import and
 // every case feeds fixed fixture strings and asserts the returned findings.
@@ -196,15 +196,15 @@ describe('evidence stamp', () => {
 
 describe('evidence receipts', () => {
   const repoLine =
-    '- **Receipt:** `/local-rag` search returned the entry point (receipt: src/parser.ts:12).\n';
+    '- **Receipt:** `/knowledge-base find` returned the entry point (receipt: src/parser.ts:12).\n';
   const kbLine =
-    '- **Receipt:** `/knowledge-base` search returned no concept (receipt: none found).\n';
-  const repoFinding = 'Evidence record must hold a `/local-rag` receipt bullet.';
-  const kbFinding = 'Evidence record must hold a `/knowledge-base` receipt bullet.';
+    '- **Receipt:** `/knowledge-base search` returned no concept (receipt: none found).\n';
+  const repoFinding = 'Evidence record must hold a `/knowledge-base find` receipt bullet.';
+  const kbFinding = 'Evidence record must hold a `/knowledge-base search` receipt bullet.';
 
   test.each([
-    ['local-rag', repoLine, [repoFinding]],
-    ['knowledge-base', kbLine, [kbFinding]],
+    ['find', repoLine, [repoFinding]],
+    ['search', kbLine, [kbFinding]],
   ])('rejects a plan without the %s receipt', (_name, line, findings) => {
     expect(issuesFor(validPlan.replace(line, ''))).toEqual(findings);
   });
@@ -221,7 +221,7 @@ describe('evidence receipts', () => {
       issuesFor(
         validPlan.replace(
           kbLine,
-          '- **Verified:** `/knowledge-base` was searched (cmd: kb search; out: none).\n',
+          '- **Verified:** `/knowledge-base search` was run (cmd: kb search; out: none).\n',
         ),
       ),
     ).toEqual([kbFinding]);
@@ -238,7 +238,7 @@ describe('evidence receipts', () => {
       issuesFor(
         validPlan.replace(
           kbLine,
-          '- **Receipt:** `/Knowledge-Base` search\n  returned none (receipt: none found).\n',
+          '- **Receipt:** `/Knowledge-Base search`\n  returned none (receipt: none found).\n',
         ),
       ),
     ).toEqual([]);

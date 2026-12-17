@@ -8,9 +8,7 @@ mock.module('node:os', () => ({ ...realOs, homedir: mock(() => '/test-home') }))
 mock.module('gray-matter', () => ({ default: realMatter }));
 
 const {
-  evaluateSkillManagerBatch,
   linkedEvidencePaths,
-  parseMatrixJsonl,
   parseSkillRubric,
   reviewSkillProse,
   validateAllSkills,
@@ -125,31 +123,6 @@ test('reports three unsorted findings in the deterministic receipt order', async
     '/tmp/.agents/skills/demo/references/mid.md',
     '/tmp/.agents/skills/demo/references/zeta.md',
   ]);
-});
-
-test('suppresses the challenge when every candidate passes and no challenge case exists', () => {
-  const matrix = parseMatrixJsonl(
-    JSON.stringify({
-      assertions: [{ expected: 'contract', kind: 'required-text' }],
-      failureMode: 'missing',
-      id: 'candidate',
-      independentVerifier: 'source-structure',
-      repairBoundary: '/skill',
-      scenario: 'content',
-      visibility: 'candidate',
-    }),
-  );
-  const results = evaluateSkillManagerBatch('intent', 'candidate', [
-    {
-      matrix,
-      matrixPath: '/matrix.jsonl',
-      sourceText: 'contract',
-      targetSkillPath: '/skills/a/SKILL.md',
-    },
-  ]);
-  expect(results.results[0]?.candidate.state).toBe('candidate_checked');
-  expect(results.results[0]?.challenge).toBeUndefined();
-  expect(results.results[0]?.repair).toBeUndefined();
 });
 
 const comprehensionSetFor = (subject: string, target: string): string =>

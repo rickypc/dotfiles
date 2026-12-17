@@ -1,0 +1,47 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "A skill is worse when its trigger rate or its comprehension rate drops, or its tokens grow.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "Which result makes a skill worse than its baseline?\nA) The tokens fell\nB) The comprehension rate dropped\nC) The trigger rate rose\nD) The tokens stayed equal",
+      "split": "train"
+    },
+    {
+      "evidence": "Rates compare by cross-multiplication, so rounding never decides a verdict.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "How are two rates compared?\nA) By rounding to a percent\nB) By cross-multiplication\nC) By the larger total\nD) By the first failure",
+      "split": "train"
+    },
+    {
+      "evidence": "Use only the train queries and probes to guide an edit; the validation split stays hidden from edits.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "Which split may guide an edit?\nA) Validation\nB) Train\nC) Both\nD) Neither",
+      "split": "train"
+    },
+    {
+      "evidence": "Never change a probe's expected label to fit an answer, and never weaken a case after a failure.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "A probe keeps failing. What must never be changed to make it pass?\nA) The document text\nB) The probe's expected label\nC) The order of the options\nD) The wording of the question",
+      "split": "train"
+    },
+    {
+      "evidence": "After an accepted edit run `measure baseline <skill>` again so the new numbers are the baseline.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "An edit was accepted. What comes next?\nA) Nothing\nB) Record the new baseline with measure baseline\nC) Restore the old document\nD) Delete the baseline",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-training",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/training.md"
+}

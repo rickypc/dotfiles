@@ -16,10 +16,10 @@
       "split": "train"
     },
     {
-      "evidence": "Before asking a clarification question, retrieve repository context through `/local-rag` and private\ncontext through `/knowledge-base`, then record both receipts and the resulting facts, limits,\ndecisions, and unknowns.",
+      "evidence": "retrieve repository context through `/knowledge-base` (the `find` verb) and private context through `/knowledge-base` (the `search` verb)",
       "expected": "A",
       "id": "train-03",
-      "query": "AIDP is about to ask the user a clarification question. What must it do first?\nA) Retrieve repository context through /local-rag and private context through /knowledge-base, and record both receipts\nB) Ask the question immediately so the user can supply the context\nC) Search the web for the usual convention\nD) Write a draft plan with a default and ask the user to correct it",
+      "query": "AIDP is about to ask the user a clarification question. What must it do first?\nA) Retrieve repository context through /knowledge-base (find) and private context through /knowledge-base (search), and record both receipts\nB) Ask the question immediately so the user can supply the context\nC) Search the web for the usual convention\nD) Write a draft plan with a default and ask the user to correct it",
       "split": "train"
     },
     {
@@ -40,7 +40,7 @@
       "evidence": "`<plan-index>` remains a plan-folder/metadata value and is not a KB search argument.",
       "expected": "C",
       "id": "train-06",
-      "query": "What is `<plan-index>` in the protected command tokens?\nA) A required argument of the knowledge-base search command\nB) A required argument of every `/local-rag` command\nC) A plan-folder/metadata value that is not a KB search argument\nD) The path of the private KB root",
+      "query": "What is `<plan-index>` in the protected command tokens?\nA) A required argument of the knowledge-base search command\nB) A required argument of every `/knowledge-base` command\nC) A plan-folder/metadata value that is not a KB search argument\nD) The path of the private KB root",
       "split": "train"
     },
     {

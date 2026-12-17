@@ -232,13 +232,13 @@
     },
     {
       "id": "train-23",
-      "query": "go run plans/Users-rhuang--agents/ledger-fix.md",
+      "query": "go run plans/Users-example--agents/ledger-fix.md",
       "should_trigger": true,
       "split": "train"
     },
     {
       "id": "train-24",
-      "query": "ok the planning is done and I'm happy with it, the file's at plans/Users-rhuang--agents/session-cache.md. i'm going to grab lunch, just get it all built and tell me what happened when i'm back",
+      "query": "ok the planning is done and I'm happy with it, the file's at plans/Users-example--agents/session-cache.md. i'm going to grab lunch, just get it all built and tell me what happened when i'm back",
       "should_trigger": true,
       "split": "train"
     },
@@ -250,7 +250,7 @@
     },
     {
       "id": "train-26",
-      "query": "~/.agents/plans/Users-rhuang--agents/tax-export.md go",
+      "query": "~/.agents/plans/Users-example--agents/tax-export.md go",
       "should_trigger": true,
       "split": "train"
     },
@@ -268,7 +268,7 @@
     },
     {
       "id": "train-29",
-      "query": "Heads up, the lint config changed last week and CI is flaky, but that's unrelated. What I need now: take plans/Users-rhuang--agents/token-rotation.md and execute every workflow step in order, then give me the rigid output it asks for.",
+      "query": "Heads up, the lint config changed last week and CI is flaky, but that's unrelated. What I need now: take plans/Users-example--agents/token-rotation.md and execute every workflow step in order, then give me the rigid output it asks for.",
       "should_trigger": true,
       "split": "train"
     },
@@ -280,7 +280,7 @@
     },
     {
       "id": "train-31",
-      "query": "plans/Users-rhuang--agents/ledger-fix.md is finished and marked completed. Import it into the private KB so we keep the lessons.",
+      "query": "plans/Users-example--agents/ledger-fix.md is finished and marked completed. Import it into the private KB so we keep the lessons.",
       "should_trigger": false,
       "split": "train"
     },
@@ -316,13 +316,13 @@
     },
     {
       "id": "validation-17",
-      "query": "plans/Users-rhuang--agents/notif-batching.md - do it",
+      "query": "plans/Users-example--agents/notif-batching.md - do it",
       "should_trigger": true,
       "split": "validation"
     },
     {
       "id": "validation-18",
-      "query": "Fresh session here. There's an approved plan on disk, plans/Users-rhuang--agents/oauth-scopes.md, and the earlier session stopped after phase 2. Pick up from the recorded resume point and don't redo what the receipts already prove.",
+      "query": "Fresh session here. There's an approved plan on disk, plans/Users-example--agents/oauth-scopes.md, and the earlier session stopped after phase 2. Pick up from the recorded resume point and don't redo what the receipts already prove.",
       "should_trigger": true,
       "split": "validation"
     },
@@ -334,13 +334,13 @@
     },
     {
       "id": "validation-20",
-      "query": "Execute plans/Users-rhuang--agents/queue-drain.md exactly as written. If a proof fails stop and show me the target and what you observed, don't improvise a fix. Mark the plan completed when everything passes.",
+      "query": "Execute plans/Users-example--agents/queue-drain.md exactly as written. If a proof fails stop and show me the target and what you observed, don't improvise a fix. Mark the plan completed when everything passes.",
       "should_trigger": true,
       "split": "validation"
     },
     {
       "id": "validation-21",
-      "query": "time to build the thing we planned: ~/.agents/plans/Users-rhuang--agents/feature-gate.md",
+      "query": "time to build the thing we planned: ~/.agents/plans/Users-example--agents/feature-gate.md",
       "should_trigger": true,
       "split": "validation"
     },

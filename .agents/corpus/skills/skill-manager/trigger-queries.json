@@ -99,7 +99,7 @@
     {
       "id": "validation-05",
       "query": "Run the existing markdown compression skill on this document and preserve its protected links.",
-      "should_trigger": false,
+      "should_trigger": true,
       "split": "validation"
     },
     {
@@ -370,6 +370,295 @@
       "id": "validation-26",
       "query": "convert the existing jest test for the skill loader to bun test syntax",
       "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-37",
+      "query": "Begin an md-compress transaction on AGENTS.md before I edit it.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-38",
+      "query": "Finalize the Markdown compression for the file I just edited.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-39",
+      "query": "Run the guard on README.md to confirm protected tokens are preserved.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-40",
+      "query": "Before I rewrite docs/policy.md, open the guarded edit so the backup exists.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-41",
+      "query": "I am done editing the Markdown. Close out the guarded edit.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-42",
+      "query": "Open a protected edit session on docs/runbook.md so a verified backup exists first.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-43",
+      "query": "I only fixed whitespace in /Users/example/notes/setup.md. just run the no-edit validation pass on it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-44",
+      "query": "i removed a duplicate URL from the doc on purpose, so finalize it with a manifest that says why it was dropped",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-45",
+      "query": "KB reconcile just finished and touched a record. confirm the protected tokens in /Users/example/kb/entry.md survived, no editing",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "validation-27",
+      "query": "I edited a durable Markdown file. Run the finalize step now.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-28",
+      "query": "Guard this Markdown source with no edits, just validate it.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-29",
+      "query": "Check this Markdown is intact after my last edit with the protected-token guard.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-30",
+      "query": "Verify the protected tokens of docs/runbook.md survived my edit and close the transaction.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-31",
+      "query": "begin a guarded edit on /Users/example/docs/api.md, im about to shorten it by hand",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-32",
+      "query": "Finalization failed on the doc I was compressing and the backup is still in the temp dir. repair the source and finalize again",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "train-46",
+      "query": "Update the description in this skill so it triggers better.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-47",
+      "query": "Edit AGENTS.md to add a new rule about commit messages.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "validation-33",
+      "query": "Create a new skill for compressing Markdown and validate its SKILL.md frontmatter",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "train-48",
+      "query": "Gzip all the log files in this folder.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-49",
+      "query": "Minify the JavaScript bundle.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-50",
+      "query": "Translate this Markdown file to Spanish.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-51",
+      "query": "Convert this Markdown table to CSV.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-52",
+      "query": "find every markdown file in this repo that contains a fenced bash block",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-53",
+      "query": "Write unit tests for the helper in utils/tokens.ts that counts markdown tokens",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-54",
+      "query": "Review the PR that changed docs/guide.md and check it against the ticket requirements",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-55",
+      "query": "zip up the whole docs folder so I can email it",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-34",
+      "query": "Create a table of contents for this Markdown file.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-35",
+      "query": "Extract the headings from this document.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-36",
+      "query": "Convert this Markdown to PDF.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-37",
+      "query": "Capture this lesson in the knowledge base.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-38",
+      "query": "Convert guide.md to a PDF",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-39",
+      "query": "Run biome and the declaration-order check on scripts/shrink.ts",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-56",
+      "query": "Compress docs/guide.md losslessly.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-57",
+      "query": "Distill this durable Markdown while keeping every code fence and link intact.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-58",
+      "query": "Shorten the redundant prose in this long instruction file without changing its meaning or tokens.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-59",
+      "query": "AGENTS.md is bloated and costs tokens every session. Trim it down but do not break any commands or links.",
+      "retired": "Ambiguous owner: trimming an AGENTS.md instruction file belongs to skill-manager under the ownership rules, so the label was wrong.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-60",
+      "query": "docs/handbook.md is bloated and loaded every session. Cut the redundancy without touching any code fences or links.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-61",
+      "query": "CONTRIBUTING.md at /Users/example/proj/CONTRIBUTING.md says the same thing three different ways. cut the repetition but dont touch any links or code blocks",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-62",
+      "query": "loading docs/runbook.md eats a ton of context every session. make it leaner, same info, absolute path is /Users/example/ops/docs/runbook.md",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-63",
+      "query": "Tighten the wording of our security-policy.md so it costs fewer tokens to load; every command and fenced block must stay byte-identical",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-64",
+      "query": "squeeze the fluff out of /Users/example/wiki/onboarding.md, and keep a backup somewhere safe in case something breaks",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "validation-40",
+      "query": "Losslessly tighten docs/architecture.md; backups and token checks required.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-41",
+      "query": "Reduce the token count of this loaded policy file while preserving URLs and inline code.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-42",
+      "query": "Prune duplicated wording from the loaded instructions file; code blocks and URLs must stay byte-identical.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-43",
+      "query": "Shrink docs/onboarding.md losslessly; inline code and URLs must survive unchanged.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-44",
+      "query": "our AGENTS-style handbook /Users/example/team/handbook.md is bloated. dedupe the prose, links and code fences must survive untouched",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-45",
+      "query": "can u make /Users/example/docs/faq.md smaller w/o changing what it says? it gets pulled into every prompt",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-46",
+      "query": "Do a lossless pass over /Users/example/docs/architecture.md: remove duplicate sentences, nothing else, verify the code fences and URLs after",
+      "should_trigger": true,
       "split": "validation"
     }
   ],

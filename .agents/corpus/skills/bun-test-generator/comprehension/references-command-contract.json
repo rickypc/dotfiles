@@ -1,0 +1,40 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "The validator fails if the SUT specifier is passed to `mock.module()`; only other module specifiers",
+      "expected": "D",
+      "id": "train-15",
+      "query": "In validate-boundaries, a test passes the SUT module specifier to mock.module(). What does the validator do?\nA) Accepts it as a valid mock\nB) Warns but passes\nC) Ignores the specifier\nD) Fails, since only other module specifiers are mockable",
+      "split": "train"
+    },
+    {
+      "evidence": "Repair a rejected invocation before retrying; never",
+      "expected": "B",
+      "id": "train-16",
+      "query": "A delegated checker rejects the invocation because of malformed input. What must the agent do?\nA) Retry the same input once more\nB) Repair the invocation before retrying\nC) Skip the checker\nD) Treat the rejection as a pass",
+      "split": "train"
+    },
+    {
+      "evidence": "`sutSource` and `testSource` are source strings and `sutModuleSpecifier` is the exact import specifier used by the test",
+      "expected": "C",
+      "id": "train-20",
+      "query": "In the validate-boundaries JSON, what do sutSource, testSource, and sutModuleSpecifier hold?\nA) File paths for the SUT and test; the specifier is the exact import specifier\nB) Source strings for both; the specifier is the SUT absolute path\nC) Source strings for both; the specifier is the exact import specifier used by the test\nD) File paths for the SUT and test; the specifier is the package name",
+      "split": "train"
+    },
+    {
+      "evidence": "test-only cleanup belongs in **test utilities**, not production classes",
+      "expected": "A",
+      "id": "train-25",
+      "query": "Where does test-only cleanup code belong?\nA) In test utilities, not production classes\nB) In a dispose method on the production class\nC) In the SUT constructor\nD) In the project config",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "bun-test-generator--references-command-contract",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/bun-test-generator/references/command-contract.md"
+}

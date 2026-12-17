@@ -13,7 +13,7 @@ describe('isTemporaryRequestPath', () => {
     expect(isTemporaryRequestPath(`${root}/request.json`, `${root}/`)).toBe(true);
     expect(isTemporaryRequestPath(root, root)).toBe(false);
     expect(isTemporaryRequestPath(`${root}x/request.json`, root)).toBe(false);
-    expect(isTemporaryRequestPath('/Users/rhuang/request.json', root)).toBe(false);
+    expect(isTemporaryRequestPath('/Users/example/request.json', root)).toBe(false);
     expect(isTemporaryRequestPath('request.json', root)).toBe(false);
   });
 });

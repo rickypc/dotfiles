@@ -1,0 +1,804 @@
+import { afterAll, expect, mock, test } from 'bun:test';
+import * as realOs from 'node:os';
+import {
+  buildKbInfo,
+  captureConcept,
+  conceptIndexPath,
+  listKbScopeIndexes,
+  parseOkfConcept,
+  reconcileConcepts,
+  renderDirectoryIndex,
+  renderOkfConcept,
+  scopeIndexPath,
+  searchKnowledgeBase,
+  searchKnowledgeBaseBatch,
+  searchKnowledgeBaseWithFallback,
+  validateOkfMetadata,
+} from '../../../scripts/knowledge-base/index.js';
+import type { FileSystem } from '../../../utils/filesystem.js';
+import type { CommandExecutor } from '../../../utils/process.js';
+import { helpText, runKnowledgeBase as run } from '../../helper/knowledge-base.js';
+
+const realOsExports = { ...realOs };
+const { homedir } = realOsExports;
+
+// Delegating registration: the real homedir is returned, and the snapshot is restored afterwards.
+mock.module('node:os', () => ({ ...realOsExports, homedir: mock(() => homedir()) }));
+
+afterAll(() => {
+  mock.module('node:os', () => realOsExports);
+});
+
+const concept = [
+  '---',
+  'type: "note"',
+  'title: "Title"',
+  'description: "Description"',
+  'tags: ["one"]',
+  '---',
+  '',
+  'Body',
+].join('\n');
+
+const stubCapturedConcept = {
+  conceptPath: '/kb/shared/team/test.md',
+  rootIndexPath: '/kb/index.md',
+  scopeIndexPath: '/kb/shared/index.md',
+  subjectIndexPath: '/kb/shared/team/index.md',
+};
+
+const batchSearchStub: typeof searchKnowledgeBaseBatch = async () => [];
+
+const captureStub: typeof captureConcept = async () => stubCapturedConcept;
+
+const commandExecutor: CommandExecutor = async () => ({
+  code: 0,
+  stderr: '',
+  stdout: '',
+});
+
+const makeFileSystem = (overrides: Partial<FileSystem> = {}): FileSystem => ({
+  exists: async () => false,
+  mkdir: async () => undefined,
+  readdir: async () => [],
+  readFile: async () => '',
+  rm: async () => undefined,
+  writeFile: async () => undefined,
+  ...overrides,
+});
+
+const reconcileStub: typeof reconcileConcepts = async () => ({
+  concepts: [stubCapturedConcept],
+  links: [],
+});
+
+const searchStub: typeof searchKnowledgeBase = async () => [];
+
+test('conceptIndexPath renders correct index path', () => {
+  expect(conceptIndexPath('shared/team/decision.md')).toBe('shared/team/index.md');
+  expect(conceptIndexPath('personal/work/task.md')).toBe('personal/work/index.md');
+});
+
+test('scopeIndexPath renders correct scope index path', () => {
+  expect(scopeIndexPath('shared/team/decision.md')).toBe('shared/index.md');
+  expect(scopeIndexPath('personal/work/task.md')).toBe('personal/index.md');
+});
+
+test('parseOkfConcept parses valid OKF content', () => {
+  const metadata = parseOkfConcept(concept);
+  expect(metadata.type).toBe('note');
+  expect(metadata.title).toBe('Title');
+  expect(metadata.description).toBe('Description');
+  expect(metadata.tags).toEqual(['one']);
+});
+
+test('parseOkfConcept throws for missing frontmatter', () => {
+  expect(() => parseOkfConcept('no frontmatter')).toThrow('OKF concept frontmatter is required');
+});
+
+test('parseOkfConcept throws for missing required fields', () => {
+  const incomplete = ['---', 'type: "note"', '---', '', 'Body'].join('\n');
+  expect(() => parseOkfConcept(incomplete)).toThrow('OKF metadata field is required');
+});
+
+test('validateOkfMetadata validates required fields', () => {
+  expect(() =>
+    validateOkfMetadata({
+      description: 'D',
+      tags: ['t'],
+      title: 'T',
+      type: 'note',
+    }),
+  ).not.toThrow();
+  expect(() =>
+    validateOkfMetadata({
+      description: 'D',
+      tags: [],
+      title: '',
+      type: 'note',
+    }),
+  ).toThrow('title');
+});
+
+test('renderOkfConcept renders OKF concept', () => {
+  expect(() =>
+    renderOkfConcept({ description: 'D', tags: ['t'], title: 'T', type: 'note' }, 'body'),
+  ).not.toThrow();
+  expect(() =>
+    renderOkfConcept({ description: 'D', tags: ['t'], title: '', type: 'note' }, 'body'),
+  ).toThrow('title');
+});
+
+test('renderOkfConcept throws for empty body', () => {
+  expect(() =>
+    renderOkfConcept({ description: 'D', tags: ['t'], title: 'T', type: 'note' }, ''),
+  ).toThrow('OKF concept body is required');
+});
+
+test('renderDirectoryIndex renders index with children', () => {
+  expect(
+    renderDirectoryIndex('Team', [
+      { description: 'A decision', path: 'decision.md', title: 'Decision' },
+      { path: 'note.md', title: 'Note' },
+      'simple.md',
+    ]),
+  ).toBe(
+    '# Team\n\n- [Decision](decision.md) - A decision\n- [Note](note.md)\n- [simple](simple.md)\n',
+  );
+});
+
+test('buildKbInfo returns kb info', async () => {
+  const mockFileSystem = makeFileSystem({ readdir: async () => [] });
+  const result = await buildKbInfo(mockFileSystem, 'test');
+  expect(typeof result).toBe('object');
+});
+
+test('help lists every subcommand', async () => {
+  const text = await helpText();
+  for (const name of ['capture', 'distill-plan', 'reconcile', 'search-batch', 'validate']) {
+    expect(text).toContain(name);
+  }
+});
+
+test('run command throws for unknown command', async () => {
+  expect(run(['unknown-command'])).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+});
+
+// Additional tests for uncovered functions
+
+test('listKbScopeIndexes returns scope indexes', async () => {
+  const mockFileSystem = makeFileSystem({
+    readdir: async () => [
+      { isDirectory: () => true, name: 'team' },
+      { isDirectory: () => true, name: 'personal' },
+      { isDirectory: () => true, name: 'shared' },
+      { isDirectory: () => false, name: 'file.txt' },
+    ],
+  });
+  const result = await listKbScopeIndexes(mockFileSystem, '/kb');
+  expect(result).toEqual(['personal', 'team']);
+});
+
+test('renderOkfConcept with full metadata', () => {
+  const metadata = {
+    description: 'Desc',
+    tags: ['tag1', 'tag2'],
+    title: 'Test',
+    type: 'note',
+  };
+  const result = renderOkfConcept(metadata, 'body content');
+  expect(result).toContain('type: note');
+  expect(result).toContain('title: Test');
+  expect(result).toContain('description: Desc');
+  expect(result).toContain('tags:');
+  expect(result).toContain('tag1');
+  expect(result).toContain('tag2');
+  expect(result).toContain('body content');
+});
+
+test('captureConcept creates concept and indexes', async () => {
+  const writeCalls: string[] = [];
+  const mockFs = {
+    exists: async () => false,
+    mkdir: async () => undefined,
+    readdir: async (dir: string) => {
+      if (dir === '/kb/shared/team') {
+        return [
+          { isDirectory: () => false, name: 'decision.md' },
+          { isDirectory: () => false, name: 'index.md' },
+        ];
+      }
+      if (dir === '/kb/shared') {
+        return [{ isDirectory: () => true, name: 'team' }];
+      }
+      if (dir === '/kb') {
+        return [{ isDirectory: () => true, name: 'shared' }];
+      }
+      return [];
+    },
+    readFile: async (path: string) => {
+      if (path.includes('decision.md')) {
+        return '';
+      }
+      if (path.includes('index.md')) {
+        return '';
+      }
+      return '';
+    },
+    rm: async () => undefined,
+    writeFile: async (path: string, _content: string) => {
+      writeCalls.push(path);
+    },
+  };
+
+  const result = await captureConcept(
+    mockFs,
+    '/kb',
+    'shared/team/decision.md',
+    {
+      description: 'A decision',
+      tags: ['decision'],
+      title: 'Decision',
+      type: 'note',
+    },
+    'Body content',
+    'Evidence content',
+  );
+
+  expect(result.conceptPath).toBe('/kb/shared/team/decision.md');
+  expect(result.subjectIndexPath).toBe('/kb/shared/team/index.md');
+  expect(result.scopeIndexPath).toBe('/kb/shared/index.md');
+  expect(result.rootIndexPath).toBe('/kb/index.md');
+  expect(writeCalls.length).toBeGreaterThanOrEqual(4);
+});
+
+test('searchKnowledgeBase searches concepts', async () => {
+  const mockFs = makeFileSystem({
+    readdir: async (dir: string) => {
+      if (dir === '/kb') {
+        return [
+          { isDirectory: () => true, name: 'shared' },
+          { isDirectory: () => true, name: 'personal' },
+        ];
+      }
+      if (dir === '/kb/shared') {
+        return [{ isDirectory: () => true, name: 'team' }];
+      }
+      if (dir === '/kb/shared/team') {
+        return [
+          { isDirectory: () => false, name: 'decision.md' },
+          { isDirectory: () => false, name: 'index.md' },
+        ];
+      }
+      return [];
+    },
+    readFile: async (path: string) => {
+      if (path.includes('decision.md')) {
+        return [
+          '---',
+          'type: "note"',
+          'title: "Decision"',
+          'description: "A decision about testing"',
+          'tags: ["test"]',
+          '---',
+          '',
+          'Body content about decision',
+        ].join('\n');
+      }
+      return '';
+    },
+  });
+
+  const results = await searchKnowledgeBase(mockFs, '/kb', 'decision');
+  expect(results.length).toBeGreaterThanOrEqual(1);
+  expect(results[0].title).toBe('Decision');
+});
+
+test('searchKnowledgeBase throws for empty query', async () => {
+  const fileSystem = makeFileSystem();
+  expect(searchKnowledgeBase(fileSystem, '/kb', '')).rejects.toThrow(
+    'KB search query is required.',
+  );
+});
+
+test('searchKnowledgeBase throws for non-absolute path', async () => {
+  const fileSystem = makeFileSystem();
+  expect(searchKnowledgeBase(fileSystem, 'relative', 'query')).rejects.toThrow(
+    'KB root must be an absolute path.',
+  );
+});
+
+test('run handles search command', async () => {
+  const write = mock();
+
+  await run(['search', '/kb', 'query'], write, captureStub, searchStub);
+  expect(write).toHaveBeenCalled();
+});
+
+test('run narrows search to the project scope and shared, and related lists every match', async () => {
+  const write = mock();
+  const found = (path: string): Awaited<ReturnType<typeof searchKnowledgeBase>>[number] => ({
+    description: `about ${path}`,
+    path,
+    title: path,
+    type: 'note',
+  });
+  const search = mock(async (..._args: Parameters<typeof searchKnowledgeBase>) => [
+    found('other/x.md'),
+    found('proj/a.md'),
+    found('shared/b.md'),
+  ]);
+  const fileSystem = makeFileSystem({ readFile: async () => concept });
+  await run(
+    ['search', '/kb', 'query', '--project', 'proj'],
+    write,
+    captureStub,
+    search,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    fileSystem,
+  );
+  await run(
+    ['related', '/kb', 'query'],
+    write,
+    captureStub,
+    search,
+    undefined,
+    undefined,
+    undefined,
+    undefined,
+    fileSystem,
+  );
+  const searched = String(write.mock.calls[0]?.[0]);
+  expect(searched).toContain('kb search "query" (scopes: proj, shared): 2 of 2');
+  expect(searched).not.toContain('other/x.md');
+  expect(String(write.mock.calls[1]?.[0])).toContain('other/x.md');
+  expect(search).toHaveBeenCalledTimes(2);
+});
+test('run rejects malformed search command shapes', async () => {
+  expect(run(['search', '/kb'])).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+  expect(run(['related', '/kb'])).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+  expect(run(['search', '/kb', '   '])).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+});
+
+test('run handles search-batch command', async () => {
+  const write = mock();
+  await run(
+    ['search-batch', '/kb', 'query1', 'query2'],
+    write,
+    captureStub,
+    searchStub,
+    reconcileStub,
+    batchSearchStub,
+  );
+  expect(write).toHaveBeenCalled();
+});
+
+test('run handles capture command', async () => {
+  const write = mock();
+  await run(
+    [
+      'capture',
+      '/kb',
+      'shared/team/test.md',
+      JSON.stringify({
+        description: 'Reusable approach for team workflows.',
+        tags: ['t'],
+        title: 'Reusable approach',
+        type: 'note',
+      }),
+      'Reusable approach notes explain team workflows.',
+      'evidence',
+    ],
+    write,
+    captureStub,
+  );
+  expect(write).toHaveBeenCalled();
+});
+
+test('run handles capture command with invalid JSON', async () => {
+  const write = mock();
+  expect(
+    run(
+      ['capture', '/kb', 'shared/team/test.md', '{invalid json}', 'body', 'evidence'],
+      write,
+      captureStub,
+    ),
+  ).rejects.toThrow('KB capture metadata must be valid JSON.');
+  expect(write).not.toHaveBeenCalled();
+});
+
+test('run handles capture command with wrong arg count', async () => {
+  const write = mock();
+  // The run function throws usage error for wrong arg count
+  expect(run(['capture', '/kb'], write, captureStub)).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+});
+
+test('run handles reconcile command', async () => {
+  const write = mock();
+
+  const { nodeFileSystem } = await import('../../../utils/filesystem.js');
+  const mutableNodeFileSystem = nodeFileSystem as unknown as {
+    readFile: FileSystem['readFile'];
+  };
+  const originalReadFile = mutableNodeFileSystem.readFile;
+  mutableNodeFileSystem.readFile = async (path: string) => {
+    if (path.includes('/tmp/plan.json')) {
+      return JSON.stringify({
+        canonicalPath: 'shared/team/test.md',
+        links: [],
+        operations: [
+          {
+            body: 'body',
+            disposition: 'new-primary',
+            evidence: 'evidence',
+            metadata: {
+              description: 'D',
+              tags: ['t'],
+              title: 'T',
+              type: 'note',
+            },
+            relativePath: 'shared/team/test.md',
+          },
+        ],
+      });
+    }
+    return originalReadFile(path, 'utf8');
+  };
+
+  await run(
+    ['reconcile', '/kb', '/tmp/plan.json'],
+    write,
+    captureStub,
+    searchStub,
+    reconcileStub,
+    batchSearchStub,
+  );
+  expect(write).toHaveBeenCalled();
+
+  mutableNodeFileSystem.readFile = originalReadFile;
+});
+
+test('run handles reconcile command with invalid JSON', async () => {
+  const write = mock();
+  const { nodeFileSystem } = await import('../../../utils/filesystem.js');
+  const mutableNodeFileSystem = nodeFileSystem as unknown as {
+    readFile: FileSystem['readFile'];
+  };
+  const originalReadFile = mutableNodeFileSystem.readFile;
+  mutableNodeFileSystem.readFile = async (path: string) => {
+    if (path.includes('/tmp/plan.json')) {
+      return '{invalid json}';
+    }
+    return originalReadFile(path, 'utf8');
+  };
+
+  expect(
+    run(
+      ['reconcile', '/kb', '/tmp/plan.json'],
+      write,
+      captureStub,
+      searchStub,
+      reconcileStub,
+      batchSearchStub,
+    ),
+  ).rejects.toThrow('KB reconciliation request must be valid JSON.');
+
+  mutableNodeFileSystem.readFile = originalReadFile;
+});
+
+test('run handles reconcile command with wrong args', async () => {
+  const write = mock();
+  expect(
+    run(['reconcile', '/kb'], write, captureStub, searchStub, reconcileStub, batchSearchStub),
+  ).rejects.toThrow(/Expected|Unknown command|non-empty|Invalid|absolute/u);
+});
+
+test('run handles concept-index command', async () => {
+  const write = mock();
+  await run(['concept-index', 'shared/team/test.md'], write);
+  expect(write).toHaveBeenCalledWith('shared/team/index.md');
+});
+
+test('run handles concept-index command with invalid args', async () => {
+  const write = mock();
+  expect(run(['concept-index'], write)).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+  expect(run(['concept-index', 'shared/team/test.md', 'extra'], write)).rejects.toThrow(
+    /Expected|Unknown command|non-empty|Invalid|absolute/u,
+  );
+});
+
+test('run handles render-index command', async () => {
+  const write = mock();
+  await run(['render-index', 'Title', 'item1', 'item2'], write);
+  expect(write).toHaveBeenCalled();
+});
+
+test('run handles validate command', async () => {
+  const write = mock();
+  const content = [
+    '---',
+    'type: "note"',
+    'title: "Test"',
+    'description: "Desc"',
+    'tags: ["tag"]',
+    '---',
+    '',
+    'Body',
+  ].join('\n');
+
+  const { nodeFileSystem } = await import('../../../utils/filesystem.js');
+  const mutableNodeFileSystem = nodeFileSystem as unknown as {
+    readFile: FileSystem['readFile'];
+  };
+  const originalReadFile = mutableNodeFileSystem.readFile;
+  mutableNodeFileSystem.readFile = async (path: string) => {
+    if (path.includes('/kb/test.md')) {
+      return content;
+    }
+    return originalReadFile(path, 'utf8');
+  };
+
+  await run(['validate', '/kb/test.md'], write, captureStub);
+  expect(write).toHaveBeenCalledWith('okf: passed');
+
+  mutableNodeFileSystem.readFile = originalReadFile;
+});
+
+test('run handles validate command with non-existent file', async () => {
+  const write = mock();
+  const { nodeFileSystem } = await import('../../../utils/filesystem.js');
+  const mutableNodeFileSystem = nodeFileSystem as unknown as {
+    readFile: FileSystem['readFile'];
+  };
+  const originalReadFile = mutableNodeFileSystem.readFile;
+  mutableNodeFileSystem.readFile = async (path: string) => {
+    if (path.includes('/kb/nonexistent.md')) {
+      throw new Error('ENOENT');
+    }
+    return originalReadFile(path, 'utf8');
+  };
+
+  expect(run(['validate', '/kb/nonexistent.md'], write, captureStub)).rejects.toThrow('ENOENT');
+
+  mutableNodeFileSystem.readFile = originalReadFile;
+});
+
+test('run throws for unknown command', async () => {
+  expect(run(['unknown'])).rejects.toThrow(/Expected|Unknown command|non-empty|Invalid|absolute/u);
+});
+
+test('searchKnowledgeBaseBatch searches multiple queries', async () => {
+  const mockFs = makeFileSystem();
+  const results = await searchKnowledgeBaseBatch(mockFs, commandExecutor, '/kb', [
+    'query1',
+    'query2',
+  ]);
+  expect(results.length).toBe(2);
+  expect(results[0].query).toBe('query1');
+  expect(results[1].query).toBe('query2');
+  expect(results.every((result) => result.receipt.discovery.reliability.caveats.length === 0)).toBe(
+    true,
+  );
+});
+
+test('searchKnowledgeBaseBatch throws for empty queries', async () => {
+  const fileSystem = makeFileSystem();
+  expect(searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', [])).rejects.toThrow(
+    'KB search-batch requires 1-4 queries.',
+  );
+});
+
+test('searchKnowledgeBaseBatch throws for too many queries', async () => {
+  const fileSystem = makeFileSystem();
+  expect(
+    searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', ['q1', 'q2', 'q3', 'q4', 'q5']),
+  ).rejects.toThrow('KB search-batch requires 1-4 queries.');
+});
+
+test('searchKnowledgeBaseBatch throws for duplicate queries', async () => {
+  const fileSystem = makeFileSystem();
+  expect(
+    searchKnowledgeBaseBatch(fileSystem, commandExecutor, '/kb', ['query', 'query']),
+  ).rejects.toThrow('KB search-batch queries must be unique after normalization.');
+});
+
+// biome-ignore lint/security/noSecrets: deterministic test or regex fixture content, not a credential
+test('searchKnowledgeBaseWithFallback returns receipt', async () => {
+  const mockFs = makeFileSystem();
+
+  const result = await searchKnowledgeBaseWithFallback(mockFs, commandExecutor, '/kb', 'query');
+  expect(result).toMatchObject({
+    concepts: [],
+    discovery: {
+      query: { index: null, root: '/kb' },
+      reliability: {
+        backend: null,
+        caveats: [],
+        note: 'Private KB local-only search.',
+      },
+      transport: 'none',
+    },
+    kbInfo: { resolvedRoot: '/kb' },
+  });
+});
+
+test('reconcileConcepts validates and reconciles', async () => {
+  const mockFs = {
+    exists: async () => false,
+    mkdir: async () => undefined,
+    readdir: async () => [],
+    readFile: async () => '',
+    rm: async () => undefined,
+    writeFile: async () => undefined,
+  };
+
+  const plan = {
+    canonicalPath: 'shared/team/test.md',
+    links: [],
+    operations: [
+      {
+        body: 'Reusable approach notes explain team workflows.',
+        disposition: 'new-primary' as const,
+        evidence: 'evidence',
+        metadata: {
+          description: 'Reusable approach for team workflows.',
+          tags: ['t'],
+          title: 'Reusable approach',
+          type: 'note',
+        },
+        relativePath: 'shared/team/test.md',
+      },
+    ],
+  };
+
+  const result = await reconcileConcepts(mockFs, '/kb', plan);
+  expect(result.concepts.length).toBe(1);
+  expect(result.links).toEqual([]);
+});
+
+test('reconcileConcepts throws for invalid canonical path', async () => {
+  const fileSystem = {
+    exists: async () => false,
+    mkdir: async () => undefined,
+    readdir: async () => [],
+    readFile: async () => '',
+    rm: async () => undefined,
+    writeFile: async () => undefined,
+  };
+  const plan = {
+    canonicalPath: 'invalid/path.md',
+    links: [],
+    operations: [],
+  };
+  expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
+    'Invalid KB concept path: invalid/path.md',
+  );
+});
+
+test('reconcileConcepts throws for no operations', async () => {
+  const fileSystem = {
+    exists: async () => false,
+    mkdir: async () => undefined,
+    readdir: async () => [],
+    readFile: async () => '',
+    rm: async () => undefined,
+    writeFile: async () => undefined,
+  };
+  const plan = {
+    canonicalPath: 'shared/team/test.md',
+    links: [],
+    operations: [],
+  };
+  expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
+    'KB reconciliation requires at least one operation.',
+  );
+});
+
+test('reconcileConcepts throws for missing canonical operation', async () => {
+  const fileSystem = {
+    exists: async () => false,
+    mkdir: async () => undefined,
+    readdir: async () => [],
+    readFile: async () => '',
+    rm: async () => undefined,
+    writeFile: async () => undefined,
+  };
+  const plan = {
+    canonicalPath: 'shared/team/test.md',
+    links: [],
+    operations: [
+      {
+        body: 'body',
+        disposition: 'new-primary' as const,
+        evidence: 'evidence',
+        metadata: { description: 'D', tags: ['t'], title: 'T', type: 'note' },
+        relativePath: 'shared/team/other.md',
+      },
+    ],
+  };
+  expect(reconcileConcepts(fileSystem, '/kb', plan)).rejects.toThrow(
+    'KB reconciliation requires exactly one canonical owner.',
+  );
+});
+
+test('validateOkfMetadata validates all required fields', () => {
+  expect(() =>
+    validateOkfMetadata({
+      description: 'Desc',
+      tags: ['tag'],
+      title: 'Title',
+      type: 'note',
+    }),
+  ).not.toThrow();
+
+  expect(() =>
+    validateOkfMetadata({
+      description: 'Desc',
+      tags: ['tag'],
+      title: '',
+      type: 'note',
+    }),
+  ).toThrow('title');
+
+  expect(() =>
+    validateOkfMetadata({
+      description: '',
+      tags: ['tag'],
+      title: 'Title',
+      type: 'note',
+    }),
+  ).toThrow('description');
+
+  expect(() =>
+    validateOkfMetadata({
+      description: 'Desc',
+      tags: [],
+      title: 'Title',
+      type: 'note',
+    }),
+  ).toThrow('tags');
+});
+
+test('renderOkfConcept renders with metadata', () => {
+  const metadata = {
+    description: 'Desc',
+    tags: ['tag1', 'tag2'],
+    title: 'Test',
+    type: 'note',
+  };
+  const result = renderOkfConcept(metadata, 'body content');
+  expect(result).toContain('type: note');
+  expect(result).toContain('title: Test');
+  expect(result).toContain('description: Desc');
+  expect(result).toContain('tags:');
+  expect(result).toContain('tag1');
+  expect(result).toContain('tag2');
+  expect(result).toContain('body content');
+});
+
+test('rejects empty capture arguments, an invalid concept path, and a relative request path', async () => {
+  const write = mock();
+  expect(run(['capture', '/kb', 'a.md', '{}', '', 'evidence'], write, captureStub)).rejects.toThrow(
+    'non-empty',
+  );
+  expect(run(['concept-index', 'not-a-concept'], write)).rejects.toThrow('Invalid KB concept path');
+  expect(run(['reconcile', '/kb', 'relative.json'], write)).rejects.toThrow('absolute');
+});
+test('renderDirectoryIndex requires a title', () => {
+  expect(() => renderDirectoryIndex('  ', ['a.md'])).toThrow('KB index title is required.');
+});

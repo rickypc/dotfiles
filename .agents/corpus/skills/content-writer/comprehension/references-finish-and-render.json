@@ -1,0 +1,68 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "renderer-sensitive tokens in inline code so MDX renders them literally, and keep every quotation",
+      "expected": "B",
+      "id": "train-07",
+      "query": "The MDX draft contains a formula-like token that the renderer might misread. What should the agent do?\nA) Escape it with backslashes\nB) Wrap it in inline code so MDX renders it literally\nC) Remove the token from the draft\nD) Put it in bold text",
+      "split": "train"
+    },
+    {
+      "evidence": "Wrap prose to 100 characters as a band, not a ceiling: refill prose a file",
+      "expected": "D",
+      "id": "train-08",
+      "query": "An existing file wraps its prose at 80 characters. How should the agent wrap the prose it handles?\nA) Keep 80, because the file already does\nB) Wrap at 60 to be safe\nC) Do not wrap it at all\nD) Refill it to the 100-character band, running past 80",
+      "split": "train"
+    },
+    {
+      "evidence": "an ordered-list marker, `>`, `#`, `[`, `{`, or a tag; keep footnote and citation continuation",
+      "expected": "A",
+      "id": "train-09",
+      "query": "While wrapping prose, a line break would put \"2.\" at the start of a continuation line. What is the rule?\nA) Never begin a continuation line with an ordered-list marker, so choose another break\nB) That is fine, because the renderer ignores it\nC) Put a backslash before the \"2.\"\nD) Convert the paragraph into a numbered list",
+      "split": "train"
+    },
+    {
+      "evidence": "ask one focused question when audience, language, refresh state, or evidence",
+      "expected": "C",
+      "id": "train-13",
+      "query": "The audience is unclear and the answer would change the draft. What does the skill do?\nA) Guess the most likely audience and proceed\nB) Ask a long list of questions\nC) Ask one focused question\nD) Write for a general audience without asking",
+      "split": "train"
+    },
+    {
+      "evidence": "Split prose around a link, never through it: the words before a break stay on the line they already occupy, the words after a break open a properly indented continuation line, and the link atom itself is never split (not inside its text, and not between its text and its target), so it stays byte-identical even when the line that holds it runs past 100 columns.",
+      "expected": "B",
+      "id": "train-17",
+      "query": "While wrapping prose to 100 characters, a link's target would run past the limit if kept whole on one line. What does the skill require?\nA) Break the line inside the link text\nB) Keep the whole link unsplit, even if the line runs long\nC) Break between the link text and its target\nD) Shorten the target by removing the path",
+      "split": "train"
+    },
+    {
+      "evidence": "keep footnote and citation continuation",
+      "expected": "C",
+      "id": "train-18",
+      "query": "A footnote definition's continuation line must be wrapped. How is it placed?\nA) Flush left so it stays inside the 100 band\nB) Joined onto the first line of the footnote\nC) Indent-aligned under the footnote's label\nD) Indented four spaces whatever the label width",
+      "split": "train"
+    },
+    {
+      "evidence": "keep the preceding space with `&nbsp;`",
+      "expected": "D",
+      "id": "train-19",
+      "query": "A wrapped continuation line would start with an inline JSX element. What must the agent do?\nA) Start the line with the tag as is\nB) Put a backslash before the tag\nC) Move the tag to start the next paragraph\nD) Keep the preceding space with `&nbsp;`",
+      "split": "train"
+    },
+    {
+      "evidence": "- **Finish every content edit with the owned checks.** Run `bun <agents-root>/scripts/content-writer/finish.ts finish <path>...`: it measures every edited path through the engine's notice and guard lanes - the prose cues and hidden characters the notice lane reports, and the reflow invariants and line budget the guard lane enforces - then prints its exit code, the measured counts, and each residual class with the reason it is irreducibly exempt.",
+      "expected": "A",
+      "id": "train-finish-checks",
+      "query": "A content edit is finished and about to be returned to the user. Which set of checks does the owned finish gate drive over every edited path?\nA) The engine's notice lane (prose cues, hidden characters) and guard lane (reflow invariants, line budget), reporting exit code, measured counts, and residual classes\nB) Only the reflow transform, as a width and indentation audit\nC) The reflow transform and a hidden-character strip, with no count or residual report\nD) Biome and `bun run test`, as the repository quality gate",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "content-writer--references-finish-and-render",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/content-writer/references/finish-and-render.md"
+}

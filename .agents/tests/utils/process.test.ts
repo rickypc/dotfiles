@@ -1,33 +1,8 @@
 import { describe, expect, mock, test } from 'bun:test';
-
-import {
-  type BunSpawner,
-  createBunExecutor,
-  execute,
-  requireSuccess,
-} from '../../utils/process.js';
+import { type BunSpawner, createBunExecutor } from '../../utils/process.js';
 
 describe('process', () => {
   const spec = { args: ['--version'], command: 'tool' };
-
-  test('returns a successful command result', () => {
-    const result = { code: 0, stderr: '', stdout: 'ok' };
-    expect(requireSuccess(spec, result)).toBe(result);
-  });
-
-  test.each([
-    [{ code: 1, stderr: '', stdout: '' }, 'tool exited with code 1'],
-    [{ code: 2, stderr: 'bad', stdout: 'partial' }, 'tool exited with code 2: partial\nbad'],
-  ])('reports failed command output', (result, message) => {
-    expect(() => requireSuccess(spec, result)).toThrow(message);
-  });
-
-  test('uses a mocked executor and returns its successful result', async () => {
-    const result = { code: 0, stderr: '', stdout: 'ok' };
-    const executor = mock(async () => result);
-    expect(execute(executor, spec)).resolves.toBe(result);
-    expect(executor).toHaveBeenCalledWith(spec);
-  });
 
   test('merges a command environment into the Bun process environment', async () => {
     const calls: Parameters<BunSpawner>[0][] = [];

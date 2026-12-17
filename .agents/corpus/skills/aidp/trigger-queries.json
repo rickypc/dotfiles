@@ -371,6 +371,114 @@
       "query": "run the approved plan at plans/pg16-upgrade.md and report the verification evidence for each step",
       "should_trigger": false,
       "split": "validation"
+    },
+    {
+      "id": "train-37",
+      "query": "I am mid-way through this pronunciation work and my context just got compacted - write down everything I know so a fresh session can continue.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-38",
+      "query": "Prep one self-contained prompt for the second task so I can take it into its own session.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-39",
+      "query": "My session keeps dying on this audio work; make sure none of the findings get lost.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-40",
+      "query": "In this session's ledger, record which artifacts are regenerable and which ones I have to keep.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-41",
+      "query": "I changed the rule set mid-session - do the earlier renders have to be rebuilt before I show them to anyone?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-42",
+      "query": "Put the hypotheses we already disproved somewhere the next session will not re-open them.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-43",
+      "query": "Save this finding to the team knowledge base as a durable record.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-44",
+      "query": "Write the six-section execution plan for the billing migration.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-45",
+      "query": "Execute step 4 of the plan in docs/rollout.md.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-46",
+      "query": "Find every caller of parseChunk in this repository.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-48",
+      "query": "Write bun unit tests for src/billing/charge.ts.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-27",
+      "query": "We are 60 turns into this rule-set work and I want every measurement pinned where a new session can read it.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-28",
+      "query": "Which of this session's artifacts are stale now that the rule set changed?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-29",
+      "query": "Retire this session's superseded build into its _stale-* archive instead of removing it.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-30",
+      "query": "Give me one richer-is-safer handoff prompt I can carry to a separate session for the other task.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-31",
+      "query": "Reconcile the private knowledge base against the new OKF records.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-32",
+      "query": "Review my pull request for the cache invalidation change.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-33",
+      "query": "Create a Gantt chart template in a spreadsheet for the launch.",
+      "should_trigger": false,
+      "split": "validation"
     }
   ],
   "runs_per_query": 5,

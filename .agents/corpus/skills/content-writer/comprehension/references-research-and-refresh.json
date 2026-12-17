@@ -1,0 +1,33 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "The verified current fact wins. Reject obsolete and unverified claims; do not preserve them as a chronological log.",
+      "expected": "D",
+      "id": "train-12",
+      "query": "In refresh mode, a draft-only claim conflicts with live evidence. Which one wins?\nA) The draft claim, since it was written first\nB) The older source, since it is more established\nC) Both, kept in a chronological log\nD) The verified current fact",
+      "split": "train"
+    },
+    {
+      "evidence": "cannot meet the standard, retain the gap and stop.",
+      "expected": "D",
+      "id": "train-23",
+      "query": "Nine claims have admissible sources. The tenth has only a weak source. What does the skill require?\nA) Drop the tenth claim silently and return `ready`\nB) Keep the tenth claim with a hedge and return `ready`\nC) Fill the tenth claim from memory\nD) Retain the gap and stop, not returning `ready`",
+      "split": "train"
+    },
+    {
+      "evidence": "- `confirmed-and-missing`: live evidence confirms the claim, but the current source omits it.",
+      "expected": "A",
+      "id": "train-24",
+      "query": "In refresh mode, a draft-only claim is verified by live evidence but is absent from the current source. How is it classified?\nA) confirmed-and-missing\nB) current\nC) conflicted/obsolete\nD) unverified",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "content-writer--references-research-and-refresh",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/content-writer/references/research-and-refresh.md"
+}

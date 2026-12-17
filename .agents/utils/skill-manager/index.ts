@@ -15,7 +15,6 @@ import {
   matrixFingerprintFor,
   validateMatrix,
 } from '../../scripts/evals/engine/matrix.js';
-import { type ActionPacket, createActionPacket } from '../../scripts/evals/engine/packet.js';
 import type { EvidenceReceipt } from '../../scripts/evals/engine/receipt.js';
 import {
   createReceipt,
@@ -24,7 +23,6 @@ import {
 } from '../../scripts/evals/engine/receipt.js';
 import { sha256Hex } from '../../scripts/evals/engine/seal.js';
 import { readOptional } from '../../scripts/evals/engine/shared.js';
-import type { WorkflowState } from '../../scripts/evals/engine/state.js';
 import {
   loadTriggerQuerySet,
   querySetBalanceProblems,
@@ -32,7 +30,6 @@ import {
 import { isMatrixVerifierId, runIndependentVerifier } from '../../scripts/evals/engine/verifier.js';
 import { errorMessage } from '../cli/errors.js';
 import type { FileSystem } from '../filesystem.js';
-import { isIgnoredPath, keptSkillDirectoryNames } from '../scan-ignore.js';
 import {
   agentsRootFor,
   isWithin,
@@ -41,43 +38,10 @@ import {
   skillEvaluationPathsFor,
   skillNameFor,
 } from './evaluation-paths.js';
+import { keptSkillDirectoryNames } from './scan-ignore.js';
 
 export type { SkillEvaluationPaths };
 export { skillEvaluationPathsFor };
-
-export interface SkillInitializationReceipt {
-  readonly description: string;
-  readonly name: string;
-  readonly path: string;
-  readonly status: 'created';
-}
-
-export interface SkillManagerBatchEvaluation {
-  readonly phase: 'baseline' | 'candidate';
-  readonly results: readonly SkillManagerBatchResult[];
-}
-
-export interface SkillManagerBatchResult {
-  readonly candidate: EvidenceReceipt;
-  readonly challenge?: EvidenceReceipt;
-  readonly matrixPath: string;
-  readonly repair?: ActionPacket;
-  readonly targetSkillPath: string;
-}
-
-export interface SkillManagerBatchTarget {
-  readonly matrix: readonly MatrixCase[];
-  readonly matrixPath: string;
-  readonly sourceText: string;
-  readonly targetSkillPath: string;
-}
-
-export interface SkillManagerPacketInput {
-  readonly failedAssertionIds: readonly string[];
-  readonly reviewId: string;
-  readonly state: WorkflowState;
-  readonly targetSkillPath: string;
-}
 
 export interface SkillProseReviewFinding {
   readonly kind: 'missing-local-link' | 'out-of-scope-local-link';
@@ -117,43 +81,6 @@ export interface SkillValidationReceipt {
 
 export const MAX_SKILL_DESCRIPTION_LENGTH = 1024;
 
-const actionTitleFor = (state: WorkflowState): string => {
-  if (state === 'draft') {
-    return 'Define and validate the skill quality matrix';
-  }
-  if (state === 'candidate_requested' || state === 'candidate_checked') {
-    return 'Repair every compatible failed assertion in one candidate batch';
-  }
-  throw new Error(`No Skill Manager action packet is available for ${state}.`);
-};
-
-export const createSkillManagerPacket = (input: SkillManagerPacketInput): ActionPacket => {
-  const assertionIds = input.state === 'draft' ? ['matrix-definition'] : input.failedAssertionIds;
-  if (assertionIds.length === 0) {
-    throw new Error('At least one failed assertion is required for a candidate packet.');
-  }
-  return createActionPacket({
-    forbiddenActions: [
-      'Change the frozen quality matrix.',
-      'Edit paths outside the target skill.',
-      'Claim completion without script-produced evidence.',
-    ],
-    intentId: input.reviewId,
-    knownUserQuestions: [],
-    nextPhase: input.state === 'draft' ? 'baseline' : 'evaluate',
-    packetId: `${input.reviewId}-${input.state}`,
-    requiredActionGroups: [
-      {
-        allowedPaths: [input.targetSkillPath],
-        id: `${input.state}-action`,
-        requiredAssertionIds: assertionIds,
-        title: actionTitleFor(input.state),
-      },
-    ],
-    state: input.state,
-  });
-};
-
 export const evaluateSkillMatrix = (
   cases: readonly MatrixCase[],
   evidence: MatrixEvidence,
@@ -172,10 +99,6 @@ export const evaluateSkillMatrix = (
     state: phase,
   });
 };
-
-const failedAssertionIdsFor = (receipt: EvidenceReceipt): string[] => [
-  ...new Set(failedCheckNames(receipt).map((name) => name.split(':', 1)[0] ?? name)),
-];
 
 const isExternalTarget = (target: string): boolean => /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(target);
 
@@ -229,103 +152,6 @@ export const parseSkillRubric = (content: string): SkillRubricContract => {
     schemaVersion: data.schemaVersion,
     verifierIds: verifierIds as string[],
   };
-};
-
-const titleFor = (name: string): string =>
-  name
-    .split('-')
-    .map((word) => `${word[0]?.toUpperCase() ?? ''}${word.slice(1)}`)
-    .join(' ');
-
-const skillSourceFor = (name: string, description: string): string => `---
-name: ${name}
-description: ${JSON.stringify(description)}
----
-
-# ${titleFor(name)}
-
-Use this skill only after its trigger is confirmed. State the normal path,
-the owner of each delegated command or information source, and the proof that
-closes the work. Keep detailed branch guidance in linked references.
-
-## 1. Role & Scope
-
-- **Role:** <single skill-owned job and normal-path owner>
-- **Objective:** <user-visible outcome>
-- **Trigger:** <observable request or condition>
-- **Boundary:** <out-of-scope work and neighboring owner>
-
-## 2. Usage
-
-\`\`\`text
-/${name} <required-input> [optional-input]
-\`\`\`
-
-The compact grammar line above is the caller-facing shape; read the owner-specific
-tables below for arguments, when to use, and additional information.
-
-## 3. Immutable Operational Rules
-
-- <non-negotiable safety, ownership, ordering, and evidence rule>
-- <positive target, bright-line guardrail, and stop condition>
-
-## 4. Input & Context Schema
-
-- **Required:** <typed inputs and source>
-- **Optional:** <optional input and selection condition>
-- **Context:** <instructions, evidence, and delegated receipts>
-- **Unknowns:** <missing-input detection and stop behavior>
-
-## 5. Ordered Execution Chain
-
-\`\`\`text
-request -> artifact and active owner -> review state and frozen matrix
-        -> Markdown guards -> RED -> cohesive candidate -> GREEN/REFACTOR/challenge
-        -> deterministic validation -> owner review and gate -> closeout
-\`\`\`
-
-1. **Intake:** <parse and validate inputs>
-2. **Normal path:** <ordered skill-owned actions>
-3. **Branching:** <observable predicates for alternatives>
-4. **Verification:** <independent focused proof>
-5. **Stop or hand off:** <failure, approval, or delegated boundary>
-
-## 6. Output & Completion Contract
-
-- **Success:** <artifacts, receipts, and user-facing result>
-- **Proof:** <completion evidence and final gate>
-- **Failure:** <failure shape, recovery, and handoff>
-
-## 7. Evaluation Anchors
-
-- **Canonical example:** <representative invocation or input/output>
-- **Boundary example:** <failure, uncertainty, or challenge case>
-- **Independent verifier:** <typed matrix assertion or owner check>
-`;
-
-export const initializeSkill = async (
-  fileSystem: Pick<FileSystem, 'mkdir' | 'readFile' | 'writeFile'>,
-  skillPath: string,
-  description: string,
-): Promise<SkillInitializationReceipt> => {
-  if (
-    !skillPath.startsWith('/')
-    || !description.trim()
-    || description.length > MAX_SKILL_DESCRIPTION_LENGTH
-  ) {
-    throw new Error(
-      `Skill path must be absolute, description must be nonblank, and description must be at most ${MAX_SKILL_DESCRIPTION_LENGTH} characters.`,
-    );
-  }
-  const path = resolve(skillPath);
-  const name = skillNameFor(path);
-  const skillFile = join(path, 'SKILL.md');
-  if ((await readOptional(fileSystem, skillFile)) !== undefined) {
-    throw new Error(`Skill already exists: ${skillFile}`);
-  }
-  await fileSystem.mkdir(path, { recursive: true });
-  await fileSystem.writeFile(skillFile, skillSourceFor(name, description), 'utf8');
-  return { description, name, path, status: 'created' };
 };
 
 const validateRubricForMatrix = (
@@ -437,14 +263,7 @@ const validateTriggerQueries = async (
   fileSystem: Pick<FileSystem, 'readFile'>,
   skillPath: string,
   triggerQueriesPath: string,
-  expectedFingerprint?: string,
 ): Promise<void> => {
-  if (
-    expectedFingerprint
-    && sha256Hex(await fileSystem.readFile(triggerQueriesPath, 'utf8')) !== expectedFingerprint
-  ) {
-    throw new Error(`Skill activation-query fingerprint is stale: ${triggerQueriesPath}`);
-  }
   const querySet = await loadTriggerQuerySet(fileSystem, triggerQueriesPath);
   const problems = [
     ...(querySet.skillName === basename(resolve(skillPath))
@@ -465,15 +284,11 @@ const evaluationMatrixFor = async (
   matrixPath: string,
 ): Promise<MatrixCase[]> => {
   const matrixText = await fileSystem.readFile(matrixPath, 'utf8');
-  if (
-    evaluationPaths.central
-    && evaluationPaths.fingerprints
-    && sha256Hex(matrixText) !== evaluationPaths.fingerprints.casesSha256
-  ) {
-    throw new Error(`Skill case-matrix fingerprint is stale: ${matrixPath}`);
-  }
   if (!evaluationPaths.central) {
     return parseMatrixJsonl(matrixText);
+  }
+  if (matrixText.trim() === '') {
+    return [];
   }
   return parseEvaluationCasesJsonl(matrixText)
     .filter((evaluationCase) => evaluationCase.kind === 'contract')
@@ -629,18 +444,6 @@ const validateSkillComprehension = async (
         subject: set.subject,
         target: expectedTarget,
       });
-      const parsed = JSON.parse(await fileSystem.readFile(set.setPath, 'utf8')) as {
-        readonly queries?: readonly { readonly id?: unknown }[];
-      };
-      const queryIds = parsed.queries?.map((query) => query.id);
-      if (
-        !queryIds
-        || queryIds.length !== set.queryCount
-        || queryIds.some((id) => typeof id !== 'string')
-        || JSON.stringify(queryIds) !== JSON.stringify(set.queryIds)
-      ) {
-        throw new Error(`Skill comprehension IDs or count are stale: ${set.setPath}`);
-      }
     }
     return;
   }
@@ -676,32 +479,19 @@ export const validateSkillEvaluations = async (
       evaluationMatrixFor(fileSystem, evaluationPaths, matrixPath),
     ),
   );
-  let candidateCount = 0;
-  let challengeCount = 0;
+  // The structural cases are an extra guard; the trigger and comprehension signals are the measure,
+  // so a skill with no structural case is valid.
   for (const [index, matrix] of matrices.entries()) {
-    const matrixPath = evaluationPaths.matrixPaths[index] ?? skillPath;
-    const counts = validateEvaluationMatrix(
+    validateEvaluationMatrix(
       rubric,
       matrix,
-      matrixPath,
+      evaluationPaths.matrixPaths[index] ?? skillPath,
       sourceText,
       linkedText,
       sourceFingerprint,
     );
-    candidateCount += counts.candidateCount;
-    challengeCount += counts.challengeCount;
   }
-  if (candidateCount === 0 || challengeCount === 0) {
-    throw new Error(
-      `Skill evaluation requires at least one candidate and one challenge case: ${skillPath}`,
-    );
-  }
-  await validateTriggerQueries(
-    fileSystem,
-    skillPath,
-    evaluationPaths.triggerQueriesPath,
-    evaluationPaths.fingerprints?.activationQueriesSha256,
-  );
+  await validateTriggerQueries(fileSystem, skillPath, evaluationPaths.triggerQueriesPath);
   await validateSkillComprehension(fileSystem, skillPath, evaluationPaths);
   return evaluationPaths.matrixPaths.length;
 };
@@ -773,10 +563,6 @@ const proseReview = {
     const agentsRoot = agentsRootFor(path);
     const gitignore = agentsRoot ? gitignores.get(agentsRoot) : undefined;
     if (agentsRoot && gitignore && ignoredByAgentsGitignore(agentsRoot, path, gitignore)) {
-      ignoredPaths.add(path);
-      return;
-    }
-    if (isIgnoredPath(path)) {
       ignoredPaths.add(path);
       return;
     }
@@ -863,68 +649,6 @@ const proseReview = {
       ),
     );
   },
-};
-
-const receiptFor = (
-  target: SkillManagerBatchTarget,
-  phase: 'baseline_recorded' | 'candidate_checked' | 'challenge_checked',
-): EvidenceReceipt =>
-  evaluateSkillMatrix(
-    target.matrix,
-    { delegatedChecks: {}, ownedFiles: new Set(), text: target.sourceText },
-    sha256Hex(target.sourceText),
-    phase,
-  );
-
-const repairFor = (
-  reviewId: string,
-  target: SkillManagerBatchTarget,
-  receipt: EvidenceReceipt,
-): ActionPacket | undefined => {
-  const failedAssertionIds = failedAssertionIdsFor(receipt);
-  return failedAssertionIds.length === 0
-    ? undefined
-    : createSkillManagerPacket({
-        failedAssertionIds,
-        reviewId,
-        state: 'candidate_requested',
-        targetSkillPath: target.targetSkillPath,
-      });
-};
-
-export const evaluateSkillManagerBatch = (
-  reviewId: string,
-  phase: 'baseline' | 'candidate',
-  targets: readonly SkillManagerBatchTarget[],
-): SkillManagerBatchEvaluation => {
-  if (targets.length === 0) {
-    throw new Error('At least one skill matrix and target pair is required.');
-  }
-  const candidates = targets.map((target) => ({
-    candidate: receiptFor(target, phase === 'baseline' ? 'baseline_recorded' : 'candidate_checked'),
-    target,
-  }));
-  const allCandidatesPass = candidates.every(({ candidate }) => receiptPasses(candidate));
-  return {
-    phase,
-    results: candidates.map(({ candidate, target }) => {
-      const challenge =
-        phase === 'candidate'
-        && allCandidatesPass
-        && target.matrix.some(({ visibility }) => visibility === 'challenge')
-          ? receiptFor(target, 'challenge_checked')
-          : undefined;
-      const repair =
-        phase === 'candidate' ? repairFor(reviewId, target, challenge ?? candidate) : undefined;
-      return {
-        candidate,
-        ...(challenge ? { challenge } : {}),
-        ...(repair ? { repair } : {}),
-        matrixPath: target.matrixPath,
-        targetSkillPath: target.targetSkillPath,
-      };
-    }),
-  };
 };
 
 export const reviewSkillProse = async (

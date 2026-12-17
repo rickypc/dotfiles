@@ -1,11 +1,18 @@
 import { readFile, stat } from 'node:fs/promises';
-import { basename, dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import matter from 'gray-matter';
 import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { errorMessage } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
 import { type FileSystem, nodeFileSystem } from '../../utils/filesystem.js';
+import {
+  nonEmptyString,
+  requireSection,
+  validateH1MatchesTitle,
+  validatePlanPath,
+  validDate,
+} from '../../utils/plans/plan-document.js';
 import { type PlanState, readState, statePathFor } from '../../utils/plans/state.js';
 import { agentsRootOf, normalizedBodyHash, parseWorkflowSteps } from '../../utils/plans/steps.js';
 import { deltaPathFor, parseDeltaRecord } from './aidx-delta.js';
@@ -51,30 +58,6 @@ export class AidxCompletedPlanValidationError extends Error {
   }
 }
 
-const nonEmptyString = (value: unknown, label: string, issues: string[]): string => {
-  if (typeof value !== 'string' || !value.trim()) {
-    issues.push(`${label} must be a non-empty string.`);
-    return '';
-  }
-  return value.trim();
-};
-
-const requireSection = (
-  sections: Readonly<Record<string, string>>,
-  heading: string,
-  issues: string[],
-  allowSchemaPlaceholders = false,
-): string => {
-  const value = sections[heading] ?? '';
-  if (!value) {
-    issues.push(`${heading} must contain content.`);
-  }
-  if (!allowSchemaPlaceholders && PLACEHOLDER.test(value)) {
-    issues.push(`${heading} contains an unresolved placeholder.`);
-  }
-  return value;
-};
-
 const sectionText = (body: string, heading: string, index: number): string => {
   const next = AIDX_COMPLETED_PLAN_HEADINGS[index + 1];
   const pattern = next
@@ -86,44 +69,42 @@ const sectionText = (body: string, heading: string, index: number): string => {
   return pattern.exec(body)?.[1]?.trim() ?? '';
 };
 
-const validateH1MatchesTitle = (body: string, title: string, issues: string[]): void => {
-  const h1Matches = [...body.matchAll(/^# (.+)$/gmu)];
-  if (h1Matches.length === 0) {
+const validateFrontmatter = (
+  parsed: ReturnType<typeof matter>,
+  planPath: string | undefined,
+  issues: string[],
+) => {
+  const metadata = parsed.data as Record<string, unknown>;
+  const keys = Object.keys(metadata);
+  if (
+    keys.length !== REQUIRED_FRONTMATTER.length
+    || REQUIRED_FRONTMATTER.some((field) => !keys.includes(field))
+  ) {
+    issues.push(`Frontmatter must contain exactly: ${REQUIRED_FRONTMATTER.join(', ')}.`);
+  }
+  const title = nonEmptyString(metadata.title, 'title', issues);
+  const planIndex = nonEmptyString(metadata.plan_index, 'plan_index', issues);
+  const createdAt = nonEmptyString(metadata.created_at, 'created_at', issues);
+  const updatedAt = nonEmptyString(metadata.updated_at, 'updated_at', issues);
+  const status = nonEmptyString(metadata.status, 'status', issues);
+  if (createdAt) {
+    validDate(createdAt, 'created_at', issues);
+  }
+  if (updatedAt) {
+    validDate(updatedAt, 'updated_at', issues);
+  }
+  if (status && !/^completed?$/iu.test(status)) {
     issues.push(
-      'Plan body must begin with exactly one H1 (# <title>) on the first line after the YAML frontmatter.',
-    );
-    return;
-  }
-  if (h1Matches.length > 1) {
-    issues.push(`Plan body must contain exactly one H1; found ${h1Matches.length}.`);
-    return;
-  }
-  const h1Text = h1Matches[0][1].trim();
-  if (h1Text !== title.trim()) {
-    issues.push(
-      `Document H1 ("${h1Text}") must equal the frontmatter title ("${title.trim()}") verbatim.`,
+      'status must be `completed` for an AIDX closeout; a pending, draft, blocked, or in-progress plan is not a completed plan.',
     );
   }
-};
-
-const validatePlanPath = (planPath: string, expectedIndex: string, issues: string[]): void => {
-  const canonical = resolve(planPath);
-  const marker = '/.agents/plans/';
-  const markerIndex = canonical.lastIndexOf(marker);
-  if (markerIndex <= 0 || !canonical.endsWith('.md')) {
-    issues.push('Plan path must be an absolute Markdown file under .agents/plans/<plan-index>.');
-    return;
+  if (title && PLACEHOLDER.test(title)) {
+    issues.push('title contains an unresolved placeholder.');
   }
-  const route = canonical.slice(markerIndex + marker.length).split('/');
-  if (route.length !== 2 || route[0] !== expectedIndex || !route[1]) {
-    issues.push('Plan path must use the matching .agents/plans/<plan-index>/<plan>.md route.');
+  if (planPath) {
+    validatePlanPath(planPath, planIndex, issues);
   }
-  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/u.test(expectedIndex)) {
-    issues.push('plan_index must be one safe path segment.');
-  }
-  if (basename(canonical) !== route.at(-1) || dirname(canonical).endsWith('/.agents/plans')) {
-    issues.push('Plan path must identify one named plan file inside its index directory.');
-  }
+  return { planIndex, title };
 };
 
 const validateSectionShape = (body: string, issues: string[]) => {
@@ -145,7 +126,7 @@ const validateSectionShape = (body: string, issues: string[]) => {
     ]),
   );
   for (const heading of AIDX_COMPLETED_PLAN_HEADINGS) {
-    requireSection(sections, heading, issues, heading === 'RIGID OUTPUT SCHEMA');
+    requireSection(sections, heading, issues, PLACEHOLDER, heading === 'RIGID OUTPUT SCHEMA');
   }
   return { headings, sections };
 };
@@ -197,55 +178,6 @@ const validateWorkflow = (
     completed: steps.filter((step) => step.mark === 'x').length,
     skipped: steps.filter((step) => step.mark === '-').length,
   };
-};
-
-const validDate = (value: string, label: string, issues: string[]): void => {
-  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
-    issues.push(`${label} must use YYYY-MM-DD.`);
-    return;
-  }
-  const date = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value) {
-    issues.push(`${label} must be a real calendar date.`);
-  }
-};
-
-const validateFrontmatter = (
-  parsed: ReturnType<typeof matter>,
-  planPath: string | undefined,
-  issues: string[],
-) => {
-  const metadata = parsed.data as Record<string, unknown>;
-  const keys = Object.keys(metadata);
-  if (
-    keys.length !== REQUIRED_FRONTMATTER.length
-    || REQUIRED_FRONTMATTER.some((field) => !keys.includes(field))
-  ) {
-    issues.push(`Frontmatter must contain exactly: ${REQUIRED_FRONTMATTER.join(', ')}.`);
-  }
-  const title = nonEmptyString(metadata.title, 'title', issues);
-  const planIndex = nonEmptyString(metadata.plan_index, 'plan_index', issues);
-  const createdAt = nonEmptyString(metadata.created_at, 'created_at', issues);
-  const updatedAt = nonEmptyString(metadata.updated_at, 'updated_at', issues);
-  const status = nonEmptyString(metadata.status, 'status', issues);
-  if (createdAt) {
-    validDate(createdAt, 'created_at', issues);
-  }
-  if (updatedAt) {
-    validDate(updatedAt, 'updated_at', issues);
-  }
-  if (status && !/^completed?$/iu.test(status)) {
-    issues.push(
-      'status must be `completed` for an AIDX closeout; a pending, draft, blocked, or in-progress plan is not a completed plan.',
-    );
-  }
-  if (title && PLACEHOLDER.test(title)) {
-    issues.push('title contains an unresolved placeholder.');
-  }
-  if (planPath) {
-    validatePlanPath(planPath, planIndex, issues);
-  }
-  return { planIndex, title };
 };
 
 export const validateAidxCompletedPlan = (

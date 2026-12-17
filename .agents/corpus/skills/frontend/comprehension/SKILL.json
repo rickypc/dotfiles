@@ -1,0 +1,75 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "A change to behavior only, with no visual or interaction change, needs no design pass.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "The user asks to fix a button whose click handler throws an error. The screen's look stays the same. Does it need a design pass?\nA) Yes, every web UI task needs one\nB) Yes, but only to restyle the button\nC) No, a change to behavior only needs no design pass\nD) Yes, to redesign the whole screen",
+      "split": "train"
+    },
+    {
+      "evidence": "Meaningful product copy belongs to `/content-writer`",
+      "expected": "A",
+      "id": "train-02",
+      "query": "The design includes onboarding text that carries real product meaning. Who owns that copy?\nA) `/content-writer`\nB) `/frontend`\nC) `/playwright-test-generator`\nD) `/frontend` alone, with no handoff",
+      "split": "train"
+    },
+    {
+      "evidence": "Failure names the exact missing approval, platform, state, security, accessibility, race, test or gate gap.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "The work ends because the user never approved the definition. What must the failure report name?\nA) A generic aesthetic that can replace the missing approval\nB) The missing approval, along with any other missing gap\nC) Only the code that would have been changed\nD) Nothing; failure needs no report",
+      "split": "train"
+    },
+    {
+      "evidence": "This skill owns a user-facing web UI from its visual direction to its React or React Native code.",
+      "expected": "B",
+      "id": "train-04",
+      "query": "The user wants a React Native screen implemented. Which skill owns the implementation?\nA) A separate React Native skill\nB) The frontend skill, which owns React and React Native\nC) A Vue skill\nD) The content-writer skill",
+      "split": "train"
+    },
+    {
+      "evidence": "Design comes first: no code is written until the definition is critiqued and the user approves it.",
+      "expected": "A",
+      "id": "train-05",
+      "query": "The task needs a new visual direction for a React page. What comes first?\nA) Define the design and get the user's approval\nB) Start coding and invent the design\nC) Write browser tests first\nD) Compress the Markdown first",
+      "split": "train"
+    },
+    {
+      "evidence": "Meaningful product copy belongs to `/content-writer`",
+      "expected": "D",
+      "id": "train-06",
+      "query": "The UI copy is meaningful and still needs research or validation. Which skill handles it?\nA) /knowledge-base\nB) /bun-test-generator\nC) /biome-checker\nD) /content-writer",
+      "split": "train"
+    },
+    {
+      "evidence": "the configured project gate decides completion",
+      "expected": "D",
+      "id": "train-07",
+      "query": "What decides that an implementation is complete?\nA) An internal component snapshot\nB) A static check alone\nC) The agent saying it looks fine\nD) The configured project gate and acceptance evidence",
+      "split": "train"
+    },
+    {
+      "evidence": "Implementation then follows the approved design and does not silently change it.",
+      "expected": "B",
+      "id": "train-08",
+      "query": "The approved UI design looks awkward to the agent. What does the skill say about it?\nA) Rewrite it quietly to read better\nB) Implementation follows the approved design and does not silently change it\nC) Rewrite it only on native\nD) Rewrite it if tests still pass",
+      "split": "train"
+    },
+    {
+      "evidence": "Failure names the exact missing approval, platform, state, security, accessibility, race, test or gate gap.",
+      "expected": "A",
+      "id": "train-09",
+      "query": "The work stops because the project final gate is red. What must the failure report do?\nA) Name the exact gate gap\nB) Say the work is mostly done\nC) Hand off the code as unverified\nD) Name only the first failing test",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "frontend--SKILL",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/frontend/SKILL.md"
+}

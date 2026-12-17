@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { NO_ANSWER, optionTextFor, parseAnswer } from '../../../../scripts/evals/reader/index.js';
+import { NO_ANSWER, parseAnswer } from '../../../../scripts/evals/reader/answer.js';
 
 const query = 'Q?\nA) alpha\nB) beta\nC) gamma\nD) delta';
 const readerReply = (letter: string): string => `Answer: ${letter}`;
@@ -31,16 +31,9 @@ test('accepts only one exact answer line naming an available option', () => {
 test('accepts standard line endings and surrounding whitespace', () => {
   expect(parseAnswer('\r\nAnswer: B\r\n', query)).toBe('B');
 });
-
-test('requires at least two distinct option labels', () => {
-  expect(parseAnswer(readerReply('A'), 'Q?')).toBe('');
-  expect(parseAnswer(readerReply('A'), 'Q?\nA) alpha')).toBe('');
-  expect(parseAnswer(readerReply('A'), 'Q?\nA) alpha\nA) duplicate\nB) beta')).toBe('');
-  expect(optionTextFor('Q?\nA) alpha\nA) duplicate\nB) beta', 'A')).toBeUndefined();
+test('parseAnswer rejects a query that repeats an option label', () => {
+  expect(parseAnswer(readerReply('A'), 'Q?\nA) one\nA) two\nB) three')).toBe('');
 });
-
-test('returns the exact text for a unique available option label', () => {
-  expect(optionTextFor(query, 'B')).toBe('beta');
-  expect(optionTextFor(query, 'NONE')).toBeUndefined();
-  expect(optionTextFor(query, 'E')).toBeUndefined();
+test('parseAnswer rejects a reply that names no option', () => {
+  expect(parseAnswer('no answer here', query)).toBe('');
 });

@@ -74,23 +74,20 @@ challenge cases only after every candidate case passes, using the same candidate
 fingerprint. Do not weaken the matrix after seeing a failure, reuse a receipt from another source or
 matrix, or treat a score or measurement as closure evidence.
 
-Training extends this freeze. Record a `train measure --measure-only` baseline before editing a
-skill; keep an edit only when the gate returns `accepted`, otherwise restore the baseline snapshot.
-Matrices and trigger query sets only grow: run `ratchet` against the committed version before
-closeout. [train-protocol.md](train-protocol.md) owns the loop, metrics, and blind measurement.
-
-Choose the test form from the baseline failure: use positive structural contracts for wrong-shaped
-output or omissions; use bright-line counters and red flags for discipline failures; and use
-explicit predicate/action pairs for conditional behavior. For discipline skills, pressure-test with
-a no-guidance control, at least three combined pressures, 5+ samples where supported, manual review,
-and variance tracking. Capture rationalizations verbatim and add a targeted counter before the next
-REFACTOR pass.
+Measurement extends this freeze. Record a baseline before editing a skill and keep an edit only when
+it is never worse; otherwise restore the guard backup. [training.md](training.md) owns the loop.
+Matrices and trigger query sets only grow. Choose the test form from the baseline failure: use
+positive structural contracts for wrong-shaped output or omissions; use bright-line counters and red
+flags for discipline failures; and use explicit predicate/action pairs for conditional behavior. For
+discipline skills, pressure-test with a no-guidance control, at least three combined pressures, 5+
+samples where supported, manual review, and variance tracking. Capture rationalizations verbatim and
+add a targeted counter before the next REFACTOR pass.
 
 ## 6. Validate and forward-test
 
 Run the Skill Manager `validate` command, then `review` the skill and every declared static root.
 Check frontmatter, naming, local links, scope, maps, duplicate invocation routers, owner-specific
-option-table shape, stale references, and ignored runtime boundaries. Run `/md-compress`
+option-table shape, stale references, and ignored runtime boundaries. Run `md-guard`
 begin/finalize for each durable Markdown file before/after prose editing. Run the owning project
 tests, type checks, and lint checks.
 

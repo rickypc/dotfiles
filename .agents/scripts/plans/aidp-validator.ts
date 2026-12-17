@@ -1,9 +1,16 @@
 import { readFile, stat } from 'node:fs/promises';
-import { basename, dirname, resolve } from 'node:path';
+import { resolve } from 'node:path';
 import matter from 'gray-matter';
 import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { runMain } from '../../utils/cli/index.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
+import {
+  nonEmptyString,
+  requireSection,
+  validateH1MatchesTitle,
+  validatePlanPath,
+  validDate,
+} from '../../utils/plans/plan-document.js';
 import { agentsRootOf, type PlanStep, parseWorkflowSteps } from '../../utils/plans/steps.js';
 import { consistencyIssues, itemLines } from './aidp-consistency.js';
 
@@ -74,30 +81,6 @@ const flagUnflaggedAssumption = (
   }
 };
 
-const nonEmptyString = (value: unknown, label: string, issues: string[]): string => {
-  if (typeof value !== 'string' || !value.trim()) {
-    issues.push(`${label} must be a non-empty string.`);
-    return '';
-  }
-  return value.trim();
-};
-
-const requireSection = (
-  sections: Readonly<Record<string, string>>,
-  heading: string,
-  issues: string[],
-  allowSchemaPlaceholders = false,
-): string => {
-  const value = sections[heading] ?? '';
-  if (!value) {
-    issues.push(`${heading} must contain content.`);
-  }
-  if (!allowSchemaPlaceholders && PLACEHOLDER.test(value)) {
-    issues.push(`${heading} contains an unresolved placeholder.`);
-  }
-  return value;
-};
-
 const requireTerms = (
   section: string,
   heading: string,
@@ -134,26 +117,6 @@ const sectionText = (body: string, heading: string, index: number): string => {
   return pattern.exec(body)?.[1]?.trim() ?? '';
 };
 
-const validateH1MatchesTitle = (body: string, title: string, issues: string[]): void => {
-  const h1Matches = [...body.matchAll(/^# (.+)$/gmu)];
-  if (h1Matches.length === 0) {
-    issues.push(
-      'Plan body must begin with exactly one H1 (# <title>) on the first line after the YAML frontmatter.',
-    );
-    return;
-  }
-  if (h1Matches.length > 1) {
-    issues.push(`Plan body must contain exactly one H1; found ${h1Matches.length}.`);
-    return;
-  }
-  const h1Text = h1Matches[0][1].trim();
-  if (h1Text !== title.trim()) {
-    issues.push(
-      `Document H1 ("${h1Text}") must equal the frontmatter title ("${title.trim()}") verbatim.`,
-    );
-  }
-};
-
 const validatePhaseBlock = (
   block: string,
   number: { readonly expected: number; readonly found: number },
@@ -176,26 +139,6 @@ const validatePhaseBlock = (
     issues.push(
       `CHRONOLOGICAL WORKFLOW phase ${number.found} must contain at least one ${resume ? '' : 'unchecked '}\`- [ ]\` step.`,
     );
-  }
-};
-
-const validatePlanPath = (planPath: string, expectedIndex: string, issues: string[]): void => {
-  const canonical = resolve(planPath);
-  const marker = '/.agents/plans/';
-  const markerIndex = canonical.lastIndexOf(marker);
-  if (markerIndex <= 0 || !canonical.endsWith('.md')) {
-    issues.push('Plan path must be an absolute Markdown file under .agents/plans/<plan-index>.');
-    return;
-  }
-  const route = canonical.slice(markerIndex + marker.length).split('/');
-  if (route.length !== 2 || route[0] !== expectedIndex || !route[1]) {
-    issues.push('Plan path must use the matching .agents/plans/<plan-index>/<plan>.md route.');
-  }
-  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/u.test(expectedIndex)) {
-    issues.push('plan_index must be one safe path segment.');
-  }
-  if (basename(canonical) !== route.at(-1) || dirname(canonical).endsWith('/.agents/plans')) {
-    issues.push('Plan path must identify one named plan file inside its index directory.');
   }
 };
 
@@ -251,6 +194,42 @@ const stepIssues = (step: PlanStep, resume: boolean): readonly string[] => {
   return issues;
 };
 
+const validateFrontmatter = (
+  parsed: ReturnType<typeof matter>,
+  planPath: string | undefined,
+  issues: string[],
+) => {
+  const metadata = parsed.data as Record<string, unknown>;
+  const keys = Object.keys(metadata);
+  if (
+    keys.length !== REQUIRED_FRONTMATTER.length
+    || REQUIRED_FRONTMATTER.some((field) => !keys.includes(field))
+  ) {
+    issues.push(`Frontmatter must contain exactly: ${REQUIRED_FRONTMATTER.join(', ')}.`);
+  }
+  const title = nonEmptyString(metadata.title, 'title', issues);
+  const planIndex = nonEmptyString(metadata.plan_index, 'plan_index', issues);
+  const createdAt = nonEmptyString(metadata.created_at, 'created_at', issues);
+  const updatedAt = nonEmptyString(metadata.updated_at, 'updated_at', issues);
+  const status = nonEmptyString(metadata.status, 'status', issues);
+  if (createdAt) {
+    validDate(createdAt, 'created_at', issues);
+  }
+  if (updatedAt) {
+    validDate(updatedAt, 'updated_at', issues);
+  }
+  if (status && !/^(?:draft|pending|blocked|in-progress|completed?)$/iu.test(status)) {
+    issues.push('status must be draft, pending, blocked, in-progress, complete, or completed.');
+  }
+  if (title && PLACEHOLDER.test(title)) {
+    issues.push('title contains an unresolved placeholder.');
+  }
+  if (planPath) {
+    validatePlanPath(planPath, planIndex, issues);
+  }
+  return { planIndex, title };
+};
+
 const validateWorkflowSteps = (
   workflow: string,
   options: ValidateOptions,
@@ -280,12 +259,12 @@ const validateSections = (body: string, options: ValidateOptions, issues: string
   const sections = Object.fromEntries(
     AIDP_PLAN_HEADINGS.map((heading, index) => [heading, sectionText(body, heading, index)]),
   );
-  const target = requireSection(sections, AIDP_PLAN_HEADINGS[0], issues);
-  const variables = requireSection(sections, AIDP_PLAN_HEADINGS[1], issues);
-  const workflow = requireSection(sections, AIDP_PLAN_HEADINGS[2], issues);
-  const tools = requireSection(sections, AIDP_PLAN_HEADINGS[3], issues);
-  const verification = requireSection(sections, AIDP_PLAN_HEADINGS[4], issues);
-  const output = requireSection(sections, AIDP_PLAN_HEADINGS[5], issues, true);
+  const target = requireSection(sections, AIDP_PLAN_HEADINGS[0], issues, PLACEHOLDER);
+  const variables = requireSection(sections, AIDP_PLAN_HEADINGS[1], issues, PLACEHOLDER);
+  const workflow = requireSection(sections, AIDP_PLAN_HEADINGS[2], issues, PLACEHOLDER);
+  const tools = requireSection(sections, AIDP_PLAN_HEADINGS[3], issues, PLACEHOLDER);
+  const verification = requireSection(sections, AIDP_PLAN_HEADINGS[4], issues, PLACEHOLDER);
+  const output = requireSection(sections, AIDP_PLAN_HEADINGS[5], issues, PLACEHOLDER, true);
 
   requireTerms(
     target,
@@ -340,53 +319,6 @@ const validateSections = (body: string, options: ValidateOptions, issues: string
     issues,
   );
   return { headings, sections };
-};
-
-const validDate = (value: string, label: string, issues: string[]): void => {
-  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) {
-    issues.push(`${label} must use YYYY-MM-DD.`);
-    return;
-  }
-  const date = new Date(`${value}T00:00:00Z`);
-  if (Number.isNaN(date.valueOf()) || date.toISOString().slice(0, 10) !== value) {
-    issues.push(`${label} must be a real calendar date.`);
-  }
-};
-
-const validateFrontmatter = (
-  parsed: ReturnType<typeof matter>,
-  planPath: string | undefined,
-  issues: string[],
-) => {
-  const metadata = parsed.data as Record<string, unknown>;
-  const keys = Object.keys(metadata);
-  if (
-    keys.length !== REQUIRED_FRONTMATTER.length
-    || REQUIRED_FRONTMATTER.some((field) => !keys.includes(field))
-  ) {
-    issues.push(`Frontmatter must contain exactly: ${REQUIRED_FRONTMATTER.join(', ')}.`);
-  }
-  const title = nonEmptyString(metadata.title, 'title', issues);
-  const planIndex = nonEmptyString(metadata.plan_index, 'plan_index', issues);
-  const createdAt = nonEmptyString(metadata.created_at, 'created_at', issues);
-  const updatedAt = nonEmptyString(metadata.updated_at, 'updated_at', issues);
-  const status = nonEmptyString(metadata.status, 'status', issues);
-  if (createdAt) {
-    validDate(createdAt, 'created_at', issues);
-  }
-  if (updatedAt) {
-    validDate(updatedAt, 'updated_at', issues);
-  }
-  if (status && !/^(?:draft|pending|blocked|in-progress|completed?)$/iu.test(status)) {
-    issues.push('status must be draft, pending, blocked, in-progress, complete, or completed.');
-  }
-  if (title && PLACEHOLDER.test(title)) {
-    issues.push('title contains an unresolved placeholder.');
-  }
-  if (planPath) {
-    validatePlanPath(planPath, planIndex, issues);
-  }
-  return { planIndex, title };
 };
 
 export const validateAidpPlan = (
@@ -474,8 +406,8 @@ export const AIDP_PLAN_TEMPLATE: readonly string[] = [
   '',
   '**Evidence record**',
   '',
-  '- **Receipt:** `/local-rag` {{local-rag-result}} (receipt: {{local-rag-receipt}}).',
-  '- **Receipt:** `/knowledge-base` {{knowledge-base-result}} (receipt: {{knowledge-base-receipt}}).',
+  '- **Receipt:** `/knowledge-base find` {{find-result}} (receipt: {{find-receipt}}).',
+  '- **Receipt:** `/knowledge-base search` {{search-result}} (receipt: {{search-receipt}}).',
   '- **Verified:** {{fact}} (cmd: {{command}}; out: {{output}}).',
   '',
   '**Bounded execution rules**',

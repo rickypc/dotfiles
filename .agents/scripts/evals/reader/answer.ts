@@ -21,9 +21,6 @@ const optionsIn = (query: string): ReadonlyMap<string, string> => {
   return state.duplicate || state.values.size < 2 ? new Map() : state.values;
 };
 
-export const optionTextFor = (query: string, label: string): string | undefined =>
-  /^[A-F]$/u.test(label) ? optionsIn(query).get(label) : undefined;
-
 const selectedLabelOf = (reply: string): string => {
   const selected = /^Answer:[ \t]*([A-F]|NONE)$/u.exec(reply.trim().replace(/\r\n/gu, '\n'));
   return selected?.[1] ?? '';

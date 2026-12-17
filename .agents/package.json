@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@huggingface/tokenizers": "0.2.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@sanity/diff-match-patch": "3.2.1",
     "gray-matter": "4.0.3",
@@ -20,10 +19,10 @@
   "scripts": {
     "test": "bun run test:deps:ci & deps_pid=$!; bun run test:lint & lint_pid=$!; bun run test:unit:ci & unit_pid=$!; bun run test:type & type_pid=$!; wait $deps_pid; deps_status=$?; wait $lint_pid; lint_status=$?; wait $unit_pid; unit_status=$?; wait $type_pid; type_status=$?; [ $deps_status -eq 0 ] && [ $lint_status -eq 0 ] && [ $unit_status -eq 0 ] && [ $type_status -eq 0 ]",
     "test:deps:ci": "bun outdated | awk -F'[|│]' '{c=$3; l=$5; gsub(/[[:space:]*]/,\"\",c); gsub(/[[:space:]*]/,\"\",l)} !/--/ && c!=l' | grep -vE 'Package|Note' | sed -E 's/^[[:space:]]*│[[:space:]]*//; s/[[:space:]]*│[[:space:]]*/ | /g; s/[[:space:]]*│[[:space:]]*$//'",
-    "test:lint": "bun scripts/validate/skills.ts --format text && bun scripts/lint.ts --format text",
+    "test:lint": "bun scripts/validate/skills.ts --format text && bun scripts/validate/lint.ts --format text",
     "test:lint:biome": "biome check .",
     "test:type": "bun check && bun run test:type:hints",
-    "test:type:hints": "bun -e 'const { cli } = await import(\"./scripts/type-hints.ts\"); cli()'",
+    "test:type:hints": "bun -e 'const { cli } = await import(\"./scripts/validate/type-hints.ts\"); cli()'",
     "test:unit": "bun test --parallel .",
     "test:unit:ci": "CI=true bun run test:unit -- --reporter=dots"
   },

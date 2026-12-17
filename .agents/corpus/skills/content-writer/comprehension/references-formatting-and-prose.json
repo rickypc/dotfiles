@@ -93,10 +93,10 @@
       "split": "train"
     },
     {
-      "evidence": "For a\n`/md-compress` edit, finish this review before `begin`, then make the reviewed edit and run the\nreturned `finalize` immediately.",
+      "evidence": "For a\n`md-guard` edit, finish this review before `begin`, then make the reviewed edit and run the\nreturned `finalize` immediately.",
       "expected": "A",
       "id": "train-14",
-      "query": "A complete Markdown candidate is unsaved and will be written with `/md-compress begin`, one edit, and immediate `finalize`. When should the cue scan run?\nA) Scan the full candidate with `scan -` before `begin`, then edit and finalize immediately.\nB) Begin, edit, scan the changed paragraph, then finalize.\nC) Finalize first, then scan the saved file.\nD) Skip scanning because the guard checks protected tokens.",
+      "query": "A complete Markdown candidate is unsaved and will be written with `md-guard begin`, one edit, and immediate `finalize`. When should the cue scan run?\nA) Scan the full candidate with `scan -` before `begin`, then edit and finalize immediately.\nB) Begin, edit, scan the changed paragraph, then finalize.\nC) Finalize first, then scan the saved file.\nD) Skip scanning because the guard checks protected tokens.",
       "split": "train"
     }
   ],

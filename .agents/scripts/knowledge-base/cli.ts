@@ -19,24 +19,21 @@ import {
   recordSearchAccess,
   reportSessionAccess,
 } from '../../utils/knowledge-base/observability.js';
-import type { OkfMetadata } from '../../utils/okf.js';
-import { parseOkfConcept } from '../../utils/okf.js';
+import type { OkfMetadata } from '../../utils/knowledge-base/okf.js';
+import { parseOkfConcept } from '../../utils/knowledge-base/okf.js';
 import { bunExecutor } from '../../utils/process.js';
-import { defaultMoveSourceToTrash } from '../trash.js';
 import {
   admitAndCaptureConcept,
   type CaptureDependency,
   defaultCaptureDependency,
 } from './capture.js';
 import { conceptIndexPath, isKbConceptPath, renderDirectoryIndex } from './concept.js';
-import { importPlan, privateKnowledgeBaseRoot } from './import-plan.js';
+import { distillPlan } from './distill-plan.js';
+import { fileCommands } from './files-cli.js';
+import { type NarrowReceipt, narrowConcepts, renderNarrow } from './narrow.js';
 import { type ReconciliationPlan, reconcileConcepts } from './reconcile.js';
-import {
-  buildKbInfo,
-  searchKnowledgeBase,
-  searchKnowledgeBaseBatch,
-  searchKnowledgeBaseWithFallback,
-} from './search.js';
+import { assertDestinationScope, type ProjectScope, projectScopeOfCwd } from './scope.js';
+import { buildKbInfo, searchKnowledgeBase, searchKnowledgeBaseBatch } from './search.js';
 import {
   conceptAccessHits,
   type KnowledgeBaseTelemetry,
@@ -46,24 +43,18 @@ import {
 
 type BatchSearchDependency = typeof searchKnowledgeBaseBatch;
 
-type DiscoverDependency = typeof searchKnowledgeBaseWithFallback;
-
-type ImportDependency = typeof importPlan;
+type DistillDependency = typeof distillPlan;
 
 export interface KnowledgeBaseDependencies {
   readonly batchSearch: BatchSearchDependency;
   readonly capture: CaptureDependency;
   readonly cwd?: () => string;
-  readonly discover: DiscoverDependency;
+  readonly distiller: DistillDependency;
   readonly fileSystem?: FileSystem;
-  readonly importer: ImportDependency;
-  readonly moveSourceToTrash: MoveSourceToTrashDependency;
   readonly reconcile: ReconcileDependency;
   readonly search: SearchDependency;
   readonly telemetry?: KnowledgeBaseTelemetry;
 }
-
-type MoveSourceToTrashDependency = typeof defaultMoveSourceToTrash;
 
 type ReconcileDependency = typeof reconcileConcepts;
 
@@ -107,13 +98,6 @@ const queryOf = (words: readonly string[]): string => {
   return query;
 };
 
-const removeSourceOption: CommandBody<unknown>['options'] = {
-  'remove-source': {
-    description: 'Move the source plan to ~/.Trash/ after a successful import.',
-    type: 'boolean',
-  },
-};
-
 const sessionIdReadOption: CommandBody<unknown>['options'] = {
   'session-id': {
     description: 'Attach the harness session ID for later usefulness analysis.',
@@ -130,9 +114,7 @@ const sessionIdSearchOption: CommandBody<unknown>['options'] = {
 
 const defaultBatchSearchDependency: BatchSearchDependency = searchKnowledgeBaseBatch;
 
-const defaultDiscoverDependency: DiscoverDependency = searchKnowledgeBaseWithFallback;
-
-const defaultImportDependency: ImportDependency = importPlan;
+const defaultDistillDependency: DistillDependency = distillPlan;
 
 const defaultReconcileDependency: ReconcileDependency = reconcileConcepts;
 
@@ -141,9 +123,7 @@ const defaultSearchDependency: SearchDependency = searchKnowledgeBase;
 const defaultDependencies: KnowledgeBaseDependencies = {
   batchSearch: defaultBatchSearchDependency,
   capture: defaultCaptureDependency,
-  discover: defaultDiscoverDependency,
-  importer: defaultImportDependency,
-  moveSourceToTrash: defaultMoveSourceToTrash,
+  distiller: defaultDistillDependency,
   reconcile: defaultReconcileDependency,
   search: defaultSearchDependency,
 };
@@ -151,10 +131,16 @@ const defaultDependencies: KnowledgeBaseDependencies = {
 const captureRun = async (
   dependencies: KnowledgeBaseDependencies,
   [kbRoot = '', relativePath = '', metadataJson = '', body = '', evidence = '']: readonly string[],
+  input: ParsedInput,
 ) => {
   if (![kbRoot, relativePath, metadataJson, body, evidence].every(Boolean)) {
     throw new UsageError('Every capture argument must be non-empty.');
   }
+  assertDestinationScope(
+    relativePath,
+    await projectScopeFor(dependencies, input),
+    typeof input.values.project === 'string' ? input.values.project : undefined,
+  );
   const metadata = parseJsonInput(metadataJson, 'KB capture metadata') as OkfMetadata;
   return admitAndCaptureConcept(
     dependencies.fileSystem ?? nodeFileSystem,
@@ -175,25 +161,14 @@ const conceptIndexRun = ([value = '']: readonly string[]): string => {
   return conceptIndexPath(value);
 };
 
-const importPlanRun = async (
+const distillPlanRun = (
   dependencies: KnowledgeBaseDependencies,
   [planPath = '']: readonly string[],
-  input: ParsedInput,
-) => {
-  const absolutePlanPath = resolve((dependencies.cwd ?? (() => process.cwd()))(), planPath);
-  const receipt = await dependencies.importer(
+) =>
+  dependencies.distiller(
     dependencies.fileSystem ?? nodeFileSystem,
-    privateKnowledgeBaseRoot(),
-    absolutePlanPath,
-    dependencies.telemetry,
+    resolve((dependencies.cwd ?? (() => process.cwd()))(), planPath),
   );
-  const retiredTo =
-    input.values['remove-source'] === true
-      ? await dependencies.moveSourceToTrash(absolutePlanPath)
-      : undefined;
-  return { ...receipt, retiredTo };
-};
-
 const judgeUsefulnessRun = (
   dependencies: KnowledgeBaseDependencies,
   [kbRoot = '', sessionId = '']: readonly string[],
@@ -234,6 +209,7 @@ const readRun = (
 const reconcileRun = async (
   dependencies: KnowledgeBaseDependencies,
   [kbRoot = '', requestPath = '']: readonly string[],
+  input: ParsedInput,
 ) => {
   if (!requestPath.startsWith('/')) {
     throw new UsageError('The reconciliation request path must be absolute.');
@@ -243,6 +219,14 @@ const reconcileRun = async (
     await readText(fileSystem, requestPath),
     'KB reconciliation request',
   ) as ReconciliationPlan;
+  const projectScope = await projectScopeFor(dependencies, input);
+  for (const operation of plan.operations) {
+    assertDestinationScope(
+      operation.relativePath,
+      projectScope,
+      typeof input.values.project === 'string' ? input.values.project : undefined,
+    );
+  }
   return dependencies.reconcile(fileSystem, kbRoot, plan, dependencies.telemetry);
 };
 
@@ -273,45 +257,102 @@ const searchBatchRun = async (
   return results;
 };
 
+const projectOption: CommandBody<unknown>['options'] = {
+  project: {
+    description:
+      'The project scope: the project root path with dashes. Default: the root found from the working directory by its .git or package.json.',
+    type: 'string',
+  },
+  ...sessionIdSearchOption,
+};
+const projectScopeFor = async (
+  dependencies: KnowledgeBaseDependencies,
+  input: ParsedInput,
+): Promise<ProjectScope> => {
+  const found = await projectScopeOfCwd(
+    dependencies.fileSystem ?? nodeFileSystem,
+    (dependencies.cwd ?? (() => process.cwd()))(),
+  );
+  return typeof input.values.project === 'string'
+    ? { ...found, scope: input.values.project }
+    : found;
+};
+
+const scopeRun = async (
+  dependencies: KnowledgeBaseDependencies,
+  [kbRoot = '']: readonly string[],
+  input: ParsedInput,
+) => {
+  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
+  const found = await projectScopeFor(dependencies, input);
+  return {
+    ...found,
+    exists: await fileSystem.exists(`${kbRoot.replace(/\/$/u, '')}/${found.scope}`),
+    kbRoot,
+  };
+};
+
+const sessionIdOf = (input: ParsedInput): { sessionId?: string } => {
+  const value = input.values['session-id'];
+  return typeof value === 'string' && value ? { sessionId: value } : {};
+};
+
+const narrowRun = async (
+  dependencies: KnowledgeBaseDependencies,
+  kbRoot: string,
+  query: string,
+  input: ParsedInput,
+) => {
+  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
+  const project = (await projectScopeFor(dependencies, input)).scope;
+  const { receipt, shown } = await narrowConcepts(fileSystem, {
+    kbRoot,
+    matches: await dependencies.search(fileSystem, kbRoot, query),
+    query,
+    scopes: project === 'shared' ? ['shared'] : [project, 'shared'],
+  });
+  await dependencies.telemetry?.search(kbRoot, {
+    orderedHits: conceptAccessHits(shown),
+    query,
+    ...sessionIdOf(input),
+  });
+  return receipt;
+};
+
+const relatedRun = async (
+  dependencies: KnowledgeBaseDependencies,
+  kbRoot: string,
+  query: string,
+  input: ParsedInput,
+) => {
+  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
+  const [concepts, kbInfo] = await Promise.all([
+    dependencies.search(fileSystem, kbRoot, query),
+    buildKbInfo(fileSystem, kbRoot),
+  ]);
+  await dependencies.telemetry?.search(kbRoot, {
+    orderedHits: conceptAccessHits(concepts),
+    query,
+    ...sessionIdOf(input),
+  });
+  return { concepts, kbInfo };
+};
+
 const searchBody = (
   dependencies: KnowledgeBaseDependencies,
   related: boolean,
-): CommandBody<unknown> => {
-  const fileSystem = dependencies.fileSystem ?? nodeFileSystem;
-  return kbBody(
+): CommandBody<unknown> =>
+  kbBody(
     related
       ? 'Return the concepts related to a query together with the KB info.'
-      : 'Search the private KB, falling back to repository discovery.',
+      : 'Search the private KB: at most three concepts from the project scope and shared, each with a highlight.',
     '<kb-root> <query...>',
     [2, Number.POSITIVE_INFINITY],
-    prettyJson,
-    async ([kbRoot = '', ...words], input) => {
-      const query = queryOf(words);
-      const sessionValue = input.values['session-id'];
-      const sessionId = typeof sessionValue === 'string' ? sessionValue : undefined;
-      if (related) {
-        const [concepts, kbInfo] = await Promise.all([
-          dependencies.search(fileSystem, kbRoot, query),
-          buildKbInfo(fileSystem, kbRoot),
-        ]);
-        await dependencies.telemetry?.search(kbRoot, {
-          orderedHits: conceptAccessHits(concepts),
-          query,
-          ...(sessionId ? { sessionId } : {}),
-        });
-        return { concepts, kbInfo };
-      }
-      const receipt = await dependencies.discover(fileSystem, bunExecutor, kbRoot, query);
-      await dependencies.telemetry?.search(kbRoot, {
-        orderedHits: orderedSearchHitsForReceipt(receipt),
-        query,
-        ...(sessionId ? { sessionId } : {}),
-      });
-      return receipt;
-    },
-    sessionIdSearchOption,
+    related ? prettyJson : (data) => renderNarrow(data as NarrowReceipt),
+    ([kbRoot = '', ...words], input) =>
+      (related ? relatedRun : narrowRun)(dependencies, kbRoot, queryOf(words), input),
+    related ? sessionIdSearchOption : projectOption,
   );
-};
 
 const validateRun = async (
   dependencies: KnowledgeBaseDependencies,
@@ -328,12 +369,14 @@ export const createCommand = (
   const dependencies = { ...defaultDependencies, ...overrides };
   return {
     commands: {
+      ...fileCommands(),
       capture: kbBody(
         'Judge and capture one OKF concept, then refresh navigation indexes.',
         '<kb-root> <relative-path> <metadata-json> <body> <evidence>',
         [5, 5],
         compactJson,
-        (values) => captureRun(dependencies, values),
+        (values, input) => captureRun(dependencies, values, input),
+        projectOption,
       ),
       'concept-index': kbBody(
         'Print the index path of one KB concept path.',
@@ -342,13 +385,12 @@ export const createCommand = (
         plainText,
         (values) => conceptIndexRun(values),
       ),
-      'import-plan': kbBody(
-        'Import one completed plan; --remove-source moves the source plan to ~/.Trash/ after a successful import.',
+      'distill-plan': kbBody(
+        'Print the lesson material and the method for distilling one completed plan; writes nothing.',
         '<plan-path>',
         [1, 1],
-        prettyJson,
-        (values, input) => importPlanRun(dependencies, values, input),
-        removeSourceOption,
+        plainText,
+        (values) => distillPlanRun(dependencies, values),
       ),
       'judge-usefulness': kbBody(
         'Run the deterministic, evidence-bound usefulness judgment for one completed session.',
@@ -377,7 +419,8 @@ export const createCommand = (
         '<kb-root> <absolute-request-json-path>',
         [2, 2],
         compactJson,
-        (values) => reconcileRun(dependencies, values),
+        (values, input) => reconcileRun(dependencies, values, input),
+        projectOption,
       ),
       related: searchBody(dependencies, true),
       'render-index': kbBody(
@@ -393,6 +436,14 @@ export const createCommand = (
         [2, 2],
         prettyJson,
         (values) => reportRun(dependencies, values),
+      ),
+      scope: kbBody(
+        'Print the project scope for the working directory: the project root path with dashes.',
+        '<kb-root>',
+        [1, 1],
+        prettyJson,
+        (values, input) => scopeRun(dependencies, values, input),
+        projectOption,
       ),
       search: searchBody(dependencies, false),
       'search-batch': kbBody(
@@ -411,8 +462,10 @@ export const createCommand = (
         (values) => validateRun(dependencies, values),
       ),
     },
-    script: 'scripts/knowledge-base.ts',
-    summary: 'Private knowledge-base lookup, capture, reconciliation, and plan import.',
+    defaultCommand: 'find',
+    script: 'scripts/knowledge-base/index.ts',
+    summary:
+      'Code and context retrieval: find, open, list, inspect, edit, write, move and verify files; search, read, capture and reconcile private knowledge. Plain text by default; --format json prints the envelope.',
   };
 };
 

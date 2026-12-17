@@ -2,93 +2,11 @@ import { join } from 'node:path';
 import matter from 'gray-matter';
 import { errorMessage } from '../../../../utils/cli/errors.js';
 import type { FileSystem } from '../../../../utils/filesystem.js';
-import { keptSkillDirectoryNames } from '../../../../utils/scan-ignore.js';
-import type { Measurement, Verdict } from '../decide.js';
-import { decide } from '../decide.js';
-import type { SealedRow } from '../ledger.js';
-import type { MatrixCase } from '../matrix.js';
-import { casesFor, evaluateMatrix } from '../matrix.js';
+import { keptSkillDirectoryNames } from '../../../../utils/skill-manager/scan-ignore.js';
 import type { SkillCatalogEntry } from '../provider.js';
-import { DOCUMENT_INSTRUCTIONS, ROUTER_INSTRUCTIONS } from '../provider.js';
-import { sha256Hex } from '../seal.js';
 import { isRecord } from '../shared.js';
-import { readSnapshot } from '../snapshots.js';
 import { TriggerQuerySetError } from './errors.js';
 import { MeasurementError } from './measurement-error.js';
-
-export interface BlindBundle {
-  readonly boundary: string;
-  readonly catalog: readonly SkillCatalogEntry[];
-  readonly instructions: string;
-  readonly prompts: readonly BlindPrompt[];
-  readonly responseContract: string;
-}
-
-export interface BlindDocumentBundle {
-  readonly boundary: string;
-  readonly document: string;
-  readonly instructions: string;
-  readonly prompts: readonly BlindPrompt[];
-  readonly responseContract: string;
-}
-
-export interface BlindPrompt {
-  readonly query: string;
-  readonly query_id: string;
-  readonly run: number;
-}
-
-export interface EditorMeasurement {
-  readonly boundary: string;
-  readonly clear: boolean;
-  readonly runsPerQuery: number;
-  readonly skillName: string;
-  readonly train: SplitScore;
-  readonly trainQueries: readonly PerQueryRate[];
-  readonly validation: SplitScore;
-  readonly validationFailures: number;
-}
-
-export interface GateDecision {
-  readonly candidate: { readonly attempt: number; readonly sourceFingerprint: string };
-  readonly decision: 'accepted' | 'blocked';
-  readonly gained: SplitCounts;
-  readonly reason: string;
-  readonly regressed: SplitCounts;
-}
-
-export interface GateOptions {
-  readonly hardFailure?: string;
-  readonly requireGain: boolean;
-}
-
-export interface LedgerEntry extends LedgerEntryInput, SealedRow {}
-
-export interface LedgerEntryInput {
-  readonly attempt: number;
-  readonly boundary: string;
-  readonly hardFailure?: string;
-  readonly matrixFingerprint: string;
-  readonly measurement: TriggerMeasurement;
-  readonly rejected?: RejectedEdit;
-  readonly sourceFingerprint: string;
-  readonly status: LedgerStatus;
-  readonly timestamp: string;
-}
-
-export type LedgerStatus = 'applied' | 'attempt' | 'baseline' | 'post-change' | 'rollback';
-
-export interface PerQueryRate {
-  readonly detail?: string;
-  readonly hits: number;
-  readonly id: string;
-  readonly passed: boolean;
-  readonly rate: number;
-  readonly runs: number;
-  readonly shouldTrigger: boolean;
-  readonly split: QuerySplit;
-  readonly unstable: boolean;
-}
 
 interface QuerySetEnvelope {
   readonly kind: QuerySetKind;
@@ -103,42 +21,9 @@ export type QuerySetKind = 'comprehension' | 'routing';
 
 export type QuerySplit = 'train' | 'validation';
 
-export interface RejectedEdit {
-  readonly changeSummary: string;
-  readonly gainedIds: readonly string[];
-  readonly reason: string;
-  readonly regressedIds: readonly string[];
-}
-
-export interface RouterAnswerRecord {
-  readonly queryId: string;
-  readonly run: number;
-  readonly skillName: string;
-}
-
-export interface SplitCounts {
-  readonly train: number;
-  readonly validation: number;
-}
-
-export interface SplitScore {
-  readonly passedQueries: number;
-  readonly score: number;
-  readonly totalQueries: number;
-}
-
 interface StringScanner {
   escaped: boolean;
   inString: boolean;
-}
-
-export interface TriggerMeasurement {
-  readonly boundary: string;
-  readonly perQuery: readonly PerQueryRate[];
-  readonly runsPerQuery: number;
-  readonly skillName: string;
-  readonly train: SplitScore;
-  readonly validation: SplitScore;
 }
 
 export interface TriggerQuery {
@@ -162,8 +47,6 @@ export interface TriggerQuerySet {
 
 export { TriggerQuerySetError } from './errors.js';
 export { MeasurementError } from './measurement-error.js';
-
-const IN_SESSION_BOUNDARY = 'in-session';
 
 const querySplits: Readonly<Record<QuerySplit, true>> = { train: true, validation: true };
 
@@ -209,50 +92,8 @@ const structuralCharacters = new Set([
   'n',
 ]);
 
-const NO_COUNTS: SplitCounts = { train: 0, validation: 0 };
-
 export const activeQueriesOf = (querySet: TriggerQuerySet): readonly TriggerQuery[] =>
   querySet.queries.filter(({ retired }) => retired === undefined);
-
-const answerLetterOf = (raw: string): string =>
-  raw
-    .trim()
-    .replace(/^[\s"'`*([]+|[\s"'`*)\].:]+$/gu, '')
-    .toUpperCase();
-
-export const baselineEntryFor = (entries: readonly LedgerEntry[]): LedgerEntry | undefined =>
-  entries.findLast(({ status }) => status === 'baseline');
-
-const blindPromptsFor = (querySet: TriggerQuerySet): readonly BlindPrompt[] =>
-  activeQueriesOf(querySet).flatMap(({ id, query }) =>
-    Array.from({ length: querySet.runsPerQuery }, (_, runIndex) => ({
-      query,
-      query_id: id,
-      run: runIndex + 1,
-    })),
-  );
-
-export const blindBundleFor = (
-  querySet: TriggerQuerySet,
-  catalog: readonly SkillCatalogEntry[],
-): BlindBundle => ({
-  boundary: IN_SESSION_BOUNDARY,
-  catalog,
-  instructions: ROUTER_INSTRUCTIONS,
-  prompts: blindPromptsFor(querySet),
-  responseContract: 'one JSON object per line with query_id, run, and skill_name fields',
-});
-
-export const blindDocumentBundleFor = (
-  querySet: TriggerQuerySet,
-  document: string,
-): BlindDocumentBundle => ({
-  boundary: IN_SESSION_BOUNDARY,
-  document,
-  instructions: DOCUMENT_INSTRUCTIONS,
-  prompts: blindPromptsFor(querySet),
-  responseContract: 'one JSON object per line with query_id, run, and answer fields',
-});
 
 const comprehensionAnswerFrom = (
   entry: Record<string, unknown>,
@@ -276,21 +117,6 @@ const comprehensionAnswerFrom = (
   }
   return expected;
 };
-
-const NO_PROBES = { trainFailed: [], trainPassed: [], validationPassed: 0, validationTotal: 0 };
-
-export const editorMeasurementOf = (measurement: TriggerMeasurement): EditorMeasurement => ({
-  boundary: measurement.boundary,
-  clear: measurement.perQuery.every(({ passed }) => passed),
-  runsPerQuery: measurement.runsPerQuery,
-  skillName: measurement.skillName,
-  train: measurement.train,
-  trainQueries: measurement.perQuery.filter(({ split }) => split === 'train'),
-  validation: measurement.validation,
-  validationFailures: measurement.perQuery.filter(
-    ({ passed, split }) => split === 'validation' && !passed,
-  ).length,
-});
 
 const frontmatterString = (parsed: matter.GrayMatterFile<string>, key: string): string => {
   const value = (parsed.data as Record<string, unknown>)[key];
@@ -325,26 +151,6 @@ export const buildSkillCatalog = async (
   return catalog.sort((left, right) => left.name.localeCompare(right.name, 'en'));
 };
 
-export const candidateDescriptionOf = (skillSource: string): string =>
-  frontmatterString(matter(skillSource), 'description');
-
-const gateDecisionOf = (candidate: LedgerEntryInput, verdict: Verdict): GateDecision => ({
-  candidate: { attempt: candidate.attempt, sourceFingerprint: candidate.sourceFingerprint },
-  decision: verdict.accepted ? 'accepted' : 'blocked',
-  gained: verdict.gained ?? NO_COUNTS,
-  reason: verdict.reason ?? verdict.problems.join(' '),
-  regressed: verdict.regressed ?? NO_COUNTS,
-});
-
-const hitFor = (
-  querySet: TriggerQuerySet,
-  triggerQuery: TriggerQuery,
-  record: RouterAnswerRecord,
-): boolean =>
-  querySet.kind === 'comprehension'
-    ? answerLetterOf(record.skillName) === triggerQuery.expected
-    : record.skillName === querySet.skillName;
-
 const kindFrom = (
   parsed: Record<string, unknown>,
   sourcePath: string,
@@ -365,105 +171,8 @@ const kindFrom = (
   return { kind, target };
 };
 
-export const ledgerEntriesForSubject = (
-  entries: readonly LedgerEntry[],
-  skillName: string,
-): readonly LedgerEntry[] =>
-  entries.filter(({ measurement }) => measurement.skillName === skillName);
-
-const letterSpreadProblems = (inSplit: readonly TriggerQuery[], split: string): string[] => {
-  const counts = new Map<string, number>();
-  for (const { expected } of inSplit) {
-    counts.set(expected ?? '', (counts.get(expected ?? '') ?? 0) + 1);
-  }
-  return inSplit.length >= 4 && Math.max(...counts.values()) * 2 > inSplit.length
-    ? [`Split ${split} uses one answer letter for more than half of its probes.`]
-    : [];
-};
-
-export const matrixFingerprintForQuerySet = (querySet: TriggerQuerySet): string =>
-  sha256Hex(
-    JSON.stringify({
-      kind: querySet.kind,
-      queries: querySet.queries
-        .map(({ expected, id, query, retired, shouldTrigger, split }) => ({
-          expected,
-          id,
-          query,
-          retired,
-          shouldTrigger,
-          split,
-        }))
-        .sort((left, right) => left.id.localeCompare(right.id, 'en')),
-      runsPerQuery: querySet.runsPerQuery,
-      skillName: querySet.skillName,
-      target: querySet.target,
-    }),
-  );
-
 const normalizedQuery = (query: string): string =>
   query.trim().toLowerCase().replaceAll(/\s+/gu, ' ');
-
-export const parseResponses = (
-  content: string,
-  sourcePath: string,
-): readonly RouterAnswerRecord[] => {
-  const records = content
-    .split('\n')
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0)
-    .map((line, index) => {
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(line);
-      } catch {
-        throw new MeasurementError(`${sourcePath}:${index + 1} is not valid JSON.`);
-      }
-      if (!isRecord(parsed)) {
-        throw new MeasurementError(`${sourcePath}:${index + 1} is not a router answer object.`);
-      }
-      const queryId = nonEmptyString(parsed.query_id ?? parsed.id);
-      const skillName = nonEmptyString(parsed.skill_name ?? parsed.answer);
-      const run = parsed.run;
-      if (!queryId || !skillName || typeof run !== 'number' || !Number.isSafeInteger(run)) {
-        throw new MeasurementError(
-          `${sourcePath}:${index + 1} requires query_id, run, and skill_name fields.`,
-        );
-      }
-      return { queryId, run, skillName };
-    });
-  const seen = new Set<string>();
-  for (const record of records) {
-    const key = `${record.queryId}#${record.run}`;
-    if (seen.has(key)) {
-      throw new MeasurementError(`${sourcePath}: duplicate router answer ${key}.`);
-    }
-    seen.add(key);
-  }
-  return records;
-};
-
-export const loadResponses = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  path: string,
-): Promise<readonly RouterAnswerRecord[]> => {
-  try {
-    return parseResponses(await fileSystem.readFile(path, 'utf8'), path);
-  } catch (error) {
-    if (error instanceof MeasurementError) {
-      throw error;
-    }
-    throw new MeasurementError(
-      `${path}: the router responses file is missing; no fabricated answers are accepted.`,
-    );
-  }
-};
-
-export const plansIndexFor = (agentsRoot: string): string =>
-  agentsRoot.replace(/^\/+/u, '').replaceAll('/', '-');
-
-export const defaultLedgerRootFor = (agentsRoot: string): string =>
-  join(agentsRoot, 'plans', plansIndexFor(agentsRoot), 'quality');
 
 const polarityProblems = (inSplit: readonly TriggerQuery[], split: string): string[] => {
   const positives = inSplit.filter(({ shouldTrigger }) => shouldTrigger).length;
@@ -473,276 +182,6 @@ const polarityProblems = (inSplit: readonly TriggerQuery[], split: string): stri
         `Split ${split} needs at least two should-trigger and two near-miss queries and at least one third of each polarity (${positives} positive, ${negatives} negative).`,
       ]
     : [];
-};
-
-const probesOf = (measurement: TriggerMeasurement): Measurement => ({
-  ...NO_PROBES,
-  probes: measurement.perQuery.map(({ id, passed, split }) => ({ id, passed, split })),
-});
-
-export const decideNeverWorseGate = (
-  baseline: LedgerEntry,
-  candidate: LedgerEntryInput,
-  options: GateOptions = { requireGain: true },
-): GateDecision =>
-  gateDecisionOf(
-    candidate,
-    decide(probesOf(candidate.measurement), probesOf(baseline.measurement), {
-      fingerprintChanged: false,
-      perProbe: {
-        hardFailure: options.hardFailure,
-        matrixChanged: candidate.matrixFingerprint !== baseline.matrixFingerprint,
-        requireGain: options.requireGain,
-        sourceIdentical: candidate.sourceFingerprint === baseline.sourceFingerprint,
-      },
-    }),
-  );
-
-// Both gates are policies on the one core decide; only the printed shape stays training-owned.
-export const decideRollbackGate = (
-  baseline: LedgerEntry,
-  candidate: LedgerEntryInput,
-): GateDecision =>
-  gateDecisionOf(
-    candidate,
-    decide(probesOf(baseline.measurement), probesOf(baseline.measurement), {
-      fingerprintChanged: false,
-      restore: { restored: candidate.sourceFingerprint === baseline.sourceFingerprint },
-    }),
-  );
-
-const queryDifferencesOf = (
-  baseline: LedgerEntry,
-  candidate: LedgerEntryInput,
-): { readonly gains: readonly PerQueryRate[]; readonly regressions: readonly PerQueryRate[] } => {
-  const baselineById = new Map(baseline.measurement.perQuery.map((query) => [query.id, query]));
-  const candidateById = new Map(candidate.measurement.perQuery.map((query) => [query.id, query]));
-  return {
-    gains: candidate.measurement.perQuery.filter(
-      (query) => query.passed && !baselineById.get(query.id)?.passed,
-    ),
-    regressions: baseline.measurement.perQuery.filter(
-      (query) => query.passed && !candidateById.get(query.id)?.passed,
-    ),
-  };
-};
-
-const queryPassed = (hits: number, runs: number, shouldTrigger: boolean): boolean =>
-  runs > 0 && (shouldTrigger ? hits === runs : hits === 0);
-
-export const queryRatchetViolations = (
-  previous: TriggerQuerySet,
-  next: TriggerQuerySet,
-): readonly string[] => {
-  const nextById = new Map(next.queries.map((query) => [query.id, query]));
-  const violations = previous.queries.flatMap((query) => {
-    const kept = nextById.get(query.id);
-    if (!kept) {
-      return [`Query ${query.id} was removed.`];
-    }
-    return kept.query === query.query
-      && kept.shouldTrigger === query.shouldTrigger
-      && kept.split === query.split
-      && kept.expected === query.expected
-      ? []
-      : [`Query ${query.id} was changed.`];
-  });
-  if (previous.skillName !== next.skillName) {
-    violations.push('The skill name changed.');
-  }
-  if (previous.kind !== next.kind || previous.target !== next.target) {
-    violations.push('The query-set kind or target changed.');
-  }
-  if (previous.runsPerQuery > next.runsPerQuery) {
-    violations.push('The runs per query decreased.');
-  }
-  return violations;
-};
-
-const rateFor = (hits: number, runs: number): number => (runs === 0 ? 0 : hits / runs);
-
-export const readBaselineSnapshot = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  snapshotRoot: string,
-  baseline: LedgerEntry,
-): Promise<string> => {
-  try {
-    return await readSnapshot(fileSystem, snapshotRoot, baseline.sourceFingerprint, sha256Hex);
-  } catch (error) {
-    throw new MeasurementError(
-      `The baseline snapshot is missing, so the edit size cannot be measured: ${errorMessage(error)}`,
-    );
-  }
-};
-
-export const rejectedEditFor = (
-  baseline: LedgerEntry,
-  candidate: LedgerEntryInput,
-  decision: GateDecision,
-  changeSummary: string,
-): RejectedEdit | undefined => {
-  if (decision.decision !== 'blocked') {
-    return undefined;
-  }
-  const { gains, regressions } = queryDifferencesOf(baseline, candidate);
-  return {
-    changeSummary,
-    gainedIds: gains.map(({ id }) => id),
-    reason: decision.reason,
-    regressedIds: regressions.map(({ id }) => id),
-  };
-};
-
-const scoreOf = (values: readonly PerQueryRate[]): SplitScore => ({
-  passedQueries: values.filter(({ passed }) => passed).length,
-  score: values.length === 0 ? 0 : values.filter(({ passed }) => passed).length / values.length,
-  totalQueries: values.length,
-});
-
-export const measurementFromRecords = (
-  querySet: TriggerQuerySet,
-  records: readonly RouterAnswerRecord[],
-  boundary: string = IN_SESSION_BOUNDARY,
-): TriggerMeasurement => {
-  const byQuery = new Map<string, RouterAnswerRecord[]>();
-  for (const record of records) {
-    const existing = byQuery.get(record.queryId);
-    if (existing) {
-      existing.push(record);
-    } else {
-      byQuery.set(record.queryId, [record]);
-    }
-  }
-  const active = activeQueriesOf(querySet);
-  const perQuery: PerQueryRate[] = active.map((triggerQuery) => {
-    const queryRecords = (byQuery.get(triggerQuery.id) ?? []).filter(
-      (record) => Number.isSafeInteger(record.run) && record.run >= 1,
-    );
-    const hits = queryRecords.filter((record) => hitFor(querySet, triggerQuery, record)).length;
-    const runs = queryRecords.length;
-    return {
-      hits,
-      id: triggerQuery.id,
-      passed: queryPassed(hits, runs, triggerQuery.shouldTrigger),
-      rate: rateFor(hits, runs),
-      runs,
-      shouldTrigger: triggerQuery.shouldTrigger,
-      split: triggerQuery.split,
-      unstable: hits !== 0 && hits !== runs,
-    };
-  });
-  const missingRuns = active.flatMap((triggerQuery, index) => {
-    const runs = perQuery[index]?.runs ?? 0;
-    return runs === querySet.runsPerQuery
-      ? []
-      : [`${triggerQuery.id} has ${runs} of ${querySet.runsPerQuery} runs`];
-  });
-  if (missingRuns.length > 0) {
-    throw new MeasurementError(`Incomplete router answers: ${missingRuns.join('; ')}.`);
-  }
-  const splitQueries = perQuery.filter(({ split }) => split === 'train');
-  const validationQueries = perQuery.filter(({ split }) => split === 'validation');
-  const needsValidation = querySet.kind !== 'comprehension';
-  if (splitQueries.length === 0 || (needsValidation && validationQueries.length === 0)) {
-    throw new MeasurementError(
-      needsValidation
-        ? 'A trigger query set requires train and validation queries.'
-        : 'A comprehension set requires train queries.',
-    );
-  }
-  return {
-    boundary,
-    perQuery,
-    runsPerQuery: querySet.runsPerQuery,
-    skillName: querySet.skillName,
-    train: scoreOf(splitQueries),
-    validation: scoreOf(validationQueries),
-  };
-};
-
-// A comprehension set may retire its whole validation split; a routing set may not.
-const splitBalanceProblems = (
-  kind: TriggerQuerySet['kind'],
-  split: QuerySplit,
-  active: readonly TriggerQuery[],
-): readonly string[] => {
-  const inSplit = active.filter((query) => query.split === split);
-  if (kind !== 'comprehension') {
-    return polarityProblems(inSplit, split);
-  }
-  return split === 'validation' && inSplit.length === 0
-    ? []
-    : [
-        ...(inSplit.length < 2 ? [`Split ${split} needs at least two probes.`] : []),
-        ...letterSpreadProblems(inSplit, split),
-      ];
-};
-
-export const querySetBalanceProblems = (querySet: TriggerQuerySet): readonly string[] => {
-  const problems: string[] = [];
-  const seen = new Set<string>();
-  const active = activeQueriesOf(querySet);
-  for (const { id, query } of active) {
-    const key = normalizedQuery(query);
-    if (seen.has(key)) {
-      problems.push(`Query ${id} duplicates the text of an earlier query.`);
-    }
-    seen.add(key);
-  }
-  for (const split of ['train', 'validation'] as const) {
-    problems.push(...splitBalanceProblems(querySet.kind, split, active));
-  }
-  return problems;
-};
-
-const CONTRACT_BOUNDARY = 'deterministic-matrix';
-
-const contractRecordsFor = (
-  cases: readonly MatrixCase[],
-  visibility: 'candidate' | 'challenge',
-  sourceText: string,
-): PerQueryRate[] => {
-  const split: QuerySplit = visibility === 'candidate' ? 'train' : 'validation';
-  return evaluateMatrix(casesFor(cases, visibility), {
-    delegatedChecks: {},
-    ownedFiles: new Set(),
-    text: sourceText,
-  }).map(({ detail, name, status }) => {
-    const passed = status === 'passed';
-    return {
-      ...(!passed && split === 'train' ? { detail } : {}),
-      hits: passed ? 1 : 0,
-      id: name,
-      passed,
-      rate: passed ? 1 : 0,
-      runs: 1,
-      shouldTrigger: true,
-      split,
-      unstable: false,
-    };
-  });
-};
-
-export const measurementFromMatrix = (
-  skillName: string,
-  cases: readonly MatrixCase[],
-  sourceText: string,
-): TriggerMeasurement => {
-  const train = contractRecordsFor(cases, 'candidate', sourceText);
-  const validation = contractRecordsFor(cases, 'challenge', sourceText);
-  if (train.length === 0 || validation.length === 0) {
-    throw new MeasurementError(
-      'A contract matrix requires candidate and challenge assertions to measure.',
-    );
-  }
-  return {
-    boundary: CONTRACT_BOUNDARY,
-    perQuery: [...train, ...validation],
-    runsPerQuery: 1,
-    skillName,
-    train: scoreOf(train),
-    validation: scoreOf(validation),
-  };
 };
 
 const scanStringChar = (scanner: StringScanner, character: string): void => {
@@ -791,27 +230,34 @@ const parseJson = (content: string, sourcePath: string): Record<string, unknown>
   }
 };
 
-export const selectWinningAttempt = (
-  entries: readonly LedgerEntry[],
-  baseline: LedgerEntry,
-): LedgerEntry | undefined => {
-  const attempts = entries.filter(({ status }) => status === 'attempt');
-  const accepted = attempts
-    .map((entry) => ({
-      decision: decideNeverWorseGate(baseline, entry, {
-        hardFailure: entry.hardFailure,
-        requireGain: true,
-      }),
-      entry,
-    }))
-    .filter(({ decision }) => decision.decision === 'accepted')
-    .map(({ entry }) => entry);
-  return accepted.sort(
-    (left, right) =>
-      right.measurement.validation.score - left.measurement.validation.score
-      || right.measurement.train.score - left.measurement.train.score
-      || left.attempt - right.attempt,
-  )[0];
+// A routing set keeps balanced polarity per split. A comprehension set has no balance rule: it is
+// measured as one rate, so no split minimum or answer-letter spread applies.
+const splitBalanceProblems = (
+  kind: TriggerQuerySet['kind'],
+  split: QuerySplit,
+  active: readonly TriggerQuery[],
+): readonly string[] =>
+  kind === 'comprehension'
+    ? []
+    : polarityProblems(
+        active.filter((query) => query.split === split),
+        split,
+      );
+export const querySetBalanceProblems = (querySet: TriggerQuerySet): readonly string[] => {
+  const problems: string[] = [];
+  const seen = new Set<string>();
+  const active = activeQueriesOf(querySet);
+  for (const { id, query } of active) {
+    const key = normalizedQuery(query);
+    if (seen.has(key)) {
+      problems.push(`Query ${id} duplicates the text of an earlier query.`);
+    }
+    seen.add(key);
+  }
+  for (const split of ['train', 'validation'] as const) {
+    problems.push(...splitBalanceProblems(querySet.kind, split, active));
+  }
+  return problems;
 };
 
 const splitFrom = (entry: Record<string, unknown>, id: string, sourcePath: string): QuerySplit => {
@@ -927,12 +373,3 @@ export const loadTriggerQuerySet = async (
   }
   return parseTriggerQuerySet(content, path);
 };
-
-export const withCandidateDescription = (
-  catalog: readonly SkillCatalogEntry[],
-  name: string,
-  description: string,
-): readonly SkillCatalogEntry[] =>
-  [...catalog.filter((entry) => entry.name !== name), { description, name }].sort((left, right) =>
-    left.name.localeCompare(right.name, 'en'),
-  );

@@ -7,7 +7,7 @@ import type { CliContext } from '../../../utils/cli/context.js';
 import * as realCli from '../../../utils/cli/index.js';
 import { runCommand } from '../../../utils/cli/index.js';
 import * as realSteps from '../../../utils/plans/steps.js';
-import { planPath, stepLine, validPlan } from './plan-fixture.js';
+import { planPath, stepLine, validPlan } from '../../helper/plan-fixture.js';
 
 // Importing the SUT as a module keeps its Bun.argv CLI dispatch inert; the run() tests inject
 // read and stat so the process filesystem and console are never touched, and every module the SUT

@@ -113,18 +113,3 @@ export const createBunExecutor =
   };
 
 export const bunExecutor = createBunExecutor(Bun.spawn as unknown as BunSpawner);
-
-export const requireSuccess = (spec: CommandSpec, result: CommandResult): CommandResult => {
-  if (result.code !== 0) {
-    const rendered = [result.stdout, result.stderr].filter(Boolean).join('\n');
-    throw new Error(
-      `${spec.command} exited with code ${result.code}${rendered ? `: ${rendered}` : ''}`,
-    );
-  }
-  return result;
-};
-
-export const execute = async (
-  executor: CommandExecutor,
-  spec: CommandSpec,
-): Promise<CommandResult> => requireSuccess(spec, await executor(spec));

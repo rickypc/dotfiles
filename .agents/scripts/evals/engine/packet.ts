@@ -37,5 +37,3 @@ export const createActionPacket = (input: ActionPacketInput): ActionPacket => {
   }
   return { ...input, packetFingerprint: sha256Hex(JSON.stringify(input)) };
 };
-
-export const renderActionPacket = (packet: ActionPacket): string => JSON.stringify(packet, null, 2);

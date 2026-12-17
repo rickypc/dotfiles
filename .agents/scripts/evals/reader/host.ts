@@ -2,11 +2,13 @@ import { unlink } from 'node:fs/promises';
 import { createServer, type Socket as NetSocket } from 'node:net';
 import path from 'node:path';
 import { READER_REASONS } from './exit-reasons.js';
+import { createFrameDecoder, encodeFrame } from './host-frame.js';
 import {
   answerAll,
   buildMessages,
   defaultDependencies,
   EXIT_CODES,
+  kvCapacityFor,
   loadForPool,
   MAX_CONTEXT_TOKENS,
   MAX_NEW_TOKENS,
@@ -73,6 +75,7 @@ type HostServer = ReturnType<HostListen>;
 
 interface HostSlot {
   busy: boolean;
+  capacity: number;
   load: Promise<void> | undefined;
   loadMs: number;
   model: ModelHandle | undefined;
@@ -96,36 +99,6 @@ export interface MainOverrides {
   readonly stdin?: HostStdin;
 }
 
-const FRAME_HEADER_BYTES = 4;
-
-export const createFrameDecoder = (): ((chunk: Buffer) => readonly unknown[]) => {
-  let buffer = Buffer.alloc(0);
-  return (chunk) => {
-    buffer = Buffer.concat([buffer, chunk]);
-    const frames: unknown[] = [];
-    while (buffer.length >= FRAME_HEADER_BYTES) {
-      const length = buffer.readUInt32BE(0);
-      if (buffer.length < FRAME_HEADER_BYTES + length) {
-        break;
-      }
-      frames.push(
-        JSON.parse(
-          buffer.subarray(FRAME_HEADER_BYTES, FRAME_HEADER_BYTES + length).toString('utf8'),
-        ),
-      );
-      buffer = buffer.subarray(FRAME_HEADER_BYTES + length);
-    }
-    return frames;
-  };
-};
-
-export const encodeFrame = (frame: unknown): Buffer => {
-  const payload = Buffer.from(JSON.stringify(frame), 'utf8');
-  const header = Buffer.alloc(FRAME_HEADER_BYTES);
-  header.writeUInt32BE(payload.length, 0);
-  return Buffer.concat([header, payload]);
-};
-
 export const hostUsage = (): string =>
   'Usage: bun <agents-root>/scripts/evals/reader/host.ts --socket <absolute-socket-path> '
   + '--instances <positive-integer> --capacity <positive-integer-token-count>';
@@ -134,11 +107,14 @@ const loadSlot = async (
   slot: HostSlot,
   runtime: HostRuntime,
   bundle: ReaderBundle,
+  capacity: number,
 ): Promise<void> => {
   const started = runtime.deps.now();
-  const loaded = await loadForPool(runtime.deps, bundle, runtime.capacity);
+  // The provider limiter owns admission, so the host logs its memory figures and never refuses.
+  const loaded = await loadForPool(runtime.deps, bundle, capacity, false);
   const loadedAt = runtime.deps.now();
   await loaded.model.warmup();
+  slot.capacity = loaded.capacity;
   slot.model = loaded.model;
   slot.provenance = loaded.provenance;
   slot.loadMs = loadedAt - started;
@@ -165,10 +141,10 @@ const answerOn = async (
 ): Promise<HostResponseFrame> => {
   const model = slot.model as ModelHandle;
   const needed = neededFor(bundle, model);
-  if (needed > runtime.capacity) {
+  if (needed > slot.capacity) {
     return {
       error: {
-        message: `The document needs ${needed} tokens but the context capacity is ${runtime.capacity} (model limit ${MAX_CONTEXT_TOKENS}).`,
+        message: `The document needs ${needed} tokens but the context capacity is ${slot.capacity} (model limit ${MAX_CONTEXT_TOKENS}).`,
         reason: 'too-long',
       },
     };
@@ -176,7 +152,7 @@ const answerOn = async (
   const started = runtime.deps.now();
   const { lines, rawLines, timings } = await answerAll(model, bundle, runtime.deps);
   return {
-    context: { capacity: runtime.capacity, needed },
+    context: { capacity: slot.capacity, needed },
     generationMs: runtime.deps.now() - started,
     lines,
     loadMs: slot.loadMs,
@@ -250,6 +226,24 @@ export const parseHostArguments = (
   return { capacity, instances, socketPath };
 };
 
+// Each document gets its own KV capacity, never above the host ceiling; a slot only grows.
+const prepareSlot = async (
+  slot: HostSlot,
+  runtime: HostRuntime,
+  bundle: ReaderBundle,
+): Promise<void> => {
+  const wanted = Math.min(runtime.capacity, kvCapacityFor(bundle));
+  if (slot.model !== undefined && slot.capacity >= wanted) {
+    return;
+  }
+  if (slot.model !== undefined) {
+    await slot.model.dispose?.();
+    slot.model = undefined;
+    slot.load = undefined;
+  }
+  slot.load ??= loadSlot(slot, runtime, bundle, wanted);
+  await slot.load;
+};
 const reasonOf = (error: unknown): string =>
   error instanceof ReaderError ? (READER_REASONS[error.exitCode] ?? 'failure') : 'failure';
 
@@ -292,12 +286,8 @@ const acquireSlot = async (runtime: HostRuntime, bundle: ReaderBundle): Promise<
       continue;
     }
     slot.busy = true;
-    if (slot.model !== undefined) {
-      return slot;
-    }
-    slot.load ??= loadSlot(slot, runtime, bundle);
     try {
-      await slot.load;
+      await prepareSlot(slot, runtime, bundle);
       return slot;
     } catch (error) {
       slot.busy = false;
@@ -383,6 +373,7 @@ export const serveHost = async (options: HostOptions): Promise<void> => {
   validateHostOptions(instances, capacity, socketPath);
   const slots: HostSlot[] = Array.from({ length: instances }, () => ({
     busy: false,
+    capacity: 0,
     load: undefined,
     loadMs: 0,
     model: undefined,
@@ -454,3 +445,5 @@ export const runHostMain = (argv: readonly string[], isMain: boolean): void => {
 };
 
 void runHostMain(process.argv.slice(2), import.meta.main);
+
+export { createFrameDecoder, encodeFrame };

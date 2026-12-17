@@ -1,0 +1,47 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "For `<project-root>/scripts/run.ts`, use `<project-root>/tests/scripts/run.test.ts`; keep the `scripts/` subfolder after `tests/`.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "The SUT is <project-root>/scripts/run.ts and the nearest package.json is in <project-root>. Where must the canonical test go?\nA) <project-root>/scripts/run.test.ts\nB) <project-root>/tests/run.test.ts\nC) <project-root>/tests/scripts/run.test.ts\nD) <project-root>/__tests__/scripts/run.spec.ts",
+      "split": "train"
+    },
+    {
+      "evidence": "Never copy or symlink the SUT to satisfy a path convention.",
+      "expected": "A",
+      "id": "train-02",
+      "query": "The test path convention does not match where the SUT lives. An agent considers a shortcut. What is allowed?\nA) Neither copying nor symlinking the SUT; use the canonical test path\nB) Copy the SUT next to the test\nC) Symlink the SUT into the tests folder\nD) Move the SUT into the tests folder",
+      "split": "train"
+    },
+    {
+      "evidence": "The default scope is `isolated-unit`.",
+      "expected": "B",
+      "id": "train-12",
+      "query": "Which test scope does the skill use by default?\nA) shared-suite-integration\nB) isolated-unit\nC) browser-runtime\nD) full-integration",
+      "split": "train"
+    },
+    {
+      "evidence": "local relative modules are not registered with `mock.module()`, and process/filesystem/network/package/global boundaries still require explicit mocks",
+      "expected": "B",
+      "id": "train-17",
+      "query": "The scope is shared-suite-integration. The SUT imports ./local-helper.ts (a local relative module) and node:child_process. How are they handled?\nA) Both get mock.module() registrations\nB) The local helper stays real with no mock.module() registration; child_process gets an explicit mock\nC) Both stay real because the scope is an integration test\nD) The local helper is mocked; child_process stays real",
+      "split": "train"
+    },
+    {
+      "evidence": "use its declared canonical source and test root and record that ownership exception in the matrix.",
+      "expected": "B",
+      "id": "train-23",
+      "query": "The SUT is a declared globally owned SUT. Where is the ownership exception recorded?\nA) In a suppression comment inside the test file\nB) In the behavior matrix\nC) In the full-gate receipt\nD) In the shared-consumer impact map",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "bun-test-generator--references-paths-and-scope",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/bun-test-generator/references/paths-and-scope.md"
+}

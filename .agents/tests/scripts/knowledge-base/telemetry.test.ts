@@ -11,12 +11,13 @@ import {
   renderOkfConcept,
   searchKnowledgeBase,
   searchKnowledgeBaseWithFallback,
-} from '../../../scripts/knowledge-base.js';
+} from '../../../scripts/knowledge-base/index.js';
+import { orderedSearchHitsForReceipt } from '../../../scripts/knowledge-base/telemetry.js';
 import type { DirectoryEntry, FileSystem } from '../../../utils/filesystem.js';
-import type { LocalRagEnvelope } from '../../../utils/local-rag/index.js';
-import type { OkfMetadata } from '../../../utils/okf.js';
+import type { KnowledgeBaseEnvelope } from '../../../utils/knowledge-base/index.js';
+import type { OkfMetadata } from '../../../utils/knowledge-base/okf.js';
 import type { CommandExecutor } from '../../../utils/process.js';
-import { runKnowledgeBase as run } from '../../support/knowledge-base.js';
+import { runKnowledgeBase as run } from '../../helper/knowledge-base.js';
 
 const homedir = mock(() => '/home/kb-test');
 const processBoundary = mock(() => '/workspace');
@@ -65,11 +66,9 @@ const runWithOverrides = (
     write,
     overrides.capture,
     overrides.search,
-    overrides.discover,
     overrides.reconcile,
     overrides.batchSearch,
-    overrides.importer,
-    overrides.moveSourceToTrash,
+    overrides.distiller,
     overrides.telemetry,
     fileSystem,
     overrides.cwd ?? processBoundary,
@@ -109,7 +108,7 @@ const conceptSearchFileSystem = (): FileSystem =>
     '/kb/shared/team': [{ isDirectory: () => false, name: 'decision.md' }],
   });
 
-const discoveryEnvelope = (results: LocalRagEnvelope['results']): LocalRagEnvelope => ({
+const discoveryEnvelope = (results: KnowledgeBaseEnvelope['results']): KnowledgeBaseEnvelope => ({
   attempts: [],
   found: results.length > 0,
   next: [],
@@ -328,32 +327,14 @@ test('related search logs ranked KB concepts including their known content hashe
   });
 });
 
-test('repository search telemetry preserves ordered hits and drops empty resource identifiers', async () => {
-  const concepts = await searchKnowledgeBase(conceptSearchFileSystem(), '/kb', 'decision');
-  const discovery = discoveryEnvelope([
-    { detail: null, kind: 'symbol', location: null, name: 'qualified-result' },
-    { detail: null, kind: 'file', location: '/repo/src/file.ts', name: 'file-result' },
-    { detail: null, kind: 'symbol', location: '  ', name: null },
-    { detail: null, kind: 'symbol', location: null, name: '' },
-  ]);
-  const receipt: KnowledgeBaseSearchReceipt = {
-    concepts,
-    discovery,
-    kbInfo: { availableIndexes: [], resolvedRoot: '/kb' },
-  };
-  const discover = mock(
-    async (_fileSystem: FileSystem, _executor: CommandExecutor, _kbRoot: string, _query: string) =>
-      receipt,
-  );
+test('search telemetry records only the narrowed concepts in order', async () => {
   const { search: searchTelemetry, telemetry } = telemetryForTest();
   const { promise } = runWithOverrides(
     ['search', '/kb', 'decision', '--session-id', 'session-1'],
-    { discover, telemetry },
+    { cwd: () => '/workspace', telemetry },
     conceptSearchFileSystem(),
   );
-
   await promise;
-
   expect(searchTelemetry).toHaveBeenCalledWith('/kb', {
     orderedHits: [
       {
@@ -362,14 +343,42 @@ test('repository search telemetry preserves ordered hits and drops empty resourc
         resourceType: 'knowledge',
         title: 'Decision workflow',
       },
-      { resourceId: 'qualified-result', resourceType: 'other', title: 'qualified-result' },
-      { resourceId: '/repo/src/file.ts', resourceType: 'other', title: 'file-result' },
     ],
     query: 'decision',
     sessionId: 'session-1',
   });
 });
-
+test('search without a session id and with an explicit project scope still narrows to shared', async () => {
+  const { search: searchTelemetry, telemetry } = telemetryForTest();
+  const { promise } = runWithOverrides(
+    ['search', '/kb', 'decision', '--project', 'shared'],
+    { telemetry },
+    conceptSearchFileSystem(),
+  );
+  await promise;
+  expect(searchTelemetry).toHaveBeenCalledWith('/kb', {
+    orderedHits: [expect.objectContaining({ resourceId: 'shared/team/decision.md' })],
+    query: 'decision',
+  });
+});
+test('receipt hits keep concepts first and drop discovery results without an identifier', async () => {
+  const concepts = await searchKnowledgeBase(conceptSearchFileSystem(), '/kb', 'decision');
+  const hits = orderedSearchHitsForReceipt({
+    concepts,
+    discovery: discoveryEnvelope([
+      { detail: null, kind: 'symbol', location: null, name: 'qualified-result' },
+      { detail: null, kind: 'file', location: '/repo/src/file.ts', name: 'file-result' },
+      { detail: null, kind: 'symbol', location: '  ', name: null },
+      { detail: null, kind: 'symbol', location: null, name: '' },
+    ]),
+    kbInfo: { availableIndexes: [], resolvedRoot: '/kb' },
+  });
+  expect(hits.map((hit) => hit.resourceId)).toEqual([
+    'shared/team/decision.md',
+    'qualified-result',
+    '/repo/src/file.ts',
+  ]);
+});
 test('batch search logs each query receipt under the same harness session', async () => {
   const discovery = discoveryEnvelope([
     { detail: null, kind: 'file', location: '/repo/guide.md', name: 'guide' },

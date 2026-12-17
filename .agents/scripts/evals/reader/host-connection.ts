@@ -1,5 +1,5 @@
 import { connect } from 'node:net';
-import { createFrameDecoder, encodeFrame } from './host.js';
+import { createFrameDecoder, encodeFrame } from './host-frame.js';
 import type { ReaderHostClient } from './index.js';
 
 export type HostConnector = (socketPath: string) => HostSocketLike;

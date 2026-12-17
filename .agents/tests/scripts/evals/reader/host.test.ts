@@ -11,7 +11,8 @@ import type {
   ReaderDependencies,
 } from '../../../../scripts/evals/reader/index.js';
 import * as realReader from '../../../../scripts/evals/reader/index.js';
-import { withConfig } from './model-config.js';
+import * as realVendor from '../../../../scripts/evals/reader/vendor-bundle.js';
+import { withConfig } from '../../../helper/model-config.js';
 
 interface FakeNetSocket {
   readonly destroy: () => void;
@@ -299,13 +300,13 @@ const makeHarness = (queuedModels: ModelHandle[]) => {
         ? Response.json(modelTree)
         : new Response('payload'),
     ),
+    freeMemory: () => 38654705664,
     hashFile: mock(async (target: string) => files.get(target)?.hash ?? 'missing'),
-    hashText: mock(() => realReader.VENDORED_BUNDLE_SHA256),
+    hashText: mock(() => realVendor.VENDORED_BUNDLE_SHA256),
     home: '/home/reader',
     importSource: mock(async () => ({
       Gemma4Mobile: { load: mock(async () => queuedModels.shift() as ModelHandle) },
     })),
-    importTokenizers: mock(async () => ({}) as never),
     importWebgpu: mock(async () => ({
       create: () => ({ requestAdapter: async () => ({}) }),
       globals: {},
@@ -327,7 +328,6 @@ const makeHarness = (queuedModels: ModelHandle[]) => {
     readVendoredBundle: mock(async () => 'bundle-source'),
     rename: mock(async () => undefined),
     symlink: mock(async () => undefined),
-    totalMemory: () => 38654705664,
     writeBody: mock(async () => undefined),
     writeText: mock(async () => undefined),
   };
@@ -336,13 +336,13 @@ const makeHarness = (queuedModels: ModelHandle[]) => {
 
 const serveWith = (
   queuedModels: ModelHandle[],
-  overrides: { readonly instances?: number } = {},
+  overrides: { readonly capacity?: number; readonly instances?: number } = {},
 ) => {
   const harness = makeHarness(queuedModels);
   const fakeListen = makeListen();
   const fakeStdin = makeStdin();
   const serving = serveHost({
-    capacity: 1024,
+    capacity: overrides.capacity ?? 1024,
     deps: harness.deps,
     instances: overrides.instances ?? 2,
     listen: fakeListen.listen,
@@ -435,7 +435,7 @@ describe('serveHost requests', () => {
         loadMs: 0,
         provenance: {
           blobs: [`config.json:${CONFIG_OID}`, `model.safetensors:${LFS_OID}`],
-          bundleSha256: realReader.VENDORED_BUNDLE_SHA256,
+          bundleSha256: realVendor.VENDORED_BUNDLE_SHA256,
           modelRevision: MODEL_SHA,
         },
         rawLines: ['{"query_id":"q1","raw_reply":"alpha","run":1}'],
@@ -463,6 +463,23 @@ describe('serveHost requests', () => {
     await serving;
   });
 
+  test('grows a slot to the capacity a larger document needs and disposes the smaller instance', async () => {
+    const small = makeModel();
+    const large = makeModel();
+    const queue = [small, large];
+    const { fakeListen, fakeStdin, serving } = serveWith(queue, { capacity: 16384, instances: 1 });
+    const larger: ReaderBundle = { ...ROUTER_BUNDLE, document: 'catalog line. '.repeat(2000) };
+    for (const bundle of [ROUTER_BUNDLE, larger, ROUTER_BUNDLE]) {
+      const socket = fakeListen.connect();
+      socket.emit('data', encodeFrame({ bundle }));
+      await settle();
+      expect(socket.frames[0]).toHaveProperty('lines');
+    }
+    expect(small.dispose).toHaveBeenCalledTimes(1);
+    expect(queue).toHaveLength(0);
+    fakeStdin.emit('end');
+    await serving;
+  });
   test('never loads more instances than the pool size', async () => {
     const queue = [makeModel(), makeModel()];
     const { fakeListen, fakeStdin, serving } = serveWith(queue);

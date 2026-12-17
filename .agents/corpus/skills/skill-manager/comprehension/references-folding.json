@@ -1,0 +1,33 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Move the old text unchanged into a reference of the owner; shorten only the owner's `SKILL.md`.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "A skill is folded into another. What happens to its old text?\nA) It is rewritten in the owner's SKILL.md\nB) It moves unchanged into a reference of the owner\nC) It is deleted\nD) It is summarized",
+      "split": "train"
+    },
+    {
+      "evidence": "A query that is a negative for one skill and a positive for the other becomes a\n   positive in the merged set",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A trigger query is a negative for one of the merged skills and a positive for the other. What is it in the merged set?\nA) A negative\nB) A positive\nC) Dropped\nD) Both",
+      "split": "train"
+    },
+    {
+      "evidence": "Move the old skill folder and corpus folder to the trash with manifest rows. Nothing is deleted.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "After a fold, what happens to the old skill folder?\nA) It is deleted\nB) It is moved to the trash with manifest rows\nC) It stays\nD) It is archived inside the new skill",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-folding",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/folding.md"
+}

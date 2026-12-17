@@ -1,0 +1,40 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Begin once per file.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "The agent already began a guard transaction for a file. May it begin another for the same file?\nA) Yes, to be safe\nB) No; begin once per file\nC) Yes, after finalize fails\nD) Only for Markdown tables",
+      "split": "train"
+    },
+    {
+      "evidence": "On a failure keep the backup and lock, report the exact error and repair the one file.",
+      "expected": "B",
+      "id": "train-02",
+      "query": "Finalize fails. What does the agent do with the temporary files?\nA) Deletes them\nB) Keeps the backup and lock, reports the error and repairs the one file\nC) Moves them to the plans folder\nD) Ignores them",
+      "split": "train"
+    },
+    {
+      "evidence": "A `done` receipt proves only that the protected tokens survived.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "The guard returns a done receipt after a large prose cut. What does the receipt prove?\nA) That the edit improved the document\nB) Only that the protected tokens survived\nC) That the tokens fell\nD) That the meaning is intact",
+      "split": "train"
+    },
+    {
+      "evidence": "a duplicate entry and a justification shorter than 20 characters.",
+      "expected": "A",
+      "id": "train-04",
+      "query": "Which removal manifest entry is rejected?\nA) One with a justification shorter than 20 characters\nB) One with a basis of duplicate\nC) One naming a removed link\nD) One with the exact token",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-guarded-edit",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/guarded-edit.md"
+}

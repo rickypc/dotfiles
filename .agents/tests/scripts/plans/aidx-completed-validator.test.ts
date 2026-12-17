@@ -10,7 +10,7 @@ import type { FileSystem } from '../../../utils/filesystem.js';
 import * as realFilesystem from '../../../utils/filesystem.js';
 import * as realState from '../../../utils/plans/state.js';
 import * as realSteps from '../../../utils/plans/steps.js';
-import { stepLine, validPlan } from './plan-fixture.js';
+import { stepLine, validPlan } from '../../helper/plan-fixture.js';
 
 // Importing the SUT as a module keeps its Bun.argv CLI dispatch inert; the run() tests inject
 // read, stat, and the sidecar file system so the process filesystem and console are never touched,

@@ -1,0 +1,47 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "The model never runs version control.",
+      "expected": "C",
+      "id": "train-01",
+      "query": "During a review the agent wants to look at the repository state with a version control command. What is the rule?\nA) Read-only commands are fine\nB) Only status is fine\nC) The model never runs version control; the changes command collects the diff\nD) Any command is fine inside a child session",
+      "split": "train"
+    },
+    {
+      "evidence": "One short text choice is neither mode and stays with the question tool.",
+      "expected": "C",
+      "id": "train-02",
+      "query": "One short text choice needs the user's decision. Which route handles it?\nA) Audit mode\nB) Surface mode\nC) The question tool\nD) A new review surface for that one choice",
+      "split": "train"
+    },
+    {
+      "evidence": "if someone asks for findings on code changes against requirements, use audit",
+      "expected": "A",
+      "id": "train-03",
+      "query": "A human asks the agent to audit a diff the human wrote on a branch. Which mode applies?\nA) Audit mode\nB) Surface mode\nC) Both, run in parallel\nD) Neither; the question tool covers it",
+      "split": "train"
+    },
+    {
+      "evidence": "if the human is asked to judge what the agent made, many items or anything that needs the senses, use\nsurface",
+      "expected": "B",
+      "id": "train-04",
+      "query": "The agent made 40 audio takes and the human must say which ones sound wrong. Which mode applies?\nA) Audit mode\nB) Surface mode\nC) Neither mode\nD) The question tool",
+      "split": "train"
+    },
+    {
+      "evidence": "a request to explain or summarize a diff",
+      "expected": "B",
+      "id": "train-05",
+      "query": "What does an audit do with a request to explain or summarize a diff?\nA) Reviews it anyway\nB) It is not an audit request; it routes elsewhere\nC) Posts the summary as a comment\nD) Approves the change",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "review--SKILL",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/review/SKILL.md"
+}

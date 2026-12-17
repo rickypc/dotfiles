@@ -33,12 +33,13 @@ gate.
 Every executable workflow step must be authored as an unchecked Markdown task item (`- [ ]`). This
 is the shared state handed to `/aidx`; AIDP never marks a step complete.
 
-Before asking a clarification question, retrieve repository context through `/local-rag` and private
-context through `/knowledge-base`, then record both receipts and the resulting facts, limits,
-decisions, and unknowns. Ask all remaining decision-relevant questions in one batched round. If an
-answer changes a target, owner, scope, behavior, dependency, safety, architecture, or proof
-strategy, refresh the affected context and continue the clarification loop. Do not infer a default
-or write a plan while any material ambiguity remains.
+Before asking a clarification question, retrieve repository context through `/knowledge-base` (the
+`find` verb) and private context through `/knowledge-base` (the `search` verb), then record both
+receipts and the resulting facts, limits, decisions, and unknowns. Ask all remaining
+decision-relevant questions in one batched round. If an answer changes a target, owner, scope,
+behavior, dependency, safety, architecture, or proof strategy, refresh the affected context and
+continue the clarification loop. Do not infer a default or write a plan while any material ambiguity
+remains.
 
 The command options and arguments for building the evidence set are owned by `SKILL.md`; this
 reference supplies the planning obligations and interpretation rules only.
@@ -114,10 +115,10 @@ owner, implementation implication, and proof. Do not invent numeric targets. The
 read these forms: `Exclusion E-n | covers: <tokens> |` rows, `Count C-n: <noun> = <number>` rows,
 `<base> x <multiplier> = <cap>` arithmetic, `PD-n` rows of a Predicted deviations table with
 trigger, response, and budget cells, and an `**Evidence record**` whose every bullet carries a
-verified, receipt, or evidence stamp and which holds a `/local-rag` receipt bullet and a
-`/knowledge-base` receipt bullet. A workflow step whose Target field names a token that an exclusion
-covers is rejected unless the step only proposes a diff or keeps the target unchanged. A cap quoted
-in the execution sections must equal a registered cap.
+verified, receipt, or evidence stamp and which holds a `/knowledge-base find` receipt bullet and a
+`/knowledge-base search` receipt bullet. A workflow step whose Target field names a token that an
+exclusion covers is rejected unless the step only proposes a diff or keeps the target unchanged. A
+cap quoted in the execution sections must equal a registered cap.
 
 For delivery, choose a proportionate unit count. Sequence by dependency, risk reduction, value, or
 test isolation; record the rationale. Every unit maps to acceptance and a completion proof. A
@@ -125,14 +126,14 @@ changed owner, dependency, boundary, requirement, risk, or proof strategy requir
 
 ## Research procedure and required plan blocks
 
-Finish research before the first question and before the plan, in this order: (1) the `/local-rag`
-and `/knowledge-base` receipts; (2) verify every material claim about current behavior with a
-command or a file read, never from memory, a prior plan, or a summary; (3) read each external source
-the request names or the design depends on, recording its URL and the facts taken, and recording an
-unreachable source as an evidence limit; (4) list each alternative considered with the reason it was
-rejected; (5) list the unknowns. A tool failure, such as an unreachable search backend, is an
-evidence limit: record the failure, the fallback used, and what it could not show. It blocks the
-plan only when it hides material evidence.
+Finish research before the first question and before the plan, in this order: (1) the
+`/knowledge-base find` and `/knowledge-base search` receipts; (2) verify every material claim about
+current behavior with a command or a file read, never from memory, a prior plan, or a summary; (3)
+read each external source the request names or the design depends on, recording its URL and the
+facts taken, and recording an unreachable source as an evidence limit; (4) list each alternative
+considered with the reason it was rejected; (5) list the unknowns. A tool failure, such as an
+unreachable search backend, is an evidence limit: record the failure, the fallback used, and what it
+could not show. It blocks the plan only when it hides material evidence.
 
 A request to analyze an existing plan, implementation, or system and then plan the change is in
 scope. The read-only audit is the evidence intake and the output is still one plan. An audit with no

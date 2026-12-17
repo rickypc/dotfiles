@@ -1,0 +1,47 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Vary sentence openers across parallel items, and never repeat one template sentence down a list.",
+      "expected": "A",
+      "id": "train-05",
+      "query": "The draft has a list of five parallel items. Which writing approach does the skill require?\nA) Vary the sentence openers across the items\nB) Use the same template sentence for each item for consistency\nC) Start every item with the same word\nD) Explain the research process in each item",
+      "split": "train"
+    },
+    {
+      "evidence": "liturgical text gets prose corrections only (grammar, punctuation, and run-ons); its procedure, order, and recited wording stay untouched.",
+      "expected": "C",
+      "id": "train-06",
+      "query": "The source is a liturgical prayer with a run-on sentence and a missing comma. What may the agent change?\nA) Rewrite the prayer in fuller modern prose\nB) Reorder the steps to read more clearly\nC) Fix grammar, punctuation, and run-ons only, leaving order and recited wording alone\nD) Leave every error, because nothing may be changed",
+      "split": "train"
+    },
+    {
+      "evidence": "Explanatory content (essays, articles, guides) gets full prose treatment: rewrite clumsy sentences and run-ons freely.",
+      "expected": "A",
+      "id": "train-20",
+      "query": "The source is an explanatory essay with clumsy run-ons and awkward sentences. What treatment does the skill give it?\nA) Full prose treatment, since explanatory content earns full prose\nB) Prose corrections only, grammar, punctuation, and run-ons\nC) No changes, because the order must stay untouched\nD) Conversion into a bulleted procedure",
+      "split": "train"
+    },
+    {
+      "evidence": "Reader-facing\n  prose does not discuss the writing, research, or verification process.",
+      "expected": "B",
+      "id": "train-21",
+      "query": "Which reader-facing sentence fits the skill's human-voice rules?\nA) \"After checking three databases, we found the figure.\"\nB) \"The reservoir holds 4 billion litres.\"\nC) \"Our research confirmed the reservoir size.\"\nD) \"Verification showed the figure holds.\"",
+      "split": "train"
+    },
+    {
+      "evidence": "keep it when both sides are real and the difference matters.",
+      "expected": "B",
+      "id": "train-28",
+      "query": "An article describes a lab as \"a hub, not a classroom.\" The research confirms that the lab performs both roles, and the distinction matters to readers. How should this contrast be handled?\nA) Remove it automatically because all contrast phrasing is disallowed.\nB) Keep it because both sides describe real roles and their distinction matters.\nC) Keep it only if \"classroom\" is an unasserted strawman.\nD) Replace it with a claim that the lab is solely a classroom.",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "content-writer--references-voice-and-register",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/content-writer/references/voice-and-register.md"
+}

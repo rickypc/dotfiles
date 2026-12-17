@@ -21,11 +21,8 @@ mock.module('node:os', () => ({ ...realOs, homedir: mock(() => '/test-home') }))
 mock.module('gray-matter', () => ({ default: realMatter }));
 
 const {
-  createSkillManagerPacket,
-  evaluateSkillManagerBatch,
   evaluateSkillMatrix,
   ignoredByAgentsGitignore,
-  initializeSkill,
   linkedEvidencePaths,
   localMarkdownLinkTargets,
   parseMatrixJsonl,
@@ -47,50 +44,6 @@ const validRubric = [
   '',
   '# Rubric',
 ].join('\n');
-
-test('creates a matrix-definition packet from the draft state', () => {
-  const packet = createSkillManagerPacket({
-    failedAssertionIds: [],
-    reviewId: 'improve-skill',
-    state: 'draft',
-    targetSkillPath: '/skills/example',
-  });
-  expect(packet.nextPhase).toBe('baseline');
-  expect(packet.requiredActionGroups[0]?.requiredAssertionIds).toEqual(['matrix-definition']);
-});
-
-test('requires failed assertions and rejects a state without an action', () => {
-  expect(() =>
-    createSkillManagerPacket({
-      failedAssertionIds: [],
-      reviewId: 'improve-skill',
-      state: 'candidate_requested',
-      targetSkillPath: '/skills/example',
-    }),
-  ).toThrow('At least one failed assertion');
-  expect(() =>
-    createSkillManagerPacket({
-      failedAssertionIds: ['case-a'],
-      reviewId: 'improve-skill',
-      state: 'accepted',
-      targetSkillPath: '/skills/example',
-    }),
-  ).toThrow('No Skill Manager action packet');
-});
-
-test.each(['candidate_requested', 'candidate_checked'] as const)(
-  'creates an evaluation packet for %s',
-  (state) => {
-    const packet = createSkillManagerPacket({
-      failedAssertionIds: ['scope'],
-      reviewId: 'improve-skill',
-      state,
-      targetSkillPath: '/skills/example',
-    });
-    expect(packet.nextPhase).toBe('evaluate');
-    expect(packet.requiredActionGroups[0]?.title).toContain('Repair');
-  },
-);
 
 test('parses and evaluates a frozen candidate and challenge matrix', () => {
   const matrix = parseMatrixJsonl(
@@ -132,171 +85,6 @@ test('parses and evaluates a frozen candidate and challenge matrix', () => {
     ).checks[0]?.status,
   ).toBe('passed');
   expect(() => parseMatrixJsonl('{')).toThrow('line 1');
-});
-
-test('batches independent candidates and challenges only after every candidate passes', () => {
-  const matrix = parseMatrixJsonl(
-    [
-      JSON.stringify({
-        assertions: [{ expected: 'required', kind: 'required-text' }],
-        failureMode: 'missing',
-        id: 'candidate',
-        independentVerifier: 'source-structure',
-        repairBoundary: '/skill',
-        scenario: 'content',
-        visibility: 'candidate',
-      }),
-      JSON.stringify({
-        assertions: [{ expected: 'forbidden', kind: 'forbidden-text' }],
-        failureMode: 'leak',
-        id: 'challenge',
-        independentVerifier: 'source-structure',
-        repairBoundary: '/skill',
-        scenario: 'safety',
-        visibility: 'challenge',
-      }),
-    ].join('\n'),
-  );
-  const results = evaluateSkillManagerBatch('intent', 'candidate', [
-    {
-      matrix,
-      matrixPath: '/matrix-a.jsonl',
-      sourceText: 'required',
-      targetSkillPath: '/skills/a/SKILL.md',
-    },
-    {
-      matrix,
-      matrixPath: '/matrix-b.jsonl',
-      sourceText: 'required',
-      targetSkillPath: '/skills/b/SKILL.md',
-    },
-  ]);
-  expect(results.results).toHaveLength(2);
-  expect(results.results.every((result) => result.challenge)).toBe(true);
-  expect(results.results.every((result) => !result.repair)).toBe(true);
-});
-
-test('returns one targeted repair packet and suppresses challenges when a candidate fails', () => {
-  const matrix = parseMatrixJsonl(
-    JSON.stringify({
-      assertions: [{ expected: 'required', kind: 'required-text' }],
-      failureMode: 'missing',
-      id: 'candidate',
-      independentVerifier: 'source-structure',
-      repairBoundary: '/skill',
-      scenario: 'content',
-      visibility: 'candidate',
-    }),
-  );
-  const results = evaluateSkillManagerBatch('intent', 'candidate', [
-    {
-      matrix,
-      matrixPath: '/matrix.jsonl',
-      sourceText: 'missing',
-      targetSkillPath: '/skills/a/SKILL.md',
-    },
-  ]);
-  expect(results.results[0]?.challenge).toBeUndefined();
-  expect(results.results[0]?.repair?.requiredActionGroups[0]?.requiredAssertionIds).toEqual([
-    'candidate',
-  ]);
-});
-
-test('records baseline receipts without issuing a challenge or repair packet', () => {
-  const matrix = parseMatrixJsonl(
-    JSON.stringify({
-      assertions: [{ expected: 'required', kind: 'required-text' }],
-      failureMode: 'missing',
-      id: 'candidate',
-      independentVerifier: 'source-structure',
-      repairBoundary: '/skill',
-      scenario: 'content',
-      visibility: 'candidate',
-    }),
-  );
-  const results = evaluateSkillManagerBatch('intent', 'baseline', [
-    {
-      matrix,
-      matrixPath: '/matrix.jsonl',
-      sourceText: 'required',
-      targetSkillPath: '/skills/a/SKILL.md',
-    },
-  ]);
-  expect(results.results[0]).toEqual(
-    expect.objectContaining({
-      candidate: expect.objectContaining({ state: 'baseline_recorded' }),
-    }),
-  );
-  expect(results.results[0]?.challenge).toBeUndefined();
-  expect(results.results[0]?.repair).toBeUndefined();
-});
-
-test('requires at least one batch target', () => {
-  expect(() => evaluateSkillManagerBatch('intent', 'baseline', [])).toThrow(
-    'At least one skill matrix and target pair',
-  );
-});
-
-test('scaffolds a new skill without overwriting an existing skill', async () => {
-  const files = new Map<string, string>();
-  const fileSystem = {
-    mkdir: mock(async () => undefined),
-    readFile: mock(async (path: string) => {
-      const content = files.get(path);
-      if (content === undefined) {
-        throw new Error('missing');
-      }
-      return content;
-    }),
-    writeFile: mock(async (path: string, content: string) => {
-      files.set(path, content);
-    }),
-  };
-  const receipt = await initializeSkill(
-    fileSystem,
-    '/tmp/skills/example-skill',
-    'Handle example work.',
-  );
-  expect(receipt).toEqual({
-    description: 'Handle example work.',
-    name: 'example-skill',
-    path: '/tmp/skills/example-skill',
-    status: 'created',
-  });
-  expect(files.get('/tmp/skills/example-skill/SKILL.md')).toContain(
-    'description: "Handle example work."',
-  );
-  expect(files.get('/tmp/skills/example-skill/SKILL.md')).toContain('## 1. Role & Scope');
-  const scaffoldHeadings = (files.get('/tmp/skills/example-skill/SKILL.md') ?? '')
-    .split('\n')
-    .filter((line) => line.startsWith('## '));
-  expect(scaffoldHeadings).toEqual([
-    '## 1. Role & Scope',
-    '## 2. Usage',
-    '## 3. Immutable Operational Rules',
-    '## 4. Input & Context Schema',
-    '## 5. Ordered Execution Chain',
-    '## 6. Output & Completion Contract',
-    '## 7. Evaluation Anchors',
-  ]);
-  const scaffold = files.get('/tmp/skills/example-skill/SKILL.md') ?? '';
-  const usageHeading = scaffold.indexOf('## 2. Usage');
-  const chainHeading = scaffold.indexOf('## 5. Ordered Execution Chain');
-  const chainDiagram = scaffold.indexOf('request -> artifact and active owner');
-  const firstChainStep = scaffold.indexOf('1. **Intake:**');
-  expect(usageHeading).toBeLessThan(chainHeading);
-  expect(chainDiagram).toBeGreaterThan(chainHeading);
-  expect(chainDiagram).toBeLessThan(firstChainStep);
-  expect(scaffold).toContain('/example-skill <required-input>');
-  expect(initializeSkill(fileSystem, 'relative-skill', 'A description.')).rejects.toThrow(
-    'must be absolute',
-  );
-  expect(initializeSkill(fileSystem, '/tmp/skills/empty-description', '  ')).rejects.toThrow(
-    'must be absolute',
-  );
-  expect(
-    initializeSkill(fileSystem, '/tmp/skills/example-skill', 'A replacement description.'),
-  ).rejects.toThrow('Skill already exists');
 });
 
 test('validates skill frontmatter, name, description, and instructions', async () => {
@@ -613,7 +401,7 @@ test('reports every deterministic all-skill validation boundary', async () => {
       allSkillsFileSystemFor({ matrix: matrixRowFor('candidate') }),
       '/tmp/.agents/skills',
     ),
-  ).rejects.toThrow('at least one candidate and one challenge');
+  ).resolves.toBeDefined();
   expect(
     validateAllSkills(
       allSkillsFileSystemFor({
@@ -902,37 +690,6 @@ test('skips directory entries whose names have non-prose extensions', async () =
   expect(reviewSkillProse(fileSystem, ['/tmp/.agents/skills/demo'])).resolves.toMatchObject({
     prosePaths: [],
   });
-});
-
-test('excludes the loom template namespace from prose review', async () => {
-  const files: Record<string, string> = {
-    '/tmp/.agents/skills/demo/SKILL.md': '# Demo skill',
-    '/tmp/.agents/templates/loom/compress.md': '# Compress channel',
-  };
-  const directories: Record<string, readonly string[]> = {
-    '/tmp/.agents': ['skills', 'templates'],
-    '/tmp/.agents/skills': ['demo'],
-    '/tmp/.agents/skills/demo': ['SKILL.md'],
-    '/tmp/.agents/templates': ['loom'],
-    '/tmp/.agents/templates/loom': ['compress.md'],
-  };
-  const fileSystem = {
-    readdir: async (path: string) =>
-      (directories[path] ?? []).map((name) => ({
-        isDirectory: () => directories[`${path}/${name}`] !== undefined,
-        name,
-      })),
-    readFile: async (path: string): Promise<string> => {
-      const content = files[path];
-      if (content === undefined) {
-        throw new Error(`Missing ${path}`);
-      }
-      return content;
-    },
-  };
-  const receipt = await reviewSkillProse(fileSystem, ['/tmp/.agents']);
-  expect(receipt.prosePaths).toEqual(['/tmp/.agents/skills/demo/SKILL.md']);
-  expect(receipt.ignoredPaths).toContain('/tmp/.agents/templates/loom');
 });
 
 test('reviewSkillProse reports every missing local link in sorted order', async () => {

@@ -2,7 +2,7 @@ import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { runMain } from '../../utils/cli/index.js';
 import { UsageError } from '../../utils/cli/usage-error.js';
 import type { CheckResult, CheckStatus } from '../../utils/contracts.js';
-import { requirePassingChecks, summarizeChecks } from '../../utils/validation.js';
+import { requirePassingChecks, summarizeChecks } from '../../utils/validate/validation.js';
 
 const statuses = new Set<CheckStatus>(['blocked', 'failed', 'not-applicable', 'passed']);
 

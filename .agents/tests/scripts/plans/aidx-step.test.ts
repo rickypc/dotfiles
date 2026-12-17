@@ -1,7 +1,9 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test';
+import * as realOs from 'node:os';
 import * as realValidator from '../../../scripts/plans/aidp-validator.js';
 import * as realCompleted from '../../../scripts/plans/aidx-completed-validator.js';
 import * as realDelta from '../../../scripts/plans/aidx-delta.js';
+import * as realRetire from '../../../scripts/plans/aidx-retire.js';
 import type { CliContext } from '../../../utils/cli/context.js';
 import * as realCli from '../../../utils/cli/index.js';
 import { runCommand } from '../../../utils/cli/index.js';
@@ -11,7 +13,7 @@ import * as realState from '../../../utils/plans/state.js';
 import * as realSteps from '../../../utils/plans/steps.js';
 import type { BunSpawner, CommandExecutor } from '../../../utils/process.js';
 import * as realProcess from '../../../utils/process.js';
-import { planPath, stepLine, validPlan } from './plan-fixture.js';
+import { planPath, stepLine, validPlan } from '../../helper/plan-fixture.js';
 
 // Every module the SUT imports is registered before the dynamic import: pure helpers are the real
 // modules, and the process module is wrapped so the executor the SUT builds is captured and the
@@ -19,11 +21,18 @@ import { planPath, stepLine, validPlan } from './plan-fixture.js';
 // Map-backed fake injected via createCommand, command execution through a mock() executor, and the
 // trash move through a mock(), so no real file, process, or trash is touched.
 const files = new Map<string, string>();
+const trashed: string[] = [];
+const moveToTrash = async (path: string): Promise<string> => {
+  trashed.push(path);
+  return `/trash/${path.slice(path.lastIndexOf('/') + 1)}`;
+};
 const executor = mock<CommandExecutor>(async () => ({ code: 0, stderr: '', stdout: '' }));
 let capturedSpawner: BunSpawner | undefined;
 
 mock.module('../../../scripts/plans/aidx-completed-validator.js', () => realCompleted);
 mock.module('../../../scripts/plans/aidx-delta.js', () => realDelta);
+mock.module('../../../scripts/plans/aidx-retire.js', () => realRetire);
+mock.module('node:os', () => realOs);
 mock.module('../../../scripts/plans/aidp-validator.js', () => realValidator);
 mock.module('../../../utils/cli/index.js', () => realCli);
 mock.module('../../../utils/cli/usage-error.js', () => realUsage);
@@ -44,9 +53,22 @@ const { createCommand, REPAIR_CAP, RUN_STEP_TIMEOUT_MS } = await import(
 
 const { readState, statePathFor } = await import('../../../utils/plans/state.js');
 
+const directoriesOf = (parent: string): readonly string[] => [
+  ...new Set(
+    [...files.keys()]
+      .filter((path) => path.startsWith(`${parent}/`))
+      .map((path) => path.slice(parent.length + 1).split('/')[0] ?? ''),
+  ),
+];
 const fakeFileSystem: realFilesystem.FileSystem = {
-  exists: async (path) => files.has(path),
+  exists: async (path) =>
+    files.has(path) || [...files.keys()].some((file) => file.startsWith(`${path}/`)),
   mkdir: async () => undefined,
+  readdir: async (path) =>
+    directoriesOf(path).map((name) => ({
+      isDirectory: () => [...files.keys()].some((file) => file.startsWith(`${path}/${name}/`)),
+      name,
+    })),
   readFile: async (path) => {
     const content = files.get(path);
     if (content === undefined) {
@@ -71,7 +93,12 @@ const cli = async (...args: readonly string[]) => {
     writeError: (message) => err.push(message),
   };
   const code = await runCommand(
-    createCommand({ executor, fileSystem: fakeFileSystem }),
+    createCommand({
+      executor,
+      fileSystem: fakeFileSystem,
+      moveToTrash,
+      temporaryRoot: '/tmp-root',
+    }),
     [...args, '--format', 'text'],
     context,
   );
@@ -101,6 +128,7 @@ const stateOf = async () => readState(fakeFileSystem, planPath);
 
 beforeEach(() => {
   files.clear();
+  trashed.length = 0;
   executor.mockClear();
 });
 
@@ -457,7 +485,7 @@ describe('close', () => {
     expect(result.text).toContain('open steps S1, S2, S3, S4, S5');
   });
 
-  test('records the delta, completes the plan, retires the sidecar, and prints the import command', async () => {
+  test('records the delta, completes the plan, and prints the distill and retire commands', async () => {
     await started();
     await cli('deviation', planPath, 'noise-retry', 'flip', 'PD-1');
     await cli('done', planPath, 'S1');
@@ -467,10 +495,10 @@ describe('close', () => {
     await cli('done', planPath, 'S5');
     const result = await cli('close', planPath);
     expect(result.text).toContain('closed valid-plan.md: unforeseen 0 score 0');
-    expect(result.text).toContain(
-      `then retire the sidecar: mv ${statePathFor(planPath)} ~/.Trash/`,
-    );
-    expect(result.text).toContain(`/knowledge-base import-plan ${planPath} --remove-source`);
+    expect(result.text).toContain(`then run aidx-step retire ${planPath}`);
+    expect(result.text).toContain('```text');
+    expect(result.text).toContain('at most 80 characters');
+    expect(result.text).toContain(`/knowledge-base distill-plan ${planPath}`);
     expect(planText()).toContain('status: "completed"');
     expect(files.has(statePathFor(planPath))).toBe(true);
     expect(files.get(planPath.replace(/\.md$/u, '.delta.json'))).toContain('"unforeseen": 0');
@@ -517,5 +545,51 @@ describe('default dependencies', () => {
 
   test('stepLine fixtures stay parseable by the SUT grammar', () => {
     expect(stepLine('S1', ' ')).toContain('- [ ] S1 |');
+  });
+});
+
+describe('retire', () => {
+  const ledgerPath = `${planPath.slice(0, planPath.lastIndexOf('/'))}/task/RUN-STATE-task.md`;
+  const closed = async (): Promise<void> => {
+    await started();
+    await finishAll();
+    await cli('close', planPath);
+  };
+  test('refuses a plan that is not completed', async () => {
+    await started();
+    const result = await cli('retire', planPath);
+    expect(result.code).toBe(1);
+    expect(result.text).toContain('not completed');
+    expect(trashed).toEqual([]);
+  });
+  test('moves the plan, its sidecars, its ledger folder and the runtime temp folders, then prints the summary', async () => {
+    await closed();
+    files.set(ledgerPath, `locations\n${planPath}\n`);
+    files.set(
+      `${planPath.slice(0, planPath.lastIndexOf('/'))}/other/RUN-STATE-other.md`,
+      'a different plan\n',
+    );
+    files.set('/tmp-root/agents-measure/report.txt', 'x');
+    files.set('/tmp-root/knowledge-base-spill-ab12/out.txt', 'x');
+    files.set('/tmp-root/unrelated/file.txt', 'x');
+    const result = await cli('retire', planPath);
+    expect(result.code).toBe(0);
+    expect(trashed).toEqual([
+      planPath,
+      planPath.replace(/\.md$/u, '.delta.json'),
+      statePathFor(planPath),
+      `${planPath.slice(0, planPath.lastIndexOf('/'))}/task`,
+      '/tmp-root/agents-measure',
+      '/tmp-root/knowledge-base-spill-ab12',
+    ]);
+    expect(result.text).toContain('```text');
+    expect(result.text).toContain('at most 80 characters');
+  });
+  test('cuts a long title to one line of at most 80 characters at a word boundary', async () => {
+    await closed();
+    const result = await cli('retire', planPath);
+    const line = result.text.split('```text\n')[1]?.split('\n')[0] ?? '';
+    expect(line.length).toBeGreaterThan(0);
+    expect(line.length).toBeLessThanOrEqual(80);
   });
 });

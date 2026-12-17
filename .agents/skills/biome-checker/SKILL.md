@@ -24,14 +24,7 @@ TypeScript `not-applicable` result; a TypeScript path receives Biome and `bun ch
 /biome-checker <path> [path...] # check selected JS/TS paths and declaration order
 ```
 
-The unannotated grammar is:
-
-```text
-/biome-checker <path> [path...]
-```
-
-Required: one or more selected JavaScript or TypeScript paths. Use the command catalog in this skill
-for focused checks and declaration-order actions.
+Required: one or more selected JavaScript or TypeScript paths.
 
 ## 3. Immutable Operational Rules
 
@@ -46,9 +39,10 @@ for focused checks and declaration-order actions.
   extension: `.jsx` and `.tsx` use TSX grammar; `.js`, `.mjs`, `.cjs`, `.ts`, `.mts`, and `.cts` use
   TypeScript grammar. The type check follows the language, not the grammar: `.ts`, `.tsx`, `.mts`,
   and `.cts` paths run `bun check`; `.js`, `.jsx`, `.mjs`, and `.cjs` paths report the type check as
-  `not-applicable`. Example: `app.jsx` uses TSX grammar, and its type check is `not-applicable`
-  because it is JavaScript. A `.jsx` file never uses TypeScript grammar. The grammar follows the
-  extension; the type check follows the language.
+  `not-applicable`. A `.jsx` file never uses TypeScript grammar. The grammar follows the extension;
+  the type check follows the language.
+- Example: `app.jsx` uses TSX grammar, and its type check is `not-applicable` because it is
+  JavaScript.
 - Treat imports, unrecognized or side-effecting top-level statements, duplicate providers, shadowed
   names, syntax errors, and dependency cycles as barriers. Do not cross or repair them.
 - If declaration order is noncanonical, apply only a returned whole-declaration action packet. Never
@@ -94,10 +88,10 @@ selected paths -> package/config resolution -> Biome and bun check
 ### Commands owned by this skill
 
 ```bash
-bun <agents-root>/scripts/biome-checker.ts <path>
-bun <agents-root>/scripts/declaration-order.ts <path>
-bun <agents-root>/scripts/declaration-order.ts --apply <path>
-bun <agents-root>/scripts/declaration-order.ts --summary <path>
+bun <agents-root>/scripts/validate/biome-checker.ts <path>
+bun <agents-root>/scripts/validate/declaration-order.ts <path>
+bun <agents-root>/scripts/validate/declaration-order.ts --apply <path>
+bun <agents-root>/scripts/validate/declaration-order.ts --summary <path>
 ```
 
 Without `--apply`, declaration-order inspection never edits a source file and returns one JSON
@@ -106,29 +100,10 @@ allowed only after reviewing a failed packet and applies its CST-proven whole-de
 Repeat the complete command for another selected path; do not invent shorthand arguments or
 section-marker comments.
 
-The explicit `--apply` route is mandatory after a safe failed packet has been reviewed; the packet
-must be executed and the identical checker rerun. It is not report-only output.
-
 The receipt shape is the authority: `const` declarations are represented in `checks`; a
 `status: "passed"` result has no action, a `status: "failed"` result must include a packet with
 `title` and `forbiddenActions`, and a `status: "blocked"` result has no permitted reorder. The rerun
 must return `"passed"` before the candidate is accepted.
-
-```bash
-bun <agents-root>/scripts/biome-checker.ts <path>
-```
-
-```bash
-bun <agents-root>/scripts/declaration-order.ts <path>
-```
-
-```bash
-bun <agents-root>/scripts/declaration-order.ts --apply <path>
-```
-
-```bash
-bun <agents-root>/scripts/declaration-order.ts --summary <path>
-```
 
 ### Declaration-order contract
 
@@ -143,9 +118,8 @@ reported separately. It always reports both gate results and fails when either f
 emits one checked-file summary; failure output retains only failed or blocked paths and their action
 packets.
 
-If a packet is absent or a structural result is ambiguous, Do not invent a reorder. Do not add
-comment-defined regions or use comments as ordering metadata. Do not invent a reorder when the
-action packet is absent.
+If a packet is absent or a structural result is ambiguous, do not invent a reorder, and do not use
+comments as ordering metadata.
 
 ## 6. Output & Completion Contract
 
@@ -156,9 +130,6 @@ The global final gate, when selected, remains the final decision.
 Failure names the checker, selected path, diagnostic, barrier/cycle, or missing action packet. Do
 not claim success from a focused partial result, and do not modify target configuration or unrelated
 paths as recovery.
-
-For a failed declaration-order result with a safe packet, failure handling is not complete until the
-packet is applied and the identical checker is rerun.
 
 ## 7. Evaluation Anchors
 

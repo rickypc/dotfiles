@@ -67,14 +67,6 @@ export interface KnowledgeAdmissionReceipt {
   readonly verdict: 'admitted' | 'rejected';
 }
 
-export interface KnowledgeBaseRead {
-  readonly content: string;
-  readonly contentHash: string;
-  readonly path: string;
-  readonly resourceType: 'knowledge';
-  readonly sessionId?: string;
-}
-
 export type KnowledgeResourceType = 'knowledge' | 'skill' | 'other';
 
 export interface ResourceUsefulnessJudgment {
@@ -929,9 +921,6 @@ const judgmentFor = (
     verdict,
   };
 };
-
-export const queryHashFor = (query: string): string =>
-  sha256Hex(redactQuery(query).toLocaleLowerCase('en-US'));
 
 export const reportSessionAccess = async (
   kbRoot: string,

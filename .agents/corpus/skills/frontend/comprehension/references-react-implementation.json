@@ -1,0 +1,166 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "- Keep render pure. Derive values during render, use effects to synchronize with external systems,",
+      "expected": "B",
+      "id": "train-01",
+      "query": "A list view needs a filtered list computed from props. What does the skill require?\nA) Copy it into state and update it in an effect\nB) Derive the value during render and keep render pure\nC) Compute it in a timer\nD) Store it in global state",
+      "split": "train"
+    },
+    {
+      "evidence": "- Treat asynchronous work as a state machine. Prevent stale responses from overwriting newer intent",
+      "expected": "C",
+      "id": "train-02",
+      "query": "A user types quickly and two requests are in flight. The older response arrives last. What must the code prevent?\nA) Any second request from being sent\nB) The loading state from showing\nC) The stale response overwriting newer intent\nD) The newer response from rendering",
+      "split": "train"
+    },
+    {
+      "evidence": "Validate or sanitize before rendering, navigating, persisting, or invoking privileged",
+      "expected": "A",
+      "id": "train-03",
+      "query": "An API returns an HTML string the component wants to render. What must be done?\nA) Validate or sanitize it before rendering\nB) Render it directly because the API is trusted\nC) Store it first and render later unchecked\nD) Render it only on native",
+      "split": "train"
+    },
+    {
+      "evidence": "Stop when approval, platform behavior, or test ownership is unresolved.",
+      "expected": "D",
+      "id": "train-04",
+      "query": "The design approval is missing and the state owner is unclear. What must the agent do?\nA) Pick a reasonable default and continue\nB) Implement the smallest version anyway\nC) Copy the design from another screen\nD) Stop because approval or ownership is unresolved",
+      "split": "train"
+    },
+    {
+      "evidence": "Measure before claiming performance improvement and test user-visible outcomes and important",
+      "expected": "B",
+      "id": "train-05",
+      "query": "A teammate says a change makes the screen faster but offers no numbers. What does the skill require?\nA) Accept the claim from code reading\nB) Measure before claiming a performance improvement\nC) Claim it if the code is shorter\nD) Skip performance and only test internals",
+      "split": "train"
+    },
+    {
+      "evidence": "proof boundary is an explicit stop. Ask or hand off; do not invent product meaning.",
+      "expected": "C",
+      "id": "train-06",
+      "query": "The target platform is not stated. How does the skill treat this?\nA) Assume web and continue\nB) Build for both and guess\nC) As an explicit stop: ask or hand off, do not invent product meaning\nD) Choose iOS by default",
+      "split": "train"
+    },
+    {
+      "evidence": "design/content, and acceptance criteria. Use `/knowledge-base` for repository facts and preserve",
+      "expected": "A",
+      "id": "train-07",
+      "query": "The agent needs facts about existing repository conventions during intake. What should it use?\nA) /knowledge-base\nB) Ad-hoc guessing\nC) /md-compress\nD) /content-writer",
+      "split": "train"
+    },
+    {
+      "evidence": "JavaScript/TypeScript test edits, invoke `/bun-test-generator` before editing and retain its",
+      "expected": "B",
+      "id": "train-08",
+      "query": "A React task requires editing a JavaScript or TypeScript test file. What comes before editing?\nA) Edit the test then run /biome-checker\nB) Invoke /bun-test-generator and retain its behavior matrix and boundary receipt\nC) Invoke /frontend\nD) Run the project final gate",
+      "split": "train"
+    },
+    {
+      "evidence": "A passing test or coverage number is not enough when accessibility,",
+      "expected": "D",
+      "id": "train-09",
+      "query": "A test passes and coverage is high, but cancellation and accessibility have no observable proof. Is that enough?\nA) Yes, a passing test is enough\nB) Yes, if coverage is above the budget\nC) Yes, if a snapshot exists\nD) No, observable proof for those behaviors is still missing",
+      "split": "train"
+    },
+    {
+      "evidence": "Apply transitions only when explicitly requested or accepted in the design.",
+      "expected": "C",
+      "id": "train-10",
+      "query": "Nobody asked for view transitions and the design does not mention them. What should the agent do?\nA) Add them for polish\nB) Add them on web only\nC) Not apply transitions\nD) Add them if the browser supports them",
+      "split": "train"
+    },
+    {
+      "evidence": "Use stable keys when collections can be inserted, removed, reordered, or filtered.",
+      "expected": "A",
+      "id": "train-11",
+      "query": "A list can have items inserted, removed, reordered, or filtered. What does the skill call for?\nA) Stable keys\nB) Array indexes as keys\nC) Random keys on every render\nD) No keys",
+      "split": "train"
+    },
+    {
+      "evidence": "Use local state and composition by default; introduce shared state only for a demonstrated shared",
+      "expected": "B",
+      "id": "train-12",
+      "query": "A component needs some state. What is the default approach?\nA) Global store for all state\nB) Local state and composition, with shared state only for a demonstrated shared consumer\nC) Shared context for every value\nD) Duplicate state in each child",
+      "split": "train"
+    },
+    {
+      "evidence": "- Define the changed user-visible states before implementation: initial, loading, empty, success,",
+      "expected": "A",
+      "id": "train-13",
+      "query": "When must the changed user-visible states (loading, empty, error, retry and so on) be defined?\nA) Before implementation\nB) After implementation, during review\nC) Only when a test fails\nD) During final hand-off",
+      "split": "train"
+    },
+    {
+      "evidence": "- **Unknowns:** Missing design/content approval, target platform, state owner, security contract, or",
+      "expected": "B",
+      "id": "train-14",
+      "query": "Scope, platform, state owner, and design approval are all known. The security contract for a redirect URL is missing. What does the skill say?\nA) Sanitize the URL and continue with a default contract\nB) It is an explicit stop: ask or hand off\nC) Continue and note it in the hand-off\nD) Skip redirects and implement the rest",
+      "split": "train"
+    },
+    {
+      "evidence": "Apply transitions only when explicitly requested or accepted in the design. Audit navigation and",
+      "expected": "C",
+      "id": "train-15",
+      "query": "The accepted design asks for view transitions. What does the skill say to do first?\nA) Write the transition CSS\nB) Add the non-transition fallback\nC) Audit navigation and element identity\nD) Validate reduced-motion behavior",
+      "split": "train"
+    },
+    {
+      "evidence": "contract are owned by `/knowledge-base`, with the current knowledge-base CLI as the compatibility",
+      "expected": "D",
+      "id": "train-16",
+      "query": "Who owns the caller-facing discovery contract that /frontend uses during intake?\nA) /knowledge-base\nB) /frontend itself\nC) The current knowledge-base CLI backend\nD) /knowledge-base, with the CLI only as the compatibility backend",
+      "split": "train"
+    },
+    {
+      "evidence": "behavior matrix and boundary receipt. For retained user- facing browser coverage, use",
+      "expected": "A",
+      "id": "train-17",
+      "query": "The change needs retained, user-facing browser coverage (not a unit test). Which skill does the document name for it?\nA) /playwright-test-generator\nB) /bun-test-generator\nC) /biome-checker\nD) /frontend",
+      "split": "train"
+    },
+    {
+      "evidence": "proof. Map results to acceptance criteria and return limitations instead of hiding them.",
+      "expected": "C",
+      "id": "train-18",
+      "query": "Browser tests passed but no Android device was available to run the native proof. What must the hand-off do?\nA) Leave it out to keep the report clean\nB) Claim Android works because iOS passed\nC) Return the limitation instead of hiding it\nD) Delay hand-off until a device exists, saying nothing",
+      "split": "train"
+    },
+    {
+      "evidence": "define navigation, permissions, lifecycle, network loss, persistence, device resources, secure",
+      "expected": "D",
+      "id": "train-19",
+      "query": "The task is a React Native screen. Which list must be defined for it?\nA) URL/history, focus restoration, form validation, external links\nB) URL/history, permissions, lifecycle, storage\nC) Focus restoration, network loss, deep links, form validation\nD) Navigation, permissions, lifecycle, network loss, persistence, device resources, secure storage",
+      "split": "train"
+    },
+    {
+      "evidence": "transition request, existing tests, and performance budget.",
+      "expected": "B",
+      "id": "train-20",
+      "query": "Which of these inputs is optional rather than required?\nA) Acceptance criteria\nB) A performance budget\nC) Project instructions and conventions\nD) The relevant component/data/routing boundary",
+      "split": "train"
+    },
+    {
+      "evidence": "- Treat external data, HTML, URLs, storage, permissions, and authentication as untrusted at the",
+      "expected": "C",
+      "id": "train-21",
+      "query": "A component reads a redirect target from local storage and navigates to it. How does the skill treat that value?\nA) Trusted, because storage is app-owned\nB) Trusted after the first successful use\nC) Untrusted at the boundary: validate before navigating\nD) Untrusted only if it came from a URL",
+      "split": "train"
+    },
+    {
+      "evidence": "loading/empty/error/retry/cancellation behavior, focus, keyboard, semantic, responsive, or native",
+      "expected": "D",
+      "id": "train-22",
+      "query": "In the ordered chain, where is loading/empty/error/retry/cancellation behavior defined?\nA) Intake\nB) Implement\nC) Review\nD) Model",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "frontend--references-react-implementation",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/frontend/references/react-implementation.md"
+}

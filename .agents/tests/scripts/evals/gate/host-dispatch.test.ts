@@ -6,7 +6,6 @@ import {
   createHostSpawner,
   dispatchWithHost,
   hostReady,
-  hostSocketPathFor,
   hostSpawner,
 } from '../../../../scripts/evals/gate/host-dispatch.js';
 
@@ -315,11 +314,5 @@ describe('hostReady', () => {
 
     expect(await hostReady(socketPath, { exists: async () => bound, now, sleep })).toBe(true);
     expect(polls).toBe(1);
-  });
-});
-
-describe('hostSocketPathFor', () => {
-  test('names one socket file inside the run work directory', () => {
-    expect(hostSocketPathFor('/tmp/run-1')).toBe('/tmp/run-1/reader-host.sock');
   });
 });

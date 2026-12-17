@@ -142,7 +142,7 @@ const hasStamp = (bullet: string): boolean =>
   || FILE_STAMP.test(bullet)
   || /\breceipt:/iu.test(bullet);
 
-const RECEIPT_SKILLS = ['/local-rag', '/knowledge-base'] as const;
+const RECEIPT_SKILLS = ['/knowledge-base find', '/knowledge-base search'] as const;
 
 const evidenceIssues = (target: string): readonly string[] => {
   const bullets = blockBullets(target, 'Evidence record');

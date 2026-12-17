@@ -182,10 +182,8 @@ describe('defaultDependencies file wrappers', () => {
   });
 });
 
-describe('defaultDependencies memory and tokenizer', () => {
-  test('reports the machine memory and lazily imports the tokenizer library', async () => {
-    const deps = defaultDependencies();
-    expect(deps.totalMemory()).toBe(realOs.totalmem());
-    expect(typeof (await deps.importTokenizers()).Tokenizer).toBe('function');
+describe('defaultDependencies memory', () => {
+  test('reports the available memory', () => {
+    expect(defaultDependencies().freeMemory()).toBeGreaterThan(0);
   });
 });

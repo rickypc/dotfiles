@@ -1,0 +1,11 @@
+{
+  "comprehension": {
+    "passed": 35,
+    "total": 35
+  },
+  "tokens": 2276,
+  "trigger": {
+    "passed": 25,
+    "total": 26
+  }
+}

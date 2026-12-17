@@ -9,10 +9,10 @@
       "split": "train"
     },
     {
-      "evidence": "include its continuation lines that omit the leading `>`; a strict `^>` extractor silently",
+      "evidence": "Stopping at the first line without `>` silently truncates the quotation.",
       "expected": "A",
       "id": "train-02",
-      "query": "An agent extracts a Markdown blockquote. Some continuation lines of the quotation do not start with `>`. How must the extraction treat them?\nA) Include those continuation lines in the quotation\nB) Stop at the first line that lacks the leading `>`\nC) Move those lines into the reader-facing prose\nD) Delete those lines as formatting noise",
+      "query": "What happens to a quotation when the extractor stops at the first line without a leading `>`?\nA) It silently truncates the quotation\nB) It is rendered as a heading\nC) It is translated\nD) Nothing; the quotation stays whole",
       "split": "train"
     },
     {
@@ -30,41 +30,6 @@
       "split": "train"
     },
     {
-      "evidence": "Vary sentence openers across parallel items, and never repeat one template sentence down a list.",
-      "expected": "A",
-      "id": "train-05",
-      "query": "The draft has a list of five parallel items. Which writing approach does the skill require?\nA) Vary the sentence openers across the items\nB) Use the same template sentence for each item for consistency\nC) Start every item with the same word\nD) Explain the research process in each item",
-      "split": "train"
-    },
-    {
-      "evidence": "liturgical text gets prose corrections only (grammar, punctuation, and run-ons); its procedure, order, and recited wording stay untouched.",
-      "expected": "C",
-      "id": "train-06",
-      "query": "The source is a liturgical prayer with a run-on sentence and a missing comma. What may the agent change?\nA) Rewrite the prayer in fuller modern prose\nB) Reorder the steps to read more clearly\nC) Fix grammar, punctuation, and run-ons only, leaving order and recited wording alone\nD) Leave every error, because nothing may be changed",
-      "split": "train"
-    },
-    {
-      "evidence": "renderer-sensitive tokens in inline code so MDX renders them literally, and keep every quotation",
-      "expected": "B",
-      "id": "train-07",
-      "query": "The MDX draft contains a formula-like token that the renderer might misread. What should the agent do?\nA) Escape it with backslashes\nB) Wrap it in inline code so MDX renders it literally\nC) Remove the token from the draft\nD) Put it in bold text",
-      "split": "train"
-    },
-    {
-      "evidence": "Wrap prose to 100 characters as a band, not a ceiling: refill prose a file",
-      "expected": "D",
-      "id": "train-08",
-      "query": "An existing file wraps its prose at 80 characters. How should the agent wrap the prose it handles?\nA) Keep 80, because the file already does\nB) Wrap at 60 to be safe\nC) Do not wrap it at all\nD) Refill it to the 100-character band, running past 80",
-      "split": "train"
-    },
-    {
-      "evidence": "an ordered-list marker, `>`, `#`, `[`, `{`, or a tag; keep footnote and citation continuation",
-      "expected": "A",
-      "id": "train-09",
-      "query": "While wrapping prose, a line break would put \"2.\" at the start of a continuation line. What is the rule?\nA) Never begin a continuation line with an ordered-list marker, so choose another break\nB) That is fine, because the renderer ignores it\nC) Put a backslash before the \"2.\"\nD) Convert the paragraph into a numbered list",
-      "split": "train"
-    },
-    {
       "evidence": "Discovery-only material cannot close a",
       "expected": "C",
       "id": "train-10",
@@ -76,20 +41,6 @@
       "expected": "B",
       "id": "train-11",
       "query": "Which exact values may the skill return at the end of verification?\nA) done, failed, or skipped\nB) ready, needs-input, or blocked\nC) approved, rejected, or pending\nD) pass, warn, or fail",
-      "split": "train"
-    },
-    {
-      "evidence": "The verified current fact wins. Reject obsolete and unverified claims; do not preserve them as a chronological log.",
-      "expected": "D",
-      "id": "train-12",
-      "query": "In refresh mode, a draft-only claim conflicts with live evidence. Which one wins?\nA) The draft claim, since it was written first\nB) The older source, since it is more established\nC) Both, kept in a chronological log\nD) The verified current fact",
-      "split": "train"
-    },
-    {
-      "evidence": "ask one focused question when audience, language, refresh state, or evidence",
-      "expected": "C",
-      "id": "train-13",
-      "query": "The audience is unclear and the answer would change the draft. What does the skill do?\nA) Guess the most likely audience and proceed\nB) Ask a long list of questions\nC) Ask one focused question\nD) Write for a general audience without asking",
       "split": "train"
     },
     {
@@ -139,106 +90,12 @@
       "split": "validation"
     },
     {
-      "evidence": "no repeated filler framing; no second person outside quotations",
-      "expected": "D",
-      "id": "validation-05",
-      "query": "The content quality matrix has a voice neutrality row. What does passing it require?\nA) Second person addressed to the reader throughout\nB) A chatty opening on every section\nC) Repeated filler framing for rhythm\nD) No repeated filler framing and no second person outside quotations",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "every pre-existing inline link is preserved",
-      "expected": "C",
-      "id": "validation-06",
-      "query": "The refreshed draft rewrote a paragraph that contained two inline links. What does the quality matrix require about those links?\nA) Keep only the first link\nB) Replace them with plain text URLs\nC) Every pre-existing inline link is preserved\nD) Remove links to older sources",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
       "evidence": "A request combines refresh and SEO/GEO while leaving a non-English quotation",
       "expected": "B",
       "id": "validation-07",
       "query": "A request combines refresh and SEO/GEO and leaves a non-English quotation unresolved. What does the skill do?\nA) Translate the quotation and enable only SEO\nB) Preserve the source, enable both modes only together, and return `needs-input`\nC) Drop the quotation and return `ready`\nD) Return `blocked` and stop without enabling any mode",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
-    },
-    {
-      "evidence": "`needs-input` names the focused missing decision;",
-      "expected": "A",
-      "id": "train-16",
-      "query": "A draft is returned with the status `needs-input`. What must that status name?\nA) The focused missing decision\nB) The evidence, approval, or format boundary\nC) Every source the agent consulted\nD) The full research ledger",
-      "split": "train"
-    },
-    {
-      "evidence": "Split prose around a link, never through it: the words before a break stay on the line they already occupy, the words after a break open a properly indented continuation line, and the link atom itself is never split (not inside its text, and not between its text and its target), so it stays byte-identical even when the line that holds it runs past 100 columns.",
-      "expected": "B",
-      "id": "train-17",
-      "query": "While wrapping prose to 100 characters, a link's target would run past the limit if kept whole on one line. What does the skill require?\nA) Break the line inside the link text\nB) Keep the whole link unsplit, even if the line runs long\nC) Break between the link text and its target\nD) Shorten the target by removing the path",
-      "split": "train"
-    },
-    {
-      "evidence": "keep footnote and citation continuation",
-      "expected": "C",
-      "id": "train-18",
-      "query": "A footnote definition's continuation line must be wrapped. How is it placed?\nA) Flush left so it stays inside the 100 band\nB) Joined onto the first line of the footnote\nC) Indent-aligned under the footnote's label\nD) Indented four spaces whatever the label width",
-      "split": "train"
-    },
-    {
-      "evidence": "keep the preceding space with `&nbsp;`",
-      "expected": "D",
-      "id": "train-19",
-      "query": "A wrapped continuation line would start with an inline JSX element. What must the agent do?\nA) Start the line with the tag as is\nB) Put a backslash before the tag\nC) Move the tag to start the next paragraph\nD) Keep the preceding space with `&nbsp;`",
-      "split": "train"
-    },
-    {
-      "evidence": "Explanatory content (essays, articles, guides) gets full prose treatment: rewrite clumsy sentences and run-ons freely.",
-      "expected": "A",
-      "id": "train-20",
-      "query": "The source is an explanatory essay with clumsy run-ons and awkward sentences. What treatment does the skill give it?\nA) Full prose treatment, since explanatory content earns full prose\nB) Prose corrections only, grammar, punctuation, and run-ons\nC) No changes, because the order must stay untouched\nD) Conversion into a bulleted procedure",
-      "split": "train"
-    },
-    {
-      "evidence": "Reader-facing\n  prose does not discuss the writing, research, or verification process.",
-      "expected": "B",
-      "id": "train-21",
-      "query": "Which reader-facing sentence fits the skill's human-voice rules?\nA) \"After checking three databases, we found the figure.\"\nB) \"The reservoir holds 4 billion litres.\"\nC) \"Our research confirmed the reservoir size.\"\nD) \"Verification showed the figure holds.\"",
-      "split": "train"
-    },
-    {
-      "evidence": "Example: \"The lab is a hub, not a classroom.\" breaks the rule;",
-      "expected": "C",
-      "id": "train-22",
-      "query": "Which sentence breaks the human-voice rule about repeated tics?\nA) \"The lab trains analysts and also hosts talks.\"\nB) \"Funding grew in 2020.\"\nC) \"The lab is a hub, not a classroom.\"\nD) \"Three teams share the space.\"",
-      "retired": "The blanket contrast rule was replaced by contextual guidance; see train-28.",
-      "split": "train"
-    },
-    {
-      "evidence": "cannot meet the standard, retain the gap and stop.",
-      "expected": "D",
-      "id": "train-23",
-      "query": "Nine claims have admissible sources. The tenth has only a weak source. What does the skill require?\nA) Drop the tenth claim silently and return `ready`\nB) Keep the tenth claim with a hedge and return `ready`\nC) Fill the tenth claim from memory\nD) Retain the gap and stop, not returning `ready`",
-      "split": "train"
-    },
-    {
-      "evidence": "- `confirmed-and-missing`: live evidence confirms the claim, but the current source omits it.",
-      "expected": "A",
-      "id": "train-24",
-      "query": "In refresh mode, a draft-only claim is verified by live evidence but is absent from the current source. How is it classified?\nA) confirmed-and-missing\nB) current\nC) conflicted/obsolete\nD) unverified",
-      "split": "train"
-    },
-    {
-      "evidence": "each source line carries publisher, date, and URL",
-      "expected": "B",
-      "id": "train-25",
-      "query": "Which source line passes the Source attribution row of the quality matrix?\nA) Smith, 2021\nB) Census Bureau, 2020-04-01, https://example.org/census\nC) Census Bureau, https://example.org/census\nD) 2020-04-01, https://example.org/census",
-      "split": "train"
-    },
-    {
-      "evidence": "no section collapses below the host document's paragraph/word floor",
-      "expected": "C",
-      "id": "train-26",
-      "query": "A refreshed draft cuts one section down to a single sentence, though the host document sections each run several paragraphs. Which quality matrix row fails?\nA) Link retention\nB) Claim coverage\nC) Information density\nD) Register fidelity",
-      "split": "train"
     },
     {
       "evidence": "**Optional:** New versus refresh mode, existing-content inventory, paired SEO/GEO mode, supplied",
@@ -288,21 +145,6 @@
       "split": "validation"
     },
     {
-      "evidence": "every quotation byte-identical, continuation lines included",
-      "expected": "B",
-      "id": "validation-13",
-      "query": "A quotation block has lines longer than 100 characters. What happens to it during wrapping?\nA) Wrap it at 100\nB) Leave it byte-identical\nC) Wrap it at 80\nD) Wrap it but keep every word",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "keep it when both sides are real and the difference matters.",
-      "expected": "B",
-      "id": "train-28",
-      "query": "An article describes a lab as \"a hub, not a classroom.\" The research confirms that the lab performs both roles, and the distinction matters to readers. How should this contrast be handled?\nA) Remove it automatically because all contrast phrasing is disallowed.\nB) Keep it because both sides describe real roles and their distinction matters.\nC) Keep it only if \"classroom\" is an unasserted strawman.\nD) Replace it with a claim that the lab is solely a classroom.",
-      "split": "train"
-    },
-    {
       "evidence": "It produces a credible draft and evidence record; it does not invent facts, silently translate quotations, or replace domain approval and publication ownership.",
       "expected": "B",
       "id": "validation-14",
@@ -349,21 +191,6 @@
       "query": "An item's provenance is thin or missing. How must the writer handle the item and the provenance caveat?\nA) Present the item as the tradition presents it, record the thin provenance as a ledger fact, and keep the caveat out of reader-facing prose\nB) Add a visible caveat to the reader-facing prose so readers know the item's provenance is thin\nC) Drop the item from the draft because its provenance cannot be fully verified\nD) Reword the item into an inferred fact so the missing provenance no longer matters",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
-    },
-    {
-      "evidence": "`needs-input` names the focused missing decision; `blocked` names the evidence, approval, or format boundary.",
-      "expected": "D",
-      "id": "pool-02",
-      "query": "Work stops because a required domain approval has not been granted. Which state does the handoff use, and what does it name?\nA) `needs-input`, naming the focused missing decision\nB) `blocked`, naming the focused missing decision\nC) `needs-input`, naming the approval boundary\nD) `blocked`, naming the approval boundary",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "- **Finish every content edit with the owned checks.** Run `bun <agents-root>/scripts/content-writer/content-writer-finish.ts finish <path>...`: it measures every edited path through the engine's notice and guard lanes - the prose cues and hidden characters the notice lane reports, and the reflow invariants and line budget the guard lane enforces - then prints its exit code, the measured counts, and each residual class with the reason it is irreducibly exempt.",
-      "expected": "A",
-      "id": "train-finish-checks",
-      "query": "A content edit is finished and about to be returned to the user. Which set of checks does the owned finish gate drive over every edited path?\nA) The engine's notice lane (prose cues, hidden characters) and guard lane (reflow invariants, line budget), reporting exit code, measured counts, and residual classes\nB) Only the reflow transform, as a width and indentation audit\nC) The reflow transform and a hidden-character strip, with no count or residual report\nD) Biome and `bun run test`, as the repository quality gate",
-      "split": "train"
     }
   ],
   "runs_per_query": 3,

@@ -1,0 +1,54 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Apply the seven-section contract only to Agent Skill `SKILL.md` files; do not force instruction files into the skill template.",
+      "expected": "A",
+      "id": "train-01",
+      "query": "The user asks Skill Manager to update an `AGENTS.md` instruction file. How should the agent treat the file's format?\nA) Keep its existing format; apply the seven-section contract only to Agent Skill `SKILL.md` files\nB) Rewrite it into the seven-section skill template\nC) Split it into a SKILL.md and a reference\nD) Convert it to a table-only format",
+      "split": "train"
+    },
+    {
+      "evidence": "An `AGENTS*.md` filename alone does not prove that the file is active.",
+      "expected": "C",
+      "id": "train-02",
+      "query": "The agent finds a file named AGENTS.md in a subfolder and wants to edit it as the active policy. What does the rule say?\nA) The filename proves it is active\nB) Edit it, then check later whether it was active\nC) The filename alone does not prove it is active; resolve the active chain from runtime and repository evidence\nD) Ask the user to rename it first",
+      "split": "train"
+    },
+    {
+      "evidence": "Ask only for the missing fact that changes scope or correctness.",
+      "expected": "C",
+      "id": "train-03",
+      "query": "The agent cannot tell whether an `AGENTS.md` file is the active policy. What does the Unknowns rule require?\nA) Infer it from the file name and continue.\nB) Continue and flag the doubt in the final report.\nC) Stop and ask only for the missing fact that changes scope or correctness.\nD) Ask the user a broad questionnaire about the whole project.",
+      "split": "train"
+    },
+    {
+      "evidence": "Every retained block belongs to one of the seven sections or a linked reference; obsolete blocks are removed.",
+      "expected": "D",
+      "id": "train-04",
+      "query": "While migrating an existing skill, one retained branch-only block fits none of the seven sections. Where may it go?\nA) Appended after section 7.\nB) A new eighth section.\nC) A detached second half of the document.\nD) A linked reference.",
+      "split": "train"
+    },
+    {
+      "evidence": "Allow up to five attempts, then report the blocker.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "How many attempts may a rewrite take before the agent reports a blocker?\nA) One\nB) Up to five\nC) Unlimited\nD) Three",
+      "split": "train"
+    },
+    {
+      "evidence": "A child policy extends its applicable parent",
+      "expected": "B",
+      "id": "train-06",
+      "query": "A child policy file conflicts with its parent on a point it does not mention. What applies?\nA) The child replaces the parent\nB) The child extends the parent and never replaces it\nC) The parent is ignored\nD) The newer file wins",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-contract",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/contract.md"
+}

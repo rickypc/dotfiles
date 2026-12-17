@@ -8,7 +8,7 @@ silent = true
 
 [test]
 coverage = true
-coveragePathIgnorePatterns = ["../**", "blob:*"]
+coveragePathIgnorePatterns = ["../**", "blob:*", "tests/helper/**"]
 coverageReporter = ["lcov", "text"]
 coverageSkipTestFiles = true
 coverageThreshold = 1.0

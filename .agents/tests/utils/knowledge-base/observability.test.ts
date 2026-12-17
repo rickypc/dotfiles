@@ -12,6 +12,7 @@ import type {
   UsefulnessVerdict,
 } from '../../../utils/knowledge-base/observability.js';
 
+const matrixPath = new URL('../../../scripts/evals/engine/matrix.ts', import.meta.url).pathname;
 const fixedHash = 'a'.repeat(64);
 const fixedTimestamp = '2026-12-03T12:00:00.000Z';
 const fixedEpoch = Date.parse(fixedTimestamp);
@@ -172,7 +173,7 @@ mock.module('node:crypto', () => ({ createHash, randomUUID }));
 mock.module('node:fs/promises', () => ({ mkdir }));
 mock.module('node:path', () => ({ dirname }));
 mock.module('bun:sqlite', () => ({ Database: databaseConstructor }));
-mock.module('/Users/rhuang/.agents/scripts/evals/engine/matrix.ts', () => ({
+mock.module(matrixPath, () => ({
   evaluateMatrix,
   matrixFingerprintFor,
 }));
@@ -183,7 +184,7 @@ mock.module('node:crypto', () => realCrypto);
 mock.module('node:fs/promises', () => realFsPromises);
 mock.module('node:path', () => realPath);
 mock.module('bun:sqlite', () => realSqlite);
-mock.module('/Users/rhuang/.agents/scripts/evals/engine/matrix.ts', () => realMatrix);
+mock.module(matrixPath, () => realMatrix);
 
 beforeEach(() => {
   setSystemTime(fixedEpoch);
@@ -216,7 +217,7 @@ afterAll(() => {
   mock.module('node:fs/promises', () => realFsPromises);
   mock.module('node:path', () => realPath);
   mock.module('bun:sqlite', () => realSqlite);
-  mock.module('/Users/rhuang/.agents/scripts/evals/engine/matrix.ts', () => realMatrix);
+  mock.module(matrixPath, () => realMatrix);
 });
 
 test('ledger path requires an absolute clean root and initializes the append-only schema', async () => {
@@ -932,12 +933,4 @@ test('reports ordered session events and only their associated ranked hits', asy
   ]);
   expect(selects.map((query) => query.params)).toEqual([['session-1'], ['session-1']]);
   expect(closed).toHaveLength(1);
-});
-
-test('hashes the redacted, case-folded query and exposes no alternate ledger path', () => {
-  expect(observability.queryHashFor('API_KEY=secret Decision')).toBe(fixedHash);
-  expect(hashInputs).toEqual(['api_key=[redacted] decision']);
-  expect(observability.accessLedgerPathFor('/knowledge')).toBe(
-    '/knowledge/.knowledge-base/telemetry.sqlite',
-  );
 });

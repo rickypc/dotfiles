@@ -1,7 +1,5 @@
 import { describe, expect, test } from 'bun:test';
 import {
-  concurrencyOverrides,
-  concurrencyProbeLine,
   hostCommandArguments,
   planConcurrency,
 } from '../../../../scripts/evals/gate/concurrency.js';
@@ -11,8 +9,8 @@ const INSTANCE = 2.5 * 1024 ** 3;
 const MIB = 1024 ** 2;
 
 describe('planConcurrency', () => {
-  test('spends a quarter of the free memory on instances and never caps by hand', () => {
-    // 64 GiB free spends 16 GiB, which affords 6 instances at that estimate; the clamp holds 4.
+  test('spends three quarters of the free memory on instances and never caps by hand', () => {
+    // 64 GiB free spends 48 GiB, which affords 19 instances at that estimate; the clamp holds 4.
     expect(planConcurrency({ freeBytes: 64 * 1024 ** 3, instanceEstimateBytes: INSTANCE })).toEqual(
       {
         clientBatch: 4,
@@ -22,20 +20,18 @@ describe('planConcurrency', () => {
   });
 
   test('floors the affordable count and adds no more than one client per instance', () => {
-    // The buffer applies first: 30 GiB free spends 7.5 GiB, 7.5 / 2.5 = 3 -> 3 instances.
-    expect(planConcurrency({ freeBytes: 30 * 1024 ** 3, instanceEstimateBytes: INSTANCE })).toEqual(
+    // The buffer applies first: 12 GiB free spends 9 GiB, 9 / 2.5 = 3 -> 3 instances.
+    expect(planConcurrency({ freeBytes: 12 * 1024 ** 3, instanceEstimateBytes: INSTANCE })).toEqual(
       {
         clientBatch: 4,
         instances: 3,
       },
     );
-    // 20 GiB free spends 5 GiB, 5 / 2.5 = 2 -> 2 instances, batch 3.
-    expect(planConcurrency({ freeBytes: 20 * 1024 ** 3, instanceEstimateBytes: INSTANCE })).toEqual(
-      {
-        clientBatch: 3,
-        instances: 2,
-      },
-    );
+    // 8 GiB free spends 6 GiB, 6 / 2.5 = 2 -> 2 instances, batch 3.
+    expect(planConcurrency({ freeBytes: 8 * 1024 ** 3, instanceEstimateBytes: INSTANCE })).toEqual({
+      clientBatch: 3,
+      instances: 2,
+    });
   });
 
   test('keeps one instance when the free memory cannot afford a second', () => {
@@ -68,63 +64,6 @@ describe('planConcurrency', () => {
     expect(() => planConcurrency({ freeBytes: 8 * 1024 ** 3, instanceEstimateBytes: 0 })).toThrow(
       'instance memory estimate',
     );
-  });
-});
-
-describe('concurrencyOverrides', () => {
-  test('reads both override flags', () => {
-    expect(concurrencyOverrides(['--instances', '2', '--client-batch', '3'])).toEqual({
-      clientBatch: 3,
-      instances: 2,
-    });
-  });
-
-  test('returns no override when neither flag is present', () => {
-    expect(concurrencyOverrides(['record', 'descriptions'])).toEqual({});
-  });
-
-  test.each([
-    ['a zero instance count', ['--instances', '0']],
-    ['a non-integer count', ['--instances', 'two']],
-    ['a zero batch', ['--client-batch', '0']],
-    ['a duplicated flag', ['--instances', '2', '--instances', '3']],
-    ['a flag without a value', ['--instances']],
-  ])('rejects %s', (_name, args) => {
-    expect(() => concurrencyOverrides(args)).toThrow(/instances|client-batch/);
-  });
-
-  test('applies the overrides over the probe result', () => {
-    const probe = planConcurrency({ freeBytes: 64 * 1024 ** 3, instanceEstimateBytes: INSTANCE });
-    const overrides = concurrencyOverrides(['--instances', '1', '--client-batch', '2']);
-    const instances = overrides.instances ?? probe.instances;
-    const clientBatch = overrides.clientBatch ?? probe.clientBatch;
-    expect(instances).toBe(1);
-    expect(clientBatch).toBe(2);
-  });
-});
-
-describe('concurrencyProbeLine', () => {
-  test('reports one line with the sampled figures and the clamps', () => {
-    const line = concurrencyProbeLine({
-      freeBytes: 8 * 1024 ** 3,
-      instanceEstimateBytes: INSTANCE,
-      plan: { clientBatch: 4, instances: 3 },
-      source: 'probe',
-    });
-    expect(line).toContain('reader host instances 3');
-    expect(line).toContain('client batch 4');
-    expect(line).toContain('free 8192.0 MiB');
-    expect(line).toContain('instance estimate 2560.0 MiB');
-  });
-
-  test('names the override source when a flag supplied the numbers', () => {
-    const line = concurrencyProbeLine({
-      freeBytes: 8 * 1024 ** 3,
-      instanceEstimateBytes: INSTANCE,
-      plan: { clientBatch: 2, instances: 1 },
-      source: 'flags',
-    });
-    expect(line).toContain('source flags');
   });
 });
 

@@ -1,58 +1,21 @@
 import { mkdir, rename, symlink } from 'node:fs/promises';
-import { homedir, totalmem } from 'node:os';
+import { homedir } from 'node:os';
 import path from 'node:path';
 import tls from 'node:tls';
 import { agentsRootOf } from '../../../utils/agents-root.js';
-import type {
-  CommandBody,
-  CommandDeclaration,
-  ParsedInput,
-} from '../../../utils/cli/declaration.js';
-import { CliError } from '../../../utils/cli/errors.js';
-import { runMain } from '../../../utils/cli/index.js';
-import { loadTokenCounter, type TokenizerLibrary } from '../gate/tokens.js';
 import { NO_ANSWER, parseAnswer } from './answer.js';
-import { parseAnswerArguments } from './answer-arguments.js';
-import { type BatchHooks, type BatchOutcome, runBatch } from './batch.js';
-import { READER_REASONS } from './exit-reasons.js';
-import { answerThroughHost } from './host-client.js';
+import { availableMemory } from './available-memory.js';
+import { capacityForCharacters, MAX_CONTEXT_TOKENS } from './capacity.js';
 import { connectHost } from './host-connection.js';
-import { checkMemory, type InstanceSizing, instanceSizing, planFor } from './memory.js';
-import { retainReader, withReaderSession } from './pool.js';
-import { type PreflightDeps, preflight, type Rejection } from './preflight.js';
-import {
-  ROUTER_SELECTION_MAX_NEW_TOKENS,
-  routerDiagnosisMessages,
-  routerSelectionMessages,
-  SUGGEST_MAX_NEW_TOKENS,
-  suggestionMessages,
-  validateDocumentSuggestion,
-} from './suggestions.js';
+import { checkMemory } from './memory.js';
+import { ROUTER_SELECTION_MAX_NEW_TOKENS, routerSelectionMessages } from './suggestions.js';
 import {
   KV_CAPACITY_GLOBAL,
   VENDORED_BUNDLE_PATH,
   VENDORED_BUNDLE_SHA256,
 } from './vendor-bundle.js';
 
-export { NO_ANSWER, optionTextFor, parseAnswer } from './answer.js';
-export { isNoAdapterFailure, READER_REASONS } from './exit-reasons.js';
-export {
-  ROUTER_SELECTION_INSTRUCTIONS,
-  ROUTER_SELECTION_MAX_NEW_TOKENS,
-  ROUTER_SUGGEST_INSTRUCTIONS,
-  routerDiagnosisMessages,
-  routerSelectionMessages,
-  SUGGEST_INSTRUCTIONS,
-  SUGGEST_MAX_NEW_TOKENS,
-  suggestionMessages,
-  validateDocumentSuggestion,
-} from './suggestions.js';
-export {
-  KV_CAPACITY_GLOBAL,
-  VENDORED_BUNDLE_PATH,
-  VENDORED_BUNDLE_SHA256,
-} from './vendor-bundle.js';
-
+export { MAX_CONTEXT_TOKENS };
 export interface ChatMessage {
   readonly content: string;
   readonly role: 'system' | 'user';
@@ -117,11 +80,11 @@ export interface ReaderDependencies {
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly exists: (path: string) => Promise<boolean>;
   readonly fetch: FetchFunction;
+  readonly freeMemory: () => number;
   readonly hashFile: (path: string, algorithm: 'git-sha1' | 'sha256') => Promise<string>;
   readonly hashText: (text: string) => string;
   readonly home: string;
   readonly importSource: (source: string) => Promise<{ readonly Gemma4Mobile: ModelLoader }>;
-  readonly importTokenizers: () => Promise<TokenizerLibrary>;
   readonly importWebgpu: () => Promise<WebgpuModule>;
   readonly installNavigatorGpu: (gpu: GpuEntry) => void;
   readonly log: (message: string) => void;
@@ -132,17 +95,8 @@ export interface ReaderDependencies {
   readonly readVendoredBundle: () => Promise<string>;
   readonly rename: (from: string, to: string) => Promise<void>;
   readonly symlink: (target: string, link: string) => Promise<void>;
-  readonly totalMemory: () => number;
   readonly writeBody: (path: string, body: Response) => Promise<void>;
   readonly writeText: (path: string, content: string) => Promise<void>;
-}
-
-export interface ReaderFailure {
-  readonly expected: string;
-  readonly given: string;
-  readonly id: string;
-  readonly query: string;
-  readonly rawReply?: string;
 }
 
 export interface ReaderHostClient {
@@ -188,20 +142,12 @@ export const EXIT_CODES = {
 export const MODEL_ID = 'google/gemma-4-E2B-it-qat-mobile-transformers';
 export const MAX_NEW_TOKENS = 16;
 export const ROUTER_MAX_NEW_TOKENS = ROUTER_SELECTION_MAX_NEW_TOKENS;
-// Bump when the router prompt shape or answer parsing changes; activation receipts record it.
-export const ROUTER_VERSION = 'router-v7';
-// Bump when the document prompt, answer format, parser, or decoding options change.
-export const DOCUMENT_READER_VERSION = 'reader-v11';
 export const NO_SKILL_ANSWER = 'NO_SKILL';
 export const UNPARSEABLE_ROUTE = 'UNPARSEABLE';
 // Pinned so every machine reads the same weights; the instruction gate records this in its receipts.
 export const MODEL_REVISION =
   // biome-ignore lint/security/noSecrets: a public git revision, not a secret
   'dd693ff40353f057ca5f07e945ad867f4afbf2ec';
-// Retained as the shared-reader component of routing fingerprints.
-export const READER_VERSION = 'reader-v1';
-export const MAX_CONTEXT_TOKENS = 131072;
-export const MIN_CONTEXT_TOKENS = 8192;
 export const PLAN_FILE = 'objective-reader-plan.json';
 
 const HUB = 'https://huggingface.co';
@@ -228,21 +174,6 @@ export const cacheRootOf = (
   env: Readonly<Record<string, string | undefined>>,
   home: string,
 ): string => path.join(env.HF_HOME ?? path.join(home, '.cache', 'huggingface'), 'hub');
-
-const catalogDocument = (catalog: readonly { description: string; name: string }[]): string =>
-  `Skill catalog:\n${catalog.map(({ description, name }) => `- ${name}: ${description}`).join('\n')}`;
-
-const completeText = async (
-  model: ModelHandle,
-  messages: readonly ChatMessage[],
-  maxNewTokens: number,
-): Promise<string> => {
-  let text = '';
-  for await (const chunk of model.generate(messages, { maxNewTokens })) {
-    text = chunk.text;
-  }
-  return text.trim();
-};
 
 export const createLocalFetch =
   (snapshotDir: string, openLocalFile: ReaderDependencies['openLocalFile']): FetchFunction =>
@@ -309,14 +240,6 @@ export const installGpu = async (deps: ReaderDependencies): Promise<void> => {
   deps.installNavigatorGpu(gpu);
 };
 
-const isCatalog = (value: unknown): value is readonly { description: string; name: string }[] =>
-  Array.isArray(value)
-  && value.length > 0
-  && value.every(
-    (entry: { description?: unknown; name?: unknown } | null) =>
-      typeof entry?.name === 'string' && typeof entry.description === 'string',
-  );
-
 export const isCertificateError = (error: unknown): boolean =>
   /cert|issuer|self.signed/iu.test(detailOf(error));
 
@@ -344,6 +267,7 @@ export const defaultDependencies = (): ReaderDependencies => ({
     ...tls.getCACertificates('default'),
     ...tls.getCACertificates('system'),
   ]),
+  freeMemory: () => availableMemory(),
   hashFile: async (target, algorithm) => {
     const hasher = new Bun.CryptoHasher(algorithm === 'sha256' ? 'sha256' : 'sha1');
     if (algorithm === 'git-sha1') {
@@ -358,7 +282,6 @@ export const defaultDependencies = (): ReaderDependencies => ({
   home: homedir(),
   importSource: (source) =>
     import(URL.createObjectURL(new Blob([source], { type: 'text/javascript' }))),
-  importTokenizers: () => import('@huggingface/tokenizers'),
   importWebgpu: () => import('webgpu'),
   installNavigatorGpu: (gpu) => {
     Object.defineProperty(globalThis.navigator, 'gpu', { configurable: true, value: gpu });
@@ -388,7 +311,6 @@ export const defaultDependencies = (): ReaderDependencies => ({
   symlink: async (target, link) => {
     await symlink(target, link);
   },
-  totalMemory: () => totalmem(),
   writeBody: async (target, body) => {
     await Bun.write(target, body);
   },
@@ -399,12 +321,7 @@ export const defaultDependencies = (): ReaderDependencies => ({
 
 export const kvCapacityFor = (bundle: ReaderBundle): number => {
   const longestQuery = Math.max(0, ...bundle.prompts.map(({ query }) => query.length));
-  const characters = bundle.instructions.length + bundle.document.length + longestQuery;
-  const tokens = Math.ceil(characters / 2.5) + 512;
-  return Math.min(
-    MAX_CONTEXT_TOKENS,
-    Math.max(MIN_CONTEXT_TOKENS, Math.ceil(tokens / 1024) * 1024),
-  );
+  return capacityForCharacters(bundle.instructions.length + bundle.document.length + longestQuery);
 };
 
 const linkIntoSnapshot = async (
@@ -429,6 +346,7 @@ const loadModel = async (
   snapshotDir: string,
   bundle: ReaderBundle,
   capacity: number,
+  enforceMemory: boolean,
 ): Promise<{ readonly capacity: number; readonly model: ModelHandle; readonly needed: number }> => {
   const source = await deps.readVendoredBundle();
   if (deps.hashText(source) !== VENDORED_BUNDLE_SHA256) {
@@ -437,7 +355,7 @@ const loadModel = async (
       EXIT_CODES.integrity,
     );
   }
-  await checkMemory(deps, snapshotDir, capacity);
+  await checkMemory(deps, snapshotDir, capacity, enforceMemory);
   deps.assignGlobals({ [KV_CAPACITY_GLOBAL]: capacity });
   const { Gemma4Mobile } = await deps.importSource(source);
   const model = await Gemma4Mobile.load(null, {
@@ -516,61 +434,6 @@ const normalizedSkillLabel = (value: string): string =>
     .trim()
     .toLowerCase()
     .replace(/[\s_-]+/gu, '-');
-
-export const parseBundle = (content: string, sourcePath: string): ReaderBundle => {
-  let parsed: (Partial<ReaderBundle> & { catalog?: unknown }) | null;
-  try {
-    parsed = JSON.parse(content) as (Partial<ReaderBundle> & { catalog?: unknown }) | null;
-  } catch {
-    throw new ReaderError(`${sourcePath} is not valid JSON.`, EXIT_CODES.failure);
-  }
-  if (typeof parsed?.instructions !== 'string' || !Array.isArray(parsed.prompts)) {
-    throw new ReaderError(
-      `${sourcePath} is not a document or router bundle with instructions and prompts.`,
-      EXIT_CODES.failure,
-    );
-  }
-  if (isCatalog(parsed.catalog)) {
-    return {
-      document: catalogDocument(parsed.catalog),
-      instructions: parsed.instructions,
-      names: parsed.catalog.map(({ name }) => name),
-      prompts: parsed.prompts,
-    };
-  }
-  if (typeof parsed.document !== 'string') {
-    throw new ReaderError(
-      `${sourcePath} is not a document or router bundle with a document or a catalog.`,
-      EXIT_CODES.failure,
-    );
-  }
-  return { document: parsed.document, instructions: parsed.instructions, prompts: parsed.prompts };
-};
-
-export const parseFailures = (content: string, sourcePath: string): readonly ReaderFailure[] => {
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(content);
-  } catch {
-    throw new ReaderError(`${sourcePath} is not valid JSON.`, EXIT_CODES.failure);
-  }
-  const valid =
-    Array.isArray(parsed)
-    && parsed.every(
-      (entry: Partial<ReaderFailure> | null) =>
-        ['expected', 'given', 'id', 'query'].every(
-          (key) => typeof entry?.[key as keyof ReaderFailure] === 'string',
-        )
-        && (entry?.rawReply === undefined || typeof entry.rawReply === 'string'),
-    );
-  if (!valid) {
-    throw new ReaderError(
-      `${sourcePath} must be an array of objects with id, query, expected, and given.`,
-      EXIT_CODES.failure,
-    );
-  }
-  return parsed as readonly ReaderFailure[];
-};
 
 // Accept one normalized label only; a name mentioned in answer-style prose is not a route.
 export const parseSkillName = (reply: string, names: readonly string[]): string => {
@@ -677,25 +540,6 @@ const planOf = async (
   };
 };
 
-const preflightDependencies = (deps: ReaderDependencies): PreflightDeps => ({
-  countTokens: () =>
-    loadTokenCounter({
-      cacheRoot: cacheRootOf(deps.env, deps.home),
-      importLibrary: deps.importTokenizers,
-      readText: (file) => deps.readText(file).catch(() => undefined),
-      revision: MODEL_REVISION,
-    }),
-  readText: (file) => deps.readText(file).catch(() => undefined),
-});
-
-const rejectBy = (rejections: readonly Rejection[], deps: ReaderDependencies): ReaderError => {
-  const lines = rejections.map(({ check, reason }) => `REJECTED by ${check}: ${reason}`);
-  for (const line of lines) {
-    deps.log(line);
-  }
-  return new ReaderError(lines.join('\n'), EXIT_CODES.rejected);
-};
-
 const repoDirOf = (cacheRoot: string, id: string): string =>
   path.join(cacheRoot, `models--${id.replace('/', '--')}`);
 
@@ -720,48 +564,6 @@ const loadPlan = async (
   await deps.writeText(manifestPath, JSON.stringify(plan));
   return plan;
 };
-
-const secondsOf = (milliseconds: number): string => `${(milliseconds / 1000).toFixed(3)} s`;
-
-const suggestFailure = async (
-  model: ModelHandle,
-  bundle: ReaderBundle,
-  failure: ReaderFailure,
-): Promise<string> => {
-  if (!bundle.names) {
-    const reply = await completeText(
-      model,
-      suggestionMessages(bundle.document, failure),
-      SUGGEST_MAX_NEW_TOKENS,
-    );
-    const validation = validateDocumentSuggestion(reply, bundle.document, failure);
-    return validation.status === 'accepted'
-      ? validation.suggestion
-      : `Rejected objective-reader diagnosis: ${validation.reason}. Inspect the saved question, raw reply, expected label, and source; do not edit from this diagnosis.`;
-  }
-  const routeReply = await completeText(
-    model,
-    routerSelectionMessages(bundle.document, failure.query),
-    ROUTER_SELECTION_MAX_NEW_TOKENS,
-  );
-  const independentRoute = parseSkillName(routeReply, bundle.names);
-  return completeText(
-    model,
-    routerDiagnosisMessages(bundle.document, failure, independentRoute),
-    SUGGEST_MAX_NEW_TOKENS,
-  );
-};
-
-export const usage = (): string =>
-  'Usage: bun <agents-root>/scripts/evals/reader/index.ts [--host <absolute-socket-path>] '
-  + '[--raw-replies <absolute-raw-replies-jsonl-path>] '
-  + '[--preflight-document <relative-document> [--preflight-set <absolute-set-json-path>] '
-  + '[--preflight-ratchet <absolute-ratchet-json-path>]] '
-  + '<absolute-bundle-json-path> <absolute-answers-jsonl-path>; '
-  + 'bun <agents-root>/scripts/evals/reader/index.ts suggest <bundle> <failures> <suggestions>; '
-  + 'bun <agents-root>/scripts/evals/reader/index.ts batch <absolute-batch-json-path>; '
-  + 'a failed run exits 1 and names its reason in the envelope data: failure, no-adapter, '
-  + 'integrity, missing-dependency, too-long, or rejected (a preflight check rejected the candidate).';
 
 const verifyBlob = async (
   deps: ReaderDependencies,
@@ -845,6 +647,7 @@ export const loadForPool = async (
   deps: ReaderDependencies,
   bundle: ReaderBundle,
   capacity: number,
+  enforceMemory = false,
 ): Promise<{
   readonly capacity: number;
   readonly model: ModelHandle;
@@ -852,225 +655,6 @@ export const loadForPool = async (
 }> => {
   const cache = await ensureCache(deps);
   await installGpu(deps);
-  const loaded = await loadModel(deps, cache.snapshotDir, bundle, capacity);
+  const loaded = await loadModel(deps, cache.snapshotDir, bundle, capacity, enforceMemory);
   return { capacity: loaded.capacity, model: loaded.model, provenance: cache.provenance };
 };
-
-const batchHooks = (deps: ReaderDependencies): BatchHooks => {
-  let sizing: Promise<InstanceSizing> | undefined;
-  const sizingOf = (): Promise<InstanceSizing> => {
-    sizing ??= ensureCache(deps).then((cache) => instanceSizing(deps, cache.snapshotDir));
-    return sizing;
-  };
-  return {
-    answerAll: (model, bundle) => answerAll(model, bundle, deps),
-    capacityFor: kvCapacityFor,
-    fail: (message) => new ReaderError(message, EXIT_CODES.failure),
-    memoryFor: async (capacity) => planFor(deps, await sizingOf(), capacity),
-    parseBundle,
-    preflight: (spec, bundle) => preflight(spec, bundle.document, preflightDependencies(deps)),
-    retain: (bundle, capacity) => retainReader(deps, loadForPool, bundle, capacity),
-    suggest: suggestFailure,
-    usage,
-    withSession: (bundle, session, capacity) =>
-      withReaderSession(deps, loadForPool, bundle, session, capacity),
-  };
-};
-
-const runSuggest = async (args: readonly string[], deps: ReaderDependencies): Promise<number> => {
-  const [bundlePath, failuresPath, suggestionsPath] = args;
-  if (args.length !== 3 || !args.every((argument) => path.isAbsolute(argument))) {
-    throw new ReaderError(usage(), EXIT_CODES.failure);
-  }
-  const bundle = parseBundle(await deps.readText(bundlePath), bundlePath);
-  const failures = parseFailures(await deps.readText(failuresPath), failuresPath);
-  return withReaderSession(
-    deps,
-    loadForPool,
-    bundle,
-    async (model, context, provenance, timing) => {
-      const { startedLoad, loadedAt } = timing;
-      const generationStarted = deps.now();
-      const lines: string[] = [];
-      for (const failure of failures) {
-        const suggestion = await suggestFailure(model, bundle, failure);
-        lines.push(JSON.stringify({ id: failure.id, suggestion }));
-      }
-      await deps.writeText(suggestionsPath, lines.map((line) => `${line}\n`).join(''));
-      const endedAt = deps.now();
-      deps.log(
-        `GPU ready; context ${context.needed}/${context.capacity} tokens; generated ${lines.length} suggestions; `
-          + `load ${secondsOf(loadedAt - startedLoad)}, generation ${secondsOf(endedAt - generationStarted)}, `
-          + `total ${secondsOf(endedAt - startedLoad)}; model revision ${provenance.modelRevision}; `
-          + `runtime bundle ${provenance.bundleSha256}`,
-      );
-      return EXIT_CODES.answered;
-    },
-  );
-};
-
-export const run = async (
-  args: readonly string[],
-  deps: ReaderDependencies,
-  report?: (outcomes: readonly BatchOutcome[]) => void,
-): Promise<number> => {
-  if (args[0] === 'batch') {
-    const outcomes = await runBatch(args.slice(1), deps, batchHooks(deps));
-    report?.(outcomes);
-    return EXIT_CODES.answered;
-  }
-  if (args[0] === 'suggest') {
-    return runSuggest(args.slice(1), deps);
-  }
-  const parsed = parseAnswerArguments(args);
-  if (parsed === undefined) {
-    throw new ReaderError(usage(), EXIT_CODES.failure);
-  }
-  const { answersPath, bundlePath, preflight: spec, rawRepliesPath } = parsed;
-  const bundle = parseBundle(await deps.readText(bundlePath), bundlePath);
-  // The preflight gate runs before either answering path, so a host-mode call cannot skip it.
-  const rejections = spec
-    ? await preflight(spec, bundle.document, preflightDependencies(deps))
-    : [];
-  if (rejections.length > 0) {
-    throw rejectBy(rejections, deps);
-  }
-  if (parsed.host !== undefined) {
-    return answerThroughHost(deps, parsed.host, bundle, answersPath, rawRepliesPath);
-  }
-  return withReaderSession(
-    deps,
-    loadForPool,
-    bundle,
-    async (model, context, provenance, timing) => {
-      const { startedLoad, loadedAt } = timing;
-      await model.warmup();
-      const warmAt = deps.now();
-      const { lines, rawLines, timings } = await answerAll(model, bundle, deps);
-      const endedAt = deps.now();
-      await deps.writeText(answersPath, lines.map((line) => `${line}\n`).join(''));
-      if (rawRepliesPath !== undefined) {
-        await deps.writeText(rawRepliesPath, rawLines.map((line) => `${line}\n`).join(''));
-      }
-      deps.log(
-        `GPU ready; context ${context.needed}/${context.capacity} tokens; `
-          + `answered ${lines.length} probes from ${timings.length} queries; `
-          + `load ${secondsOf(loadedAt - startedLoad)}, warmup ${secondsOf(warmAt - loadedAt)}, `
-          + `total ${secondsOf(endedAt - startedLoad)}; last query first token `
-          + `${secondsOf(timings.at(-1)?.firstTokenMs ?? 0)}, total ${secondsOf(timings.at(-1)?.totalMs ?? 0)}; `
-          + `model revision ${provenance.modelRevision}; runtime bundle ${provenance.bundleSha256}`,
-      );
-      return EXIT_CODES.answered;
-    },
-  );
-};
-
-const readerBody = (
-  mode: string,
-  summary: string,
-  positionals: string,
-  arity: readonly [number, number],
-  toArgs: (input: ParsedInput) => readonly string[],
-  dependencies: () => ReaderDependencies,
-  options?: CommandBody<unknown>['options'],
-): CommandBody<unknown> => ({
-  arity,
-  ...(options ? { options } : {}),
-  positionals,
-  renderText: (data) => JSON.stringify(data),
-  run: async (input) => {
-    try {
-      let outcomes: readonly BatchOutcome[] | undefined;
-      await run(toArgs(input), dependencies(), (reported) => {
-        outcomes = reported;
-      });
-      return outcomes === undefined ? { mode } : { mode, outcomes };
-    } catch (error) {
-      if (error instanceof ReaderError) {
-        throw new CliError(error.message, 1, {
-          reason: READER_REASONS[error.exitCode] ?? 'failure',
-        });
-      }
-      throw error;
-    }
-  },
-  summary,
-});
-
-export const createCommand = (
-  dependencies: () => ReaderDependencies,
-): CommandDeclaration<unknown> => ({
-  commands: {
-    answer: readerBody(
-      'answer',
-      'Answer every probe of a bundle with the local reader (the default command).',
-      '<absolute-bundle-json-path> <absolute-answers-jsonl-path>',
-      [2, 2],
-      (input) => [
-        ...[
-          'host',
-          'raw-replies',
-          'preflight-document',
-          'preflight-set',
-          'preflight-ratchet',
-        ].flatMap((name) => {
-          const value = input.values[name];
-          return typeof value === 'string' ? [`--${name}`, value] : [];
-        }),
-        ...input.positionals,
-      ],
-      dependencies,
-      {
-        host: {
-          description: 'Send the bundle to a model host at this absolute Unix socket path.',
-          type: 'string',
-          value: 'absolute-socket-path',
-        },
-        'preflight-document': {
-          description: 'Run the preflight checks on the bundle document under this relative path.',
-          type: 'string',
-          value: 'relative-document-path',
-        },
-        'preflight-ratchet': {
-          description: 'Token ratchet file the preflight reads (needs --preflight-document).',
-          type: 'string',
-          value: 'absolute-ratchet-json-path',
-        },
-        'preflight-set': {
-          description: 'Comprehension set the preflight reads probe evidence from.',
-          type: 'string',
-          value: 'absolute-set-json-path',
-        },
-        'raw-replies': {
-          description: 'Also write the raw replies to this absolute JSONL path.',
-          type: 'string',
-          value: 'absolute-raw-replies-jsonl-path',
-        },
-      },
-    ),
-    batch: readerBody(
-      'batch',
-      'Run a batch manifest of documents in one reader session.',
-      '<absolute-batch-json-path>',
-      [1, 1],
-      (input) => ['batch', ...input.positionals],
-      dependencies,
-    ),
-    suggest: readerBody(
-      'suggest',
-      'Diagnose failed reading questions and write suggestions.',
-      '<absolute-bundle-json-path> <absolute-failures-json-path> <absolute-suggestions-jsonl-path>',
-      [3, 3],
-      (input) => ['suggest', ...input.positionals],
-      dependencies,
-    ),
-  },
-  defaultCommand: 'answer',
-  script: 'scripts/evals/reader/index.ts',
-  summary:
-    'Run the pinned local objective reader on the GPU; progress lines go to stderr as [objective-reader] lines.',
-});
-
-export const command = createCommand(defaultDependencies);
-
-void runMain(command, import.meta.main);

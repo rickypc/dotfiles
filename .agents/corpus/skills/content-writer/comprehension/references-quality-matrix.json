@@ -1,0 +1,65 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "no repeated filler framing; no second person outside quotations",
+      "expected": "D",
+      "id": "validation-05",
+      "query": "The content quality matrix has a voice neutrality row. What does passing it require?\nA) Second person addressed to the reader throughout\nB) A chatty opening on every section\nC) Repeated filler framing for rhythm\nD) No repeated filler framing and no second person outside quotations",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
+      "split": "validation"
+    },
+    {
+      "evidence": "every pre-existing inline link is preserved",
+      "expected": "C",
+      "id": "validation-06",
+      "query": "The refreshed draft rewrote a paragraph that contained two inline links. What does the quality matrix require about those links?\nA) Keep only the first link\nB) Replace them with plain text URLs\nC) Every pre-existing inline link is preserved\nD) Remove links to older sources",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
+      "split": "validation"
+    },
+    {
+      "evidence": "`needs-input` names the focused missing decision;",
+      "expected": "A",
+      "id": "train-16",
+      "query": "A draft is returned with the status `needs-input`. What must that status name?\nA) The focused missing decision\nB) The evidence, approval, or format boundary\nC) Every source the agent consulted\nD) The full research ledger",
+      "split": "train"
+    },
+    {
+      "evidence": "each source line carries publisher, date, and URL",
+      "expected": "B",
+      "id": "train-25",
+      "query": "Which source line passes the Source attribution row of the quality matrix?\nA) Smith, 2021\nB) Census Bureau, 2020-04-01, https://example.org/census\nC) Census Bureau, https://example.org/census\nD) 2020-04-01, https://example.org/census",
+      "split": "train"
+    },
+    {
+      "evidence": "no section collapses below the host document's paragraph/word floor",
+      "expected": "C",
+      "id": "train-26",
+      "query": "A refreshed draft cuts one section down to a single sentence, though the host document sections each run several paragraphs. Which quality matrix row fails?\nA) Link retention\nB) Claim coverage\nC) Information density\nD) Register fidelity",
+      "split": "train"
+    },
+    {
+      "evidence": "every quotation byte-identical, continuation lines included",
+      "expected": "B",
+      "id": "validation-13",
+      "query": "A quotation block has lines longer than 100 characters. What happens to it during wrapping?\nA) Wrap it at 100\nB) Leave it byte-identical\nC) Wrap it at 80\nD) Wrap it but keep every word",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
+      "split": "validation"
+    },
+    {
+      "evidence": "`needs-input` names the focused missing decision; `blocked` names the evidence, approval, or format boundary.",
+      "expected": "D",
+      "id": "pool-02",
+      "query": "Work stops because a required domain approval has not been granted. Which state does the handoff use, and what does it name?\nA) `needs-input`, naming the focused missing decision\nB) `blocked`, naming the focused missing decision\nC) `needs-input`, naming the approval boundary\nD) `blocked`, naming the approval boundary",
+      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "content-writer--references-quality-matrix",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/content-writer/references/quality-matrix.md"
+}

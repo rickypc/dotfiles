@@ -37,30 +37,6 @@
       "split": "train"
     },
     {
-      "evidence": "The package also conforms to the shared seven-part skill contract: role and scope, usage, immutable",
-      "expected": "C",
-      "id": "validation-01",
-      "query": "The rubric says the package conforms to a shared skill contract. How many parts does that contract have?\nA) Five\nB) Six\nC) Seven\nD) Eight",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "requiredCaseFields: [id, visibility, scenario, assertions, failureMode, repairBoundary, independentVerifier]",
-      "expected": "A",
-      "id": "validation-02",
-      "query": "Which field must every evaluation case include besides id, visibility, scenario, assertions, failureMode, and repairBoundary?\nA) independentVerifier\nB) author\nC) createdAt\nD) priority",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
-      "evidence": "schemaVersion: 1",
-      "expected": "D",
-      "id": "validation-03",
-      "query": "What is the schemaVersion value in the rubric frontmatter?\nA) 0\nB) 2\nC) 3\nD) 1",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
-    },
-    {
       "evidence": "requiredVisibility: [candidate, challenge]",
       "expected": "A",
       "id": "train-06",
@@ -75,10 +51,10 @@
       "split": "train"
     },
     {
-      "evidence": "contract: role and scope, usage, immutable",
+      "evidence": "2. usage",
       "expected": "C",
       "id": "train-08",
-      "query": "In the shared seven-part skill contract, which part is named immediately after \"role and scope\"?\nA) immutable operational rules\nB) input and context schema\nC) usage\nD) ordered execution chain",
+      "query": "What is the second part of the shared seven-part skill contract?\nA) immutable operational rules\nB) input and context schema\nC) usage\nD) ordered execution chain",
       "split": "train"
     },
     {
@@ -89,20 +65,74 @@
       "split": "train"
     },
     {
-      "evidence": "exact-output or robotic-persona language; the contract must remain compatible with this skill's",
-      "expected": "C",
-      "id": "validation-04",
-      "query": "The rubric says the shared contract must remain compatible with which boundary of this skill?\nA) its speed, cost, and cache boundary\nB) its persona, tone, and output-format boundary\nC) its uncertainty, ownership, and proof boundary\nD) its retrieval, ranking, and index boundary",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
+      "evidence": "MCP stdio is primary (SDK, then built-in), CLI is second, and staged fallback is last",
+      "expected": "A",
+      "id": "train-10",
+      "query": "According to the rubric, what is the script-owned route order?\nA) MCP stdio is primary (SDK, then built-in), CLI is second, and staged fallback is last\nB) CLI is primary, MCP stdio is opt-in, and staged fallback is last\nC) The caller chooses between MCP stdio and CLI, with no staged fallback\nD) Staged fallback is primary, followed by CLI and then MCP stdio",
+      "split": "train"
     },
     {
-      "evidence": "operational rules, input and context schema, ordered execution chain, output and completion",
+      "evidence": "RED, GREEN, and REFACTOR receipts are required; a score or a single successful output is not closure evidence.",
       "expected": "B",
-      "id": "validation-05",
-      "query": "In the shared seven-part contract, which part is listed immediately before \"output and completion contract\"?\nA) input and context schema\nB) ordered execution chain\nC) immutable operational rules\nD) evaluation anchors",
-      "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
-      "split": "validation"
+      "id": "train-11",
+      "query": "A team ran the matrix once, got a high score and one good output, and wants to call the work closed. What does the rubric say?\nA) Enough: a high score proves closure\nB) Not enough: RED, GREEN, and REFACTOR receipts are required\nC) Enough: one successful output proves closure\nD) Not enough: only a GREEN receipt is needed",
+      "split": "train"
+    },
+    {
+      "evidence": "index discipline (a stale or missing index is refreshed by one async full index job capped at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index)",
+      "expected": "C",
+      "id": "train-12",
+      "query": "Which index rule do the candidate checks cover for the search verb?\nA) Search always creates an index first\nB) Search creates an index only for symbol queries\nC) Search refreshes a stale or missing index with one async full index job capped at 20 seconds\nD) Search creates an index when the user approves it",
+      "split": "train"
+    },
+    {
+      "evidence": "the eighteen-row binary router with check-then-install",
+      "expected": "D",
+      "id": "train-13",
+      "query": "How many rows does the binary router have, according to the rubric checks?\nA) Twelve rows\nB) Sixteen rows\nC) Twenty-four rows\nD) Eighteen rows",
+      "split": "train"
+    },
+    {
+      "evidence": "naming the temporary source skill",
+      "expected": "A",
+      "id": "train-14",
+      "query": "Which of these is one of the historical failure modes the challenge checks target?\nA) Naming the temporary source skill\nB) Redacting the backend storage path\nC) Reporting a transport denial as a transport failure\nD) Using the CLI transport as the default route",
+      "split": "train"
+    },
+    {
+      "evidence": "minimumPassRate: 1",
+      "expected": "C",
+      "id": "train-15",
+      "query": "What minimumPassRate does the rubric frontmatter declare?\nA) 0.8\nB) 0.9\nC) 1\nD) 0.5",
+      "split": "train"
+    },
+    {
+      "evidence": "index discipline (a stale or missing index is refreshed by one async full index job capped at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index)",
+      "expected": "B",
+      "id": "train-16",
+      "query": "Which statement matches the index discipline the candidate checks cover?\nA) search creates an index when none exists; symbol reads never index; inspect indexes once and retries\nB) a stale or missing index is refreshed by one async full index job capped at 20 seconds; symbol reads index once and retry; inspect requires a ready matching index\nC) a stale or missing index is refreshed by one async full index job capped at 20 seconds; inspect indexes once and retries; symbol reads require a ready matching index\nD) search creates an index once and retries; symbol reads never index; inspect requires a ready matching index",
+      "split": "train"
+    },
+    {
+      "evidence": "naming the temporary source skill",
+      "expected": "A",
+      "id": "train-17",
+      "query": "Which of these is a challenge check target, not a candidate check?\nA) naming the temporary source skill\nB) the compact four-field report\nC) path-only discovery\nD) the eighteen-row binary router",
+      "split": "train"
+    },
+    {
+      "evidence": "transport denials reported as transport failures",
+      "expected": "D",
+      "id": "train-18",
+      "query": "How do the candidate checks say a cache-private or sandbox transport denial must be reported?\nA) as an empty result\nB) as backend unavailability\nC) as an index caveat only\nD) as a transport failure",
+      "split": "train"
+    },
+    {
+      "evidence": "BM25 graph-first routing with a limit of 8, compact top-8 default output, and `section` results for Markdown sections",
+      "expected": "B",
+      "id": "train-19",
+      "query": "Which routing and output behavior does the rubric require?\nA) Identity-field graph matches with the full envelope by default.\nB) BM25 graph-first routing with a limit of 8, compact top-8 default output, and `section` results for Markdown sections.\nC) One whole-query literal search with no graph stage.\nD) Code search first, then the graph, with an unbounded result list.",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

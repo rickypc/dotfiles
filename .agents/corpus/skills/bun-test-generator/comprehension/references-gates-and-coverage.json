@@ -1,0 +1,33 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Focused coverage is diagnostic, never completion proof.",
+      "expected": "D",
+      "id": "train-08",
+      "query": "After the focused tests pass with full coverage, what does the skill say about that result?\nA) It is the final handoff\nB) It is completion proof when lint passes\nC) It replaces test:type\nD) It is diagnostic and never completion proof",
+      "split": "train"
+    },
+    {
+      "evidence": "The configured coverageThreshold does not reliably fail a function-coverage gap (a 90.70% function",
+      "expected": "C",
+      "id": "train-09",
+      "query": "The configured coverage run exits 0 but the per-file table shows 90.70% functions for a selected SUT file. What is the right conclusion?\nA) Done, because the exit code was 0\nB) Done, because the aggregate is above threshold\nC) Not done; reading the per-file percentage is the agent's own check and it must be 100.00%\nD) Done if lines are 100.00%",
+      "split": "train"
+    },
+    {
+      "evidence": "Do not change the SUT, test location, configuration, or dependencies to make a receipt green.",
+      "expected": "A",
+      "id": "train-21",
+      "query": "A receipt will not turn green. Which change is the agent allowed to make to get it green?\nA) None of these: it must not change the SUT, test location, configuration, or dependencies, and reports the failure instead\nB) Move the test to a more conventional location\nC) Lower the configured coverage threshold\nD) Add a small seam to the SUT so it can be mocked",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "bun-test-generator--references-gates-and-coverage",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/bun-test-generator/references/gates-and-coverage.md"
+}

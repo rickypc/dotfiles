@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-
 import {
   backtickedSpansOf,
   bannedFillerIn,
@@ -8,11 +7,7 @@ import {
   GUARD_REGISTRY,
   guardIdsFor,
   judgmentWordsIn,
-  lostNumbersOf,
   MATRIX_GUARDS,
-  modalForces,
-  modalLossesOf,
-  numbersOf,
   runChannelGuards,
 } from '../../../../../scripts/evals/engine/channels/guards.js';
 
@@ -93,34 +88,6 @@ describe('must-survive phrases', () => {
 });
 
 describe('number and modal preservation', () => {
-  test('reads every number in declaration order, repeats included', () => {
-    expect(numbersOf('a 41 b 42.5 c 41')).toEqual(['41', '42.5', '41']);
-    expect(numbersOf('no numbers here')).toEqual([]);
-  });
-
-  test('lists numbers the candidate lost as a multiset difference', () => {
-    expect(lostNumbersOf('12 tokens and 4050 probes', '12 tokens')).toEqual(['4050']);
-    expect(lostNumbersOf('41 42 42 7', '42')).toEqual(['41', '42', '7']);
-    expect(lostNumbersOf('', '')).toEqual([]);
-  });
-
-  test('reports no loss when every number survives', () => {
-    expect(lostNumbersOf('12 tokens', 'the 12 tokens')).toEqual([]);
-    expect(lostNumbersOf('41 42', '42 41')).toEqual([]);
-  });
-
-  test('lists a modal force that lost occurrences', () => {
-    expect(modalLossesOf('must hold and must never regress', 'must hold')).toEqual([
-      'Modal must lost 1 of 2 occurrences.',
-    ]);
-  });
-
-  test('accepts a candidate that keeps every modal occurrence', () => {
-    expect(
-      modalLossesOf('must hold, should check, may extend', 'must hold, should check, may extend'),
-    ).toEqual([]);
-  });
-
   test('carries number losses into the guard run', () => {
     const run = runChannelGuards('compress', '12 tokens', {
       ...emptyContext,
@@ -142,9 +109,6 @@ describe('number and modal preservation', () => {
       id: 'matrix-cell-traceability',
       reason: 'No guard is registered for matrix-cell-traceability.',
     });
-  });
-  test('lists every modal force the registry measures', () => {
-    expect([...modalForces]).toEqual(['must', 'should', 'may']);
   });
   test('carries modal losses into the guard run', () => {
     const run = runChannelGuards('compress', 'must hold', {

@@ -1,6 +1,5 @@
 import { expect, test } from 'bun:test';
-
-import { createActionPacket, renderActionPacket } from '../../../../scripts/evals/engine/packet.js';
+import { createActionPacket } from '../../../../scripts/evals/engine/packet.js';
 
 const actionGroup = {
   allowedPaths: ['/skill/SKILL.md'],
@@ -18,14 +17,6 @@ const input = {
   requiredActionGroups: [actionGroup],
   state: 'candidate_requested' as const,
 };
-
-test('creates a stable packet fingerprint and renders JSON', () => {
-  const first = createActionPacket(input);
-  const second = createActionPacket(input);
-  expect(first.packetFingerprint).toBe(second.packetFingerprint);
-  expect(renderActionPacket(first)).toContain('candidate-edit');
-  expect(first.packetFingerprint).toHaveLength(64);
-});
 
 test('rejects incomplete packet identities and groups', () => {
   expect(() => createActionPacket({ ...input, intentId: ' ' })).toThrow('identity');

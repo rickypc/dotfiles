@@ -1,27 +1,20 @@
 import { expect, test } from 'bun:test';
-
 import {
   buildKbInfo,
   captureConcept,
   conceptIndexPath,
-  importPlan,
   isKbConceptPath,
   listKbScopeIndexes,
   parseOkfConcept,
-  parsePlanForImport,
   reconcileConcepts,
-  renderCapturedConcept,
-  renderDirectoryIndex,
-  renderLessonBody,
   renderOkfConcept,
   scopeIndexPath,
   searchKnowledgeBase,
   searchKnowledgeBaseBatch,
   searchKnowledgeBaseWithFallback,
-  validateLesson,
   validateOkfMetadata,
-} from '../../../scripts/knowledge-base.js';
-import type { OkfMetadata } from '../../../utils/okf.js';
+} from '../../../scripts/knowledge-base/index.js';
+import type { OkfMetadata } from '../../../utils/knowledge-base/okf.js';
 
 test('validates KB concept paths and derives subject indexes', () => {
   expect(isKbConceptPath('shared/team/decision.md')).toBeTrue();
@@ -105,97 +98,6 @@ test('captures a concept and updates both deterministic indexes', async () => {
       'Evidence.',
     ),
   ).rejects.toThrow('read failure');
-});
-
-test('slices a six-section plan into one validated OKF concept and updates indexes', async () => {
-  const files = new Map<string, string>();
-  const planPath = '/workspace/example-app/.agents/plans/workspace-example-app/execute-plan.md';
-  const plan = [
-    '---',
-    'title: Execute the parser refactor',
-    'plan_index: workspace-example-app',
-    'created_at: 2026-08-07',
-    'updated_at: 2026-08-07',
-    'status: pending',
-    '---',
-    '',
-    '## 1. TARGET DIRECTIVES',
-    'Principal developer.',
-    '',
-    '## 2. VARIABLE DEFINITION MATRIX',
-    'Deliver the parser refactor.',
-    '',
-    '## 3. CHRONOLOGICAL WORKFLOW',
-    '- [ ] Action: Inspect the parser and record every direct consumer before editing; Target or Boundary: parser module; Source -> Target: current parser -> consumer map; Change or Decision: record direct consumers; Dependency or Ordering: first; Reason: establish scope; Acceptance or Proof: consumer map; Failure or Stop: stop on ambiguity.',
-    '',
-    '## 4. TOOL STRATEGY & FALLBACKS',
-    '- Do not edit protected configuration.',
-    '',
-    '## 5. SYSTEMATIC VERIFICATION CHECKLIST',
-    '- The approved implementation plan.',
-    '',
-    '## 6. RIGID OUTPUT SCHEMA',
-    '- Output schema emitted in fixed order.',
-    '',
-  ].join('\n');
-  files.set(planPath, plan);
-  const fileSystem = {
-    exists: async () => false,
-    mkdir: async () => undefined,
-    readFile: async (path: string) => {
-      const value = files.get(path);
-      if (value === undefined) {
-        throw Object.assign(new Error('missing'), { code: 'ENOENT' });
-      }
-      return value;
-    },
-    rm: async () => undefined,
-    writeFile: async (path: string, content: string) => {
-      files.set(path, content);
-    },
-  };
-  expect(parsePlanForImport(plan).sections).toHaveProperty('CHRONOLOGICAL WORKFLOW');
-  const receipt = await importPlan(fileSystem, '/kb', planPath);
-  expect(receipt).toMatchObject({
-    conceptPath: 'workspace-example-app/plans/execute-the-parser-refactor.md',
-    planIndex: 'workspace-example-app',
-    planPath,
-    sections: [
-      'TARGET DIRECTIVES',
-      'VARIABLE DEFINITION MATRIX',
-      'CHRONOLOGICAL WORKFLOW',
-      'TOOL STRATEGY & FALLBACKS',
-      'SYSTEMATIC VERIFICATION CHECKLIST',
-      'RIGID OUTPUT SCHEMA',
-    ],
-  });
-  expect(files.get('/kb/workspace-example-app/plans/execute-the-parser-refactor.md')).toContain(
-    '## RIGID OUTPUT SCHEMA',
-  );
-  expect(files.get('/kb/workspace-example-app/plans/index.md')).toContain(
-    '[Execute the parser refactor](execute-the-parser-refactor.md)',
-  );
-  expect(() =>
-    parsePlanForImport(plan.replace('## 5. SYSTEMATIC VERIFICATION CHECKLIST', '## 5. BROKEN')),
-  ).toThrow('template order');
-  expect(() => parsePlanForImport('no frontmatter')).toThrow('frontmatter');
-  expect(() =>
-    parsePlanForImport(plan.replace('status: pending', 'extra: true\nstatus: pending')),
-  ).toThrow('unsupported');
-  expect(() =>
-    parsePlanForImport(plan.replace('title: Execute the parser refactor', 'title:')),
-  ).toThrow('title');
-  expect(() => parsePlanForImport(plan.replace('Principal developer.', ''))).toThrow(
-    'TARGET DIRECTIVES',
-  );
-  files.set(planPath, plan.replace('title: Execute the parser refactor', 'title: "!!!"'));
-  expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('letters or numbers');
-  files.set(planPath, plan.replace('plan_index: workspace-example-app', 'plan_index: ../bad'));
-  expect(importPlan(fileSystem, '/kb', planPath)).rejects.toThrow('invalid concept path');
-  expect(importPlan(fileSystem, 'relative', planPath)).rejects.toThrow('absolute');
-  expect(importPlan(fileSystem, '/kb', '/workspace/example-app/plan.md')).rejects.toThrow(
-    '.agents/plans',
-  );
 });
 
 test('preserves description-suffixed index entries across subsequent captures', async () => {
@@ -285,27 +187,6 @@ test('requires every OKF metadata field', () => {
       type: 'note',
     }),
   ).toThrow('OKF metadata field is required: tags');
-});
-
-test('renders and parses OKF concepts, indexes, and observed lessons', () => {
-  const metadata = {
-    description: 'd',
-    tags: ['team', 'rule'],
-    title: 'T',
-    type: 'note',
-  };
-  const concept = renderOkfConcept(metadata, 'Verified body.');
-  expect(parseOkfConcept(concept)).toEqual(metadata);
-  expect(() => renderOkfConcept(metadata, '')).toThrow('body');
-  expect(() => parseOkfConcept('---\ntype: "note"\n---\n')).toThrow('tags');
-  expect(() => parseOkfConcept('no frontmatter')).toThrow('frontmatter');
-  expect(renderDirectoryIndex('Subject', ['b.md', 'a.md', 'a.md'])).toContain('[a](a.md)');
-  expect(() => renderDirectoryIndex('', [])).toThrow('title');
-  const lesson = { cause: 'c', durableFix: 'f', evidence: 'e', symptom: 's' };
-  expect(renderLessonBody(lesson)).toContain('Durable fix');
-  expect(renderCapturedConcept(metadata, 'Evidence.', 'Body.')).toContain('## Evidence');
-  expect(() => renderCapturedConcept(metadata, '', 'Body.')).toThrow('evidence');
-  expect(() => validateLesson({ ...lesson, cause: '' })).toThrow('cause');
 });
 
 test('parses YAML metadata and rejects invalid tag metadata', () => {
@@ -801,14 +682,14 @@ test('listKbScopeIndexes returns scope directories excluding shared', async () =
   const fileSystem = {
     readdir: async () => [
       { isDirectory: () => true, name: 'shared' },
-      { isDirectory: () => true, name: 'Users-rhuang' },
+      { isDirectory: () => true, name: 'Users-example' },
       { isDirectory: () => true, name: 'Users-demo' },
       { isDirectory: () => false, name: 'index.md' },
     ],
   };
   expect(listKbScopeIndexes(fileSystem as never, '/kb')).resolves.toEqual([
     'Users-demo',
-    'Users-rhuang',
+    'Users-example',
   ]);
 });
 
@@ -825,7 +706,7 @@ test('buildKbInfo returns resolved root and available indexes', async () => {
   });
 });
 
-test('combines local-rag discovery with validated KB search results', async () => {
+test('combines knowledge-base discovery with validated KB search results', async () => {
   const concept = renderOkfConcept(
     {
       description: 'Reusable practice.',
@@ -884,7 +765,7 @@ test('batches bounded distinct KB queries and rejects duplicates', async () => {
   ).rejects.toThrow('1-4');
 });
 
-test('starts local KB and local local-rag discovery without an index probe', async () => {
+test('starts local KB and local knowledge-base discovery without an index probe', async () => {
   let localLookupStarted = false;
   let localDiscoveryStarted = false;
   const fileSystem = {

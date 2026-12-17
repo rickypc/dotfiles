@@ -2,11 +2,11 @@ import { agentsRootOf } from '../../utils/agents-root.js';
 import type { CommandDeclaration } from '../../utils/cli/declaration.js';
 import { CliError } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
+import { bunExecutor } from '../../utils/process.js';
 import {
   checkImmutableAgentsConfig,
   type ImmutableAgentsConfigReceipt,
-} from '../../utils/immutable-agents-config.js';
-import { bunExecutor } from '../../utils/process.js';
+} from '../../utils/validate/immutable-agents-config.js';
 
 export interface ImmutableConfigDependencies {
   readonly agentsRoot: string;

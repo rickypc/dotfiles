@@ -113,47 +113,10 @@ const mustSurviveGuard: ChannelGuard = {
   id: 'must-survive-phrases',
 };
 
-/** Every number in a text, in order, repeats included. */
-export const numbersOf = (text: string): readonly string[] =>
-  [...text.matchAll(/\d+(?:\.\d+)?/gu)].map((match) => match[0] ?? '');
-
-/** The numbers the source carried that the candidate dropped, as a multiset difference. */
-export const lostNumbersOf = (before: string, after: string): readonly string[] => {
-  const kept = new Map<string, number>();
-  for (const value of numbersOf(after)) {
-    kept.set(value, (kept.get(value) ?? 0) + 1);
-  }
-  const lost: string[] = [];
-  for (const value of numbersOf(before)) {
-    const remaining = kept.get(value) ?? 0;
-    if (remaining > 0) {
-      kept.set(value, remaining - 1);
-      continue;
-    }
-    lost.push(value);
-  }
-  return lost;
-};
-
 const numberPreservationGuard: ChannelGuard = {
   check: (_candidate, context) =>
     decided((context.numbers ?? []).map((value) => `Number is lost: ${value}`)),
   id: 'number-preservation',
-};
-
-/** Every modal obligation in the source must still be present with the same force. */
-export const modalForces = ['must', 'should', 'may'] as const;
-
-export const modalLossesOf = (before: string, after: string): readonly string[] => {
-  const problems: string[] = [];
-  for (const modal of modalForces) {
-    const wanted = [...before.matchAll(new RegExp(`\\b${modal}\\b`, 'giu'))].length;
-    const present = [...after.matchAll(new RegExp(`\\b${modal}\\b`, 'giu'))].length;
-    if (present < wanted) {
-      problems.push(`Modal ${modal} lost ${wanted - present} of ${wanted} occurrences.`);
-    }
-  }
-  return problems;
 };
 
 const modalPreservationGuard: ChannelGuard = {

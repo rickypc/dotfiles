@@ -1,47 +1,16 @@
 import { homedir } from 'node:os';
-import { basename, extname, join, relative, resolve, sep } from 'node:path';
+import { basename, extname, join, resolve } from 'node:path';
 import { corpusPathFor } from '../../scripts/evals/corpus.js';
-import { sha256Hex } from '../../scripts/evals/engine/seal.js';
-import { isRecord, readOptional } from '../../scripts/evals/engine/shared.js';
+import { readOptional } from '../../scripts/evals/engine/shared.js';
 import type { FileSystem } from '../filesystem.js';
-
-interface CentralArtifacts extends Record<string, unknown> {
-  readonly comprehension: readonly unknown[];
-}
-
-interface CentralManifest {
-  readonly artifacts: CentralArtifacts;
-  readonly fingerprints: {
-    readonly activationQueriesSha256: string;
-    readonly casesSha256: string;
-    readonly sourceRubricSha256: string;
-  };
-  readonly sourceRubric: string;
-  readonly sources: readonly unknown[];
-}
-
-interface ComprehensionSet {
-  readonly queryCount: number;
-  readonly queryIds: readonly string[];
-  readonly setPath: string;
-  readonly sourcePath: string;
-  readonly subject: string;
-}
 
 export interface SkillEvaluationPaths {
   readonly central: boolean;
   readonly comprehensionSets: readonly {
-    readonly queryCount: number;
-    readonly queryIds: readonly string[];
     readonly setPath: string;
     readonly sourcePath: string;
     readonly subject: string;
   }[];
-  readonly fingerprints?: {
-    readonly activationQueriesSha256: string;
-    readonly casesSha256: string;
-    readonly sourceRubricSha256: string;
-  };
   readonly matrixPaths: readonly string[];
   readonly rubricPath: string;
   readonly triggerQueriesPath: string;
@@ -58,174 +27,46 @@ export const agentsRootFor = (path: string): string | undefined => {
   return path.endsWith('/.agents') ? path : undefined;
 };
 
-const artifactsFor = (
-  data: Record<string, unknown>,
-  manifestPath: string,
-  name: string,
-): CentralArtifacts => {
-  if (!isRecord(data.artifacts)) {
-    throw new Error(`Skill central evaluation manifest has invalid artifacts: ${manifestPath}`);
-  }
-  const artifacts = data.artifacts;
-  const casesRelative = `corpus/skills/${name}/cases.jsonl`;
-  const triggerRelative = `corpus/skills/${name}/trigger-queries.json`;
-  if (artifacts.cases !== casesRelative) {
-    throw new Error(`Skill cases path must stay inside the central skill scope: ${manifestPath}`);
-  }
-  if (artifacts.activationQueries !== triggerRelative) {
-    throw new Error(
-      `Skill activation path must stay inside the central skill scope: ${manifestPath}`,
-    );
-  }
-  if (!Array.isArray(artifacts.comprehension) || artifacts.comprehension.length === 0) {
-    throw new Error(
-      `Skill central manifest requires per-source comprehension sets: ${manifestPath}`,
-    );
-  }
-  return artifacts as CentralArtifacts;
-};
-
-const assertAtomLane = (
-  data: Record<string, unknown>,
-  artifacts: CentralArtifacts,
-  manifestPath: string,
-  name: string,
-): void => {
-  const declared = Array.isArray(data.requiredLanes) && data.requiredLanes.includes('atoms');
-  const maps = artifacts.atoms;
-  if (declared !== (maps !== undefined)) {
-    throw new Error(
-      `Skill atoms lane and atoms artifacts must be declared together: ${manifestPath}`,
-    );
-  }
-  if (maps === undefined) {
-    return;
-  }
-  const prefix = `corpus/skills/${name}/atoms/`;
-  const valid =
-    Array.isArray(maps)
-    && maps.every(
-      (path) => typeof path === 'string' && path.startsWith(prefix) && path.endsWith('.md'),
-    )
-    && new Set(maps).size === maps.length;
-  if (!valid) {
-    throw new Error(
-      `Skill atom maps must be unique Markdown paths inside the owner scope: ${manifestPath}`,
-    );
-  }
-};
-
-const fingerprintsFor = (data: Record<string, unknown>, manifestPath: string) => {
-  if (!isRecord(data.fingerprints)) {
-    throw new Error(`Skill central manifest requires input fingerprints: ${manifestPath}`);
-  }
-  const { activationQueriesSha256, casesSha256, sourceRubricSha256 } = data.fingerprints;
-  if (
-    typeof activationQueriesSha256 !== 'string'
-    || typeof casesSha256 !== 'string'
-    || typeof sourceRubricSha256 !== 'string'
-  ) {
-    throw new Error(`Skill central manifest has incomplete input fingerprints: ${manifestPath}`);
-  }
-  return { activationQueriesSha256, casesSha256, sourceRubricSha256 };
-};
-
 export const isWithin = (path: string, root: string): boolean =>
   path === root || path.startsWith(`${root}/`);
 
-const comprehensionSetFor = (
-  root: string,
-  scopeRoot: string,
+const comprehensionSetsFor = async (
+  fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
+  agentsRoot: string,
   name: string,
-  manifestPath: string,
-  sourceByPath: ReadonlyMap<string, string>,
-  seenSources: Set<string>,
-  seenSets: Set<string>,
-  item: unknown,
-): ComprehensionSet => {
-  if (!isRecord(item)) {
-    throw new Error(`Skill comprehension entries must be objects: ${manifestPath}`);
-  }
-  const { sourcePath, setPath, queryCount, queryIds } = item;
-  if (
-    typeof sourcePath !== 'string'
-    || typeof setPath !== 'string'
-    || typeof queryCount !== 'number'
-    || !Array.isArray(queryIds)
-    || !queryIds.every((id) => typeof id === 'string')
-    || !sourceByPath.has(sourcePath)
-    || seenSources.has(sourcePath)
-    || seenSets.has(setPath)
-    || !setPath.startsWith(`corpus/skills/${name}/comprehension/`)
-    || !setPath.endsWith('.json')
-  ) {
-    throw new Error(
-      `Skill comprehension path is missing, duplicate, or outside its owner scope: ${manifestPath}`,
-    );
-  }
-  const setFile = join(root, setPath);
-  if (!isWithin(setFile, scopeRoot)) {
-    throw new Error(`Skill comprehension set escapes its owner scope: ${setPath}`);
-  }
-  seenSources.add(sourcePath);
-  seenSets.add(setPath);
-  return {
-    queryCount,
-    queryIds,
-    setPath: setFile,
-    sourcePath: resolve(root, sourcePath),
-    subject: `${name}--${basename(setPath, '.json')}`,
-  };
-};
-
-const comprehensionSetsFor = (
-  root: string,
-  scopeRoot: string,
-  name: string,
-  manifestPath: string,
-  sourceByPath: ReadonlyMap<string, string>,
-  artifacts: CentralArtifacts,
-): readonly ComprehensionSet[] => {
-  const entries = artifacts.comprehension;
-  const seenSources = new Set<string>();
-  const seenSets = new Set<string>();
-  const sets = entries.map((item) =>
-    comprehensionSetFor(
-      root,
-      scopeRoot,
-      name,
-      manifestPath,
-      sourceByPath,
-      seenSources,
-      seenSets,
-      item,
-    ),
-  );
-  if (seenSources.size !== sourceByPath.size) {
-    throw new Error(`Skill comprehension inventory is incomplete: ${manifestPath}`);
+): Promise<SkillEvaluationPaths['comprehensionSets']> => {
+  const directory = corpusPathFor(agentsRoot, 'skills', name, 'comprehension');
+  const entries = (await fileSystem.readdir?.(directory, { withFileTypes: true })) ?? [];
+  const files = entries
+    .filter((entry) => !entry.isDirectory() && entry.name.endsWith('.json'))
+    .map((entry) => join(directory, entry.name))
+    .sort();
+  const sets = [];
+  for (const setPath of files) {
+    const parsed = JSON.parse(await fileSystem.readFile(setPath, 'utf8')) as { target?: unknown };
+    if (typeof parsed.target !== 'string') {
+      throw new Error(`Skill comprehension set has no target: ${setPath}`);
+    }
+    const sourcePath = resolve(join(setPath, '..'), parsed.target);
+    if (!isWithin(sourcePath, resolve(agentsRoot))) {
+      throw new Error(`Skill comprehension set escapes the agents root: ${setPath}`);
+    }
+    sets.push({ setPath, sourcePath, subject: `${name}--${basename(setPath, '.json')}` });
   }
   return sets;
 };
 
-const jsonObjectFor = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  manifestPath: string,
-): Promise<Record<string, unknown>> => {
-  const manifestText = await readOptional(fileSystem, manifestPath);
-  if (!manifestText?.trim()) {
-    throw new Error(`Skill central evaluation manifest is missing: ${manifestPath}`);
-  }
-  let manifest: unknown;
-  try {
-    manifest = JSON.parse(manifestText);
-  } catch {
-    throw new Error(`Skill central evaluation manifest is invalid JSON: ${manifestPath}`);
-  }
-  if (!isRecord(manifest)) {
-    throw new Error(`Skill central evaluation manifest must be an object: ${manifestPath}`);
-  }
-  return manifest;
-};
+const centralPathsFor = async (
+  fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
+  agentsRoot: string,
+  name: string,
+): Promise<SkillEvaluationPaths> => ({
+  central: true,
+  comprehensionSets: await comprehensionSetsFor(fileSystem, agentsRoot, name),
+  matrixPaths: [corpusPathFor(agentsRoot, 'skills', name, 'cases.jsonl')],
+  rubricPath: corpusPathFor(agentsRoot, 'rubric.md'),
+  triggerQueriesPath: corpusPathFor(agentsRoot, 'skills', name, 'trigger-queries.json'),
+});
 
 const legacyPathsFor = async (
   fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
@@ -286,141 +127,6 @@ export const skillNameFor = (skillPath: string): string => {
   return name;
 };
 
-const sourceEntryFor = (
-  item: unknown,
-  sourceByPath: ReadonlyMap<string, string>,
-  manifestPath: string,
-): { readonly sourcePath: string; readonly sha256: string } => {
-  if (!isRecord(item)) {
-    throw new Error(`Skill source entries must be objects: ${manifestPath}`);
-  }
-  const { sourcePath, sha256 } = item;
-  if (
-    typeof sourcePath !== 'string'
-    || typeof sha256 !== 'string'
-    || sourceByPath.has(sourcePath)
-  ) {
-    throw new Error(`Skill source paths and fingerprints must be unique strings: ${manifestPath}`);
-  }
-  return { sha256, sourcePath };
-};
-
-const sourceMapFor = async (
-  fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
-  skillPath: string,
-  agentsRoot: string,
-  scopeRoot: string,
-  manifestPath: string,
-  sources: readonly unknown[],
-  sourceRubric: string,
-): Promise<Map<string, string>> => {
-  const sourceByPath = new Map<string, string>();
-  for (const item of sources) {
-    const { sourcePath, sha256 } = sourceEntryFor(item, sourceByPath, manifestPath);
-    // A manifest records its sources in the corpus namespace the room uses, so the recorded
-    // source path resolves directly inside the corpus room.
-    const absolute = resolve(agentsRoot, sourcePath);
-    if (!isWithin(absolute, scopeRoot) && !isWithin(absolute, resolve(skillPath))) {
-      throw new Error(`Skill source path escapes its owner scope: ${sourcePath}`);
-    }
-    const sourceText = await fileSystem.readFile(absolute, 'utf8');
-    if (sha256Hex(sourceText) !== sha256) {
-      throw new Error(`Skill source fingerprint is stale: ${sourcePath}`);
-    }
-    sourceByPath.set(sourcePath, sha256);
-  }
-  if (!sourceByPath.has(sourceRubric)) {
-    throw new Error(`Skill local rubric source is not declared: ${sourceRubric}`);
-  }
-  const activeSkillMarkdown = (await markdownFilesUnder(fileSystem, skillPath))
-    .filter((path) => !isWithin(path, join(skillPath, 'evals')))
-    .map((path) => relative(agentsRoot, path).split(sep).join('/'));
-  const expectedSources = [...activeSkillMarkdown, sourceRubric].sort();
-  if (JSON.stringify([...sourceByPath.keys()].sort()) !== JSON.stringify(expectedSources)) {
-    throw new Error(`Skill manifest source inventory is incomplete or stale: ${manifestPath}`);
-  }
-  return sourceByPath;
-};
-
-const sourceRubricFor = (
-  data: Record<string, unknown>,
-  manifestPath: string,
-  name: string,
-): string => {
-  const sourceRubric = data.sourceRubric;
-  if (
-    data.manifestVersion !== 1
-    || data.schemaVersion !== 2
-    || data.ownerId !== `skill:${name}`
-    || data.scope !== `corpus/skills/${name}/`
-    || data.sharedRubric !== 'corpus/rubric.md'
-    || sourceRubric !== `corpus/skills/${name}/rubric.md`
-  ) {
-    throw new Error(
-      `Skill central evaluation manifest does not match owner ${name}: ${manifestPath}`,
-    );
-  }
-  return sourceRubric;
-};
-
-const centralManifestFor = async (
-  fileSystem: Pick<FileSystem, 'readFile'>,
-  manifestPath: string,
-  name: string,
-): Promise<CentralManifest> => {
-  const data = await jsonObjectFor(fileSystem, manifestPath);
-  const sourceRubric = sourceRubricFor(data, manifestPath, name);
-  const artifacts = artifactsFor(data, manifestPath, name);
-  assertAtomLane(data, artifacts, manifestPath, name);
-  if (!Array.isArray(data.sources)) {
-    throw new Error(
-      `Skill central evaluation manifest requires a source inventory: ${manifestPath}`,
-    );
-  }
-  return {
-    artifacts,
-    fingerprints: fingerprintsFor(data, manifestPath),
-    sourceRubric,
-    sources: data.sources,
-  };
-};
-
-const centralPathsFor = async (
-  fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
-  skillPath: string,
-  agentsRoot: string,
-  name: string,
-): Promise<SkillEvaluationPaths> => {
-  const scopeRoot = corpusPathFor(agentsRoot, 'skills', name);
-  const manifestPath = join(scopeRoot, 'manifest.json');
-  const manifest = await centralManifestFor(fileSystem, manifestPath, name);
-  const sourceByPath = await sourceMapFor(
-    fileSystem,
-    skillPath,
-    agentsRoot,
-    scopeRoot,
-    manifestPath,
-    manifest.sources,
-    manifest.sourceRubric,
-  );
-  const comprehensionSets = comprehensionSetsFor(
-    agentsRoot,
-    scopeRoot,
-    name,
-    manifestPath,
-    sourceByPath,
-    manifest.artifacts,
-  );
-  return {
-    central: true,
-    comprehensionSets,
-    fingerprints: manifest.fingerprints,
-    matrixPaths: [corpusPathFor(agentsRoot, 'skills', name, 'cases.jsonl')],
-    rubricPath: corpusPathFor(agentsRoot, 'rubric.md'),
-    triggerQueriesPath: corpusPathFor(agentsRoot, 'skills', name, 'trigger-queries.json'),
-  };
-};
-
 export const skillEvaluationPathsFor = async (
   fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
   skillPath: string,
@@ -430,5 +136,5 @@ export const skillEvaluationPathsFor = async (
   if (!agentsRoot || resolve(agentsRoot) !== resolve(join(homedir(), '.agents'))) {
     return legacyPathsFor(fileSystem, skillPath);
   }
-  return centralPathsFor(fileSystem, skillPath, agentsRoot, name);
+  return centralPathsFor(fileSystem, agentsRoot, name);
 };

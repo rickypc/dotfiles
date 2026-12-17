@@ -1,0 +1,187 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Package neutrality is a hard gate: inspect every package asset, including cases, rubrics, and",
+      "expected": "B",
+      "id": "train-01",
+      "query": "A review package has a generic SKILL.md, but its trigger queries file names a specific company and a fixed list of its repositories. What does the rubric say to do?\nA) Accept it, because SKILL.md itself is generic\nB) Reject it, because every package asset must be neutral\nC) Accept it if the company name is spelled correctly\nD) Reject only the SKILL.md and keep the trigger queries",
+      "split": "train"
+    },
+    {
+      "evidence": "minimumPassRate: 1",
+      "expected": "D",
+      "id": "train-02",
+      "query": "According to the rubric front matter, what is the minimum pass rate for the matrix?\nA) 0.5\nB) 0.75\nC) 0.9\nD) 1",
+      "split": "train"
+    },
+    {
+      "evidence": "Finding count never\nends the review: there is no top-N cap, no early stop, and all supported findings across every\napplicable category go into one consolidated report.",
+      "expected": "A",
+      "id": "train-03",
+      "query": "What does the review rubric say about the number of findings?\nA) There is no top-N cap and no early stop; all supported findings go into one report\nB) The report stops at the first finding\nC) Only the top three findings are sent, the rest later\nD) The report stops once ten findings are found",
+      "split": "train"
+    },
+    {
+      "evidence": "fallback. Structural matrix receipts verify the written protocol; they do not prove a live review",
+      "expected": "C",
+      "id": "train-04",
+      "query": "The matrix receipts for a review skill all pass. What does the rubric say this proves?\nA) The live review found every issue\nB) The live review completed its coverage ledger\nC) Only that the written protocol is correct; live outputs need separate manual coverage grading\nD) Nothing needs further grading",
+      "split": "train"
+    },
+    {
+      "evidence": "against current repository evidence, never store raw chat, and keep project-specific knowledge with",
+      "expected": "B",
+      "id": "train-05",
+      "query": "A user gives a durable correction during a review. What may the skill store about it?\nA) The full raw chat transcript\nB) A verified durable lesson, never the raw chat\nC) Project-specific knowledge in the global knowledge base\nD) Any unverified guess about the implementation",
+      "split": "train"
+    },
+    {
+      "evidence": "verifierIds: [source-structure]",
+      "expected": "B",
+      "id": "train-06",
+      "query": "Which value does the rubric front matter give for verifierIds?\nA) [coverage-ledger]\nB) [source-structure]\nC) [source-neutrality]\nD) [candidate, challenge]",
+      "split": "train"
+    },
+    {
+      "evidence": "Candidate and challenge cases share the same frozen matrix.",
+      "expected": "D",
+      "id": "train-07",
+      "query": "How do the candidate cases and the challenge cases relate in the matrix?\nA) Challenge cases use a separate, stricter matrix\nB) Candidate cases are rewritten after challenge cases fail\nC) They are graded by different verifiers\nD) They share the same frozen matrix",
+      "split": "train"
+    },
+    {
+      "evidence": "that exact need; it does not ask for a repository root already selected by runtime or confuse a file",
+      "expected": "A",
+      "id": "train-08",
+      "query": "A request has no requirements, and runtime already selected the project root. What must the question to the user do?\nA) Name the missing expected-behavior need and not ask for the root\nB) Ask for the repository root and the expected behavior\nC) Treat the file list as requirements and ask nothing\nD) Ask only for the repository root",
+      "split": "train"
+    },
+    {
+      "evidence": "Completeness is a hard gate. The child returns a coverage ledger with one row for every changed file",
+      "expected": "C",
+      "id": "train-09",
+      "query": "A child returns a ledger with one row for every changed file but no rows for individual hunks. What does the completeness gate say?\nA) It passes, because every file has a row\nB) It passes if the findings are linked to lines\nC) It fails, because the ledger needs one row for every changed file and hunk\nD) It passes once the omission sweep finds nothing",
+      "split": "train"
+    },
+    {
+      "evidence": "Its proof is a\nserved surface whose every displayed string traces back to the artifact that carries it.",
+      "expected": "B",
+      "id": "train-10",
+      "query": "What is the rubric's measure of a passing review case?\nA) A fast, navigable review page\nB) A served surface whose every displayed string traces back to its artifact\nC) A state file the human can edit directly\nD) A complete set of rebuilt artifacts",
+      "split": "train"
+    },
+    {
+      "evidence": "A payload that cannot be read\nback renders an explicit `STALE` marker. Nothing shown is recomputed from current rules, and\nnothing shown is a plausible guess or a paraphrase.",
+      "expected": "D",
+      "id": "train-11",
+      "query": "What does the rubric forbid a displayed payload from being?\nA) Longer than the artifact itself\nB) Read more than once per render\nC) Written in a different language than the original\nD) Recomputed from current rules, a guess, or a paraphrase",
+      "split": "train"
+    },
+    {
+      "evidence": "A row may truncate a collapsed-header preview, but the open\nrow shows everything. Ellipses in the middle of a payload, or a description in place of the\npayload, are a failure.",
+      "expected": "A",
+      "id": "train-12",
+      "query": "What is a failure under the full-text rule?\nA) An ellipsis in the middle of a payload, or a description in its place\nB) A collapsed header that shows a preview\nC) A row with no payload at all\nD) A payload shorter than 20 characters",
+      "split": "train"
+    },
+    {
+      "evidence": "A copy served beside the surface is\n  hash- and size-compared against its source, and the verification line is printed. A failed\n  comparison fails the claim.",
+      "expected": "C",
+      "id": "train-13",
+      "query": "What must the surface do before relying on a local reference copy?\nA) Request it again from the source and cache it\nB) Ask the human to confirm it looks the same\nC) Hash- and size-compare it against its source and print the verification line\nD) Record its modification time against the source's",
+      "split": "train"
+    },
+    {
+      "evidence": "Verdicts live in one JSON file that survives reloads and can be\n  read by the agent directly; `/state` returns it and `/save` round-trips into it.",
+      "expected": "B",
+      "id": "train-14",
+      "query": "What does the rubric require of the verdict state?\nA) One file per item, beside each artifact\nB) One JSON file that survives reloads, with `/state` returning it and `/save` round-tripping into it\nC) Browser storage synchronized to disk on unload\nD) A append-only log of every save event",
+      "split": "train"
+    },
+    {
+      "evidence": "so a staleness sweep reports every artifact whose payload predates its generator, and an\nartifact carrying no payload at all is reported the same way. Showing a stale set is a failure.",
+      "expected": "A",
+      "id": "train-15",
+      "query": "What does the staleness sweep report?\nA) Every artifact whose payload predates its generator, and artifacts with no payload at all\nB) Only artifacts whose payload is missing entirely\nC) Only artifacts whose generator was edited most recently\nD) Every artifact older than the state file",
+      "split": "train"
+    },
+    {
+      "evidence": "Three independent text findings need no surface: the single-question tool covers them. Only the\n  threshold - more than about three items, or any item needing sight, hearing, or muscle memory -\n  opens a surface.",
+      "expected": "D",
+      "id": "train-16",
+      "query": "Which request does the rubric exclude from review?\nA) Forty images needing a look\nB) One audio clip needing a listen\nC) A dozen measurements needing approval\nD) Three independent text findings",
+      "split": "train"
+    },
+    {
+      "evidence": "the assertions check the skill's own\nsource files - its `SKILL.md` body, its linked reference document, and the named files under the\nruntime - for the required text and structure, without re-running the skill.",
+      "expected": "C",
+      "id": "train-17",
+      "query": "What does the `source-structure` verifier check?\nA) That the skill's tests pass\nB) That the surface renders correctly in a browser\nC) The skill's own source files for the required text and structure, without re-running it\nD) That the runtime's tests cover the skill's scripts",
+      "split": "train"
+    },
+    {
+      "evidence": "A human asking the agent to audit their own diff is `review`, not this skill. This skill\n  presents what the agent made for a human to act on; its verdict is an input to further agent work.",
+      "expected": "B",
+      "id": "train-18",
+      "query": "Who produced the artifact a review surface reviews?\nA) A third party, outside the session\nB) The agent, for a human to act on\nC) The human, for an agent to audit\nD) The generator, without human involvement",
+      "split": "train"
+    },
+    {
+      "evidence": "Visual styling belongs to `frontend`; this skill\n  owns the contract of the surface, not its look.",
+      "expected": "A",
+      "id": "train-19",
+      "query": "Who owns the surface's visual styling?\nA) frontend, not review\nB) review, which owns the whole surface\nC) The human, through the surface's stylesheet\nD) Whichever skill renders the page",
+      "split": "train"
+    },
+    {
+      "evidence": "A case that can only\nbe judged by re-running the whole workflow is not a valid case.",
+      "expected": "C",
+      "id": "validation-01",
+      "query": "What kind of case does the rubric reject?\nA) A case whose assertions span two source files\nB) A case with no failure mode stated\nC) A case that can only be judged by re-running the whole workflow\nD) A case whose assertions are negative",
+      "split": "validation"
+    },
+    {
+      "evidence": "A row marked correct collapses and is tinted, so the remaining queue\n  stays navigable over dozens of items.",
+      "expected": "D",
+      "id": "validation-02",
+      "query": "What must happen to a row the human marks correct?\nA) It is hidden from the surface entirely\nB) It is moved to a separate verified section\nC) It is highlighted but stays expanded\nD) It collapses and is tinted",
+      "split": "validation"
+    },
+    {
+      "evidence": "An inline player or viewer, not a download link. The channel\n  is chosen from the artifact's extension, not from preference.",
+      "expected": "A",
+      "id": "validation-03",
+      "query": "How does the rubric say the sensory channel must be delivered?\nA) Inline, as a player or viewer, chosen from the artifact's extension\nB) As a download link beside each item\nC) Inline for audio, as a link for images\nD) Inline when the file is small, as a link otherwise",
+      "split": "validation"
+    },
+    {
+      "evidence": "Only the\nthreshold - more than about three items, or any item needing sight, hearing, or muscle memory -\n  opens a surface.",
+      "expected": "B",
+      "id": "validation-04",
+      "query": "What is the threshold that opens a surface?\nA) Any request that names an artifact\nB) More than about three items, or any item needing sight, hearing, or muscle memory\nC) More than one item needing judgement\nD) Any request a session cannot answer in one turn",
+      "split": "validation"
+    },
+    {
+      "evidence": "An inline player or viewer, not a download link. The channel\n  is chosen from the artifact's extension, not from preference.",
+      "expected": "C",
+      "id": "validation-05",
+      "query": "Why does the channel choice matter to the rubric?\nA) Because audio cannot be inlined\nB) Because download links are cheaper to serve\nC) Because a download link fails the inline-channel rule regardless of preference\nD) Because only web servers can persist state",
+      "split": "validation"
+    },
+    {
+      "evidence": "Each case is independently verified by `source-structure`: the assertions check the skill's own\n  source files",
+      "expected": "A",
+      "id": "validation-06",
+      "query": "How is every rubric case verified?\nA) Independently, by source-structure\nB) By a human reading the surface\nC) By running the skill end to end\nD) By the skill's own unit tests",
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "review--evals-rubric",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../rubric.md"
+}

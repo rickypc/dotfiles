@@ -9,8 +9,8 @@ import {
   judgeKnowledgeAdmission,
   type KnowledgeAdmissionReceipt,
 } from '../../utils/knowledge-base/observability.js';
-import type { OkfMetadata } from '../../utils/okf.js';
-import { renderOkfConcept, validateOkfMetadata } from '../../utils/okf.js';
+import type { OkfMetadata } from '../../utils/knowledge-base/okf.js';
+import { renderOkfConcept, validateOkfMetadata } from '../../utils/knowledge-base/okf.js';
 import {
   conceptIndexPath,
   isKbConceptPath,

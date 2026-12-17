@@ -1,0 +1,68 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Every ledger opens with `# SESSION RESUME - read this first` and exactly five sections, in this order:",
+      "expected": "C",
+      "id": "train-01",
+      "query": "What must open every ledger?\nA) A frontmatter block with a revision hash\nB) A table of contents\nC) The `# SESSION RESUME - read this first` header with its five sections\nD) The recovery recipe alone",
+      "split": "train"
+    },
+    {
+      "evidence": "Audio, renders, downloads, and other regenerable artifacts live under `os.tmpdir()`.",
+      "expected": "D",
+      "id": "train-02",
+      "query": "Where do regenerable artifacts live, compared with the ledger and its scripts?\nA) Both under `os.tmpdir()`\nB) Both under the purge-safe plans root\nC) Artifacts under the private knowledge base root\nD) Artifacts under `os.tmpdir()`; the ledger and scripts under the purge-safe plans root",
+      "split": "train"
+    },
+    {
+      "evidence": "Changing a generator means rebuilding every artifact before presenting anything or sweeping with `stale` and reporting the stale set.",
+      "expected": "B",
+      "id": "train-03",
+      "query": "A generator changed after several artifacts were built. What must happen before presenting them?\nA) Nothing, because the artifacts still look correct\nB) Rebuild every artifact, or sweep staleness and report the stale set\nC) Remove the superseded generation first\nD) Ask the owner to re-review the older audio",
+      "split": "train"
+    },
+    {
+      "evidence": "Superseded generations move into `_stale-<label>/` through `archive`; deletion is prohibited everywhere in this runtime.",
+      "expected": "A",
+      "id": "train-04",
+      "query": "How is a superseded generation retired?\nA) Moved into its `_stale-<label>/` archive\nB) Removed, because deletion is trivial for stale files\nC) Left in place and flagged in the ledger\nD) Moved straight to the shared trash root from the artifact directory",
+      "split": "train"
+    },
+    {
+      "evidence": "Presenting a stale artifact to a reviewer is a lie with a name: `stale-review`.",
+      "expected": "C",
+      "id": "validation-01",
+      "query": "A reviewer is shown audio rendered under an older rule set. Which failure mode is this?\nA) recovery-loss\nB) missing-slot\nC) stale-review\nD) purge-lost",
+      "split": "validation"
+    },
+    {
+      "evidence": "State the hypothesis, propose the measurement, run it, and report the result even when it contradicts the human.",
+      "expected": "C",
+      "id": "validation-02",
+      "query": "The owner proposes replacing a period with a comma. What does the skill require first?\nA) Apply the change and measure the result afterwards\nB) Ask the owner to confirm before measuring\nC) State the hypothesis, propose the measurement, run it, and report the result even when it contradicts the human\nD) Skip the change because the owner is usually wrong",
+      "split": "validation"
+    },
+    {
+      "evidence": "Run the recipe once, then record the verified form. An unverified recipe is a guess ",
+      "expected": "B",
+      "id": "validation-03",
+      "query": "What does the skill do when the recovery recipe has never been executed?\nA) Records it as verified because it is written down\nB) Records it as a guess\nC) Runs it silently at ledger creation\nD) Drops it from the resume header",
+      "split": "validation"
+    },
+    {
+      "evidence": "A tangent is legitimate work that must not consume the current session's context.",
+      "expected": "D",
+      "id": "validation-04",
+      "query": "A tangent is legitimate work that would consume the current session's context. What happens to it?\nA) It is absorbed into the current session\nB) It is dropped and re-derived later\nC) It waits until the ledger closes\nD) It leaves as one self-contained prompt assembled by the handoff verb",
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "aidp--references-task-log",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/aidp/references/task-log.md"
+}

@@ -13,8 +13,8 @@ import type {
   reportSessionAccess,
   SearchAccessHit,
 } from '../../utils/knowledge-base/observability.js';
-import type { OkfMetadata } from '../../utils/okf.js';
-import { parseOkfConcept } from '../../utils/okf.js';
+import type { OkfMetadata } from '../../utils/knowledge-base/okf.js';
+import { parseOkfConcept } from '../../utils/knowledge-base/okf.js';
 import { sha256Hex } from '../evals/engine/seal.js';
 import { isKbConceptPath } from './concept.js';
 import {

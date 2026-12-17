@@ -1,0 +1,61 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "A description is a short explanation of what the skill is and does.",
+      "expected": "A",
+      "id": "train-01",
+      "query": "What is a skill description for?\nA) A short explanation of what the skill is and does\nB) A list of keywords the reader matches\nC) A copy of the skill's rules\nD) A place for the argument hint",
+      "split": "train"
+    },
+    {
+      "evidence": "belongs in the first sentences",
+      "expected": "B",
+      "id": "train-02",
+      "query": "A skill only works for one framework. Where does that limit go in the description?\nA) Only at the very end, after the other text\nB) In the first sentences\nC) In a separate trigger field\nD) Nowhere; the reader infers it",
+      "split": "train"
+    },
+    {
+      "evidence": "Never add a list of excluded keywords",
+      "expected": "C",
+      "id": "train-03",
+      "query": "A description keeps attracting requests it should not own. Should the fix be a list of the excluded words?\nA) Yes, name every excluded word\nB) Yes, but only in the last sentence\nC) No; naming such words in an exclusion can attract those very requests\nD) No, because exclusions are never allowed",
+      "split": "train"
+    },
+    {
+      "evidence": "Edit only from train failures.",
+      "expected": "D",
+      "id": "train-04",
+      "query": "Which split may guide a description edit?\nA) The validation split\nB) Both splits equally\nC) Neither split\nD) The train split only",
+      "split": "train"
+    },
+    {
+      "evidence": "the description is not the cause",
+      "expected": "A",
+      "id": "train-05",
+      "query": "Several different rewrites leave the same queries failing. What does that show?\nA) The description is not the cause\nB) The reader is broken\nC) The rewrite was too short\nD) The floor is wrong",
+      "split": "train"
+    },
+    {
+      "evidence": "fails `check` whatever the baseline says",
+      "expected": "B",
+      "id": "train-06",
+      "query": "A skill's trigger rate is 80 percent and its baseline is 80 percent. What does check do?\nA) Passes, because it equals the baseline\nB) Fails, because a rate under 85 percent fails whatever the baseline says\nC) Passes if the tokens fell\nD) Skips the trigger signal",
+      "split": "train"
+    },
+    {
+      "evidence": "Your description does not name this kind of work",
+      "expected": "B",
+      "id": "train-07",
+      "query": "A train failure shows the reader picked NO_SKILL for a query this skill should own. What does it mean?\nA) Another skill owns the words\nB) The description does not name this kind of work\nC) The skill is too long\nD) The label is wrong",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-description-writing",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/description-writing.md"
+}

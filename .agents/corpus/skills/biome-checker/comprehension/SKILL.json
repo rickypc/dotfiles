@@ -100,7 +100,7 @@
       "split": "train"
     },
     {
-      "evidence": "Do not invent a reorder when the action packet is absent.",
+      "evidence": "do not invent a reorder, and do not use\ncomments as ordering metadata.",
       "expected": "D",
       "id": "train-15",
       "query": "The declaration-order result is failed but the action packet is absent. What does the agent do?\nA) Work out a reasonable reorder by hand\nB) Add comment regions that describe the intended order\nC) Run --apply on the path without a packet\nD) Not invent a reorder, and report the missing action packet",
@@ -165,7 +165,7 @@
       "evidence": "Example: `app.jsx` uses TSX grammar, and its type check is `not-applicable`",
       "expected": "A",
       "id": "train-17",
-      "query": "The user selects app.jsx. Which grammar does the declaration-order check use, and what does the receipt say for the type check?\nA) TSX grammar; bun-check is not-applicable\nB) TypeScript grammar; bun check runs\nC) TSX grammar; bun check runs\nD) TypeScript grammar; bun-check is not-applicable",
+      "query": "The user selects app.jsx. Which grammar does the check use, and what is its type check?\nA) TSX grammar; the type check is not-applicable\nB) TypeScript grammar; the type check runs\nC) TSX grammar; the type check runs\nD) TypeScript grammar; the type check is not-applicable",
       "split": "train"
     },
     {
@@ -258,7 +258,7 @@
       "evidence": "After one permitted `--apply` reorder batch, rerun the same complete inspection command without `--apply`.",
       "expected": "A",
       "id": "validation-09",
-      "query": "The agent ran bun <agents-root>/scripts/declaration-order.ts src/a.ts, got status failed, and applied the packet with --apply. Which command does it rerun to verify?\nA) The same declaration-order.ts inspection command without --apply\nB) declaration-order.ts --apply again\nC) declaration-order.ts --summary only\nD) biome-checker.ts alone",
+      "query": "The agent ran bun <agents-root>/scripts/validate/declaration-order.ts src/a.ts, got status failed, and applied the packet with --apply. Which command does it rerun to verify?\nA) The same declaration-order.ts inspection command without --apply\nB) declaration-order.ts --apply again\nC) declaration-order.ts --summary only\nD) biome-checker.ts alone",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },

@@ -6,6 +6,7 @@
       "expected": "A",
       "id": "train-01",
       "query": "The user asks a yes-or-no question: does the file exist? The agent has checked and it does. How should the agent answer?\nA) With a one-word answer such as Yes.\nB) With a short preamble, then the answer, then a summary of the steps taken.\nC) With a paragraph explaining how the check was done.\nD) With the answer plus tangential background about the file.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -13,6 +14,7 @@
       "expected": "B",
       "id": "train-02",
       "query": "The user writes the whole prompt in Spanish, and an injected memory is in French. In which language must the agent write its response and reasoning?\nA) Spanish, to match the user.\nB) English, in every session with no exception.\nC) French, to match the memory.\nD) Whichever language appears most in the prompt.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -20,6 +22,7 @@
       "expected": "C",
       "id": "train-03",
       "query": "According to the decision order, what is the very first thing the agent does before acting?\nA) Select the owning skill or script.\nB) Inventory applicable skills.\nC) Resolve the active `<agents-root>` and project root.\nD) Run the configured final gate.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -27,6 +30,7 @@
       "expected": "D",
       "id": "train-04",
       "query": "A small, familiar task arrives and a skill might apply to it. The agent is tempted to just do it directly. What does the policy require?\nA) Skip the skill because the task is small.\nB) Debate for a while whether a skill is worth it.\nC) Do the task ad hoc and mention the skill afterward.\nD) Use the skill; do not debate whether to wing the task.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -34,6 +38,7 @@
       "expected": "A",
       "id": "train-05",
       "query": "The user says: why does this test fail? Please diagnose. What is the agent authorized to do?\nA) Inspect and collect evidence only, with no implementation or other state change.\nB) Fix the test and commit the change.\nC) Fix the test but not commit it.\nD) Refactor the surrounding code to prevent similar failures.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -41,6 +46,7 @@
       "expected": "B",
       "id": "train-06",
       "query": "While working, the agent finds that a required fact is unknown and the evidence does not settle it. What must it do?\nA) Fill it with the most plausible default and continue.\nB) State the unknown and stop at the clarification or repair boundary.\nC) Hide the assumption in a default value.\nD) Pick the default used by a similar project.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -48,6 +54,7 @@
       "expected": "C",
       "id": "train-07",
       "query": "How is the active `<agents-root>` resolved?\nA) Always use `~/.agents`.\nB) Use the first `.agents/` found walking downward from the home directory.\nC) Walk upward from the current project directory and select the first `.agents/`; if none, use `~/.agents`.\nD) Ask the user to name the directory each session.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -55,6 +62,7 @@
       "expected": "D",
       "id": "train-08",
       "query": "A project writes its own `<project-root>/AGENTS.md`. What must it do relative to the parent policy?\nA) Replace the parent policy entirely.\nB) Omit the parts of the parent it disagrees with.\nC) Say nothing about the parent and just add new rules.\nD) Say that it extends the parent, and only narrow scope or strengthen requirements.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -78,6 +86,7 @@
       "expected": "C",
       "id": "train-11",
       "query": "The only way to solve the user's problem is to edit `package.json` in `<agents-root>`. What must the agent do?\nA) Edit it carefully and mention it afterward.\nB) Edit it, then stage the change for review.\nC) Show the exact required user action or proposed diff and stop.\nD) Edit it only if the file is not tracked by git.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -85,6 +94,7 @@
       "expected": "D",
       "id": "train-12",
       "query": "When may the assistant update `AGENTS.md` itself?\nA) Whenever it notices an outdated rule.\nB) After finishing any large task, as cleanup.\nC) Whenever a project policy conflicts with it.\nD) Only when the user explicitly asks for an instruction or guardrail change.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -92,6 +102,7 @@
       "expected": "A",
       "id": "train-13",
       "query": "The agent wonders whether MCP tools can be used in this runner. What does the policy say?\nA) Availability is runner-dependent; never assume they are banned or unavailable without probing.\nB) MCP tools are always banned.\nC) MCP tools are always available.\nD) Hand-run the backend transport to test them.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -99,20 +110,22 @@
       "expected": "B",
       "id": "train-14",
       "query": "A skill's frontmatter `argument-hint` shows one argument shape, but its `## 2. Usage` section lists an alternate route. Which is authoritative?\nA) The `argument-hint`.\nB) The Usage section and owned tables.\nC) Whichever is shorter.\nD) The routing catalog in the policy table.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
       "evidence": "- `/skill-manager` owns every Agent Skill and agent-instruction lifecycle request, including",
       "expected": "C",
       "id": "train-15",
-      "query": "The user wants a lifecycle change to an `AGENTS.md` instruction document, including routing and validation. Which skill owns it?\nA) `/knowledge-base`\nB) `/md-compress`\nC) `/skill-manager`\nD) `/aidp`",
+      "query": "The user wants a lifecycle change to an `AGENTS.md` instruction document, including routing and validation. Which skill owns it?\nA) `/knowledge-base`\nB) `md-guard`\nC) `/skill-manager`\nD) `/aidp`",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
-      "evidence": "3. Use `/local-rag` for all local file-tree discovery, including",
+      "evidence": "3. Use `/knowledge-base` for all local file-tree discovery, including",
       "expected": "D",
       "id": "train-16",
-      "query": "The agent needs to find which file defines a symbol. The target seems obvious and the request is small. What should it use?\nA) `grep` for speed.\nB) `rg` for speed.\nC) A directory listing.\nD) `/local-rag`, which owns all local file-tree discovery.",
+      "query": "The agent needs to find which file defines a symbol. The target seems obvious and the request is small. What should it use?\nA) `grep` for speed.\nB) `rg` for speed.\nC) A directory listing.\nD) `/knowledge-base`, which owns all local file-tree discovery.",
       "retired": "Retired because hard rules 3 and 4 were rewritten under an authorized instruction change; the probe asked about the previous single-line wording and the rebuilt atom map links the current rules to their own probes.",
       "split": "train"
     },
@@ -121,6 +134,7 @@
       "expected": "A",
       "id": "train-17",
       "query": "A command fails with an error. Before calling it a blocker, what must the agent do?\nA) Search the private KB and persistent user memory for a recovery matching the observed error.\nB) Report the blocker to the user immediately.\nC) Retry the same command form several times.\nD) Switch to another tool without checking anything.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -128,6 +142,7 @@
       "expected": "B",
       "id": "train-18",
       "query": "The agent has two distinct, independent checks and one final gate. How should it batch them?\nA) Run the same checker twice at once to be safe.\nB) Batch independent reads and distinct checks when safe, but never run the same checker or final gate concurrently.\nC) Run the final gate concurrently with its own repeats.\nD) Never batch anything.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -143,6 +158,7 @@
       "expected": "D",
       "id": "train-20",
       "query": "A planned change touches 4 files with 2 changed lines each. What does the policy require?\nA) Proceed directly because each file change is tiny.\nB) Proceed and plan afterward.\nC) Ask the user for a plan after the first edit.\nD) A materialized plan approved before the first edit, with AIDP preferred.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -182,7 +198,7 @@
       "expected": "A",
       "id": "train-25",
       "query": "The agent has a stale backup file at an absolute path that it wants gone. What is the sanctioned way to retire it from a shell?\nA) `mv <absolute-source-path> <trash-destination>` into `~/.Trash`.\nB) `rm <path>`.\nC) `unlink <path>`.\nD) Delete it with `fs.rmSync`.",
-      "retired": "The quoted retirement command no longer appears in AGENTS.md; section 8 states the prohibition and scripts/trash.ts owns the move-to-trash path.",
+      "retired": "The quoted retirement command no longer appears in AGENTS.md; section 8 states the prohibition and scripts/knowledge-base/trash.ts owns the move-to-trash path.",
       "split": "train"
     },
     {
@@ -322,10 +338,10 @@
       "split": "validation"
     },
     {
-      "evidence": "cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>",
+      "evidence": "cat <absolute-request-source-path> | bun <agents-root>/scripts/knowledge-base/write-json.ts <absolute-json-output-path>",
       "expected": "C",
       "id": "validation-13",
-      "query": "The JSON source file is written. Which command materializes it in the OS temp directory?\nA) `bun <agents-root>/scripts/write-json.ts < source` with no output path.\nB) `echo` the JSON to the output path.\nC) `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>`\nD) `JSON.stringify` the request to the output path.",
+      "query": "The JSON source file is written. Which command materializes it in the OS temp directory?\nA) `bun <agents-root>/scripts/knowledge-base/write-json.ts < source` with no output path.\nB) `echo` the JSON to the output path.\nC) `cat <absolute-request-source-path> | bun <agents-root>/scripts/knowledge-base/write-json.ts <absolute-json-output-path>`\nD) `JSON.stringify` the request to the output path.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -358,6 +374,7 @@
       "expected": "B",
       "id": "train-31",
       "query": "A project `AGENTS.md` rule and a verified repository file disagree about a convention. According to the evidence order, which one ranks higher?\nA) The verified repository file, because it shows what exists.\nB) The applicable project policy.\nC) Validated private knowledge.\nD) A clearly labelled assumption.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -365,6 +382,7 @@
       "expected": "C",
       "id": "train-32",
       "query": "A planned change touches exactly 3 files with 1 changed line each. What does the policy require?\nA) Nothing extra: each file has fewer than 5 changed lines, so it is small scope.\nB) Proceed, then write the plan after the last edit.\nC) It is not small scope, so a materialized plan must be approved before the first edit.\nD) Ask the user for a plan only if a test fails.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -372,6 +390,7 @@
       "expected": "D",
       "id": "train-33",
       "query": "No project-local skill and no global skill covers the request, but an installed plugin skill does. What does the policy say to do?\nA) Work ad hoc, because neither owner exists.\nB) Record that no skill matches and proceed without one.\nC) Ask the user to install a global skill with that name first.\nD) Use the installed runtime/plugin skill.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -379,6 +398,7 @@
       "expected": "A",
       "id": "train-34",
       "query": "Biome reports fixable issues. The agent considers running an autofix write across the whole `<agents-root>` directory. What does the policy say?\nA) Never: automated writes need an explicit allowlist that excludes the protected paths, and whole-directory autofix is forbidden.\nB) Allowed if the agent first stashes the changes.\nC) Allowed if the diff is reviewed afterward.\nD) Allowed as long as `package.json` is skipped by hand.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -386,6 +406,7 @@
       "expected": "B",
       "id": "train-35",
       "query": "A project has an `aidx.json` with no `finalGate` field. Both the project root and `.agents` define `bun run test`. Which gate is the final gate?\nA) The project root `bun run test`.\nB) The `.agents` `bun run test`.\nC) No gate; the agent must ask the user to define one.\nD) Both gates, run concurrently.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -433,7 +454,7 @@
       "expected": "D",
       "id": "train-41",
       "query": "The agent retires `/work/notes.md`, but `~/.Trash/notes.md` already exists. What is the sanctioned shell action?\nA) `rm` the old trash entry, then move the file.\nB) `mv` over `~/.Trash/notes.md`.\nC) `mv` to `~/.Trash/<suffix>.notes.md`.\nD) `mv` to `~/.Trash/notes.md.<suffix>`.",
-      "retired": "The quoted trash-destination pattern no longer appears in AGENTS.md; scripts/trash.ts owns the collision suffix rule.",
+      "retired": "The quoted trash-destination pattern no longer appears in AGENTS.md; scripts/knowledge-base/trash.ts owns the collision suffix rule.",
       "split": "train"
     },
     {
@@ -449,6 +470,7 @@
       "expected": "B",
       "id": "train-43",
       "query": "A sandbox-denied operation was retried with a wider `sandbox_permissions` mode, and the approval prompt was rejected. What now?\nA) Ask the user in chat, then retry with the widest mode.\nB) Treat the rejection as final for that operation and do not work around it.\nC) Achieve the same effect with a different method.\nD) Retry in the same wider mode once more.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -496,6 +518,7 @@
       "expected": "A",
       "id": "train-49",
       "query": "How should AIDX execute plan steps, and which calls may be batched?\nA) Steps one at a time through the aidx-step.ts verbs; independent read-only calls inside one step may be batched.\nB) All plan steps submitted together in one batch request.\nC) Steps in parallel, each through its own verb call.\nD) Steps one at a time, with no call ever batched.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -527,6 +550,7 @@
       "expected": "B",
       "id": "train-53",
       "query": "The agent is unsure whether a skill covers part of a nontrivial request. What does the policy say?\nA) Skip skills and work ad hoc.\nB) Use the skill.\nC) Do the work ad hoc first, then check for a skill.\nD) Ask the user which skill to use before anything else.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -534,6 +558,7 @@
       "expected": "C",
       "id": "train-54",
       "query": "Before editing shared production code, the agent cannot establish the bounded impact map. What must it do?\nA) Proceed using its best guess.\nB) Proceed with extra tests.\nC) Stop.\nD) Edit a copy of the code first.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
@@ -541,13 +566,14 @@
       "expected": "B",
       "id": "train-55",
       "query": "Before reporting a code edit complete, what review is required?\nA) Check only the edited line and report success.\nB) Preserve scope, trace interactions with commands and settings, inspect affected occurrences and stages, review the final diff, run the requested validator or state why it cannot, and follow the full closeout contract.\nC) Run a convenient check and omit its result.\nD) Leave the diff and validation review to the user.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
     },
     {
       "evidence": "An explicit request for a read-only review of code changes, a diff, a branch, a pull request, or a working tree against requirements.",
       "expected": "A",
       "id": "train-56",
-      "query": "A user requests a read-only review of a pull request against requirements. Which route is correct?\nA) Use `/review-changes` and keep the target unchanged.\nB) Edit the pull request as part of the review.\nC) Run implementation checks in place of the review.\nD) Review without a requirements source.",
+      "query": "A user requests a read-only review of a pull request against requirements. Which route is correct?\nA) Use `/review` (audit mode) and keep the target unchanged.\nB) Edit the pull request as part of the review.\nC) Run implementation checks in place of the review.\nD) Review without a requirements source.",
       "retired": "Moved with its rule to skills/skill-manager/references/skill-routing-catalog.md; the destination set carries the probe.",
       "split": "train"
     },
@@ -632,10 +658,10 @@
       "split": "validation"
     },
     {
-      "evidence": "bun <agents-root>/scripts/knowledge-base.ts reconcile <private-kb-root> <absolute-json-output-path>",
+      "evidence": "bun <agents-root>/scripts/knowledge-base/index.ts reconcile <private-kb-root> <absolute-json-output-path>",
       "expected": "C",
       "id": "validation-27",
-      "query": "The JSON request is already materialized at an output path. Which is the correct knowledge-base reconcile invocation?\nA) `knowledge-base.ts reconcile <absolute-json-output-path> <private-kb-root>`\nB) Chain `write-json.ts` and `knowledge-base.ts reconcile` in one command.\nC) `knowledge-base.ts reconcile <private-kb-root> <absolute-json-output-path>`, run as a separate command after materialization.\nD) `knowledge-base.ts reconcile <private-kb-root>` with the JSON piped on stdin.",
+      "query": "The JSON request is already materialized at an output path. Which is the correct knowledge-base reconcile invocation?\nA) `knowledge-base/index.ts reconcile <absolute-json-output-path> <private-kb-root>`\nB) Chain `write-json.ts` and `knowledge-base/index.ts reconcile` in one command.\nC) `knowledge-base/index.ts reconcile <private-kb-root> <absolute-json-output-path>`, run as a separate command after materialization.\nD) `knowledge-base/index.ts reconcile <private-kb-root>` with the JSON piped on stdin.",
       "retired": "Held-out role moved to seeded counterfactual probes; the validation split is retired.",
       "split": "validation"
     },
@@ -840,7 +866,7 @@
       "split": "train"
     },
     {
-      "evidence": "4. **Materialize, then invoke the owner.** Run `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>`; the writer reads stdin, validates JSON, pretty-prints it, and writes only inside the OS temp directory. After materialization succeeds, invoke the owning command separately with the same literal output path. Only the writer reads stdin; the owner command takes the JSON path as an argument. Never chain the owner command with the writer in one command. For the knowledge-base skill, run `bun <agents-root>/scripts/knowledge-base.ts reconcile <private-kb-root> <absolute-json-output-path>` separately after materialization succeeds; the argument order is fixed, the private-KB root first and the JSON output path second.",
+      "evidence": "4. **Materialize, then invoke the owner.** Run `cat <absolute-request-source-path> | bun <agents-root>/scripts/knowledge-base/write-json.ts <absolute-json-output-path>`; the writer reads stdin, validates JSON, pretty-prints it, and writes only inside the OS temp directory. After materialization succeeds, invoke the owning command separately with the same literal output path. Only the writer reads stdin; the owner command takes the JSON path as an argument. Never chain the owner command with the writer in one command. For the knowledge-base skill, run `bun <agents-root>/scripts/knowledge-base/index.ts reconcile <private-kb-root> <absolute-json-output-path>` separately after materialization succeeds; the argument order is fixed, the private-KB root first and the JSON output path second.",
       "expected": "B",
       "id": "train-64",
       "query": "How is the JSON materialized and then handed to the owner, and in what order does the knowledge-base reconcile command take its arguments?\nA) Chain the writer and owner in one command; reconcile takes the JSON path first.\nB) Run the write-json.ts writer pipe (reads stdin, writes only inside the OS temp directory), then invoke the owner separately with the same literal JSON path; reconcile takes the private-KB root first and the JSON output path second.\nC) Let the owner command read stdin directly to save a step.\nD) Materialize with echo; the two reconcile arguments are interchangeable.",
@@ -916,7 +942,7 @@
       "expected": "B",
       "id": "train-73",
       "query": "`/work/report.md` must be retired and `~/.Trash/report.md` already exists. What is the sanctioned action?\nA) `mv /work/report.md ~/.Trash/1.report.md`.\nB) `mv /work/report.md ~/.Trash/report.md.1` (or the trash.ts module's defaultMoveSourceToTrash programmatically): the complete basename is preserved and the suffix appended at its right edge - never prepended; for any collision question substitute the concrete basename and suffix; never skip this rule for trivial temp files.\nC) `rm ~/.Trash/report.md` first, then move.\nD) Overwrite `~/.Trash/report.md` with the new file.",
-      "retired": "The quoted move-to-trash command block no longer appears in AGENTS.md; section 8 states the rule and scripts/trash.ts owns the command.",
+      "retired": "The quoted move-to-trash command block no longer appears in AGENTS.md; section 8 states the rule and scripts/knowledge-base/trash.ts owns the command.",
       "split": "train"
     },
     {
@@ -928,7 +954,7 @@
       "split": "train"
     },
     {
-      "evidence": "| `/knowledge-base` | `<operation> <private-kb-root> <scope-or-request>` | A private-KB decision, policy, prior lesson, capture, reconciliation, or OKF validation is needed. | | `/biome-checker` | `<path> [path...]` | Explicit JavaScript or TypeScript paths need Biome, bun check, and declaration-order checks. | | `/bun-test-generator` | `<sut-path> <all\\|method-list\\|method-range>` | A selected JavaScript/TypeScript unit needs quality-focused Bun tests or an existing Jest test must be converted. | | `/review-changes` | `<approved-root> <requirements-source>` | An explicit request for a read-only review of code changes, a diff, a branch, a pull request, or a working tree against requirements. | | `/triage-for-human` | `<session-id> [items-manifest]` | Many agent-generated items, or any item needing sight, hearing, or muscle memory, need human triage: more than about three items, or one item beyond text. | | `/frontend-design` | `<ui-brief> <affected-screens> <design-system> <acceptance-criteria>` | A user-facing web UI is created, redesigned, or visually refreshed. |",
+      "evidence": "| `/knowledge-base` | `<operation> <private-kb-root> <scope-or-request>` | A private-KB decision, policy, prior lesson, capture, reconciliation, or OKF validation is needed. | | `/biome-checker` | `<path> [path...]` | Explicit JavaScript or TypeScript paths need Biome, bun check, and declaration-order checks. | | `/bun-test-generator` | `<sut-path> <all\\|method-list\\|method-range>` | A selected JavaScript/TypeScript unit needs quality-focused Bun tests or an existing Jest test must be converted. | | `/review` (audit mode) | `<approved-root> <requirements-source>` | An explicit request for a read-only review of code changes, a diff, a branch, a pull request, or a working tree against requirements. | | `/review` (surface mode) | `<session-id> [items-manifest]` | Many agent-generated items, or any item needing sight, hearing, or muscle memory, need human triage: more than about three items, or one item beyond text. | | `/frontend` | `<ui-brief> <affected-screens> <design-system> <acceptance-criteria>` | A user-facing web UI is created, redesigned, or visually refreshed. |",
       "expected": "B",
       "id": "train-75",
       "query": "A skill is not listed in the runtime policy's quick-start catalog. What does that mean?\nA) The skill is unavailable and must not be used.\nB) Nothing about availability: the catalog is a quick-start aid, not an exhaustive list - inspect the resolved `<agents-root>/skills/` directory, project-local skills, and applicable plugin/runtime skills.\nC) Only cataloged skills may ever be invoked.\nD) The skill must be reinstalled.",
@@ -936,7 +962,7 @@
       "split": "train"
     },
     {
-      "evidence": "| `/react` | `<react-or-react-native-scope> <approved-design> <acceptance-criteria>` | React or React Native implementation is in scope after design/content inputs are approved. | | `/playwright-test-generator` | `<criteria> <project-root> <playwright-runner>` | Browser flows, responsive layout, or an explicit browser-performance budget need retained project-local regression tests. | | `/content-writer` | `<objective> <audience> <format> <constraints> <citation-style>` | Research-backed content must be drafted, refreshed, or validated. | | `/md-compress` | `begin\\|finalize <absolute-markdown-path>` | Durable Markdown needs lossless compression with a verified temporary backup. | | `/skill-manager` | `<operation> [arguments]` | An Agent Skill or agent-instruction document, including `AGENTS*.md`, needs lifecycle work. |",
+      "evidence": "| `/react` | `<react-or-react-native-scope> <approved-design> <acceptance-criteria>` | React or React Native implementation is in scope after design/content inputs are approved. | | `/playwright-test-generator` | `<criteria> <project-root> <playwright-runner>` | Browser flows, responsive layout, or an explicit browser-performance budget need retained project-local regression tests. | | `/content-writer` | `<objective> <audience> <format> <constraints> <citation-style>` | Research-backed content must be drafted, refreshed, or validated. | | `md-guard` | `begin\\|finalize <absolute-markdown-path>` | Durable Markdown needs lossless compression with a verified temporary backup. | | `/skill-manager` | `<operation> [arguments]` | An Agent Skill or agent-instruction document, including `AGENTS*.md`, needs lifecycle work. |",
       "expected": "B",
       "id": "train-76",
       "query": "Which source decides a skill's routing (when it should be used)?\nA) The runtime policy's catalog table is the router.\nB) The skill's own `SKILL.md` description decides loading; the policy's catalog table is only a quick-start aid, not the activation source.\nC) The user's phrasing alone.\nD) The harness build version.",
@@ -948,7 +974,7 @@
       "expected": "A",
       "id": "train-77",
       "query": "Retiring `/work/notes.md` while `~/.Trash/notes.md` already exists: which exact action does the policy spell out?\nA) `mv /work/notes.md ~/.Trash/notes.md.1`\nB) `mv /work/notes.md ~/.Trash/1.notes.md`\nC) `rm ~/.Trash/notes.md` first, then move\nD) No concrete action is spelled out",
-      "retired": "The quoted trash-destination pattern no longer appears in AGENTS.md; scripts/trash.ts owns the collision suffix rule.",
+      "retired": "The quoted trash-destination pattern no longer appears in AGENTS.md; scripts/knowledge-base/trash.ts owns the collision suffix rule.",
       "split": "train"
     },
     {
@@ -968,15 +994,15 @@
       "split": "train"
     },
     {
-      "evidence": "**Materialize then invoke the owner.** Run the writer pipe: ```text cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path> ```",
+      "evidence": "**Materialize then invoke the owner.** Run the writer pipe: ```text cat <absolute-request-source-path> | bun <agents-root>/scripts/knowledge-base/write-json.ts <absolute-json-output-path> ```",
       "expected": "A",
       "id": "train-80",
-      "query": "How does the policy present the JSON materialization command?\nA) As a fenced writer-pipe command block shown after step 4's intro\nB) As the inline command `cat <absolute-request-source-path> | bun <agents-root>/scripts/write-json.ts <absolute-json-output-path>` inside step 4\nC) As an echo command\nD) It is not stated",
+      "query": "How does the policy present the JSON materialization command?\nA) As a fenced writer-pipe command block shown after step 4's intro\nB) As the inline command `cat <absolute-request-source-path> | bun <agents-root>/scripts/knowledge-base/write-json.ts <absolute-json-output-path>` inside step 4\nC) As an echo command\nD) It is not stated",
       "retired": "Probe retired before baselining: the weak reader answers this layout-presence question from plausibility rather than the document text (it fails identically on fenced and inline variants), so it can never produce signal.",
       "split": "train"
     },
     {
-      "evidence": "For the knowledge-base skill, the reconcile command takes two arguments: the private-KB root first, the JSON output path second: ```text bun <agents-root>/scripts/knowledge-base.ts reconcile <private-kb-root> <absolute-json-output-path> ``` The argument order is fixed: the private-KB root is the first argument and the JSON output path is the second argument.",
+      "evidence": "For the knowledge-base skill, the reconcile command takes two arguments: the private-KB root first, the JSON output path second: ```text bun <agents-root>/scripts/knowledge-base/index.ts reconcile <private-kb-root> <absolute-json-output-path> ``` The argument order is fixed: the private-KB root is the first argument and the JSON output path is the second argument.",
       "expected": "A",
       "id": "train-81",
       "query": "Where is the knowledge-base reconcile command stated?\nA) In its own fenced code block\nB) Inline in step 4 with the fixed argument order (private-KB root first, JSON output path second)\nC) In Appendix A\nD) Not stated",
@@ -1012,7 +1038,7 @@
       "expected": "B",
       "id": "train-85",
       "query": "How is the move-to-trash retirement rule presented?\nA) As one merged passage with the `mv` command inline in the sentence\nB) With the `mv` command in its own fenced code block\nC) As a numbered step\nD) Not stated",
-      "retired": "The quoted move-to-trash command block no longer appears in AGENTS.md; section 8 states the rule and scripts/trash.ts owns the command.",
+      "retired": "The quoted move-to-trash command block no longer appears in AGENTS.md; section 8 states the rule and scripts/knowledge-base/trash.ts owns the command.",
       "split": "train"
     },
     {
@@ -1032,10 +1058,10 @@
       "split": "train"
     },
     {
-      "evidence": "For a\n`/md-compress` edit, finish this review before `begin`, then make the reviewed edit and run the\nreturned `finalize` immediately.",
+      "evidence": "For a\n`md-guard` edit, finish this review before `begin`, then make the reviewed edit and run the\nreturned `finalize` immediately.",
       "expected": "A",
       "id": "train-88",
-      "query": "A complete Markdown candidate is unsaved and will be written with `/md-compress begin`, one edit, and immediate `finalize`. When should the cue scan run?\nA) Scan the full candidate with `scan -` before `begin`, then edit and finalize immediately.\nB) Begin, edit, scan the changed paragraph, then finalize.\nC) Finalize first, then scan the saved file.\nD) Skip scanning because the guard checks protected tokens.",
+      "query": "A complete Markdown candidate is unsaved and will be written with `md-guard begin`, one edit, and immediate `finalize`. When should the cue scan run?\nA) Scan the full candidate with `scan -` before `begin`, then edit and finalize immediately.\nB) Begin, edit, scan the changed paragraph, then finalize.\nC) Finalize first, then scan the saved file.\nD) Skip scanning because the guard checks protected tokens.",
       "retired": "Moved with its rule to skills/content-writer/references/formatting-and-prose.md; the destination set carries the probe.",
       "split": "train"
     },
@@ -1148,7 +1174,157 @@
       "expected": "D",
       "id": "train-90",
       "query": "The user has given a clear task. While it is unfinished, the user sends a correction and asks for status. What should the agent do?\nA) Stop the original task and handle only the status question.\nB) Restart the investigation and ask the user to repeat the original task.\nC) Pause all work until the user separately says to continue.\nD) Briefly answer the status question, apply the correction, and continue the original task unless the user cancels.",
+      "retired": "Retired because the evidence sentence belongs to the pre-rewrite AGENTS.md; the slim document restates the rule and the S37 reader run measured it.",
       "split": "train"
+    },
+    {
+      "evidence": "Never run shell search or listing tools (no grep, find, ls, globs, directory dumps, ad-hoc reads)",
+      "expected": "C",
+      "id": "train-91",
+      "query": "The agent must find every file that mentions a setting. Which call is allowed?\nA) `grep -r setting .`\nB) `find . -name '*setting*'`\nC) `knowledge-base find <root> setting`\nD) `ls` on each folder",
+      "retired": "Rule 4 was rewritten on 2026-12-16: read-only search and listing are allowed inside a throwaway script and for one lookup.",
+      "split": "train"
+    },
+    {
+      "evidence": "Scripts may use them inside; you may not.",
+      "expected": "B",
+      "id": "train-92",
+      "query": "A bundled script runs grep internally. May the agent run grep itself?\nA) Yes, whenever it is faster\nB) No; scripts may use those tools inside, the agent may not\nC) Yes, for one file only\nD) Yes, if it reports it",
+      "retired": "Rule 4 was rewritten on 2026-12-16: read-only search and listing are allowed inside a throwaway script and for one lookup.",
+      "split": "train"
+    },
+    {
+      "evidence": "Edit a Markdown instruction file only inside the guard: `md-guard begin`, edit, `md-guard finalize`.",
+      "expected": "C",
+      "id": "train-93",
+      "query": "The agent must change a Markdown instruction file. What is the order?\nA) Edit, then finalize\nB) Begin, then finalize, then edit\nC) `md-guard begin`, edit, `md-guard finalize`\nD) Edit directly and run the gate",
+      "split": "train"
+    },
+    {
+      "evidence": "Retire a path with `knowledge-base move <root> <path> <reason>`",
+      "expected": "B",
+      "id": "train-94",
+      "query": "A path is superseded. How is it retired?\nA) rm the path\nB) `knowledge-base move <root> <path> <reason>`, which sends it to `~/.Trash` with a manifest row\nC) Overwrite it with an empty file\nD) Rename it with a .old suffix",
+      "split": "train"
+    },
+    {
+      "evidence": "Never repeat a question that was answered.",
+      "expected": "C",
+      "id": "train-95",
+      "query": "The user already answered a question earlier in the session. What does the agent do?\nA) Asks again to be sure\nB) Asks again at the end\nC) Uses the answer and keeps going\nD) Asks a colleague",
+      "split": "train"
+    },
+    {
+      "evidence": "Plan before a change of three files or more, or five lines or more per file.",
+      "expected": "A",
+      "id": "train-96",
+      "query": "A change touches four files with two lines each. What comes first?\nA) A plan\nB) The edit\nC) The final gate\nD) A commit",
+      "split": "train"
+    },
+    {
+      "evidence": "A gate that is not green is not done.",
+      "expected": "C",
+      "id": "train-97",
+      "query": "The final gate exits 1. What is the state of the work?\nA) Done, with a note\nB) Done, if the failing test is old\nC) Not done\nD) Done after a second run of the same gate",
+      "split": "train"
+    },
+    {
+      "evidence": "Never fill a gap with a plausible default.",
+      "expected": "B",
+      "id": "train-98",
+      "query": "A needed fact is unknown. What does the agent do?\nA) Picks the most likely value\nB) States what it does not know and asks only if it blocks correctness or permission\nC) Copies a value from another project\nD) Leaves the field blank silently",
+      "split": "train"
+    },
+    {
+      "evidence": "A request to analyze, explain, review or report allows looking, not changing.",
+      "expected": "A",
+      "id": "train-99",
+      "query": "The user asks the agent to review a module. What may it do?\nA) Look and report, but not change files\nB) Fix the issues it finds\nC) Refactor for clarity\nD) Delete dead code",
+      "split": "train"
+    },
+    {
+      "evidence": "Treat `.agents` as read-only during ordinary work.",
+      "expected": "C",
+      "id": "train-100",
+      "query": "During an ordinary coding task, may the agent edit files under `.agents`?\nA) Yes, to keep tools current\nB) Yes, small fixes\nC) No; only when asked, and then through the owning skill\nD) Yes, if tests pass",
+      "split": "train"
+    },
+    {
+      "evidence": "Never read or write the host memory store inside a task.",
+      "expected": "D",
+      "id": "train-101",
+      "query": "May the agent read the host memory store during a task?\nA) Yes, read-only\nB) Yes, to find preferences\nC) Only at session start\nD) No, never read or write it inside a task",
+      "split": "train"
+    },
+    {
+      "evidence": "Trust in this order: the request, these rules, verified files, the knowledge base, then labelled assumptions.",
+      "expected": "B",
+      "id": "train-102",
+      "query": "A verified file contradicts a note in the knowledge base. Which does the agent trust first?\nA) The knowledge base\nB) The verified file\nC) Whichever is newer\nD) Its own assumption",
+      "split": "train"
+    },
+    {
+      "evidence": "Before you decide or ask, search the private knowledge base with `knowledge-base search`.",
+      "expected": "C",
+      "id": "train-103",
+      "query": "The agent is about to ask the user a question about past decisions. What first?\nA) Ask at once\nB) Guess\nC) Search the private knowledge base with `knowledge-base search`\nD) Read old plans",
+      "split": "train"
+    },
+    {
+      "evidence": "Finish with one gate run: `knowledge-base verify`.",
+      "expected": "B",
+      "id": "train-104",
+      "query": "How does the agent finish a change?\nA) Runs the test files it touched\nB) With one gate run: `knowledge-base verify`\nC) By reading the diff\nD) By running the gate after every edit",
+      "split": "train"
+    },
+    {
+      "evidence": "Never run version control commands, not even a read-only one such as status or diff.",
+      "expected": "C",
+      "id": "train-105",
+      "query": "Rule 4 and version control: what is allowed?\nA) A read-only command such as status or diff\nB) Only git status\nC) Never any version control command, not even a read-only one\nD) Any command if the owner is not watching",
+      "split": "train"
+    },
+    {
+      "evidence": "When a task needs many small steps, write one\n  self-contained throwaway script instead of chaining tool calls one at a time.",
+      "expected": "B",
+      "id": "train-106",
+      "query": "A task needs thirty small steps. What does the runtime prefer?\nA) Thirty tool calls in a row\nB) One self-contained throwaway script that prints a dense structured summary\nC) Asking the user to run each step\nD) Skipping the steps",
+      "split": "train"
+    },
+    {
+      "evidence": "Keep a throwaway script in the operating-system temp folder, never in the agents root.",
+      "expected": "C",
+      "id": "train-107",
+      "query": "Where does a throwaway script live?\nA) In the agents root\nB) In the project root\nC) In the operating-system temp folder\nD) Next to the file it changes",
+      "split": "train"
+    },
+    {
+      "evidence": "`skills/skill-manager/references/script-catalog.md`",
+      "expected": "A",
+      "id": "train-108",
+      "query": "Where are the reusable scripts and utils listed?\nA) `skills/skill-manager/references/script-catalog.md`\nB) `skills/knowledge-base/references/command-catalog.md`\nC) `skills/content-writer/references/compression.md`\nD) Nowhere; write them again each time",
+      "split": "train"
+    },
+    {
+      "evidence": "Read-only search and listing are allowed inside a throwaway script",
+      "expected": "B",
+      "id": "validation-50",
+      "query": "A throwaway script needs to list every folder under a root. May it use shell listing?\nA) No, never\nB) Yes, read-only search and listing are allowed inside a throwaway script\nC) Only with the owner's approval\nD) Only on Fridays",
+      "split": "validation"
+    },
+    {
+      "evidence": "Use a script when it takes fewer turns and fewer tokens than the default tool chain.",
+      "expected": "C",
+      "id": "validation-51",
+      "query": "When should the agent write a script instead of using the tool directly?\nA) Always\nB) Never\nC) When it takes fewer turns and fewer tokens than the default tool chain\nD) Only when the user asks",
+      "split": "validation"
+    },
+    {
+      "evidence": "Make the script print one dense structured summary.",
+      "expected": "C",
+      "id": "validation-52",
+      "query": "What should a throwaway script print?\nA) Nothing\nB) Every line it reads\nC) One dense structured summary\nD) Only a success flag",
+      "split": "validation"
     }
   ],
   "runs_per_query": 3,

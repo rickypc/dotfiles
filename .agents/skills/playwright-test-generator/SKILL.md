@@ -24,9 +24,8 @@ or claim acceptance from static checks.
 /playwright-test-generator <criteria> <project-root> <playwright-runner> # retain browser regression coverage
 ```
 
-The unannotated grammar is that same command without the trailing comment. Required: accepted
-user-facing criteria, selected project root, and the project-declared Playwright runner. Use only
-for durable browser regression coverage.
+Required: accepted user-facing criteria, the selected project root, and the project-declared
+Playwright runner.
 
 ## 3. Immutable Operational Rules
 
@@ -59,13 +58,8 @@ for durable browser regression coverage.
   criterion, or final-gate coverage blocks generation or closure. Do not install or modify a global
   dependency.
 
-The selected project must declare project-local @playwright/test. Every accepted criterion receives
-one retained project regression test for every criterion not already covered. A performance branch
-requires a project-owned measurable budget; do not claim a Core Web Vitals pass from uncontrolled
-evidence. Invalid input must have a visible rejection path. Retain one retained project regression
-test for every criterion. The approved performance branch uses a project-owned measurable budget. Do
-not claim a Core Web Vitals pass from uncontrolled evidence. Every invalid input has a visible
-rejection and recovery path.
+The selected project must declare project-local @playwright/test. Invalid input must have a
+visible rejection and recovery path.
 
 ## 5. Ordered Execution Chain
 

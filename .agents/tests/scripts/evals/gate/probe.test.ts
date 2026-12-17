@@ -7,8 +7,9 @@ import { kvBytesPerToken } from '../../../../scripts/evals/reader/memory.js';
 // A frozen free-memory figure keeps the sampled probe deterministic across machines.
 mock.module('node:os', () => ({ ...realOs, freemem: mock(() => 8 * 1024 ** 3) }));
 
-const { freeMemoryOf, instanceEstimateBytes, instanceEstimateBytesOf, snapshotDirFor } =
-  await import('../../../../scripts/evals/gate/probe.js');
+const { instanceEstimateBytes, instanceEstimateBytesOf, snapshotDirFor } = await import(
+  '../../../../scripts/evals/gate/probe.js'
+);
 
 // Four layers; the first two own their KV rows: 256 + 512 values, K and V, four bytes each.
 const MODEL_CONFIG = JSON.stringify({
@@ -78,10 +79,6 @@ describe('instanceEstimateBytes', () => {
 });
 
 describe('the sampled figures', () => {
-  test('freeMemoryOf reports this machine free bytes', () => {
-    expect(freeMemoryOf()).toBe(8 * 1024 ** 3);
-  });
-
   test('instanceEstimateBytesOf sizes the pinned snapshot in the configured cache', async () => {
     const home = tempWork();
     const work = `${home}/hub/models--google--gemma-4-E2B-it-qat-mobile-transformers/snapshots/${MODEL_REVISION}`;

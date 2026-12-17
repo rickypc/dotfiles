@@ -1,16 +1,18 @@
 /**
  * knowledge-base/search.ts - token-based KB concept search, the local-only discovery with
- * local-rag fallback, and the bounded batch-search lane.
+ * knowledge-base fallback, and the bounded batch-search lane.
  */
 
+import { createHash } from 'node:crypto';
 import type { DirectoryEntry, FileSystem } from '../../utils/filesystem.js';
 import { readText } from '../../utils/filesystem.js';
-import { type LocalRagEnvelope, localRagDiscover } from '../../utils/local-rag/index.js';
-import type { OkfMetadata } from '../../utils/okf.js';
-import { parseOkfConcept } from '../../utils/okf.js';
+import {
+  type KnowledgeBaseEnvelope,
+  knowledgeBaseDiscover,
+} from '../../utils/knowledge-base/index.js';
+import type { OkfMetadata } from '../../utils/knowledge-base/okf.js';
+import { parseOkfConcept } from '../../utils/knowledge-base/okf.js';
 import type { CommandExecutor } from '../../utils/process.js';
-import { type BatchTask, runBatched } from '../evals/engine/batch.js';
-import { sha256Hex } from '../evals/engine/seal.js';
 import { optionalDirectory } from './concept.js';
 
 export interface KbInfo {
@@ -25,7 +27,7 @@ export interface KnowledgeBaseBatchSearchResult {
 
 export interface KnowledgeBaseSearchReceipt {
   readonly concepts: readonly KnowledgeSearchResult[];
-  readonly discovery: LocalRagEnvelope;
+  readonly discovery: KnowledgeBaseEnvelope;
   readonly kbInfo: KbInfo;
 }
 
@@ -109,7 +111,7 @@ export const searchKnowledgeBase = async (
     const headline = `${metadata.title}\n${metadata.description}`.toLowerCase();
     const weight = tokens.filter((token) => tokenMatches(headline, token)).length;
     return {
-      contentHash: sha256Hex(content),
+      contentHash: createHash('sha256').update(content).digest('hex'),
       description: metadata.description,
       path: path.slice(normalizedRoot.length + 1),
       title: metadata.title,
@@ -150,7 +152,7 @@ export const searchKnowledgeBaseWithFallback = async (
   const kbInfoPromise = buildKbInfo(fileSystem, kbRoot);
   const [concepts, discovery, kbInfo] = await Promise.all([
     conceptsPromise,
-    localRagDiscover({
+    knowledgeBaseDiscover({
       allowedRoots: [kbRoot],
       discoveryMode: 'private-kb-local',
       executor,
@@ -183,15 +185,11 @@ export const searchKnowledgeBaseBatch = async (
   if (new Set(normalized).size !== normalized.length) {
     throw new Error('KB search-batch queries must be unique after normalization.');
   }
-  const tasks: BatchTask<KnowledgeBaseSearchReceipt>[] = queries.map((query, index) => ({
-    id: `query-${index}`,
-    mode: 'read-only',
-    run: () => searchKnowledgeBaseWithFallback(fileSystem, executor, kbRoot, query),
-  }));
-  const receipts = await runBatched(tasks);
-  const receiptById = new Map(receipts.map((result) => [result.id, result.value]));
+  const receipts = await Promise.all(
+    queries.map((query) => searchKnowledgeBaseWithFallback(fileSystem, executor, kbRoot, query)),
+  );
   return queries.map((query, index) => ({
     query,
-    receipt: receiptById.get(`query-${index}`) as KnowledgeBaseSearchReceipt,
+    receipt: receipts[index] as KnowledgeBaseSearchReceipt,
   }));
 };

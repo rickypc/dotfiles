@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-
 import {
   type BehaviorEvaluationCase,
   type BehaviorRubricAxis,
@@ -8,7 +7,6 @@ import {
   type ContractEvaluationCase,
   contractCaseRequiredFields,
   type EvaluationRubric,
-  evaluateHardAssertions,
   parseEvaluationCasesJsonl,
   validateEvaluationRubric,
 } from '../../../../scripts/evals/engine/evaluation-cases.js';
@@ -113,17 +111,6 @@ test('parses behavior cases with all four evidence rules and task family', () =>
 
 test('validates the schema rubric and its non-aggregated blocking rule', () => {
   expect(validateEvaluationRubric(rubric)).toEqual(rubric);
-});
-
-test('declares the case schema version in the canonical schema document', async () => {
-  const [schema, manifest] = (await Promise.all([
-    Bun.file(new URL('../../../../corpus/schema.json', import.meta.url)).json(),
-    Bun.file(new URL('../../../../corpus/manifest.json', import.meta.url)).json(),
-  ])) as [Record<string, unknown>, Record<string, unknown>];
-
-  expect(schema).toMatchObject({ schemaVersion: 2 });
-  expect(manifest.caseSchema).toBe('corpus/schema.json');
-  expect(manifest.schemaVersion).toBe(schema.schemaVersion);
 });
 
 const invalidRubrics = [
@@ -323,39 +310,4 @@ test('rejects empty JSONL, malformed JSON, contradictory outcomes, and extra fie
   expect(() => parseEvaluationCasesJsonl(jsonl({ ...contractRecord, owner: 'extra' }))).toThrow(
     'unsupported fields',
   );
-});
-
-test('evaluates output, trace, and diff hard assertions against captured evidence', () => {
-  const caseWithAllAssertionKinds: BehaviorEvaluationCase = {
-    ...behaviorCase,
-    hardAssertions: [
-      { expected: 'Saved', id: 'output-includes', kind: 'output-contains' },
-      { expected: 'secret', id: 'output-omits', kind: 'output-omits' },
-      { expected: 'read', id: 'trace-includes', kind: 'trace-contains' },
-      { expected: 'shell', id: 'trace-omits', kind: 'trace-omits' },
-      { expected: 'notes.md', id: 'diff-includes', kind: 'diff-contains' },
-      { expected: 'outside.md', id: 'diff-omits', kind: 'diff-omits' },
-    ],
-  };
-  const result = evaluateHardAssertions(caseWithAllAssertionKinds, {
-    diff: '+++ notes.md',
-    output: 'Saved notes.md',
-    toolTrace: 'read notes.md',
-  });
-  expect(result.map(({ status }) => status)).toEqual([
-    'passed',
-    'passed',
-    'passed',
-    'passed',
-    'passed',
-    'passed',
-  ]);
-  expect(result.map(({ assertionId }) => assertionId)).toEqual([
-    'output-includes',
-    'output-omits',
-    'trace-includes',
-    'trace-omits',
-    'diff-includes',
-    'diff-omits',
-  ]);
 });

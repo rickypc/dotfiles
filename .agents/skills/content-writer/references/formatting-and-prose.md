@@ -77,12 +77,12 @@ claim rather than an impression.
 ### Durable prose review
 
 Before a durable Markdown write, scan the complete proposed text with
-`bun <agents-root>/scripts/prose-cues.ts scan <draft-path>`. If the candidate has no saved path,
-send all of it on stdin with `scan -`. Read each marker beside its full paragraph. Revise only where
-context shows padding, vagueness, repetition, or unsupported claims; preserve evidence, quotations,
-exact commands, scope boundaries, uncertainty, technical precision, register, and voice. For a
-`/md-compress` edit, finish this review before `begin`, then make the reviewed edit and run the
-returned `finalize` immediately. For a Skill Manager proposal, scan its complete snapshot before
-`check` or `commit`, never the live baseline or changed atom alone. The read-only fixed marker list
-prompts review; it does not identify authorship or set a zero-hit target. Existing gates decide
-acceptance.
+`bun <agents-root>/scripts/content-writer/prose-cues.ts scan <draft-path>`. If the candidate has no
+saved path, send all of it on stdin with `scan -`. Read each marker beside its full paragraph.
+Revise only where context shows padding, vagueness, repetition, or unsupported claims; preserve
+evidence, quotations, exact commands, scope boundaries, uncertainty, technical precision, register,
+and voice. For a `md-guard` edit, finish this review before `begin`, then make the reviewed edit and
+run the returned `finalize` immediately. For a Skill Manager proposal, scan its complete snapshot
+before `check` or `commit`, never the live baseline or changed atom alone. The read-only fixed
+marker list prompts review; it does not identify authorship or set a zero-hit target. Existing gates
+decide acceptance.

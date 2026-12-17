@@ -1,0 +1,54 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "eleven lessons, each with the failure it prevented, the deterministic guard it maps to, and the verb that enforces it",
+      "expected": "D",
+      "id": "train-01",
+      "query": "How many producing-session lessons does the reference carry?\nA) Eight\nB) Nine\nC) Ten\nD) Eleven",
+      "split": "train"
+    },
+    {
+      "evidence": "the review page derived its displayed text from the current rule set while playing audio rendered under earlier rules",
+      "expected": "B",
+      "id": "train-02",
+      "query": "Which failure did the review page produce?\nA) It rendered the audio under the current rule set while displaying older text\nB) It displayed text derived from the current rule set while playing audio rendered under earlier rules\nC) It deleted the superseded generations\nD) It recomputed the payload at read time",
+      "split": "train"
+    },
+    {
+      "evidence": "decoded into \"the model appends a release to a word-final consonant+e\" - one general rule replacing per-phrase patches",
+      "expected": "B",
+      "id": "train-03",
+      "query": "Which decoded rule replaced the note \"wimalek (soft k, but wrong e)\"?\nA) The model softens every word-final consonant\nB) The model appends a release to a word-final consonant+e\nC) The owner's own annotation was wrong\nD) Chunking is unnecessary for the boundary",
+      "split": "train"
+    },
+    {
+      "evidence": "recorded verbatim so future changes are checked against the owner's own words rather than re-derived.",
+      "expected": "A",
+      "id": "train-04",
+      "query": "Why are the owner's verified annotations recorded verbatim?\nA) They are the regression tests for the rule set\nB) They replace the recovery recipe\nC) They satisfy the closed-questions section\nD) They prove the recipe was executed",
+      "split": "train"
+    },
+    {
+      "evidence": "664 files across 8 generations",
+      "expected": "C",
+      "id": "validation-01",
+      "query": "How many files were archived across the superseded generations?\nA) 446\nB) 386\nC) 664\nD) 500",
+      "split": "validation"
+    },
+    {
+      "evidence": "Richer is safer than shorter. The receiving session has none of this conversation,",
+      "expected": "B",
+      "id": "validation-02",
+      "query": "What does \"richer is safer than shorter\" govern?\nA) The ledger's total length\nB) The tangent handoff prompt\nC) The audit scope\nD) The archive label",
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "aidp--references-task-log-lessons",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/aidp/references/task-log-lessons.md"
+}

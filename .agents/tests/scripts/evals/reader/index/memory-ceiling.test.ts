@@ -8,7 +8,7 @@ import type {
   ModelHandle,
   ReaderDependencies,
 } from '../../../../../scripts/evals/reader/index.js';
-import { fakeTokenizer, MODEL_CONFIG } from '../model-config.js';
+import { MODEL_CONFIG } from '../../../../helper/model-config.js';
 
 mock.module('node:fs/promises', () => realFsPromises);
 mock.module('node:os', () => realOs);
@@ -19,10 +19,14 @@ mock.module('webgpu', () => ({
   globals: { GPUBufferUsage: 'usage' },
 }));
 
-const { EXIT_CODES, MODEL_REVISION, VENDORED_BUNDLE_SHA256, run } = await import(
+const { answerAll, EXIT_CODES, loadForPool, MODEL_REVISION } = await import(
   '../../../../../scripts/evals/reader/index.js'
 );
+const { VENDORED_BUNDLE_SHA256 } = await import(
+  '../../../../../scripts/evals/reader/vendor-bundle.js'
+);
 
+const { checkMemory } = await import('../../../../../scripts/evals/reader/memory.js');
 const original = { error: console.error, log: console.log };
 
 beforeEach(() => {
@@ -35,13 +39,12 @@ afterEach(() => {
   console.log = original.log;
 });
 
-const BUNDLE = JSON.stringify({
+const BUNDLE = {
   document: 'Rule one.',
   instructions: 'Answer.',
   prompts: [{ query: 'Q1?\nA) alpha\nB) beta', query_id: 'q1', run: 1 }],
-});
+};
 const WEIGHTS: LocalFile = { body: () => 'body', size: 10 };
-const ARGS = ['/in/b.json', '/out/a.jsonl'];
 
 const modelOf = (): ModelHandle => ({
   dispose: mock(),
@@ -54,8 +57,9 @@ const modelOf = (): ModelHandle => ({
 });
 
 const setup = (options: {
+  readonly hash?: string;
   readonly config?: string;
-  readonly totalMemory: number;
+  readonly freeMemory: number;
   readonly weights?: LocalFile;
 }) => {
   const logs: string[] = [];
@@ -66,11 +70,11 @@ const setup = (options: {
     env: { HF_HOME: '/cache' },
     exists: mock(async (target: string) => target.endsWith('objective-reader-plan.json')),
     fetch: mock(async () => new Response('')),
+    freeMemory: () => options.freeMemory,
     hashFile: mock(async () => ''),
-    hashText: mock(() => VENDORED_BUNDLE_SHA256),
+    hashText: mock(() => options.hash ?? VENDORED_BUNDLE_SHA256),
     home: '/home',
     importSource: mock(async () => ({ Gemma4Mobile: { load } })),
-    importTokenizers: mock(async () => fakeTokenizer() as never),
     importWebgpu: mock(async () => ({
       create: () => ({ requestAdapter: async () => ({}) }),
       globals: {},
@@ -86,39 +90,42 @@ const setup = (options: {
       if (target.endsWith('/config.json')) {
         return options.config ?? MODEL_CONFIG;
       }
-      return target.endsWith('objective-reader-plan.json') ? plan : BUNDLE;
+      return target.endsWith('objective-reader-plan.json') ? plan : '';
     }),
     readVendoredBundle: mock(async () => 'vendored'),
     rename: mock(async () => undefined),
     symlink: mock(async () => undefined),
-    totalMemory: () => options.totalMemory,
     writeBody: mock(async () => undefined),
     writeText: mock(async () => undefined),
   };
   return { deps, load, logs };
 };
 
-test('refuses before loading weights when one instance would pass the ceiling', async () => {
-  const { deps, load } = setup({ totalMemory: 20, weights: WEIGHTS });
-  expect(run(ARGS, deps)).rejects.toMatchObject({
+test('a lone instance loads and logs the figures even above the ceiling', async () => {
+  const { deps, load, logs } = setup({ freeMemory: 20, weights: WEIGHTS });
+  expect(await loadForPool(deps, BUNDLE, 8192)).toBeDefined();
+  expect(load).toHaveBeenCalled();
+  expect(logs.some((line) => line.endsWith('; above the target'))).toBe(true);
+});
+test('checkMemory refuses before loading weights when asked to enforce the ceiling', async () => {
+  const { deps } = setup({ freeMemory: 20, weights: WEIGHTS });
+  expect(checkMemory(deps, '/snapshot', 8192)).rejects.toMatchObject({
     exitCode: EXIT_CODES.tooLong,
     message: expect.stringContaining('exceed its memory ceiling'),
   });
-  expect(load).not.toHaveBeenCalled();
 });
-
 test('logs the estimate and flags a run above the target but under the ceiling', async () => {
   // 10 weight bytes + 8192 rows * 6144 bytes = 50331658; the ceiling is 35% and the target 25%.
-  const { deps, logs } = setup({ totalMemory: 160_000_000, weights: WEIGHTS });
-  expect(await run(ARGS, deps)).toBe(EXIT_CODES.answered);
+  const { deps, logs } = setup({ freeMemory: 160_000_000, weights: WEIGHTS });
+  expect(await loadForPool(deps, BUNDLE, 8192)).toBeDefined();
   expect(
     logs.some((line) => /^memory estimated .* at capacity 8192; above the target$/u.test(line)),
   ).toBe(true);
 });
 
 test('logs the estimate with no warning below the target', async () => {
-  const { deps, logs } = setup({ totalMemory: 38_654_705_664, weights: WEIGHTS });
-  expect(await run(ARGS, deps)).toBe(EXIT_CODES.answered);
+  const { deps, logs } = setup({ freeMemory: 38_654_705_664, weights: WEIGHTS });
+  expect(await loadForPool(deps, BUNDLE, 8192)).toBeDefined();
   expect(logs.some((line) => /^memory estimated .* at capacity 8192$/u.test(line))).toBe(true);
 });
 
@@ -127,7 +134,39 @@ test.each([
   ['an unreadable config', WEIGHTS, 'not json'],
   ['an incomplete config', WEIGHTS, '{}'],
 ])('stops when %s hide the instance size', async (_name, weights, config) => {
-  const { deps, load } = setup({ config, totalMemory: 38_654_705_664, weights });
-  expect(run(ARGS, deps)).rejects.toMatchObject({ exitCode: EXIT_CODES.failure });
+  const { deps, load } = setup({ config, freeMemory: 38_654_705_664, weights });
+  expect(loadForPool(deps, BUNDLE, 8192)).rejects.toMatchObject({ exitCode: EXIT_CODES.failure });
   expect(load).not.toHaveBeenCalled();
+});
+test('refuses a vendored runtime bundle that does not match its pinned hash', async () => {
+  const { deps, load } = setup({ freeMemory: 38_654_705_664, hash: 'stale', weights: WEIGHTS });
+  expect(loadForPool(deps, BUNDLE, 8192)).rejects.toMatchObject({
+    exitCode: EXIT_CODES.integrity,
+  });
+  expect(load).not.toHaveBeenCalled();
+});
+test('answers a router bundle with the selection prompt and logs an unparseable reply', async () => {
+  const { deps, logs } = setup({ freeMemory: 38_654_705_664, weights: WEIGHTS });
+  const model: ModelHandle = {
+    ...modelOf(),
+    generate: () =>
+      (async function* () {
+        yield { text: 'banana' };
+      })(),
+  };
+  const router = {
+    document: 'Skill catalog:\n- aidp: Plans work.',
+    instructions: 'Route it.',
+    names: ['aidp'],
+    prompts: [{ query: 'Plan a change.', query_id: 'q1', run: 1 }],
+  };
+  const answered = await answerAll(model, router, deps);
+  expect(answered.lines).toHaveLength(1);
+  expect(logs.some((line) => line.startsWith('unparseable reply for'))).toBe(true);
+});
+test('answers a document bundle with the document reader prompt', async () => {
+  const { deps } = setup({ freeMemory: 38_654_705_664, weights: WEIGHTS });
+  const answered = await answerAll(modelOf(), BUNDLE, deps);
+  expect(answered.lines).toHaveLength(1);
+  expect(answered.lines[0]).toContain('"answer":"A"');
 });

@@ -1,0 +1,72 @@
+/**
+ * The three signals of one skill, from one promptfoo run: the held-out trigger rate, the
+ * comprehension rate and the token count of the skill document. `skillTests` builds the tests of
+ * both reader lanes in one list so one host serves the whole measurement; `signalsOf` totals the
+ * result rows back into the shape `check` and `train` compare.
+ */
+import type { Signals } from './check.js';
+import { type ComprehensionTest, comprehensionTests, type ProbeSet } from './comprehension.js';
+import {
+  type CatalogEntry,
+  type ReaderRuntime,
+  type TriggerQuery,
+  triggerConfig,
+} from './trigger.js';
+export interface ResultRow {
+  readonly response?: { readonly output?: string };
+  readonly success: boolean;
+  readonly testCase: { readonly description: string };
+}
+export interface SkillTestsRequest {
+  readonly answersDirectory: string;
+  readonly catalog: readonly CatalogEntry[];
+  readonly comprehensionInstructions: string;
+  readonly probeSets: readonly ProbeSet[];
+  readonly routerInstructions: string;
+  readonly runtime: ReaderRuntime;
+  readonly skill: string;
+  /** `train` runs the train trigger queries only, to guide a description rewrite. */
+  readonly split?: 'train' | 'validation';
+  readonly triggerQueries: readonly TriggerQuery[];
+}
+export const estimateDocumentTokens = (text: string): number => Math.ceil(text.length / 4);
+/** Totals the result rows of a skill measurement into its three signals. */
+export const signalsOf = (rows: readonly ResultRow[], documentText: string): Signals => {
+  const rate = (prefix: string) => {
+    const own = rows.filter((row) => row.testCase.description.startsWith(prefix));
+    return { passed: own.filter((row) => row.success).length, total: own.length };
+  };
+  return {
+    comprehension: rate('comprehension/'),
+    tokens: estimateDocumentTokens(documentText),
+    trigger: rate('trigger/'),
+  };
+};
+
+/** The promptfoo config of one skill: held-out trigger tests and every comprehension test, one host. */
+export const skillConfig = (request: SkillTestsRequest) => {
+  const split = request.split ?? 'validation';
+  const heldOut = request.triggerQueries.filter((query) => query.id.startsWith(split));
+  const base = triggerConfig(
+    {
+      answersDirectory: request.answersDirectory,
+      catalog: request.catalog,
+      instructions: request.routerInstructions,
+      runtime: request.runtime,
+      skill: request.skill,
+    },
+    heldOut,
+  );
+  const trigger = base.tests.map((test) => ({
+    ...test,
+    description: `trigger/${request.skill}/${test.description}`,
+  }));
+  const comprehension: readonly ComprehensionTest[] =
+    split === 'train'
+      ? []
+      : comprehensionTests(request.skill, request.probeSets, {
+          answersDirectory: request.answersDirectory,
+          instructions: request.comprehensionInstructions,
+        });
+  return { ...base, tests: [...trigger, ...comprehension] };
+};

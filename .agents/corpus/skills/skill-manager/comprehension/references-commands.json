@@ -1,0 +1,26 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Preview or strip hidden characters",
+      "expected": "A",
+      "id": "train-01",
+      "query": "Which command previews hidden characters?\nA) bun scripts/sanitize-hidden.ts .\nB) bun scripts/content-writer/reflow.ts\nC) bun scripts/validate/lint.ts\nD) bun scripts/validate/skills.ts",
+      "split": "train"
+    },
+    {
+      "evidence": "Run the final gate",
+      "expected": "A",
+      "id": "train-02",
+      "query": "Which command runs the final gate?\nA) bun run test\nB) bun run build\nC) bun scripts/validate/lint.ts only\nD) bun check only",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "skill-manager--references-commands",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/skill-manager/references/commands.md"
+}

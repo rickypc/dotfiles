@@ -1,0 +1,194 @@
+{
+  "kind": "comprehension",
+  "queries": [
+    {
+      "evidence": "Read the one path pasted by the user unchanged, accept either a relative or absolute form, then\ncanonicalize and verify that it is a regular Markdown file under\n`<agents-root>/plans/<plan-index>/`.",
+      "expected": "B",
+      "id": "train-01",
+      "query": "The supplied plan is outside `<agents-root>/plans/<plan-index>/`. What must AIDX do?\nA) Copy it into the plans folder and run it\nB) Reject it as an outside-tree input before mutation\nC) Run it but skip the review step\nD) Accept it because relative paths are allowed",
+      "split": "train"
+    },
+    {
+      "evidence": "after the plan passes path preflight.",
+      "expected": "D",
+      "id": "train-02",
+      "query": "When is the engineering execution contract reference loaded?\nA) Before reading the path, to decide whether the path is safe\nB) Only after the final gate passes\nC) Never; it is for human readers only\nD) After the plan passes path preflight",
+      "split": "train"
+    },
+    {
+      "evidence": "reject a plan with prose-only workflow steps because there is no shared completion state.",
+      "expected": "A",
+      "id": "train-03",
+      "query": "The plan's CHRONOLOGICAL WORKFLOW steps are plain prose paragraphs with no checkbox items. What should AIDX do?\nA) Reject the plan, because there is no shared completion state\nB) Add the checkboxes itself and continue\nC) Keep its own separate checklist and continue\nD) Treat each paragraph as one step and continue",
+      "split": "train"
+    },
+    {
+      "evidence": "Update each exact item in place to `- [x]` after its named proof succeeds, or `- [-]` with a factual reason when the step is intentionally inapplicable.",
+      "expected": "D",
+      "id": "train-04",
+      "query": "A workflow step is intentionally inapplicable in this repository. How is it recorded?\nA) Delete the step from the plan\nB) Mark it `- [x]` so the checklist looks complete\nC) Leave it `- [ ]` and mention it in chat\nD) Update that exact item in place to `- [-]` with a factual reason",
+      "split": "train"
+    },
+    {
+      "evidence": "The review skill must run in a new, isolated child session without the parent conversation history.",
+      "expected": "B",
+      "id": "train-05",
+      "query": "A code-changing plan reaches its Review work packet. How must `/review` (audit mode) be run?\nA) In the current session so it can see the parent conversation history\nB) In a new, isolated child session without the parent conversation history\nC) In the parent session with the transcript attached\nD) By the user, outside the workflow",
+      "split": "train"
+    },
+    {
+      "evidence": "If the reviewer asks a material question, ask the user, wait, and start a new isolated review with the complete updated packet.",
+      "expected": "C",
+      "id": "train-06",
+      "query": "The isolated reviewer asks a material question about the requirements. What does AIDX do?\nA) Answer it from its own guess and continue the same review\nB) Ignore the question and take the findings as they are\nC) Ask the user, wait, and start a new isolated review with the complete updated packet\nD) Pass the parent transcript to the reviewer so it can find the answer",
+      "split": "train"
+    },
+    {
+      "evidence": "write its checkpoint before starting the next phase: the phase name, the completed steps, the validation receipts, and the next action.",
+      "expected": "B",
+      "id": "train-07",
+      "query": "A phase's completion criteria have just passed. What must AIDX write before starting the next phase?\nA) A new plan file for the next phase\nB) A checkpoint with the phase name, completed steps, validation receipts, and next action\nC) A note listing only the files changed\nD) Nothing, until the whole plan is finished",
+      "split": "train"
+    },
+    {
+      "evidence": "continue from the last checkpoint's next action and never re-derive or silently repeat a step whose checkpoint receipt already proves it.",
+      "expected": "A",
+      "id": "train-08",
+      "query": "Execution is resumed in a fresh session after an aborted turn, and the last checkpoint already holds a receipt proving step 4. Where does AIDX continue?\nA) From the last checkpoint's next action, without repeating step 4\nB) From step 1, to be safe\nC) From step 4, repeating it to re-confirm\nD) It re-derives the whole plan state from scratch",
+      "split": "train"
+    },
+    {
+      "evidence": "Every modification is followed by its focused check before the next modification begins",
+      "expected": "D",
+      "id": "train-09",
+      "query": "AIDX has just made one modification and the next modification is ready. What is the rule?\nA) Make several modifications first, then check them together\nB) Check only at the end of the phase\nC) Skip the check if the change was small\nD) Run the focused check on the modification before the next modification begins",
+      "split": "train"
+    },
+    {
+      "evidence": "stop before mutation and report the exact failure; do not guess.",
+      "expected": "C",
+      "id": "train-10",
+      "query": "A required input in the plan is ambiguous and cannot be verified. What does AIDX do?\nA) Choose the most plausible value and continue\nB) Continue and flag the guess in the final report\nC) Stop before mutation and report the exact failure, without guessing\nD) Ask the planner's requirements questions and rewrite the plan",
+      "split": "train"
+    },
+    {
+      "evidence": "If a proof fails, preserve the plan and work, report the target and observed result, and do not claim success.",
+      "expected": "B",
+      "id": "train-11",
+      "query": "A step's proof fails when AIDX checks it. What should AIDX do?\nA) Edit the plan so that the proof passes\nB) Preserve the plan and work, report the target and observed result, and not claim success\nC) Mark the step `- [x]` and report a limitation\nD) Discard the work done so far and start over",
+      "split": "train"
+    },
+    {
+      "evidence": "never reuse `aidp-validator.ts`, which requires an unchecked pending plan and rejects a completed closeout.",
+      "expected": "A",
+      "id": "train-12",
+      "query": "Which command validates the completed plan during closeout?\nA) `bun <agents-root>/scripts/plans/aidx-completed-validator.ts <absolute-plan-path>`\nB) `bun <agents-root>/scripts/plans/aidp-validator.ts <absolute-plan-path>`\nC) `bun <agents-root>/scripts/sanitize-hidden.ts .`\nD) `bun run test`",
+      "split": "train"
+    },
+    {
+      "evidence": "run `/knowledge-base distill-plan <plan-path>`.",
+      "expected": "C",
+      "id": "train-13",
+      "query": "A completed plan holds verified, reusable lessons that the private KB does not yet have. How is it retired?\nA) Move it to `~/.Trash/` without distilling it\nB) Leave it in the plans folder for later\nC) Run `/knowledge-base distill-plan <plan-path>`, capture each lesson, then run `aidx-step.ts retire <plan-path>`\nD) Delete it with `rm` after copying the lessons by hand",
+      "split": "train"
+    },
+    {
+      "evidence": "files change only with `--write`, which MUST NOT be passed without reviewing a dry-run of the exact same scope first",
+      "expected": "D",
+      "id": "train-14",
+      "query": "The sanitizer command `bun <agents-root>/scripts/sanitize-hidden.ts .` is run with no extra flags. What does it do, and when may `--write` be added?\nA) It rewrites files in place; `--write` only makes it faster\nB) It rewrites files; `--write` may be added at any time\nC) It only previews, and `--write` may be added without a prior preview\nD) It only previews; `--write` must not be passed without reviewing a dry-run of the exact same scope first",
+      "split": "train"
+    },
+    {
+      "evidence": "Then stop at the first sufficient route: remove unnecessary work, reuse an existing helper or type, use the standard library",
+      "expected": "A",
+      "id": "train-15",
+      "query": "A plan needs a config value parsed. An existing helper in the repository already parses it correctly, and the standard library could also do it. Under the minimal-implementation discipline, which route does AIDX take?\nA) Reuse the existing helper\nB) Use the standard library parser\nC) Add a new dependency that parses it\nD) Write the smallest custom parser",
+      "split": "train"
+    },
+    {
+      "evidence": "Every non-trivial branch, loop, parser, money path, or security path leaves at least one focused runnable proof through the plan's verification contract.",
+      "expected": "B",
+      "id": "train-16",
+      "query": "The plan adds a function that rounds money amounts. What proof must this money path leave?\nA) A code review comment from the reviewer is enough\nB) At least one focused runnable proof through the plan's verification contract\nC) A coverage percentage for the file\nD) A manual read of the code by the Quality owner",
+      "split": "train"
+    },
+    {
+      "evidence": "Pass the full diff, the complete requirements source, repository guidance, language/version evidence, and minimum nearby code context. Do not pass the parent transcript.",
+      "expected": "C",
+      "id": "train-17",
+      "query": "AIDX starts the isolated `/review` (audit mode) session for a code-changing plan. Which packet is correct?\nA) Full diff, requirements source, repository guidance, language/version evidence, and the parent transcript\nB) Full diff and requirements source only\nC) Full diff, complete requirements source, repository guidance, language/version evidence, and minimum nearby code context\nD) A summary of the diff, requirements source, repository guidance, language/version evidence, and nearby code context",
+      "split": "train"
+    },
+    {
+      "evidence": "Use Section 4 only when its stated primary path is empty or fails, and retain the fallback result.",
+      "expected": "D",
+      "id": "train-18",
+      "query": "A step's primary path returned a correct, non-empty result. The plan also lists a fallback that looks faster. What does AIDX do?\nA) Switch to the fallback and keep its result\nB) Run both and keep whichever finishes first\nC) Run the fallback too and compare the results\nD) Keep the primary result and do not use the fallback",
+      "split": "train"
+    },
+    {
+      "evidence": "Any gap in the plan, a minor path omission or a material omission, is a stop, never a judgment\ncall: report it with the decision needed and never pick the most likely value.",
+      "expected": "A",
+      "id": "train-19",
+      "query": "A workflow step names `config.ts` with no directory, and only one such file exists locally. What does AIDX do?\nA) Stops and reports the gap with the decision needed\nB) Uses that file and continues\nC) Picks the most likely directory and continues\nD) Skips the step silently",
+      "split": "train"
+    },
+    {
+      "evidence": "Do not skip, reorder, batch, or silently broaden steps.",
+      "expected": "B",
+      "id": "train-20",
+      "query": "Steps 3 and 4 of the plan are small and independent. AIDX wants to save time. What is allowed?\nA) Run them together, then run both proofs\nB) Finish step 3 and its proof, then start step 4; do not batch\nC) Run step 4 first if it is shorter\nD) Run them together only when no fallback is involved",
+      "split": "train"
+    },
+    {
+      "evidence": "failing test, smallest implementation, green focused and relevant checks, then refactor only while green.",
+      "expected": "C",
+      "id": "train-21",
+      "query": "The plan changes behavior. Which order does AIDX use?\nA) Smallest implementation, failing test, green checks, then refactor\nB) Failing test, smallest implementation, refactor, then green checks\nC) Failing test, smallest implementation, green focused and relevant checks, then refactor only while green\nD) Failing test, smallest implementation, then refactor even if checks are red",
+      "split": "train"
+    },
+    {
+      "evidence": "follow its explicit `/bun-test-generator`, boundary-validation, and `/biome-checker` route before editing",
+      "expected": "D",
+      "id": "train-22",
+      "query": "The plan changes TypeScript tests. When does AIDX follow the test-generator route?\nA) Only after the tests are edited, to validate them\nB) Edit first, then run `/biome-checker` only\nC) Only when browser coverage is retained\nD) Before editing, following the explicit `/bun-test-generator`, boundary-validation, and `/biome-checker` route",
+      "split": "train"
+    },
+    {
+      "evidence": "it must stop. Do not distill the plan and do not move it to `~/.Trash/`",
+      "expected": "A",
+      "id": "train-23",
+      "query": "The completed-plan validator fails. What does AIDX do with the plan?\nA) It stops and leaves the plan where it is\nB) It moves the plan to the trash\nC) It writes the plan's lessons into the KB\nD) It deletes the plan",
+      "split": "train"
+    },
+    {
+      "evidence": "MUST name the trash destinations that `retire` printed",
+      "expected": "B",
+      "id": "train-24",
+      "query": "Every lesson of a completed plan was captured and every receipt succeeded. What does AIDX do with the plan?\nA) Leave it in the plans folder\nB) Run `aidx-step.ts retire`, and name the trash destinations it printed in the closeout\nC) Delete it with `rm`\nD) Run `distill-plan` again",
+      "split": "train"
+    },
+    {
+      "evidence": "a material concern is a stop, not permission to invent a repair.",
+      "expected": "C",
+      "id": "train-25",
+      "query": "Before starting, AIDX reads the plan and finds that one step's target conflicts with a listed exclusion. This is a material concern. What does AIDX do?\nA) Invent the smallest repair and continue\nB) Continue and record the conflict in limitations\nC) Stop and report the concern; do not invent a repair\nD) Silently skip that step and run the others",
+      "split": "train"
+    },
+    {
+      "evidence": "`close` and `retire` end with the change summary: one line of at most 80 characters in a fenced block",
+      "expected": "C",
+      "id": "train-30",
+      "query": "What do `aidx-step.ts close` and `retire` end with?\nA) The whole plan text\nB) The list of open steps\nC) A one-line change summary of at most 80 characters in a fenced block\nD) The full gate output",
+      "split": "train"
+    }
+  ],
+  "runs_per_query": 3,
+  "skill_name": "aidx--references-contract",
+  "splits": {
+    "train": "Use failures from this split to rewrite unclear passages.",
+    "validation": "Keep fixed and hidden from rewrite decisions."
+  },
+  "target": "../../../../skills/aidx/references/contract.md"
+}

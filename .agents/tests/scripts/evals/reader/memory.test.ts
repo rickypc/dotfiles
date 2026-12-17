@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test';
+import type { ReaderDependencies } from '../../../../scripts/evals/reader/index.js';
 import {
+  checkMemory,
   kvBytesPerToken,
   MEMORY_CEILING_FRACTION,
   MEMORY_TARGET_FRACTION,
@@ -44,7 +46,7 @@ describe('KV bytes per token', () => {
 });
 
 describe('memoryPlan', () => {
-  const input = { capacity: 100, kvPerToken: 10, totalBytes: 10000, weightsBytes: 500 };
+  const input = { capacity: 100, freeBytes: 10000, kvPerToken: 10, weightsBytes: 500 };
 
   test('adds the weights to the full KV allocation and derives the target and ceiling', () => {
     expect(memoryPlan(input)).toEqual({
@@ -72,5 +74,36 @@ describe('memoryPlan', () => {
       withinCeiling: false,
       withinTarget: false,
     });
+  });
+});
+
+describe('checkMemory', () => {
+  const depsFor = (freeBytes: number) => {
+    const logs: string[] = [];
+    const deps = {
+      freeMemory: () => freeBytes,
+      log: (message: string) => logs.push(message),
+      openLocalFile: async () => ({ body: () => 'body', size: 1000 }),
+      readText: async () => JSON.stringify(textConfig),
+    } as unknown as ReaderDependencies;
+    return { deps, logs };
+  };
+  test('refuses an instance above the free ceiling when it enforces', async () => {
+    const { deps, logs } = depsFor(1000);
+    expect(checkMemory(deps, '/snap', 8192)).rejects.toThrow(
+      'One reader instance would exceed its memory ceiling',
+    );
+    expect(logs).toEqual([]);
+  });
+  test('logs the same figures and still loads when the limiter owns admission', async () => {
+    const { deps, logs } = depsFor(1000);
+    await checkMemory(deps, '/snap', 8192, false);
+    expect(logs).toHaveLength(1);
+    expect(logs[0]).toContain('above the target');
+  });
+  test('logs without a warning when the instance fits the target', async () => {
+    const { deps, logs } = depsFor(10 ** 12);
+    await checkMemory(deps, '/snap', 8192);
+    expect(logs[0]).not.toContain('above the target');
   });
 });

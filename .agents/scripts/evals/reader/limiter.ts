@@ -1,82 +1,91 @@
 /**
- * scripts/evals/reader/limiter.ts - the provider-level concurrency limiter.
+ * scripts/evals/reader/limiter.ts - the provider-level admission limiter.
  *
- * The reader budget is the probe-computed instance count with the 25 percent buffer the engine
- * applies, and it belongs to the provider: a caller hands the provider a request, never a
- * concurrency number. This limiter is the one place that budget is enforced, so two concurrent
- * callApi invocations share the model rather than two callers each opening their own slot.
+ * The limiter is the one owner of the admission rule. A task enters when a slot is free and its
+ * estimated cost fits the share of the memory (75%, so a quarter stays free) that is free right now. The free
+ * figure is sampled again on every arrival and every release, so a task that waited is judged on
+ * the current figure, never on the one from when the run started. The slot count is only a
+ * ceiling. A lone task always enters, because waiting on an empty limiter would never end; its
+ * shortfall is reported instead, and capacity is never reduced to force a fit.
  *
- * The queue is FIFO and the release is deferred to the slot's own completion, so a waiter that
- * arrives while every slot is busy runs after the occupant that took the last one. A zero budget
- * refuses instead of deadlocking, because a caller that computed zero must fix its probe.
+ * The queue is FIFO. A zero ceiling refuses instead of deadlocking.
  */
-
-/** The limiter boundary, so a test can inject a clock and never sleep on the real one. */
 export interface ConcurrencyLimiter {
-  /** Runs one task inside a slot, resolving when it resolves. */
-  readonly run: <T>(task: () => Promise<T>) => Promise<T>;
-  /** How many tasks may run at once, and how many are waiting. */
+  /** Runs one task inside a slot; `cost` is the bytes the task will hold while it runs. */
+  readonly run: <T>(task: () => Promise<T>, cost?: number) => Promise<T>;
   readonly state: () => {
     readonly active: number;
     readonly limit: number;
     readonly waiting: number;
   };
 }
-
 export interface LimiterOptions {
+  /** The share of the free bytes the running tasks may hold together. */
+  readonly fraction?: number;
+  /** Bytes free right now; without it only the slot ceiling applies. */
+  readonly freeBytes?: () => number;
   /** How many tasks may run at once; zero refuses rather than running unlocked. */
   readonly limit: number;
-  /** Injected for a test; the default clock never blocks, because the queue needs no timer. */
-  readonly now?: () => number;
+  /** Called with one line when a lone task enters although its cost exceeds the share. */
+  readonly onShortfall?: (message: string) => void;
 }
-
+interface Waiter {
+  readonly cost: number;
+  readonly resolve: () => void;
+}
+const DEFAULT_FRACTION = 0.75;
 export const createLimiter = (options: LimiterOptions): ConcurrencyLimiter => {
   if (!Number.isSafeInteger(options.limit) || options.limit < 0) {
     throw new Error(
       `A concurrency limit must be a non-negative whole number: ${String(options.limit)}`,
     );
   }
+  const fraction = options.fraction ?? DEFAULT_FRACTION;
   let active = 0;
-  let waiting = 0;
-  const queue: (() => void)[] = [];
-  const release = (): void => {
-    active -= 1;
-    const next = queue.shift();
-    if (next === undefined) {
-      return;
+  let activeCost = 0;
+  const queue: Waiter[] = [];
+  const share = (): number => (options.freeBytes?.() ?? Number.POSITIVE_INFINITY) * fraction;
+  const admits = (cost: number): boolean => {
+    if (active >= options.limit) {
+      return false;
     }
-    active += 1;
-    next();
+    if (active === 0) {
+      if (cost > share()) {
+        options.onShortfall?.(
+          `admitted a lone task of ${cost} bytes above the ${Math.floor(share())} byte share`,
+        );
+      }
+      return true;
+    }
+    return activeCost + cost <= share();
+  };
+  const admitWaiting = (): void => {
+    for (let head = queue[0]; head !== undefined && admits(head.cost); head = queue[0]) {
+      queue.shift();
+      active += 1;
+      activeCost += head.cost;
+      head.resolve();
+    }
   };
   return {
-    run: async <T>(task: () => Promise<T>): Promise<T> => {
+    run: async <T>(task: () => Promise<T>, cost = 0): Promise<T> => {
       if (options.limit === 0) {
         throw new Error(
           'A zero concurrency budget refuses every task; fix the probe before running.',
         );
       }
-      if (active < options.limit && waiting === 0) {
-        active += 1;
-        try {
-          return await task();
-        } finally {
-          release();
-        }
-      }
-      waiting += 1;
+      await new Promise<void>((resolve) => {
+        queue.push({ cost, resolve });
+        admitWaiting();
+      });
       try {
-        await new Promise<void>((resolve) => {
-          queue.push(resolve);
-        });
-        try {
-          return await task();
-        } finally {
-          release();
-        }
+        return await task();
       } finally {
-        waiting -= 1;
+        active -= 1;
+        activeCost -= cost;
+        admitWaiting();
       }
     },
-    state: () => ({ active, limit: options.limit, waiting }),
+    state: () => ({ active, limit: options.limit, waiting: queue.length }),
   };
 };

@@ -2,32 +2,60 @@
   "kind": "comprehension",
   "queries": [
     {
-      "evidence": "Exit codes: 0 answered, 1 failure; the failure envelope `data.reason` is `failure`, `integrity`, `missing-dependency`, `no-adapter`, or `too-long`.",
-      "expected": "A",
-      "id": "train-01",
-      "query": "Which list names every `data.reason` the weak reader failure envelope can carry?\nA) `failure`, `integrity`, `missing-dependency`, `no-adapter`, `too-long`\nB) `failure`, `no-adapter`\nC) `integrity`, `too-long`, `timeout`\nD) `failure`, `integrity`, `network`",
-      "split": "train"
-    },
-    {
-      "evidence": "When the process is sandboxed it finds no adapter and fails with reason `no-adapter`.",
+      "evidence": "Do not call the reader by hand.",
       "expected": "C",
-      "id": "train-02",
-      "query": "A sandboxed weak-reader run finds no GPU adapter. What does it report?\nA) Exit 0 with reason `failure`\nB) Exit 2 with reason `no-adapter`\nC) Exit 1 with reason `no-adapter`\nD) Exit 1 with reason `integrity`",
+      "id": "train-01",
+      "query": "How does an agent run the objective reader?\nA) Call the Gemma model directly with a script\nB) Run `scripts/evals/reader/index.ts` with a bundle and answers file\nC) Run the `measure` command, which calls the reader through promptfoo\nD) Ask a child agent to answer the probes",
       "split": "train"
     },
     {
-      "evidence": "For every miss the reader quotes the sentence it relied on, says what was hard to read, and proposes a clearer replacement. Treat the output as a lead: check each proposal against the document before editing.",
+      "evidence": "In a sandbox the reader finds no adapter and fails with `no-adapter`.",
       "expected": "B",
-      "id": "train-03",
-      "query": "A document suggestion has an `Option text` that does not match its derived label, although the raw `Answer: A` and source support expected A. What should the editor conclude?\nA) The source is wrong and must be rewritten.\nB) The diagnosis failed deterministic evidence checks; preserve the source and answer key, then repair the reader or suggestion path.\nC) Change the expected label to fit the invalid field.\nD) Repeat the same suggestion call until `Check` becomes true.",
+      "id": "train-02",
+      "query": "A reader run inside a sandbox reports `no-adapter`. What should the agent do?\nA) Use child-agent answers instead\nB) Run the same `measure` command through the shell tool without the sandbox\nC) Ask the user to run the GPU command\nD) Lower the document capacity",
       "split": "train"
     },
     {
-      "evidence": "Treat the output as a lead: check each proposal against the document before editing.",
+      "evidence": "A longer document fails with reason `too-long`.",
       "expected": "D",
-      "id": "train-04",
-      "query": "Which exact field order does the deterministic validator require from a document `train suggest` result?\nA) `Issue`, `Evidence`, `Suggestion`.\nB) `Rule`, `Application`, `Selected option`, `Answer`, `Explanation`, `Repair`, `Check`.\nC) `id`, `query`, `expected`, `given`, `rawReply`.\nD) `Issue`, `Rule`, `Derived answer`, `Option text`, `Reader answer`, `Repair`, `Check`.",
+      "id": "train-03",
+      "query": "A document needs more than 131072 context tokens. What does the reader report?\nA) Reason `rejected`\nB) Reason `integrity`\nC) It truncates the document and answers\nD) Reason `too-long`",
       "split": "train"
+    },
+    {
+      "evidence": "The limiter admits a probe when a slot is free and its estimated memory fits 75% of the memory free right now, so a quarter stays free.",
+      "expected": "A",
+      "id": "train-04",
+      "query": "When does the limiter admit a probe?\nA) When a slot is free and its estimated memory fits 75% of the memory free right now\nB) When a slot is free, whatever the memory\nC) When all memory is free\nD) When the instance count reaches zero",
+      "split": "train"
+    },
+    {
+      "evidence": "An unparseable reply scores as a miss: `NONE` for a document probe, `UNPARSEABLE` for a router probe.",
+      "expected": "C",
+      "id": "train-05",
+      "query": "The reader gives an unparseable reply to a router probe. How is it scored?\nA) As a pass\nB) As the answer `NONE` and a pass\nC) As `UNPARSEABLE` and a miss\nD) The probe runs again",
+      "split": "train"
+    },
+    {
+      "evidence": "A lone probe always enters, and its shortfall is printed as a notice; capacity is never cut to force a fit.",
+      "expected": "B",
+      "id": "validation-01",
+      "query": "Only one probe is waiting and its memory estimate exceeds the allowed share. What happens?\nA) It waits until more memory frees up\nB) It enters, and a shortfall notice is printed\nC) It is refused with `rejected`\nD) Its capacity is cut until it fits",
+      "split": "validation"
+    },
+    {
+      "evidence": "Later runs need no network.",
+      "expected": "D",
+      "id": "validation-02",
+      "query": "When does the reader download the Gemma weights?\nA) On every run\nB) Only when `HF_HOME` is unset\nC) Each time `measure` starts\nD) Once on the first run, then it reuses the cache",
+      "split": "validation"
+    },
+    {
+      "evidence": "the context for a document is its characters divided by 2.5, plus 512 output tokens, rounded up to a 1024 step, between 8192 and 131072 tokens.",
+      "expected": "A",
+      "id": "validation-03",
+      "query": "How is the per-document capacity sized?\nA) Characters divided by 2.5, plus 512 output tokens, rounded up to a 1024 step, from 8192 to 131072\nB) A fixed 131072 tokens for every document\nC) The number of probes times 1024\nD) The free memory divided by 4",
+      "split": "validation"
     }
   ],
   "runs_per_query": 3,

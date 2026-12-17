@@ -1,0 +1,754 @@
+{
+  "queries": [
+    {
+      "id": "train-01",
+      "query": "Redesign our pricing page so it feels more modern and trustworthy.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-02",
+      "query": "Define the visual direction, interaction states, and responsive behavior for the new analytics dashboard.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-03",
+      "query": "Give the settings screen a visual refresh with clear focus and error states.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-04",
+      "query": "Review this web UI for visual hierarchy, contrast, and mobile layout issues.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-05",
+      "query": "We are creating a brand new onboarding flow for the web app. Propose the look and interaction design.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-06",
+      "query": "Make our marketing site look less dated and more accessible.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-07",
+      "query": "Fix the click handler that does not fire on the pricing page.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-08",
+      "query": "Implement the approved profile card design in React.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-09",
+      "query": "Write Playwright tests for the dashboard.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-10",
+      "query": "Write the marketing copy for the pricing page.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-11",
+      "query": "Add a new field to the signup API.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-12",
+      "query": "Optimize this SQL query.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-01",
+      "query": "Propose a visual refresh for our admin console, including empty and loading states.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-02",
+      "query": "The checkout page feels cramped on phones. Redesign it for responsive use.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-03",
+      "query": "Design the interaction states for our new data table component on the web.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-04",
+      "query": "Audit this landing page design for accessibility and polish.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-05",
+      "query": "Make the submit button call the new endpoint.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-06",
+      "query": "Build the approved React Native settings screen.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-07",
+      "query": "Research and write an article about UI trends.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-08",
+      "query": "Fix the memory leak in the websocket client.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-13",
+      "query": "The app works but looks like it was built in 2012. Make it feel current without changing what it does.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-14",
+      "query": "What should the empty, loading, error, and hover states look like for the new invoice table?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-15",
+      "query": "Our site fails contrast checks and breaks on small screens. Rework how it looks and behaves visually.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-16",
+      "query": "Change the invoice table to sort by date descending by default.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-17",
+      "query": "Convert this Figma-approved card into a Vue component.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-18",
+      "query": "Persist the dark-mode toggle choice in localStorage.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-09",
+      "query": "Rethink the visual style of our docs website, including mobile and keyboard focus.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-10",
+      "query": "Design how the multi-step form should look and respond on different screen sizes.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-11",
+      "query": "Update the Tailwind version in package.json.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-12",
+      "query": "Write alt text for these product images.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-19",
+      "query": "Decide the layout, typography, and focus styles for our new help center before engineering starts.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-20",
+      "query": "Our dashboard is accurate but exhausting to look at. Propose how it should look and react to input.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-21",
+      "query": "Implement the help center search box in React.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-22",
+      "query": "Write the help center article about resetting passwords.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-13",
+      "query": "Define responsive breakpoints and interaction states for the checkout redesign.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-14",
+      "query": "Review this mock-up for accessibility and visual hierarchy before we build it.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-15",
+      "query": "Bump the CSS framework to the latest version.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-16",
+      "query": "Make the Save button call POST /settings.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-23",
+      "query": "stakeholders say the quote builder looks like a tax form. sketch 3 directions for how it should look and feel, we have tailwind tokens already",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-24",
+      "query": "need a design for the new team-invite modal on our web app: what happens on keyboard focus, when the email is invalid, and while it's sending?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-25",
+      "query": "our customer portal looks rough on tablets and nobody can tell which buttons are primary. rethink it before eng starts anything.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-26",
+      "query": "pls come up w/ the look for a web app for a dog-walking startup. no codebase yet, brand is playful, green-ish",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-27",
+      "query": "What should the notification drawer do under prefers-reduced-motion, and how does it collapse on narrow screens?",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-28",
+      "query": "Compare a sidebar layout vs a top nav for our admin tool and recommend one given our design system.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-29",
+      "query": "Here's the brief for the booking widget redesign. Don't write any code yet. I want the hierarchy, spacing, color and states signed off first.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-30",
+      "query": "The approved design for the notification drawer is done. Build it as a React component with the open state and a focus trap.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-31",
+      "query": "Add retained Playwright coverage proving the nav collapses to a hamburger below 600px.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-32",
+      "query": "Draft the onboarding tooltip text and help-center article for the invoice screen, research-backed with cited sources.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-33",
+      "query": "Write bun tests for the formatCurrency helper that the pricing table uses.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-34",
+      "query": "The pricing table total is off by a cent because of rounding. Fix the calculation.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-35",
+      "query": "Update the skill that guides our UI work so its description mentions dark mode.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-36",
+      "query": "where in the repo is the design token file that defines the button colors?",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-17",
+      "query": "we're adding dark mode to the web dashboard. what should it look like, including contrast and the focus ring?",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-18",
+      "query": "landing page v2 is a blank slate. give me 2-3 concepts with trade-offs and your pick.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-19",
+      "query": "the signup wizard feels clunky. rethink step layout, validation states, and mobile.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-20",
+      "query": "tabs vs accordion for the faq on our site?? which looks better and is more accessible",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-21",
+      "query": "need a spec for a toast/snackbar system in our web app: stacking, keyboard dismissal, motion",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-22",
+      "query": "Implement the approved checkout screen in React Native, including navigation and animations.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-23",
+      "query": "write browser tests verifying the checkout layout holds at mobile and desktop widths",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-24",
+      "query": "Write a researched blog post, with sources, on why dark mode matters for accessibility.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-25",
+      "query": "Change the Save button handler's API call to use PUT instead of POST.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-26",
+      "query": "Compress the design-system README markdown to cut tokens but keep the code fences and links.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-37",
+      "query": "Implement the approved profile card design as a React component.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-38",
+      "query": "Review this React component for state, effect, and accessibility problems.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-39",
+      "query": "Fix the useEffect that causes an infinite render loop.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-40",
+      "query": "Build a React Native settings screen with the platform-appropriate behavior.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-41",
+      "query": "Improve keyboard and screen reader accessibility of this React form.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-42",
+      "query": "Add a smooth view transition when the React list reorders.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-43",
+      "query": "Design the visual direction for a new dashboard.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-44",
+      "query": "Write a Vue component for the same card.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-45",
+      "query": "Write Playwright tests for the profile page.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-46",
+      "query": "Add a REST endpoint for user profiles.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-47",
+      "query": "Write the copy for the empty state, researched from competitors.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-48",
+      "query": "Generate Bun tests for the formatter util.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-27",
+      "query": "Refactor this React data-fetching hook to avoid stale responses.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-28",
+      "query": "Make the React Native list scroll smoothly and respect platform conventions.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-29",
+      "query": "Implement this approved design in React with user-visible tests.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-30",
+      "query": "This React modal traps no focus. Fix it.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-31",
+      "query": "Create a new visual style guide for our brand.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-32",
+      "query": "Debug this Angular dependency injection error.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-33",
+      "query": "Set up a Kubernetes deployment.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-34",
+      "query": "Write a researched article about React Server Components.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-49",
+      "query": "This component re-renders on every keystroke and the list is janky. Sort it out.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-50",
+      "query": "Wire up the new design on the React side, with tests that act like a user.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-51",
+      "query": "Our React Native app has the keyboard covering the input on Android. Fix that screen.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-52",
+      "query": "Explain the difference between React and Svelte for a blog post.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-53",
+      "query": "Choose the typography and spacing system for the app.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-54",
+      "query": "Add a /users endpoint to our Express backend.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-35",
+      "query": "Replace this useEffect fetch with something that handles races and loading states properly.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-36",
+      "query": "Make this React form usable with a screen reader.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-37",
+      "query": "Install Node 22 and set up nvm.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-38",
+      "query": "Write release notes for the React 19 upgrade.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-55",
+      "query": "The FlatList in our React Native app drops frames when items update. Make it smooth.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-56",
+      "query": "Refactor this component tree so state lives where it is used and effects are minimal.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-57",
+      "query": "Style the product card: spacing, color, and typography decisions only.",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-58",
+      "query": "Port this component to Vue.",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-39",
+      "query": "Review my custom hook for stale closures and missing dependencies.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-40",
+      "query": "Add focus management to this React dialog and test it like a user would.",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-41",
+      "query": "Why is my Docker build slow?",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-42",
+      "query": "Write a blog article comparing React and Solid with sources.",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "train-59",
+      "query": "why does my setCount inside useEffect fire twice in dev, strict mode i think",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-60",
+      "query": "figma is signed off already, wire the pricing toggle into our Next app components. needs aria-pressed and a loading state while the plan fetch runs",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-61",
+      "query": "react native screen crashes on android back button but fine on ios, fix the navigation handler",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-62",
+      "query": "list of 5k rows in tsx re-renders on every keystroke. measure first then fix it",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-63",
+      "query": "swap the modal div for a proper dialog with focus trap and esc to close in our jsx",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-64",
+      "query": "hook is racing when the user switches tabs quick, old fetch overwrites the new one. use abortcontroller or whatever fits",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-65",
+      "query": "convert this class component to a function component with hooks and keep behavior identical, there are a few lifecycle methods with timers",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-66",
+      "query": "Write a Vue component for the pricing toggle with a loading state",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-67",
+      "query": "Write playwright tests that check the tab order on the checkout form in a real browser",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-68",
+      "query": "pick the color palette and layout for a new dashboard landing page, nothing coded yet",
+      "should_trigger": true,
+      "split": "train"
+    },
+    {
+      "id": "train-69",
+      "query": "write bun unit tests for the useDebounce hook in src/hooks/useDebounce.ts",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-70",
+      "query": "run biome on src/components/Card.tsx and src/hooks/useCart.ts",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-71",
+      "query": "draft onboarding tooltip copy for our app and back it with two cited UX studies",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "train-72",
+      "query": "find where the useAuth hook is defined and list everything that calls it",
+      "should_trigger": false,
+      "split": "train"
+    },
+    {
+      "id": "validation-43",
+      "query": "button spinner never goes away when the request gets aborted, tanstack-query mutation, fix it",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-44",
+      "query": "rn flatlist is janky on old androids, keyExtractor and getItemLayout stuff",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-45",
+      "query": "tsx input value resets whenever the parent rerenders. lift state or what? sort it out",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-46",
+      "query": "add prefers-reduced-motion handling to the animated accordion in our Next.js app",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-47",
+      "query": "the design and copy are approved. build the settings drawer in our React Native app with a retry state when saving fails",
+      "should_trigger": true,
+      "split": "validation"
+    },
+    {
+      "id": "validation-48",
+      "query": "Create a skill that captures our coding conventions",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-49",
+      "query": "compress UI_GUIDELINES.md to save tokens without losing the code fences",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-50",
+      "query": "turn my request to migrate all class components to hooks into a step by step plan for the executor",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-51",
+      "query": "store our decision to adopt TanStack Query in the knowledge base so we remember why",
+      "should_trigger": false,
+      "split": "validation"
+    },
+    {
+      "id": "validation-52",
+      "query": "review the diff on branch feature/hooks-refactor against the ticket requirements",
+      "should_trigger": false,
+      "split": "validation"
+    }
+  ],
+  "runs_per_query": 5,
+  "skill_name": "frontend",
+  "splits": {
+    "train": "Use only failures from this split to revise the description.",
+    "validation": "Keep fixed and hidden from revision decisions; use it to choose the generalizing iteration."
+  }
+}
