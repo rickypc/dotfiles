@@ -19,7 +19,7 @@ import { availableMemory } from '../reader/available-memory.js';
 import { capacityForCharacters, MIN_CONTEXT_TOKENS } from '../reader/capacity.js';
 import { MAX_CONTEXT_TOKENS } from '../reader/index.js';
 import { kvBytesPerToken } from '../reader/memory.js';
-import { type ResultRow, skillConfig } from '../signals.js';
+import { type ResultRow, skillConfig, unansweredRows } from '../signals.js';
 import { parseQueries } from '../trigger.js';
 import type { MeasureDependencies } from './index.js';
 
@@ -160,7 +160,15 @@ export const rowsForSkills = async (request: RowsRequest): Promise<readonly Resu
   const results = JSON.parse(await readFile(receipt.resultsPath, 'utf8')) as {
     readonly results: { readonly results: readonly ResultRow[] };
   };
-  return results.results.results;
+  const rows = results.results.results;
+  const unanswered = unansweredRows(rows);
+  if (unanswered.length > 0) {
+    const first = unanswered[0] as { readonly description: string; readonly reason: string };
+    throw new Error(
+      `The reader gave no answer to ${unanswered.length} of ${rows.length} probes, so nothing was measured. First: ${first.description}: ${first.reason}`,
+    );
+  }
+  return rows;
 };
 const writeJson = async (path: string, value: unknown): Promise<void> => {
   await mkdir(join(path, '..'), { recursive: true });

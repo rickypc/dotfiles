@@ -5,12 +5,15 @@ export interface ConcurrencyPlan {
   readonly instances: number;
 }
 
-// The measured resource budget: a run spends three quarters of the available memory on reader
-// instances and keeps a quarter free. One instance costs its weights plus the KV cache of the
-// largest document the run will read, not the model's ceiling.
+// The measured resource budget. Three quarters of the available memory is the ceiling for reader
+// instances, never the target. One instance is the default and the cap: each instance loads its own
+// copy of the model weights (about 2.6 GiB), and on one GPU a measured run of the same work took
+// 28 seconds on one instance and 50 seconds on three (7.7 GiB), so extra instances cost memory
+// and time. One instance costs its weights plus the KV cache of the largest document the run will
+// read, not the model's ceiling.
 const INSTANCE_BUDGET_FRACTION = 0.75;
 const INSTANCE_FLOOR = 1;
-const INSTANCE_CEILING = 4;
+const INSTANCE_CEILING = 1;
 const BATCH_FLOOR = 2;
 const BATCH_CEILING = 4;
 

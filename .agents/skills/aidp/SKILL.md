@@ -60,7 +60,7 @@ bun <agents-root>/scripts/plans/task-log.ts <verb> ...   # the task log
   from a receipt, a value the user typed this session, or a flagged `assumption:` may appear.
 - Every step that asserts a user decision carries a `decision:` or `clarified:` marker.
 - End the plan, and each phase of a multi-phase plan, with the sanitizer preview, the reviewed write
-  pass and the final gate. Name the gate only after reading the project's configuration.
+  pass and the final gate. Gate: `finalGate` in `aidx.json`, else `bun run test`; never invent.
 - A human acceptance that needs sight, hearing or more than about three items names the review
   surface as a deliverable; it is never chat output or one question per item. **Task log**
 - The ledger opens with `# SESSION RESUME - read this first` and five sections: where everything

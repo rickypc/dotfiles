@@ -1,5 +1,6 @@
 import { resolve } from 'node:path';
 
+import { agentsRootOf } from '../../utils/agents-root.js';
 import type {
   CommandBody,
   CommandDeclaration,
@@ -9,7 +10,6 @@ import { CliError } from '../../utils/cli/errors.js';
 import { EXIT_CODES } from '../../utils/cli/exit-codes.js';
 import { runMain } from '../../utils/cli/index.js';
 import { optionSet } from '../../utils/cli/options.js';
-import { UsageError } from '../../utils/cli/usage-error.js';
 import {
   activeLedgerFor,
   archiveSuperseded,
@@ -81,12 +81,8 @@ const ledgerTargetFor = async (
   return resolve(taskFolderFor(agentsRoot, workspace, positional), ledgerFileNameFor(positional));
 };
 
-const requireAgentsRoot = (agentsRoot: string | undefined): string => {
-  if (agentsRoot === undefined) {
-    throw new UsageError('A task-log verb requires --agents-root or a resolved runtime.');
-  }
-  return agentsRoot;
-};
+const requireAgentsRoot = (agentsRoot: string | undefined): string =>
+  agentsRoot ?? agentsRootOf(import.meta.dir);
 
 const text = (data: TaskLogData): string => {
   switch (data.kind) {

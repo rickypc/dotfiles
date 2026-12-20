@@ -8,6 +8,17 @@ import { availableMemory } from './available-memory.js';
 import { capacityForCharacters, MAX_CONTEXT_TOKENS } from './capacity.js';
 import { connectHost } from './host-connection.js';
 import { checkMemory } from './memory.js';
+import {
+  type ChatMessage,
+  EXIT_CODES,
+  type FetchFunction,
+  type LocalFile,
+  type ModelHandle,
+  type ReaderDependencies,
+  ReaderError,
+  type ReaderHostClient,
+  type WebgpuModule,
+} from './shared.js';
 import { ROUTER_SELECTION_MAX_NEW_TOKENS, routerSelectionMessages } from './suggestions.js';
 import {
   KV_CAPACITY_GLOBAL,
@@ -15,44 +26,22 @@ import {
   VENDORED_BUNDLE_SHA256,
 } from './vendor-bundle.js';
 
-export { MAX_CONTEXT_TOKENS };
-export interface ChatMessage {
-  readonly content: string;
-  readonly role: 'system' | 'user';
-}
-
+export {
+  type ChatMessage,
+  EXIT_CODES,
+  type LocalFile,
+  MAX_CONTEXT_TOKENS,
+  type ModelHandle,
+  type ReaderDependencies,
+  ReaderError,
+  type ReaderHostClient,
+};
 export interface FetchedFile {
   readonly oid: string;
   readonly path: string;
   readonly sha256?: string;
   readonly size: number;
 }
-
-type FetchFunction = (input: URL | RequestInfo, init?: RequestInit) => Promise<Response>;
-
-type GpuEntry = { readonly requestAdapter: () => Promise<unknown> };
-
-export interface LocalFile {
-  readonly body: (start?: number, end?: number) => BodyInit;
-  readonly size: number;
-}
-
-export interface ModelHandle {
-  readonly dispose?: () => Promise<void> | void;
-  readonly encodePrompt: (messages: readonly ChatMessage[]) => readonly number[];
-  readonly generate: (
-    messages: readonly ChatMessage[],
-    options: { readonly maxNewTokens: number },
-  ) => AsyncIterable<{ readonly text: string }>;
-  readonly warmup: () => Promise<void>;
-}
-
-type ModelLoader = {
-  readonly load: (
-    repository: null,
-    options: { readonly fetch: FetchFunction },
-  ) => Promise<ModelHandle>;
-};
 
 export interface Provenance {
   readonly blobs: readonly string[];
@@ -71,37 +60,6 @@ export interface ReaderBundle {
   // Present for a skill-router bundle: the catalog names an answer must come from.
   readonly names?: readonly string[];
   readonly prompts: readonly ReaderPrompt[];
-}
-
-export interface ReaderDependencies {
-  readonly assignGlobals: (globals: object) => void;
-  // Opens a client connection to a model host; the embedded path never calls it.
-  readonly connectHost?: (socketPath: string) => Promise<ReaderHostClient>;
-  readonly env: Readonly<Record<string, string | undefined>>;
-  readonly exists: (path: string) => Promise<boolean>;
-  readonly fetch: FetchFunction;
-  readonly freeMemory: () => number;
-  readonly hashFile: (path: string, algorithm: 'git-sha1' | 'sha256') => Promise<string>;
-  readonly hashText: (text: string) => string;
-  readonly home: string;
-  readonly importSource: (source: string) => Promise<{ readonly Gemma4Mobile: ModelLoader }>;
-  readonly importWebgpu: () => Promise<WebgpuModule>;
-  readonly installNavigatorGpu: (gpu: GpuEntry) => void;
-  readonly log: (message: string) => void;
-  readonly mkdir: (path: string) => Promise<void>;
-  readonly now: () => number;
-  readonly openLocalFile: (path: string) => Promise<LocalFile | undefined>;
-  readonly readText: (path: string) => Promise<string>;
-  readonly readVendoredBundle: () => Promise<string>;
-  readonly rename: (from: string, to: string) => Promise<void>;
-  readonly symlink: (target: string, link: string) => Promise<void>;
-  readonly writeBody: (path: string, body: Response) => Promise<void>;
-  readonly writeText: (path: string, content: string) => Promise<void>;
-}
-
-export interface ReaderHostClient {
-  readonly close: () => Promise<void>;
-  readonly request: (frame: unknown) => Promise<unknown>;
 }
 
 export interface ReaderPrompt {
@@ -124,21 +82,6 @@ interface TreeEntry {
   readonly type: string;
 }
 
-type WebgpuModule = {
-  readonly create: (options: string[]) => GpuEntry;
-  readonly globals: object;
-};
-
-export const EXIT_CODES = {
-  answered: 0,
-  failure: 1,
-  integrity: 3,
-  missingDependency: 4,
-  noAdapter: 2,
-  rejected: 6,
-  tooLong: 5,
-};
-
 export const MODEL_ID = 'google/gemma-4-E2B-it-qat-mobile-transformers';
 export const MAX_NEW_TOKENS = 16;
 export const ROUTER_MAX_NEW_TOKENS = ROUTER_SELECTION_MAX_NEW_TOKENS;
@@ -151,15 +94,6 @@ export const MODEL_REVISION =
 export const PLAN_FILE = 'objective-reader-plan.json';
 
 const HUB = 'https://huggingface.co';
-
-export class ReaderError extends Error {
-  readonly exitCode: number;
-
-  constructor(message: string, exitCode: number) {
-    super(message);
-    this.exitCode = exitCode;
-  }
-}
 
 export const buildMessages = (
   instructions: string,

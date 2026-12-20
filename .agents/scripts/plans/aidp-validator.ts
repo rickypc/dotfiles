@@ -329,7 +329,7 @@ export const validateAidpPlan = (
   const issues: string[] = [];
   let parsed: ReturnType<typeof matter>;
   try {
-    parsed = matter(content);
+    parsed = matter(content, {});
   } catch {
     throw new AidpPlanValidationError(['Plan frontmatter must be valid YAML.']);
   }

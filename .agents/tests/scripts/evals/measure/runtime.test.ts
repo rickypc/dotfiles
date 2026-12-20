@@ -64,13 +64,42 @@ const laneWith = async (rows: unknown[]): Promise<LaneDependencies> => ({
   runPromptfoo: await resultsFile(rows),
 });
 test('rowsForSkills builds one config, runs it on one host and returns the rows', async () => {
-  const rows = [{ success: true, testCase: { description: `trigger/${SKILL}/train-01` } }];
+  const rows = [
+    {
+      response: { output: 'biome-checker' },
+      success: true,
+      testCase: { description: `trigger/${SKILL}/train-01` },
+    },
+  ];
   const result = await rowsForSkills({
     agentsRoot: root,
     lane: await laneWith(rows),
     skills: [SKILL],
   });
   expect(result).toEqual(rows);
+});
+test.each([
+  ['a provider error', { error: 'host closed', success: false }, 'host closed'],
+  ['a response error', { response: { error: 'too-long' }, success: false }, 'too-long'],
+  ['an empty reply', { response: { output: '  ' }, success: false }, 'the reply was empty'],
+  ['a missing reply', { success: false }, 'the reply was empty'],
+])('rowsForSkills refuses to score %s as a failed probe', async (_name, extra, reason) => {
+  const answered = {
+    response: { output: 'biome-checker' },
+    success: true,
+    testCase: { description: `trigger/${SKILL}/train-01` },
+  };
+  const missing = { ...extra, testCase: { description: `trigger/${SKILL}/train-02` } };
+  const failure = await rowsForSkills({
+    agentsRoot: root,
+    lane: await laneWith([answered, missing]),
+    skills: [SKILL],
+  }).catch((error: unknown) => error);
+  expect(failure).toEqual(
+    new Error(
+      `The reader gave no answer to 1 of 2 probes, so nothing was measured. First: trigger/${SKILL}/train-02: ${reason}`,
+    ),
+  );
 });
 test('laneFor sizes the instances and builds the promptfoo command', async () => {
   const lane = await laneFor(root, fakeIo(), 8192);

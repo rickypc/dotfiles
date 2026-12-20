@@ -157,6 +157,7 @@ TARGET DIRECTIVES carries these required blocks so AIDX never rediscovers the re
   findings recorded as follow-ups instead of added steps, and a done condition tied to the output
   schema.
 - `**Final gate.**` and `**Working directory.**` state the gate command and the absolute project
-  path, each in backticks.
+  path, each in backticks. The author never chooses the gate: it is `finalGate` in `aidx.json`,
+  otherwise `bun run test`; when unsure, ask the user until they agree.
 
 The plan validator rejects a plan whose TARGET DIRECTIVES omits any of them.

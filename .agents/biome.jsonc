@@ -44,6 +44,7 @@
       },
       "correctness": {
         "noNestedComponentDefinitions": "error",
+        "noUndeclaredDependencies": "error",
         "useSingleJsDocAsterisk": "error"
       },
       "nursery": {
@@ -60,6 +61,7 @@
           "level": "error",
           "options": { "maxLines": 1000, "skipBlankLines": true }
         },
+        "noRestrictedImports": "error",
         "useBlockStatements": "error",
         "useDefaultSwitchClause": "error",
         "useImportsFirst": "error",
@@ -69,6 +71,7 @@
       "suspicious": {
         "noConditionalExpect": "error",
         "noIdenticalTestTitle": "error",
+        "noImportCycles": "error",
         "noLoopFunc": "error",
         "useExpect": "error"
       }

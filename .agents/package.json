@@ -2,6 +2,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "@sanity/diff-match-patch": "3.2.1",
+    "fast-check": "4.11.0",
     "gray-matter": "4.0.3",
     "promptfoo": "0.128.0",
     "tree-sitter": "0.25.1",

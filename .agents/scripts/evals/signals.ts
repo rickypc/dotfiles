@@ -13,7 +13,9 @@ import {
   triggerConfig,
 } from './trigger.js';
 export interface ResultRow {
-  readonly response?: { readonly output?: string };
+  /** A provider or transport error promptfoo recorded for the row. */
+  readonly error?: string;
+  readonly response?: { readonly error?: string; readonly output?: string };
   readonly success: boolean;
   readonly testCase: { readonly description: string };
 }
@@ -30,6 +32,15 @@ export interface SkillTestsRequest {
   readonly triggerQueries: readonly TriggerQuery[];
 }
 export const estimateDocumentTokens = (text: string): number => Math.ceil(text.length / 4);
+/** The text that says why a row has no answer, or undefined when the reader answered it. */
+const missingAnswer = (row: ResultRow): string | undefined => {
+  const reason = row.error ?? row.response?.error;
+  if (reason !== undefined && reason !== '') {
+    return reason;
+  }
+  const output = row.response?.output;
+  return typeof output === 'string' && output.trim() !== '' ? undefined : 'the reply was empty';
+};
 /** Totals the result rows of a skill measurement into its three signals. */
 export const signalsOf = (rows: readonly ResultRow[], documentText: string): Signals => {
   const rate = (prefix: string) => {
@@ -70,3 +81,15 @@ export const skillConfig = (request: SkillTestsRequest) => {
         });
   return { ...base, tests: [...trigger, ...comprehension] };
 };
+/**
+ * Rows the reader never answered: a provider error, a host failure or an empty reply. A wrong
+ * answer is a result, but a missing answer is a broken run, and scoring it as a failed probe would
+ * pass a host crash off as a skill that got worse.
+ */
+export const unansweredRows = (
+  rows: readonly ResultRow[],
+): readonly { readonly description: string; readonly reason: string }[] =>
+  rows.flatMap((row) => {
+    const reason = missingAnswer(row);
+    return reason === undefined ? [] : [{ description: row.testCase.description, reason }];
+  });

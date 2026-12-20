@@ -1,5 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import { estimateDocumentTokens, signalsOf, skillConfig } from '../../../scripts/evals/signals.js';
+import {
+  estimateDocumentTokens,
+  signalsOf,
+  skillConfig,
+  unansweredRows,
+} from '../../../scripts/evals/signals.js';
 
 const runtime = {
   hostPath: '/h',
@@ -86,5 +91,32 @@ describe('signalsOf', () => {
       trigger: { passed: 1, total: 2 },
     });
     expect(estimateDocumentTokens('abcde')).toBe(2);
+  });
+});
+
+describe('unansweredRows', () => {
+  const answered = {
+    response: { output: 'B' },
+    success: false,
+    testCase: { description: 'comprehension/x/a' },
+  };
+  test('treats a wrong answer as a result, not as a missing answer', () => {
+    expect(unansweredRows([answered])).toEqual([]);
+  });
+  test('names the reason for each row the reader never answered', () => {
+    expect(
+      unansweredRows([
+        answered,
+        { error: 'socket closed', success: false, testCase: { description: 'a' } },
+        { response: { error: 'too-long' }, success: false, testCase: { description: 'b' } },
+        { response: { output: '' }, success: false, testCase: { description: 'c' } },
+        { error: '', success: false, testCase: { description: 'd' } },
+      ]),
+    ).toEqual([
+      { description: 'a', reason: 'socket closed' },
+      { description: 'b', reason: 'too-long' },
+      { description: 'c', reason: 'the reply was empty' },
+      { description: 'd', reason: 'the reply was empty' },
+    ]);
   });
 });

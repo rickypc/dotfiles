@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { MEMORY_TARGET_FRACTION } from './capacity.js';
-import { EXIT_CODES, type ReaderDependencies, ReaderError } from './index.js';
+import { EXIT_CODES, type ReaderDependencies, ReaderError } from './shared.js';
 
 export interface InstanceSizing {
   readonly kvPerToken: number;

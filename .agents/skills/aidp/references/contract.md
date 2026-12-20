@@ -166,10 +166,10 @@ the user who invoked AIDP, the **plan author** is the AIDP skill running in this
   decision, and is the only authority on scope and surface changes.
 - **Authority & Escalation.** List the conditions under which AIDX pauses and escalates to the human
   owner, what it captures, and the question it surfaces.
-- **Configured Final Gate.** Verify the gate against the project's `package.json` or `aidx.json`
-  BEFORE writing the plan: `bun run test` (the agents-root default) when no override exists,
-  otherwise `aidx.json`'s `finalGate`, otherwise the configured project gate. Do NOT invent a
-  plausible-looking chain; verify first, then name the gate.
+- **Configured Final Gate.** The gate is `finalGate` in `aidx.json` when that file sets it,
+  otherwise `bun run test`. The plan author never chooses, derives or invents a gate, and never
+  names a subset such as `bun test <paths>` as a gate or as phase proof. When the configuration is
+  missing or unclear, ask the user and keep asking until they agree; write only the agreed gate.
 - **Pre-gate sanitizer step (mandatory).** The workflow ends with the sanitizer dry run, the
   reviewed `--write` pass, and the final gate as three consecutive steps; the template prints them.
   A plan that omits them is incomplete. Never pass `--write` without reviewing the dry-run first:
