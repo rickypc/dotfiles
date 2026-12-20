@@ -8,6 +8,7 @@ __pycache__/
 *.py[cod]
 *.swp
 .actrc
+.agents/.knowledge-base/
 .agents/skills/evolve-*
 .agents/.snapshots/
 aidlc

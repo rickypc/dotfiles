@@ -96,6 +96,15 @@ describe('checkInstructionSize', () => {
     expect(receipt.checked).toBe(4);
     expect(receipt.findings).toEqual([expect.stringContaining('skills/b/SKILL.md: lines')]);
   });
+  test('checks the project AGENTS.override.md beside the agents root and needs no AGENTS.md', async () => {
+    const project = tree({
+      '/agents/../AGENTS.override.md': 'a\n'.repeat(120),
+      '/agents/skills/a/SKILL.md': skillText('ok'),
+    });
+    const receipt = await checkInstructionSize(project, root);
+    expect(receipt.checked).toBe(2);
+    expect(receipt.findings).toEqual(['AGENTS.override.md: lines 120 is over the 100 ceiling.']);
+  });
   test('treats a file system without directory listing as having no skills', async () => {
     const bare: FileSystem = { ...tree({ '/agents/AGENTS.md': 'a\n' }), readdir: undefined };
     expect((await checkInstructionSize(bare, root)).checked).toBe(1);

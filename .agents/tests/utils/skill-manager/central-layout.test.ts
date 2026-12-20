@@ -86,3 +86,22 @@ test('refuses a comprehension set whose target leaves the agents root', async ()
     await writeFile(setPath, original);
   }
 });
+test('treats a project agents root with a corpus folder as central and reads its per-skill rubric', async () => {
+  const projectRoot = join(temporary, 'project', '.agents');
+  await mkdir(join(projectRoot, 'corpus', 'skills', 'sample'), { recursive: true });
+  await mkdir(join(projectRoot, 'skills', 'sample'), { recursive: true });
+  await writeFile(join(projectRoot, 'corpus', 'skills', 'sample', 'rubric.md'), 'rubric\n');
+  const paths = await skillEvaluationPathsFor(
+    nodeFileSystem,
+    join(projectRoot, 'skills', 'sample'),
+  );
+  expect(paths.central).toBe(true);
+  expect(paths.rubricPath).toBe(join(projectRoot, 'corpus', 'skills', 'sample', 'rubric.md'));
+});
+test('keeps a project agents root without a corpus folder on the skill-local layout', async () => {
+  const projectRoot = join(temporary, 'legacy', '.agents');
+  await mkdir(join(projectRoot, 'skills', 'plain', 'evals'), { recursive: true });
+  expect(
+    skillEvaluationPathsFor(nodeFileSystem, join(projectRoot, 'skills', 'plain')),
+  ).rejects.toThrow('no evaluation matrix');
+});

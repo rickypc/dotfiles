@@ -27,6 +27,18 @@ export const agentsRootFor = (path: string): string | undefined => {
   return path.endsWith('/.agents') ? path : undefined;
 };
 
+/** A skill is central when its agents root keeps a corpus folder for it, as the home agents root does. */
+const hasCorpusFolder = async (
+  fileSystem: Pick<FileSystem, 'readdir'>,
+  agentsRoot: string,
+  name: string,
+): Promise<boolean> => {
+  const entries = await fileSystem
+    .readdir?.(corpusPathFor(agentsRoot, 'skills', name), { withFileTypes: true })
+    .catch(() => []);
+  return (entries?.length ?? 0) > 0;
+};
+
 export const isWithin = (path: string, root: string): boolean =>
   path === root || path.startsWith(`${root}/`);
 
@@ -36,7 +48,8 @@ const comprehensionSetsFor = async (
   name: string,
 ): Promise<SkillEvaluationPaths['comprehensionSets']> => {
   const directory = corpusPathFor(agentsRoot, 'skills', name, 'comprehension');
-  const entries = (await fileSystem.readdir?.(directory, { withFileTypes: true })) ?? [];
+  const entries =
+    (await fileSystem.readdir?.(directory, { withFileTypes: true }).catch(() => [])) ?? [];
   const files = entries
     .filter((entry) => !entry.isDirectory() && entry.name.endsWith('.json'))
     .map((entry) => join(directory, entry.name))
@@ -60,14 +73,18 @@ const centralPathsFor = async (
   fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
   agentsRoot: string,
   name: string,
-): Promise<SkillEvaluationPaths> => ({
-  central: true,
-  comprehensionSets: await comprehensionSetsFor(fileSystem, agentsRoot, name),
-  matrixPaths: [corpusPathFor(agentsRoot, 'skills', name, 'cases.jsonl')],
-  rubricPath: corpusPathFor(agentsRoot, 'rubric.md'),
-  triggerQueriesPath: corpusPathFor(agentsRoot, 'skills', name, 'trigger-queries.json'),
-});
-
+): Promise<SkillEvaluationPaths> => {
+  const sharedRubric = corpusPathFor(agentsRoot, 'rubric.md');
+  const skillRubric = corpusPathFor(agentsRoot, 'skills', name, 'rubric.md');
+  return {
+    central: true,
+    comprehensionSets: await comprehensionSetsFor(fileSystem, agentsRoot, name),
+    matrixPaths: [corpusPathFor(agentsRoot, 'skills', name, 'cases.jsonl')],
+    rubricPath:
+      (await readOptional(fileSystem, sharedRubric)) === undefined ? skillRubric : sharedRubric,
+    triggerQueriesPath: corpusPathFor(agentsRoot, 'skills', name, 'trigger-queries.json'),
+  };
+};
 const legacyPathsFor = async (
   fileSystem: Pick<FileSystem, 'readFile' | 'readdir'>,
   skillPath: string,
@@ -133,7 +150,9 @@ export const skillEvaluationPathsFor = async (
 ): Promise<SkillEvaluationPaths> => {
   const name = skillNameFor(skillPath);
   const agentsRoot = agentsRootFor(skillPath);
-  if (!agentsRoot || resolve(agentsRoot) !== resolve(join(homedir(), '.agents'))) {
+  const isHome =
+    agentsRoot !== undefined && resolve(agentsRoot) === resolve(join(homedir(), '.agents'));
+  if (!agentsRoot || !(isHome || (await hasCorpusFolder(fileSystem, agentsRoot, name)))) {
     return legacyPathsFor(fileSystem, skillPath);
   }
   return centralPathsFor(fileSystem, agentsRoot, name);

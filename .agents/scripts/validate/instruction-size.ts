@@ -131,31 +131,40 @@ export const checkDocument = (
   );
   return [...sizes, ...wordingFinding(path, text), ...personalFinding(path, text)];
 };
-/** Checks AGENTS.md and every markdown file under skills/ against the ceilings and the wording rule. */
+/**
+ * Checks the agents guide and every markdown file under skills/ against the ceilings and the wording
+ * rule. The guide is `AGENTS.md` in the agents root and, for a project agents folder, the
+ * `AGENTS.override.md` that sits beside it.
+ */
 export const checkInstructionSize = async (
   fileSystem: FileSystem,
   agentsRoot: string,
 ): Promise<InstructionSizeReceipt> => {
-  const paths = [
-    'AGENTS.md',
-    ...(await markdownUnder(fileSystem, `${agentsRoot}/skills`)).map((path) =>
-      path.slice(agentsRoot.length + 1),
-    ),
-  ];
-  const findings = await Promise.all(
-    paths.map(async (path) => {
-      const kind =
-        path === 'AGENTS.md'
-          ? 'agents'
-          : path.endsWith('/SKILL.md') && path.split('/').length === 3
-            ? 'skill'
-            : 'reference';
-      return checkDocument(path, await readText(fileSystem, `${agentsRoot}/${path}`), kind);
-    }),
+  const guides = [
+    { kind: 'agents', label: 'AGENTS.md', path: `${agentsRoot}/AGENTS.md` },
+    { kind: 'agents', label: 'AGENTS.override.md', path: `${agentsRoot}/../AGENTS.override.md` },
+  ] as const;
+  const present = await Promise.all(
+    guides.map(async (guide) => ((await fileSystem.exists(guide.path)) ? [guide] : [])),
   );
-  return { checked: paths.length, findings: findings.flat() };
+  const skillPaths = (await markdownUnder(fileSystem, `${agentsRoot}/skills`)).map((path) =>
+    path.slice(agentsRoot.length + 1),
+  );
+  const documents = [
+    ...present.flat().map((guide) => ({ ...guide })),
+    ...skillPaths.map((path) => ({
+      kind: path.endsWith('/SKILL.md') && path.split('/').length === 3 ? 'skill' : 'reference',
+      label: path,
+      path: `${agentsRoot}/${path}`,
+    })),
+  ] as { kind: 'agents' | 'reference' | 'skill'; label: string; path: string }[];
+  const findings = await Promise.all(
+    documents.map(async (document) =>
+      checkDocument(document.label, await readText(fileSystem, document.path), document.kind),
+    ),
+  );
+  return { checked: documents.length, findings: findings.flat() };
 };
-
 export const createCommand = (
   dependencies: InstructionSizeDependencies = {
     agentsRoot: agentsRootOf(import.meta.dir),
