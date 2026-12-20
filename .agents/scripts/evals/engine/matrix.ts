@@ -3,11 +3,7 @@ import { sha256Hex } from './seal.js';
 import { isMatrixVerifierId } from './verifier.js';
 
 export type AssertionKind =
-  | 'required-text'
-  | 'forbidden-text'
-  | 'owned-file'
-  | 'frontmatter'
-  | 'delegated-gate';
+  'required-text' | 'forbidden-text' | 'owned-file' | 'frontmatter' | 'delegated-gate';
 
 export type CaseVisibility = 'candidate' | 'challenge';
 

@@ -26,6 +26,8 @@ A record holds one durable lesson. It answers four questions for a reader who ha
 - Measurements and counts that go stale. Keep the rule they proved, not the number.
 - Secrets, personal data and guesses.
 - Names of things that no longer exist. Write with current names only.
+- History: what a thing used to be, what replaced it, dated change notes and chronologies. State
+  only what is true now; rename, merge or trash instead.
 
 ## Shape of a record
 
@@ -39,8 +41,8 @@ A record holds one durable lesson. It answers four questions for a reader who ha
   write a new one. If a record only gives background, link to it.
 - **Something was renamed, moved or retired:** search the old name and fix every record that uses
   it, in the same change.
-- **A plan finished:** run `distill-plan`, write each lesson, then retire the plan. The plan text is
-  never stored.
+- **A plan finished:** run `distill-plan`, rewrite each lesson as a record of the current state,
+  write it, then retire the plan. The plan text is never stored.
 - **Two records cover the same lesson:** keep the better one, merge what the other adds, and move
   the other to the trash with the reason.
 - **A record describes something that is gone:** rewrite it for what exists now, or move it to the
