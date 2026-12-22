@@ -46,7 +46,7 @@ import {
   type SweepDependencies,
   searchAll,
 } from './sweep.js';
-import { defaultMoveSourceToTrash, trashRoot } from './trash.js';
+import { defaultMoveSourceToTrash, trashManifestPath } from './trash.js';
 
 /** What the envelope verbs (search, read, inspect) need; the file and sweep verbs add the rest. */
 export type EnvelopeDependencies = Pick<
@@ -216,7 +216,7 @@ const patchDependencies = {
 const defaultDependencies: KnowledgeBaseFileDependencies = {
   executor: bunExecutor,
   files: {
-    appendManifest: createManifestAppender(nodeFileSystem, `${trashRoot()}/agents-moves.jsonl`),
+    appendManifest: createManifestAppender(nodeFileSystem, trashManifestPath()),
     apply: patchApplier(applyPatchFile, patchDependencies),
     exists: nodeFileSystem.exists,
     hashFile: createFileHasher(nodeFileSystem),

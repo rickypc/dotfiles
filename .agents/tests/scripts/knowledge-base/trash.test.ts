@@ -29,7 +29,7 @@ mock.module('node:fs/promises', () => ({
   writeFile: writeFileMock,
 }));
 
-const { trashRoot, defaultMoveSourceToTrash } = await import(
+const { trashManifestPath, trashRoot, defaultMoveSourceToTrash } = await import(
   '../../../scripts/knowledge-base/trash.js'
 );
 
@@ -47,6 +47,13 @@ describe('trashRoot', () => {
   });
 });
 
+describe('trashManifestPath', () => {
+  test('names a ledger under the agents root and never inside the trash', () => {
+    const path = trashManifestPath();
+    expect(path.endsWith('/.knowledge-base/trash-moves.jsonl')).toBe(true);
+    expect(path.startsWith(testTrashRoot)).toBe(false);
+  });
+});
 describe('defaultMoveSourceToTrash', () => {
   afterEach(() => {
     renameMock.mockClear();

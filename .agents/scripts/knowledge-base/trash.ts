@@ -1,6 +1,7 @@
 import { access, rename } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { basename, resolve } from 'node:path';
+import { agentsRootOf } from '../../utils/agents-root.js';
 
 const sourceFileExists = async (sourcePath: string): Promise<boolean> => {
   try {
@@ -11,6 +12,9 @@ const sourceFileExists = async (sourcePath: string): Promise<boolean> => {
   }
 };
 
+// The manifest lives outside the Trash: this process can place files there but cannot open any.
+export const trashManifestPath = (): string =>
+  resolve(agentsRootOf(import.meta.dir), '.knowledge-base', 'trash-moves.jsonl');
 export const trashRoot = (): string => resolve(homedir(), '.Trash');
 
 const fatalTrashErrors = new Set(['EXDEV', 'ENOTSUP', 'EROFS']);
