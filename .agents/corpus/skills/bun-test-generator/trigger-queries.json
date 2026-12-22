@@ -170,7 +170,7 @@
     },
     {
       "id": "validation-11",
-      "query": "Run bun test with coverage and summarize the results.",
+      "query": "Show me the overall coverage percentage from the last CI run.",
       "should_trigger": false,
       "split": "validation"
     },
@@ -218,7 +218,7 @@
     },
     {
       "id": "validation-15",
-      "query": "Run the unit tests for src/pricing and list failures.",
+      "query": "Which tests failed in last night's build log? List the failing test names.",
       "should_trigger": false,
       "split": "validation"
     },

@@ -224,7 +224,7 @@
     },
     {
       "id": "validation-16",
-      "query": "Update the TypeScript target in tsconfig.json to ES2023.",
+      "query": "Explain what the Biome rule noExplicitAny does and when I should turn it on.",
       "should_trigger": false,
       "split": "validation"
     },

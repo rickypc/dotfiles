@@ -10,7 +10,6 @@ __pycache__/
 .actrc
 .agents/.knowledge-base/
 .agents/skills/evolve-*
-.agents/.snapshots/
 aidlc
 .android
 .aspnet

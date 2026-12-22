@@ -231,7 +231,7 @@
     },
     {
       "id": "validation-16",
-      "query": "Fix the review comments left on my PR.",
+      "query": "Resolve the merge conflicts on my pull request branch.",
       "should_trigger": false,
       "split": "validation"
     },

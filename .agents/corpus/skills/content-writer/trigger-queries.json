@@ -491,7 +491,7 @@
     },
     {
       "id": "validation-43",
-      "query": "Give these test cases clear, sentence-style names.",
+      "query": "Reword these error messages so they are clear and polite.",
       "should_trigger": true,
       "split": "validation"
     },

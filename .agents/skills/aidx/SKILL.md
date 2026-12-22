@@ -1,13 +1,12 @@
 ---
 name: aidx
 description: >-
-  Use when the user gives the path of an existing six-section plan file (.md) and asks to run,
-  execute, carry out, resume, or work through it. AIDX executes that plan step by step, verifies
-  each step, and records completion. Do NOT use to write, edit, explain, summarize, or report the
-  status of a plan without running it (writing is /aidp), including only checking off, marking, or
-  updating a plan's checklist text, or when no plan file path is given. A request to implement an
-  existing plan file means execute its steps; an explanation of a past failure alone does not
-  request another execution.
+  Use only when the request contains the path of an existing six-section plan file (.md) and asks to
+  run, execute, carry out, resume or work through it; "do it" with that path means execute its
+  steps. AIDX runs the plan one step at a time, proves each step with fresh evidence, repairs within
+  a cap and records completion in the plan itself. With no plan path there is nothing to run. It
+  never writes or changes a plan (that is aidp), explains how plans execute, summarizes or reports
+  on a plan, ticks a checklist without running it, or deletes and manages plan files.
 argument-hint: <plan-path-relative-or-absolute>
 ---
 
@@ -87,8 +86,8 @@ Where to read more:
 1. Run `start`. Stop on any finding.
 2. Repeat: `next`, do the step, check it, `done`. Record each deviation as it happens.
 3. After the last step, run the sanitizer preview, the reviewed write pass and the final gate once.
-4. Run `close`, validate the completed plan with `aidx-completed-validator.ts`, then distill it:
-   run `/knowledge-base distill-plan <plan-path>` and capture each durable lesson. Then run
+4. Run `close`, validate the completed plan with `aidx-completed-validator.ts`, then distill it: run
+   `/knowledge-base distill-plan <plan-path>` and capture each durable lesson. Then run
    `aidx-step.ts retire <plan-path>`: it moves the plan, its sidecars, its ledger folder and the
    runtime temp folders to the trash and prints a one-line change summary of at most 80 characters
    in a fenced block. `close` prints it too. End your report with that block. The plan text is never

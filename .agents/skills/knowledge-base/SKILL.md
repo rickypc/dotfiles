@@ -1,16 +1,16 @@
 ---
 name: knowledge-base
 description: >-
-  Use to look something up or save something, in code and files or in the private knowledge base.
-  Code and files under a named tree: find where a symbol, setting or behavior lives (such as where
-  a token is rotated or a config is set), who calls a function and what it calls, how modules
-  connect, the architecture of a project, what an unknown binary or blob file is, what a running
-  process or PID is, what a URL returns; open a fragment, list a directory, create or edit a file
-  and read it back, move a path to the trash. Knowledge base: past decisions, lessons and
-  precedents; save what a session learned so the next session knows; update a record or pick the
-  canonical one when two overlap; keep the lessons of a finished plan before it retires. Not for
-  diff reviews, writing new documents, compressing Markdown, skill lifecycle work (skill-manager),
-  or planning and running plans (aidp, aidx).
+  Use to look something up or save something, in code and files or in the private knowledge base,
+  never to explain a general concept. Code and files under a named tree: find where a symbol,
+  setting or behavior lives, who calls a function and what it calls, how modules connect, the
+  architecture of a project, what an unknown binary or blob file is, what a running process or PID
+  is, what a URL returns; open a fragment, list a directory, create or edit a file and read it back,
+  move a path to the trash. Knowledge base: past decisions, lessons and precedents; save what a
+  session learned; merge a session's findings into the existing record and cross-link it; validate
+  OKF records; keep the lessons of a finished plan before it retires. Not for diff reviews, writing
+  new documents, compressing Markdown, skill lifecycle work (skill-manager), or planning and running
+  plans (aidp, aidx).
 argument-hint: >-
   <verb> <root> <query|target|request...> | find|open|list|inspect|edit|write|move|verify|search|read|related|capture|reconcile|distill-plan|validate
 ---
@@ -19,8 +19,7 @@ argument-hint: >-
 
 One tool for code and context. The file verbs answer questions about a file tree and make checked
 changes. The record verbs hold durable team knowledge as small Markdown records (OKF: Open Knowledge
-Format). One script does the work: you never run a search, a listing or a backend command yourself,
-and you never read a raw backend answer.
+Format).
 
 ## 1. Role & Scope
 
@@ -97,15 +96,18 @@ JSON
 - The root is explicit. Never guess it and never leave it.
 - Read every answer. The first line gives the status, the source and the transport. A denied
   transport is a failure to report, never an empty result.
-- An indexed answer is a snapshot. To prove what a file says now, `open <root> <file>:<start>-<end>`;
-  to prove an edit, open the range you changed. Never repeat a find or an open for a range you have.
+- An indexed answer is a snapshot. To prove what a file says now,
+  `open <root> <file>:<start>-<end>`; to prove an edit, open the range you changed. Never repeat a
+  find or an open for a range you have.
 - `edit` and `write` need one request; they never overwrite by mistake. `move` needs a reason.
   Nothing is ever deleted. `verify` runs `finalGate` from `aidx.json`, otherwise `bun run test`.
 - Binary files are classified by their bytes, never by extension.
 - For records, search first, narrow, and read one record only when its highlight matters. Retrieval
   is read-only. Never store raw chat, secrets or speculation.
-- A record path is `<kb-scope>/<subject>/<concept>.md` or `shared/<subject>/<concept>.md`. Every
-  record has `type`, `title`, `description` and `tags`, plus source and verification evidence.
+- A record path is `<kb-scope>/<subject>/<concept>.md` or `shared/<subject>/<concept>.md`. The scope
+  is the working project; the subject folder follows the content, per
+  [what-to-store.md](references/what-to-store.md). Every record has `type`, `title`, `description`
+  and `tags`, plus source and verification evidence.
 - Do not create a record when one can be updated. When two records cover one lesson, keep the better
   one, fold in what the other adds, and `move` the other with the reason. Unclear ownership is the
   user's decision. See [what-to-store.md](references/what-to-store.md).

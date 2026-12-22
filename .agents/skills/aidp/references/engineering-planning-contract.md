@@ -6,10 +6,12 @@ lifecycle tree is removed. It contains no runtime dependency on that tree.
 
 ## Evidence and records
 
-Use this authority order: current user request; applicable project instructions; verified repository
-and file evidence; validated private knowledge; labelled assumptions. A missing result is unknown,
-not permission to invent a fact. For brownfield work, capture current behavior, entry path, owner,
-consumers, data/protocol boundaries, existing proof, compatibility, and uncertainty.
+Use this authority order, highest first: current user request; applicable project instructions;
+verified repository and file evidence; validated private knowledge; labelled assumptions. When two
+sources conflict, the higher one wins, so the current user request wins over validated private
+knowledge. A missing result is unknown, not permission to invent a fact. For brownfield work,
+capture current behavior, entry path, owner, consumers, data/protocol boundaries, existing proof,
+compatibility, and uncertainty.
 
 Build one compact evidence set before decomposition:
 

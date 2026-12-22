@@ -1325,6 +1325,34 @@
       "id": "validation-52",
       "query": "What should a throwaway script print?\nA) Nothing\nB) Every line it reads\nC) One dense structured summary\nD) Only a success flag",
       "split": "validation"
+    },
+    {
+      "evidence": "check it with `scripts/skill-manager/throwaway-check.ts`",
+      "expected": "B",
+      "id": "train-109",
+      "query": "What does the agent run on a throwaway script before it runs the script itself?\nA) The final gate\nB) The throwaway-script checker\nC) A coverage report\nD) The script a second time",
+      "split": "train"
+    },
+    {
+      "evidence": "Write one throwaway script in the operating-system temp folder, never `/tmp`, and run it with the tool the session gives, a code-run tool first.",
+      "expected": "D",
+      "id": "train-110",
+      "query": "A task needs many small steps and the session has a code-run tool. What does the agent do?\nA) One tool call per step\nB) A script saved in the agents root\nC) A script saved in /tmp\nD) One throwaway script run with the code-run tool",
+      "split": "train"
+    },
+    {
+      "evidence": "A script fails: write a completely different one.",
+      "expected": "C",
+      "id": "train-111",
+      "query": "A throwaway script fails once. What does the agent do next?\nA) Change a few words and run the same script again\nB) Stop and report at once\nC) Write a completely different script\nD) Run the same script with a longer timeout",
+      "split": "train"
+    },
+    {
+      "evidence": "Three fail: stop and report. The hypothesis is wrong and the script author is responsible.",
+      "expected": "A",
+      "id": "train-112",
+      "query": "Three throwaway scripts have failed. What does the agent do?\nA) Stop and report that the hypothesis is wrong and the script author is responsible\nB) Write a fourth script\nC) Run the first script again\nD) Ask the owner for a longer timeout",
+      "split": "train"
     }
   ],
   "runs_per_query": 3,

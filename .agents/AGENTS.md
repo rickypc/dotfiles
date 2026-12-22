@@ -10,8 +10,7 @@ This is the shared core for every assistant. Read it once, then load only what t
    unsure, use the skill.
 2. Before you decide or ask, search the private knowledge base with `knowledge-base search`.
 3. To find, open, list, edit, write, move or verify files, call `knowledge-base`. It asks the code
-   index first and falls back to plain search by itself, so calling it follows both the index-first
-   rule and this rule.
+   index first, then falls back to plain search by itself.
 4. Never run version control commands, not even a read-only one such as status or diff. The owner
    commits. Do not run shell search or listing as a step of your own to find files; use rule 3.
    Read-only search and listing are allowed inside a throwaway script and for one lookup that rule 3
@@ -28,21 +27,22 @@ This is the shared core for every assistant. Read it once, then load only what t
   assumptions. State what you do not know. Never fill a gap with a plausible default.
 - Ask only for a fact that blocks correctness or permission. Never repeat a question that was
   answered. Treat a follow-up as steering and keep going.
-- Run independent tool calls together. Never run the same check twice at once.
 - Plan before a change of three files or more, or five lines or more per file.
-- Finish with one gate run: `knowledge-base verify`. A gate that is not green is not done.
+- Finish with one gate run: `knowledge-base verify`. A final gate that exits 1 means the work is not
+  done.
 
 ## Batch your work
 
-- Fewer round trips beat a longer chain. When a task needs many small steps, write one
-  self-contained throwaway script that prints one dense structured summary, read it, decide, then
-  run the next.
-- Reuse before you write: run the bundled scripts and import the `utils/` modules listed in
-  `skills/skill-manager/references/script-catalog.md`.
-- Keep a throwaway script and its logs in the operating-system temp folder, never in `/tmp`.
-- Slow command output lost? Follow `skills/skill-manager/references/long-running-commands.md`.
-- Pick a third-party package only if free, open source, actively maintained and popular; prefer the
-  standard library or a dependency in use.
+- Run independent tool calls together. Never run the same check twice at once.
+- Many small steps? Write one throwaway script in the operating-system temp folder, never `/tmp`,
+  and run it with the tool the session gives, a code-run tool first. Its one dense structured
+  summary saves round trips. Playbook:
+  `skills/skill-manager/references/throwaway-script-playbook.md`; check the script with
+  `scripts/skill-manager/throwaway-check.ts` and read only its `RESULT:` and `ERRORS:` lines. Reuse
+  the `utils/` modules in `skills/skill-manager/references/script-catalog.md`.
+- A script fails: write a completely different one. Three fail: stop and report. The hypothesis is
+  wrong and the script author is responsible.
+- Prefer the standard library. A third-party package must be free, open source, maintained, popular.
 
 ## Boundaries
 
@@ -62,26 +62,26 @@ This is the shared core for every assistant. Read it once, then load only what t
 
 ## Which skill owns what
 
-| You need to                                      | Use                         | Load when needed                                                               |
-| ------------------------------------------------ | --------------------------- | ------------------------------------------------------------------------------ |
-| Pick or check a skill                            | the skill catalog           | `skills/skill-manager/references/skill-routing-catalog.md`                     |
-| Plan a software change                           | `aidp`                      | `skills/aidp/references/engineering-planning-contract.md`                      |
-| Run a written plan                               | `aidx`                      | `skills/aidx/references/repair-and-recovery.md` for resumed or multi-lane work |
-| Find or change files                             | `knowledge-base`            | `skills/knowledge-base/references/command-catalog.md`                          |
-| Design or build a web UI in React                | `frontend`                  | `skills/frontend/references/design-direction.md`                               |
-| Recall prior decisions                           | `knowledge-base`            | `skills/knowledge-base/references/json-boundary.md` for JSON arguments         |
-| Save a lesson or distill a finished plan         | `knowledge-base`            | `skills/knowledge-base/references/what-to-store.md`                            |
-| Keep in-flight state before a plan               | `aidp`                      | `skills/aidp/references/task-log.md`                                           |
-| Add or fix JavaScript or TypeScript tests        | `bun-test-generator`        | `skills/bun-test-generator/references/test-change-rules.md`                    |
-| Add browser tests                                | `playwright-test-generator` | its `SKILL.md`                                                                 |
-| Lint named files                                 | `biome-checker`             | `skills/biome-checker/references/tool-configuration.md` for config changes     |
-| Edit a skill or an instruction file              | `skill-manager`             | `skills/skill-manager/references/guarded-edit.md`                              |
-| Write or wrap prose                              | `content-writer`            | `skills/content-writer/references/formatting-and-prose.md`                     |
-| Review changes, or review many items             | `review`                    | `skills/review/references/audit.md`                                            |
-| Recover from a failed tool or a trash name clash | `skill-manager`             | `skills/skill-manager/references/runtime-discipline.md`                        |
-| Call a bundled script                            | `skill-manager`             | `skills/skill-manager/references/script-contracts.md`                          |
-| Write a throwaway script from reusable parts     | `skill-manager`             | `skills/skill-manager/references/script-catalog.md`                            |
-| Use injected memory                              | `knowledge-base`            | `skills/knowledge-base/references/injected-memory.md`                          |
+| You need to                               | Use                         | Load when needed                                                               |
+| ----------------------------------------- | --------------------------- | ------------------------------------------------------------------------------ |
+| Pick or check a skill                     | the skill catalog           | `skills/skill-manager/references/skill-routing-catalog.md`                     |
+| Plan a software change                    | `aidp`                      | `skills/aidp/references/engineering-planning-contract.md`                      |
+| Run a written plan                        | `aidx`                      | `skills/aidx/references/repair-and-recovery.md` for resumed or multi-lane work |
+| Find or change files                      | `knowledge-base`            | `skills/knowledge-base/references/command-catalog.md`                          |
+| Design or build a web UI in React         | `frontend`                  | `skills/frontend/references/design-direction.md`                               |
+| Recall prior decisions                    | `knowledge-base`            | `skills/knowledge-base/references/json-boundary.md` for JSON arguments         |
+| Save a lesson or distill a finished plan  | `knowledge-base`            | `skills/knowledge-base/references/what-to-store.md`                            |
+| Keep in-flight state before a plan        | `aidp`                      | `skills/aidp/references/task-log.md`                                           |
+| Add or fix JavaScript or TypeScript tests | `bun-test-generator`        | `skills/bun-test-generator/references/test-change-rules.md`                    |
+| Add browser tests                         | `playwright-test-generator` | its `SKILL.md`                                                                 |
+| Lint named files                          | `biome-checker`             | `skills/biome-checker/references/tool-configuration.md` for config changes     |
+| Edit a skill or an instruction file       | `skill-manager`             | `skills/skill-manager/references/guarded-edit.md`                              |
+| Write or wrap prose                       | `content-writer`            | `skills/content-writer/references/formatting-and-prose.md`                     |
+| Review changes, or review many items      | `review`                    | `skills/review/references/audit.md`                                            |
+| Recover from a failed tool or trash clash | `skill-manager`             | `skills/skill-manager/references/runtime-discipline.md`                        |
+| Call a bundled script                     | `skill-manager`             | `skills/skill-manager/references/script-contracts.md`                          |
+| Write a throwaway script                  | `skill-manager`             | `skills/skill-manager/references/throwaway-script-playbook.md`                 |
+| Use injected memory                       | `knowledge-base`            | `skills/knowledge-base/references/injected-memory.md`                          |
 
 ## Closeout
 

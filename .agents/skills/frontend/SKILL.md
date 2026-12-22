@@ -1,14 +1,14 @@
 ---
 name: frontend
 description: >-
-  Use for the look, behavior and React code of a user-facing web UI, never for Vue, Svelte or
-  Angular. Design work decides how a screen looks and reacts: layout, typography, color, spacing,
-  hierarchy, states, focus, responsive behavior and accessibility, comparing two or three options
-  for the user to approve before anything is built. React work builds or fixes the approved screen
-  in React or React Native: components, hooks, useEffect, state, tsx and jsx, lists and navigation,
-  React Native screens, async races and re-renders, written with pure render, one owner per state,
-  cleanup, accessible markup and tests of what the user sees. It also reviews a UI or a React
-  component. Not for the wording of the copy or for browser regression tests.
+  Use for the design and React code of a user-facing web UI, never Vue, Svelte or Angular. Design
+  decides how a screen, component or brand looks and reacts: concepts with trade-offs and a pick, a
+  spec for a UI feature, a visual style guide, layout, typography, color, spacing, responsive
+  behavior and accessibility, comparing options for the user to approve. React work builds, fixes or
+  reviews the approved screen in React or React Native: components, hooks and stale closures,
+  useEffect, state, tsx and jsx, lists and FlatList performance, navigation, data fetching and
+  mutations, async races, loading states and re-renders, with pure render and cleanup. It leaves
+  copy to content-writer and browser tests to playwright-test-generator.
 argument-hint: <ui-brief-or-react-scope> <affected-screens> <design-system> <acceptance-criteria>
 ---
 
@@ -79,9 +79,9 @@ brief and context -> design direction -> state and accessibility definition
 A design pass returns the accepted visual direction, hierarchy, content contract, state inventory,
 responsive and accessibility behavior, acceptance mapping and the approval receipt. An
 implementation returns the changed code, traceable accepted design and content, state ownership,
-cleanup, and project-appropriate test proof; the configured project gate decides completion.
-Failure names the exact missing approval, platform, state, security, accessibility, race, test or
-gate gap. Do not hand off an unapproved definition or hide a limitation.
+cleanup, and project-appropriate test proof; the configured project gate decides completion. Failure
+names the exact missing approval, platform, state, security, accessibility, race, test or gate gap.
+Do not hand off an unapproved definition or hide a limitation.
 
 ## 7. Evaluation Anchors
 

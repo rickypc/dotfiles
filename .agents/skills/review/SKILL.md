@@ -1,14 +1,14 @@
 ---
 name: review
 description: >-
-  Use for review work in two modes. Audit mode reviews existing code changes against their
-  requirements and returns evidence-backed findings only: a script collects the uncommitted work or
-  everything since a commit, and a fresh read-only child checks every file and hunk. It never
-  explains or summarizes a change, writes a pull request description, opens, approves, merges or
-  rebases a pull request, posts comments or fixes review comments. Surface mode builds and serves a
-  local review page, a list or grid with players and viewers, where a human flags, approves or
-  overrides each of many items the agent made, such as audio, images or findings, and writes a note
-  for each. Not for reviewing skills (use skill-manager).
+  This skill hands a judgement between the agent and a human, in two modes. Audit checks code
+  changes against their requirements (a ticket or a product requirements document) and returns
+  findings only; nothing is edited or refactored. Surface is for anything a human must judge by
+  looking or listening, such as images to eyeball, audio to audition, payloads or findings: it
+  serves a local review page with players and viewers where the human flags defects, approves or
+  overrides each item and writes a note. It is not pull request work: it never writes a pull request
+  description, opens, merges or rebases a pull request, posts comments or fixes review comments, and
+  it does not review skills (skill-manager).
 argument-hint: >-
   audit <requirements-source> [--from <commit>] [--paths a,b] | surface <items-manifest>
 ---

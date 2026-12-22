@@ -1,9 +1,9 @@
 {
   "comprehension": {
-    "passed": 18,
-    "total": 19
+    "passed": 23,
+    "total": 23
   },
-  "tokens": 1931,
+  "tokens": 1901,
   "trigger": {
     "passed": 0,
     "total": 0

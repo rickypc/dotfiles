@@ -7,9 +7,26 @@ using it. A list of keywords or a patch of neighbor words does not make that cas
 ## Understand the skill first
 
 Before writing a word, read the skill's role, its rules, what it never does and the quality it
-promises. Say in your own words what job it owns, what kind of request it answers and what makes
-its result different from a plain answer. When the owner has described the skill, use the owner's
+promises. Say in your own words what job it owns, what kind of request it answers and what makes its
+result different from a plain answer. When the owner has described the skill, use the owner's
 description of its scope. Ask the owner when the scope is unclear; never guess it.
+
+## Rewrite from the skill, never patch the old text
+
+1. Read the skill's `SKILL.md` body first: Role, Does, Does not and the commands. Close the old
+   description. Write the new one from what you read.
+2. Give every job the skill owns its own sentence. A skill with three jobs gets three sentences,
+   each naming the work the way a user asks for it. A job missing from the description is a request
+   the reader sends elsewhere.
+3. A retry is a new paragraph written again from the skill text. Swapping, adding or dropping a few
+   words of the last attempt is a patch. A patch changes nothing the reader can use; do not measure
+   it.
+4. Never copy the words of a failing query into the description. Describe the work the query asks
+   for, in the words of the skill.
+5. State what the skill owns that a neighbor could take. Say it as work ("the guard that edits a
+   document losslessly"), not as a keyword list.
+6. Count the length and the tokens before measuring; the edit must not grow `tokens` over the
+   baseline. Cut body text the new description makes redundant.
 
 ## Write one paragraph
 

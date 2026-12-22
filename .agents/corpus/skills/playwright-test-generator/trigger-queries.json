@@ -356,7 +356,7 @@
     },
     {
       "id": "validation-24",
-      "query": "Run the playwright suite headed and tell me which specs failed.",
+      "query": "Why does the checkout spec time out in CI? Read the trace and explain.",
       "should_trigger": false,
       "split": "validation"
     },

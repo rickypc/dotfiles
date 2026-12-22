@@ -10,8 +10,8 @@ description: >-
   artifacts that are stale against changed rules, retires superseded files and builds into _stale-*
   archives instead of deleting them, and builds one self-contained handoff prompt for a side task.
   Do NOT use to execute a plan, write code, review a diff, summarize a transcript or document,
-  estimate effort, choose between options, write a study plan or business proposal, answer a quick
-  question, or keep durable team knowledge (use knowledge-base).
+  estimate effort, choose between options, write a study plan or business proposal, or keep durable
+  team knowledge (use knowledge-base).
 argument-hint: <goal-and-concerns> | task-log <task-slug> init|verify|pair|stale|archive|handoff
 ---
 

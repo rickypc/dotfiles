@@ -35,6 +35,15 @@ A record holds one durable lesson. It answers four questions for a reader who ha
 - The body has a short situation, the cause or reason, the practice, and the evidence.
 - One lesson per record, at most 40 lines. If a record needs more, split it.
 
+## Where to file
+
+- **Scope:** the project the session works in. Run `scope <kb-root>` from that project folder and
+  use the scope it prints. Use `shared` only for a lesson that helps in every project.
+- **Subject folder:** inside the scope, choose the folder by the purpose of the content, the
+  question a reader asks when they look for it. The source, the session and the date never decide
+  it.
+- **Background:** link to a record that gives background; never copy it.
+
 ## When to write, update or retire
 
 - **A lesson was learned:** search first. If a record owns it, update that record. If none does,

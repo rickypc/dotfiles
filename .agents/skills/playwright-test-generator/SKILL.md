@@ -1,11 +1,11 @@
 ---
 name: playwright-test-generator
 description: >-
-  Use when the user wants new automated browser tests with Playwright for a web UI: lock down a
-  layout bug at a viewport, check a user flow in real browsers, or add a page-speed budget test. It
-  writes tests that stay in the project. Do NOT use to run or debug existing tests, write Cypress or
-  unit tests, or design the UI. Use for retained browser acceptance coverage, including viewport
-  checks and end-to-end criteria.
+  This skill authors browser tests; it never runs them. Use it to write new, retained Playwright
+  acceptance tests for a user-facing web UI: lock down a layout bug at a viewport, keep end-to-end
+  coverage of a user flow in real browsers or add a page-speed budget test, written into the project
+  from accepted criteria. Running a suite, debugging existing tests, Cypress, unit tests and UI
+  design are not its work.
 argument-hint: <criteria> <project-root> <playwright-runner>
 ---
 
@@ -58,8 +58,8 @@ Playwright runner.
   criterion, or final-gate coverage blocks generation or closure. Do not install or modify a global
   dependency.
 
-The selected project must declare project-local @playwright/test. Invalid input must have a
-visible rejection and recovery path.
+The selected project must declare project-local @playwright/test. Invalid input must have a visible
+rejection and recovery path.
 
 ## 5. Ordered Execution Chain
 

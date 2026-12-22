@@ -1,11 +1,11 @@
 ---
 name: biome-checker
 description: >-
-  Use when the user names specific JavaScript or TypeScript file paths and asks to lint, check,
-  type-check, or verify declaration order of those files with Biome and bun check. Do NOT use for
-  whole-project or repo-wide fixes, installing or configuring Biome, explaining lint rules,
-  formatting other languages, or writing tests. Also use it to apply a returned Biome repair packet
-  to selected files and rerun the same check.
+  This skill is a read-only checker for named files. Use only when the user names specific
+  JavaScript or TypeScript file paths: it runs Biome, bun check type checking for TypeScript and the
+  declaration-order check on exactly those paths, and it applies a returned Biome repair packet to
+  them and reruns the check. Project settings, a whole project, other languages, rule explanations
+  and tests are not its work.
 argument-hint: <path> [path...]
 ---
 

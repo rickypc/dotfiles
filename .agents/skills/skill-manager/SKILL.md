@@ -1,22 +1,23 @@
 ---
 name: skill-manager
 description: >-
-  Use for the lifecycle of Agent Skills and agent instruction files (SKILL.md, AGENTS.md, policy
-  files) and for editing durable Markdown safely. For skills: scaffold or create a skill folder,
-  edit, repair, restructure, merge, rename, sync a project copy with a global copy, validate
-  frontmatter and links, make evals discriminate, tune activation descriptions and run the
-  never-worse measurement loop. For durable Markdown that is loaded every session: compress, trim or
-  deduplicate it losslessly inside a guard. Begin the guard, which writes a verified backup, edit,
-  then finalize with the protected-token check and a removal manifest, or run the guard with no edit
-  as a validation pass. Wording of other content belongs to content-writer, lookup to
-  knowledge-base.
+  Use for three jobs. (1) Skill packages: create, scaffold, update, review, repair, split, merge,
+  rename or sync a skill; validate its frontmatter, links and size; tune its description and trigger
+  queries; make its evals discriminate; run the measure loop that keeps an edit only if nothing gets
+  worse. (2) Agent instruction files (AGENTS.md, AGENTS.override.md, policy files): edit them, and
+  check a project file against its parent for conflicts, drift, stale or duplicate rules. (3)
+  Guarded Markdown edits, the tool for editing a document losslessly: shrink, dedupe, remove
+  repeated sentences or make a doc smaller while code fences, inline code, links and URLs stay
+  byte-identical. The guard has three moves: begin writes a backup, finalize checks the protected
+  tokens, guard alone validates a Markdown file with no edit. Not for the wording of other content
+  (content-writer), finding or saving files and notes (knowledge-base), diff review, linting code or
+  writing tests.
 argument-hint: <operation> [arguments]
 ---
 
 # Skill Manager - Skills and Instruction Documents
 
-Skill Manager keeps Agent Skills and agent instruction files correct, small and measured. Every edit
-runs inside a guard, every change is measured, and an edit that makes a document worse is undone.
+Skill Manager keeps skills and instruction files correct, small and measured.
 
 ## 1. Role & Scope
 
@@ -50,8 +51,8 @@ Paths are absolute. The commands behind each route are in [commands.md](referenc
 - Keep personal information out of every instruction, example and probe: no email address, phone
   number, person's name, username, home path with a real name, company or customer name. Use
   `example` or a placeholder such as `<user>`. The size check fails a document that breaks this.
-- Write in plain words for a weak reader: short sentences, one rule per line, the long contract in a
-  linked reference and a phonebook table that says what to read when.
+- Write in plain words for a weak reader: short sentences, one rule per line, long contracts in
+  linked references.
 - Write a description from what the skill does and does not do, never by swapping neighbor words.
   See [description-writing.md](references/description-writing.md).
 - Accept an instruction edit only if never worse (`AGENTS.md` too): measure before and after, name
@@ -105,7 +106,7 @@ Where to read more:
 
 Report the changed files, the active chain, the guard receipts, the measurements before and after,
 the validation results, the gate exit code and any limit. A score or a partial pass never closes the
-work; the accepted measurement and a green gate do. Report exact failures with their owners.
+work; the accepted measurement and a green gate do.
 
 ## 7. Evaluation Anchors
 

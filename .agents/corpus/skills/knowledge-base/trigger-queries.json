@@ -170,7 +170,7 @@
     },
     {
       "id": "validation-11",
-      "query": "Explain what a knowledge graph is.",
+      "query": "Explain what a hash map is and when to use one.",
       "should_trigger": false,
       "split": "validation"
     },
@@ -338,7 +338,7 @@
     },
     {
       "id": "validation-21",
-      "query": "merge what we found today into the existing concept on cache invalidation instead of making a new one, and cross-link the TTL concept",
+      "query": "Update the existing cache invalidation record in the knowledge base with this new fact instead of creating a duplicate, and cross-link it to the TTL record.",
       "should_trigger": true,
       "split": "validation"
     },
@@ -692,7 +692,7 @@
     },
     {
       "id": "validation-45",
-      "query": "this exe in dist/ is packed or something, strings shows garbage. what is it?",
+      "query": "What is this unknown binary file in dist/? Running strings on it prints garbage.",
       "should_trigger": true,
       "split": "validation"
     },
