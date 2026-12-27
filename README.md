@@ -2,20 +2,19 @@
 
 This repository serves as a centralized collection of my personal
 [dotfiles](https://en.wikipedia.org/wiki/Hidden_file_and_hidden_directory#Unix_and_Unix-like_environments) -
-configuration files, [scripts, and tools](#user-content-script-and-tool-list)
-I've curated over the years to support my daily workflows across various platforms.
+configuration files, [scripts, and tools](#user-content-script-and-tool-list) I've curated over the
+years to support my daily workflows across various platforms.
 
-While these setups are tailored to my environment, you're welcome to explore
-and adapt them to your own needs.
+While these setups are tailored to my environment, you're welcome to explore and adapt them to your
+own needs.
 
 ## Supported Platforms
 
-- [GNU/Linux](https://www.gnu.org/gnu/linux-and-gnu.en.html):
-  including [RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux)
-  and [CentOS](https://www.centos.org/)
-- [Darwin](https://en.wikipedia.org/wiki/Darwin_(operating_system))/macOS:
-  compatible with both [Apple Silicon](https://en.wikipedia.org/wiki/Apple_silicon#M_series)
-  and Intel architectures
+- [GNU/Linux](https://www.gnu.org/gnu/linux-and-gnu.en.html): including
+  [RHEL](https://en.wikipedia.org/wiki/Red_Hat_Enterprise_Linux) and
+  [CentOS](https://www.centos.org/)
+- [Darwin](https://en.wikipedia.org/wiki/Darwin_(operating_system))/macOS: compatible with both
+  [Apple Silicon](https://en.wikipedia.org/wiki/Apple_silicon#M_series) and Intel architectures
 
 ## Installation
 
@@ -25,8 +24,8 @@ To install required software and clone the dotfiles repository in one step:
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/rickypc/dotfiles/main/bin/pre-provision)"
 ```
 
-Alternatively, you can manually clone the repository into a non-empty
-home directory - no symlinks or bootstrapping required:
+Alternatively, you can manually clone the repository into a non-empty home directory - no symlinks
+or bootstrapping required:
 
 ```bash
 cd
@@ -61,8 +60,8 @@ rm -rf $(git ls-files)
 
 ## Restoring File Metadata
 
-To reapply stored ownership and permission metadata for files and directories,
-use the [git-stat-cache](bin/git-stat-cache) utility:
+To reapply stored ownership and permission metadata for files and directories, use the
+[git-stat-cache](bin/git-stat-cache) utility:
 
 If it's in your `$PATH`:
 
@@ -151,5 +150,15 @@ table [Which skill owns what](.agents/AGENTS.md#which-skill-owns-what) in
 
 ## License
 
-This repository is licensed under the [MIT License](https://opensource.org/licenses/MIT),
-unless explicitly stated otherwise for specific files or components.
+This repository is licensed under the [MIT + No Capture License (MITNC-1.1)](./LICENSE), unless
+explicitly stated otherwise for specific files or components:
+
+- **Vendored Components (`.agents/vendor/`):** Governed by their respective upstream licenses - see
+  [`.agents/vendor/README.md`](./.agents/vendor/README.md) for full details.
+- **Allowed (User-Initiated AI & MCP Inquiries):** Independent users are permitted under Section
+  2(c) of `MITNC-1.1` to read, query, summarize, and interact with this repository using any AI
+  assistant, coding agent, or Model Context Protocol (MCP) client for their own personal
+  development.
+- **Prohibited (Unsolicited Scraping & Model Training):** Bulk crawling, dataset harvesting, model
+  training, fine-tuning, distillation, or automated benchmarking by excluded AI labs is prohibited
+  under the terms of [`LICENSE`](./LICENSE).

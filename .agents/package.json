@@ -1,8 +1,8 @@
 {
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@sanity/diff-match-patch": "3.2.1",
-    "fast-check": "4.11.0",
+    "fast-check": "4.11.1",
     "gray-matter": "4.0.3",
     "promptfoo": "0.128.0",
     "tree-sitter": "0.25.1",
@@ -11,10 +11,10 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "typescript": "6.0.3"
   },
-  "license": "Apache-2.0",
+  "license": "SEE LICENSE IN ../LICENSE",
   "name": "agent-infrastructure",
   "private": true,
   "scripts": {
