@@ -1,16 +1,16 @@
 ---
 name: content-writer
 description: >-
-  This skill writes and edits content; it does not answer questions about language. Use whenever the
-  task is the wording of content, from one line to a researched whitepaper: web pages, articles,
-  guides, emails, release notes, README and doc text, code comments, test names, commit messages,
-  plan text, error messages, prompts, skill and AGENTS.md text. It writes in a plain, professional,
-  human voice with no filler, checks wording against a quality matrix and, for a researched piece,
-  proves every factual claim from a legitimate source with citations and word-for-word quotations.
-  Use it to write, rewrite, refresh a stale page, reconcile a page against its live source, verify
-  its numbers or fact-check text. It words the prose in code, test and planning work but never
-  writes the code, tests or plan itself. It does not look up files or notes (knowledge-base) or
-  shrink a file to save tokens (skill-manager).
+  Use whenever the task is the wording of content, from one line to a researched whitepaper: web
+  pages, articles, guides, emails, release notes, README and doc text, code comments, test names,
+  commit messages, plan text, error messages, prompts, skill and AGENTS.md text. It never answers
+  questions about language. It writes in a plain, professional, human voice with no filler, checks
+  wording against a quality matrix and, for a researched piece, proves every factual claim from a
+  legitimate source with citations and word-for-word quotations. Use it to write, rewrite, refresh a
+  stale page, reconcile a page against its live source, verify its numbers or fact-check text. It
+  words the prose in code, test and planning work but never writes the code, tests or plan itself.
+  It does not look up files or notes (knowledge-base) or shrink a file to save tokens
+  (skill-manager).
 argument-hint: <objective> <audience> <format> <constraints> <citation-style>
 ---
 

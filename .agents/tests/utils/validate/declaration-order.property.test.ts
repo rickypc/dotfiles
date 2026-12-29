@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
 import * as realModule from 'node:module';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import realParser from 'tree-sitter';
 import realGrammars from 'tree-sitter-typescript';
 import * as realPacket from '../../../scripts/evals/engine/packet.js';
@@ -82,8 +82,8 @@ describe('declaration order properties', () => {
         expect(typeof declarationOrderDetail(inspectDeclarationOrder(FILE, text))).toBe('string'),
       name: 'the detail is a string for every report',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(
+  ])('$name', async ({ check }) => {
+    await fc.assert(
       fc.property(source, (text) => check(text)),
       { numRuns: 50 },
     );

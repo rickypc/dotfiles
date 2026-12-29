@@ -195,7 +195,7 @@ const openDatabase = async (kbRoot: string): Promise<Database> => {
   const path = databasePathFor(kbRoot);
   await mkdir(dirname(path), { recursive: true });
   const database = new Database(path, { create: true, strict: true });
-  database.exec(`
+  database.run(`
     PRAGMA foreign_keys = ON;
     PRAGMA recursive_triggers = ON;
     PRAGMA journal_mode = WAL;

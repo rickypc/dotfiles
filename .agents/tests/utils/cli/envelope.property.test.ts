@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { failureEnvelope, renderEnvelope, successEnvelope } from '../../../utils/cli/envelope.js';
 import { CliError } from '../../../utils/cli/errors.js';
 
@@ -7,8 +7,8 @@ const text = fc.string();
 const diagnostics = fc.array(text);
 
 describe('envelope properties', () => {
-  test('a JSON-rendered success envelope parses back to the same fields', () => {
-    fc.assert(
+  test('a JSON-rendered success envelope parses back to the same fields', async () => {
+    await fc.assert(
       fc.property(text, fc.jsonValue(), diagnostics, (command, data, notes) => {
         const envelope = successEnvelope(command, data, notes);
         expect(JSON.parse(renderEnvelope(envelope, 'json'))).toEqual(
@@ -34,8 +34,8 @@ describe('envelope properties', () => {
         .tuple(text, fc.jsonValue())
         .map(([message, data]) => new CliError(message, 1, data)),
     },
-  ])('failureEnvelope never throws for $name and is never ok', ({ thrown }) => {
-    fc.assert(
+  ])('failureEnvelope never throws for $name and is never ok', async ({ thrown }) => {
+    await fc.assert(
       fc.property(text, thrown, (command, error) => {
         const envelope = failureEnvelope(command, error);
         expect(envelope.ok).toBe(false);
@@ -44,8 +44,8 @@ describe('envelope properties', () => {
     );
   });
 
-  test('text rendering never throws and never emits an empty part', () => {
-    fc.assert(
+  test('text rendering never throws and never emits an empty part', async () => {
+    await fc.assert(
       fc.property(text, text, diagnostics, (command, data, notes) => {
         const lines = renderEnvelope(successEnvelope(command, data, notes), 'text').split('\n');
         expect(lines.length).toBeGreaterThan(0);

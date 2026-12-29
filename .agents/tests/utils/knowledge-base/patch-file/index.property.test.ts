@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { UsageError } from '../../../../utils/cli/usage-error.js';
 import {
   applyBlockEdit,
@@ -31,8 +31,8 @@ const thrownBy = (run: () => unknown): unknown => {
 };
 
 describe('patch-file properties', () => {
-  test('occurrences are within bounds and each one matches', () => {
-    fc.assert(
+  test('occurrences are within bounds and each one matches', async () => {
+    await fc.assert(
       fc.property(content, word, (text, needle) => {
         const offsets = exactOccurrences(text, needle);
         expect(
@@ -47,8 +47,8 @@ describe('patch-file properties', () => {
     );
   });
 
-  test('line numbers are one-based and bounded by the line count', () => {
-    fc.assert(
+  test('line numbers are one-based and bounded by the line count', async () => {
+    await fc.assert(
       fc.property(content, fc.nat(100), (text, offset) => {
         const line = lineNumberAt(text, Math.min(offset, text.length));
         expect(line >= 1 && line <= countLines(text)).toBe(true);
@@ -59,8 +59,8 @@ describe('patch-file properties', () => {
   test.each([
     { name: 'an edit whose new equals old is identity', replacement: (target: string) => target },
     { name: 'an edit and its reverse restore the content', replacement: () => 'REPLACED' },
-  ])('$name', ({ replacement }) => {
-    fc.assert(
+  ])('$name', async ({ replacement }) => {
+    await fc.assert(
       fc.property(pickUnique, ({ target, text }) => {
         const forward = applyBlockEdit(
           text,
@@ -78,8 +78,8 @@ describe('patch-file properties', () => {
     );
   });
 
-  test('applyEdits returns one receipt per edit', () => {
-    fc.assert(
+  test('applyEdits returns one receipt per edit', async () => {
+    await fc.assert(
       fc.property(pickUnique, ({ target, text }) => {
         const outcome = applyEdits(
           text,
@@ -95,8 +95,8 @@ describe('patch-file properties', () => {
     );
   });
 
-  test('parsing any string returns a request or throws a UsageError', () => {
-    fc.assert(
+  test('parsing any string returns a request or throws a UsageError', async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(
           fc.string(),
@@ -110,8 +110,8 @@ describe('patch-file properties', () => {
     );
   });
 
-  test('a well-formed request round-trips through JSON', () => {
-    fc.assert(
+  test('a well-formed request round-trips through JSON', async () => {
+    await fc.assert(
       fc.property(word, word, word, (file, old, replacement) => {
         const request = { edits: [{ new: replacement, old }], file: `/${file}` };
         expect(parsePatchFileRequest(JSON.stringify(request))).toEqual(request);

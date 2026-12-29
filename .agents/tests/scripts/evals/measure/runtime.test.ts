@@ -25,6 +25,8 @@ beforeAll(async () => {
     await mkdir(join(root, relative, '..'), { recursive: true });
     await cp(join(SOURCE_ROOT, relative), join(root, relative), { recursive: true });
   }
+  // A generated evolve- package has no corpus of its own; every scan must skip it.
+  await mkdir(join(root, 'skills/evolve-generated'), { recursive: true });
   const snapshot = join(
     cache,
     'hub',
@@ -132,6 +134,10 @@ test('the default dependencies list, read and write skill files', async () => {
   expect(JSON.parse(await readFile(written, 'utf8'))).toEqual(signals);
   await rm(written, { force: true });
   expect(await dependencies.rowsFor([SKILL], 'validation')).toEqual([]);
+});
+test('listSkills skips a generated evolve- package that has no corpus', async () => {
+  const dependencies = defaultMeasureDependencies(root, fakeIo(), async () => laneWith([]));
+  expect(await dependencies.listSkills()).toEqual([SKILL]);
 });
 test('the system lane io reads the pinned snapshot and the machine memory', async () => {
   const previous = process.env.HF_HOME;

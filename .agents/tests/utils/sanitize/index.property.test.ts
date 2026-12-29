@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   hiddenCharacterRipgrepClass,
   sanitizeFindings,
@@ -36,8 +36,8 @@ describe('sanitize properties', () => {
         ),
       name: 'findings carry positive one-based positions',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(input, (value) => check(value)));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(input, (value) => check(value)));
   });
 
   test('the ripgrep class is stable', () => {

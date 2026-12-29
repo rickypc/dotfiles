@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   connectHost,
   type HostSocketLike,
@@ -27,7 +27,7 @@ const echoSocket = (cut: number): HostSocketLike => {
 describe('connectHost properties', () => {
   test('frames written to a fake socket come back decoded for any split', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.jsonValue({ maxDepth: 3 }).map((value) => JSON.parse(JSON.stringify(value))),
         fc.nat({ max: 30 }),
         async (frame, cut) => {

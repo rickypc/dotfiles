@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 await import('../../helper/fs-mock.js');
 const {
@@ -26,22 +26,22 @@ describe('status-parser properties', () => {
     { name: 'parseListProjects', run: (text: string) => parseListProjects(text) },
     { name: 'parseSearchCode', run: (text: string) => parseSearchCode(text) },
     { name: 'parseSearchGraph', run: (text: string) => parseSearchGraph(text) },
-  ])('$name never throws on any string', ({ run }) => {
-    fc.assert(fc.property(anyText, (text) => expect(() => run(text)).not.toThrow()));
+  ])('$name never throws on any string', async ({ run }) => {
+    await fc.assert(fc.property(anyText, (text) => expect(() => run(text)).not.toThrow()));
   });
 
   test.each([
     { name: 'projects', rows: (text: string) => parseListProjects(text).length },
     { name: 'code rows', rows: (text: string) => parseSearchCode(text).rows.length },
     { name: 'graph rows', rows: (text: string) => parseSearchGraph(text).rows.length },
-  ])('$name never outnumber the input lines', ({ rows }) => {
-    fc.assert(
+  ])('$name never outnumber the input lines', async ({ rows }) => {
+    await fc.assert(
       fc.property(anyText, (text) => expect(rows(text)).toBeLessThanOrEqual(lineCount(text))),
     );
   });
 
-  test('a project that owns the root is resolved by name', () => {
-    fc.assert(
+  test('a project that owns the root is resolved by name', async () => {
+    await fc.assert(
       fc.property(absolute, segment, (root, name) => {
         expect(
           knowledgeBaseProjectForRoot(`${root}/child`, [{ branch: null, name, rootPath: root }]),
@@ -50,8 +50,8 @@ describe('status-parser properties', () => {
     );
   });
 
-  test('a root no project owns is rejected', () => {
-    fc.assert(
+  test('a root no project owns is rejected', async () => {
+    await fc.assert(
       fc.property(absolute, (root) =>
         expect(() => knowledgeBaseProjectForRoot(root, [])).toThrow('No knowledge-base project'),
       ),

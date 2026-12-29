@@ -14,6 +14,8 @@ import { CliError } from '../../utils/cli/errors.js';
 import { runMain } from '../../utils/cli/index.js';
 import type { FileSystem } from '../../utils/filesystem.js';
 import { nodeFileSystem, readText } from '../../utils/filesystem.js';
+import { isIgnoredSkillDirectory } from '../../utils/skill-manager/scan-ignore.js';
+
 export type Dimension = 'description' | 'lines' | 'tokens';
 export interface InstructionSizeDependencies {
   readonly agentsRoot: string;
@@ -33,10 +35,18 @@ export const HARNESS_NAMES: readonly string[] = [
   'codex',
   'copilot',
   'cursor',
+  // Longest first: the alternation is a regex, so the phrase must be tried before its prefix.
+  'deepseek harness',
+  'deepseek',
+  'dsh',
   'gemini',
+  'grok',
   'kiro',
+  'omp',
   'openai',
+  'opencode',
   'windsurf',
+  'zcode',
 ];
 export const SKILL_LINES = 500;
 export const SKILL_TOKENS = 4500;
@@ -147,9 +157,9 @@ export const checkInstructionSize = async (
   const present = await Promise.all(
     guides.map(async (guide) => ((await fileSystem.exists(guide.path)) ? [guide] : [])),
   );
-  const skillPaths = (await markdownUnder(fileSystem, `${agentsRoot}/skills`)).map((path) =>
-    path.slice(agentsRoot.length + 1),
-  );
+  const skillPaths = (await markdownUnder(fileSystem, `${agentsRoot}/skills`))
+    .map((path) => path.slice(agentsRoot.length + 1))
+    .filter((path) => !isIgnoredSkillDirectory(path.split('/')[1] ?? ''));
   const documents = [
     ...present.flat().map((guide) => ({ ...guide })),
     ...skillPaths.map((path) => ({

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 await import('../../helper/fs-mock.js');
 const { readTargetShape } = await import('../../../utils/knowledge-base/read-target.js');
@@ -7,8 +7,8 @@ const { readTargetShape } = await import('../../../utils/knowledge-base/read-tar
 const segment = fc.stringMatching(/^[a-z]{1,6}$/u);
 
 describe('readTargetShape properties', () => {
-  test('is total and deterministic on any string', () => {
-    fc.assert(
+  test('is total and deterministic on any string', async () => {
+    await fc.assert(
       fc.property(fc.string(), (target) =>
         expect(['file', 'pid', 'process', 'symbol', 'url']).toContain(readTargetShape(target)),
       ),
@@ -34,8 +34,8 @@ describe('readTargetShape properties', () => {
       name: 'a dotted name is a symbol',
     },
     { build: (value: string) => value, expected: 'process', name: 'a bare word is a process' },
-  ])('$name', ({ build, expected }) => {
-    fc.assert(
+  ])('$name', async ({ build, expected }) => {
+    await fc.assert(
       fc.property(segment, (value) => expect(readTargetShape(build(value))).toBe(expected)),
     );
   });

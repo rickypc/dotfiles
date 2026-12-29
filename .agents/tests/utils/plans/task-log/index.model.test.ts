@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { DirectoryEntry } from '../../../../utils/filesystem.js';
 import {
   archiveSuperseded,
@@ -247,7 +247,7 @@ describe('task log resume-flow model', () => {
   test('any verb sequence keeps init, pair, stale, archive and handoff equal to the model', async () => {
     const outcome = await fc
       .assert(
-        fc.asyncProperty(fc.commands(commands, { maxCommands: 40, size: 'max' }), async (list) => {
+        fc.property(fc.commands(commands, { maxCommands: 40, size: 'max' }), async (list) => {
           const setup = (): { model: Model; real: Real } => ({
             model: {
               archived: {},

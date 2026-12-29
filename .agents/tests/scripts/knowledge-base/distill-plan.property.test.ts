@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { parsePlan } from '../../../scripts/knowledge-base/distill-plan.js';
 
 const errorOf = (run: () => unknown): unknown => {
@@ -33,16 +33,16 @@ const planOf = (title: string, index: string, bodies: readonly string[]): string
     ]),
   ].join('\n');
 describe('parsePlan properties', () => {
-  test('throws only an Error on any string', () => {
-    fc.assert(
+  test('throws only an Error on any string', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => {
         const error = errorOf(() => parsePlan(text));
         expect(error === undefined || error instanceof Error).toBe(true);
       }),
     );
   });
-  test('a plan with the six sections parses back to its title, index and objective', () => {
-    fc.assert(
+  test('a plan with the six sections parses back to its title, index and objective', async () => {
+    await fc.assert(
       fc.property(
         word,
         word,

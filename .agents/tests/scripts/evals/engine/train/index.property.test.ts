@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   activeQueriesOf,
   parseTriggerQuerySet,
@@ -34,16 +34,16 @@ const setOf = (queries: readonly TriggerQuery[]): TriggerQuerySet => ({
   splits: {},
 });
 describe('train index properties', () => {
-  test('activeQueriesOf is an ordered subset without retired queries', () => {
-    fc.assert(
+  test('activeQueriesOf is an ordered subset without retired queries', async () => {
+    await fc.assert(
       fc.property(fc.array(query), (queries) => {
         const active = activeQueriesOf(setOf(queries as TriggerQuery[]));
         expect(active).toEqual(queries.filter((entry) => entry.retired === undefined));
       }),
     );
   });
-  test('a repeated query text is always reported', () => {
-    fc.assert(
+  test('a repeated query text is always reported', async () => {
+    await fc.assert(
       fc.property(word, (text) => {
         const twin = (id: string) => ({
           id,
@@ -56,16 +56,16 @@ describe('train index properties', () => {
       }),
     );
   });
-  test('parseTriggerQuerySet throws only an Error on any string', () => {
-    fc.assert(
+  test('parseTriggerQuerySet throws only an Error on any string', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => {
         const error = errorOf(() => parseTriggerQuerySet(text, 'p.json'));
         expect(error === undefined || error instanceof Error).toBe(true);
       }),
     );
   });
-  test('parseTriggerQuerySet rejects a query set without queries', () => {
-    fc.assert(
+  test('parseTriggerQuerySet rejects a query set without queries', async () => {
+    await fc.assert(
       fc.property(word, (skill) =>
         expect(() =>
           parseTriggerQuerySet(JSON.stringify({ queries: [], skill_name: skill }), 'p.json'),

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { renderChanges } from '../../../scripts/review/changes.js';
 
 const word = fc.stringMatching(/^[a-z]{1,8}$/u);
@@ -12,8 +12,8 @@ const changeSet = fc.record({
   tracked: word,
 });
 describe('renderChanges properties', () => {
-  test('is deterministic and lists every file diff once', () => {
-    fc.assert(
+  test('is deterministic and lists every file diff once', async () => {
+    await fc.assert(
       fc.property(changeSet, (set) => {
         const rendered = renderChanges(set);
         expect(renderChanges(set)).toBe(rendered);

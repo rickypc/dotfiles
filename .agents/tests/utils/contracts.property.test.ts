@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { failed, normalizePaths, passed } from '../../utils/contracts.js';
 
 const somePaths = fc
@@ -21,15 +21,15 @@ describe('contracts properties', () => {
       },
       name: 'the output has no duplicates and no blank entries',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(somePaths, (paths) => check(paths)));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(somePaths, (paths) => check(paths)));
   });
 
   test.each([
     { build: passed, status: 'passed' },
     { build: failed, status: 'failed' },
-  ])('$status keeps the name and detail', ({ build, status }) => {
-    fc.assert(
+  ])('$status keeps the name and detail', async ({ build, status }) => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (name, detail) => {
         expect(build(name, detail)).toEqual({ detail, name, status });
       }),

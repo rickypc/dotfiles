@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { scanText } from '../../../utils/content-writer/prose-cues.js';
 
 const anyText = fc.oneof(
@@ -27,8 +27,8 @@ describe('scanText properties', () => {
         expect(scanText(text).flaggedLineCount).toBe(scanText(text).matches.length),
       name: 'counts one flagged line per match',
     },
-  ])('$name on any string', ({ check }) => {
-    fc.assert(fc.property(anyText, (text) => check(text)));
+  ])('$name on any string', async ({ check }) => {
+    await fc.assert(fc.property(anyText, (text) => check(text)));
   });
 
   test('empty text yields no matches', () => {

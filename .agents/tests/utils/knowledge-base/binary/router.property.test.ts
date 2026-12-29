@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test';
 import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   binaryTargetShape,
   flutterSnapshotHash,
@@ -24,12 +24,14 @@ describe('binary router properties', () => {
       name: 'a NUL byte makes content binary',
     },
     { build: (value: string) => value, expected: false, name: 'plain ASCII is not binary' },
-  ])('isBinaryContent: $name', ({ build, expected }) => {
-    fc.assert(fc.property(ascii, (value) => expect(isBinaryContent(build(value))).toBe(expected)));
+  ])('isBinaryContent: $name', async ({ build, expected }) => {
+    await fc.assert(
+      fc.property(ascii, (value) => expect(isBinaryContent(build(value))).toBe(expected)),
+    );
   });
 
-  test('binaryTargetShape is total and deterministic', () => {
-    fc.assert(
+  test('binaryTargetShape is total and deterministic', async () => {
+    await fc.assert(
       fc.property(fc.string(), (target) => {
         expect(['file', 'process', 'process-pid', 'url']).toContain(
           binaryTargetShape(target).shape,
@@ -47,23 +49,23 @@ describe('binary router properties', () => {
       shape: 'url',
     },
     { build: () => '42', name: 'digits are a pid', shape: 'process-pid' },
-  ])('binaryTargetShape: $name', ({ build, shape }) => {
-    fc.assert(
+  ])('binaryTargetShape: $name', async ({ build, shape }) => {
+    await fc.assert(
       fc.property(segment, (value) => expect(binaryTargetShape(build(value)).shape).toBe(shape)),
     );
   });
 
-  test('flutterSnapshotHash is total and returns 32 characters or nothing', () => {
-    fc.assert(
+  test('flutterSnapshotHash is total and returns 32 characters or nothing', async () => {
+    await fc.assert(
       fc.property(fc.string(), (head) =>
         expect([undefined, 32]).toContain(flutterSnapshotHash(head)?.length),
       ),
     );
   });
 
-  test('a head with the magic and a hash yields the hash', () => {
+  test('a head with the magic and a hash yields the hash', async () => {
     const magic = String.fromCharCode(0xf5, 0xf5, 0xdc, 0xdc);
-    fc.assert(
+    await fc.assert(
       fc.property(ascii, fc.stringMatching(/^[0-9a-f]{32}$/u), (prefix, hash) => {
         expect(flutterSnapshotHash(`${prefix}${magic}${'-'.repeat(16)}${hash}`)).toBe(hash);
       }),

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   artifactExtensions,
   DEFAULT_PORT_BASE,
@@ -11,8 +11,8 @@ import {
 
 const word = fc.stringMatching(/^[a-z]{1,8}$/u);
 describe('review server properties', () => {
-  test('portForSession is deterministic and within the base and span', () => {
-    fc.assert(
+  test('portForSession is deterministic and within the base and span', async () => {
+    await fc.assert(
       fc.property(fc.string(), (id) => {
         const port = portForSession(id);
         expect(portForSession(id)).toBe(port);
@@ -21,8 +21,8 @@ describe('review server properties', () => {
       }),
     );
   });
-  test('routeOf is total over any path and method', () => {
-    fc.assert(
+  test('routeOf is total over any path and method', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('GET', 'HEAD', 'POST', 'PUT', 'DELETE'),
         word,
@@ -36,8 +36,8 @@ describe('review server properties', () => {
       ),
     );
   });
-  test('variantsOf yields the single artifact when no variants are declared', () => {
-    fc.assert(
+  test('variantsOf yields the single artifact when no variants are declared', async () => {
+    await fc.assert(
       fc.property(word, word, (artifact, original) =>
         expect(variantsOf({ artifact, original } as never)).toEqual([
           { artifact, name: '', original },
@@ -45,8 +45,8 @@ describe('review server properties', () => {
       ),
     );
   });
-  test('artifactExtensions has one entry per item name', () => {
-    fc.assert(
+  test('artifactExtensions has one entry per item name', async () => {
+    await fc.assert(
       fc.property(fc.uniqueArray(word), (names) => {
         const items = Object.fromEntries(
           names.map((name) => [name, { artifact: `${name}.PNG`, name }]),

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { KnowledgeBaseEnvelope } from '../../../utils/knowledge-base/envelope.js';
 import { renderPlain } from '../../../utils/knowledge-base/plain.js';
 
@@ -51,7 +51,7 @@ describe('renderPlain properties', () => {
         ).toBe(true),
       name: 'shows every result location',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(envelope, (value) => check(value)));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(envelope, (value) => check(value)));
   });
 });

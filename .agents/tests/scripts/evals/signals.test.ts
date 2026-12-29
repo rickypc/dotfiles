@@ -103,6 +103,18 @@ describe('unansweredRows', () => {
   test('treats a wrong answer as a result, not as a missing answer', () => {
     expect(unansweredRows([answered])).toEqual([]);
   });
+  test('treats promptfoo assertion text on a real reply as a result, not a missing answer', () => {
+    expect(
+      unansweredRows([
+        {
+          error: 'Expected output to contain ""answer":"A""',
+          response: { output: '{"answer":"B","query_id":"c","run":1}' },
+          success: false,
+          testCase: { description: 'comprehension/x/b' },
+        },
+      ]),
+    ).toEqual([]);
+  });
   test('names the reason for each row the reader never answered', () => {
     expect(
       unansweredRows([

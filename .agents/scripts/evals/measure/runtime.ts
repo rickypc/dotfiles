@@ -7,6 +7,7 @@ import { mkdir, mkdtemp, readdir, readFile, writeFile } from 'node:fs/promises';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { nodeFileSystem } from '../../../utils/filesystem.js';
+import { keptSkillDirectoryNames } from '../../../utils/skill-manager/scan-ignore.js';
 import type { Signals } from '../check.js';
 import { loadDocumentProbeSet, loadProbeSets, type ProbeSet } from '../comprehension.js';
 import { DOCUMENT_INSTRUCTIONS, ROUTER_INSTRUCTIONS } from '../engine/provider.js';
@@ -180,9 +181,8 @@ export const defaultMeasureDependencies = (
   makeLane: (agentsRoot: string, io: LaneIo, capacity: number) => Promise<LaneDependencies>,
 ): MeasureDependencies => ({
   listSkills: async () => {
-    const skills = (await readdir(join(agentsRoot, 'skills'), { withFileTypes: true }))
-      .filter((entry) => entry.isDirectory())
-      .map((entry) => entry.name);
+    const entries = await readdir(join(agentsRoot, 'skills'), { withFileTypes: true });
+    const skills = keptSkillDirectoryNames(entries.filter((entry) => entry.isDirectory()));
     const documents = (
       await readdir(join(agentsRoot, 'corpus', 'comprehension'), { withFileTypes: true }).catch(
         () => [],

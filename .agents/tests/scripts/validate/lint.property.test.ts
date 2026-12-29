@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { lintCommandsFor, lintDiagnostics, lintExitCode } from '../../../scripts/validate/lint.js';
 
 const names = [
@@ -20,8 +20,8 @@ const receipt = fc.record({
   }),
 });
 describe('lint properties', () => {
-  test('lintExitCode is 0 exactly when every result passes', () => {
-    fc.assert(
+  test('lintExitCode is 0 exactly when every result passes', async () => {
+    await fc.assert(
       fc.property(fc.array(receipt), (receipts) =>
         expect(lintExitCode(receipts) === 0).toBe(
           receipts.every(({ result }) => result.code === 0),
@@ -29,8 +29,8 @@ describe('lint properties', () => {
       ),
     );
   });
-  test('lintDiagnostics never throws and is deterministic', () => {
-    fc.assert(
+  test('lintDiagnostics never throws and is deterministic', async () => {
+    await fc.assert(
       fc.property(fc.array(receipt), (receipts) =>
         expect(lintDiagnostics(receipts)).toBe(lintDiagnostics(receipts)),
       ),

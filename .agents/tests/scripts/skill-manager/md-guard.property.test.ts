@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   assertCompressiblePath,
   backupPathFor,
@@ -37,23 +37,23 @@ describe('md-guard properties', () => {
       },
       name: 'lockPathFor is distinct from and extends the backup path',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(segment, segment, check));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(segment, segment, check));
   });
-  test('digestFor gives equal digests for equal text', () => {
-    fc.assert(
+  test('digestFor gives equal digests for equal text', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => expect(digest.sha256(text)).toBe(digest.sha256(text))),
     );
   });
-  test('validateCompression accepts an identity edit', () => {
-    fc.assert(
+  test('validateCompression accepts an identity edit', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) =>
         expect(() => validateCompression(text, text)).not.toThrow(),
       ),
     );
   });
-  test('assertCompressiblePath accepts plain markdown names', () => {
-    fc.assert(
+  test('assertCompressiblePath accepts plain markdown names', async () => {
+    await fc.assert(
       fc.property(segment, (name) =>
         expect(() => assertCompressiblePath(`/${name}.md`)).not.toThrow(),
       ),

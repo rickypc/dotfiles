@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { tokenizeBackendRow } from '../../../utils/knowledge-base/tokenizer.js';
 
 describe('tokenizeBackendRow properties', () => {
@@ -16,12 +16,12 @@ describe('tokenizeBackendRow properties', () => {
       },
       name: 'is deterministic',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(fc.string(), (line) => expect(check(line)).toBe(true)));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(fc.string(), (line) => expect(check(line)).toBe(true)));
   });
 
-  test('plain words tokenize to themselves and re-tokenizing is stable', () => {
-    fc.assert(
+  test('plain words tokenize to themselves and re-tokenizing is stable', async () => {
+    await fc.assert(
       fc.property(fc.array(fc.stringMatching(/^[a-z0-9./:_-]{1,8}$/u)), (words) => {
         const tokens = tokenizeBackendRow(words.join(' '));
         expect(tokens).toEqual(words);

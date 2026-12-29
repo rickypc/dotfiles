@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { parseLenientJson } from '../../../utils/knowledge-base/lenient-json.js';
 
 const outcome = (input: string): 'error' | 'returned' | 'untyped' => {
@@ -15,8 +15,8 @@ describe('parseLenientJson properties', () => {
   test.each([
     { name: 'compact JSON', render: (value: unknown) => JSON.stringify(value) },
     { name: 'indented JSON', render: (value: unknown) => JSON.stringify(value, null, 2) },
-  ])('round-trips $name with no repairs', ({ render }) => {
-    fc.assert(
+  ])('round-trips $name with no repairs', async ({ render }) => {
+    await fc.assert(
       fc.property(fc.jsonValue(), (value) => {
         const parsed = parseLenientJson(render(value));
         expect(parsed.value).toEqual(JSON.parse(JSON.stringify(value)));
@@ -25,8 +25,8 @@ describe('parseLenientJson properties', () => {
     );
   });
 
-  test('a code fence around JSON is repaired and reported', () => {
-    fc.assert(
+  test('a code fence around JSON is repaired and reported', async () => {
+    await fc.assert(
       fc.property(fc.jsonValue(), (value) => {
         const parsed = parseLenientJson(`\`\`\`json\n${JSON.stringify(value)}\n\`\`\``);
         expect(parsed.value).toEqual(JSON.parse(JSON.stringify(value)));
@@ -35,7 +35,7 @@ describe('parseLenientJson properties', () => {
     );
   });
 
-  test('any string either parses or throws an Error', () => {
-    fc.assert(fc.property(fc.string(), (text) => expect(outcome(text)).not.toBe('untyped')));
+  test('any string either parses or throws an Error', async () => {
+    await fc.assert(fc.property(fc.string(), (text) => expect(outcome(text)).not.toBe('untyped')));
   });
 });

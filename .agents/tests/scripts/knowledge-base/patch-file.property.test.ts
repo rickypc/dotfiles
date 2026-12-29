@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { applyPatchFile } from '../../../scripts/knowledge-base/patch-file.js';
 import type { FileSystem } from '../../../utils/filesystem.js';
 
@@ -25,7 +25,7 @@ const makeFileSystem = (
 describe('applyPatchFile properties', () => {
   test('an edit whose old equals new leaves the content unchanged', async () => {
     await fc.assert(
-      fc.asyncProperty(word, word, async (token, rest) => {
+      fc.property(word, word, async (token, rest) => {
         const line = `UNIQUE-${token} ${rest}\n`;
         const { fileSystem, store } = makeFileSystem(line);
         await applyPatchFile(
@@ -38,7 +38,7 @@ describe('applyPatchFile properties', () => {
   });
   test('an exact edit then its reverse restores the content', async () => {
     await fc.assert(
-      fc.asyncProperty(word, word, async (head, tail) => {
+      fc.property(word, word, async (head, tail) => {
         const original = `${head}-start\nmiddle\n${tail}-end\n`;
         const { fileSystem, store } = makeFileSystem(original);
         await applyPatchFile(
@@ -55,7 +55,7 @@ describe('applyPatchFile properties', () => {
   });
   test('a failed match leaves the file unchanged', async () => {
     await fc.assert(
-      fc.asyncProperty(word, async (token) => {
+      fc.property(word, async (token) => {
         const { fileSystem, store } = makeFileSystem(`${token}\n`);
         await applyPatchFile(
           { edits: [{ new: 'x', old: 'QQQQ-not-present-QQQQ' }], file: target },

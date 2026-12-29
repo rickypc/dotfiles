@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { createFrameDecoder, encodeFrame } from '../../../../scripts/evals/reader/host-frame.js';
 
 const frames = fc.array(
@@ -7,16 +7,16 @@ const frames = fc.array(
   { maxLength: 5 },
 );
 describe('host-frame properties', () => {
-  test('decode of encode returns the frames', () => {
-    fc.assert(
+  test('decode of encode returns the frames', async () => {
+    await fc.assert(
       fc.property(frames, (list) => {
         const decode = createFrameDecoder();
         expect(decode(Buffer.concat(list.map(encodeFrame)))).toEqual(list);
       }),
     );
   });
-  test('decoding is invariant under any chunk split of the stream', () => {
-    fc.assert(
+  test('decoding is invariant under any chunk split of the stream', async () => {
+    await fc.assert(
       fc.property(frames, fc.array(fc.nat({ max: 40 }), { maxLength: 6 }), (list, cuts) => {
         const bytes = Buffer.concat(list.map(encodeFrame));
         const decode = createFrameDecoder();

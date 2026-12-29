@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   optionSet,
   STANDARD_SWITCHES,
@@ -20,8 +20,8 @@ describe('optionSet properties', () => {
         new Set(keys).size === keys.length && keys.length <= picked.length,
       name: 'has no duplicate names',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(
+  ])('$name', async ({ check }) => {
+    await fc.assert(
       fc.property(fc.array(fc.constantFrom(...names)), (picked) => {
         expect(check(picked, Object.keys(optionSet(picked)))).toBe(true);
       }),

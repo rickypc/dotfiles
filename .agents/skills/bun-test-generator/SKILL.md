@@ -1,14 +1,13 @@
 ---
 name: bun-test-generator
 description: >-
-  This skill is a test author, not a test runner. Use it to write, repair or convert bun:test unit
-  test code (tests, test files or specs) for TypeScript or JavaScript source files, including a spec
-  that went brittle after a rename. The real file under test runs with every outside dependency
-  mocked, with a mutation check, 100 percent coverage and a green gate. It keeps tests in step with
-  their source: a renamed, moved or deleted source file means its test is renamed, moved or deleted,
-  an orphaned test is repaired and leaking mocks are fixed. Running a suite, reading a coverage
-  report, pytest, Go, browser tests (playwright-test-generator) and the code under test are not its
-  work.
+  Use to write, repair or convert bun:test unit test code (tests, test files or specs) for
+  TypeScript or JavaScript source files, including a spec that went brittle after a rename. Never a
+  test runner. It runs the real file under test with every outside dependency mocked, with a
+  mutation check, 100 percent coverage and a green gate. It keeps tests in step with their source: a
+  renamed, moved or deleted source file means its test is renamed, moved or deleted, an orphaned
+  test is repaired and leaking mocks are fixed. Running a suite, reading a coverage report, pytest,
+  Go, browser tests (playwright-test-generator) and the code under test are not its work.
 argument-hint: <sut-path> <all|method-list|method-range>
 ---
 

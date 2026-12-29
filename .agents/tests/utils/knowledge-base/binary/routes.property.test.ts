@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { type BinaryKind, routeStagesFor } from '../../../../utils/knowledge-base/binary/routes.js';
 
 const kinds: readonly BinaryKind[] = [
@@ -48,7 +48,9 @@ describe('routeStagesFor properties', () => {
         routeStagesFor(kind).every((stage) => stage.spec(context).command !== ''),
       name: 'renders every stage as a command',
     },
-  ])('$name over every kind', ({ check }) => {
-    fc.assert(fc.property(fc.constantFrom(...kinds), (kind) => expect(check(kind)).toBe(true)));
+  ])('$name over every kind', async ({ check }) => {
+    await fc.assert(
+      fc.property(fc.constantFrom(...kinds), (kind) => expect(check(kind)).toBe(true)),
+    );
   });
 });

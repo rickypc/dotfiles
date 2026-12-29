@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { CliError, errorMessage, exitCodeOf } from '../../../utils/cli/errors.js';
 import { EXIT_CODES } from '../../../utils/cli/exit-codes.js';
 
@@ -16,24 +16,24 @@ const thrownValue = fc.oneof(
 );
 
 describe('cli errors properties', () => {
-  test('errorMessage returns a string for any thrown value', () => {
-    fc.assert(
+  test('errorMessage returns a string for any thrown value', async () => {
+    await fc.assert(
       fc.property(thrownValue, (value) => {
         expect(typeof errorMessage(value)).toBe('string');
       }),
     );
   });
 
-  test('exitCodeOf returns a member of the exit table', () => {
-    fc.assert(
+  test('exitCodeOf returns a member of the exit table', async () => {
+    await fc.assert(
       fc.property(fc.anything(), (value) => {
         expect(Object.values(EXIT_CODES)).toContain(exitCodeOf(value));
       }),
     );
   });
 
-  test('a CliError reports its own exit code', () => {
-    fc.assert(
+  test('a CliError reports its own exit code', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.constantFrom(...Object.values(EXIT_CODES)), (message, code) => {
         expect(exitCodeOf(new CliError(message, code))).toBe(code);
       }),

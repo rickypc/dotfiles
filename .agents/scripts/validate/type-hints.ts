@@ -4,28 +4,36 @@
  */
 
 /**
- * Type-check with the language service, not just the compiler.
+ * Type-check beyond the compiler through the TypeScript 7 native API.
  *
- * `bun check` runs the TypeScript compiler, which never prints the 80000-series suggestion
- * diagnostics. Editors run the language service instead, so they surface things the gate cannot
- * see - most importantly `await` on a non-Promise value (bun-types types every matcher as `void`,
- * so `await expect(p).rejects.toThrow(...)` awaits a void and the assertion never reaches the test)
- * and `require` calls that a deferred import should replace. This script drives the same language
- * service over the same program and fails on any 80000-series diagnostic, so those mistakes become
- * gate failures instead of editor-only noise.
+ * `bun check` runs the compiler, which never prints the suggestion diagnostics. The native
+ * `typescript/async` client does, so this script drives it over the same program and fails on every
+ * use of an API marked `@deprecated` (TS6385-TS6387) and on the 80000-series suggestions - most
+ * importantly `await` on a non-Promise value (bun-types types every matcher as `void`, so `await
+ * expect(p).rejects.toThrow(...)` awaits a void and the assertion never reaches the test) and
+ * `require` calls that a deferred import should replace. The `typescript/sync` client cannot run
+ * under Bun: it pipes its Go child through Node-only `_handle` file descriptors, so the async
+ * client is the one the gate can drive.
  *
  * Usage: run from the repository root with the repo's own TypeScript:
  *   bun run test:type:hints
  */
-import ts from 'typescript';
+import { readFileSync } from 'node:fs';
+import { API, type ParsedCommandLine, type Program } from 'typescript/async';
 
-/** One language-service suggestion the compiler never prints. */
+/** One suggestion the compiler never prints. */
 export type HintFinding = {
   code: number;
   file: string;
   line: number;
   message: string;
 };
+
+/** First code of the range reporting a use of a `@deprecated` API. */
+const DEPRECATED_LOW = 6385;
+
+/** Last code of the range reporting a use of a `@deprecated` API. */
+const DEPRECATED_HIGH = 6387;
 
 /** Start of the language-service-only suggestion range. */
 const HINT_LOW = 80000;
@@ -34,67 +42,12 @@ const HINT_LOW = 80000;
 const HINT_HIGH = 80999;
 
 /**
- * Builds the language service for a tsconfig program.
- * @param root - The repository root holding tsconfig.json.
- * @returns The config parse errors, the program files, and the service.
+ * Decides whether a diagnostic code is one this gate reports.
+ * @param code - The diagnostic code.
+ * @returns True when the code is a deprecated-API use or an 80000-series suggestion.
  */
-function createService(root: string): {
-  errors: readonly string[];
-  files: readonly string[];
-  service: ts.LanguageService | undefined;
-} {
-  const errors: string[] = [];
-  const parsed = ts.getParsedCommandLineOfConfigFile(
-    `${root}/tsconfig.json`,
-    {},
-    {
-      ...ts.sys,
-      // An unreadable or missing config never yields a program, so its message is collected here.
-      onUnRecoverableConfigFileDiagnostic: (diagnostic) => {
-        errors.push(ts.flattenDiagnosticMessageText(diagnostic.messageText, ' '));
-      },
-    },
-  ) as ts.ParsedCommandLine | undefined;
-  if (!parsed) {
-    return { errors, files: [], service: undefined };
-  }
-  const registry = ts.createDocumentRegistry();
-  const snapshots = new Map<string, ts.IScriptSnapshot | undefined>();
-  const service = ts.createLanguageService(
-    {
-      directoryExists: ts.sys.directoryExists,
-      fileExists: ts.sys.fileExists,
-      getCompilationSettings: () => parsed.options,
-      getCurrentDirectory: () => root,
-      getDefaultLibFileName: (options) => ts.getDefaultLibFilePath(options),
-      getDirectories: ts.sys.getDirectories,
-      getScriptFileNames: () => parsed.fileNames,
-      getScriptSnapshot: (name) => {
-        if (!snapshots.has(name)) {
-          // A parsed program only lists files that exist on disk.
-          snapshots.set(name, ts.ScriptSnapshot.fromString(ts.sys.readFile(name) as string));
-        }
-        return snapshots.get(name);
-      },
-      getScriptVersion: () => '1',
-      readDirectory: ts.sys.readDirectory,
-      readFile: ts.sys.readFile,
-    },
-    registry,
-  );
-  for (const error of parsed.errors ?? []) {
-    errors.push(ts.flattenDiagnosticMessageText(error.messageText, ' '));
-  }
-  return { errors, files: parsed.fileNames, service };
-}
-
-/**
- * Decides whether a diagnostic is a reportable suggestion.
- * @param diagnostic - The diagnostic to classify.
- * @returns True when the diagnostic is a 80000-series suggestion outside the opt-ins.
- */
-const isReportable = (diagnostic: ts.Diagnostic): boolean =>
-  diagnostic.code >= HINT_LOW && diagnostic.code <= HINT_HIGH;
+const isReportable = (code: number): boolean =>
+  (code >= DEPRECATED_LOW && code <= DEPRECATED_HIGH) || (code >= HINT_LOW && code <= HINT_HIGH);
 
 /** Comment marker that opts one site out of the suggestion check. */
 const IGNORE = /@ts-ignore/u;
@@ -106,60 +59,50 @@ const IGNORE = /@ts-ignore/u;
  * @returns True when the preceding line carries the suppression marker.
  */
 const isSuppressed = (file: string, line: number): boolean => {
-  const source = ts.sys.readFile(file);
-  if (source === undefined) {
+  let source: string;
+  try {
+    source = readFileSync(file, 'utf8');
+  } catch {
+    // A site without a readable file (a virtual or library file) cannot opt out.
     return false;
   }
-  // The language service reports suggestions without applying suppression comments, so the gate
-  // honors an explicit `@ts-ignore` on the line above the site, the way `@ts-ignore` reads.
+  // The API reports suggestions without applying suppression comments, so the gate honors an
+  // explicit `@ts-ignore` on the line above the site, the way `@ts-ignore` reads.
   return IGNORE.test(source.split('\n')[line - 1] ?? '');
 };
 
 /**
- * Collects the reportable suggestions the language service reports for one file.
- * @param service - The language service to query.
- * @param file - The file to query it for.
- * @param root - Root directory stripped from the reported path.
- * @returns The findings for the file, one per reported suggestion, in query order.
+ * Collects the reportable suggestions the API reports for a program.
+ * @param program - The program to query.
+ * @param files - The project files; a suggestion reported for any other file is dropped.
+ * @param root - Root directory stripped from reported paths.
+ * @returns The findings, one per reported suggestion, in report order.
  */
-const hintsForFile = (service: ts.LanguageService, file: string, root: string): HintFinding[] => {
-  const relative = file.replace(`${root}/`, '');
+export async function collectHints(
+  program: Program,
+  files: readonly string[],
+  root = process.cwd(),
+): Promise<HintFinding[]> {
+  const project = new Set(files);
   const findings: HintFinding[] = [];
+  // The whole-program query also answers for the default libraries, which are not the gate's.
   // Suggestions live only in the suggestion lane; the semantic lane carries errors, which the
   // compiler already reports, so querying both would risk double-reporting the same item.
-  for (const diagnostic of service.getSuggestionDiagnostics(file)) {
-    if (!isReportable(diagnostic)) {
+  for (const diagnostic of (await program.getSuggestionDiagnostics()) ?? []) {
+    const file = diagnostic.fileName;
+    if (file === undefined || !project.has(file) || !isReportable(diagnostic.code)) {
       continue;
     }
-    const position = service.toLineColumnOffset?.(file, diagnostic.start ?? 0);
-    if (position !== undefined && isSuppressed(file, position.line)) {
+    const line = diagnostic.startPosition?.line ?? 0;
+    if (isSuppressed(file, line)) {
       continue;
     }
     findings.push({
       code: diagnostic.code,
-      file: relative,
-      line: position?.line ?? 1,
-      message: ts.flattenDiagnosticMessageText(diagnostic.messageText, ' ').trim(),
+      file: file.replace(`${root}/`, ''),
+      line: line + 1,
+      message: (diagnostic.text ?? '').trim(),
     });
-  }
-  return findings;
-};
-
-/**
- * Collects every 80000-series suggestion the language service reports for a program.
- * @param service - The language service to query.
- * @param files - The program files to query it for.
- * @param root - Root directory stripped from reported paths.
- * @returns The findings, one per reported suggestion, in query order.
- */
-export function collectHints(
-  service: ts.LanguageService,
-  files: readonly string[],
-  root = process.cwd(),
-): HintFinding[] {
-  const findings: HintFinding[] = [];
-  for (const file of files) {
-    findings.push(...hintsForFile(service, file, root));
   }
   return findings;
 }
@@ -183,14 +126,16 @@ export function reportHints(findings: readonly HintFinding[], filesChecked: numb
   }
   console.error('');
   console.error('Common causes and fixes:');
-  console.error('  TS80007 await on a non-Promise: never `await expect(p).rejects/resolves...` in');
-  console.error('    tests/**; capture the reason and assert on the value.');
+  console.error('  TS6385-TS6387 deprecated API: the `@deprecated` tag names the replacement;');
+  console.error('    migrate to it rather than suppressing the suggestion.');
   console.error(
     '  TS80005 require to import: a top-level SUT require becomes `await import(...)`;',
   );
   console.error(
     '    requires inside `mock.module(() => ({ ...require(...) }))` factories stay as they are.',
   );
+  console.error('  TS80007 await on a non-Promise: never `await expect(p).rejects/resolves...` in');
+  console.error('    tests/**; capture the reason and assert on the value.');
   return 1;
 }
 
@@ -199,22 +144,42 @@ export function reportHints(findings: readonly HintFinding[], filesChecked: numb
  * @param root - The repository root holding tsconfig.json.
  * @returns The exit code a run should use.
  */
-export function main(root: string = process.cwd()): number {
-  const { errors, files, service } = createService(root);
-  if (errors.length > 0) {
-    console.error(`type-hints: ${root}/tsconfig.json did not parse:`);
-    for (const error of errors) {
-      console.error(`  ${error}`);
+export async function main(root: string = process.cwd()): Promise<number> {
+  const api = new API();
+  try {
+    let parsed: ParsedCommandLine | undefined;
+    const errors: string[] = [];
+    try {
+      parsed = await api.parseConfigFile(`${root}/tsconfig.json`);
+    } catch (cause) {
+      // An unreadable or missing config never yields a program, so its message is collected here.
+      errors.push(cause instanceof Error ? cause.message : String(cause));
     }
-    return 1;
+    for (const error of parsed?.errors ?? []) {
+      errors.push(error.text);
+    }
+    if (parsed === undefined || errors.length > 0) {
+      console.error(`type-hints: ${root}/tsconfig.json did not parse:`);
+      for (const error of errors) {
+        console.error(`  ${error}`);
+      }
+      return 1;
+    }
+    const program = await api.createProgram(parsed.fileNames, parsed.options);
+    return reportHints(
+      await collectHints(program, parsed.fileNames, root),
+      parsed.fileNames.length,
+    );
+  } finally {
+    // The API holds memory on the Go side; it must be released, not left to the garbage collector.
+    await api.close();
   }
-  return reportHints(collectHints(service as ts.LanguageService, files, root), files.length);
 }
 
 /**
  * Runs the check and exits the process with its code.
  * @param root - The repository root holding tsconfig.json.
  */
-export function cli(root: string = process.cwd()): void {
-  process.exit(main(root));
+export async function cli(root: string = process.cwd()): Promise<void> {
+  process.exit(await main(root));
 }

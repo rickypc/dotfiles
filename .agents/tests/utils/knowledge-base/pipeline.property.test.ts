@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
 import * as realOs from 'node:os';
 import { tmpdir } from 'node:os';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import * as realBinaryRouter from '../../../utils/knowledge-base/binary/router.js';
 import * as realSearchFallback from '../../../utils/knowledge-base/search-fallback.js';
 import * as realTransport from '../../../utils/knowledge-base/transport.js';
@@ -37,8 +37,8 @@ describe('stagedSpillPath properties', () => {
         /-[0-9a-f]{16}\.txt$/u.test(stagedSpillPath(root, query)),
       name: 'ends in a sixteen-character hash and .txt',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(
+  ])('$name', async ({ check }) => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (root, query) => expect(check(root, query)).toBe(true)),
     );
   });

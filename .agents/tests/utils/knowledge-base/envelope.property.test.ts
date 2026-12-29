@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 await import('../../helper/fs-mock.js');
 const {
@@ -57,16 +57,16 @@ const envelope = fc.record({
 }) as fc.Arbitrary<Envelope>;
 
 describe('knowledge-base envelope properties', () => {
-  test('redacting an envelope twice equals redacting it once', () => {
-    fc.assert(
+  test('redacting an envelope twice equals redacting it once', async () => {
+    await fc.assert(
       fc.property(envelope, (value) =>
         expect(redactEnvelope(redactEnvelope(value))).toEqual(redactEnvelope(value)),
       ),
     );
   });
 
-  test('a search answer keeps at most the search limit of results', () => {
-    fc.assert(
+  test('a search answer keeps at most the search limit of results', async () => {
+    await fc.assert(
       fc.property(envelope, (value) => {
         const condensed = condenseKnowledgeBaseEnvelope(value);
         expect(
@@ -92,8 +92,8 @@ describe('knowledge-base envelope properties', () => {
       name: 'long text keeps the cap and names the omission',
       range: [20_001, 30_000],
     },
-  ])('capDetail: $name', ({ build, check, range }) => {
-    fc.assert(
+  ])('capDetail: $name', async ({ build, check, range }) => {
+    await fc.assert(
       fc.property(fc.integer({ max: range[1] ?? 0, min: range[0] ?? 0 }), (size) =>
         expect(check(build(size), capDetail(build(size)))).toBe(true),
       ),
@@ -118,12 +118,12 @@ describe('knowledge-base envelope properties', () => {
       check: (first: string) => !containsPath(first, `${first}x/a`),
       name: 'rejects a lookalike sibling',
     },
-  ])('containsPath $name', ({ check }) => {
-    fc.assert(fc.property(absolute, (first) => expect(check(first)).toBe(true)));
+  ])('containsPath $name', async ({ check }) => {
+    await fc.assert(fc.property(absolute, (first) => expect(check(first)).toBe(true)));
   });
 
-  test('canonicalPath is idempotent and drops trailing slashes', () => {
-    fc.assert(
+  test('canonicalPath is idempotent and drops trailing slashes', async () => {
+    await fc.assert(
       fc.property(absolute, fc.integer({ max: 3, min: 0 }), (path, slashes) =>
         expect(canonicalPath(canonicalPath(`${path}${'/'.repeat(slashes)}`))).toBe(path),
       ),

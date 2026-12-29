@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { CommandDeclaration } from '../../../utils/cli/declaration.js';
 import { usageText } from '../../../utils/cli/usage.js';
 
@@ -24,8 +24,8 @@ const declaration = fc.oneof(
 );
 
 describe('usageText properties', () => {
-  test('the text names the script and every declared option', () => {
-    fc.assert(
+  test('the text names the script and every declared option', async () => {
+    await fc.assert(
       fc.property(declaration, (entry) => {
         const usage = usageText(entry);
         const bodies = entry.commands === undefined ? [entry] : Object.values(entry.commands);

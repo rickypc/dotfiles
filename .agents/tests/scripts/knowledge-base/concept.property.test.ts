@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   conceptIndexPath,
   isKbConceptPath,
@@ -16,13 +16,13 @@ const conceptPath = fc
 const entry = fc.record({ description: word, path: conceptPath, title: word });
 describe('concept properties', () => {
   // biome-ignore lint/security/noSecrets: -
-  test('isKbConceptPath never throws on any string', () => {
-    fc.assert(
+  test('isKbConceptPath never throws on any string', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => expect(typeof isKbConceptPath(text)).toBe('boolean')),
     );
   });
-  test('index paths of a concept path stay in its scope and subject', () => {
-    fc.assert(
+  test('index paths of a concept path stay in its scope and subject', async () => {
+    await fc.assert(
       fc.property(conceptPath, (path) => {
         const [scope, subject] = path.split('/');
         expect(conceptIndexPath(path)).toBe(`${scope}/${subject}/index.md`);
@@ -30,16 +30,16 @@ describe('concept properties', () => {
       }),
     );
   });
-  test('merging an entry that is already listed leaves the index unchanged', () => {
-    fc.assert(
+  test('merging an entry that is already listed leaves the index unchanged', async () => {
+    await fc.assert(
       fc.property(word, entry, (title, child) => {
         const merged = mergedDirectoryIndex(undefined, title, child);
         expect(mergedDirectoryIndex(merged, title, child)).toBe(merged);
       }),
     );
   });
-  test('a rendered index lists each entry once, sorted', () => {
-    fc.assert(
+  test('a rendered index lists each entry once, sorted', async () => {
+    await fc.assert(
       fc.property(
         word,
         fc.uniqueArray(entry, { comparator: (a, b) => a.path === b.path }),
@@ -56,8 +56,8 @@ describe('concept properties', () => {
       ),
     );
   });
-  test('linkTarget always renders a markdown link tail', () => {
-    fc.assert(
+  test('linkTarget always renders a markdown link tail', async () => {
+    await fc.assert(
       fc.property(conceptPath, conceptPath, (from, to) =>
         expect(linkTarget(from, to)).toMatch(/^\]\(.+\)$/u),
       ),

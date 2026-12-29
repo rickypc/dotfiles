@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   classifyFile,
   DEFAULT_OPTIONS,
@@ -19,8 +19,8 @@ const modes = [
 ];
 
 describe('reflow file properties', () => {
-  test.each(modes)('$name: reflowing twice equals reflowing once', ({ partial }) => {
-    fc.assert(
+  test.each(modes)('$name: reflowing twice equals reflowing once', async ({ partial }) => {
+    await fc.assert(
       fc.property(prose, (text) =>
         expect(reflowText(reflowText(text, partial).output, partial).output).toBe(
           reflowText(text, partial).output,
@@ -31,8 +31,8 @@ describe('reflow file properties', () => {
 
   test.each(modes)(
     '$name: reflow keeps the word sequence and passes the invariants',
-    ({ partial }) => {
-      fc.assert(
+    async ({ partial }) => {
+      await fc.assert(
         fc.property(prose, (text) => {
           const { output } = reflowText(text, partial);
           expect(output.split(/\s+/u).filter(Boolean)).toEqual(text.split(/\s+/u).filter(Boolean));
@@ -42,8 +42,8 @@ describe('reflow file properties', () => {
     },
   );
 
-  test('band mode leaves no line over the width for plain words', () => {
-    fc.assert(
+  test('band mode leaves no line over the width for plain words', async () => {
+    await fc.assert(
       fc.property(prose, (text) =>
         expect(
           reflowText(text, { band: true })
@@ -54,8 +54,8 @@ describe('reflow file properties', () => {
     );
   });
 
-  test('classification gives one record per line and blocks resolve without throwing', () => {
-    fc.assert(
+  test('classification gives one record per line and blocks resolve without throwing', async () => {
+    await fc.assert(
       fc.property(prose, (text) => {
         const records = classifyFile(text);
         expect(records.length).toBe(text.split('\n').length - 1 || records.length);

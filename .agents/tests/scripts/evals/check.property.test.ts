@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   baselinePathFor,
   compareSignals,
@@ -30,30 +30,30 @@ const signals = fc.record({
 });
 const word = fc.stringMatching(/^[a-z]{1,8}$/u);
 describe('check properties', () => {
-  test('compareSignals of a measurement with itself reports no drop or growth', () => {
-    fc.assert(
+  test('compareSignals of a measurement with itself reports no drop or growth', async () => {
+    await fc.assert(
       fc.property(signals, (value) =>
         expect(compareSignals(value, value).every((line) => line.includes('floor'))).toBe(true),
       ),
     );
   });
-  test('parseSignals round-trips valid signals', () => {
-    fc.assert(
+  test('parseSignals round-trips valid signals', async () => {
+    await fc.assert(
       fc.property(signals, (value) =>
         expect(parseSignals(JSON.stringify(value), 'x')).toEqual(value),
       ),
     );
   });
-  test('parseSignals throws only an Error on any string', () => {
-    fc.assert(
+  test('parseSignals throws only an Error on any string', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => {
         const error = errorOf(() => parseSignals(text, 'x'));
         expect(error === undefined || error instanceof Error).toBe(true);
       }),
     );
   });
-  test('baselinePathFor is deterministic and under the agents root', () => {
-    fc.assert(
+  test('baselinePathFor is deterministic and under the agents root', async () => {
+    await fc.assert(
       fc.property(word, word, (root, skill) => {
         expect(baselinePathFor(`/${root}`, skill)).toBe(
           `/${root}/corpus/skills/${skill}/baseline.json`,
@@ -61,8 +61,8 @@ describe('check properties', () => {
       }),
     );
   });
-  test('renderCheck names the skill for either verdict', () => {
-    fc.assert(
+  test('renderCheck names the skill for either verdict', async () => {
+    await fc.assert(
       fc.property(word, fc.boolean(), (skill, ok) =>
         expect(
           renderCheck({ baselinePath: 'b', currentPath: 'c', ok, regressions: ['r'], skill }),

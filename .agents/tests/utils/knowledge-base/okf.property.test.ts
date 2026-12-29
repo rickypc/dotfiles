@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   parseOkfConcept,
   renderOkfConcept,
@@ -27,8 +27,8 @@ const thrownBy = (run: () => unknown): unknown => {
 };
 
 describe('okf properties', () => {
-  test('rendering then parsing returns the metadata', () => {
-    fc.assert(
+  test('rendering then parsing returns the metadata', async () => {
+    await fc.assert(
       fc.property(metadata, text, (data, body) =>
         expect(parseOkfConcept(renderOkfConcept(data, body))).toEqual(data),
       ),
@@ -42,8 +42,8 @@ describe('okf properties', () => {
       damage: (data: Record<string, unknown>) => ({ ...data, title: undefined }),
       name: 'a missing title',
     },
-  ])('validation rejects $name', ({ damage }) => {
-    fc.assert(
+  ])('validation rejects $name', async ({ damage }) => {
+    await fc.assert(
       fc.property(metadata, (data) =>
         expect(() => validateOkfMetadata(damage(data) as never)).toThrow(
           'OKF metadata field is required',
@@ -52,8 +52,8 @@ describe('okf properties', () => {
     );
   });
 
-  test('parsing never throws anything but an Error', () => {
-    fc.assert(
+  test('parsing never throws anything but an Error', async () => {
+    await fc.assert(
       fc.property(fc.string(), (content) => {
         const thrown = thrownBy(() => parseOkfConcept(content));
         expect(thrown === undefined || thrown instanceof Error).toBe(true);

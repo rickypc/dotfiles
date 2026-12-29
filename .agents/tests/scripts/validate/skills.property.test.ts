@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { validReceiptLine } from '../../../scripts/validate/skills.js';
 
 describe('validReceiptLine properties', () => {
-  test('reports every count in a passed line', () => {
-    fc.assert(
+  test('reports every count in a passed line', async () => {
+    await fc.assert(
       fc.property(
         fc.nat(),
         fc.nat(),

@@ -32,14 +32,20 @@ export interface SkillTestsRequest {
   readonly triggerQueries: readonly TriggerQuery[];
 }
 export const estimateDocumentTokens = (text: string): number => Math.ceil(text.length / 4);
-/** The text that says why a row has no answer, or undefined when the reader answered it. */
+/**
+ * The text that says why a row has no answer, or undefined when the reader answered it.
+ *
+ * Promptfoo writes a failed assertion into the row's `error`, beside a provider or host failure,
+ * so the reply decides: a non-empty reply is an answer the run scored, right or wrong. Only a
+ * failed row with no reply at all is a broken run.
+ */
 const missingAnswer = (row: ResultRow): string | undefined => {
-  const reason = row.error ?? row.response?.error;
-  if (reason !== undefined && reason !== '') {
-    return reason;
-  }
   const output = row.response?.output;
-  return typeof output === 'string' && output.trim() !== '' ? undefined : 'the reply was empty';
+  if (typeof output === 'string' && output.trim() !== '') {
+    return undefined;
+  }
+  const reason = row.error ?? row.response?.error;
+  return reason === undefined || reason === '' ? 'the reply was empty' : reason;
 };
 /** Totals the result rows of a skill measurement into its three signals. */
 export const signalsOf = (rows: readonly ResultRow[], documentText: string): Signals => {

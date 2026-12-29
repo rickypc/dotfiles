@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { catalogDocument, parseQueries, triggerConfig } from '../../../scripts/evals/trigger.js';
 
 const errorOf = (run: () => unknown): unknown => {
@@ -32,16 +32,16 @@ const request = {
   skill: 'demo',
 };
 describe('trigger properties', () => {
-  test('parseQueries returns serialized live queries and drops retired ones', () => {
-    fc.assert(
+  test('parseQueries returns serialized live queries and drops retired ones', async () => {
+    await fc.assert(
       fc.property(queries, (live) => {
         const retired = { id: 'old', query: 'q', retired: true, should_trigger: false };
         expect(parseQueries(JSON.stringify({ queries: [...live, retired] }))).toEqual(live);
       }),
     );
   });
-  test('catalogDocument lists every entry once', () => {
-    fc.assert(
+  test('catalogDocument lists every entry once', async () => {
+    await fc.assert(
       fc.property(entries, (catalog) =>
         expect(
           catalogDocument(catalog)
@@ -51,8 +51,8 @@ describe('trigger properties', () => {
       ),
     );
   });
-  test('triggerConfig builds one test per query in order', () => {
-    fc.assert(
+  test('triggerConfig builds one test per query in order', async () => {
+    await fc.assert(
       fc.property(queries, (live) =>
         expect(triggerConfig(request, live).tests.map((test) => test.description)).toEqual(
           live.map(({ id }) => id),
@@ -60,8 +60,8 @@ describe('trigger properties', () => {
       ),
     );
   });
-  test('parseQueries throws only an Error on any string', () => {
-    fc.assert(
+  test('parseQueries throws only an Error on any string', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => {
         const error = errorOf(() => parseQueries(text));
         expect(error === undefined || error instanceof Error).toBe(true);

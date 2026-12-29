@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   createReceipt,
   failedCheckNames,
@@ -27,15 +27,15 @@ const receipt = checks.map((list) => ({
   state: 'ok',
 }));
 describe('receipt properties', () => {
-  test('receiptPasses holds exactly when no check failed or blocked', () => {
-    fc.assert(
+  test('receiptPasses holds exactly when no check failed or blocked', async () => {
+    await fc.assert(
       fc.property(receipt, (value) =>
         expect(receiptPasses(value)).toBe(failedCheckNames(value).length === 0),
       ),
     );
   });
-  test('createReceipt preserves the checks of a valid receipt', () => {
-    fc.assert(
+  test('createReceipt preserves the checks of a valid receipt', async () => {
+    await fc.assert(
       fc.property(receipt, (value) => expect(createReceipt(value).checks).toEqual(value.checks)),
     );
   });

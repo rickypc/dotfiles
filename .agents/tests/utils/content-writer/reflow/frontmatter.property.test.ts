@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   fmEntries,
   normalizeFrontmatter,
@@ -14,8 +14,8 @@ const document = fc
   .map(([front, body]) => ['---', ...front, '---', ...body]);
 
 describe('frontmatter properties', () => {
-  test('splitting then rejoining reproduces the input', () => {
-    fc.assert(
+  test('splitting then rejoining reproduces the input', async () => {
+    await fc.assert(
       fc.property(document, (lines) => {
         const text = lines.join('\n');
         const split = splitFrontmatter(text);
@@ -24,8 +24,8 @@ describe('frontmatter properties', () => {
     );
   });
 
-  test('text without a leading delimiter has no frontmatter', () => {
-    fc.assert(
+  test('text without a leading delimiter has no frontmatter', async () => {
+    await fc.assert(
       fc.property(
         line.filter((value) => value.trim() !== '---'),
         (first) => expect(splitFrontmatter(first)).toBeNull(),
@@ -46,12 +46,12 @@ describe('frontmatter properties', () => {
         expect(normalizeFrontmatter(lines, options)).toEqual(normalizeFrontmatter(lines, options)),
       name: 'the result is deterministic',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(document, (lines) => check(lines)));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(document, (lines) => check(lines)));
   });
 
-  test('every entry of a frontmatter block is non-empty', () => {
-    fc.assert(
+  test('every entry of a frontmatter block is non-empty', async () => {
+    await fc.assert(
       fc.property(fc.array(line, { maxLength: 6 }), (front) =>
         expect(fmEntries(front).every((entry) => entry.length > 0)).toBe(true),
       ),

@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realOs from 'node:os';
 import * as path from 'node:path';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import realMatter from 'gray-matter';
 
 mock.module('node:path', () => path);
@@ -32,8 +32,8 @@ const outcomeKind = (run: () => unknown): string => {
 };
 
 describe('skill-manager properties', () => {
-  test('link targets are non-empty strings found in the source', () => {
-    fc.assert(
+  test('link targets are non-empty strings found in the source', async () => {
+    await fc.assert(
       fc.property(markdown, (source) => {
         const targets = localMarkdownLinkTargets(source);
         expect(targets.every((target) => target !== '' && source.includes(target))).toBe(true);
@@ -41,8 +41,8 @@ describe('skill-manager properties', () => {
     );
   });
 
-  test('a generated link is always extracted', () => {
-    fc.assert(
+  test('a generated link is always extracted', async () => {
+    await fc.assert(
       fc.property(name, (target) =>
         expect(localMarkdownLinkTargets(`[a](${target}.md)`)).toEqual([`${target}.md`]),
       ),
@@ -52,8 +52,8 @@ describe('skill-manager properties', () => {
   test.each([
     { name: 'parseSkillRubric', run: (text: string) => parseSkillRubric(text) },
     { name: 'parseMatrixJsonl', run: (text: string) => parseMatrixJsonl(text) },
-  ])('$name only returns or throws an Error for any string', ({ run }) => {
-    fc.assert(
+  ])('$name only returns or throws an Error for any string', async ({ run }) => {
+    await fc.assert(
       fc.property(fc.string(), (text) => expect(outcomeKind(() => run(text))).not.toBe('untyped')),
     );
   });
@@ -66,8 +66,8 @@ describe('skill-manager properties', () => {
       name: 'a negated rule restores the file',
       rules: (file: string) => `${file}\n!${file}`,
     },
-  ])('ignoredByAgentsGitignore: $name', ({ rules, expected }) => {
-    fc.assert(
+  ])('ignoredByAgentsGitignore: $name', async ({ rules, expected }) => {
+    await fc.assert(
       fc.property(name, (file) =>
         expect(ignoredByAgentsGitignore('/root', `/root/${file}`, rules(file))).toBe(expected),
       ),

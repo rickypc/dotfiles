@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   type ClaimSource,
   type ContentBrief,
@@ -37,8 +37,8 @@ const thrown = (run: () => unknown): boolean => {
   }
 };
 describe('content-writer properties', () => {
-  test('a complete brief validates and its outline lists the objective once', () => {
-    fc.assert(
+  test('a complete brief validates and its outline lists the objective once', async () => {
+    await fc.assert(
       fc.property(brief, (value) => {
         expect(() => validateContentBrief(value)).not.toThrow();
         expect(renderContentOutline(value)).toBe(renderContentOutline(value));
@@ -46,8 +46,8 @@ describe('content-writer properties', () => {
       }),
     );
   });
-  test('a blank brief field is always refused', () => {
-    fc.assert(
+  test('a blank brief field is always refused', async () => {
+    await fc.assert(
       fc.property(brief, fc.constantFrom('audience', 'scope', 'tone'), (value, field) =>
         expect(
           thrown(() => validateContentBrief({ ...value, [field]: '  ' } as ContentBrief)),
@@ -55,8 +55,8 @@ describe('content-writer properties', () => {
       ),
     );
   });
-  test('canSupportClaim needs an https url and a non-discovery class', () => {
-    fc.assert(
+  test('canSupportClaim needs an https url and a non-discovery class', async () => {
+    await fc.assert(
       fc.property(word, (name) => {
         expect(canSupportClaim(source(`https://${name}.test`, name))).toBe(true);
         expect(canSupportClaim(source(`http://${name}.test`, name))).toBe(false);
@@ -66,8 +66,8 @@ describe('content-writer properties', () => {
       }),
     );
   });
-  test('validateRefreshInventory passes only when every item is complete', () => {
-    fc.assert(
+  test('validateRefreshInventory passes only when every item is complete', async () => {
+    await fc.assert(
       fc.property(
         fc.record({
           citations: fc.boolean(),
@@ -83,8 +83,8 @@ describe('content-writer properties', () => {
       ),
     );
   });
-  test('a package whose claim appears in the draft with a good source validates', () => {
-    fc.assert(
+  test('a package whose claim appears in the draft with a good source validates', async () => {
+    await fc.assert(
       fc.property(brief, word, word, (value, name, statement) => {
         const url = `https://${name}.test`;
         const content = {

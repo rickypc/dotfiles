@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realOs from 'node:os';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 mock.module('node:os', () => ({ ...realOs, homedir: mock(() => '/test-home') }));
 
@@ -28,8 +28,8 @@ describe('evaluation-paths properties', () => {
         expect(agentsRootFor(`/${[...head, ...tail].join('/')}`)).toBeUndefined(),
       name: 'a path without .agents has no root',
     },
-  ])('agentsRootFor: $name', ({ check }) => {
-    fc.assert(
+  ])('agentsRootFor: $name', async ({ check }) => {
+    await fc.assert(
       fc.property(
         fc.array(segment, { maxLength: 3, minLength: 1 }),
         fc.array(segment, { maxLength: 3, minLength: 1 }),
@@ -50,8 +50,8 @@ describe('evaluation-paths properties', () => {
       expected: false,
       name: 'rejects a lookalike sibling',
     },
-  ])('isWithin $name', ({ build, expected }) => {
-    fc.assert(
+  ])('isWithin $name', async ({ build, expected }) => {
+    await fc.assert(
       fc.property(fc.array(segment, { maxLength: 3, minLength: 1 }), (parts) => {
         const [path, root] = build(`/${parts.join('/')}`) as [string, string];
         expect(isWithin(path, root)).toBe(expected);
@@ -59,11 +59,11 @@ describe('evaluation-paths properties', () => {
     );
   });
 
-  test('skillNameFor returns a valid directory name and rejects others', () => {
-    fc.assert(
+  test('skillNameFor returns a valid directory name and rejects others', async () => {
+    await fc.assert(
       fc.property(skillName, (name) => expect(skillNameFor(`/some/dir/${name}`)).toBe(name)),
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.stringMatching(/^[A-Z_ ]{1,6}$/u), (name) =>
         expect(() => skillNameFor(`/some/dir/${name}`)).toThrow('lowercase letters'),
       ),

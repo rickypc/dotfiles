@@ -130,7 +130,7 @@ class FakeDatabase {
     closed.push(this);
   }
 
-  exec(sql: string): void {
+  run(sql: string): void {
     this.schemaLog.push(sql);
   }
 

@@ -1,11 +1,10 @@
 ---
 name: playwright-test-generator
 description: >-
-  This skill authors browser tests; it never runs them. Use it to write new, retained Playwright
-  acceptance tests for a user-facing web UI: lock down a layout bug at a viewport, keep end-to-end
-  coverage of a user flow in real browsers or add a page-speed budget test, written into the project
-  from accepted criteria. Running a suite, debugging existing tests, Cypress, unit tests and UI
-  design are not its work.
+  Use to write new, retained Playwright acceptance tests for a user-facing web UI: lock down a
+  layout bug at a viewport, keep end-to-end coverage of a user flow in real browsers or add a
+  page-speed budget test, written into the project from accepted criteria. It never runs tests:
+  running a suite, debugging existing tests, Cypress, unit tests and UI design are not its work.
 argument-hint: <criteria> <project-root> <playwright-runner>
 ---
 

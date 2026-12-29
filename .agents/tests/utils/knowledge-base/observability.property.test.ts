@@ -3,7 +3,7 @@ import { describe, expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
 import * as realFsPromises from 'node:fs/promises';
 import * as realPath from 'node:path';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import * as realMatrix from '../../../scripts/evals/engine/matrix.js';
 
 const matrixPath = new URL('../../../scripts/evals/engine/matrix.ts', import.meta.url).pathname;
@@ -55,16 +55,16 @@ describe('observability properties', () => {
   test.each([
     { event: outcomeEvent, name: 'a session outcome event' },
     { event: feedbackEvent, name: 'a user feedback event' },
-  ])('parseAccessEvent round-trips $name through JSON', ({ event }) => {
-    fc.assert(
+  ])('parseAccessEvent round-trips $name through JSON', async ({ event }) => {
+    await fc.assert(
       fc.property(event, (value) =>
         expect(parseAccessEvent(JSON.parse(JSON.stringify(value)))).toEqual(value),
       ),
     );
   });
 
-  test('parseAccessEvent on any value returns an event or throws an Error', () => {
-    fc.assert(
+  test('parseAccessEvent on any value returns an event or throws an Error', async () => {
+    await fc.assert(
       fc.property(fc.anything(), (value) => {
         const thrown = thrownBy(() => parseAccessEvent(value));
         expect(thrown === undefined || thrown instanceof Error).toBe(true);
@@ -80,8 +80,8 @@ describe('observability properties', () => {
         throw new Error('invalid');
       },
     },
-  ])('judgeKnowledgeAdmission is deterministic and total with $name', ({ validator }) => {
-    fc.assert(
+  ])('judgeKnowledgeAdmission is deterministic and total with $name', async ({ validator }) => {
+    await fc.assert(
       fc.property(admissionInput, (input) => {
         const receipt = judgeKnowledgeAdmission(input, validator);
         expect(judgeKnowledgeAdmission(input, validator)).toEqual(receipt);
@@ -91,8 +91,8 @@ describe('observability properties', () => {
     );
   });
 
-  test('a rejecting validator never admits', () => {
-    fc.assert(
+  test('a rejecting validator never admits', async () => {
+    await fc.assert(
       fc.property(admissionInput, (input) => {
         const reject = (): void => {
           throw new Error('invalid');
@@ -102,8 +102,8 @@ describe('observability properties', () => {
     );
   });
 
-  test('the ledger path sits under the root and is deterministic', () => {
-    fc.assert(
+  test('the ledger path sits under the root and is deterministic', async () => {
+    await fc.assert(
       fc.property(fc.array(word, { maxLength: 3, minLength: 1 }), (parts) => {
         const root = `/${parts.join('/')}`;
         expect(accessLedgerPathFor(root)).toBe(`${root}/.knowledge-base/telemetry.sqlite`);

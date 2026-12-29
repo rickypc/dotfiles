@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realFs from 'node:fs/promises';
 import * as realPath from 'node:path';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import realMatter from 'gray-matter';
 import * as realConsistency from '../../../scripts/plans/aidp-consistency.js';
 import * as realCli from '../../../utils/cli/index.js';
@@ -89,8 +89,8 @@ const lineFor = (
     why: generated.why,
     ...overrides,
   });
-const property = (arbitrary: fc.IPropertyWithHooks<[unknown]> | fc.IProperty<unknown>): void =>
-  fc.assert(arbitrary as fc.IPropertyWithHooks<[unknown]>, { numRuns: 60 });
+const property = async <Ts>(arbitrary: fc.Property<Ts>): Promise<void> =>
+  await fc.assert(arbitrary, { numRuns: 60 });
 
 const withExtra = (extra: readonly string[]): string => {
   const at = validPlanLines.findIndex((line) => line.startsWith('- [ ] S5 |'));
@@ -98,8 +98,8 @@ const withExtra = (extra: readonly string[]): string => {
 };
 
 describe('valid plans', () => {
-  test('a generated chain of valid steps always validates', () => {
-    property(
+  test('a generated chain of valid steps always validates', async () => {
+    await property(
       fc.property(fc.array(stepFields, { maxLength: 4, minLength: 1 }), (list) => {
         const extra = list.map((generated, index) =>
           lineFor(`S${index + 6}`, `S${index + 5}`, generated),
@@ -138,8 +138,8 @@ describe('single grammar violations', () => {
       'duplicates or does not ascend',
     ],
   ];
-  test.each(cases)('%s is reported', (_name, mutate, message) => {
-    property(
+  test.each(cases)('%s is reported', async (_name, mutate, message) => {
+    await property(
       fc.property(stepFields, (generated) => {
         const line = mutate(lineFor('S6', 'S5', generated), 'S6');
         const issues = issuesOf(withExtra([line]));
@@ -162,8 +162,8 @@ describe('single grammar violations', () => {
       'git allows only',
     ],
   ];
-  test.each(commandCases)('%s is reported', (_name, cmd, message) => {
-    property(
+  test.each(commandCases)('%s is reported', async (_name, cmd, message) => {
+    await property(
       fc.property(stepFields, cmd, (generated, command) => {
         const issues = issuesOf(
           withExtra([lineFor('S6', 'S5', generated, { cmd: command, expect: 'exit 0' })]),
@@ -183,15 +183,15 @@ describe('content equal to an Object.prototype member name', () => {
   );
 });
 describe('arbitrary input', () => {
-  test('validation only returns or throws the validation error for any text', () => {
-    property(
+  test('validation only returns or throws the validation error for any text', async () => {
+    await property(
       fc.property(fc.string(), fc.boolean(), (text, resume) => {
         expect(issuesOf(text, resume)).not.toContain('THROWN');
       }),
     );
   });
-  test('validation of text shaped like a plan never throws another error', () => {
-    property(
+  test('validation of text shaped like a plan never throws another error', async () => {
+    await property(
       fc.property(fc.array(fc.string(), { maxLength: 8 }), (lines) => {
         const content = [...validPlanLines.slice(0, 40), ...lines].join('\n');
         expect(issuesOf(content)).not.toContain('THROWN');

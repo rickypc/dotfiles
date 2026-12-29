@@ -1,5 +1,5 @@
 import { describe, expect, mock, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 mock.module('./contracts.js', () => ({}));
 mock.module('./process.js', () => ({}));
@@ -19,7 +19,7 @@ const mutated = (item: { code: string }): boolean => item.code[1] !== ' ';
 describe('protected config check properties', () => {
   test('passes exactly when no entry has a worktree mutation', async () => {
     await fc.assert(
-      fc.asyncProperty(entries, async (list) => {
+      fc.property(entries, async (list) => {
         const receipt = await checkImmutableAgentsConfig(
           executorFor(list.map(lineOf).join('\n')),
           '/agents',
@@ -31,7 +31,7 @@ describe('protected config check properties', () => {
 
   test('the reported paths are the mutated paths in order', async () => {
     await fc.assert(
-      fc.asyncProperty(entries, async (list) => {
+      fc.property(entries, async (list) => {
         const receipt = await checkImmutableAgentsConfig(
           executorFor(list.map(lineOf).join('\n')),
           '/agents',
@@ -43,7 +43,7 @@ describe('protected config check properties', () => {
 
   test('a git failure always fails and reports the exit code', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.integer({ max: 255, min: 1 }), async (code) => {
+      fc.property(fc.integer({ max: 255, min: 1 }), async (code) => {
         const receipt = await checkImmutableAgentsConfig(executorFor('', code), '/agents');
         expect(receipt.status).toBe('failed');
         expect(receipt.detail).toContain(`code ${code}`);

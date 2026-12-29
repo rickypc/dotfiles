@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   casesFor,
   evaluateMatrix,
@@ -33,23 +33,23 @@ const cases = fc.uniqueArray(matrixCase, {
 });
 const evidence = (text: string) => ({ delegatedChecks: {}, ownedFiles: new Set<string>(), text });
 describe('matrix properties', () => {
-  test('normalizedText is idempotent and leaves no double spaces', () => {
-    fc.assert(
+  test('normalizedText is idempotent and leaves no double spaces', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => {
         expect(normalizedText(normalizedText(text))).toBe(normalizedText(text));
         expect(normalizedText(text)).not.toMatch(/\s\s/u);
       }),
     );
   });
-  test('the fingerprint ignores case order and is stable', () => {
-    fc.assert(
+  test('the fingerprint ignores case order and is stable', async () => {
+    await fc.assert(
       fc.property(cases, (list) => {
         expect(matrixFingerprintFor([...list].reverse())).toBe(matrixFingerprintFor(list));
       }),
     );
   });
-  test('the fingerprint ignores whitespace-only changes in the evidence text', () => {
-    fc.assert(
+  test('the fingerprint ignores whitespace-only changes in the evidence text', async () => {
+    await fc.assert(
       fc.property(word, word, (left, right) =>
         expect(evidenceSearchText(`${left}   ${right}`, '')).toBe(
           evidenceSearchText(`${left} ${right}`, ''),
@@ -57,8 +57,8 @@ describe('matrix properties', () => {
       ),
     );
   });
-  test('casesFor returns only the requested visibility', () => {
-    fc.assert(
+  test('casesFor returns only the requested visibility', async () => {
+    await fc.assert(
       fc.property(
         cases,
         fc.constantFrom('candidate' as const, 'challenge' as const),
@@ -69,8 +69,8 @@ describe('matrix properties', () => {
       ),
     );
   });
-  test('evaluateMatrix is deterministic with one result per assertion', () => {
-    fc.assert(
+  test('evaluateMatrix is deterministic with one result per assertion', async () => {
+    await fc.assert(
       fc.property(cases, fc.string(), (list, text) => {
         const results = evaluateMatrix(list as MatrixCase[], evidence(text));
         expect(evaluateMatrix(list as MatrixCase[], evidence(text))).toEqual(results);
@@ -78,8 +78,8 @@ describe('matrix properties', () => {
       }),
     );
   });
-  test('validateMatrix accepts generated complete matrices', () => {
-    fc.assert(
+  test('validateMatrix accepts generated complete matrices', async () => {
+    await fc.assert(
       fc.property(cases, (list) =>
         expect(() => validateMatrix(list as MatrixCase[])).not.toThrow(),
       ),

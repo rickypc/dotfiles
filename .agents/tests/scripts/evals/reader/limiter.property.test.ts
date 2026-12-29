@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { createLimiter } from '../../../../scripts/evals/reader/limiter.js';
 
 const pause = async (): Promise<void> => {
@@ -9,7 +9,7 @@ const pause = async (): Promise<void> => {
 describe('createLimiter properties', () => {
   test('running tasks never exceed the limit and every task runs once', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ max: 4, min: 1 }),
         fc.integer({ max: 12, min: 0 }),
         async (limit, count) => {
@@ -37,8 +37,8 @@ describe('createLimiter properties', () => {
       ),
     );
   });
-  test('a negative or fractional limit is refused', () => {
-    fc.assert(
+  test('a negative or fractional limit is refused', async () => {
+    await fc.assert(
       fc.property(
         fc.oneof(fc.integer({ max: -1 }), fc.double({ noInteger: true, noNaN: true })),
         (limit) => expect(() => createLimiter({ limit })).toThrow(),

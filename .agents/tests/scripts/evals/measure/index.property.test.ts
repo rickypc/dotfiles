@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { measureSkills, renderMeasure } from '../../../../scripts/evals/measure/index.js';
 
 const word = fc.stringMatching(/^[a-z]{1,8}$/u);
@@ -16,7 +16,7 @@ const dependencies = {
 describe('measure properties', () => {
   test('measureSkills reports one measurement per skill in input order', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.uniqueArray(word), async (skills) => {
+      fc.property(fc.uniqueArray(word), async (skills) => {
         const receipt = await measureSkills(skills, dependencies);
         expect(receipt.skills.map((entry) => entry.skill)).toEqual(skills);
         expect(receipt.ok).toBe(true);
@@ -25,7 +25,7 @@ describe('measure properties', () => {
   });
   test('renderMeasure is deterministic and mentions every skill', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uniqueArray(word),
         fc.constantFrom('train' as const, 'validation' as const),
         async (skills, split) => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   listKbScopeIndexes,
   maxKnowledgeBaseBatchSize,
@@ -16,7 +16,7 @@ const fileSystemOf = (entries: readonly { name: string; directory: boolean }[]):
 describe('listKbScopeIndexes properties', () => {
   test('lists directories only, sorted, without shared', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.array(fc.record({ directory: fc.boolean(), name }), { maxLength: 8 }),
         async (entries) => {
           const listed = await listKbScopeIndexes(fileSystemOf(entries), '/kb');

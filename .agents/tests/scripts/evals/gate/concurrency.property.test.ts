@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   hostCommandArguments,
   planConcurrency,
@@ -8,8 +8,8 @@ import {
 const bytes = fc.integer({ max: 1_000_000_000_000, min: 0 });
 const estimate = fc.integer({ max: 100_000_000_000, min: 1 });
 describe('concurrency properties', () => {
-  test('planned instances are non-decreasing in free memory and within the ceiling', () => {
-    fc.assert(
+  test('planned instances are non-decreasing in free memory and within the ceiling', async () => {
+    await fc.assert(
       fc.property(bytes, bytes, estimate, (free, extra, cost) => {
         const smaller = planConcurrency({ freeBytes: free, instanceEstimateBytes: cost });
         const larger = planConcurrency({ freeBytes: free + extra, instanceEstimateBytes: cost });
@@ -18,24 +18,24 @@ describe('concurrency properties', () => {
       }),
     );
   });
-  test('the client batch stays within its floor and ceiling', () => {
-    fc.assert(
+  test('the client batch stays within its floor and ceiling', async () => {
+    await fc.assert(
       fc.property(bytes, estimate, (free, cost) => {
         const { clientBatch } = planConcurrency({ freeBytes: free, instanceEstimateBytes: cost });
         expect(clientBatch >= 2 && clientBatch <= 4).toBe(true);
       }),
     );
   });
-  test('a negative free figure or a non-positive estimate is refused', () => {
-    fc.assert(
+  test('a negative free figure or a non-positive estimate is refused', async () => {
+    await fc.assert(
       fc.property(fc.integer({ max: -1 }), (bad) => {
         expect(() => planConcurrency({ freeBytes: bad, instanceEstimateBytes: 1 })).toThrow();
         expect(() => planConcurrency({ freeBytes: 1, instanceEstimateBytes: bad })).toThrow();
       }),
     );
   });
-  test('hostCommandArguments carries each option value after its flag', () => {
-    fc.assert(
+  test('hostCommandArguments carries each option value after its flag', async () => {
+    await fc.assert(
       fc.property(fc.nat(), fc.nat(), (instances, capacity) => {
         const args = hostCommandArguments({
           capacity,

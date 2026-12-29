@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 await import('../../helper/fs-mock.js');
 const { knowledgeBaseInspectionCall, parseKnowledgeBaseInspectionJsonl } = await import(
@@ -42,8 +42,8 @@ const thrownBy = (run: () => unknown): unknown => {
 };
 
 describe('inspection properties', () => {
-  test('JSONL of generated operations parses back equal', () => {
-    fc.assert(
+  test('JSONL of generated operations parses back equal', async () => {
+    await fc.assert(
       fc.property(fc.array(operation, { maxLength: 5, minLength: 1 }), (operations) => {
         expect(
           parseKnowledgeBaseInspectionJsonl(
@@ -54,8 +54,8 @@ describe('inspection properties', () => {
     );
   });
 
-  test('every operation renders a backend call for its project', () => {
-    fc.assert(
+  test('every operation renders a backend call for its project', async () => {
+    await fc.assert(
       fc.property(text, operation, (project, entry) => {
         const call = knowledgeBaseInspectionCall(project, entry);
         expect(call.tool.length).toBeGreaterThan(0);
@@ -64,8 +64,8 @@ describe('inspection properties', () => {
     );
   });
 
-  test('any string either parses or throws an Error', () => {
-    fc.assert(
+  test('any string either parses or throws an Error', async () => {
+    await fc.assert(
       fc.property(fc.string(), (source) => {
         const thrown = thrownBy(() => parseKnowledgeBaseInspectionJsonl(source));
         expect(thrown === undefined || thrown instanceof Error).toBe(true);

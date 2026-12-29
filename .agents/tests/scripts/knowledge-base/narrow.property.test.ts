@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   highlightOf,
   MAX_CONCEPTS,
@@ -17,8 +17,8 @@ const match = fc.record({
   type: word,
 });
 describe('narrow properties', () => {
-  test('highlightOf is a substring of the content or empty and bounded', () => {
-    fc.assert(
+  test('highlightOf is a substring of the content or empty and bounded', async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.string(), (content, query) => {
         const highlight = highlightOf(content, query);
         expect(highlight === '' || content.includes(highlight.trimEnd())).toBe(true);
@@ -28,7 +28,7 @@ describe('narrow properties', () => {
   });
   test('narrowConcepts returns at most the concept ceiling and counts the rest', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.array(match, { maxLength: 8 }), word, async (matches, query) => {
+      fc.property(fc.array(match, { maxLength: 8 }), word, async (matches, query) => {
         const { receipt, shown } = await narrowConcepts(fileSystem, {
           kbRoot: '/kb',
           matches: matches as never,
@@ -41,8 +41,8 @@ describe('narrow properties', () => {
       }),
     );
   });
-  test('renderNarrow is deterministic', () => {
-    fc.assert(
+  test('renderNarrow is deterministic', async () => {
+    await fc.assert(
       fc.property(
         word,
         fc.array(word, { minLength: 1 }),

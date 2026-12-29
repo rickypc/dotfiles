@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { type JsonPathApi, writeJson } from '../../../scripts/knowledge-base/write-json.js';
 import type { FileSystem } from '../../../utils/filesystem.js';
 
@@ -27,7 +27,7 @@ const value = fc.jsonValue({ maxDepth: 3 }).map((entry) => JSON.parse(JSON.strin
 describe('writeJson properties', () => {
   test('the written file parses back to the written value', async () => {
     await fc.assert(
-      fc.asyncProperty(value, async (entry) => {
+      fc.property(value, async (entry) => {
         const { dependencies, writes } = harness();
         await writeJson('/tmp-root/out.json', JSON.stringify(entry), dependencies);
         expect(JSON.parse(writes[0] ?? '')).toEqual(entry);
@@ -36,7 +36,7 @@ describe('writeJson properties', () => {
   });
   test('an output path outside the temporary root writes nothing', async () => {
     await fc.assert(
-      fc.asyncProperty(value, async (entry) => {
+      fc.property(value, async (entry) => {
         const { dependencies, writes } = harness();
         await writeJson('/elsewhere/out.json', JSON.stringify(entry), dependencies).catch(
           () => undefined,

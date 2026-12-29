@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   canonicalTestPathFor,
   convertJestToBun,
@@ -22,8 +22,8 @@ const thrownBy = (run: () => unknown): unknown => {
   }
 };
 describe('bun-test-generator properties', () => {
-  test('testPathFor is deterministic, under tests, and ends with .test.ts', () => {
-    fc.assert(
+  test('testPathFor is deterministic, under tests, and ends with .test.ts', async () => {
+    await fc.assert(
       fc.property(
         word,
         fc.array(word, { maxLength: 3, minLength: 1 }),
@@ -37,8 +37,8 @@ describe('bun-test-generator properties', () => {
       ),
     );
   });
-  test('projectRootFor picks the deepest package root and canonicalTestPathFor follows it', () => {
-    fc.assert(
+  test('projectRootFor picks the deepest package root and canonicalTestPathFor follows it', async () => {
+    await fc.assert(
       fc.property(word, word, (outer, inner) => {
         const sut = `/${outer}/${inner}/src/file.ts`;
         const manifests = [`/${outer}/package.json`, `/${outer}/${inner}/package.json`];
@@ -62,16 +62,16 @@ describe('bun-test-generator properties', () => {
       name: 'externalModuleSpecifiersFor',
       run: (text: string) => externalModuleSpecifiersFor(text),
     },
-  ])('$name throws only an Error on any source string', ({ run }) => {
-    fc.assert(
+  ])('$name throws only an Error on any source string', async ({ run }) => {
+    await fc.assert(
       fc.property(fc.string(), (source) => {
         const error = thrownBy(() => run(source));
         expect(error === undefined || error instanceof Error).toBe(true);
       }),
     );
   });
-  test('convertJestToBun output imports from bun:test and drops @jest/globals', () => {
-    fc.assert(
+  test('convertJestToBun output imports from bun:test and drops @jest/globals', async () => {
+    await fc.assert(
       fc.property(word, (name) => {
         const converted = convertJestToBun(
           `import { test, expect, jest } from '@jest/globals';\ntest('${name}', () => expect(1).toBe(1));\n`,
@@ -81,8 +81,8 @@ describe('bun-test-generator properties', () => {
       }),
     );
   });
-  test('a template without cases is refused and a valid one renders deterministically', () => {
-    fc.assert(
+  test('a template without cases is refused and a valid one renders deterministically', async () => {
+    await fc.assert(
       fc.property(word, fc.integer(), (label, value) => {
         const template = {
           actualExpression: 'sut.value(input)',

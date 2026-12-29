@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   commandText,
   fallbackQueryTokens,
@@ -38,8 +38,8 @@ describe('search-fallback properties', () => {
       },
       name: 'identifier tokens are unique and at least three characters',
     },
-  ])('$name for any query', ({ check }) => {
-    fc.assert(fc.property(fc.string(), (query) => expect(check(query)).toBe(true)));
+  ])('$name for any query', async ({ check }) => {
+    await fc.assert(fc.property(fc.string(), (query) => expect(check(query)).toBe(true)));
   });
 
   test.each([
@@ -60,14 +60,14 @@ describe('search-fallback properties', () => {
         && new Set(files.map((file) => file.path)).size === files.length,
       name: 'stays under the cap with unique paths',
     },
-  ])('rankFallbackFiles $name', ({ check }) => {
-    fc.assert(
+  ])('rankFallbackFiles $name', async ({ check }) => {
+    await fc.assert(
       fc.property(tokenHits, (input) => expect(check(rankFallbackFiles(input))).toBe(true)),
     );
   });
 
-  test('command builders are deterministic and render as text', () => {
-    fc.assert(
+  test('command builders are deterministic and render as text', async () => {
+    await fc.assert(
       fc.property(word, word, fc.boolean(), (root, query, ignoreCase) => {
         expect(commandText(rgLiteralCommand(`/${root}`, query, ignoreCase))).toBe(
           commandText(rgLiteralCommand(`/${root}`, query, ignoreCase)),
@@ -78,8 +78,8 @@ describe('search-fallback properties', () => {
     );
   });
 
-  test('skipped attempts carry the detail for every strategy', () => {
-    fc.assert(
+  test('skipped attempts carry the detail for every strategy', async () => {
+    await fc.assert(
       fc.property(word, word, word, (root, query, detail) =>
         expect(
           skippedRgAttempts(`/${root}`, query, detail).every(

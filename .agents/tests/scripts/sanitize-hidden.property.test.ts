@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { isBinaryBuffer, renderReport, runPool } from '../../scripts/sanitize-hidden.js';
 
 const word = fc.stringMatching(/^[a-z]{1,8}$/u);
@@ -9,22 +9,22 @@ async function* generate(values: readonly string[]): AsyncGenerator<string> {
   }
 }
 describe('sanitize-hidden properties', () => {
-  test('isBinaryBuffer is true when the bytes contain a NUL', () => {
-    fc.assert(
+  test('isBinaryBuffer is true when the bytes contain a NUL', async () => {
+    await fc.assert(
       fc.property(fc.uint8Array(), fc.uint8Array(), (head, tail) =>
         expect(isBinaryBuffer(new Uint8Array([...head, 0, ...tail]))).toBe(true),
       ),
     );
   });
-  test('isBinaryBuffer is false for plain ASCII text', () => {
-    fc.assert(
+  test('isBinaryBuffer is false for plain ASCII text', async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[ -~\n]{0,60}$/u), (value) =>
         expect(isBinaryBuffer(Buffer.from(value))).toBe(false),
       ),
     );
   });
-  test('renderReport is deterministic and lists every file', () => {
-    fc.assert(
+  test('renderReport is deterministic and lists every file', async () => {
+    await fc.assert(
       fc.property(
         fc.boolean(),
         fc.array(fc.record({ bytes: fc.nat(), file: word })),
@@ -47,15 +47,11 @@ describe('sanitize-hidden properties', () => {
   });
   test('runPool runs every value once and keeps the order for any concurrency', async () => {
     await fc.assert(
-      fc.asyncProperty(
-        fc.array(word),
-        fc.integer({ max: 5, min: 1 }),
-        async (values, concurrency) => {
-          expect(
-            await runPool(generate(values), concurrency, async (value) => value.toUpperCase()),
-          ).toEqual(values.map((value) => value.toUpperCase()));
-        },
-      ),
+      fc.property(fc.array(word), fc.integer({ max: 5, min: 1 }), async (values, concurrency) => {
+        expect(
+          await runPool(generate(values), concurrency, async (value) => value.toUpperCase()),
+        ).toEqual(values.map((value) => value.toUpperCase()));
+      }),
     );
   });
 });

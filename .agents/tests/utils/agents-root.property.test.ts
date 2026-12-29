@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { agentsRootOf } from '../../utils/agents-root.js';
 
 const segment = fc.stringMatching(/^[a-z]{1,6}$/u).filter((name) => name !== 'scripts');
@@ -18,8 +18,8 @@ describe('agentsRootOf properties', () => {
       },
       name: 'the root is a prefix of the input',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(
+  ])('$name', async ({ check }) => {
+    await fc.assert(
       fc.property(
         fc.array(segment, { maxLength: 4, minLength: 1 }),
         fc.array(segment, { maxLength: 3 }),
@@ -28,8 +28,8 @@ describe('agentsRootOf properties', () => {
     );
   });
 
-  test('a path without a scripts folder always throws', () => {
-    fc.assert(
+  test('a path without a scripts folder always throws', async () => {
+    await fc.assert(
       fc.property(fc.array(segment, { maxLength: 4 }), (parts) => {
         expect(() => agentsRootOf(`/${parts.join('/')}`)).toThrow(
           'Not inside an agents scripts folder',

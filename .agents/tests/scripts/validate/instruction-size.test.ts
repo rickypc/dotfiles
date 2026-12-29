@@ -82,6 +82,17 @@ describe('checkDocument', () => {
       ]);
     }
   });
+  test.each([
+    ['dsh', 'Run it under dsh and it works.'],
+    ['DSH', 'Run it under DSH and it works.'],
+    ['DeepSeek Harness', 'Run it under DeepSeek Harness and it works.'],
+  ])('rejects the product name %s whatever its casing', (found, line) => {
+    for (const kind of ['agents', 'reference', 'skill'] as const) {
+      expect(checkDocument('x.md', `${skillText('ok')}${line}\n`, kind)).toEqual([
+        `x.md: names a coding-assistant product (${found}); use <pattern>.`,
+      ]);
+    }
+  });
 });
 describe('checkInstructionSize', () => {
   const root = '/agents';
@@ -95,6 +106,19 @@ describe('checkInstructionSize', () => {
     const receipt = await checkInstructionSize(tree(files), root);
     expect(receipt.checked).toBe(4);
     expect(receipt.findings).toEqual([expect.stringContaining('skills/b/SKILL.md: lines')]);
+  });
+  test('skips every evolve- skill so its generated frontmatter is never measured', async () => {
+    const receipt = await checkInstructionSize(
+      tree({
+        '/agents/AGENTS.md': 'short\n',
+        '/agents/skills/a/SKILL.md': skillText('ok'),
+        '/agents/skills/evolve-demo/references/r.md': 'reference text\n',
+        '/agents/skills/evolve-demo/SKILL.md': skillText('ok', 600),
+      }),
+      root,
+    );
+    expect(receipt.checked).toBe(2);
+    expect(receipt.findings).toEqual([]);
   });
   test('checks the project AGENTS.override.md beside the agents root and needs no AGENTS.md', async () => {
     const project = tree({

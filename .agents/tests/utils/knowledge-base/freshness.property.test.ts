@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { CommandResult } from '../../../utils/contracts.js';
 
 const { isIndexStale, reasonFor } = await import('../../../utils/knowledge-base/freshness.js');
@@ -27,24 +27,18 @@ const staleAt = (indexedMs: number, headMs: number, mtimeMs: number): Promise<st
 describe('freshness properties', () => {
   test('staleness is monotonic in the index time', async () => {
     await fc.assert(
-      fc.asyncProperty(
-        instant,
-        instant,
-        instant,
-        instant,
-        async (first, second, headMs, mtimeMs) => {
-          const [earlier, later] = first <= second ? [first, second] : [second, first];
-          const laterState = await staleAt(later, headMs, mtimeMs);
-          const earlierState = await staleAt(earlier, headMs, mtimeMs);
-          expect(laterState === 'stale' && earlierState !== 'stale').toBe(false);
-        },
-      ),
+      fc.property(instant, instant, instant, instant, async (first, second, headMs, mtimeMs) => {
+        const [earlier, later] = first <= second ? [first, second] : [second, first];
+        const laterState = await staleAt(later, headMs, mtimeMs);
+        const earlierState = await staleAt(earlier, headMs, mtimeMs);
+        expect(laterState === 'stale' && earlierState !== 'stale').toBe(false);
+      }),
     );
   });
 
   test('a head newer than the index is stale and an older tree is fresh', async () => {
     await fc.assert(
-      fc.asyncProperty(instant, fc.integer({ max: 100_000, min: 1000 }), async (indexedMs, gap) => {
+      fc.property(instant, fc.integer({ max: 100_000, min: 1000 }), async (indexedMs, gap) => {
         expect(await staleAt(indexedMs, indexedMs + gap, 0)).toBe('stale');
         expect(await staleAt(indexedMs, indexedMs - gap, indexedMs - gap)).toBe('fresh');
       }),
@@ -53,14 +47,14 @@ describe('freshness properties', () => {
 
   test('a missing or unreadable index time is unchecked', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.constantFrom(null, 'not a date'), async (indexedAt) =>
+      fc.property(fc.constantFrom(null, 'not a date'), async (indexedAt) =>
         expect(await isIndexStale(root, indexedAt, dependenciesFor(0, 0))).toBe('unchecked'),
       ),
     );
   });
 
-  test('reasonFor names a reason for every job state and creation flag', () => {
-    fc.assert(
+  test('reasonFor names a reason for every job state and creation flag', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom('failed' as const, 'succeeded' as const, 'timeout' as const),
         fc.boolean(),

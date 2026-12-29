@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from 'bun:test';
 import * as realOs from 'node:os';
 import * as realSdkClient from '@modelcontextprotocol/sdk/client/index.js';
 import * as realBunModule from 'bun';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import * as realContracts from '../../../utils/contracts.js';
 import * as realSearchFallback from '../../../utils/knowledge-base/search-fallback.js';
 import * as realProcessModule from '../../../utils/process.js';
@@ -21,8 +21,8 @@ const { parseBackendEnvelope, redactBackendStorePaths } = await import(
 const text = fc.oneof(fc.string(), fc.constant('x<backend-store>y<backend-store>'));
 
 describe('transport properties', () => {
-  test('redacting twice equals redacting once', () => {
-    fc.assert(
+  test('redacting twice equals redacting once', async () => {
+    await fc.assert(
       fc.property(text, (value) =>
         expect(redactBackendStorePaths(redactBackendStorePaths(value))).toBe(
           redactBackendStorePaths(value),
@@ -31,8 +31,8 @@ describe('transport properties', () => {
     );
   });
 
-  test('redacting leaves no home-relative backend path behind', () => {
-    fc.assert(
+  test('redacting leaves no home-relative backend path behind', async () => {
+    await fc.assert(
       fc.property(text, (value) =>
         expect(redactBackendStorePaths(value).includes(`${realOs.homedir()}<backend-store>`)).toBe(
           false,
@@ -41,16 +41,16 @@ describe('transport properties', () => {
     );
   });
 
-  test('parsing any string returns a result with text', () => {
-    fc.assert(
+  test('parsing any string returns a result with text', async () => {
+    await fc.assert(
       fc.property(fc.string(), (raw) =>
         expect(typeof parseBackendEnvelope(raw).text).toBe('string'),
       ),
     );
   });
 
-  test('a content envelope round-trips its text and error flag', () => {
-    fc.assert(
+  test('a content envelope round-trips its text and error flag', async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[a-z ]{1,20}$/u), fc.boolean(), (words, isError) => {
         const parsed = parseBackendEnvelope(
           JSON.stringify({ content: [{ text: words, type: 'text' }], isError }),

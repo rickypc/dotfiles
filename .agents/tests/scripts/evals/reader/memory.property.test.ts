@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   gib,
   kvBytesPerToken,
@@ -15,8 +15,8 @@ const input = fc.record({
   weightsBytes: size,
 });
 describe('memory properties', () => {
-  test('memoryPlan ceiling and target are non-decreasing in free memory', () => {
-    fc.assert(
+  test('memoryPlan ceiling and target are non-decreasing in free memory', async () => {
+    await fc.assert(
       fc.property(input, size, (base, extra) => {
         const smaller = memoryPlan(base);
         const larger = memoryPlan({ ...base, freeBytes: base.freeBytes + extra });
@@ -25,8 +25,8 @@ describe('memory properties', () => {
       }),
     );
   });
-  test('memoryPlan limits never exceed their fractions of free memory', () => {
-    fc.assert(
+  test('memoryPlan limits never exceed their fractions of free memory', async () => {
+    await fc.assert(
       fc.property(input, (value) => {
         const plan = memoryPlan(value);
         expect(plan.ceiling).toBeLessThanOrEqual(value.freeBytes * MEMORY_CEILING_FRACTION);
@@ -35,15 +35,15 @@ describe('memory properties', () => {
     );
   });
   // biome-ignore lint/security/noSecrets: -
-  test('kvBytesPerToken never throws on any value', () => {
-    fc.assert(
+  test('kvBytesPerToken never throws on any value', async () => {
+    await fc.assert(
       fc.property(fc.anything(), (value) => {
         const bytes = kvBytesPerToken(value);
         expect(bytes === undefined || bytes >= 0).toBe(true);
       }),
     );
   });
-  test('gib renders one decimal place', () => {
-    fc.assert(fc.property(size, (bytes) => expect(gib(bytes)).toMatch(/^\d+\.\d$/u)));
+  test('gib renders one decimal place', async () => {
+    await fc.assert(fc.property(size, (bytes) => expect(gib(bytes)).toMatch(/^\d+\.\d$/u)));
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   ignoredSkillDirectoryPrefixes,
   isIgnoredSkillDirectory,
@@ -41,7 +41,7 @@ describe('scan-ignore properties', () => {
         expect(ignoredSkillDirectoryPrefixes(env).every((prefix) => prefix !== '')).toBe(true),
       name: 'no prefix is blank',
     },
-  ])('$name', ({ check }) => {
-    fc.assert(fc.property(names, environment, (entries, env) => check(entries, env)));
+  ])('$name', async ({ check }) => {
+    await fc.assert(fc.property(names, environment, (entries, env) => check(entries, env)));
   });
 });

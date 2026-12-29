@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   judgeConceptAdmission,
   renderCapturedConcept,
@@ -18,15 +18,15 @@ const metadata = fc.record({
   type: text,
 });
 describe('capture properties', () => {
-  test('parsing a rendered concept recovers its metadata', () => {
-    fc.assert(
+  test('parsing a rendered concept recovers its metadata', async () => {
+    await fc.assert(
       fc.property(metadata, text, text, (meta, evidence, body) =>
         expect(parseOkfConcept(renderCapturedConcept(meta, evidence, body))).toEqual(meta),
       ),
     );
   });
-  test('rendering without evidence is refused', () => {
-    fc.assert(
+  test('rendering without evidence is refused', async () => {
+    await fc.assert(
       fc.property(metadata, text, (meta, body) =>
         expect(() => renderCapturedConcept(meta, '  ', body)).toThrow(),
       ),
@@ -34,7 +34,7 @@ describe('capture properties', () => {
   });
   test('the admission judgment is deterministic', async () => {
     await fc.assert(
-      fc.asyncProperty(metadata, text, text, async (meta, evidence, body) => {
+      fc.property(metadata, text, text, async (meta, evidence, body) => {
         const first = await judgeConceptAdmission(
           {} as FileSystem,
           '/kb',

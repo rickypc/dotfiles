@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { CommandDeclaration } from '../../../utils/cli/declaration.js';
 import { parseCommandLine } from '../../../utils/cli/parse.js';
 import { UsageError } from '../../../utils/cli/usage-error.js';
@@ -42,8 +42,8 @@ describe('parseCommandLine properties', () => {
     { declaration: group, name: 'a command group' },
   ])(
     '$name only returns a result or a typed usage error and is deterministic',
-    ({ declaration }) => {
-      fc.assert(
+    async ({ declaration }) => {
+      await fc.assert(
         fc.property(argv, (args) => {
           const first = outcome(declaration, args);
           expect(first.startsWith('other:')).toBe(false);
@@ -53,8 +53,8 @@ describe('parseCommandLine properties', () => {
     },
   );
 
-  test('declared options round-trip from generated argv', () => {
-    fc.assert(
+  test('declared options round-trip from generated argv', async () => {
+    await fc.assert(
       fc.property(fc.stringMatching(/^[a-z0-9]{1,8}$/u), fc.boolean(), (count, verbose) => {
         const result = parseCommandLine(single, [
           '--count',

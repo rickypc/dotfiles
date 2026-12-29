@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 mock.module('node:crypto', () => realCrypto);
 const { flipCheckbox, parseWorkflowSteps } = await import('../../../utils/plans/steps.js');
@@ -42,8 +42,8 @@ const commands = [
     .map(([id, mark]) => flip(id, mark, 'because')),
 ];
 describe('step mark model', () => {
-  test('any flip sequence keeps parsed marks and seeded receipts equal to the model', () => {
-    expect(() =>
+  test('any flip sequence keeps parsed marks and seeded receipts equal to the model', async () => {
+    await expect(
       fc.assert(
         fc.property(fc.commands(commands, { maxCommands: 20 }), (list) => {
           const setup = (): { model: Model; real: Real } => ({
@@ -53,7 +53,7 @@ describe('step mark model', () => {
           fc.modelRun(setup, list);
         }),
       ),
-    ).not.toThrow();
+    ).resolves.toBeUndefined();
   });
   test.each([
     ['a skip without a reason', 'S1', '-', ' ', 'needs a reason'],

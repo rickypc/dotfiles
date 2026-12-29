@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { isTemporaryRequestPath } from '../../../utils/cli/request-path.js';
 
 const name = fc.stringMatching(/^[a-z]{1,8}$/u);
@@ -26,8 +26,8 @@ describe('isTemporaryRequestPath properties', () => {
       expected: false,
       name: 'the temp dir itself is rejected',
     },
-  ])('$name', ({ build, expected }) => {
-    fc.assert(
+  ])('$name', async ({ build, expected }) => {
+    await fc.assert(
       fc.property(name, name, (dir, file) => {
         const [requestPath, temporary] = build(dir, file) as [string, string];
         expect(isTemporaryRequestPath(requestPath, temporary)).toBe(expected);

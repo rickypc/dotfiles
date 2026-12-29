@@ -75,6 +75,7 @@ aidlc
 .oracle_jre_usage
 .p2
 .pdepend
+.promptfoo
 .pub-cache
 .putty
 .pylint.d

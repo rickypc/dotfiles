@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   hasFailure,
   requirePassingChecks,
@@ -19,8 +19,8 @@ const result = fc.record({
 const results = fc.array(result);
 
 describe('validation properties', () => {
-  test('requirePassingChecks throws exactly when hasFailure is true', () => {
-    fc.assert(
+  test('requirePassingChecks throws exactly when hasFailure is true', async () => {
+    await fc.assert(
       fc.property(results, (list) => {
         const throws = (() => {
           try {
@@ -35,8 +35,8 @@ describe('validation properties', () => {
     );
   });
 
-  test('the summary has one line per check and mentions every name', () => {
-    fc.assert(
+  test('the summary has one line per check and mentions every name', async () => {
+    await fc.assert(
       fc.property(
         fc.array(result.map((entry) => ({ ...entry, detail: 'd', name: `n${entry.name.length}` }))),
         (list) => {

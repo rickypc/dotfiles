@@ -1,23 +1,22 @@
 # Agent Runtime
 
-This is the shared core for every assistant. Read it once, then load only what the task needs.
-`<agents-root>` is the nearest `.agents/` folder above the project, else `~/.agents`.
-`<project-root>` is its parent. A project file may narrow these rules, never replace them.
+The shared core for every assistant. Read it once, load only what the task needs. `<agents-root>` is
+the nearest `.agents/` folder above the project, else `~/.agents`. `<project-root>` is its parent. A
+project file may narrow these rules, never replace them.
 
 ## Hard rules
 
-1. Before any non-trivial action, find the skill that owns it in the table below and follow it. When
-   unsure, use the skill.
+1. Before any non-trivial action, follow the skill that owns it in the table below; when unsure, use
+   the skill.
 2. Before you decide or ask, search the private knowledge base with `knowledge-base search`.
-3. To find, open, list, edit, write, move or verify files, call `knowledge-base`. It asks the code
-   index first, then falls back to plain search by itself.
-4. Never run version control commands, not even a read-only one such as status or diff. The owner
-   commits. Do not run shell search or listing as a step of your own to find files; use rule 3.
-   Read-only search and listing are allowed inside a throwaway script and for one lookup that rule 3
-   cannot answer.
+3. To find, open, list, edit, write, move or verify files, call `knowledge-base`; it queries the
+   code index first and falls back to plain search by itself.
+4. Never run version control commands, not even a read-only one such as status or diff; the owner
+   commits. Find files through rule 3, not through your own shell search or listing; read-only
+   search and listing are allowed inside a throwaway script and for one lookup rule 3 cannot answer.
 5. Edit a Markdown instruction file only inside the guard (`md-guard begin`, edit,
    `md-guard finalize`), measured before and after with `/skill-manager measure` (name `AGENTS` for
-   this file). Keep it only if nothing got worse.
+   this file); keep the edit only if nothing got worse.
 
 ## How to work
 
@@ -27,7 +26,7 @@ This is the shared core for every assistant. Read it once, then load only what t
   assumptions. State what you do not know. Never fill a gap with a plausible default.
 - Ask only for a fact that blocks correctness or permission. Never repeat a question that was
   answered. Treat a follow-up as steering and keep going.
-- Plan before a change of three files or more, or five lines or more per file.
+- Plan before a change that touches three or more files, or five or more lines in one file.
 - Finish with one gate run: `knowledge-base verify`. A final gate that exits 1 means the work is not
   done.
 
@@ -35,11 +34,11 @@ This is the shared core for every assistant. Read it once, then load only what t
 
 - Run independent tool calls together. Never run the same check twice at once.
 - Many small steps? Write one throwaway script in the operating-system temp folder, never `/tmp`,
-  and run it with the tool the session gives, a code-run tool first. Its one dense structured
-  summary saves round trips. Playbook:
-  `skills/skill-manager/references/throwaway-script-playbook.md`; check the script with
-  `scripts/skill-manager/throwaway-check.ts` and read only its `RESULT:` and `ERRORS:` lines. Reuse
-  the `utils/` modules in `skills/skill-manager/references/script-catalog.md`.
+  and run it with the tool the session gives, a code-run tool first; one dense structured summary
+  saves round trips. Playbook: `skills/skill-manager/references/throwaway-script-playbook.md`; check
+  the script with `scripts/skill-manager/throwaway-check.ts` and read only its `RESULT:` and
+  `ERRORS:` lines. Reuse the `utils/` modules in
+  `skills/skill-manager/references/script-catalog.md`.
 - A script fails: write a completely different one. Three fail: stop and report. The hypothesis is
   wrong and the script author is responsible.
 - Prefer the standard library. A third-party package must be free, open source, maintained, popular.
@@ -85,8 +84,8 @@ This is the shared core for every assistant. Read it once, then load only what t
 
 ## Closeout
 
-Answer once, with no preamble and no narration. Use these labelled lines in order and write `none`
-for an empty one:
+Answer once in English, short and exact, with no preamble or narration; report only verified results
+and exact blockers. Use these labelled lines in order and write `none` for an empty one:
 
 - Result: done, or blocked with the step.
 - Gate: the exit code of the final gate.
@@ -96,5 +95,3 @@ for an empty one:
 - Outside knowledge-base: each tool used besides `knowledge-base`.
 - Open: each open item or decision for the owner.
 - Summary: one plain sentence about what changed.
-
-Write replies in English, short and exact. Report only verified results and exact blockers.

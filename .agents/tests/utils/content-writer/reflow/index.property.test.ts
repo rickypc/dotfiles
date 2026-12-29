@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   cpLen,
   joinContent,
@@ -13,8 +13,8 @@ const sentence = fc.array(word, { maxLength: 60, minLength: 1 }).map((words) => 
 const options = { band: true, bandFloor: 80, width: WIDTH };
 
 describe('reflow engine properties', () => {
-  test('tokenize keeps one separator between consecutive atoms', () => {
-    fc.assert(
+  test('tokenize keeps one separator between consecutive atoms', async () => {
+    await fc.assert(
       fc.property(fc.string(), (text) => {
         const stream = tokenize(text);
         expect(stream.seps.length).toBe(Math.max(0, stream.atoms.length - 1));
@@ -22,16 +22,16 @@ describe('reflow engine properties', () => {
     );
   });
 
-  test('tokenizing plain words returns those words', () => {
-    fc.assert(
+  test('tokenizing plain words returns those words', async () => {
+    await fc.assert(
       fc.property(fc.array(word, { minLength: 1 }), (words) =>
         expect(tokenize(words.join(' ')).atoms).toEqual(words),
       ),
     );
   });
 
-  test('wrapAtoms keeps every atom in order and within the width', () => {
-    fc.assert(
+  test('wrapAtoms keeps every atom in order and within the width', async () => {
+    await fc.assert(
       fc.property(sentence, (text) => {
         const { atoms, seps } = tokenize(text);
         const result = wrapAtoms(atoms, seps, '', '', options);
@@ -41,8 +41,8 @@ describe('reflow engine properties', () => {
     );
   });
 
-  test('joining wrapped lines restores the sentence', () => {
-    fc.assert(
+  test('joining wrapped lines restores the sentence', async () => {
+    await fc.assert(
       fc.property(sentence, (text) => {
         const { atoms, seps } = tokenize(text);
         expect(joinContent(wrapAtoms(atoms, seps, '', '', options).lines)).toBe(text);

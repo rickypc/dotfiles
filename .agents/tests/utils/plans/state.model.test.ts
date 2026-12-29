@@ -1,6 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test';
 import * as realCrypto from 'node:crypto';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 mock.module('node:crypto', () => realCrypto);
 const { seedFromPlan, recordAttempt, recordCap, recordCheckpoint, recordDeviation, recordReceipt } =
@@ -81,8 +81,8 @@ const commands = [
   stepId.map(receipt),
 ];
 describe('plan state model', () => {
-  test('any command sequence keeps the real state equal to the model', () => {
-    expect(() =>
+  test('any command sequence keeps the real state equal to the model', async () => {
+    await expect(
       fc.assert(
         fc.property(fc.commands(commands, { maxCommands: 30 }), (list) => {
           const setup = (): { model: Model; real: Real } => ({
@@ -92,7 +92,7 @@ describe('plan state model', () => {
           fc.modelRun(setup, list);
         }),
       ),
-    ).not.toThrow();
+    ).resolves.toBeUndefined();
   });
   test.each(['bogus', ''])('recordDeviation rejects the class %p', (name) => {
     expect(() => recordDeviation(seedFromPlan(PLAN), name, 'note')).toThrow('Deviation class');

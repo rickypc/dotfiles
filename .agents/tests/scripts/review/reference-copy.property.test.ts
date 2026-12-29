@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { referenceVerificationLine } from '../../../scripts/review/reference-copy.js';
 
 const verification = (identical: boolean, bytes: number, hash: string) => ({
@@ -13,8 +13,8 @@ const verification = (identical: boolean, bytes: number, hash: string) => ({
   sourceSha256: hash,
 });
 describe('referenceVerificationLine properties', () => {
-  test('is deterministic and reflects pass or fail', () => {
-    fc.assert(
+  test('is deterministic and reflects pass or fail', async () => {
+    await fc.assert(
       fc.property(
         fc.boolean(),
         fc.nat(),

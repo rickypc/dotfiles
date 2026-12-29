@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import {
   BENCH_COLUMNS,
   chunkDelta,
@@ -22,15 +22,15 @@ const row = fc.record({
   'TTFT (ms)': fc.nat(),
 });
 describe('model-check properties', () => {
-  test('uniqueList twice equals once', () => {
-    fc.assert(
+  test('uniqueList twice equals once', async () => {
+    await fc.assert(
       fc.property(fc.string(), (value) =>
         expect(uniqueList(uniqueList(value).join(','))).toEqual(uniqueList(value)),
       ),
     );
   });
-  test('splitList returns a joined list of clean items', () => {
-    fc.assert(
+  test('splitList returns a joined list of clean items', async () => {
+    await fc.assert(
       fc.property(fc.array(item), (items) => expect(splitList(items.join(','))).toEqual(items)),
     );
   });
@@ -46,11 +46,11 @@ describe('model-check properties', () => {
           () => 1,
         ),
     },
-  ])('$name never throws on any string', ({ run }) => {
-    fc.assert(fc.property(fc.string(), (text) => expect(() => run(text)).not.toThrow()));
+  ])('$name never throws on any string', async ({ run }) => {
+    await fc.assert(fc.property(fc.string(), (text) => expect(() => run(text)).not.toThrow()));
   });
-  test('renderBenchTable has a header plus one line per result', () => {
-    fc.assert(
+  test('renderBenchTable has a header plus one line per result', async () => {
+    await fc.assert(
       fc.property(fc.array(row), (rows) => {
         const lines = renderBenchTable(rows).split('\n');
         expect(lines.length).toBe(rows.length + 1);
@@ -58,15 +58,15 @@ describe('model-check properties', () => {
       }),
     );
   });
-  test('failureFor is total over any value', () => {
-    fc.assert(
+  test('failureFor is total over any value', async () => {
+    await fc.assert(
       fc.property(fc.anything(), (value) =>
         expect(failureFor(value).status).toMatch(/^(TIMEOUT|CONN_ERR)$/u),
       ),
     );
   });
-  test('payloadFor streams the given model with a non-empty prompt', () => {
-    fc.assert(
+  test('payloadFor streams the given model with a non-empty prompt', async () => {
+    await fc.assert(
       fc.property(item, fc.string(), (model, prompt) => {
         const payload = payloadFor(model, { PROMPT: prompt, THINKING_MODELS: model });
         expect(payload.model).toBe(model);
