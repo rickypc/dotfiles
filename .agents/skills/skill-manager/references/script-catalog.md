@@ -6,6 +6,42 @@ rewriting it: import the module, or run the script and read its JSON envelope. E
 0 on success, 1 on failure and 2 on a usage error. The command shapes are in
 [script-contracts.md](script-contracts.md).
 
+## In-process composition
+
+A throwaway script is an SDK caller, not a shell wrapper. Import a domain function when one exists;
+spawn a CLI only when no in-process function covers the operation. Independent probes use
+`Promise.all` in the same script, but never run the same check twice concurrently.
+
+| Task                                    | Reusable entrypoint                                                                             |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Validate a block-edit request           | `parsePatchFileRequest` from `utils/knowledge-base/patch-file/index.ts`                         |
+| Apply and read back one file edit       | `applyPatchFile` from `scripts/knowledge-base/patch-file.ts`                                    |
+| Measure one or more skills              | `measureSkills` from `scripts/evals/measure/index.ts`                                           |
+| Wire the real reader and baseline files | `defaultMeasureDependencies`, `systemLaneIo`, `laneFor` from `scripts/evals/measure/runtime.ts` |
+| Compare measurements                    | `checkSkill`, `compareSignals`, `parseSignals` from `scripts/evals/check.ts`                    |
+| Read, write or execute locally          | `nodeFileSystem` from `utils/filesystem.ts`; `bunExecutor` from `utils/process.ts`              |
+
+These evaluation and patch functions are library entrypoints; their CLI wrappers do not run when the
+module is imported. Use the request schema in [script-contracts.md](script-contracts.md) without
+probing it through failed commands.
+
+```ts
+import { nodeFileSystem } from '<agents-root>/utils/filesystem.ts';
+import { parsePatchFileRequest } from '<agents-root>/utils/knowledge-base/patch-file/index.ts';
+import { applyPatchFile } from '<agents-root>/scripts/knowledge-base/patch-file.js';
+import { measureSkills } from '<agents-root>/scripts/evals/measure/index.js';
+import {
+  defaultMeasureDependencies,
+  laneFor,
+  systemLaneIo,
+} from '<agents-root>/scripts/evals/measure/runtime.js';
+
+const request = parsePatchFileRequest(requestJson);
+await applyPatchFile(request, { fileSystem: nodeFileSystem });
+const dependencies = defaultMeasureDependencies(agentsRoot, systemLaneIo, laneFor);
+const measurement = await measureSkills(['skill'], dependencies, 'candidate');
+```
+
 ## Scripts
 
 | Script                                     | What it does                                                                            |

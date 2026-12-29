@@ -118,4 +118,10 @@ describe('patch-file properties', () => {
       }),
     );
   });
+
+  test('a missing file field names the request JSON field', () => {
+    expect(() => parsePatchFileRequest('{}')).toThrow(
+      'The request JSON file field must be an absolute path.',
+    );
+  });
 });

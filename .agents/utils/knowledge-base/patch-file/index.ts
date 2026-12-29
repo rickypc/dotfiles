@@ -410,7 +410,7 @@ export const parsePatchFileRequest = (raw: string): PatchFileRequest => {
   }
   const { edits, file } = parsed;
   if (typeof file !== 'string' || !file.startsWith('/')) {
-    throw new UsageError('The request file must be an absolute path.');
+    throw new UsageError('The request JSON file field must be an absolute path.');
   }
   if (!Array.isArray(edits) || edits.length === 0) {
     throw new UsageError('The request edits must be a non-empty array.');

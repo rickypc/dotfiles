@@ -10,6 +10,23 @@ gives you: a shell tool runs the script file, a code-run tool runs the script te
 - The script prints one dense answer, so less text fills the context.
 - A script is exact. A long chain of small calls drifts.
 
+## Choose one script before probing
+
+Before the first probe, classify the work:
+
+- One or two trivial reads may use direct tools.
+- Three or more small reads, probes, comparisons or checks require one throwaway script. This is a
+  hard batching trigger, not an optional optimization.
+- Independent probes run together in that script. Keep guard finalization, baseline recording after
+  an accepted edit, and the final gate as separate state transitions. A CLI call is not a gate.
+- Import the reusable entrypoints in [script-catalog.md](script-catalog.md). Do not spawn one CLI
+  per probe, and do not discover a request schema by submitting guessed commands. Read the owning
+  contract once; repair the request from its schema instead of repeating malformed invocations.
+
+This prevents the common failure where a task has one logical probe but many model round trips:
+`--help`, a read, a failed request, another read, and a validation call each return separately. Put
+those probes in one script and print one `RESULT:` plus one `ERRORS:` line.
+
 ## What you need first
 
 1. The question the script answers, in one sentence.

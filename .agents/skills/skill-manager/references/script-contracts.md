@@ -16,6 +16,11 @@ route. It prints that script's usage contract to stdout, exits successfully, and
 process, network, or stdin work. Treat this universal option as part of every script's input/output
 contract; owner tables need not repeat it in every row.
 
+Discover the request schema from the owning table and parser contract, not from repeated failed
+invocations. A usage error is a contract defect to repair once. In particular, an `edit` or `write`
+error naming the `file` field refers to the JSON request's target file, not the path of a temporary
+request file. Do not retry the same payload with guessed keys or alternate path forms.
+
 ## The block-edit request contract
 
 `bun <agents-root>/scripts/knowledge-base/index.ts edit <root> -` with the request on stdin applies
